@@ -35,6 +35,51 @@ Each item has `fit`: `applies_if` says which group traits it needs (empty means 
 
 - Keep vendor names out of the item files except as examples alongside alternatives. The build does not check this; the review does.
 
+## Where an item sits
+
+Each item has a `step`. It answers one question: picture one piece of work moving from an idea to a live service. **At which step does this capability do its job?** Not when it is first set up, and not who does it. The map's path and team views are drawn from it.
+
+| Step | What happens there |
+|---|---|
+| Choose | Decide what is worth doing, and in what order |
+| Understand | Learn about the users, the problem and what success means |
+| Design | Settle what the product will do and how it will work, look and read, before it is made |
+| Build | Make it: the code, the pipelines and the working habits of the people and agents making it |
+| Check | Prove it works and is safe before people get it |
+| Release | Put it in front of people, or switch them over to it |
+| Run | Keep the live service working, supported, affordable and safe |
+| Learn | See what happened, then improve it or retire it |
+
+Some capabilities hold all the time, whether or not any work is moving. They go in one of five groups instead:
+
+| Group | What it holds |
+|---|---|
+| People | Roles, hiring, skills, growth and how the group works together |
+| Money, suppliers and rules | Funding, budgets, contracts, vendors, policy and legal duties on the whole group |
+| Platform | Accounts, hosting, network and shared setup that many services sit on |
+| Security and access | Who and what (staff, devices, agents) can get into the group's systems, and the proof of it |
+| Data and knowledge | What data the group holds, what it means, who owns it, who may see it and how long it is kept. Also where the group's documents and decisions live |
+
+Ask these in order and stop at the first that answers:
+
+1. **Is it about the live service, day to day?** Watching it, fixing it, answering its users, restoring it, paying for it, or a target it has to meet once live: Run.
+2. **Can it stop a change or a launch with a pass or a fail?** Check, even when it runs automatically on every change. A review of a plan before building is Design. People reviewing each other's code is a working habit: Build.
+3. **Is it a rule or a setup used mainly at one step?** Put it where it is used, not where it was written. Coding standards: Build. A design system: Design. A place to store finished builds: Release.
+4. **Is it a part of the product, such as billing or an AI safeguard?** Put it where the choice is settled: Design.
+5. **Is it a last approval or notice that goes out with a launch?** Release.
+6. **Is it a routine that decides what to do next?** Choose. **A routine that looks back?** Learn.
+7. **Would it still have to be true if no work moved for a month, or does it serve three or more steps equally?** It holds all the time. Pick the group by what it protects: people, money and duties, shared setup, access, or data.
+
+Three places people get stuck:
+
+- **Data pipelines** are treated like any other service. Making them is Build and keeping them going is Run. Only rules about the data itself are Data and knowledge.
+- **Cost.** What one live service costs is Run. Budgets and limits for the whole group are Money, suppliers and rules.
+- **AI agents that help build.** How they work on code is Build. What they may reach or do, and who they sign in as, is Security and access.
+
+Some items could sit in two places. Pick one: the map shows each item once.
+
+The step names and their short descriptions are in `lib/items.py`. The map can also label the steps in the words of DevOps, SDLC, product development or the Double Diamond. Those labels are in `WORDS` in `map/build.py`.
+
 ## Risk levels
 
 `risk` says what happens if the capability is missing, and how bad that is. The rule was set on 29 December 2026.
@@ -80,7 +125,7 @@ Each item has `practice`: `anti_patterns` (2 to 4), `key_questions` (1 to 3), `s
 
 `decides` and `does` take one of three forms: `tl` (that role); `pick:tl` ("Pick someone, often the tech lead": it matters that one person has it, not which role; use it sparingly); `team:tl` ("The team, led by the tech lead": it would fail if one person did it alone). `roles.works_with` lists who helps, and `roles.note` is an optional short sentence shown with who does the work.
 
-Add or rename a role in the list first; the build rejects an item that names a role not in the list, and an approver who also decides. The sheet shows these answers but does not change them: edit them in `items/`.
+Each role also has a `team`, which sets its row in the map's "Steps by team" view. Add or rename a role in the list first; the build rejects an item that names a role not in the list, and an approver who also decides. The sheet shows these answers but does not change them: edit them in `items/`.
 
 ## Build and check
 
