@@ -1,0 +1,447 @@
+{
+ "id": "C049",
+ "number": "3.15",
+ "previous_numbers": [],
+ "area": "Engineering",
+ "name": "Service overview per service",
+ "what": "A one-page picture of what the service does, how it fits together, what it depends on and who to call",
+ "needed_by": "Before first launch",
+ "owner_role": "Developer",
+ "notes": "",
+ "risk": {
+  "level": "Medium",
+  "text": "Only the builder understands the service, so incidents, handovers and new hires all stall on one person."
+ },
+ "card": {
+  "story": "As an on-call developer, I want a one-page service overview so that I can understand an unfamiliar service and who to call within minutes.",
+  "description": "A single page per service with a simple diagram, its purpose, main parts, dependencies, data held and contacts. It is the first thing to read during an incident or handover.",
+  "common": [
+   "C4 model",
+   "Mermaid diagrams, which GitHub and GitLab both display",
+   "Service overview section in the README template",
+   "Backstage-style catalog entry fields"
+  ],
+  "open_source": [
+   "Mermaid (MIT): diagrams written as text",
+   "Structurizr (Apache 2.0): C4 diagrams from one model",
+   "Backstage catalog (Apache 2.0): searchable service registry"
+  ],
+  "decision": "Choose how much the overview shows and whether its diagrams are text or drawings. The usual default for any service real users depend on is one page in its repo with two simple text-based diagrams, one of the service and its neighbors and one of its main parts, updated in the same pull request as any design change. A library or small tool needs only a good README. The tradeoff: text diagrams look plainer than drawn ones, but stay current because anyone, including an agent, can edit them."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "3.15",
+  "name": "Service overview per service",
+  "what": {
+   "answer": "A service overview is a one-page summary of a service, with a simple diagram, that says what it does, what it depends on, what data it holds and who to call.",
+   "category": "It is a documentation practice, one Markdown page per [[repository|repository]], often drawn with the [[c4-model|C4 model]]. It is the front page that links to everything else about a service: [[runbook|runbooks]], [[decision-record|decision records]], dashboards and API docs.",
+   "analogy": "It is like the fact sheet posted inside a building's utility room: what this building is, which systems it has, where the shutoffs are, and who to phone.",
+   "analogy_breaks": "A building's systems rarely change, but services change every week, so the overview lives next to the code and is updated with it."
+  },
+  "context": {
+   "center": "Service overview",
+   "boxes": [
+    {
+     "label": "Service code",
+     "relation": "is described by it",
+     "side": "left"
+    },
+    {
+     "label": "Lead developer",
+     "relation": "keeps it current",
+     "side": "left"
+    },
+    {
+     "label": "On-call developer",
+     "relation": "reads it first",
+     "side": "right"
+    },
+    {
+     "label": "Runbooks and records",
+     "relation": "are linked from it",
+     "side": "right"
+    },
+    {
+     "label": "Service catalog",
+     "relation": "points to it",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, understanding a service means reading its code or finding the person who built it, which is slow during an incident and impossible after they leave.",
+   "paragraphs": [
+    "In a small engineering group, each person will look after services they did not build. When one fails at night, the on-call developer needs answers fast. What does this thing do? Which database does it use? Does it call the payment provider directly? Which business owner needs to know it is down? Without a single page, they search chat history and guess.",
+    "A service overview answers those questions in the time it takes to read one page. It is deliberately short, because a long document goes unread and unmaintained. Its diagram shows the service as a few boxes and arrows, not every class. It also becomes the first thing handed to a new owner, an auditor, a customer's security reviewer or a new hire."
+   ],
+   "gains": [
+    "An unfamiliar developer can orient themselves in minutes",
+    "Handover to another team starts from a known page",
+    "Dependencies and data are visible, which helps security and privacy reviews",
+    "AI agents get an accurate map of the service before changing it"
+   ],
+   "costs": [
+    "Someone must update it when the service's shape changes",
+    "Diagrams drift if they are drawn in a separate tool",
+    "Too much detail turns it into a design document nobody reads"
+   ],
+   "before": "During an outage, the on-call developer spends 40 minutes working out that the service depends on an outside address lookup.",
+   "after": "The dependency is the third box on the overview diagram, with a link to the vendor's status page."
+  },
+  "who": {
+   "answer": "The service's lead developer writes and maintains it, on-call staff and new owners read it first, and reviewers outside the team use it to understand the service.",
+   "personas": [
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "as lead developer, writes the page and updates it when the design changes",
+     "cares": "Not being the only person who can explain the service.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "On-call responder",
+     "icon": "alert",
+     "interaction": "reads it first during an incident",
+     "cares": "Finding the dependencies and contacts in one minute.",
+     "frequency": "Each incident"
+    },
+    {
+     "role": "Records and privacy",
+     "icon": "shield",
+     "interaction": "uses it to see what personal data is held and where",
+     "cares": "An honest list of data and where it goes.",
+     "frequency": "At reviews"
+    },
+    {
+     "role": "Platform and operations lead",
+     "icon": "server",
+     "interaction": "uses it when taking over or reviewing a service",
+     "cares": "A clear picture before taking over support.",
+     "frequency": "At handover"
+    },
+    {
+     "role": "Service owner",
+     "icon": "person",
+     "interaction": "checks the purpose and contacts sections",
+     "cares": "That the page names them as owner and describes the service correctly.",
+     "frequency": "Twice a year"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The developer fills in a short template in the [[repository|repository]], draws a context and [[container-diagram|container diagram]] as text, links the deeper docs, and updates the page in the same [[pull-request|pull request]] as any change to the service's shape.",
+   "zones": [
+    "Repository",
+    "Pull request",
+    "Readers"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Copy the template",
+     "detail": "docs/overview.md"
+    },
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "Fill sections",
+     "detail": "Purpose, users, owner, data",
+     "arrow": "write"
+    },
+    {
+     "zone": 0,
+     "icon": "chart",
+     "title": "Draw the diagram",
+     "detail": "Mermaid block, 6 boxes",
+     "arrow": "draw"
+    },
+    {
+     "zone": 0,
+     "icon": "people",
+     "title": "Add contacts",
+     "detail": "Owner, on-call, vendor support",
+     "arrow": "add"
+    },
+    {
+     "zone": 1,
+     "icon": "eye",
+     "title": "Review",
+     "detail": "Service owner checks purpose",
+     "arrow": "propose",
+     "person": "Owner confirms"
+    },
+    {
+     "zone": 2,
+     "icon": "search",
+     "title": "Read in an incident",
+     "detail": "Linked from the alert",
+     "arrow": "when needed"
+    },
+    {
+     "zone": 1,
+     "icon": "clock",
+     "title": "Update on change",
+     "detail": "New dependency = new box",
+     "arrow": "same PR"
+    }
+   ],
+   "walk": [
+    "The lead developer copies the team's overview template into the docs folder.",
+    "They fill in short sections: what the service does and for whom, the business owner, the main parts, the data it holds and how sensitive it is. They also state how critical the service is: what stops if it is down, and how quickly it must be back.",
+    "They draw a simple diagram in [[mermaid|Mermaid]], which source hosts such as GitHub and GitLab turn into a picture. It follows the [[c4-model|C4 model]]: a [[context-diagram|context diagram]] of the service and its neighbors, and a [[container-diagram|container diagram]] of its main parts.",
+    "A contacts section lists the business owner, the on-call route and each outside vendor's support link, with links to dashboards, logs, [[runbook|runbooks]] and [[decision-record|decision records]].",
+    "The business owner reads the purpose and contacts sections in the [[pull-request|pull request]] and confirms they are right.",
+    "Each alert for the service links to the overview, so on-call staff open it first.",
+    "When the service gains a new dependency or data store, the [[pull-request|pull request]] that adds it also updates the diagram and the data section."
+   ],
+   "edge_cases": [
+    "What if the diagram gets crowded? Keep the overview at two levels. Deeper diagrams go on separate pages linked from it.",
+    "What if the team uses a service catalog? A catalog such as [[backstage|Backstage]] lists every service and links to each overview, so the overview stays in the [[repository|repository]].",
+    "What if the service is a vendor product? The overview still exists, describing how it connects to the company's own systems and who supports it."
+   ]
+  },
+  "when": {
+   "answer": "Every service that real users depend on needs one before launch.",
+   "fit": [
+    "Any service with an on-call rotation or support route",
+    "Services that hold personal or confidential data",
+    "Services that will be handed to another team",
+    "Services with outside dependencies, such as payment or address providers"
+   ],
+   "nofit": [
+    "A short-lived prototype with no users",
+    "A shared library, which needs a README rather than an overview",
+    "A small script inside another service, covered by that service's page"
+   ],
+   "alternative": "For libraries and small tools, a good README with a purpose line and an owner is enough."
+  },
+  "example": {
+   "answer": "The overview for the business booking service let an unfamiliar developer find the cause of an outage in minutes.",
+   "story": [
+    "The business booking service takes scheduled ride bookings from companies and sends each traveler a confirmation. Its lead developer wrote the overview before launch: six boxes showing the web app, the database, the pricing model, the sign-in service, an outside email provider and the invoice feed.",
+    "In the busy week before a public holiday, travelers stop getting confirmation emails. The lead developer is on leave. The on-call data engineer has never worked on the service.",
+    "The alert links to the overview. The diagram shows that emails go through the outside provider, and the contacts section links its status page. The status page shows an outage. The engineer turns on an in-app banner and tells the head of Larkway for Business, named as owner, within fifteen minutes.",
+    "When the lead developer returns, they add a note to the overview about the text message fallback the team decided to build.",
+    "Without the page, the engineer would have searched the code for where emails were sent, and travel managers would have kept booking twice, unsure whether anything had gone through."
+   ],
+   "timeline": [
+    {
+     "when": "Before launch",
+     "what": "Overview written and reviewed"
+    },
+    {
+     "when": "Holiday -5d",
+     "what": "Confirmation emails stop"
+    },
+    {
+     "when": "+5 min",
+     "what": "On-call opens the overview"
+    },
+    {
+     "when": "+15 min",
+     "what": "Cause found, owner told, notice posted"
+    },
+    {
+     "when": "Next week",
+     "what": "Overview updated with email fallback"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "repository",
+    "term": "Repository",
+    "def": "A folder of files tracked by Git, on a source host such as GitHub or GitLab, that keeps every past version and who changed it."
+   },
+   {
+    "slug": "c4-model",
+    "term": "C4 model",
+    "def": "A simple way to draw software architecture at a few zoom levels, created by Simon Brown: system context, containers, components and code."
+   },
+   {
+    "slug": "runbook",
+    "term": "Runbook",
+    "def": "A step-by-step guide for handling a known problem or routine task with a service."
+   },
+   {
+    "slug": "decision-record",
+    "term": "Decision record",
+    "def": "A one-page note in the repository explaining one significant technical choice and why it was made."
+   },
+   {
+    "slug": "container-diagram",
+    "term": "Container diagram",
+    "def": "In the C4 model, a diagram of the main deployable parts of one system, such as a web app, a database and a background job. It does not mean software containers specifically."
+   },
+   {
+    "slug": "pull-request",
+    "term": "Pull request",
+    "def": "A request on a source host such as GitHub or GitLab to merge a set of changes. Teammates read it, comment and approve before it is merged."
+   },
+   {
+    "slug": "mermaid",
+    "term": "Mermaid",
+    "def": "A way to write diagrams as short text, which source hosts such as GitHub and GitLab draw as pictures in Markdown files."
+   },
+   {
+    "slug": "context-diagram",
+    "term": "Context diagram",
+    "def": "In the C4 model, the most zoomed-out view: one box for the system, surrounded by the people and other systems it talks to."
+   },
+   {
+    "slug": "backstage",
+    "term": "Backstage",
+    "def": "An open source developer portal, started at Spotify and now a Cloud Native Computing Foundation project, that lists services, owners and docs in one catalog."
+   }
+  ],
+  "sources": [
+   {
+    "title": "The C4 model for visualising software architecture",
+    "url": "https://c4model.com/"
+   },
+   {
+    "title": "Creating diagrams (GitHub Docs)",
+    "url": "https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams"
+   }
+  ],
+  "source_note": "Drawn from the C4 model site and GitHub Docs on diagrams, as used in the earlier page, dated 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Tech lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: reviewed text"
+ },
+ "roles": {
+  "does": "dev",
+  "works_with": [
+   "oc",
+   "dso"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": [
+   "many_products"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "Nobody can explain what a service does in a minute",
+   "Contacts listed for people who have left",
+   "No overview until an incident"
+  ],
+  "key_questions": [
+   "Could someone on call understand this service from one page?",
+   "Who do they call?"
+  ],
+  "signs": [
+   "Each service has a current one-page overview",
+   "On-call staff use it during incidents"
+  ],
+  "measure": "Services without a current overview",
+  "depends_on": [
+   "C048"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Record",
+    "text": "A one-page overview for every service real users depend on, kept in its repository. It says what the service does, what data it holds, how critical it is and how quickly it must be back."
+   },
+   {
+    "kind": "Record",
+    "text": "Two simple diagrams: the service with its neighbors, and its main parts."
+   },
+   {
+    "kind": "Record",
+    "text": "Contacts for the business owner, on-call and each vendor, with links to dashboards, logs, runbooks and decision records."
+   },
+   {
+    "kind": "Setting",
+    "text": "Every alert links to the overview."
+   },
+   {
+    "kind": "Routine",
+    "text": "A change to the design updates the page in the same pull request. The business owner confirms the purpose and contacts."
+   }
+  ],
+  "status": {
+   "have": "Every service real users depend on has a current overview with its purpose, diagrams, dependencies, data and contacts. Alerts link to it, and design changes update it.",
+   "partial": "Some services have an overview, but others do not, or pages are out of date, lack the purpose, diagrams, dependencies, data or contacts, or are not linked from alerts.",
+   "missing": "No service has an overview. To understand one, you have to ask the person who built it."
+  },
+  "proof": [
+   {
+    "look_at": "A stranger reads it",
+    "how": "Someone who has never worked on the service reads only the page. They explain what it does, what it depends on and who to call if it fails.",
+    "when": "Every 3 months, a different service each time"
+   },
+   {
+    "look_at": "Page against service",
+    "how": "Compare the diagram with what the service really connects to, and the contacts with who works here now. Count the pages with something wrong.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "After an incident",
+    "how": "Ask the on-call person whether they opened the overview and what was missing. If there was no incident, use the last drill.",
+    "when": "After each incident, or every 3 months"
+   }
+  ],
+  "proof_example": "Our data engineer explained the booking service from its page in five minutes. One of six pages listed someone who had left, and we fixed it. In the last incident, on-call found the email provider's status page through the overview.",
+  "small_team": "A lone developer writes the page for whoever would step in. Ask that person to read it and say what they could not work out."
+ },
+ "see_also": [
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "Reverse Engineering",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "partial"
+  }
+ ]
+}

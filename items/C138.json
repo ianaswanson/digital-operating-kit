@@ -1,0 +1,499 @@
+{
+ "id": "C138",
+ "number": "8.12",
+ "previous_numbers": [
+  "10.2"
+ ],
+ "area": "Data",
+ "name": "Records retention and legal holds",
+ "what": "Each record type is mapped to the retention schedule, and every tool can keep, delete, hold and export records to match",
+ "needed_by": "Before first launch",
+ "owner_role": "Records and privacy",
+ "notes": "",
+ "risk": {
+  "level": "High",
+  "text": "Tools auto-delete records the organization must keep, or keep deleting during a legal hold, breaking retention law."
+ },
+ "card": {
+  "story": "As a records and privacy officer, I want each record type mapped to our retention schedule so that nothing is deleted too early or kept past its date.",
+  "description": "Retention means keeping each record type for the period the schedule sets, then disposing of it. A legal hold pauses deletion when litigation is possible, so tools need hold and export features.",
+  "common": [
+   "Retention settings in chat, code host and AI tools",
+   "Legal hold features or an export routine",
+   "A map from record types to the retention schedule",
+   "Database and storage lifecycle rules"
+  ],
+  "open_source": [],
+  "decision": "The choice is how each tool keeps, deletes and holds records. The usual default is to map each record type to a schedule item with records staff, set each tool's retention to match, and add an export routine where a tool cannot hold. The tradeoff: the mapping takes records staff time, and some convenient tools need workarounds or are ruled out."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "8.12",
+  "name": "Records retention and legal holds",
+  "what": {
+   "answer": "Records retention means keeping each type of record for the period the approved [[retention-schedule|retention schedule]] sets, then disposing of it properly. A [[legal-hold|legal hold]] pauses deletion of specific records while a lawsuit, investigation or, in government, a records request is pending.",
+   "category": "It is a legal obligation drawn from tax and financial rules, employment rules, [[privacy-law|privacy law]] that limits how long personal data is kept, and in government, archives rules. Records or legal staff own the schedule; the team configures the tools. It sits next to [[public-records|public records]] law for public bodies."
+  },
+  "context": {
+   "center": "Retention and holds",
+   "boxes": [
+    {
+     "label": "Retention schedule",
+     "relation": "sets the periods",
+     "side": "left"
+    },
+    {
+     "label": "Records and privacy",
+     "relation": "maps record types",
+     "side": "left"
+    },
+    {
+     "label": "Legal counsel",
+     "relation": "orders holds",
+     "side": "left"
+    },
+    {
+     "label": "Compliance suite",
+     "relation": "applies the rules",
+     "side": "right"
+    },
+    {
+     "label": "Code host and AI tools",
+     "relation": "need settings too",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, tools delete records too early or keep them forever, and the organization can destroy evidence it is required to keep.",
+   "paragraphs": [
+    "Modern tools have their own defaults. A chat tool may delete messages after a set time, an AI assistant may keep conversations for 30 days or forever, and a code host may keep its [[audit-log|audit log]] for only a few months, and some events for only days, unless they are exported. None of these defaults know the schedule, so some records vanish early and others stay too long.",
+    "Retention works in both directions. Tax and contract rules set minimums, while [[privacy-law|privacy law]] pushes personal data to be deleted once it is no longer needed. Once a lawsuit or investigation is reasonably expected, relevant records must be preserved even if the schedule says they can go. So tools must keep records long enough, delete them when allowed, and stop deletion on short notice."
+   ],
+   "gains": [
+    "Records last as long as the schedule requires",
+    "Old records are disposed of on time",
+    "Holds can be placed in hours when legal asks"
+   ],
+   "costs": [
+    "Mapping each tool's content to record types takes work with records staff",
+    "Some tools lack retention or hold features",
+    "Settings must be rechecked when vendors change how features work"
+   ]
+  },
+  "who": {
+   "answer": "Records staff map record types to the schedule, legal counsel starts and ends holds, and the team configures its tools to match.",
+   "personas": [
+    {
+     "role": "Records and privacy",
+     "icon": "doc",
+     "interaction": "maps the team's record types to the schedule",
+     "cares": "That every tool's settings match an approved retention period.",
+     "frequency": "Each new tool, yearly review"
+    },
+    {
+     "role": "Legal counsel",
+     "icon": "shield",
+     "interaction": "starts and releases holds",
+     "cares": "That nothing relevant is destroyed while a matter is open.",
+     "frequency": "When litigation or a request arises"
+    },
+    {
+     "role": "Platform and operations lead",
+     "icon": "gear",
+     "interaction": "configures retention and hold settings in tools",
+     "cares": "That automatic deletion does exactly what the schedule says.",
+     "frequency": "Each new tool"
+    },
+    {
+     "role": "Product lead",
+     "icon": "list",
+     "interaction": "checks retention features before adopting a tool",
+     "cares": "Not adopting a tool that cannot keep or hold records.",
+     "frequency": "Each new tool"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "person",
+     "interaction": "never sees it but feels it when it fails",
+     "cares": "That decision records exist when needed and personal data is not kept forever.",
+     "frequency": "Rarely"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Records staff map each tool's content to the schedule, the team sets retention to match, and a legal hold stops deletion until legal releases it.",
+   "zones": [
+    "Records office",
+    "Tool settings",
+    "Holds"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "List record types",
+     "detail": "Chat, code, tickets, agent logs"
+    },
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Map to schedule",
+     "detail": "Each type to a schedule item",
+     "arrow": "match",
+     "person": "Records and privacy"
+    },
+    {
+     "zone": 1,
+     "icon": "gear",
+     "title": "Set retention",
+     "detail": "One rule per place, e.g. chats",
+     "arrow": "configure"
+    },
+    {
+     "zone": 1,
+     "icon": "database",
+     "title": "Fill tool gaps",
+     "detail": "Copy audit logs to own storage",
+     "arrow": "fill gaps"
+    },
+    {
+     "zone": 1,
+     "icon": "check",
+     "title": "Check settings",
+     "detail": "Yearly and on vendor changes",
+     "arrow": "review"
+    },
+    {
+     "zone": 1,
+     "icon": "flag",
+     "title": "Dispose or archive",
+     "detail": "Log disposal; archive permanent",
+     "arrow": "period ends"
+    },
+    {
+     "zone": 2,
+     "icon": "alert",
+     "title": "Hold ordered",
+     "detail": "Request or litigation pending",
+     "arrow": "trigger",
+     "person": "Legal orders"
+    },
+    {
+     "zone": 2,
+     "icon": "lock",
+     "title": "Place the hold",
+     "detail": "eDiscovery hold on named people",
+     "arrow": "same day"
+    },
+    {
+     "zone": 2,
+     "icon": "flag",
+     "title": "Release the hold",
+     "detail": "Normal schedule resumes",
+     "arrow": "matter closed",
+     "person": "Legal releases"
+    }
+   ],
+   "walk": [
+    "The team lists what its tools hold: chat, email, documents, code and [[issue|issues]], work board items, AI agent prompts and logs.",
+    "Records or privacy staff map each type to an item in the approved [[retention-schedule|retention schedule]]. Some content is [[transitory|transitory]] and needs only short retention; some is kept for years.",
+    "The platform lead or central IT sets retention in each tool. In a workplace suite, the [[purview|compliance suite]], such as Microsoft Purview or Google Vault, sets a rule for each place content lives, such as chats, shared drives or AI assistant conversations.",
+    "Gaps are filled outside the suite. For example, the code host's audit events can be copied as they happen to the organization's own storage, so they outlast the host's limit.",
+    "Settings are rechecked yearly and when a vendor changes a feature. For example, Microsoft has said that from 15 January 2027 its older combined Teams and Copilot retention policies will cover Teams chats only, so AI assistant conversations, including ones already kept, need their own policy.",
+    "When a period ends, records are destroyed only as the schedule allows, with a record of what was destroyed and when. In government, records the schedule marks as permanent go to the archive instead of being deleted.",
+    "When a lawsuit, investigation or records request makes records relevant, legal counsel orders a [[legal-hold|hold]], and scheduled deletion stops until the matter is resolved.",
+    "Staff place the hold the same day. In a workplace suite, an [[ediscovery|eDiscovery]] hold stops deletion in the named mailboxes, chats or sites; other tools need their own steps, such as exporting a [[repository|repository]].",
+    "When legal counsel says the matter is closed, the hold is released and normal retention resumes."
+   ],
+   "edge_cases": [
+    "What if a tool cannot apply holds? The team exports the content to a place that can and notes the limit in the [[tool-register|tool register]].",
+    "What if an AI tool keeps conversations forever by default? Forever is not compliant either, especially for personal data, so the team sets the period records staff give, or picks another tool.",
+    "What if someone deletes records during a hold? It goes to legal counsel at once, and the team checks whether backups or audit logs can restore it.",
+    "What if the service needs an e-signature or a formal legal notice? Some services do. Legal counsel confirms which rules apply and what record to keep."
+   ]
+  },
+  "when": {
+   "answer": "It applies before a tool goes into use, at each yearly check, and whenever legal counsel orders a hold.",
+   "fit": [
+    "Adopting any tool that stores messages, files or logs",
+    "Setting up AI assistants and coding agents",
+    "Launching a service that collects personal data from customers",
+    "Any pending lawsuit, investigation or records request"
+   ],
+   "nofit": [
+    "Deciding what a schedule item says, which records and legal staff decide",
+    "Deciding whether a hold is needed, which legal counsel decides",
+    "Short-lived drafts the schedule says are not records"
+   ],
+   "alternative": "For a tool with no retention or hold features, the usual alternative is keeping records-worthy work in a tool that has them."
+  },
+  "example": {
+   "answer": "Early retention mapping and a same-day hold kept the chat and code history behind a disputed invoice run intact.",
+   "story": [
+    "Before launch, Wen, the data lead, worked with records and privacy staff to map the team's content to the retention schedule: invoices and pricing records kept for the tax period, rider trip details deleted sooner under [[privacy-law|privacy law]]. Omar, the tech lead, set the [[purview|compliance suite]] chat retention to match and began copying code host audit events to the company's own storage as they happened.",
+    "Eight months later, a large business customer disputed a run of invoices and threatened to sue. Legal counsel ordered a [[legal-hold|hold]] on everything about the account, including messages from Nadia, the head of Larkway for Business, two of her staff, and the invoicing code.",
+    "Within hours, staff placed an [[ediscovery|eDiscovery]] hold on the three people's mailboxes and chats. Jess, a developer, exported the invoicing [[repository|repository]] and its [[issue|issues]] to protected storage, with its history.",
+    "Weeks later, chats from the account's first month proved central to how the upfront prices had been explained. Under a 90-day chat default they would have been gone, and without that copy the old audit events would have expired.",
+    "When the dispute settled, legal counsel released the hold."
+   ],
+   "timeline": [
+    {
+     "when": "Pre-launch",
+     "what": "Content mapped to the schedule"
+    },
+    {
+     "when": "Launch",
+     "what": "Retention set; audit logs copied"
+    },
+    {
+     "when": "Month 8",
+     "what": "Invoice dispute; legal orders a hold"
+    },
+    {
+     "when": "Month 8",
+     "what": "Holds placed the same day"
+    },
+    {
+     "when": "Month 11",
+     "what": "Matter settles; hold released"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "retention-schedule",
+    "term": "Retention schedule",
+    "def": "The organization's official list of how long each type of record must be kept before it can be destroyed. It is built from the laws that apply, such as tax, employment and privacy law, and approved by records or legal staff."
+   },
+   {
+    "slug": "legal-hold",
+    "term": "Legal hold",
+    "def": "An instruction to stop deleting specific records because they relate to a pending records request, lawsuit or investigation. Also called a litigation hold."
+   },
+   {
+    "slug": "privacy-law",
+    "term": "Privacy law",
+    "def": "A law that limits how an organization collects, uses and keeps personal data, such as the EU's General Data Protection Regulation (GDPR) or a US state privacy law. Many say personal data should not be kept longer than needed."
+   },
+   {
+    "slug": "public-records",
+    "term": "Public records",
+    "def": "In government, any writing about the public's business that a public body prepares, owns, uses or keeps, in any form, which the public can usually request."
+   },
+   {
+    "slug": "audit-log",
+    "term": "Audit log",
+    "def": "A system's record of who did what and when, such as who changed a setting or opened a repository."
+   },
+   {
+    "slug": "issue",
+    "term": "Issue",
+    "def": "A ticket on a code host or work board describing one piece of work, such as a bug or a small feature."
+   },
+   {
+    "slug": "transitory",
+    "term": "Transitory record",
+    "def": "A record with short-term value, such as a meeting reminder, that a schedule allows to be deleted soon after it is no longer needed."
+   },
+   {
+    "slug": "purview",
+    "term": "Compliance suite",
+    "def": "A set of tools in a workplace software suite for retention policies, eDiscovery and audit, such as Microsoft Purview for Microsoft 365 or Google Vault for Google Workspace."
+   },
+   {
+    "slug": "ediscovery",
+    "term": "eDiscovery",
+    "def": "Tools for finding, holding and exporting electronic content for legal or records purposes. Most workplace suites include one in their compliance tools."
+   },
+   {
+    "slug": "repository",
+    "term": "Repository",
+    "def": "A folder of files tracked by Git, usually hosted on a code host such as GitHub, GitLab or Bitbucket, that keeps every past version and who changed it."
+   },
+   {
+    "slug": "tool-register",
+    "term": "Tool register",
+    "def": "A list of every app and service the team uses, with owner, cost, renewal date and what data it holds."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Create and configure retention policies (Microsoft Learn)",
+    "url": "https://learn.microsoft.com/purview/create-retention-policies"
+   },
+   {
+    "title": "Manage holds in eDiscovery (Microsoft Learn)",
+    "url": "https://learn.microsoft.com/purview/edisc-hold-manage"
+   },
+   {
+    "title": "What are audit logs? (GitHub Docs)",
+    "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/concepts/security-and-compliance/audit-log-for-an-enterprise"
+   }
+  ],
+  "source_note": "Drawn from Microsoft Learn on retention policies and eDiscovery holds, and GitHub Docs on audit logs, read 23 December 2026. Retention periods come from each organization's own approved schedule; its records and legal staff confirm how they apply."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Core text made neutral"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Renumbered 10.2 to 8.12"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Moved from 10.2 to Data"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Origin tag changed from Government to General practice, since companies need it too"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "One line added on e-signatures and formal legal notices"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "IT executive",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": [
+   "Microsoft Teams/Copilot retention split: starts 15 January 2027 (Microsoft Learn; notice MC1481313). It was moved once from October 2026, so check that it happened"
+  ]
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "General practice",
+  "reach": "Any team",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "rec",
+  "works_with": [
+   "legal",
+   "plat",
+   "dl",
+   "pl"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": [
+   "public_sector",
+   "charges"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "No schedule, so everything is kept forever",
+   "Data deleted that is under a legal hold",
+   "Retention rules ignored in backups and logs"
+  ],
+  "key_questions": [
+   "How long do we keep each kind of record, and what deletes it?",
+   "How do we pause deletion for a legal hold?"
+  ],
+  "signs": [
+   "Each kind of record has a retention period that is applied automatically",
+   "Legal holds stop deletion"
+  ],
+  "measure": "Records kept past their retention period",
+  "depends_on": [
+   "C109",
+   "C129"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Record",
+    "text": "A map from each kind of record to an item in the retention schedule, agreed with records staff. It covers chat, email, documents, code, tickets, agent logs, service data and backups."
+   },
+   {
+    "kind": "Setting",
+    "text": "Each tool keeps and deletes to match the map. What was destroyed, and when, is recorded, and permanent records go to the archive."
+   },
+   {
+    "kind": "Written rule",
+    "text": "How a legal hold works. Legal counsel orders and releases it, and named staff place it the same day, with the steps for each tool."
+   },
+   {
+    "kind": "Routine",
+    "text": "Where a tool cannot hold records, they are exported to a place that can. The limit is noted in the tool register (9.11)."
+   },
+   {
+    "kind": "Routine",
+    "text": "Settings are rechecked yearly, and whenever a vendor changes a feature."
+   }
+  ],
+  "status": {
+   "have": "Every kind of record has an agreed period, and every tool keeps and deletes to match. When legal counsel orders a hold, deletion stops the same day, or the records are exported.",
+   "partial": "Only some records or tools have a period that is agreed and applied, or only half of it works: records are deleted on time but nobody could stop that for a hold, or the reverse.",
+   "missing": "No periods are agreed and no hold steps exist, so each tool keeps or deletes records by its own defaults."
+  },
+  "proof": [
+   {
+    "look_at": "A practice hold",
+    "how": "In a test space, set a short period on two made-up records and place a hold on one. Later, the held one is still there and the other is gone.",
+    "when": "Every 3 months, a different tool each time"
+   },
+   {
+    "look_at": "Settings against map",
+    "how": "Open the retention settings of five tools and compare each with the map. Include one that changed this year.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "The oldest record",
+    "how": "For each kind of record, look up the date of the oldest one, not what it says. Anything past its period is under a hold.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "The held test message survived and the other was deleted on time. Four of five tools matched the map, and the fifth was corrected that day.",
+  "small_team": "The map can be one page, but name someone outside the team, usually legal counsel, who can order a hold."
+ },
+ "see_also": [
+  {
+   "framework": "AWS Well-Architected DevOps Guidance",
+   "item": "Data lifecycle management",
+   "url": "https://docs.aws.amazon.com/wellarchitected/latest/devops-guidance/the-devops-sagas.html",
+   "match": "covered"
+  }
+ ]
+}

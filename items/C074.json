@@ -1,0 +1,471 @@
+{
+ "id": "C074",
+ "number": "5.9",
+ "previous_numbers": [],
+ "area": "Cloud platform",
+ "name": "Cost limits, alerts and savings",
+ "what": "Budgets and alerts so a mistake can't run up a bill, and a regular habit of bringing the steady bill down",
+ "needed_by": "Before first launch",
+ "owner_role": "Platform and operations lead",
+ "notes": "",
+ "risk": {
+  "level": "Medium",
+  "text": "A runaway AI job or misconfigured resource runs up a large cloud bill before anyone notices, or the team pays every month for things nobody uses."
+ },
+ "card": {
+  "story": "As a product lead, I want spend alerts on every cloud account and a regular look for waste so that there are no surprise bills and we do not pay for things nobody uses.",
+  "description": "Budgets set an expected monthly spend, and alerts tell the team as spending approaches or passes it. That catches a sudden jump. A steady bill needs a second habit: delete what nobody uses, shrink what is too big, and take a discount for usage you are sure of.",
+  "common": [
+   "Budgets with alerts at 50, 80 and 100 percent, plus alerts for unusual jumps",
+   "Spend limits that pause or cap usage on platform services",
+   "A monthly look for unused resources",
+   "Sizing advice from the cloud, for example AWS Compute Optimizer or Azure Advisor",
+   "One-year or three-year commitments for steady usage"
+  ],
+  "open_source": [
+   "Infracost command-line tool (Apache 2.0, cost estimates in pull requests; needs a login and downloads extra plugins)"
+  ],
+  "decision": "Choose how tight spending limits are, what happens when one is crossed, and how often you look for savings. The usual default is a budget on every account with alerts at 50, 80 and 100 percent plus a forecast alert, sent to a team channel, and low budgets on development accounts. Most budgets only alert, so a runaway agent also needs a quota or a cap. After launch, delete unused resources monthly, resize quarterly, and consider commitments yearly. The tradeoff: a hard stop can take a live service down, and a commitment is cheaper only if you keep using it."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "5.9",
+  "name": "Cost limits, alerts and savings",
+  "what": {
+   "answer": "Every cloud [[subscription|account]] and environment has a monthly [[budget|budget]] with alerts at set thresholds, plus [[anomaly-alert|anomaly alerts]] for sudden jumps, so the team hears about runaway spending in days. A regular savings review then brings the steady bill down.",
+   "category": "It is a practice using the cloud provider's [[cost-management|cost tools]], such as AWS Budgets, Google Cloud budgets or Azure Cost Management, often with a [[action-group|notification route]] to email or chat, and sometimes with tools like Infracost that estimate the cost of a change before it is merged. It relies on good tags (5.12) to say which service is spending. What each service costs to run is 1.13, and token budgets for AI tools are 11.11.",
+   "analogy": "It is like the low-balance text a bank sends when a checking account drops below a set amount: it does not stop you spending, but it tells you in time to act.",
+   "analogy_breaks": "A bank balance updates almost at once, but cloud cost data arrives hours late, and on some accounts up to three days late, so alerts trail the spending."
+  },
+  "context": {
+   "center": "Cloud cost control",
+   "boxes": [
+    {
+     "label": "Cloud resources",
+     "relation": "generate costs",
+     "side": "left"
+    },
+    {
+     "label": "Resource tags",
+     "relation": "say who spends",
+     "side": "left"
+    },
+    {
+     "label": "Budgets and alerts",
+     "relation": "catch sudden jumps",
+     "side": "right"
+    },
+    {
+     "label": "Savings review",
+     "relation": "trims the steady bill",
+     "side": "right"
+    },
+    {
+     "label": "Finance and budget",
+     "relation": "reads monthly reports",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, a forgotten test database, a misconfigured scale setting or a looping agent can run up a large bill for weeks before anyone notices.",
+   "paragraphs": [
+    "Cloud costs grow quietly. A developer creates a large database for a load test and forgets it. An AI agent left running overnight calls a paid service in a loop. Neither breaks anything, so nobody notices until the invoice arrives a month later.",
+    "Budgets turn the bill into early warnings. The team sets an expected monthly amount for each [[subscription|account]] or environment and alerts at several points, such as 50, 80 and 100 percent, plus a forecast alert that fires when spending is on track to go over. [[anomaly-alert|Anomaly alerts]] catch a sudden spike that is still under budget because the month has just begun. Alerts say nothing about waste that is the same every month: disks left behind by deleted servers or a server three times too big."
+   ],
+   "gains": [
+    "Runaway spending is found in a day or two, not a month",
+    "The team stops paying for things nobody uses",
+    "Finance gets predictable numbers to plan with"
+   ],
+   "costs": [
+    "Budgets mostly alert; on their own they do not stop spending",
+    "Thresholds need tuning, or the team learns to ignore them",
+    "A savings review takes a few hours, and resizing can mean a restart"
+   ],
+   "before": "A load-test database runs at full size for five weeks and shows up as a surprise on the quarterly report.",
+   "after": "The forecast alert fires on day three, and the developer shrinks the database that morning."
+  },
+  "who": {
+   "answer": "The platform lead sets budgets, the product lead owns each service's number, developers act on alerts, and finance reads the reports.",
+   "personas": [
+    {
+     "role": "Platform and operations lead",
+     "icon": "gear",
+     "interaction": "creates budgets and leads the savings review",
+     "cares": "That every account has a budget, an owner and no dead weight.",
+     "frequency": "Per new account"
+    },
+    {
+     "role": "Product lead",
+     "icon": "money",
+     "interaction": "owns the expected monthly cost per service",
+     "cares": "No surprise bills and an honest running cost (1.13).",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "investigates and fixes when an alert fires",
+     "cares": "That alerts point to the resource causing it.",
+     "frequency": "When alerted"
+    },
+    {
+     "role": "Finance and budget",
+     "icon": "chart",
+     "interaction": "reads the monthly cost and approves commitments",
+     "cares": "That cloud spend matches the budget line.",
+     "frequency": "Monthly"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The cost tools compare each day's costs with the [[budget|budget]] and its forecast, and send an alert through a [[action-group|notification route]] when a threshold is crossed. On a set rhythm, the team also looks for savings.",
+   "zones": [
+    "Setup",
+    "Cloud cost tools",
+    "Team"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "money",
+     "title": "Set the budget",
+     "detail": "larkway-biz-dev: 300 dollars/month"
+    },
+    {
+     "zone": 0,
+     "icon": "flag",
+     "title": "Pick thresholds",
+     "detail": "50%, 80%, 100%, forecast 110%",
+     "arrow": "then"
+    },
+    {
+     "zone": 0,
+     "icon": "chat",
+     "title": "Route the alerts",
+     "detail": "Notify the team channel",
+     "arrow": "then"
+    },
+    {
+     "zone": 1,
+     "icon": "alert",
+     "title": "Threshold crossed",
+     "detail": "Forecast 140 percent of budget",
+     "arrow": "every day"
+    },
+    {
+     "zone": 2,
+     "icon": "search",
+     "title": "Find and fix",
+     "detail": "Cost report grouped by tag",
+     "arrow": "alert sent",
+     "person": "Developer checks"
+    },
+    {
+     "zone": 2,
+     "icon": "list",
+     "title": "Delete unused",
+     "detail": "Old disks, idle test copies",
+     "arrow": "monthly"
+    },
+    {
+     "zone": 2,
+     "icon": "gear",
+     "title": "Resize",
+     "detail": "Match size to real use",
+     "arrow": "quarterly"
+    },
+    {
+     "zone": 2,
+     "icon": "money",
+     "title": "Commit",
+     "detail": "One or three years, base only",
+     "arrow": "yearly",
+     "person": "Finance approves"
+    }
+   ],
+   "walk": [
+    "The platform lead sets a monthly [[budget|budget]] on each [[subscription|account]], ideally written in [[iac|infrastructure as code]] so every new one gets one.",
+    "Alerts are set at 50 percent for information, 80 percent for a check and 100 percent as an incident, plus a forecast alert at 110 percent. A new account has no history to forecast from: AWS, for example, needs about five weeks of usage first.",
+    "Alerts go to a [[action-group|notification route]], which can email, post to the team channel or start an automated job.",
+    "Cost data arrives hours after use, on some accounts days. When spending, or the forecast, crosses a threshold, an alert fires.",
+    "The developer groups the cost report by tag or resource, finds what changed, fixes it, and notes the reason in the budget description.",
+    "Once a month, someone lists what nobody uses, such as disks left behind, idle test databases and old backups, checks with the owner, and deletes it.",
+    "Once a quarter, the team compares the size of servers and databases with what they really use. The clouds suggest changes. Leave room for busy days (6.15).",
+    "Once a year, or when usage has been steady for some months, the platform lead and finance consider a [[commitment|commitment]]: a lower price for promising to spend a set amount for one or three years. Cover only the part you are sure of, and trim first."
+   ],
+   "edge_cases": [
+    "Will a budget shut things off? Not by default. Some can: Google Cloud's spend cap budgets pause certain services, such as Cloud Run and the Gemini API, and AWS budget actions can block new resources or stop chosen servers.",
+    "What if one alert fires every month for a known reason? Change the budget or the threshold, so the team does not learn to ignore the channel.",
+    "What if spending triples on day two but is still under budget? An [[anomaly-alert|anomaly alert]] catches unusual daily changes, with a lag of a day or so.",
+    "What if the team is three people with a small bill? One person spends half an hour a month on the cost report. Skip commitments until the saving is worth the promise: some, such as Azure savings plans, cannot be canceled."
+   ]
+  },
+  "when": {
+   "answer": "Budgets fit every cloud account from the day it is created, before launch. The savings rhythm starts once the service is live and there is real usage to look at.",
+   "fit": [
+    "Every cloud account and environment",
+    "Services with autoscaling or pay-per-use AI calls",
+    "A live service whose bill is steady and has never been questioned"
+   ],
+   "nofit": [
+    "Rented software billed by seat, which is tracked through procurement",
+    "The cost of each AI request, which is 12.11"
+   ],
+   "alternative": "For rented software and seat-based tools, teams track spend through the tool register (9.11) and renewals, and remove seats nobody uses."
+  },
+  "example": {
+   "answer": "A forecast alert caught an oversized test database at Larkway on day three, and a savings review later cut the steady bill.",
+   "story": [
+    "A developer runs a load test for Larkway's business booking page before a large customer launches, and scales the test database up to a large size. The test finishes on the 1st, but the database stays at full size.",
+    "On the 3rd, the forecast alert for the dev [[subscription|account]] fires: spending is on track for 140 percent of its 300 dollar [[budget|budget]].",
+    "The developer groups costs by resource, sees the database, and scales it back down within ten minutes.",
+    "At month end, the dev line is slightly over plan rather than 40 percent over. In June, the platform lead runs the first savings review and finds the quieter kind of waste: six disks attached to nothing, and a reporting database that never uses more than a fifth of its power. The disks go, the database is halved, and the monthly bill drops by 12 percent. A one-year commitment waits until there are six months of steady usage to base it on.",
+    "Without the alert, the database would have run at full size all month. Without the review, the disks would still be on the bill."
+   ],
+   "timeline": [
+    {
+     "when": "1st",
+     "what": "Load test ends, database left large"
+    },
+    {
+     "when": "3rd 8am",
+     "what": "Forecast alert: 140 percent"
+    },
+    {
+     "when": "3rd 8:15am",
+     "what": "Database scaled down"
+    },
+    {
+     "when": "31st",
+     "what": "Month closes slightly over plan"
+    },
+    {
+     "when": "June",
+     "what": "First savings review: bill down 12%"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "subscription",
+    "term": "Cloud account",
+    "def": "The top-level container for resources and billing on a cloud platform. Each has its own bill, which makes it a natural place for a budget. AWS calls it an account, Azure a subscription and Google Cloud a project or billing account."
+   },
+   {
+    "slug": "budget",
+    "term": "Budget",
+    "def": "In a cloud provider's cost tools, an expected spend for a month, quarter or year, with alert thresholds. By default it notifies but does not stop spending, though some clouds also offer a cap that pauses certain services."
+   },
+   {
+    "slug": "anomaly-alert",
+    "term": "Anomaly alert",
+    "def": "An alert that fires when daily spending changes unusually compared with its normal pattern. AWS, Google Cloud and Azure all offer one."
+   },
+   {
+    "slug": "cost-management",
+    "term": "Cloud cost tools",
+    "def": "The provider's built-in tools for viewing, forecasting and alerting on spending, such as AWS Budgets and Cost Explorer, Google Cloud Billing reports and budgets, or Azure Cost Management."
+   },
+   {
+    "slug": "action-group",
+    "term": "Notification route",
+    "def": "A list of who or what to tell when an alert fires, such as email addresses, a chat webhook or an automation job. AWS uses SNS topics, Google Cloud uses Pub/Sub or email, and Azure uses action groups."
+   },
+   {
+    "slug": "iac",
+    "term": "Infrastructure as code",
+    "def": "Describing cloud resources, including budgets, in text files kept in Git, so they are created the same way every time. See 5.11."
+   },
+   {
+    "slug": "commitment",
+    "term": "Commitment",
+    "def": "A promise to a cloud provider to use or spend a set amount for a fixed term, usually one or three years, in return for a lower price. Examples are AWS Savings Plans, Google Cloud committed use discounts and Azure savings plans."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Create, edit, or delete budgets and budget alerts (Google Cloud Documentation)",
+    "url": "https://docs.cloud.google.com/billing/docs/how-to/budgets"
+   },
+   {
+    "title": "Managing your costs with AWS Budgets (AWS Cost Management)",
+    "url": "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html"
+   },
+   {
+    "title": "Tutorial: Create and manage budgets (Microsoft Learn)",
+    "url": "https://learn.microsoft.com/azure/cost-management-billing/costs/tutorial-acm-create-budgets"
+   },
+   {
+    "title": "Usage Optimization (FinOps Foundation)",
+    "url": "https://www.finops.org/framework/capabilities/usage-optimization/"
+   },
+   {
+    "title": "What are Savings Plans? (AWS)",
+    "url": "https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html"
+   },
+   {
+    "title": "Committed use discounts (Google Cloud)",
+    "url": "https://docs.cloud.google.com/docs/cuds"
+   },
+   {
+    "title": "What are savings plans? (Microsoft Learn)",
+    "url": "https://learn.microsoft.com/en-us/azure/cost-management-billing/savings-plan/savings-plan-compute-overview"
+   }
+  ],
+  "source_note": "Drawn from Google Cloud, AWS and Microsoft documentation on budgets and alerts, read 23 December 2026, and the FinOps Foundation and the same three clouds on savings and commitments, read 25 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Renamed from \"Cost limits and alerts\" to \"Cost limits, alerts and savings\""
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Widened to bringing a steady bill down, with a monthly, quarterly and yearly rhythm"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Reviewed: independent review of this round's changes applied"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Platform and operations lead",
+  "last_reviewed": "2026-12-25",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "plat",
+  "works_with": [
+   "fin",
+   "pl",
+   "dev"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Alerts that go to a person who left",
+   "No budget per account",
+   "Relying on an alert to stop a runaway AI job, when it can arrive a day or more late",
+   "Buying a commitment before deleting what nobody uses"
+  ],
+  "key_questions": [
+   "Who sees a spending alert, and what do they do?",
+   "What is our monthly budget per account?",
+   "What did we delete, shrink or commit to in the last quarter?"
+  ],
+  "signs": [
+   "Each account has a budget and alert",
+   "Cost spikes are investigated within days",
+   "Unused resources are cleared every month"
+  ],
+  "measure": "Days to notice an unexpected cost rise",
+  "depends_on": [
+   "C066",
+   "C077"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Setting",
+    "text": "A monthly budget on every account, lower on development ones, with alerts at 50, 80 and 100 percent, on the forecast and on unusual jumps."
+   },
+   {
+    "kind": "People",
+    "text": "Alerts go to a team channel, and someone is named to look into each one."
+   },
+   {
+    "kind": "Setting",
+    "text": "A quota or cap on work that can run away, such as AI jobs, because most budgets only send an alert."
+   },
+   {
+    "kind": "Written rule",
+    "text": "What happens at each alert, and what may be stopped automatically, since a hard stop can take a live service down."
+   },
+   {
+    "kind": "Routine",
+    "text": "After launch, unused resources are deleted monthly and sizes checked quarterly. Long commitments are considered yearly, after trimming."
+   }
+  ],
+  "status": {
+   "have": "Every account has a budget with alerts that reach the team, work that can run away has a cap, and jumps are looked into within days. Once live, unused resources go monthly and sizes are checked quarterly.",
+   "partial": "Some of this is in place, but an account has no budget, alerts go to nobody who acts, work that can run away has no cap, jumps go unexplained for weeks, or a live service's savings checks are missing or too rare.",
+   "missing": "There are no budgets and no savings review. The team finds out what it spent when the bill arrives."
+  },
+  "proof": [
+   {
+    "look_at": "A test alert",
+    "how": "On a development account, set the budget just below what is already spent. Note how long the alert takes to reach the channel and who responds, then put the budget back.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "The last jump",
+    "how": "Compare the day spending rose with the day someone noticed. The gap is days, not weeks. With no jump, use the test alert.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "What was cut",
+    "how": "List what was deleted or made smaller in the past six months, and check that the bill shows it.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "The test alert took nine hours and was answered the same day. A jump in April was noticed after two days. Six clean-ups removed 11 unused resources and cut the monthly bill by 8 percent.",
+  "small_team": "One person spends half an hour a month on the cost report. Skip long commitments until the saving is worth the promise."
+ },
+ "see_also": [
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "Feedback & Optimization",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "covered"
+  }
+ ]
+}

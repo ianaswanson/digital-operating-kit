@@ -1,0 +1,382 @@
+{
+ "id": "C199",
+ "number": "14.10",
+ "previous_numbers": [],
+ "area": "Data engineering and platform",
+ "name": "Lineage",
+ "what": "A traceable path from each report and table back to its sources and transformations",
+ "needed_by": "First 90 days",
+ "owner_role": "Data engineer",
+ "notes": "Added 22 Dec 2026. Applies when the team runs its own data platform or lake.",
+ "risk": {
+  "level": "Medium",
+  "text": "Nobody can say what breaks if a source changes, or where a published number came from."
+ },
+ "card": {
+  "story": "As a data engineer, I want to see where every table and report gets its data so that I know what breaks before I change a source.",
+  "description": "A map from each report and table back through its transformations to the original sources, ideally down to columns, collected automatically from the tools.",
+  "common": [
+   "Lineage graph in the transformation tool, such as dbt or Dagster",
+   "Platform lineage, such as Databricks Unity Catalog or Snowflake"
+  ],
+  "open_source": [
+   "OpenLineage (Apache 2.0): lineage event standard",
+   "Marquez (Apache 2.0): lineage server",
+   "DataHub (Apache 2.0)"
+  ],
+  "decision": "Choose how far lineage should reach: within one tool, across every platform, or down to single columns. The usual default is the lineage your platform and transformation tool record automatically, shown in the catalog, with an open standard such as OpenLineage to join tools when data crosses several. Maps drawn by hand go stale. The tradeoff: automatic lineage takes little effort but misses spreadsheets and one-off scripts, so check the query log before removing a table."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "14.10",
+  "name": "Lineage",
+  "what": {
+   "answer": "Lineage is a traceable map from each report and table back through the transformations to the original sources, collected automatically from the tools.",
+   "category": "It is a governance capability built into most data platforms, orchestrators and catalogs. It supports [[impact-analysis|impact analysis]] before changes and explanation of numbers after them.",
+   "analogy": "It is like the chain of custody on evidence: you can trace every hand it passed through from collection to the courtroom.",
+   "analogy_breaks": "Chain of custody is written by people, but good lineage is captured automatically, so it doesn't depend on anyone remembering to update it."
+  },
+  "context": {
+   "center": "Lineage",
+   "boxes": [
+    {
+     "label": "Source systems",
+     "relation": "where it starts",
+     "side": "left"
+    },
+    {
+     "label": "Pipelines and models",
+     "relation": "each step recorded",
+     "side": "left"
+    },
+    {
+     "label": "Reports",
+     "relation": "where it ends",
+     "side": "right"
+    },
+    {
+     "label": "Data catalog",
+     "relation": "shows the map",
+     "side": "right"
+    },
+    {
+     "label": "Engineers",
+     "relation": "check before changes",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without lineage, nobody can say what breaks if a source changes, or where a published number came from.",
+   "paragraphs": [
+    "Two questions come up constantly on a data platform: 'If I change this table, what breaks?' and 'Why isn't this report up to date?' Without lineage, answering either means asking around or reading code across several tools.",
+    "Lineage answers both from one view. Before a change, [[impact-analysis|impact analysis]] lists every downstream table and report, and their owners, so they can be warned. After a problem, lineage shows which upstream step failed. It also lets an analyst explain a number to a manager by pointing to its exact sources. Many tools show lineage on their own, such as dbt, Dagster, Databricks Unity Catalog or DataHub; the open standard [[openlineage|OpenLineage]] joins the pieces across tools."
+   ],
+   "gains": [
+    "Changes can be planned with their full impact known",
+    "Problems are traced to their source faster",
+    "Numbers can be explained to non-technical users",
+    "Owners of affected reports can be notified"
+   ],
+   "costs": [
+    "Steps done outside the platform don't show up",
+    "Dashboards appear only if the catalog connects to the BI tool or someone lists them by hand",
+    "Good naming is needed for the map to be readable"
+   ],
+   "before": "An engineer renames a column and finds out a week later which reports broke.",
+   "after": "Impact analysis lists the four affected reports and their owners before the change."
+  },
+  "who": {
+   "answer": "Engineers use it before changes and during incidents, analysts use it to explain numbers, and privacy staff use it to answer audit questions.",
+   "personas": [
+    {
+     "role": "Data engineer",
+     "icon": "pipeline",
+     "interaction": "checks impact before changing a table",
+     "cares": "Seeing every downstream dependant.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Data lead",
+     "icon": "chart",
+     "interaction": "traces a number back to its source",
+     "cares": "Explaining numbers with confidence.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Records and privacy",
+     "icon": "shield",
+     "interaction": "uses it to see where personal data flows",
+     "cares": "Knowing every copy of riders' and drivers' personal data.",
+     "frequency": "Quarterly"
+    },
+    {
+     "role": "Finance and budget",
+     "icon": "person",
+     "interaction": "gets notified of upstream changes",
+     "cares": "Not being surprised by a broken export at month end.",
+     "frequency": "Rarely"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Each tool records the inputs and outputs of every step as pipelines run, a catalog builds a graph from them, and anyone can see upstream and downstream paths for any table or report.",
+   "zones": [
+    "Capture",
+    "Graph",
+    "Use"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "pipeline",
+     "title": "Pipelines run",
+     "detail": "Loads, models, refreshes"
+    },
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "Record edges",
+     "detail": "Inputs and outputs per step",
+     "arrow": "emit"
+    },
+    {
+     "zone": 1,
+     "icon": "database",
+     "title": "Build the graph",
+     "detail": "Catalog lineage view",
+     "arrow": "collect"
+    },
+    {
+     "zone": 2,
+     "icon": "search",
+     "title": "Trace upstream",
+     "detail": "Where did this come from?",
+     "arrow": "explain"
+    },
+    {
+     "zone": 2,
+     "icon": "alert",
+     "title": "Impact downstream",
+     "detail": "What breaks if I change it?",
+     "arrow": "plan"
+    },
+    {
+     "zone": 2,
+     "icon": "mail",
+     "title": "Notify owners",
+     "detail": "Owners of affected items",
+     "arrow": "warn"
+    }
+   ],
+   "walk": [
+    "Pipelines, transformations and report refreshes run as normal.",
+    "Each step records what it read and what it wrote. Tools that support [[openlineage|OpenLineage]], such as Airflow, Spark and dbt, send these records as standard events.",
+    "A catalog builds a graph from those records and shows it as a lineage view for each table or report.",
+    "To explain a number, you trace upstream from the report to its sources.",
+    "Before a change, [[impact-analysis|impact analysis]] lists every downstream item, including those owned by other teams.",
+    "The engineer notifies the owners of affected items before making the change."
+   ],
+   "edge_cases": [
+    "What if logic happens in a spreadsheet or a one-off script? It won't appear, which is a reason to move it into the platform. Before removing a table, check the query log as well as the lineage.",
+    "What if lineage crosses platforms? Use a standard such as [[openlineage|OpenLineage]] to join the pieces.",
+    "What if names are unclear? Agree naming conventions; lineage is only as readable as its labels."
+   ]
+  },
+  "when": {
+   "answer": "Use the platform's automatic lineage from the start, and lean on it before any change to a shared table.",
+   "fit": [
+    "Changing or retiring shared tables",
+    "Explaining published numbers",
+    "Tracing personal data for privacy reviews",
+    "Troubleshooting late or wrong reports"
+   ],
+   "nofit": [
+    "One-off exploration with no downstream users",
+    "A single report that reads one source directly"
+   ],
+   "alternative": "For a single report on a single source, the report's own data source settings are enough."
+  },
+  "example": {
+   "answer": "Impact analysis let the team retire an old cities table without breaking a single report.",
+   "story": [
+    "A Larkway data engineer wanted to replace an old, hand-kept cities table with the new reference table of cities and airports (14.18). Nobody was sure what still used it.",
+    "Impact analysis listed six downstream items: two curated tables, three dashboards and one export finance uses for business customers' invoices.",
+    "He messaged the owners through the catalog, updated the two tables and three dashboards to use the new reference table, and asked finance to switch their export.",
+    "Two weeks later the impact list was empty. Because lineage misses hand-written queries and scripts, he also searched three months of the platform's query log and found nobody else reading the table. Only then did he remove it, keeping a copy he could restore.",
+    "Without lineage, the invoice export would have failed at month end with no clear cause, and invoices to business customers would have gone out late."
+   ],
+   "timeline": [
+    {
+     "when": "Week 1",
+     "what": "Plan to retire old table"
+    },
+    {
+     "when": "Week 1",
+     "what": "Impact analysis lists 6 items"
+    },
+    {
+     "when": "Week 2",
+     "what": "Owners notified, reports updated"
+    },
+    {
+     "when": "Week 3",
+     "what": "Impact list empty"
+    },
+    {
+     "when": "Week 3",
+     "what": "Old table removed safely"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "impact-analysis",
+    "term": "Impact analysis",
+    "def": "A list of every downstream table, report and owner that depends on an item, shown before you change it."
+   },
+   {
+    "slug": "openlineage",
+    "term": "OpenLineage",
+    "def": "An open standard for recording lineage as events, each describing a job run and the datasets it read and wrote. Marquez is its reference implementation."
+   }
+  ],
+  "sources": [
+   {
+    "title": "OpenLineage documentation",
+    "url": "https://openlineage.io/docs/"
+   },
+   {
+    "title": "Overview (Dagster Docs)",
+    "url": "https://dagster.io/docs"
+   }
+  ],
+  "source_note": "Drawn from the OpenLineage documentation and the Dagster docs overview, read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-22",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Data lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "de",
+  "works_with": [
+   "dl"
+  ]
+ },
+ "fit": {
+  "applies_if": {
+   "any": [
+    "own_data_platform"
+   ]
+  },
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Nobody can say where a number comes from",
+   "Lineage drawn once by hand",
+   "Changing a source without knowing what breaks"
+  ],
+  "key_questions": [
+   "If this source changed, which reports would change?",
+   "Where does this dashboard number come from?"
+  ],
+  "signs": [
+   "Lineage is captured automatically",
+   "Impact of changes is checked before release"
+  ],
+  "measure": "Datasets without lineage",
+  "depends_on": [
+   "C193"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Setting",
+    "text": "The platform and the transformation tool record what each step reads and writes, every time it runs."
+   },
+   {
+    "kind": "Tool",
+    "text": "A catalog view that shows the path from any shared report or table back to its sources, and forward to everything that uses it. An open standard joins the tools when data crosses several."
+   },
+   {
+    "kind": "People",
+    "text": "A named owner on every shared table, report and export, so someone can be told."
+   },
+   {
+    "kind": "Routine",
+    "text": "Before a shared table changes, the engineer lists everything that depends on it and tells the owners. Before one is removed, the query log is checked too."
+   }
+  ],
+  "status": {
+   "have": "Lineage is recorded automatically for every shared table and report, across the tools the data passes through. Before a shared table changes, dependent items are listed and their owners told. The query log is checked before one is removed.",
+   "partial": "Some lineage exists, but it was drawn by hand, stops at the edge of one tool, leaves out shared tables or reports, or is not used before changes and removals.",
+   "missing": "There is no lineage. Finding where a number came from, or what a change will break, means asking around."
+  },
+  "proof": [
+   {
+    "look_at": "One number, both ways",
+    "how": "Pick a number in a shared report and follow the lineage back to its source. Then start at the source and check that the report appears.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Lineage against queries",
+    "how": "For one shared table, compare what the lineage lists with the reports, scripts and tools that read it in the query log. Anything missing is a script or spreadsheet to bring in.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "The last three changes",
+    "how": "Each change to a shared table shows its list of dependent items and the date their owners were told.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "Monthly revenue traced back to billing and forward again. The query log showed one script that the lineage had missed. Owners were told before all three recent changes."
+ },
+ "see_also": []
+}

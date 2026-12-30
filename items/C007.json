@@ -1,0 +1,422 @@
+{
+ "id": "C007",
+ "number": "1.7",
+ "previous_numbers": [],
+ "area": "Product",
+ "name": "Roadmap",
+ "what": "What the team is working on now, next and later, visible to sponsors",
+ "needed_by": "First 90 days",
+ "owner_role": "Product lead",
+ "notes": "",
+ "risk": {
+  "level": "Low",
+  "text": "Sponsors cannot see what is coming, so they are surprised, lose confidence, and push work in through side channels."
+ },
+ "card": {
+  "story": "As a product lead, I want a visible now, next and later roadmap so that sponsors see what we are doing without asking for a status meeting.",
+  "description": "A simple view of current work, what is queued next and ideas for later, without fixed dates on the far items. It is updated as priorities change and shared where sponsors can always see it.",
+  "common": [
+   "Now, Next, Later roadmap",
+   "Roadmap view in the work tracker, such as GitHub Projects, Jira or Linear",
+   "Dedicated roadmap tools, such as ProdPad, Productboard or Aha!"
+  ],
+  "open_source": [
+   "OpenProject (GPL 3.0) project and roadmap tool",
+   "Plane Community Edition (AGPL 3.0) issues and roadmaps"
+  ],
+  "decision": "Choose between a roadmap without far-off dates and a dated timeline. The usual default is Now, Next and Later columns, kept as a view in the team's tracker and linked to the same items the team works from, with dates only on Now items and fixed outside deadlines. A dated timeline fits work where a contract or grant sets the milestones. The tradeoff: leaving dates off keeps the plan honest as priorities move, but sponsors may want dates further out."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "1.7",
+  "name": "Roadmap",
+  "what": {
+   "answer": "A roadmap is a simple shared view of what the team is working on now, what comes next and what is planned for later, kept where sponsors and business owners can see it at any time.",
+   "category": "It is a communication artifact, usually a board with three columns. It sits after prioritization, which decides the order, and next to the [[backlog|backlog]], which holds the detailed work the roadmap summarizes.",
+   "analogy": "It is like a departures board at a station: it shows what is leaving now and soon, and the far entries can still change.",
+   "analogy_breaks": "A departures board shows exact times, while a now, next and later roadmap leaves dates off the later items on purpose."
+  },
+  "context": {
+   "center": "Roadmap",
+   "boxes": [
+    {
+     "label": "Prioritization",
+     "relation": "sets the order",
+     "side": "left"
+    },
+    {
+     "label": "Backlog",
+     "relation": "holds the detail",
+     "side": "left"
+    },
+    {
+     "label": "Product lead",
+     "relation": "keeps it current",
+     "side": "left"
+    },
+    {
+     "label": "Sponsors",
+     "relation": "check progress",
+     "side": "right"
+    },
+    {
+     "label": "Business owners",
+     "relation": "see where they stand",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without a visible roadmap, sponsors and business owners ask for status meetings to find out what is happening, and every change of plan feels like a broken promise.",
+   "paragraphs": [
+    "A small team serving several business areas gets asked the same question over and over: when will our thing be done? Answering one by one eats hours. Answering with dates far in the future creates promises the team cannot keep, because priorities and facts will change.",
+    "A [[now-next-later|now, next and later]] roadmap answers the question without the trap. Now shows work in progress, with detail. Next shows what follows, with less detail. Later shows bigger ideas that are not committed. Janna Bastow at ProdPad, who devised the format, argues that leaving dates off keeps discussions about problems rather than deadlines."
+   ],
+   "gains": [
+    "Anyone can check status without a meeting",
+    "Plans can change without seeming like broken promises",
+    "Sponsors see how today's work connects to bigger goals",
+    "Business owners see where their request sits"
+   ],
+   "costs": [
+    "Some leaders want dates and find the format vague at first",
+    "A roadmap nobody updates is worse than none"
+   ],
+   "before": "The product lead spends Friday answering six messages asking when each team's project starts.",
+   "after": "She sends one link, and the messages stop."
+  },
+  "who": {
+   "answer": "The product lead maintains it, the team checks it matches reality, and sponsors and business owners read it.",
+   "personas": [
+    {
+     "role": "Product lead",
+     "icon": "list",
+     "interaction": "updates it after each planning cycle",
+     "cares": "That it reflects real decisions, not wishes.",
+     "frequency": "Every two weeks"
+    },
+    {
+     "role": "Executive sponsor",
+     "icon": "flag",
+     "interaction": "reads it before steering meetings",
+     "cares": "That current work connects to agreed goals.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "checks that Now matches what is really in progress",
+     "cares": "Not being listed on work they have not started.",
+     "frequency": "Every two weeks"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "checks where their request sits",
+     "cares": "Knowing whether to plan around the new tool this year.",
+     "frequency": "A few times a year"
+    }
+   ]
+  },
+  "how": {
+   "answer": "After each planning cycle, the product lead moves cards between Now, Next and Later columns on a shared board, links each card to its detailed [[backlog|backlog]] items and to a goal, and shares one link.",
+   "zones": [
+    "Planning",
+    "Roadmap board",
+    "Readers"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "Ranked list ready",
+     "detail": "From prioritization meeting"
+    },
+    {
+     "zone": 1,
+     "icon": "flag",
+     "title": "Fill Now",
+     "detail": "2 to 3 items, in progress",
+     "arrow": "top items"
+    },
+    {
+     "zone": 1,
+     "icon": "clock",
+     "title": "Fill Next",
+     "detail": "3 to 5 items, problem stated",
+     "arrow": "following"
+    },
+    {
+     "zone": 1,
+     "icon": "search",
+     "title": "Fill Later",
+     "detail": "Ideas, no dates",
+     "arrow": "the rest"
+    },
+    {
+     "zone": 1,
+     "icon": "git",
+     "title": "Link the detail",
+     "detail": "Each card links its issues",
+     "arrow": "connect"
+    },
+    {
+     "zone": 2,
+     "icon": "globe",
+     "title": "Share one link",
+     "detail": "Read access for everyone inside",
+     "arrow": "publish"
+    },
+    {
+     "zone": 2,
+     "icon": "chat",
+     "title": "Changes noted",
+     "detail": "One line on what moved and why",
+     "arrow": "each update"
+    }
+   ],
+   "walk": [
+    "The roadmap starts from the ranked list that came out of the latest prioritization meeting.",
+    "The top two or three items go in Now. These are things the team is actively building, described in detail.",
+    "The next three to five go in Next. Each states the problem it solves, not a finished design.",
+    "Everything else worth keeping goes in Later. These are larger, vaguer problems with no dates.",
+    "Each card links to its detailed issues, so readers can drill down. On a [[project-board|project board]], one setting on each card says which column it belongs in.",
+    "The product lead shares one read-only link with sponsors and business owners.",
+    "Each update includes a short note on what moved and why, so changes are explained rather than discovered."
+   ],
+   "edge_cases": [
+    "What if a leader insists on a date? The team gives a range for Now items only, worked out from its past pace (9.23), and explains that Next and Later move with priorities.",
+    "What if customers ask to see the roadmap? Many teams share a separate version with less detail, marked as subject to change, and agree with sales that nothing in Next or Later is promised in a contract.",
+    "What if there are external deadlines, like a date in a client contract? Those can appear as fixed markers alongside the columns.",
+    "What decides what belongs on the roadmap at all? The one-page strategy above it. See Product vision and strategy (1.20)."
+   ]
+  },
+  "when": {
+   "answer": "It is useful from the moment more than a handful of people outside the team want to know what it is doing.",
+   "fit": [
+    "A team serving several business areas",
+    "Work where priorities shift every few months",
+    "Sponsors who want progress without meetings",
+    "Early stages, when trust depends on visible plans"
+   ],
+   "nofit": [
+    "Contracted projects with fixed milestone dates, which need a schedule",
+    "Daily task tracking inside the team, which belongs on the [[backlog|backlog]]",
+    "Yearly budget planning, which needs firmer dates and costs"
+   ],
+   "alternative": "Where contracts or grants fix delivery dates, teams use a dated timeline or a [[gantt|Gantt chart]] for those items alongside the roadmap."
+  },
+  "example": {
+   "answer": "At Larkway, a shared roadmap replaced weekly status messages and let the team move a project down the list without a fight.",
+   "story": [
+    "Four months into the business rides work, the team serves sales, support, finance and the business unit. The product lead gets several messages a week asking when work will start. The finance lead hears secondhand that putting customers' logos on their invoices was delayed, and is upset.",
+    "The product lead sets up a [[project-board|project board]] with three columns. Now holds the redesigned booking form and the price estimate review queue. Next holds customer logos on invoices and a company admin page. Later holds a long list of ideas. Each card links to its issues, and the board is shared with everyone at Larkway.",
+    "A month later, a large client's contract requires an accessible trip report by a fixed date, which pushes an accessibility fix into Now. The logos stay in Next but slip down. The product lead calls the finance lead first, then posts the update with one line: \"Accessibility fix moved to Now because of the client contract date; invoice logos stay in Next but start about a month later.\"",
+    "The finance lead reads the note, sees the reason and tells the two customers who asked that they will get the standard invoice for one more month. Status messages drop to almost none.",
+    "Without the board, the change would have traveled as rumor and the finance lead would have learned it at the worst moment."
+   ],
+   "timeline": [
+    {
+     "when": "Month 4",
+     "what": "Status messages pile up"
+    },
+    {
+     "when": "Month 4",
+     "what": "Board shared with everyone"
+    },
+    {
+     "when": "Month 5",
+     "what": "Contract date moves a fix to Now"
+    },
+    {
+     "when": "Month 5",
+     "what": "Owner called before update posts"
+    },
+    {
+     "when": "Month 6",
+     "what": "Status messages nearly stop"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "backlog",
+    "term": "Backlog",
+    "def": "The ordered list of detailed work a team plans to do, with the most important items at the top."
+   },
+   {
+    "slug": "now-next-later",
+    "term": "Now, next and later",
+    "def": "A roadmap format with three columns instead of a calendar. Devised by Janna Bastow of ProdPad, it commits firmly only to current work and keeps the future open."
+   },
+   {
+    "slug": "project-board",
+    "term": "Project board",
+    "def": "A planning view in a work tracker that shows items as cards in columns, such as status or priority.",
+    "example": "for example, GitHub Projects, Jira or Trello"
+   },
+   {
+    "slug": "gantt",
+    "term": "Gantt chart",
+    "def": "A chart of tasks as bars along a calendar, showing start and end dates and which tasks depend on others."
+   }
+  ],
+  "sources": [
+   {
+    "title": "How the Now-Next-Later roadmap was invented (ProdPad blog)",
+    "url": "https://www.prodpad.com/blog/invented-now-next-later-roadmap/"
+   },
+   {
+    "title": "The 2020 Scrum Guide",
+    "url": "https://scrumguides.org/scrum-guide.html"
+   }
+  ],
+  "source_note": "Drawn from ProdPad's account of the Now-Next-Later format and the 2020 Scrum Guide, read 21 December 2026; reset in a neutral example setting on 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Now builds on the new item C234 Product vision and strategy"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Points to Delivery risks, dependencies and forecasts (9.23)"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Example no longer clashes with the date invoices were automated"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Product lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Any team",
+  "travels": "Practice travels"
+ },
+ "roles": {
+  "does": "pl",
+  "works_with": [
+   "sp",
+   "dev"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": [
+   "many_teams",
+   "charges"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "A roadmap of fixed dates for every feature",
+   "A roadmap nobody outside the team can see",
+   "Never updated after it is published",
+   "A list of features with no problem or goal behind them"
+  ],
+  "key_questions": [
+   "What are we doing now, next and later, and why?",
+   "When did we last change the roadmap, and did we tell people?"
+  ],
+  "signs": [
+   "Stakeholders can find the roadmap and read it without help",
+   "It is reviewed each cycle"
+  ],
+  "measure": "Days since the roadmap was last reviewed",
+  "depends_on": [
+   "C005",
+   "C234"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Tool",
+    "text": "One shared view with Now, Next and Later columns, linked to the items the team works from. Where a contract or grant sets the milestones, a dated timeline."
+   },
+   {
+    "kind": "Setting",
+    "text": "A read-only link that sponsors and business owners can open at any time."
+   },
+   {
+    "kind": "Written rule",
+    "text": "Only Now items and fixed outside deadlines carry dates. Nothing in Next or Later is promised in a contract."
+   },
+   {
+    "kind": "Record",
+    "text": "The problem and the goal behind each item, not only a feature name."
+   },
+   {
+    "kind": "Routine",
+    "text": "After each planning cycle, the product lead moves the items and adds a short note on what changed and why."
+   }
+  ],
+  "status": {
+   "have": "Sponsors can open one roadmap that is reviewed every planning cycle. Each item shows the problem and goal behind it. Dates appear only on current work and on deadlines set from outside.",
+   "partial": "There is a roadmap, but sponsors cannot see it, it is out of date, it lists features with no goal, or it gives dates to far-off work that nobody outside has fixed.",
+   "missing": "There is no roadmap, and people find out what is coming only by asking."
+  },
+  "proof": [
+   {
+    "look_at": "A sponsor's reading",
+    "how": "Ask a sponsor to open the roadmap and say what is happening now, what is next and why. Do not help.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Roadmap against work",
+    "how": "Compare the Now column, or this month on the timeline, with what the team is really working on.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "The sponsor explained Now and Next without help. Three of the four items in Now were being worked on, and the fourth has moved back to Next."
+ },
+ "see_also": [
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "Scope Definition",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "covered"
+  }
+ ]
+}

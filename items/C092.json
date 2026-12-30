@@ -1,0 +1,424 @@
+{
+ "id": "C092",
+ "number": "6.12",
+ "previous_numbers": [],
+ "area": "Operations and SRE",
+ "name": "Status page",
+ "what": "A public place to say a service is down, what to do meanwhile, and when the next update will come",
+ "needed_by": "First 90 days",
+ "owner_role": "Product lead",
+ "notes": "",
+ "risk": {
+  "level": "Medium",
+  "text": "During an outage users get no information, flood phone lines, and lose trust in the service."
+ },
+ "card": {
+  "story": "As a user, I want a public status page that says a service is down, what I can do meanwhile and when I will hear more, so that I am not left guessing or calling.",
+  "description": "A status page is a simple public site that shows whether each service is working and posts updates during incidents. It is hosted separately so it stays up when the service is down.",
+  "common": [
+   "Atlassian Statuspage",
+   "Better Stack status pages",
+   "Instatus"
+  ],
+  "open_source": [
+   "Upptime (MIT, status page on GitHub Pages)",
+   "OpenStatus (AGPL 3.0)"
+  ],
+  "decision": "Choose where the status page runs, and who may post to it without waiting for approval. The usual default is a hosted page on a different provider from the services it reports on, at an address under your own domain, with wording templates agreed in advance so the incident's communications lead can post within minutes. The tradeoff: posting by a person is accurate but depends on someone doing it, while automatic posting is fast but can announce false alarms. A page nobody updates is worse than none."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "6.12",
+  "name": "Status page",
+  "what": {
+   "answer": "A status page is a simple public web page that shows whether each of the team's services is working, and during an outage says what is wrong and when the next update or fix is expected.",
+   "category": "It is a small hosted service, kept separate from the services it reports on. Common choices are [[statuspage|Atlassian Statuspage]], Better Stack, Instatus, or open source [[upptime|Upptime]] on GitHub Pages. It sits at the end of the incident process, where the [[comms-lead|comms lead]] posts updates, and next to uptime checks, which can update it automatically.",
+   "analogy": "It is like the departures board at an airport: it cannot fix a delay, but it stops a hundred people from lining up at the desk to ask.",
+   "analogy_breaks": "A departures board updates itself from flight data, while most status page messages during an incident are written by a person."
+  },
+  "context": {
+   "center": "Status page",
+   "boxes": [
+    {
+     "label": "Uptime checks",
+     "relation": "flag components",
+     "side": "left"
+    },
+    {
+     "label": "Comms lead",
+     "relation": "posts updates",
+     "side": "left"
+    },
+    {
+     "label": "Communications team",
+     "relation": "approves wording",
+     "side": "left"
+    },
+    {
+     "label": "Riders and customers",
+     "relation": "check and subscribe",
+     "side": "right"
+    },
+    {
+     "label": "Support desk",
+     "relation": "points people to it",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without a status page, customers hit an error with no explanation, flood support with messages, and nobody can tell them anything consistent.",
+   "paragraphs": [
+    "During an outage, uncertainty is the main frustration. A traveler trying to book a ride does not know whether the problem is their phone, their card or the app. They retry, write to support, and post on social media. Support, without details, gives a vague answer. The team gets interrupted with \"any news?\" messages while trying to fix it.",
+    "A status page gives one place for the truth. It says which service is affected, what people can do in the meantime, and when the next update will come. Because it runs on separate hosting, it stays up when the service is down. People can also [[subscribe|subscribe]] for email updates instead of checking repeatedly."
+   ],
+   "gains": [
+    "Fewer support messages during an outage",
+    "One consistent message for customers, staff and support",
+    "A public history that shows the team is open about problems",
+    "Planned maintenance can be announced in advance"
+   ],
+   "costs": [
+    "Someone must post updates during every public incident, on time",
+    "Paid plans cost a monthly fee; free plans limit subscribers",
+    "Public wording may need sign-off from the communications team"
+   ],
+   "before": "Support gets two hundred messages in an hour about failed ride quotes and can only say \"we're looking into it.\"",
+   "after": "Support points people to the status page, which says new quotes are failing, booked rides are not affected, and the next update is at 5:30pm."
+  },
+  "who": {
+   "answer": "The product lead owns it, the [[comms-lead|comms lead]] posts during incidents, the communications team shapes the wording, and customers and staff read it.",
+   "personas": [
+    {
+     "role": "Product lead",
+     "icon": "flag",
+     "interaction": "configures [[component|components]] and templates",
+     "cares": "That updates are clear, honest and on time.",
+     "frequency": "During each public incident"
+    },
+    {
+     "role": "Communications and web",
+     "icon": "chat",
+     "interaction": "agrees templates and tone",
+     "cares": "That public wording matches the company's other channels.",
+     "frequency": "When templates change"
+    },
+    {
+     "role": "Support lead",
+     "icon": "phone",
+     "interaction": "points customers to it when they write in",
+     "cares": "Having an accurate answer to send.",
+     "frequency": "During outages"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "person",
+     "interaction": "checks it or gets subscriber emails",
+     "cares": "Knowing whether to wait, retry or book another way.",
+     "frequency": "Rarely"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The page lists each public service as a [[component|component]] with a state, and during an incident someone posts timed updates that change the state and notify subscribers.",
+   "zones": [
+    "Set up",
+    "During incident",
+    "After"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "List components",
+     "detail": "Ride booking, Business, Payments"
+    },
+    {
+     "zone": 0,
+     "icon": "globe",
+     "title": "Host separately",
+     "detail": "status.example.com, own provider",
+     "arrow": "publish"
+    },
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Write templates",
+     "detail": "From Investigating to Resolved",
+     "arrow": "prepare"
+    },
+    {
+     "zone": 1,
+     "icon": "alert",
+     "title": "Post first update",
+     "detail": "Within 15 minutes of an outage",
+     "arrow": "incident",
+     "person": "Comms lead posts"
+    },
+    {
+     "zone": 1,
+     "icon": "mail",
+     "title": "Notify subscribers",
+     "detail": "Email to people who opted in",
+     "arrow": "sends"
+    },
+    {
+     "zone": 1,
+     "icon": "clock",
+     "title": "Update on a timer",
+     "detail": "Next update by 5:30pm",
+     "arrow": "every 30 min"
+    },
+    {
+     "zone": 2,
+     "icon": "check",
+     "title": "Mark resolved",
+     "detail": "Short plain summary",
+     "arrow": "fixed"
+    }
+   ],
+   "walk": [
+    "The product lead lists each public service as a [[component|component]] customers would recognize, such as Ride booking or Business bookings, rather than internal names.",
+    "The page is hosted with a different provider and on a separate address from the services it reports on, so it stays up when they go down.",
+    "With the communications team, the product lead writes short templates for each stage: investigating, identified, monitoring, resolved.",
+    "When a public incident is declared, the [[comms-lead|comms lead]] posts a first update quickly, even if it only says the team is investigating.",
+    "People who chose to [[subscribe|subscribe]] get an email for each update.",
+    "Each update says when the next one will come, and the [[comms-lead|comms lead]] keeps that promise even when there is no news.",
+    "When it is fixed, the incident is marked resolved with a plain-language summary. Planned maintenance is posted days in advance the same way."
+   ],
+   "edge_cases": [
+    "What if an uptime check marks a [[component|component]] down by mistake? Many tools let a person confirm before the public sees it. Automatic posting is best kept for clear, total outages.",
+    "What if the problem is with a vendor? Say so plainly, link to the vendor's own status page, and tell customers what they can do meanwhile.",
+    "What if nobody posts during an outage? A page that says \"all systems operational\" while the app is down does more harm than having no page, so posting duty is part of the incident roles."
+   ]
+  },
+  "when": {
+   "answer": "It is worth setting up within the first 90 days for any team whose services are used by people outside the organization.",
+   "fit": [
+    "Public services customers pay through or depend on",
+    "Services with planned maintenance windows",
+    "Teams whose support desk gets flooded during outages",
+    "Services used by partner companies"
+   ],
+   "nofit": [
+    "Internal tools with a few dozen users, who are better reached by a chat post",
+    "Prototypes and pilots"
+   ],
+   "alternative": "For internal tools, teams post outage notices in a staff chat channel or on the intranet instead."
+  },
+  "example": {
+   "answer": "During a maps provider outage, the status page cut support messages and kept the business team informed without interrupting the developers.",
+   "story": [
+    "At 4:40pm on a Friday, Larkway's outside maps provider starts failing. Ride quotes and scheduled business bookings cannot work out distances, so new quotes pause and no new bookings can be made.",
+    "The developer on call declares a serious incident. The product lead, acting as [[comms-lead|comms lead]], posts on the status page at 4:52pm using the \"Identified\" template: quotes and new bookings are paused because of an outside provider; rides already booked are not affected; next update by 5:30pm.",
+    "The support lead starts sending the status link in replies. The head of Larkway for Business [[subscribe|subscribes]] and stops messaging the developers. Travel managers at business customers see the same page their staff do.",
+    "Updates go out at 5:30pm and 6:00pm. The provider recovers at 6:10pm and bookings work again. The product lead posts a resolved message with a two-line summary.",
+    "Without the status page, the developers would have spent part of the outage answering messages, and customers would have heard three different versions of the story."
+   ],
+   "timeline": [
+    {
+     "when": "Fri 4:40pm",
+     "what": "Maps provider starts failing"
+    },
+    {
+     "when": "Fri 4:52pm",
+     "what": "First status update posted"
+    },
+    {
+     "when": "Fri 5:30pm",
+     "what": "Second update, as promised"
+    },
+    {
+     "when": "Fri 6:10pm",
+     "what": "Provider recovers"
+    },
+    {
+     "when": "Fri 6:20pm",
+     "what": "Marked resolved with summary"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "statuspage",
+    "term": "Atlassian Statuspage",
+    "def": "A widely used hosted status page service. Its free plan allows public pages with up to 100 email subscribers and 25 components."
+   },
+   {
+    "slug": "upptime",
+    "term": "Upptime",
+    "def": "A free, open source tool that checks sites every five minutes using GitHub Actions and publishes a status page on GitHub Pages."
+   },
+   {
+    "slug": "comms-lead",
+    "term": "Comms lead",
+    "def": "The person who sends updates to the business, leaders and customers during an incident, so the people fixing it are not interrupted."
+   },
+   {
+    "slug": "component",
+    "term": "Component",
+    "def": "One item on a status page, usually a service or feature customers recognize, shown with a state such as operational, degraded or down."
+   },
+   {
+    "slug": "subscribe",
+    "term": "Subscribe",
+    "def": "To sign up for updates from a status page, usually by email, so you are told when an incident starts, changes and ends."
+   }
+  ],
+  "sources": [
+   {
+    "title": "What do I get on a Free plan? (Atlassian Statuspage support)",
+    "url": "https://support.atlassian.com/statuspage/docs/what-do-i-get-on-a-free-plan/"
+   },
+   {
+    "title": "Upptime (GitHub)",
+    "url": "https://github.com/upptime/upptime"
+   },
+   {
+    "title": "Severity levels (PagerDuty Incident Response guide)",
+    "url": "https://docs.pagerduty.com/ops-guides/incident-response-guide/severity-levels"
+   }
+  ],
+  "source_note": "Drawn from Atlassian Statuspage support docs, the Upptime project and PagerDuty's incident response guide, read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Core text made neutral"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Maps outage example worded to match C230: new quotes pause by design"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Product lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "pl",
+  "works_with": [
+   "comms"
+  ]
+ },
+ "fit": {
+  "applies_if": {
+   "any": [
+    "outside_users"
+   ]
+  },
+  "matters_more": [
+   "charges"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "Status page that says all is well during an outage",
+   "Nobody named to update it, so it lags",
+   "Users not told it exists"
+  ],
+  "key_questions": [
+   "Where do users look when something is wrong?",
+   "Who updates it during an incident?"
+  ],
+  "signs": [
+   "The status page is updated within minutes of an incident",
+   "Users find it from the help pages"
+  ],
+  "measure": "Minutes from incident start to status update",
+  "depends_on": [
+   "C087"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Tool",
+    "text": "A public page listing each service by the name users know. It runs on a different provider from those services, at an address under your own domain."
+   },
+   {
+    "kind": "People",
+    "text": "The comms lead for the incident (6.7), who may post without waiting for approval."
+   },
+   {
+    "kind": "Written rule",
+    "text": "Short templates for each stage: investigating, identified, monitoring and resolved. Each says what users can do meanwhile and when the next update will come."
+   },
+   {
+    "kind": "Setting",
+    "text": "Links to the page from the help pages, and a way to get updates by email."
+   },
+   {
+    "kind": "Routine",
+    "text": "Planned maintenance is posted days ahead."
+   }
+  ],
+  "status": {
+   "have": "The page runs apart from your services and users can find it from the help pages. A named role posts within minutes of an incident, without waiting for approval, and says what to do meanwhile and when the next update will come.",
+   "partial": "There is a page, but it shares a provider with your services, users are not told about it, nobody is named to post, posts wait for approval, or updates come late, leave out what to do, or never come.",
+   "missing": "There is no public place to look, so users call, write or guess."
+  },
+  "proof": [
+   {
+    "look_at": "A practice post",
+    "how": "On a hidden or test copy of the page, give the comms lead a made-up outage. Time the first post. It says what is wrong, what to do meanwhile and when to look again.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "The last public incident",
+    "how": "Compare its start with the first post, and each promised update with when it came. If there was none, use the practice post.",
+    "when": "After each one, or every 6 months"
+   },
+   {
+    "look_at": "Finding the page",
+    "how": "Ask someone outside the team to find the page, starting from your help pages.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "The practice post was up in five minutes. In the April outage the first post took nine minutes, and all three promised updates came on time. A colleague in sales found the page in two clicks."
+ },
+ "see_also": []
+}

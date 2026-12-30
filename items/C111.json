@@ -1,0 +1,418 @@
+{
+ "id": "C111",
+ "number": "8.3",
+ "previous_numbers": [],
+ "area": "Data",
+ "name": "Data ownership",
+ "what": "Every dataset has a named owner and steward",
+ "needed_by": "Before first launch",
+ "owner_role": "Data lead",
+ "notes": "",
+ "risk": {
+  "level": "Medium",
+  "text": "When a dataset is wrong or stale, nobody is responsible for fixing it or answering questions about it."
+ },
+ "card": {
+  "story": "As a product lead, I want every dataset to have a named owner and steward so that I know who can approve its use and who fixes it when it's wrong.",
+  "description": "The owner is accountable for a dataset and decides how it is used. The steward handles day-to-day quality and questions. Both are recorded in the catalog.",
+  "common": [
+   "DAMA DMBOK data governance roles",
+   "Owner and steward fields in the data catalog",
+   "RACI chart for data",
+   "Data governance working group"
+  ],
+  "open_source": [],
+  "decision": "Choose who is accountable for each dataset. The usual default is an owner who leads the part of the business the data describes, and a steward on or near the data team who handles quality and questions, both recorded in the catalog, or in a shared list until there is one. No dataset is published or shared without them. The tradeoff: business leaders may resist the role, so keep it to decisions about use, level and retirement, not daily work."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "8.3",
+  "name": "Data ownership",
+  "what": {
+   "answer": "Data ownership means every dataset has two named people: an owner who is accountable for it and decides how it may be used, and a [[data-steward|steward]] who looks after its quality and answers questions day to day.",
+   "category": "It is a governance practice: names written against each dataset, usually in the [[data-catalog|data catalog]]. It sits next to [[data-classification|data classification]], which the owner decides, and data quality checks, which alert the [[data-steward|steward]].",
+   "analogy": "It is like a building having both a landlord who sets the rules and budget and a caretaker who walks it daily and fixes the broken door.",
+   "analogy_breaks": "A building sits in one place, but a dataset is copied into many systems, and the owner must say which copy is the real one."
+  },
+  "context": {
+   "center": "Data ownership",
+   "boxes": [
+    {
+     "label": "Business owner",
+     "relation": "accountable for it",
+     "side": "left"
+    },
+    {
+     "label": "Data steward",
+     "relation": "keeps it healthy",
+     "side": "left"
+    },
+    {
+     "label": "Data catalog",
+     "relation": "records both names",
+     "side": "right"
+    },
+    {
+     "label": "Data users",
+     "relation": "ask for access",
+     "side": "right"
+    },
+    {
+     "label": "Quality checks",
+     "relation": "alert the steward",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, when a dataset is wrong or stale, nobody is responsible for fixing it, and nobody can say yes or no to a new use.",
+   "paragraphs": [
+    "An analyst finds that last month's airport trip counts look half as large as the month before. Who can confirm whether the data broke or demand really fell? Who decides whether a business customer may see the numbers? On many teams the honest answer is 'whoever built the pipeline, and they left'. Questions bounce around for weeks.",
+    "Naming an owner and a [[data-steward|steward]] ends that. The owner, usually someone in the part of the business that the data describes, makes the decisions: who can use it, what level it is, when it is retired. The [[data-steward|steward]], often on the data team, handles the daily care: checks, fixes and questions. Both names live in the catalog, so anyone can find them."
+   ],
+   "gains": [
+    "A known person to approve each new use of a dataset",
+    "Problems reach someone who must act on them",
+    "Decisions about access and publishing are consistent",
+    "Datasets that nobody owns are easy to spot and retire"
+   ],
+   "costs": [
+    "Business staff must accept being named as owners",
+    "Names go stale when people move and must be updated",
+    "Stewardship takes real time from data staff"
+   ],
+   "before": "A broken feed halves the airport trip counts, and nobody notices for a month.",
+   "after": "The [[data-steward|steward]] gets a quality alert in a day, and the owner decides how to explain the gap."
+  },
+  "who": {
+   "answer": "The data lead sets up the practice, business staff own their datasets, data staff act as [[data-steward|stewards]], and everyone who uses data relies on the names.",
+   "personas": [
+    {
+     "role": "Data lead",
+     "icon": "database",
+     "interaction": "builds the practice and keeps names current",
+     "cares": "That no important dataset is unowned.",
+     "frequency": "Quarterly check"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "owns a business dataset and approves uses",
+     "cares": "That the numbers are used fairly and correctly.",
+     "frequency": "A few times a quarter"
+    },
+    {
+     "role": "Data engineer",
+     "icon": "check",
+     "interaction": "acts as [[data-steward|steward]]: fixes problems and answers questions",
+     "cares": "Clear limits on what they can decide alone.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Product lead",
+     "icon": "chart",
+     "interaction": "finds the right person to ask in the catalog",
+     "cares": "Finding the right person in minutes.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Records and privacy",
+     "icon": "doc",
+     "interaction": "works with owners on retention",
+     "cares": "That each dataset with personal data has an accountable person.",
+     "frequency": "Yearly"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The team lists its datasets, agrees on an owner and [[data-steward|steward]] for each, records them in the catalog, and routes access requests and problems to those names.",
+   "zones": [
+    "Setup",
+    "Catalog",
+    "Daily use"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "List the datasets",
+     "detail": "Start with the 20 most used"
+    },
+    {
+     "zone": 0,
+     "icon": "people",
+     "title": "Name the pair",
+     "detail": "Owner in business, steward in data",
+     "arrow": "for each",
+     "person": "Owner agrees"
+    },
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Write who decides",
+     "detail": "RACI: access, level, retire",
+     "arrow": "agree roles"
+    },
+    {
+     "zone": 1,
+     "icon": "database",
+     "title": "Record in catalog",
+     "detail": "owner and steward fields",
+     "arrow": "record"
+    },
+    {
+     "zone": 2,
+     "icon": "key",
+     "title": "Route requests",
+     "detail": "Access request goes to owner",
+     "arrow": "on request"
+    },
+    {
+     "zone": 2,
+     "icon": "alert",
+     "title": "Route problems",
+     "detail": "Failed check alerts steward",
+     "arrow": "on failure"
+    },
+    {
+     "zone": 1,
+     "icon": "clock",
+     "title": "Check the names",
+     "detail": "Quarterly: anyone moved on?",
+     "arrow": "every quarter"
+    }
+   ],
+   "walk": [
+    "The data lead lists the team's datasets, starting with the ones used most or holding sensitive data. A long tail can wait.",
+    "Each dataset gets an owner, usually in the part of the business the data describes, and a [[data-steward|steward]], usually someone on the data team. One person can steward many datasets.",
+    "The team writes down who decides what, often as a [[raci|RACI]] chart. For example, the owner approves new uses and the level; the [[data-steward|steward]] approves fixes and documentation changes.",
+    "Both names go into the [[data-catalog|data catalog]] entry, along with the dataset's level and description. Catalogs such as DataHub, OpenMetadata or Atlan have a built-in place for owners. DataHub also has a steward type; elsewhere the [[data-steward|steward]] can be listed as a second owner.",
+    "Requests to use a dataset go to its owner. The owner can say yes, no, or yes with conditions.",
+    "When an automated quality check fails, the alert goes to the [[data-steward|steward]], who fixes it or tells the owner if it affects figures customers see.",
+    "Every quarter the data lead checks the names. People change jobs, and an owner who left is the same as no owner."
+   ],
+   "edge_cases": [
+    "What if nobody will own a dataset? It is a sign it may not be needed. The data lead raises it, and unowned data is a candidate for retirement.",
+    "What if two teams claim the same data? The data lead brings them together to agree on one owner and a shared definition.",
+    "What if the data comes from a vendor? Someone inside the company still owns the company's copy and the contract terms for using it."
+   ]
+  },
+  "when": {
+   "answer": "It fits as soon as data is shared beyond the person who built it, which for a data team is almost at once.",
+   "fit": [
+    "Datasets that feed dashboards, invoices or AI models",
+    "Data with confidential or personal details",
+    "Data shared with customers, partners or other teams",
+    "Data that arrives regularly from other teams' systems"
+   ],
+   "nofit": [
+    "Personal scratch work that nobody else uses",
+    "Short-lived copies made for one analysis and then deleted"
+   ],
+   "alternative": "Before a catalog exists, teams keep owner and [[data-steward|steward]] names in a README file next to each dataset in the [[repository|repository]]."
+  },
+  "example": {
+   "answer": "Named ownership turned a confusing drop in airport trip counts at Larkway into a same-week fix and a clear note to business customers.",
+   "story": [
+    "The product lead preparing the monthly report for scheduled rides for business sees that trips to one airport fell by half in July. The [[data-catalog|data catalog]] shows the owner of the trips dataset is the head of Larkway for Business and the [[data-steward|steward]] is the data engineer.",
+    "The data engineer checks the feed and finds that a rider app release on 16 July changed that airport's code, so its trips were dropped on the way in for the second half of the month. No quality check covered a missing airport, so no alert had gone out. The data engineer adds one, and asks the developer who made the release to correct the code.",
+    "The [[data-steward|steward]] tells the owner. The head of Larkway for Business asks for the lost rows to be reloaded, and decides that the AI price model should not be retrained on July until they are back.",
+    "The report goes out on time with a short note. When a business customer later asks for its own airport trip history, the owner approves it with the same note attached.",
+    "Without named owners, the product lead would have spent days asking around, and the price model might have learned that nobody flies from that airport."
+   ],
+   "timeline": [
+    {
+     "when": "16 July",
+     "what": "Release changes an airport code"
+    },
+    {
+     "when": "8 August",
+     "what": "Product lead spots drop, finds owner"
+    },
+    {
+     "when": "9 August",
+     "what": "Cause found, owner holds price model"
+    },
+    {
+     "when": "13 August",
+     "what": "Lost rows reloaded, new check added"
+    },
+    {
+     "when": "15 August",
+     "what": "Report sent with a note"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "data-catalog",
+    "term": "Data catalog",
+    "def": "A searchable inventory of datasets with descriptions, owners, stewards, levels and where each lives."
+   },
+   {
+    "slug": "data-classification",
+    "term": "Data classification",
+    "def": "Sorting data into levels, such as public, internal, confidential and restricted, with rules for each level."
+   },
+   {
+    "slug": "data-steward",
+    "term": "Data steward",
+    "def": "The person who looks after a dataset day to day: its quality, documentation and questions. Data management guides such as DAMA's DMBOK describe this role."
+   },
+   {
+    "slug": "raci",
+    "term": "RACI",
+    "def": "A simple chart that lists, for each decision or task, who is Responsible, Accountable, Consulted and Informed."
+   },
+   {
+    "slug": "repository",
+    "term": "Repository",
+    "def": "A folder of files tracked by Git that keeps every version and who changed it."
+   }
+  ],
+  "sources": [
+   {
+    "title": "DAMA Data Management Body of Knowledge (DAMA International)",
+    "url": "https://dama.org/learning-resources/dama-data-management-body-of-knowledge-dmbok/"
+   },
+   {
+    "title": "Custom Ownership Types (DataHub docs)",
+    "url": "https://docs.datahub.com/docs/ownership/ownership-types"
+   }
+  ],
+  "source_note": "Drawn from DAMA International (DMBOK) and DataHub's docs on ownership types, read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Data lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "General practice",
+  "reach": "Any team",
+  "travels": "As code: reviewed text"
+ },
+ "roles": {
+  "does": "dl",
+  "works_with": [
+   "dso",
+   "de",
+   "rec"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Data owned by everyone and no one",
+   "Owners who do not know they are owners",
+   "Questions about data go unanswered"
+  ],
+  "key_questions": [
+   "Who decides who can use this dataset?",
+   "Who fixes it when it is wrong?"
+  ],
+  "signs": [
+   "Each dataset has a named owner who knows it",
+   "Data questions get answered by the owner"
+  ],
+  "measure": "Datasets in use with no current named owner",
+  "depends_on": []
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Record",
+    "text": "A list of the datasets in use, with an owner and a steward for each, in the catalog (8.8) or a shared list until there is one."
+   },
+   {
+    "kind": "People",
+    "text": "Owners who lead the part of the business the data describes, and stewards on or near the data team. Each has agreed to the role."
+   },
+   {
+    "kind": "Written rule",
+    "text": "Who decides what. The owner decides on use, level and retirement, and the steward handles quality and questions. No dataset is published or shared without both names."
+   },
+   {
+    "kind": "Setting",
+    "text": "Requests to use a dataset go to its owner, and failed quality checks go to its steward."
+   },
+   {
+    "kind": "Routine",
+    "text": "Every quarter the data lead checks that the names are still right."
+   }
+  ],
+  "status": {
+   "have": "Every dataset that is shared or published has a current owner and steward who know the role is theirs, and requests and problems reach them.",
+   "partial": "Some shared datasets have no owner or steward, a named person has left or does not know, or questions still go to whoever is around.",
+   "missing": "No dataset has a named owner or steward, and nobody can say who decides on its use or fixes it."
+  },
+  "proof": [
+   {
+    "look_at": "Asking the owners",
+    "how": "Pick ten shared datasets. Ask each named owner and steward whether the role is theirs and what they decide.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "A test question",
+    "how": "Send an ordinary question about one dataset by the usual route, without warning. See whether the steward answers and how long it takes.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Recent access requests",
+    "how": "Take the last five. The dataset's owner made each decision, and it is written down.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "Nine of ten datasets had an owner and steward who knew it, and the tenth has a new owner. The test question was answered the next morning, and the owner had decided all five requests."
+ },
+ "see_also": [
+  {
+   "framework": "DORA capability catalog",
+   "item": "Healthy data ecosystems",
+   "url": "https://dora.dev/capabilities",
+   "match": "covered"
+  }
+ ]
+}

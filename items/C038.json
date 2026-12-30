@@ -1,0 +1,455 @@
+{
+ "id": "C038",
+ "number": "3.4",
+ "previous_numbers": [],
+ "area": "Engineering",
+ "name": "Repo standards",
+ "what": "Every repo has a README, a CONTRIBUTING file, an owner and a license decision",
+ "needed_by": "First 90 days",
+ "owner_role": "Tech lead",
+ "notes": "Practice repo has a template to copy",
+ "risk": {
+  "level": "Low",
+  "text": "New staff cannot tell what a repo does or who owns it, and unclear licensing creates legal confusion later."
+ },
+ "card": {
+  "story": "As a developer, I want every repo to have a README, CONTRIBUTING file, owner and license so that anyone can understand and safely change it.",
+  "description": "Minimum files every repository must have, copied from a template. They explain what the code does, how to contribute, who owns it and whether it can be shared.",
+  "common": [
+   "Template repositories on the code host, for example GitHub or GitLab",
+   "Shared default files, for example GitHub's .github repository or GitLab description templates",
+   "CODEOWNERS",
+   "Owner and status labels on each repository, for example GitHub custom properties or GitLab topics"
+  ],
+  "open_source": [
+   "OpenSSF Scorecard (Apache 2.0): scores repo hygiene and security practice"
+  ],
+  "decision": "Choose where the standard files come from. The usual default is a template that every new repository copies, with the owner in a CODEOWNERS file and the license decision in the README. Some hosts also share one set of defaults across all repositories; on GitHub that shared repository must be public, so keep internal details out of it. The tradeoff: an automated check for missing files adds friction but catches orphaned repositories early."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "3.4",
+  "name": "Repo standards",
+  "what": {
+   "answer": "Repo standards are a small set of files every [[repository|repository]] must have, so anyone can see what the code does, how to change it, who owns it and whether it can be shared.",
+   "category": "It is a team convention made easy by source host features such as [[template-repository|template repositories]], shared [[community-health-files|community health files]] (on GitHub, a special [[community-health-files|.github repository]]) and [[codeowners|CODEOWNERS]]. It sits next to the branching and review rules, and gives every [[repository|repository]] the same front door.",
+   "analogy": "It is like the label on every box in a records warehouse: what is inside, who owns it, how to handle it and whether it can be released.",
+   "analogy_breaks": "A box label is written once, while a [[readme|README]] changes as the code does, so it is only useful if it is kept current in the same [[pull-request|pull requests]]."
+  },
+  "context": {
+   "center": "Repo standards",
+   "boxes": [
+    {
+     "label": "Template repository",
+     "relation": "supplies the files",
+     "side": "left"
+    },
+    {
+     "label": "Shared defaults repo",
+     "relation": "shares defaults",
+     "side": "left"
+    },
+    {
+     "label": "New staff and agents",
+     "relation": "read the README",
+     "side": "right"
+    },
+    {
+     "label": "CODEOWNERS",
+     "relation": "names the owner",
+     "side": "right"
+    },
+    {
+     "label": "Legal counsel",
+     "relation": "relies on the license",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without standards, new staff cannot tell what a [[repository|repository]] does or who owns it, [[ai-coding-agent|agents]] guess at how to run it, and an unclear [[license|license]] creates legal confusion later.",
+   "paragraphs": [
+    "A company of 40 people will have dozens of [[repository|repositories]] within a year: app code, infrastructure files, data [[pipeline|pipelines]], scripts. Without a standard, some have a helpful [[readme|README]] and many have none. A new hire opens 'pricing-import-v2' and cannot tell if it is live, abandoned or a test. An [[ai-coding-agent|AI agent]] asked to fix it guesses how to run the tests.",
+    "A few required files fix most of this. The [[readme|README]] answers what it is, how to run it and where it runs. [[contributing|CONTRIBUTING]] says how to propose a change. [[codeowners|CODEOWNERS]] names the owner so reviews go to the right person. A [[license|license decision]] records whether the code may be shared outside the company, for example as open source, which matters before anyone publishes it or a partner asks for a copy."
+   ],
+   "gains": [
+    "Anyone can understand a [[repository|repository]] in a few minutes",
+    "Reviews go to the right owner automatically",
+    "[[ai-coding-agent|Agents]] read the [[readme|README]] and [[contributing|CONTRIBUTING]] and follow them",
+    "A recorded [[license|license decision]] for every [[repository|repository]]"
+   ],
+   "costs": [
+    "[[readme|READMEs]] need updating as code changes, or they mislead",
+    "A [[license|license decision]] may need input from legal counsel",
+    "Older [[repository|repositories]] must be brought up to standard"
+   ],
+   "before": "A developer spends a morning working out how to run an old [[pipeline|data pipeline]] nobody owns.",
+   "after": "The [[readme|README]] gives three commands to run it and names the data engineer who owns it."
+  },
+  "who": {
+   "answer": "The tech lead keeps the template, every [[repository|repository]] creator uses it, owners keep their files current, and legal counsel relies on the [[license|license decision]].",
+   "personas": [
+    {
+     "role": "Tech lead",
+     "icon": "shield",
+     "interaction": "maintains the template and checks compliance",
+     "cares": "Every [[repository|repository]] has the same front door.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "creates [[repository|repositories]] from the template",
+     "cares": "Getting started without hunting for answers.",
+     "frequency": "Every new repository"
+    },
+    {
+     "role": "Data engineer",
+     "icon": "chart",
+     "interaction": "owns and documents [[pipeline|pipeline]] [[repository|repositories]]",
+     "cares": "That others can run and fix their [[pipeline|pipelines]].",
+     "frequency": "When pipelines change"
+    },
+    {
+     "role": "Delivery manager",
+     "icon": "list",
+     "interaction": "sends new people and contractors to the README first",
+     "cares": "New starters productive in days, not weeks.",
+     "frequency": "Every new starter"
+    },
+    {
+     "role": "Legal counsel",
+     "icon": "doc",
+     "interaction": "approves the [[license|license]] choice",
+     "cares": "That sharing the code is lawful and intended.",
+     "frequency": "When code may be shared"
+    }
+   ]
+  },
+  "how": {
+   "answer": "New [[repository|repositories]] are created from a template that already holds the standard files, shared files come from the organization's [[community-health-files|shared defaults]], the creator fills in the blanks, and a periodic check flags any [[repository|repository]] missing them.",
+   "zones": [
+    "Template",
+    "New repository",
+    "Organization check"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Keep a template",
+     "detail": "repo-template"
+    },
+    {
+     "zone": 1,
+     "icon": "git",
+     "title": "Create from it",
+     "detail": "Use this template button",
+     "arrow": "new repo"
+    },
+    {
+     "zone": 1,
+     "icon": "list",
+     "title": "Fill the README",
+     "detail": "What, run, deploy, owner",
+     "arrow": "edit"
+    },
+    {
+     "zone": 1,
+     "icon": "person",
+     "title": "Name the owner",
+     "detail": "CODEOWNERS: @larkway/data",
+     "arrow": "add"
+    },
+    {
+     "zone": 1,
+     "icon": "check",
+     "title": "Decide the license",
+     "detail": "Internal, or MIT if shared",
+     "arrow": "decide",
+     "person": "Legal if shared"
+    },
+    {
+     "zone": 0,
+     "icon": "people",
+     "title": "Shared defaults",
+     "detail": ".github repo: SECURITY.md",
+     "arrow": "inherits"
+    },
+    {
+     "zone": 2,
+     "icon": "search",
+     "title": "Monthly check",
+     "detail": "Script lists missing files",
+     "arrow": "every month"
+    }
+   ],
+   "walk": [
+    "The tech lead keeps a [[template-repository|template repository]] holding the standard files with blanks to fill in.",
+    "Anyone creating a [[repository|repository]] uses the source host's [[template-repository|template feature]], which copies the template's files into the new [[repository|repository]].",
+    "The creator fills in the [[readme|README]]: what the code does, how to run and test it, where it is deployed and who to contact.",
+    "They add the owning team to the [[codeowners|CODEOWNERS file]], so [[pull-request|pull requests]] ask that team for review.",
+    "They record a [[license|license decision]]. Internal code may simply say 'not licensed for reuse'. Code meant for sharing gets an [[open-source-license|open source license]], such as MIT, after legal counsel agrees. The site choosealicense.com explains the common options.",
+    "Files that are the same everywhere, such as [[contributing|CONTRIBUTING]], SECURITY and SUPPORT, can live once in the organization's [[community-health-files|.github repository]] on GitHub and apply to any [[repository|repository]] without its own copy. That shared repository must be public, so nothing internal goes in it; private defaults go in the template instead. [[readme|README]] and [[license|LICENSE]] cannot be shared this way; each [[repository|repository]] needs its own.",
+    "A monthly script or check lists [[repository|repositories]] missing a [[readme|README]], a [[codeowners|CODEOWNERS]] entry or a [[license|license decision]], and the owner fixes them."
+   ],
+   "edge_cases": [
+    "What if a [[repository|repository]] has no clear owner? It is assigned to the tech lead until someone takes it, or it is archived.",
+    "What if code was copied from an open source project? Its [[license|license]] comes with it, so the [[readme|README]] must say so and the team must follow that [[license|license]]'s terms."
+   ]
+  },
+  "when": {
+   "answer": "It applies to every [[repository|repository]] from the day it is created, and to older [[repository|repositories]] during a one-time clean-up.",
+   "fit": [
+    "Application, infrastructure and data [[repository|repositories]]",
+    "[[repository|Repositories]] that AI [[ai-coding-agent|agents]] will work in",
+    "Code that may be published as open source or shared with partners",
+    "Teams with turnover or contractors"
+   ],
+   "nofit": [
+    "Personal scratch [[repository|repositories]] deleted within days",
+    "Forks kept only to follow another project",
+    "Archived [[repository|repositories]] nobody will change again"
+   ],
+   "alternative": "For very short-lived experiments, teams require only a one-line [[readme|README]] naming the owner and the date it can be deleted."
+  },
+  "example": {
+   "answer": "A [[readme|README]] and [[codeowners|CODEOWNERS file]] let a new data engineer fix a broken demand forecast [[pipeline|pipeline]] on their second day, without hunting for the person who wrote it.",
+   "story": [
+    "A new data engineer joins Larkway. On day two, the airport demand dashboard stops updating. The data feeds the AI model that estimates prices for scheduled rides for business. The [[pipeline|pipeline]] was written by someone who has since moved to another team.",
+    "The data engineer opens the [[repository|repository]]. Its [[readme|README]], filled in from the template, explains what the [[pipeline|pipeline]] does, how to run it locally and where it runs in the cloud account. The [[codeowners|CODEOWNERS file]] names the data team.",
+    "Following the [[readme|README]], the data engineer runs the [[pipeline|pipeline]], sees that an airport flight schedule file changed its column names, and asks an [[ai-coding-agent|AI coding agent]] to update the mapping. The [[ai-coding-agent|agent]] reads the [[contributing|CONTRIBUTING file]] and opens a [[pull-request|pull request]] with a test, as it describes. The data lead, listed in [[codeowners|CODEOWNERS]], is asked to review automatically.",
+    "The fix merges that afternoon and the dashboard updates overnight. The data engineer adds a note to the [[readme|README]] about the source file's format.",
+    "Without the standards, the new hire would have spent days finding the previous owner and working out how to run the code, while the pricing model used stale demand data."
+   ],
+   "timeline": [
+    {
+     "when": "Day 2, 9am",
+     "what": "Demand dashboard stops updating"
+    },
+    {
+     "when": "9:30am",
+     "what": "Pipeline run using the README"
+    },
+    {
+     "when": "11am",
+     "what": "Fix opened as a pull request"
+    },
+    {
+     "when": "2pm",
+     "what": "Data lead reviews via CODEOWNERS"
+    },
+    {
+     "when": "Next day",
+     "what": "Dashboard updated, README improved"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "repository",
+    "term": "Repository",
+    "def": "A folder of files tracked by Git, hosted on a source host such as GitHub or GitLab, that keeps every past version and who changed it."
+   },
+   {
+    "slug": "readme",
+    "term": "README",
+    "def": "The front-page file of a repository that explains what the code does and how to use it."
+   },
+   {
+    "slug": "contributing",
+    "term": "CONTRIBUTING file",
+    "def": "A file explaining how to propose changes to a repository, such as branch naming, tests to run and how reviews work."
+   },
+   {
+    "slug": "codeowners",
+    "term": "CODEOWNERS",
+    "def": "A file, supported by GitHub and GitLab, naming the people or teams who own files in a repository. They are asked to review any pull request that changes those files. For private repositories, both hosts need a paid plan."
+   },
+   {
+    "slug": "license",
+    "term": "License",
+    "def": "The legal terms that say whether and how others may use, copy and change the code. With no license, others have no right to reuse it."
+   },
+   {
+    "slug": "open-source-license",
+    "term": "Open source license",
+    "def": "A license that lets anyone use, change and share the code under set conditions. MIT is a common permissive one. The GPL requires anyone who passes on a changed version to share its source under the same license."
+   },
+   {
+    "slug": "template-repository",
+    "term": "Template repository",
+    "def": "A repository marked as a template, so new repositories can be created with the same files and folders. GitHub and GitLab both offer this."
+   },
+   {
+    "slug": "community-health-files",
+    "term": "Community health files",
+    "def": "Standard files such as CONTRIBUTING, SECURITY and SUPPORT. GitHub can apply them to every repository in an organization from one special repository named .github."
+   },
+   {
+    "slug": "pull-request",
+    "term": "Pull request",
+    "def": "A request on a source host such as GitHub or GitLab to merge a set of changes into the main version of the files, reviewed by teammates first."
+   },
+   {
+    "slug": "ai-coding-agent",
+    "term": "AI coding agent",
+    "def": "An AI tool, such as Claude Code, Grok Build (formerly Cursor) or GitHub Copilot, that can read a project and write or change code on request."
+   },
+   {
+    "slug": "pipeline",
+    "term": "Data pipeline",
+    "def": "Code that regularly collects, cleans and moves data from sources into a place where reports use it."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Creating a default community health file (GitHub Docs)",
+    "url": "https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/creating-a-default-community-health-file"
+   },
+   {
+    "title": "Creating a template repository (GitHub Docs)",
+    "url": "https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-template-repository"
+   },
+   {
+    "title": "About code owners (GitHub Docs)",
+    "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners"
+   },
+   {
+    "title": "Choose an open source license",
+    "url": "https://choosealicense.com/"
+   }
+  ],
+  "source_note": "Drawn from GitHub Docs on community health files, template repositories and code owners, and choosealicense.com, as used in the earlier page, dated 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Tech lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "tl",
+  "works_with": [
+   "dev",
+   "legal"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Each repository laid out differently",
+   "No readme, so nobody knows how to run it",
+   "No owner listed"
+  ],
+  "key_questions": [
+   "Could a new person run this repository from the readme alone?",
+   "Who owns it?"
+  ],
+  "signs": [
+   "Every repository has a readme, owner file and license",
+   "New people run a repository on day one"
+  ],
+  "measure": "Repositories missing a readme or owner",
+  "depends_on": [
+   "C035"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Tool",
+    "text": "A template that every new repository copies, with the standard files and blanks to fill in."
+   },
+   {
+    "kind": "Record",
+    "text": "A readme in every repository. It says what the code does, how to run and test it, where it is deployed, who to contact and whether others may reuse it."
+   },
+   {
+    "kind": "Setting",
+    "text": "An owner file that names the team, so changes are sent to that team for review."
+   },
+   {
+    "kind": "Record",
+    "text": "A contributing guide, either in the repository or shared across all of them. Shared files that must be public hold nothing internal."
+   },
+   {
+    "kind": "Routine",
+    "text": "A monthly check lists repositories with something missing, and the owner fixes them."
+   }
+  ],
+  "status": {
+   "have": "Every active repository has a filled-in readme, a named owner, a contributing guide and a license decision. A monthly check catches any that slip.",
+   "partial": "The standard is agreed or some repositories meet it, but others lack a file, an owner or a license decision, or nobody checks.",
+   "missing": "No standard files are agreed, and people have to ask around to learn what a repository does or who owns it."
+  },
+  "proof": [
+   {
+    "look_at": "Missing files",
+    "how": "Run the check across all active repositories. Count those without a readme, an owner or a license decision, and compare with last month.",
+    "when": "Monthly"
+   },
+   {
+    "look_at": "A newcomer runs it",
+    "how": "Someone who has never used the repository runs the code from the readme alone. Note every question they had to ask.",
+    "when": "Every 12 months, and with each new person"
+   }
+  ],
+  "proof_example": "The check found 2 of 23 repositories without an owner, and both had one by Friday. Our new analyst ran the forecast code from the readme with one question, which we added to the page.",
+  "small_team": "Three people can check by eye instead of with a script. Give every repository one named person, and a second name for when that person is away."
+ },
+ "see_also": [
+  {
+   "framework": "Microsoft Engineering Fundamentals Checklist",
+   "item": "Source control",
+   "url": "https://microsoft.github.io/code-with-engineering-playbook/engineering-fundamentals-checklist/",
+   "match": "covered"
+  }
+ ]
+}

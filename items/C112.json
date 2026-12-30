@@ -1,0 +1,434 @@
+{
+ "id": "C112",
+ "number": "8.4",
+ "previous_numbers": [],
+ "area": "Data",
+ "name": "Data contracts",
+ "what": "Agreed format and schedule for data coming from other systems",
+ "needed_by": "First 90 days",
+ "owner_role": "Data lead",
+ "notes": "A bad data file that passes every test makes a good practice incident",
+ "risk": {
+  "level": "Medium",
+  "text": "An upstream system changes its format and dashboards silently break or show wrong numbers."
+ },
+ "card": {
+  "story": "As a data engineer, I want agreed formats and schedules for data from other systems so that a silent upstream change doesn't break our dashboards overnight.",
+  "description": "A data contract is a written agreement between the team sending data and the team receiving it. It sets the fields, types, quality rules and delivery schedule, and is checked automatically.",
+  "common": [
+   "Open Data Contract Standard (ODCS)",
+   "JSON Schema files versioned in Git",
+   "dbt model contracts, for the tables your team publishes to others"
+  ],
+  "open_source": [
+   "Data Contract CLI (MIT), test data against ODCS contracts",
+   "dbt OSS or dbt Core v1 (Apache 2.0; the default dbt v2 is proprietary), enforced model contracts",
+   "Pydantic (MIT), schema validation in Python pipelines"
+  ],
+  "decision": "Choose which incoming feeds need a formal contract and what happens when a load breaks it. The usual default for any regular feed behind a report, model or service is a versioned file in the repo, agreed with the sending team, that the pipeline checks on every load, holding the load and alerting on a breaking change. A one-off file needs only a short README. The tradeoff: strict checks can stop a harmless load, and a contract only helps if the sender agrees to give notice of changes."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "8.4",
+  "name": "Data contracts",
+  "what": {
+   "answer": "A data contract is a written, machine-checkable agreement between the team that sends data and the team that receives it, setting the fields, their types, quality rules and delivery schedule.",
+   "category": "It is a practice plus a file, usually in YAML, kept on the source host and checked automatically in the [[data-pipeline|data pipeline]]. It sits between an upstream system and the team's own data, next to data quality checks.",
+   "analogy": "It is like a delivery spec between a supplier and a restaurant: what arrives, in what packaging, at what time, and what gets refused at the door.",
+   "analogy_breaks": "A restaurant sees a bad delivery, but a data change can look fine at a glance and quietly break numbers downstream, so the check must be automated."
+  },
+  "context": {
+   "center": "Data contract",
+   "boxes": [
+    {
+     "label": "Upstream system",
+     "relation": "sends the data",
+     "side": "left"
+    },
+    {
+     "label": "Producer team",
+     "relation": "agrees and signs",
+     "side": "left"
+    },
+    {
+     "label": "Data pipeline",
+     "relation": "checks each load",
+     "side": "right"
+    },
+    {
+     "label": "Data lead",
+     "relation": "owns our side",
+     "side": "right"
+    },
+    {
+     "label": "Customer dashboard",
+     "relation": "stays correct",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, an upstream system changes its format, and dashboards and models silently break or show wrong numbers until a customer notices.",
+   "paragraphs": [
+    "The data team's data comes from systems it does not control: another product team's trip service, a payments provider, a vendor's flight data feed. Those teams change things for good reasons. They rename a column, switch kilometers to meters, or move a nightly export from 2am to 6am. Nobody tells the data team, because nobody knew anyone depended on it.",
+    "The next morning a dashboard shows trips a thousand times longer than yesterday, or shows nothing at all. A contract makes the dependency visible. Both sides agree on what the data looks like, the [[data-pipeline|pipeline]] checks every delivery against it, and a change becomes a conversation before it happens instead of a surprise after."
+   ],
+   "gains": [
+    "Format changes are caught at the door, not on a customer's dashboard",
+    "Upstream teams know who depends on their data",
+    "Breaking changes are planned with a version number",
+    "Clear evidence of who changed what when things go wrong"
+   ],
+   "costs": [
+    "Agreeing a contract takes meetings with teams that have other priorities",
+    "Contracts must be updated when needs change",
+    "A strict check can stop a load that would have been harmless"
+   ],
+   "before": "Another team switches kilometers to meters and the trip distance dashboard jumps a thousandfold overnight.",
+   "after": "The check rejects the load at 6am and the [[data-steward|data steward]] is talking to that team by 9."
+  },
+  "who": {
+   "answer": "The data lead owns the team's contracts, the producing team agrees to them, the [[data-pipeline|pipeline]] enforces them, and dashboard users feel the benefit.",
+   "personas": [
+    {
+     "role": "Data lead",
+     "icon": "database",
+     "interaction": "negotiates and owns the contracts",
+     "cares": "That every important feed has one.",
+     "frequency": "Each new data source"
+    },
+    {
+     "role": "Tech lead",
+     "icon": "server",
+     "interaction": "the upstream system's lead agrees on the contract and gives notice of changes",
+     "cares": "A clear, reasonable list of what they promised.",
+     "frequency": "A few times a year"
+    },
+    {
+     "role": "Data engineer",
+     "icon": "chart",
+     "interaction": "writes the checks in the [[data-pipeline|pipeline]]",
+     "cares": "Failures that say exactly what broke.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "builds APIs that follow a contract",
+     "cares": "Knowing what downstream teams rely on.",
+     "frequency": "Each change"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "never sees it but feels it when it fails",
+     "cares": "That customers see the right numbers every morning.",
+     "frequency": "Only when something breaks"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Both sides write the expected shape, rules and schedule in a contract file, the [[data-pipeline|pipeline]] checks each delivery against it, and bad loads are stopped and flagged.",
+   "zones": [
+    "Agreement",
+    "Source host",
+    "Pipeline"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "people",
+     "title": "Agree on the terms",
+     "detail": "Fields, units, schedule, owner"
+    },
+    {
+     "zone": 1,
+     "icon": "doc",
+     "title": "Write the contract",
+     "detail": "trips.odcs.yaml, version 1.0",
+     "arrow": "write down"
+    },
+    {
+     "zone": 1,
+     "icon": "check",
+     "title": "Both sides approve",
+     "detail": "Pull request reviewed by both",
+     "arrow": "review",
+     "person": "Producer approves"
+    },
+    {
+     "zone": 2,
+     "icon": "database",
+     "title": "Data arrives",
+     "detail": "Nightly file by 4am",
+     "arrow": "each night"
+    },
+    {
+     "zone": 2,
+     "icon": "search",
+     "title": "Check the delivery",
+     "detail": "distance_km: number, 0 to 300",
+     "arrow": "on arrival"
+    },
+    {
+     "zone": 2,
+     "icon": "alert",
+     "title": "Stop and alert",
+     "detail": "Load held, steward paged",
+     "arrow": "if it fails"
+    },
+    {
+     "zone": 1,
+     "icon": "git",
+     "title": "Change by version",
+     "detail": "Breaking change means 2.0",
+     "arrow": "on change"
+    }
+   ],
+   "walk": [
+    "The data team and the team that sends the data, called the producer, agree on which fields are sent, their types and units, what counts as a valid value, when the data arrives, and who to contact. They also note which fields hold personal data, and what the receiving team may use them for.",
+    "The agreement is written as a file. The [[odcs|Open Data Contract Standard]] gives a common YAML layout for this, covering schema, quality rules, service levels and roles.",
+    "The file sits in a [[repository|repository]] on the source host. Changes go through a [[pull-request|pull request]] that both sides review, so nobody changes the promise alone.",
+    "Each night the delivery arrives from the upstream system.",
+    "The [[data-pipeline|pipeline]] checks the delivery against the contract before loading it: right columns, right types, values in range, arrived on time. Tools such as Data Contract CLI, Soda or Great Expectations can run many of these checks. dbt, a tool that builds clean tables from raw data, has [[model-contract|model contracts]] that do a narrower job: they check the column names and types of the tables it builds, not incoming files.",
+    "If the check fails, the load is held, yesterday's good data stays on the dashboard, and the [[data-steward|data steward]] is alerted with the exact rule that failed.",
+    "When a real change is needed, the producer proposes a new [[schema-version|version]]. A breaking change, such as renaming a field, gets a new major [[schema-version|version]] and a date, so both sides can switch together."
+   ],
+   "edge_cases": [
+    "What if the upstream team will not agree to anything? Write down what you expect and check it anyway. It is not yet a contract, but failures become the evidence for a conversation.",
+    "What if a check is too strict? Loosen the rule through a [[pull-request|pull request]] and record why.",
+    "What about data sent to others, or received from another organization? The same practice applies, with the sending team as producer. Between organizations the file is not a legal agreement, so terms on use, privacy and liability belong in a signed data sharing agreement (14.14)."
+   ]
+  },
+  "when": {
+   "answer": "It fits any regular data feed from another system that drives a dashboard, report, model or service customers see.",
+   "fit": [
+    "Nightly or hourly feeds from other teams' systems",
+    "Data supplied by vendors and partners",
+    "APIs the team's services depend on",
+    "Data the team sends for others to use"
+   ],
+   "nofit": [
+    "One-off files for a single analysis",
+    "Sources that change shape constantly by design, such as free-text survey exports"
+   ],
+   "alternative": "For one-off or informal sources, a short README describing the expected columns plus basic quality checks is often enough."
+  },
+  "example": {
+   "answer": "A contract on trip data from Larkway's dispatch team stopped a units change from reaching business customers' monthly invoices and the AI price model.",
+   "story": [
+    "Scheduled rides for business sends each company a dashboard of its airport trips and a monthly invoice, and the AI price model learns from past trips. The trip data comes from the dispatch service, run by another of Larkway's product teams.",
+    "After a confusing week where a renamed column broke the dashboard, the data lead agrees on a contract with the dispatch tech lead: field names, distance in kilometers as a number from 0 to 300 per trip, delivery by 4am, and two weeks' notice of changes. Both sides approve it in a [[pull-request|pull request]].",
+    "In October the dispatch team upgrades its service, and the export switches to meters. At 4:10am the [[data-pipeline|pipeline]] check fails: distance values are up to 85,000, outside the range of 0 to 300. The load is held and the data engineer, as steward, is alerted.",
+    "The dashboard keeps showing the previous day with a 'data delayed' note. By 9am the steward has spoken to the dispatch team, who confirm the change and that they forgot to give notice. The data engineer adds a conversion, both sides approve contract [[schema-version|version]] 2.0 with distance in meters, and the held load goes through.",
+    "Without the contract, business customers would have seen airport runs of 40,000 kilometers or more, and the price model would have learned from them that night."
+   ],
+   "timeline": [
+    {
+     "when": "March",
+     "what": "Contract agreed with dispatch team"
+    },
+    {
+     "when": "Oct 14, 4am",
+     "what": "Delivery arrives in meters"
+    },
+    {
+     "when": "Oct 14, 4:10",
+     "what": "Check fails, load held"
+    },
+    {
+     "when": "Oct 14, 9am",
+     "what": "Dispatch confirms the units change"
+    },
+    {
+     "when": "Oct 15",
+     "what": "Contract version 2.0 released"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "data-pipeline",
+    "term": "Data pipeline",
+    "def": "An automated series of steps that collects data, cleans it and loads it where it is used, usually on a schedule."
+   },
+   {
+    "slug": "odcs",
+    "term": "Open Data Contract Standard",
+    "def": "An open standard, from the Bitol project, for writing data contracts as YAML files. Version 3.2.0 covers schema, quality, service levels, roles and support channels."
+   },
+   {
+    "slug": "repository",
+    "term": "Repository",
+    "def": "A folder of files tracked by Git that keeps every version and who changed it."
+   },
+   {
+    "slug": "pull-request",
+    "term": "Pull request",
+    "def": "A request to merge a set of changes into shared files. Teammates read it and approve it before it is merged."
+   },
+   {
+    "slug": "model-contract",
+    "term": "Model contract",
+    "def": "A dbt feature that checks a table's column names and data types before building it, and stops the build if they do not match."
+   },
+   {
+    "slug": "data-steward",
+    "term": "Data steward",
+    "def": "The person who looks after a dataset day to day, including its quality and questions about it."
+   },
+   {
+    "slug": "schema-version",
+    "term": "Version",
+    "def": "A number on a contract that changes when the contract changes. A change in the first number usually means existing users must update.",
+    "example": "for example, 1.2 to 1.3 adds a field, 1.3 to 2.0 renames one"
+   }
+  ],
+  "sources": [
+   {
+    "title": "Open Data Contract Standard v3.2.0 (Bitol)",
+    "url": "https://bitol-io.github.io/open-data-contract-standard/latest/"
+   },
+   {
+    "title": "Model contracts (dbt Developer Hub)",
+    "url": "https://docs.getdbt.com/docs/mesh/govern/model-contracts"
+   },
+   {
+    "title": "Soda Core (GitHub)",
+    "url": "https://github.com/sodadata/soda-core"
+   }
+  ],
+  "source_note": "Drawn from the ODCS specification, dbt documentation and the Soda Core repository. Page dated 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Data lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "dl",
+  "works_with": [
+   "tl",
+   "dso",
+   "de"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": [
+   "own_data_platform",
+   "many_teams"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "Upstream changes that break downstream reports without warning",
+   "Contracts written once and never checked",
+   "No owner for a shared feed"
+  ],
+  "key_questions": [
+   "Who tells us before this feed changes?",
+   "Do tests check the contract?"
+  ],
+  "signs": [
+   "Shared feeds have written, tested contracts",
+   "Breaking changes are announced in advance"
+  ],
+  "measure": "Unannounced breaking changes to feeds",
+  "depends_on": [
+   "C111"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "Which feeds need a contract: any regular one behind a report, model or service. A one-off file needs only a short README."
+   },
+   {
+    "kind": "Record",
+    "text": "A versioned contract file in the repository, approved by both teams. It covers fields, types, units, valid values, delivery time, contacts, which fields are personal and what they may be used for."
+   },
+   {
+    "kind": "Setting",
+    "text": "The pipeline checks every load. A load that breaks the contract is held, the last good data stays up, and the steward is told which rule failed."
+   },
+   {
+    "kind": "Routine",
+    "text": "Breaking changes are announced ahead, with a new version and a date that both teams approve."
+   },
+   {
+    "kind": "Written rule",
+    "text": "Feeds between organizations also have a signed data sharing agreement (14.14)."
+   }
+  ],
+  "status": {
+   "have": "Every regular feed behind a report, model or service has a contract both teams agreed to, and breaking changes are announced ahead. Every load is checked, and one that breaks the contract is held and flagged.",
+   "partial": "Some of those feeds have no contract, the sending team has not agreed to it, breaking changes come without notice, or the contract does not stop a bad load.",
+   "missing": "No feed has an agreed format or a check, and changes come to light when a report breaks."
+  },
+  "proof": [
+   {
+    "look_at": "A bad load",
+    "how": "On a test copy of the pipeline, send a made-up file with a renamed column and a wrong unit. The load is held, the steward gets the alert, and the old figures stay.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Feeds against contracts",
+    "how": "List the regular feeds the pipeline loads and match each one to a contract file. Look for the approval from both teams.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Format changes",
+    "how": "List the breaking changes from the past six months. For each, compare the date of the notice with the date of the change.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "The bad test file was held and the alert arrived in four minutes. Eleven of twelve feeds have a contract, and both breaking changes this half were announced ahead."
+ },
+ "see_also": []
+}

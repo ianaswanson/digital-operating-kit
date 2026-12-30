@@ -1,0 +1,435 @@
+{
+ "id": "C178",
+ "number": "13.2",
+ "previous_numbers": [],
+ "area": "Quality",
+ "name": "Quality ownership",
+ "what": "Who is responsible for quality, and who can say no to a release, with or without dedicated testers",
+ "needed_by": "Before first launch",
+ "owner_role": "Tech lead",
+ "notes": "",
+ "risk": {
+  "level": "Medium",
+  "text": "With no dedicated tester, everyone assumes someone else checked, and defects ship."
+ },
+ "card": {
+  "story": "As a product lead, I want a named person signing off quality on each release so that someone owns it even without a dedicated tester.",
+  "description": "Quality ownership says who confirms a change is good enough to ship. On a small team this usually rotates or falls to the product lead, with developers owning automated tests.",
+  "common": [
+   "Rotating quality owner role",
+   "Release approvals in the pipeline tool, such as GitHub Actions or GitLab",
+   "Whole-team quality practice",
+   "Definition of done in the pull request template"
+  ],
+  "open_source": [],
+  "decision": "Choose who can say no to a release and where that yes is recorded. The usual default on a small team is a quality owner who changes each week, with developers owning the automated tests and the product lead settling whether to ship with a known problem. Approvals are recorded in the pipeline tool or, where the price plan leaves them out, on the pull request. The tradeoff: rotating spreads the skill and needs no extra hire, but a dedicated tester finds more in complex or high-risk products."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "13.2",
+  "name": "Quality ownership",
+  "what": {
+   "answer": "Quality ownership means that for every release one named person, not 'the team', confirms the change is good enough to ship, whether or not the team has a tester.",
+   "category": "It is a role and a habit, recorded in a tool. It sits between building and releasing, and usually shows up as an approval on a deployment [[environment|environment]] in the pipeline tool or a sign-off line on the release.",
+   "analogy": "It is like the duty editor at a newspaper: many people write and check stories, but one named person decides each edition is fit to print.",
+   "analogy_breaks": "A duty editor reads every page, while a quality owner relies mostly on automated tests and only checks the parts machines cannot."
+  },
+  "context": {
+   "center": "Quality owner",
+   "boxes": [
+    {
+     "label": "Developers",
+     "relation": "own the tests",
+     "side": "left"
+    },
+    {
+     "label": "AI coding agents",
+     "relation": "produce changes",
+     "side": "left"
+    },
+    {
+     "label": "Acceptance criteria",
+     "relation": "define good enough",
+     "side": "left"
+    },
+    {
+     "label": "Deploy environment",
+     "relation": "records the approval",
+     "side": "right"
+    },
+    {
+     "label": "Business owner",
+     "relation": "trusts the release",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without a named owner, everyone assumes someone else checked the release, and problems that no automated test covers reach customers first.",
+   "paragraphs": [
+    "Large software companies once had separate test teams. Most small teams now do not. Developers write automated tests, and that covers a lot. It does not cover everything: whether the new wording makes sense, whether the change matches what the business asked for, whether the release notes are right. When quality is 'everyone's job' with no name attached, those checks quietly become nobody's job.",
+    "AI agents make this sharper. An agent can produce a large, tidy, fully tested change in an hour. The tests pass. But someone still has to look at the result as a user would and say yes. Quality ownership puts a name on that yes."
+   ],
+   "gains": [
+    "Every release has one person who looked at it as a user would",
+    "The approval is recorded with a name and a time",
+    "Rotating the role spreads testing skills across the team",
+    "The business knows who to ask about a release"
+   ],
+   "costs": [
+    "The owner needs 30 to 60 minutes per release, which slows small fixes",
+    "One person can become a bottleneck if the role never rotates",
+    "A sign-off can turn into a rubber stamp if nobody checks what it covered"
+   ],
+   "before": "Three people approve the code, and each assumes another one tried it on a phone.",
+   "after": "This week's quality owner tries it on a phone, notes what they checked, and approves the release."
+  },
+  "who": {
+   "answer": "One team member holds the role each release, developers own the automated tests, a tester or quality engineer, if there is one, coaches the owner and explores the risky parts, and the business owner relies on the sign-off.",
+   "personas": [
+    {
+     "role": "Data engineer",
+     "icon": "check",
+     "interaction": "tries each release and approves it as this week's quality owner",
+     "cares": "That the change does what the [[acceptance-criteria|acceptance criteria]] say, as a user sees it.",
+     "frequency": "Every release, about one week in six"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "builds the change and its automated tests",
+     "cares": "That review feedback arrives before release day, not on it.",
+     "frequency": "Daily"
+    },
+    {
+     "role": "Tech lead",
+     "icon": "shield",
+     "interaction": "configures the approval rules and the rotation",
+     "cares": "That nobody approves their own work.",
+     "frequency": "A few times a year"
+    },
+    {
+     "role": "Product lead",
+     "icon": "list",
+     "interaction": "sets the [[acceptance-criteria|acceptance criteria]] the owner checks against",
+     "cares": "That 'done' means what the business asked for.",
+     "frequency": "Every piece of work"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "never sees it but feels it when it fails",
+     "cares": "That new business prices show correctly the morning they start.",
+     "frequency": "Only when something breaks"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The team keeps a rotation, the [[deployment-pipeline|deployment pipeline]] pauses before production until the week's owner approves, and the owner writes one line on what they checked.",
+   "zones": [
+    "Team rotation",
+    "Pipeline tool",
+    "Production"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "people",
+     "title": "Set the rotation",
+     "detail": "One owner per week, all rotate"
+    },
+    {
+     "zone": 1,
+     "icon": "pipeline",
+     "title": "Tests pass",
+     "detail": "Unit and end-to-end in CI",
+     "arrow": "merge"
+    },
+    {
+     "zone": 1,
+     "icon": "cloud",
+     "title": "Deploy to staging",
+     "detail": "Same build that goes live",
+     "arrow": "auto"
+    },
+    {
+     "zone": 1,
+     "icon": "eye",
+     "title": "Owner checks",
+     "detail": "Criteria, phone, screen reader",
+     "arrow": "notify owner",
+     "person": "Quality owner"
+    },
+    {
+     "zone": 1,
+     "icon": "lock",
+     "title": "Approve release",
+     "detail": "Environment: production",
+     "arrow": "looks good",
+     "person": "Owner approves"
+    },
+    {
+     "zone": 2,
+     "icon": "cloud",
+     "title": "Deploy live",
+     "detail": "Approval stored with run log",
+     "arrow": "approved"
+    },
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Note what passed",
+     "detail": "One line in the release notes",
+     "arrow": "after"
+    }
+   ],
+   "walk": [
+    "The team agrees on a rotation. Each week one person, developer or not, is the quality owner. They join early, asking what could go wrong when work is planned, not only at the end. Designers and data staff often catch different problems from developers.",
+    "A change merges only after its automated tests pass. Those tests stay the developers' job; the owner does not rewrite them.",
+    "The [[deployment-pipeline|deployment pipeline]] puts the exact build into [[staging|staging]] so the owner tests what will actually ship.",
+    "The owner gets a notification. They check the change against its [[acceptance-criteria|acceptance criteria]], try it on a phone, and spend a few minutes of [[exploratory-testing|exploratory testing]] looking for anything odd.",
+    "Pipeline tools such as GitHub Actions and GitLab can make a production [[environment|environment]] wait for an approver before a job continues. The owner clicks approve. A setting can stop the person who triggered the deploy from approving it.",
+    "The [[deployment-pipeline|pipeline]] deploys to production. The tool keeps the approver's name and the time with the run.",
+    "The owner adds one line to the release notes: what they checked and anything they chose to accept."
+   ],
+   "edge_cases": [
+    "What if the owner is out sick? The rotation names a backup. The approval rule lists several people, and any one of them can approve.",
+    "What if the owner finds a problem? They reject the run. The build stays in [[staging|staging]] and nothing reaches production.",
+    "What if the team's price plan does not include approvals? For private code, GitHub offers required approvers only on its Enterprise plan, and GitLab only on Premium and Ultimate. On other plans, teams use a release checklist on the pull request instead."
+   ]
+  },
+  "when": {
+   "answer": "It fits any team that ships to customers. It matters most on a small team, where nobody has quality as their whole job.",
+   "fit": [
+    "Customer-facing services where users will find what tests miss",
+    "Releases that change wording, prices, dates or rules",
+    "Teams where agents produce a large share of the code",
+    "Releases tied to a date the business announced"
+   ],
+   "nofit": [
+    "Internal tools used by the team itself, where users report bugs at once",
+    "Pure configuration or dependency updates with full automated coverage",
+    "Emergency fixes, which follow the incident process"
+   ],
+   "alternative": "For low-risk changes, teams rely on automated tests plus normal code review and skip the separate sign-off. Where failures are costly or the product is complex, teams often add a dedicated tester or buy outside testing, while developers still own their own tests."
+  },
+  "example": {
+   "answer": "At Larkway, the data engineer, as the week's quality owner, caught that the business pricing page showed the old airport rate on phones, and the release waited one day.",
+   "story": [
+    "The head of Larkway for Business wants new airport rates for business customers live on 1 July. A developer has an AI agent update the pricing and booking pages. All automated tests pass on 27 June.",
+    "This week's quality owner is the data engineer. In [[staging|staging]], he follows the [[acceptance-criteria|acceptance criteria]] on his laptop and everything matches. Then he tries his phone. The narrow layout shows a cached banner with the old rate. No test checked the banner on small screens.",
+    "He rejects the production approval and writes why. The developer fixes the banner and adds a test for it. He approves the next day, and his note records 'checked rate on desktop and phone'.",
+    "On 1 July bookings go through at the new rate. Without a named owner, three code reviewers would each have assumed someone tried a phone, and travel bookers would have seen two prices on launch morning."
+   ],
+   "timeline": [
+    {
+     "when": "27 June",
+     "what": "Change merged, all tests green"
+    },
+    {
+     "when": "28 June",
+     "what": "Owner finds old rate on phone layout"
+    },
+    {
+     "when": "28 June",
+     "what": "Approval rejected, fix and test added"
+    },
+    {
+     "when": "29 June",
+     "what": "Owner approves, release goes live"
+    },
+    {
+     "when": "1 July",
+     "what": "New rates start, bookings correct"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "environment",
+    "term": "Environment",
+    "def": "In a pipeline tool, a named deployment target such as staging or production, which can have its own secrets and rules like required approvers."
+   },
+   {
+    "slug": "acceptance-criteria",
+    "term": "Acceptance criteria",
+    "def": "Short, testable statements, written before building, of what must be true for a piece of work to count as working."
+   },
+   {
+    "slug": "deployment-pipeline",
+    "term": "Deployment pipeline",
+    "def": "The automated steps that take merged code, test it and put it on a server. Often called simply the pipeline."
+   },
+   {
+    "slug": "staging",
+    "term": "Staging",
+    "def": "A copy of the live service, set up the same way, where a release is tried before it reaches customers."
+   },
+   {
+    "slug": "exploratory-testing",
+    "term": "Exploratory testing",
+    "def": "Trying a feature freely, without a script, to find problems nobody thought to write a test for.",
+    "example": "for example, booking a ride for a date in the past or pressing back halfway through checkout"
+   }
+  ],
+  "sources": [
+   {
+    "title": "Managing environments for deployment (GitHub Docs)",
+    "url": "https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments"
+   },
+   {
+    "title": "About protected branches (GitHub Docs)",
+    "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches"
+   },
+   {
+    "title": "Best practices for Claude Code (Claude Code Docs)",
+    "url": "https://code.claude.com/docs/en/best-practices"
+   }
+  ],
+  "source_note": "Drawn from GitHub Docs and Anthropic's Claude Code guidance, rewritten as a neutral page on 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Tester or quality engineer added as a helper"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Works with or without a tester or quality engineer on the team"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Reviewed: independent review of this round's changes applied"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Tech lead",
+  "last_reviewed": "2026-12-25",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Any team",
+  "travels": "Practice travels"
+ },
+ "roles": {
+  "does": "tl",
+  "works_with": [
+   "dev",
+   "pl",
+   "qa"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Quality owned by a tester at the end",
+   "Developers who never test their own work",
+   "Nobody owns quality for agent code"
+  ],
+  "key_questions": [
+   "Who confirms this release is good enough, and who can stop it?",
+   "Who covers when that person is away?",
+   "Do we need a dedicated tester, and for which work?"
+  ],
+  "signs": [
+   "Each significant release names the person who approved it and what they checked",
+   "Developers write and run tests for their own changes",
+   "Bugs go to the team that owns the code and get fixed there"
+  ],
+  "measure": "Bugs found after release",
+  "depends_on": [
+   "C177",
+   "C180"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "People",
+    "text": "One named quality owner for each significant release, and a backup. The role can change each week or belong to a dedicated tester."
+   },
+   {
+    "kind": "Written rule",
+    "text": "Who can say no to a release, who settles shipping with a known problem, and which low-risk changes skip the sign-off."
+   },
+   {
+    "kind": "Setting",
+    "text": "Production waits for the owner's yes in the pipeline tool. If your plan leaves approvals out, the yes goes on the pull request."
+   },
+   {
+    "kind": "Record",
+    "text": "One line for each release: who approved it, what they checked and what they accepted."
+   },
+   {
+    "kind": "Written rule",
+    "text": "Developers write and run the tests for their own changes, agent code included. Bugs go back to the team that owns the code."
+   }
+  ],
+  "status": {
+   "have": "Each significant release has a named person who checks it, can stop it and records the yes. A backup is named, and developers own the tests for their changes.",
+   "partial": "Someone usually checks, but no name is recorded, no backup is set, the owner cannot stop a release, or developers leave the testing to someone else.",
+   "missing": "Nobody is named, so everyone assumes someone else checked."
+  },
+  "proof": [
+   {
+    "look_at": "Five significant releases",
+    "how": "Each shows who approved it and what they checked.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "A no that held",
+    "how": "Find the last release the owner rejected and check that it never reached production. If there is none, reject a harmless release once and watch it stop.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Bugs after release",
+    "how": "Count them, and ask which check would have caught each one. Talk about the check, not the person.",
+    "when": "Every 3 months"
+   }
+  ],
+  "proof_example": "All five releases name an approver and what they tried. One was rejected in March over a wrong price on phones, and it stayed in staging. Four bugs were found after release, down from seven.",
+  "small_team": "The role usually changes each week or falls to the product lead, so you do not need a dedicated tester. Developers still own the automated tests."
+ },
+ "see_also": []
+}

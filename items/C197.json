@@ -1,0 +1,391 @@
+{
+ "id": "C197",
+ "number": "14.8",
+ "previous_numbers": [],
+ "area": "Data engineering and platform",
+ "name": "Data incidents and on-call",
+ "what": "Who responds when a pipeline fails or bad data is published, how users are told, and how it is fixed",
+ "needed_by": "First 90 days",
+ "owner_role": "On-call responder",
+ "notes": "Added 22 Dec 2026. Applies when the team runs its own data platform or lake.",
+ "risk": {
+  "level": "Medium",
+  "text": "Bad data stays published because nobody owns the fix, and the people who use it stop trusting the platform."
+ },
+ "card": {
+  "story": "As a business analyst, I want to be told quickly when published data is wrong and when it will be fixed so that I don't present bad numbers.",
+  "description": "The incident process applied to data: who responds to failed pipelines or bad published data, how affected users are told, how the data is corrected, and a short review afterwards.",
+  "common": [
+   "Same paging tool and severity scale as app incidents",
+   "Banner or status note on affected reports",
+   "Blameless postmortem template"
+  ],
+  "open_source": [],
+  "decision": "Choose whether data problems use the same incident process and on-call rotation as apps, or their own. The usual default is the same process and severity scale, with business-hours response unless a dataset's service level (14.9) needs more. Affected users are told first, then the data is fixed. The tradeoff: a shared process puts more kinds of problem on each person's shift, but two separate ones leave people unsure whom to call."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "14.8",
+  "name": "Data incidents and on-call",
+  "what": {
+   "answer": "A data incident is a failed pipeline or a published dataset that is wrong, late or exposed; handling it means someone responds, users are told, the data is corrected and the cause is reviewed.",
+   "category": "It is the team's existing incident process applied to data. It uses the same [[severity-scale|severity scale]], paging tool and [[postmortem|postmortem]] as app incidents, with a few data-specific steps.",
+   "analogy": "It is like a product recall notice: stop the bad batch reaching more people, tell those who already have it, fix the line, then explain what went wrong.",
+   "analogy_breaks": "A recall pulls physical goods back, but wrong data may already be in a slide deck or a decision, so telling people matters as much as fixing it."
+  },
+  "context": {
+   "center": "Data incident",
+   "boxes": [
+    {
+     "label": "Monitoring alerts",
+     "relation": "start it",
+     "side": "left"
+    },
+    {
+     "label": "User reports",
+     "relation": "start it too",
+     "side": "left"
+    },
+    {
+     "label": "On-call responder",
+     "relation": "leads the response",
+     "side": "right"
+    },
+    {
+     "label": "Affected users",
+     "relation": "told early",
+     "side": "right"
+    },
+    {
+     "label": "Postmortem",
+     "relation": "prevents repeats",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without a clear process, bad data stays published because nobody owns the fix, and other teams stop trusting the platform.",
+   "paragraphs": [
+    "Data problems often surface as a question in a meeting: 'Why does this number look odd?' If nobody owns the answer, the report stays wrong for days while people message each other, and some decisions get made on it.",
+    "Treating data problems as incidents gives them an owner and a clock. Google's Site Reliability Engineering book advises declaring an incident early, for example when users can see the problem or when an hour of analysis has not solved it. The on-call responder confirms the problem, marks affected reports as under review, fixes or rolls back the data, and tells users what to discard. A short blameless [[postmortem|postmortem]] turns the cause into a check or a fix so it doesn't happen again."
+   ],
+   "gains": [
+    "Bad data is pulled or flagged quickly",
+    "Users know what to stop using and when it's fixed",
+    "Causes become checks, not repeats",
+    "Trust survives the occasional mistake"
+   ],
+   "costs": [
+    "More people on the on-call rotation",
+    "Time spent on postmortems",
+    "Admitting errors openly takes some nerve"
+   ],
+   "before": "A wrong dataset stays live for a week while messages go back and forth.",
+   "after": "The dataset is flagged within an hour and fixed the same day, with a note to users."
+  },
+  "who": {
+   "answer": "The on-call responder leads, the data lead decides on user communication, and dataset owners and users are kept informed.",
+   "personas": [
+    {
+     "role": "On-call responder",
+     "icon": "alert",
+     "interaction": "confirms, contains and fixes the problem",
+     "cares": "A clear runbook and authority to pull data.",
+     "frequency": "When alerted"
+    },
+    {
+     "role": "Data lead",
+     "icon": "person",
+     "interaction": "decides who to tell and what to say",
+     "cares": "Honest, early communication.",
+     "frequency": "Per incident"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "is told what to stop using",
+     "cares": "Not making decisions on bad numbers.",
+     "frequency": "Rarely"
+    },
+    {
+     "role": "Support lead",
+     "icon": "chat",
+     "interaction": "routes user reports to the data team",
+     "cares": "Knowing where to send data questions.",
+     "frequency": "Weekly"
+    }
+   ]
+  },
+  "how": {
+   "answer": "An alert or report opens an incident; the on-call responder rates it, flags affected datasets, fixes or rolls back, tells users, and a postmortem follows for serious cases.",
+   "zones": [
+    "Detect",
+    "Respond",
+    "Learn"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "alert",
+     "title": "Alert or report",
+     "detail": "Bookings up 100% overnight"
+    },
+    {
+     "zone": 1,
+     "icon": "list",
+     "title": "Rate severity",
+     "detail": "Same Sev 1 to Sev 4 scale",
+     "arrow": "triage",
+     "person": "On-call rates it"
+    },
+    {
+     "zone": 1,
+     "icon": "flag",
+     "title": "Flag the data",
+     "detail": "Banner on affected reports",
+     "arrow": "contain"
+    },
+    {
+     "zone": 1,
+     "icon": "gear",
+     "title": "Fix or roll back",
+     "detail": "Rerun, or restore last good",
+     "arrow": "fix"
+    },
+    {
+     "zone": 1,
+     "icon": "mail",
+     "title": "Tell users",
+     "detail": "What was wrong, what to redo",
+     "arrow": "notify"
+    },
+    {
+     "zone": 2,
+     "icon": "doc",
+     "title": "Postmortem",
+     "detail": "For Sev 1 and Sev 2",
+     "arrow": "review"
+    },
+    {
+     "zone": 2,
+     "icon": "check",
+     "title": "Add a check",
+     "detail": "So it can't recur silently",
+     "arrow": "prevent"
+    }
+   ],
+   "walk": [
+    "Monitoring fires, or a user reports a number that looks wrong.",
+    "The on-call responder rates it on the shared [[severity-scale|severity scale]], based on who uses the data and how widely.",
+    "Affected datasets and reports get a visible 'under review' note. Known users are told straight away what looks wrong and when the next update will come, so nobody relies on the data while the fix is under way.",
+    "The responder fixes the cause and reruns, or restores the last good version of the table.",
+    "Once it is fixed, users who saw the bad data get a closing note: what was wrong, for which period, and what to redo.",
+    "Serious incidents get a blameless [[postmortem|postmortem]] within a week.",
+    "The postmortem's main action is usually a new check, so the same failure is caught automatically next time."
+   ],
+   "edge_cases": [
+    "What if the bad data reached customers? Treat it as higher severity and involve communications.",
+    "What if personal data was exposed? That is a security incident; follow the company's breach process (7.5), which may have legal notice deadlines under privacy law such as GDPR or a US state privacy law.",
+    "What if a system uses the data, such as a pricing model? A banner doesn't stop it, so pause its feed or switch it to the last good version, then check what it already did. If the fix takes days, leave the flag up and send a daily update."
+   ]
+  },
+  "when": {
+   "answer": "Use the process for any problem with a dataset or report that someone outside the data team relies on.",
+   "fit": [
+    "Wrong or incomplete published data",
+    "Late data past its service level",
+    "Pipeline failures affecting reports",
+    "Data exposed to the wrong people"
+   ],
+   "nofit": [
+    "Failures in sandbox or development work",
+    "A user misunderstanding a correct number"
+   ],
+   "alternative": "A misunderstanding is a support question; answer it and improve the dataset's documentation."
+  },
+  "example": {
+   "answer": "A data incident process limited the damage when a dataset double-counted scheduled airport bookings.",
+   "story": [
+    "On a Tuesday, Larkway's Head of Larkway for Business asked why scheduled airport bookings for the coming weekend had doubled overnight. Support routed the question to the data team.",
+    "The on-call responder, the data engineer that week, confirmed a pipeline had loaded Monday's file twice. Each day's file lists every upcoming booking and reports read the latest one, so every booking was counted twice. He rated it Sev 3 because three internal reports used it, and flagged the dataset as under review. The data lead told the three report owners to wait.",
+    "He restored the previous version of the table, fixed the load to replace rather than append, and reran Monday. By noon the numbers were right.",
+    "The data lead then messaged the three report owners again: Monday's figures were doubled, now corrected, so recheck anything exported that morning. A Sev 3 needs no full [[postmortem|postmortem]], but the team noted the cause and added a duplicate-file check that Friday.",
+    "Without the process, the business team might have assumed demand had surged and paid drivers extra incentives to cover a weekend rush that was never coming."
+   ],
+   "timeline": [
+    {
+     "when": "Tue 8am",
+     "what": "Business owner asks why bookings doubled"
+    },
+    {
+     "when": "Tue 8:30",
+     "what": "Rated Sev 3, dataset flagged"
+    },
+    {
+     "when": "Tue 11am",
+     "what": "Table restored, load fixed"
+    },
+    {
+     "when": "Tue noon",
+     "what": "Users told to recheck exports"
+    },
+    {
+     "when": "Friday",
+     "what": "Duplicate-file check added"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "severity-scale",
+    "term": "Severity scale",
+    "def": "One set of levels, such as Sev 1 to Sev 4, used for bugs, incidents and tickets, so everyone agrees how urgent something is."
+   },
+   {
+    "slug": "postmortem",
+    "term": "Postmortem",
+    "def": "A short blameless review after an incident: what happened, why, and what will change, with tracked actions."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Managing Incidents (Google SRE book)",
+    "url": "https://sre.google/sre-book/managing-incidents/"
+   },
+   {
+    "title": "Postmortem Culture: Learning from Failure (Google SRE book)",
+    "url": "https://sre.google/sre-book/postmortem-culture/"
+   }
+  ],
+  "source_note": "Drawn from the Google Site Reliability Engineering book chapters on managing incidents and postmortem culture, read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-22",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "On-call responder",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "Practice travels"
+ },
+ "roles": {
+  "does": "oc",
+  "works_with": [
+   "de",
+   "dl",
+   "dso",
+   "sup"
+  ]
+ },
+ "fit": {
+  "applies_if": {
+   "any": [
+    "own_data_platform"
+   ]
+  },
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Data incidents treated as nobody's emergency",
+   "No on-call for critical datasets",
+   "No postmortems for data failures"
+  ],
+  "key_questions": [
+   "Who responds when a critical dataset breaks at night?",
+   "Do data incidents get postmortems?"
+  ],
+  "signs": [
+   "Critical datasets have an incident process",
+   "Data incidents get postmortems"
+  ],
+  "measure": "Time to restore a broken critical dataset",
+  "depends_on": [
+   "C087",
+   "C196"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "One incident process for data, with a severity scale, either shared with apps or separate. It says what counts, how anyone reports bad data, and that exposed personal data follows the breach process (7.5)."
+   },
+   {
+    "kind": "People",
+    "text": "A named responder in business hours, or for longer where a dataset's service level (14.9) needs it."
+   },
+   {
+    "kind": "Routine",
+    "text": "Mark the affected data as under review and tell users right away, before fixing it. Tell them again when it is corrected, including what to redo."
+   },
+   {
+    "kind": "Routine",
+    "text": "If another system uses the bad data, pause its feed or switch it to the last good version."
+   },
+   {
+    "kind": "Routine",
+    "text": "A blameless postmortem within a week for serious incidents, which usually adds a new check."
+   }
+  ],
+  "status": {
+   "have": "Data problems have one known process and a named responder. Users are told before the fix and after it, feeds to other systems can be paused, exposed data follows the breach process, and serious cases get a postmortem.",
+   "partial": "A responder or a process exists, but people are unsure who to call, users are not told promptly, other systems keep using bad data, exposed data has no route, or serious cases get no postmortem.",
+   "missing": "Nobody is named to respond to bad data, and there is no agreed way to tell the people using it."
+  },
+  "proof": [
+   {
+    "look_at": "A practice incident",
+    "how": "Plant a fault in a copy of a dataset. The responder rates it, marks the copy as under review, drafts the note to users and restores the last good version.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "The last three incidents",
+    "how": "For each, compare the time users were told with the time of the fix, and note how long the data was broken. Leave out any that exposed personal data.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "The practice incident was rated, marked and restored in 50 minutes. In all three real incidents, users were told before the fix. The longest took four hours to restore."
+ },
+ "see_also": []
+}

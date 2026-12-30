@@ -1,0 +1,444 @@
+{
+ "id": "C220",
+ "number": "4.13",
+ "previous_numbers": [],
+ "area": "Delivery pipeline",
+ "name": "Signed builds and provenance",
+ "what": "Each build is signed, and carries a record of the code, pipeline and inputs it came from, so anyone can check that what runs is what the team built",
+ "needed_by": "First year",
+ "owner_role": "Platform and operations lead",
+ "notes": "",
+ "risk": {
+  "level": "Medium",
+  "text": "A build changed or pushed from outside the pipeline reaches production, and nobody can prove which code is actually running."
+ },
+ "card": {
+  "story": "As a platform lead, I want every deployed build signed and traceable to its source, so that we can prove what is running and block anything we did not build.",
+  "description": "The pipeline signs each build and attaches a provenance record: the commit, the pipeline run and the inputs. Deployment checks the signature and refuses unsigned builds. Commits can be signed too.",
+  "common": [
+   "Sigstore Cosign for signing container images",
+   "Notation (Notary Project) for signing with keys held in a secrets store",
+   "GitHub artifact attestations (Enterprise Cloud plan for private repos) or similar provenance from the CI service",
+   "The SLSA framework for build integrity levels",
+   "Signed commits on the code host"
+  ],
+  "open_source": [
+   "Sigstore Cosign (Apache 2.0)",
+   "Notation, Notary Project (Apache 2.0)",
+   "in-toto (Apache 2.0) supply chain attestations"
+  ],
+  "decision": "Choose how far to go: signed builds only, signed builds plus provenance, or deployment that refuses anything unsigned. The usual default is to sign and record provenance in the pipeline during the first year, then turn on refusal once it is reliable. A group with strict customers or regulators can bring this forward to launch. The tradeoff: refusal stops tampered builds but can block an urgent fix if signing breaks."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "name": "Signed builds and provenance",
+  "what": {
+   "answer": "Signed builds carry a [[signature|digital signature]] and a [[provenance|provenance]] record, so anyone can check that what is running came from the team's [[pipeline|pipeline]] and code.",
+   "category": "It is a security control that protects the [[supply-chain|software supply chain]], and it runs in the [[pipeline|pipeline]]. It sits next to the [[sbom|software bill of materials]] (4.12), which lists what is inside a build, and the container [[registry|registry]] (5.8), which already limits who can add a build. Signing adds proof that anyone can check.",
+   "analogy": "It is like a sealed, signed delivery note that says which warehouse packed the box and when.",
+   "analogy_breaks": "A paper seal can be faked; a digital signature cannot, without the signing key."
+  },
+  "context": {
+   "center": "Signed build",
+   "boxes": [
+    {
+     "label": "Source code",
+     "relation": "is recorded",
+     "side": "left"
+    },
+    {
+     "label": "Pipeline",
+     "relation": "builds and signs",
+     "side": "left"
+    },
+    {
+     "label": "Registry",
+     "relation": "stores it",
+     "side": "right"
+    },
+    {
+     "label": "Deployment",
+     "relation": "checks the signature",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without signing, a team relies on access rules alone: if one password or permission slips, a tampered build can reach production, and nobody can prove which code is running.",
+   "paragraphs": [
+    "Attackers increasingly target the path from code to production. They use a stolen [[registry|registry]] password, slip harmful code into a package the team depends on, or change a build machine so it adds a hidden way in. The code in the repository looks fine; what runs is not.",
+    "Signing closes one of those gaps. The [[pipeline|pipeline]] signs each build with an identity only it has, and records where the build came from. Deployment checks the [[signature|signature]], so a build pushed by anyone else is refused. It does not prove the build is safe: a poisoned package or a hijacked [[pipeline|pipeline]] still gets a valid [[signature|signature]]. Dependency scanning (4.7) and a hardened [[pipeline|pipeline]] (5.6) cover those.",
+    "Signing also helps after something goes wrong. When a strange process appears in production, the team can look at the [[provenance|provenance]] of every running build and say exactly which commit and which [[pipeline|pipeline]] run it came from, instead of guessing. The [[sbom|software bill of materials]] (4.12) adds which libraries are inside. Customers and auditors increasingly ask for this evidence as part of [[supply-chain|supply chain]] security reviews."
+   ],
+   "gains": [
+    "Builds pushed outside the pipeline are refused",
+    "Any running build can be traced to its code",
+    "Evidence for security reviews and customers"
+   ],
+   "costs": [
+    "Signing keys or identities must be managed",
+    "A signing failure can block deployments",
+    "Setup takes time to get right"
+   ],
+   "before": "Someone with [[registry|registry]] access pushes a changed [[container-image|container image]], and it goes live.",
+   "after": "Deployment refuses the image because the pipeline did not sign it."
+  },
+  "who": {
+   "answer": "The platform lead sets it up, the tech lead keeps deployments working, security uses the records, and customers rely on it indirectly.",
+   "personas": [
+    {
+     "role": "Platform and operations lead",
+     "icon": "shield",
+     "interaction": "sets up signing and checks",
+     "cares": "Nothing runs that the team did not build.",
+     "frequency": "At setup, then rarely"
+    },
+    {
+     "role": "Tech lead",
+     "icon": "code",
+     "interaction": "keeps releases flowing when checks fail",
+     "cares": "Clear errors and a safe override.",
+     "frequency": "When it breaks"
+    },
+    {
+     "role": "IT security",
+     "icon": "search",
+     "interaction": "uses provenance in reviews and incidents",
+     "cares": "Proof of what is running.",
+     "frequency": "Quarterly"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "person",
+     "interaction": "never see it but feel it when it fails",
+     "cares": "That the app they pay through has not been tampered with.",
+     "frequency": "Only when something breaks"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The pipeline builds, signs and records provenance; the registry stores both; deployment verifies the signature before running anything.",
+   "zones": [
+    "Pipeline",
+    "Registry",
+    "Production"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "git",
+     "title": "Build from commit",
+     "detail": "Commit a1b2c3 on main"
+    },
+    {
+     "zone": 0,
+     "icon": "key",
+     "title": "Sign the build",
+     "detail": "Pipeline identity, no key file",
+     "arrow": "sign"
+    },
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Record provenance",
+     "detail": "Commit, run, inputs",
+     "arrow": "attest"
+    },
+    {
+     "zone": 1,
+     "icon": "database",
+     "title": "Store together",
+     "detail": "Image plus signature",
+     "arrow": "push"
+    },
+    {
+     "zone": 2,
+     "icon": "check",
+     "title": "Verify on deploy",
+     "detail": "Unsigned: refused",
+     "arrow": "deploy"
+    }
+   ],
+   "walk": [
+    "The pipeline builds from a specific commit on main.",
+    "It signs the build using a [[pipeline-identity|pipeline identity]] that lasts only minutes, so there is no saved key for anyone to steal.",
+    "It records provenance: which commit, which pipeline run, which inputs.",
+    "The build, signature and provenance are stored together in the registry.",
+    "Before running a build, deployment checks that the [[signature|signature]] is valid and that it came from the team's own repository and [[pipeline|pipeline]]. Anyone can sign a build, so a valid [[signature|signature]] from an unknown signer is refused too."
+   ],
+   "edge_cases": [
+    "What if signing breaks during an urgent fix? Keep a documented, logged [[break-glass|break-glass path]] that two people must approve.",
+    "What about older guides that use Docker Content Trust? Registries are moving away from it. Azure Container Registry, for example, removes it completely on 31 March 2028. Cosign and Notation are the newer tools.",
+    "What about third-party images? Use vendors' own signatures where they publish them, or rebuild and sign them yourself.",
+    "What about commits? A signed commit shows who signed it, which is harder to fake than the author name Git records. The signer is not always the person who wrote the change. It complements build signing but does not replace it."
+   ]
+  },
+  "when": {
+   "answer": "Start in the first year, once the pipeline and the registry's access rules are settled. Bring it forward if strict customers or regulators ask for proof.",
+   "fit": [
+    "Services holding customer or personal data",
+    "Teams asked for supply chain evidence",
+    "Anything deployed as containers",
+    "Teams with several people or tools that can push to the registry"
+   ],
+   "nofit": [
+    "Throwaway prototypes",
+    "Static sites built and served by one managed host"
+   ],
+   "alternative": "Where the hosting platform builds and deploys directly from the repository, its own build logs and protected branches give part of the same assurance."
+  },
+  "example": {
+   "answer": "Larkway's deployment refused an image pushed with a stolen password.",
+   "story": [
+    "The laptop of a contractor working on Larkway's billing service is compromised. An attacker finds an old registry password on it, one that should have been turned off when pushing was limited to the pipeline, and pushes a changed image of the service.",
+    "At the next deploy, the check finds no pipeline signature on the image and refuses it. An alert goes to the platform lead.",
+    "The platform lead rotates the password and removes the image. The tech lead uses provenance records to confirm that every running build came from main.",
+    "In the review afterwards, the team turns on signed commits for main, turns off every remaining registry password, and adds an alert for any push to the registry that did not come from the pipeline.",
+    "Without signing, the changed image would have deployed and run alongside real bookings and invoices."
+   ],
+   "timeline": [
+    {
+     "when": "Day 1",
+     "what": "Changed image pushed"
+    },
+    {
+     "when": "Day 1",
+     "what": "Deploy refuses it"
+    },
+    {
+     "when": "Day 2",
+     "what": "Access rotated, builds verified"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "provenance",
+    "term": "Provenance",
+    "def": "A record of where a build came from: the code commit, the pipeline run and the inputs used to make it."
+   },
+   {
+    "slug": "signature",
+    "term": "Digital signature",
+    "def": "A code attached to a file that proves who produced it and that nothing has changed since. Anyone can check it, but only the signer can make it."
+   },
+   {
+    "slug": "pipeline",
+    "term": "Pipeline",
+    "def": "An automated sequence of steps that takes a code change from commit to production."
+   },
+   {
+    "slug": "supply-chain",
+    "term": "Software supply chain",
+    "def": "All the outside code, tools and services that go into building and running your software."
+   },
+   {
+    "slug": "sbom",
+    "term": "Software bill of materials",
+    "def": "A machine-readable list of every component in a piece of software, often shortened to SBOM."
+   },
+   {
+    "slug": "registry",
+    "term": "Registry",
+    "def": "A private store for finished builds, such as container images. The hosting platform fetches them from it to run them."
+   },
+   {
+    "slug": "container-image",
+    "term": "Container image",
+    "def": "A package holding an app and everything it needs to run."
+   },
+   {
+    "slug": "pipeline-identity",
+    "term": "Pipeline identity",
+    "def": "A temporary login the CI service issues to one pipeline run. It expires within minutes, so there is no saved password or key to steal."
+   },
+   {
+    "slug": "break-glass",
+    "term": "Break-glass path",
+    "def": "An emergency way around a control, used only when normal steps fail, with every use recorded."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Sigstore overview",
+    "url": "https://docs.sigstore.dev/about/overview/"
+   },
+   {
+    "title": "SLSA specification, version 1.2",
+    "url": "https://slsa.dev/spec/v1.2/"
+   },
+   {
+    "title": "Artifact attestations (GitHub Docs)",
+    "url": "https://docs.github.com/en/actions/concepts/security/artifact-attestations"
+   },
+   {
+    "title": "About commit signature verification (GitHub Docs)",
+    "url": "https://docs.github.com/en/authentication/managing-commit-signature-verification/about-commit-signature-verification"
+   },
+   {
+    "title": "Development lifecycle (AWS DevOps Guidance)",
+    "url": "https://docs.aws.amazon.com/wellarchitected/latest/devops-guidance/development-lifecycle.html"
+   },
+   {
+    "title": "Transition from Docker Content Trust to Notary Project (Microsoft Learn)",
+    "url": "https://learn.microsoft.com/azure/container-registry/container-registry-content-trust-deprecation"
+   }
+  ],
+  "source_note": "Drawn from the Sigstore and SLSA documentation, GitHub Docs on attestations and signed commits, and AWS DevOps Guidance, read 24 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-23",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Content written after the check against outside frameworks: AWS DevOps Guidance cryptographic signing"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Named as the one home for signing, first year, with a note that strict customers can bring it forward; builds on the registry in 5.8"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Reviewed: independent review of this round's changes applied"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Platform and operations lead",
+  "last_reviewed": "2026-12-25",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 3: first year",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "Stays in software"
+ },
+ "roles": {
+  "does": "plat",
+  "works_with": [
+   "tl",
+   "sec"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": [
+   "charges",
+   "public_sector"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "Signing builds but never checking signatures",
+   "Accepting any valid signature instead of only the team's own pipeline",
+   "Treating a signed build as a safe build",
+   "Long-lived signing keys on laptops",
+   "No path for urgent fixes when signing fails"
+  ],
+  "key_questions": [
+   "Would deployment refuse a build the pipeline did not sign?",
+   "Where do signing keys or identities live?"
+  ],
+  "signs": [
+   "Deployment verifies every build's signature",
+   "Each running build traces to a commit"
+  ],
+  "measure": "Running builds without a valid signature",
+  "depends_on": [
+   "C057",
+   "C073"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Setting",
+    "text": "The pipeline signs every build with an identity that lasts only minutes. No signing key sits on a laptop."
+   },
+   {
+    "kind": "Record",
+    "text": "A record kept with each build: the commit, the pipeline run and the inputs it came from."
+   },
+   {
+    "kind": "Setting",
+    "text": "Each deploy checks that the signature is valid and came from your own repository and pipeline. Anything else is refused, including a valid signature from someone else."
+   },
+   {
+    "kind": "Written rule",
+    "text": "When refusal is turned on: before launch if customers or regulators are strict, otherwise once signing has proved reliable."
+   },
+   {
+    "kind": "Written rule",
+    "text": "The path for an urgent fix when signing breaks. Two people approve it, and it is logged."
+   }
+  ],
+  "status": {
+   "have": "Every live build is signed by the pipeline and traces to its commit. Each deploy refuses a build without your own pipeline's signature. An urgent path is agreed for when signing breaks.",
+   "partial": "Builds are signed or traced to a commit, but not both, or not all of them. Or both are done, but deploys do not refuse a bad signature yet, any valid signature passes, or there is no urgent path.",
+   "missing": "Builds are not signed, and nobody can prove which code is running."
+  },
+  "proof": [
+   {
+    "look_at": "Two wrong builds",
+    "how": "In staging, try to deploy a harmless unsigned build, then one signed by someone else. Both are refused.",
+    "when": "At setup, then every 6 months"
+   },
+   {
+    "look_at": "What is running now",
+    "how": "For each build in production, check the signature and find its commit. Count any that fail.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Urgent path",
+    "how": "Each use has two names and a reason. If it was never used, two people walk through it in staging.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "Staging refused both wrong builds. All nine running builds have a valid signature and a commit on main. The urgent path was used once, with two approvals.",
+  "small_team": "If your hosting platform builds and deploys straight from the repository, its build logs and a protected main branch give part of the same assurance. Write down that you rely on them."
+ },
+ "see_also": [
+  {
+   "framework": "AWS Well-Architected DevOps Guidance",
+   "item": "Cryptographic signing",
+   "url": "https://docs.aws.amazon.com/wellarchitected/latest/devops-guidance/the-devops-sagas.html",
+   "match": "covered"
+  },
+  {
+   "framework": "OWASP SAMM v2",
+   "item": "Secure Deployment",
+   "url": "https://owaspsamm.org/model/",
+   "match": "covered"
+  }
+ ]
+}

@@ -1,0 +1,388 @@
+{
+ "id": "C195",
+ "number": "14.6",
+ "previous_numbers": [],
+ "area": "Data engineering and platform",
+ "name": "Backfills and reprocessing",
+ "what": "A safe, repeatable way to reload history when logic changes or a feed was missing",
+ "needed_by": "First 90 days",
+ "owner_role": "Data engineer",
+ "notes": "Added 22 Dec 2026. Applies when the team runs its own data platform or lake.",
+ "risk": {
+  "level": "Medium",
+  "text": "Fixing a bug in history means hand-run scripts that double-count or overwrite good data."
+ },
+ "card": {
+  "story": "As a data engineer, I want a safe, repeatable way to reload history so that fixing a past bug doesn't double-count or wipe good data.",
+  "description": "Pipelines are written so they can rerun for any past date range and produce the same result, replacing rather than adding rows. Backfills are run deliberately, logged and checked.",
+  "common": [
+   "Incremental models that rebuild by partition",
+   "Orchestrator backfill runs",
+   "Delta Lake or Snowflake time travel to compare before and after"
+  ],
+  "open_source": [
+   "Dagster (Apache 2.0): partition-aware backfills",
+   "Apache Airflow (Apache 2.0): backfill command",
+   "Delta Lake (Apache 2.0): time travel"
+  ],
+  "decision": "Choose whether a change in logic applies to history or only from now on, and how past periods are rebuilt. The usual default is to build every pipeline so that rerunning a period replaces it, then backfill when past numbers were wrong and compare counts and totals before and after. When history should stay as it was, record the date the rule changed. The tradeoff: this design takes more thought up front, and changed history has to be explained, but later fixes become routine."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "14.6",
+  "name": "Backfills and reprocessing",
+  "what": {
+   "answer": "A backfill is a deliberate rerun of a pipeline for a past period, done safely so the result replaces the old data instead of adding duplicates.",
+   "category": "It is an operational practice that depends on pipelines being [[idempotent|idempotent]], meaning a rerun gives the same result. It uses the orchestrator and the raw layer.",
+   "analogy": "It is like reprinting a corrected page of a book: you replace the wrong page, you don't add a second copy next to it.",
+   "analogy_breaks": "A reprint is visible, but a backfill can quietly change numbers people already reported, so it needs a note to them."
+  },
+  "context": {
+   "center": "Backfill",
+   "boxes": [
+    {
+     "label": "Raw layer",
+     "relation": "source of history",
+     "side": "left"
+    },
+    {
+     "label": "Fixed logic",
+     "relation": "triggers the rerun",
+     "side": "left"
+    },
+    {
+     "label": "Orchestrator",
+     "relation": "runs it by period",
+     "side": "right"
+    },
+    {
+     "label": "Curated tables",
+     "relation": "periods replaced",
+     "side": "right"
+    },
+    {
+     "label": "Report users",
+     "relation": "told what changed",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without safe backfills, fixing a bug in past data means hand-run scripts that double-count or overwrite good data.",
+   "paragraphs": [
+    "Logic changes, late data arrives and bugs are found months later. Each time, someone has to recompute history. If pipelines only ever add rows, rerunning a month doubles it; if they overwrite the whole table, one bad run wipes years of data.",
+    "Designing pipelines to process one period at a time, and to replace that period when rerun, makes reprocessing routine. Orchestrators such as Apache Airflow have a built-in backfill command for exactly this. Because the raw layer keeps original data, any period can be rebuilt. [[time-travel|Time travel]] in table formats such as Delta Lake and Apache Iceberg lets the team compare before and after."
+   ],
+   "gains": [
+    "History can be corrected without manual scripts",
+    "Reruns never double-count",
+    "Late-arriving data can be added cleanly",
+    "Before and after can be compared"
+   ],
+   "costs": [
+    "Pipelines need period-based design from the start",
+    "Large backfills use significant compute",
+    "Changed history must be explained to users"
+   ],
+   "before": "Rerunning March to fix a bug doubles every March total.",
+   "after": "Rerunning March replaces March and leaves other months untouched."
+  },
+  "who": {
+   "answer": "Data engineers design for it and run backfills, the data lead approves large ones, and business owners are told when history changes.",
+   "personas": [
+    {
+     "role": "Data engineer",
+     "icon": "pipeline",
+     "interaction": "designs pipelines by period and runs backfills",
+     "cares": "Reruns that are safe by design.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "Data lead",
+     "icon": "person",
+     "interaction": "approves backfills that change published numbers",
+     "cares": "No silent changes to reported figures.",
+     "frequency": "When needed"
+    },
+    {
+     "role": "Product lead",
+     "icon": "chart",
+     "interaction": "checks before and after totals for their product",
+     "cares": "Knowing which numbers moved and why.",
+     "frequency": "When needed"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "is told when reported history changes",
+     "cares": "Not being surprised in front of a customer.",
+     "frequency": "Rarely"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Pipelines process data in date partitions, meaning one separate chunk per day or month; a backfill reruns chosen partitions, each replacing its old version, then totals are compared and users told.",
+   "zones": [
+    "Plan",
+    "Run",
+    "Check"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "bug",
+     "title": "Find the issue",
+     "detail": "Wrong rule, Jan to Mar"
+    },
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Plan the backfill",
+     "detail": "Periods, cost, who to tell",
+     "arrow": "scope"
+    },
+    {
+     "zone": 1,
+     "icon": "gear",
+     "title": "Fix the logic",
+     "detail": "Reviewed pull request",
+     "arrow": "fix"
+    },
+    {
+     "zone": 1,
+     "icon": "pipeline",
+     "title": "Rerun by month",
+     "detail": "Replace each partition",
+     "arrow": "run"
+    },
+    {
+     "zone": 2,
+     "icon": "search",
+     "title": "Compare totals",
+     "detail": "Before vs after, per month",
+     "arrow": "check"
+    },
+    {
+     "zone": 2,
+     "icon": "mail",
+     "title": "Tell users",
+     "detail": "What changed and why",
+     "arrow": "notify",
+     "person": "Data lead signs off"
+    }
+   ],
+   "walk": [
+    "The team finds an issue affecting a past period, such as a wrong rule from January to March.",
+    "They plan the backfill: which periods, roughly how much compute, and which reports and people are affected.",
+    "The logic fix goes through a normal reviewed pull request.",
+    "The orchestrator reruns each month, and each run replaces that month's data instead of adding to it, because the pipeline is [[idempotent|idempotent]]. Then every table built from it is rerun for the same months, in order, so reports don't mix old and new numbers.",
+    "Totals per month are compared before and after, using [[time-travel|time travel]] where available.",
+    "The data lead signs off and affected users get a short note on what changed and why."
+   ],
+   "edge_cases": [
+    "What if the raw data for that period was deleted under retention? Only periods still held can be rebuilt; note the gap.",
+    "What if the backfill is huge? Run it off-peak in batches so daily loads aren't delayed.",
+    "What if numbers were already shared with customers? Send a correction note with the reason."
+   ]
+  },
+  "when": {
+   "answer": "Plan for backfills from the first pipeline; run one whenever logic changes or past data was missing or wrong.",
+   "fit": [
+    "A rule change that should apply to history",
+    "A bug found in past data",
+    "Late-arriving records from a partner",
+    "A new column that needs past values"
+   ],
+   "nofit": [
+    "Changes that should apply only going forward",
+    "Periods past the retention window"
+   ],
+   "alternative": "If history should not change, record the rule change date and apply it only from then on."
+  },
+  "example": {
+   "answer": "A safe backfill corrected three months of scheduled ride on-time figures without touching any other data.",
+   "story": [
+    "On 1 April, as the quarter closed, a Larkway data engineer found a bug that dated back to January. Scheduled rides with a pickup just after midnight were compared with the wrong day's schedule, so pickups that were on time had been recorded as late. That made the on-time pickup rate look worse than it was.",
+    "He fixed the rule in a reviewed pull request and planned a backfill for January to March, checking with the data lead because the on-time rate is in the quarterly review the business team shares with its customers.",
+    "The orchestrator reran the three months, each replacing its own partition, and then the quarterly on-time table built from them. Data from before January was untouched. April's loads were held until the fix was in, so they used the right rule from the start.",
+    "Before and after totals showed ride counts unchanged and the on-time rate up by 1.2 points. The data lead sent the Head of Larkway for Business a note explaining the correction, before her next customer review.",
+    "Without idempotent pipelines, rerunning those months would have doubled every ride and made the numbers far worse."
+   ],
+   "timeline": [
+    {
+     "when": "1 April",
+     "what": "On-time midnight rides found marked late"
+    },
+    {
+     "when": "Day 2",
+     "what": "Rule fixed and reviewed"
+    },
+    {
+     "when": "Day 3",
+     "what": "Jan to Mar rerun by month"
+    },
+    {
+     "when": "Day 3 pm",
+     "what": "Totals compared, 1.2 point change"
+    },
+    {
+     "when": "Day 4",
+     "what": "Note sent to the business team"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "idempotent",
+    "term": "Idempotent",
+    "def": "Giving the same result however many times it runs, so a rerun replaces rather than duplicates.",
+    "example": "reloading March twice leaves one copy of March"
+   },
+   {
+    "slug": "time-travel",
+    "term": "Time travel",
+    "def": "A table format feature that lets you query a table as it was at an earlier version or time. Old versions are kept only until cleanup removes them."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Apache Airflow documentation",
+    "url": "https://airflow.apache.org/docs/apache-airflow/stable/index.html"
+   },
+   {
+    "title": "Table utility commands (Delta Lake docs)",
+    "url": "https://docs.delta.io/delta-utility/"
+   },
+   {
+    "title": "What is Medallion Architecture? (Databricks blog)",
+    "url": "https://www.databricks.com/blog/what-is-medallion-architecture"
+   }
+  ],
+  "source_note": "Drawn from the Apache Airflow docs, the Delta Lake docs on history and vacuum, and the Databricks glossary, read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-22",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Data lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "de",
+  "works_with": [
+   "dl"
+  ]
+ },
+ "fit": {
+  "applies_if": {
+   "any": [
+    "own_data_platform"
+   ]
+  },
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Backfills run by hand with no record",
+   "Backfills that double-count data",
+   "Not telling users their numbers changed"
+  ],
+  "key_questions": [
+   "How do we reprocess a month of data safely?",
+   "Who tells report users?"
+  ],
+  "signs": [
+   "Backfills are scripted and repeatable",
+   "Users are told when history changes"
+  ],
+  "measure": "Backfills run outside the standard process",
+  "depends_on": [
+   "C192"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Setting",
+    "text": "Pipelines work one period at a time, such as a day or a month. Running a period again replaces its data and never adds to it."
+   },
+   {
+    "kind": "Written rule",
+    "text": "How the team decides whether a new rule applies to past numbers or only from a date, and where that date is recorded."
+   },
+   {
+    "kind": "Routine",
+    "text": "Set steps for a backfill: list the periods, cost and people affected, fix the logic through review, rerun the periods and every table built from them, then compare totals."
+   },
+   {
+    "kind": "People",
+    "text": "A data lead who approves changes to published numbers and makes sure affected users hear what changed and why."
+   },
+   {
+    "kind": "Record",
+    "text": "A log of backfills with the reason, the periods, the totals before and after, and any gap where raw data is gone."
+   }
+  ],
+  "status": {
+   "have": "Rerunning a past period replaces it in every pipeline. Backfills follow one logged process, with totals compared, approval for published numbers and a note to users. Each rule change says whether it applies to the past.",
+   "partial": "Some pipelines rerun safely or some steps are agreed, but others would double the data, backfills go unlogged or unchecked, rule changes do not say whether they apply to the past, or past numbers change without approval or a word to users.",
+   "missing": "The past is fixed with one-off scripts, and nobody has agreed how to rerun a period or who to tell."
+  },
+  "proof": [
+   {
+    "look_at": "The same month twice",
+    "how": "In development, rerun one past month two times. The row count and totals are the same after each run.",
+    "when": "Every 6 months, a different pipeline each time"
+   },
+   {
+    "look_at": "The latest backfill",
+    "how": "Read its log entry. It has the periods, the totals before and after, the approval and the date users were told. If there was none, do a practice one in development.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "March orders gave the same count and total after two reruns. The last backfill changed three months of late-delivery figures, was approved, and report owners were told the same day."
+ },
+ "see_also": []
+}

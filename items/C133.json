@@ -1,0 +1,449 @@
+{
+ "id": "C133",
+ "number": "9.15",
+ "previous_numbers": [],
+ "area": "Running the team",
+ "name": "Key-person risk",
+ "what": "No service that only one person understands",
+ "needed_by": "Before first launch",
+ "owner_role": "Tech lead",
+ "notes": "In a small team, most services start out with only one person who understands them",
+ "risk": {
+  "level": "High",
+  "text": "When the one person who understands a service is away, an outage on it cannot be fixed quickly."
+ },
+ "card": {
+  "story": "As a platform lead, I want every service understood by at least two people so that a vacation or resignation does not stall a service people rely on.",
+  "description": "Key-person risk is when only one person can run or fix something. The team tracks who knows each service and closes gaps through pairing, rotation and written runbooks.",
+  "common": [
+   "Skills or knowledge matrix per service",
+   "Pair and mob programming",
+   "On-call rotation across services",
+   "Runbooks in the repo",
+   "Reports on who has worked on which files, from the source control history or a tool such as CodeScene"
+  ],
+  "open_source": [
+   "Backstage (Apache 2.0), software catalog recording owners per service"
+  ],
+  "decision": "Choose which services need a second person who can run them, and where you will accept the risk of having only one. The usual default is at least two named people who have deployed and fixed every live service, with a runbook, listed before the first launch and tested with a drill. Making the list takes about an hour; pairing and rotating routine work close the gaps. Where a service is too specialized, record who accepted the risk. The tradeoff: pairing and rotation slow delivery a little now in return for resilience later."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "9.15",
+  "name": "Key-person risk",
+  "what": {
+   "answer": "Key-person risk is the danger that a service stops working, or cannot be fixed, because the only person who understands it is on leave, busy or gone; managing it means making sure at least two people can run and repair every service.",
+   "category": "It is a risk the team tracks and a set of practices that reduce it: a per-service knowledge list, [[pair-programming|pairing]], rotation and [[runbook|runbooks]]. Researchers measure it as the [[truck-factor|truck factor]]. It draws on the [[skills-map|skills map]], which shows who knows what.",
+   "analogy": "It is like a small-town water system where only one operator knows how to restart the pumps: everything is fine until that person goes on vacation during a storm.",
+   "analogy_breaks": "A water operator is usually certified and backed by a regional utility, while a small software team has no outside backup unless it builds one."
+  },
+  "context": {
+   "center": "Key-person risk",
+   "boxes": [
+    {
+     "label": "Skills map",
+     "relation": "shows who knows",
+     "side": "left"
+    },
+    {
+     "label": "Service list",
+     "relation": "names two people",
+     "side": "left"
+    },
+    {
+     "label": "Runbooks",
+     "relation": "write it down",
+     "side": "right"
+    },
+    {
+     "label": "Pairing and rotation",
+     "relation": "spread the skill",
+     "side": "right"
+    },
+    {
+     "label": "On-call rotation",
+     "relation": "tests the backup",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Unless the team manages this risk, a vacation, illness or resignation can leave a customer-facing service broken with nobody able to fix it.",
+   "paragraphs": [
+    "On a small product team, nearly every service starts with one builder. That person knows where the settings are, why a strange workaround exists and how to restart it at 2am. Nobody else needs to know, until they do. A study of 133 popular open source projects on GitHub found that 65 percent had a [[truck-factor|truck factor]] of two or less. A small team has even fewer people to spread knowledge across.",
+    "Managing the risk means naming at least two people for every service and checking that the second one can really act. Pairing on changes, rotating who does routine work, and writing [[runbook|runbooks]] each help. Only actually doing the work proves it."
+   ],
+   "gains": [
+    "Services keep running when someone is away",
+    "People can take real vacations without being called",
+    "Resignations are painful, not disastrous",
+    "Knowledge spreads, so the team gets stronger overall"
+   ],
+   "costs": [
+    "Pairing and rotation slow individual work a little",
+    "Writing and testing [[runbook|runbooks]] takes time",
+    "Experts may resist sharing a service they built"
+   ],
+   "before": "The driver payout job fails on a holiday weekend, and the one developer who knows it is camping with no signal.",
+   "after": "The second named person follows the [[runbook|runbook]], restarts the job and fixes it in an hour."
+  },
+  "who": {
+   "answer": "The tech lead tracks the risk, developers pair so a second person can act, the platform lead runs the rotation that tests it, and leadership supports the time it takes.",
+   "personas": [
+    {
+     "role": "Tech lead",
+     "icon": "people",
+     "interaction": "keeps the per-service list and closes gaps",
+     "cares": "No service with only one name.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "Platform and operations lead",
+     "icon": "shield",
+     "interaction": "runs the on-call rotation that tests backups",
+     "cares": "That whoever is [[on-call|on call]] can actually fix things.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "pairs, writes [[runbook|runbooks]] and takes rotations",
+     "cares": "Being able to take leave without worry.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Executive sponsor",
+     "icon": "building",
+     "interaction": "approves the time for pairing and drills",
+     "cares": "That one departure cannot stall a service customers pay for.",
+     "frequency": "Quarterly"
+    },
+    {
+     "role": "Service owner",
+     "icon": "person",
+     "interaction": "never sees it but feels it when it fails",
+     "cares": "That business bookings work on long weekends.",
+     "frequency": "Only when something breaks"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The team lists every service with the people who can run it, flags any with one name, and closes each gap by pairing, rotation and a [[runbook|runbook]] tested by the second person.",
+   "zones": [
+    "Service list",
+    "Daily work",
+    "Drills"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "List services",
+     "detail": "Every service, data feed, job"
+    },
+    {
+     "zone": 0,
+     "icon": "person",
+     "title": "Name who can act",
+     "detail": "Run, deploy, fix, restore",
+     "arrow": "per service"
+    },
+    {
+     "zone": 0,
+     "icon": "alert",
+     "title": "Flag single names",
+     "detail": "Truck factor 1 in red",
+     "arrow": "highlight"
+    },
+    {
+     "zone": 1,
+     "icon": "people",
+     "title": "Pair on changes",
+     "detail": "Second person drives",
+     "arrow": "close gap"
+    },
+    {
+     "zone": 1,
+     "icon": "doc",
+     "title": "Write the runbook",
+     "detail": "runbooks/price-feed.md",
+     "arrow": "record"
+    },
+    {
+     "zone": 1,
+     "icon": "gear",
+     "title": "Rotate the work",
+     "detail": "Deploys, upgrades, on call",
+     "arrow": "spread"
+    },
+    {
+     "zone": 2,
+     "icon": "check",
+     "title": "Backup drill",
+     "detail": "Second person fixes, expert silent",
+     "arrow": "test",
+     "person": "Backup acts alone"
+    },
+    {
+     "zone": 0,
+     "icon": "clock",
+     "title": "Review monthly",
+     "detail": "Update names after changes",
+     "arrow": "each month"
+    }
+   ],
+   "walk": [
+    "Before the first launch, the tech lead lists every service, data feed and scheduled job the team runs. The first list takes about an hour.",
+    "For each one, the list names who can run it, deploy it, fix common problems and restore its data. Being able to read the code is not enough.",
+    "Any service with only one name is flagged. That is a [[truck-factor|truck factor]] of one, the highest risk.",
+    "For flagged services, the next changes are done in [[pair-programming|pairs]], with the second person at the keyboard while the expert guides.",
+    "The pair writes or updates a [[runbook|runbook]] in the [[repository|repository]]: how to restart, deploy, roll back and restore.",
+    "Routine work rotates. Deploys, upgrades and [[on-call|on-call]] shifts move between people so nobody is the default.",
+    "A drill proves it. The second person handles a planned task or a practice failure alone, while the expert stays silent unless asked. Practice failures run on a copy, not on the live service, and the expert steps in if real users could be affected.",
+    "Each month, and after anyone joins or leaves, the tech lead updates the list."
+   ],
+   "edge_cases": [
+    "What if the only expert leaves next week? Spend the week on pairing and [[runbook|runbooks]] for their services, and consider a short outside contract as a bridge.",
+    "What if a service is too specialized for anyone else? Write down that the risk is accepted, who accepted it, and what happens if it fails.",
+    "What if AI agents wrote much of the code? Agents do not hold knowledge between sessions, so a person still needs to understand and be named for it."
+   ]
+  },
+  "when": {
+   "answer": "Name two people for each service before its first launch, then check the list every month and whenever someone joins, leaves or goes on long leave.",
+   "fit": [
+    "Any customer-facing service",
+    "Data feeds that other teams depend on",
+    "Scheduled jobs that fail quietly, like nightly imports",
+    "Services built by one person or one contractor"
+   ],
+   "nofit": [
+    "Throwaway prototypes that will be deleted soon",
+    "Rented software where the vendor provides support",
+    "One-off analysis with no ongoing use"
+   ],
+   "alternative": "For rented software, teams manage the risk through the vendor's support contract and by naming two internal admins in the [[tool-register|tool register]]."
+  },
+  "example": {
+   "answer": "A planned drill a month before launch showed that the backup person for a nightly pricing data feed could not restore it, and fixing that early avoided a real outage.",
+   "story": [
+    "A month before scheduled rides for business launched, Larkway's service list showed the nightly feed of past trip prices, which the price-estimate model learns from. It had two names: the data engineer who built it, and a developer as backup. On paper, the risk was covered.",
+    "On 4 February the tech lead ran a drill. The developer was asked to restore the feed from a backup while the data engineer stayed silent. It took three hours and failed twice. The [[runbook|runbook]] missed a step about re-running the last two days of imports.",
+    "The two of them paired to fix the [[runbook|runbook]] and ran the drill again. The second time it took 25 minutes.",
+    "In April, seven weeks after launch, the data engineer was out sick when the feed broke after a change in the trips database. The developer restored it in half an hour using the [[runbook|runbook]]. Upfront prices for scheduled business rides kept using fresh data.",
+    "Without the drill, the backup name would have been false comfort, and the price estimates would have run on stale data until the data engineer was back."
+   ],
+   "timeline": [
+    {
+     "when": "2 February",
+     "what": "Feed listed with two names"
+    },
+    {
+     "when": "4 February",
+     "what": "Drill fails: 3 hours, 2 tries"
+    },
+    {
+     "when": "5 February",
+     "what": "Runbook fixed by pairing"
+    },
+    {
+     "when": "6 February",
+     "what": "Repeat drill: 25 minutes"
+    },
+    {
+     "when": "22 April",
+     "what": "Real failure fixed by backup"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "pair-programming",
+    "term": "Pair programming",
+    "def": "Two people working on the same task at one screen, one typing and one reviewing, swapping often. It spreads knowledge quickly."
+   },
+   {
+    "slug": "runbook",
+    "term": "Runbook",
+    "def": "Step-by-step instructions for running or fixing one service, such as how to restart it, deploy it or restore its data."
+   },
+   {
+    "slug": "truck-factor",
+    "term": "Truck factor",
+    "def": "The smallest number of people who would have to leave before a project or service could no longer be maintained. Also called bus factor. A value of one means a single person."
+   },
+   {
+    "slug": "skills-map",
+    "term": "Skills map",
+    "def": "A table of the skills the team needs and each person's level in each one."
+   },
+   {
+    "slug": "repository",
+    "term": "Repository",
+    "def": "A folder of files tracked by Git, usually hosted on a code host such as GitHub, GitLab or Bitbucket, that keeps every past version and who changed it."
+   },
+   {
+    "slug": "on-call",
+    "term": "On call",
+    "def": "Being the named person who responds to alerts and outages during a set period, with the others free to ignore alerts."
+   },
+   {
+    "slug": "tool-register",
+    "term": "Tool register",
+    "def": "A list of every app and service the team uses, with owner, cost, renewal date, data held and admins."
+   }
+  ],
+  "sources": [
+   {
+    "title": "A Novel Approach for Estimating Truck Factors (Avelino and others, arXiv)",
+    "url": "https://arxiv.org/abs/1604.06766"
+   },
+   {
+    "title": "On Pair Programming (Böckeler and Siessegger, martinfowler.com)",
+    "url": "https://martinfowler.com/articles/on-pair-programming.html"
+   }
+  ],
+  "source_note": "Drawn from a 2016 study of truck factors in 133 GitHub projects and an article on pair programming and knowledge silos, read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Due date moved from \"First 90 days\" to \"Before first launch\""
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Dates and timing now match \"Before first launch\"; example moved to the month before launch"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Reviewed: independent review of this round's changes applied"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Tech lead",
+  "last_reviewed": "2026-12-25",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "General practice",
+  "reach": "Any team",
+  "travels": "Practice travels"
+ },
+ "roles": {
+  "does": "tl",
+  "works_with": [
+   "plat",
+   "dev",
+   "sp"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Only one person knows how billing or deploys work",
+   "Knowledge in heads, not documents",
+   "Vacations cause outages"
+  ],
+  "key_questions": [
+   "Which systems would stall if one person left tomorrow?",
+   "Is their knowledge written down?"
+  ],
+  "signs": [
+   "Every service had two named people before it launched",
+   "Backups have proved it in a drill",
+   "Key knowledge is written down"
+  ],
+  "measure": "Critical systems known by one person",
+  "depends_on": [
+   "C090"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Record",
+    "text": "A list of every service, data feed and scheduled job, with who can run, deploy, fix and restore each one."
+   },
+   {
+    "kind": "People",
+    "text": "At least two names on every live service."
+   },
+   {
+    "kind": "Record",
+    "text": "A runbook for each service: restart, deploy, roll back and restore."
+   },
+   {
+    "kind": "Routine",
+    "text": "Deployments, upgrades and on-call shifts rotate, and the list is updated monthly and after anyone joins or leaves."
+   },
+   {
+    "kind": "Written rule",
+    "text": "Where one name is accepted, who accepted the risk and until when."
+   }
+  ],
+  "status": {
+   "have": "Every live service has a runbook and two named people who have both done the work, or a written decision to accept one name.",
+   "partial": "The list exists, but some services have one name and no plan, or the second person has never done the work.",
+   "missing": "Nobody has checked which services rest on one person."
+  },
+  "proof": [
+   {
+    "look_at": "A drill",
+    "how": "The second person deploys or restores the service from the runbook, on a copy, while the expert stays silent.",
+    "when": "Every 3 months, a different service each time"
+   },
+   {
+    "look_at": "Services with one name",
+    "how": "Count them. Each has a plan with a date, or a name beside the accepted risk.",
+    "when": "Monthly"
+   },
+   {
+    "look_at": "Who did it last",
+    "how": "Look at who ran the last ten deployments. It is not always the same person.",
+    "when": "Every 3 months"
+   }
+  ],
+  "proof_example": "The backup restored the booking database alone in 40 minutes. One service still has one name, and pairing starts in May.",
+  "small_team": "A lone developer writes down that the risk is accepted and what happens if a service fails. Keep the runbooks, and arrange for an outside person who has used them once."
+ },
+ "see_also": []
+}

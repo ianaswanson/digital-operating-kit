@@ -1,0 +1,424 @@
+{
+ "id": "C239",
+ "number": "6.17",
+ "previous_numbers": [],
+ "area": "Operations and SRE",
+ "name": "Fraud, fake accounts and harmful content",
+ "what": "What people may not do with the product, who looks at reports, and how someone appeals a decision",
+ "needed_by": "First 90 days",
+ "owner_role": "Product lead",
+ "notes": "This item is about people who misuse the product. Automated traffic is stopped at the edge (5.4), stolen accounts and attacks go to security monitoring (7.14), and a person in danger goes to the safety line or emergency contact, never into this queue",
+ "risk": {
+  "level": "High",
+  "text": "Cheats and abusers drive out honest users and cost real money, or honest users are locked out by a mistake with nobody to ask."
+ },
+ "card": {
+  "story": "As a customer, I want fake accounts and abuse dealt with quickly, and a person to ask if I am blocked by mistake, so that I can trust the service.",
+  "description": "A short set of rules says what is not allowed. People can report a problem in the product, a named person reviews reports and warning signs, and the response fits the harm. Anyone who is limited or removed is told why and can appeal to someone else.",
+  "common": [
+   "A one-page rules list, linked from the terms of use",
+   "A report button that feeds the support desk queue",
+   "A payment provider's fraud checks, for example Stripe Radar or Adyen Protect",
+   "Content checks that flag text or images, for example Azure AI Content Safety or OpenAI's moderation endpoint"
+  ],
+  "open_source": [
+   "Coop (Apache 2.0), a queue for reviewing reported content",
+   "Osprey (Apache 2.0), a rules engine that spots abuse as it happens"
+  ],
+  "decision": "Choose what is not allowed, and how much is decided by software and how much by a person. The usual default is a one-page list of rules, a report button, software that flags and slows things down, a named person who decides anything that costs someone their account, and a different person for appeals. The tradeoff: human review is slower and costs staff time, but software alone blocks honest people and can miss new tricks."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "name": "Fraud, fake accounts and harmful content",
+  "what": {
+   "answer": "This is how a service handles people who misuse it: a few clear rules, a way to report, a person who decides, and a way to appeal.",
+   "category": "It is a policy with a small working routine behind it. It builds on the terms of use (8.13) and the support desk (6.8). Large platforms have [[trust-and-safety|trust and safety]] teams. A small service may need one page and one name.",
+   "analogy": "It is like the house rules at a community pool: posted at the gate, applied by a lifeguard, with a manager to talk to if you think the call was wrong.",
+   "analogy_breaks": "A lifeguard sees everyone. Online, most misuse is found from reports and patterns, so some honest people look suspicious."
+  },
+  "context": {
+   "center": "Misuse and appeals",
+   "boxes": [
+    {
+     "label": "Terms of use",
+     "relation": "say what is allowed",
+     "side": "left"
+    },
+    {
+     "label": "Users and customers",
+     "relation": "report problems",
+     "side": "left"
+    },
+    {
+     "label": "Payment provider",
+     "relation": "flags risky cards",
+     "side": "left"
+    },
+    {
+     "label": "Support desk",
+     "relation": "reviews each case",
+     "side": "right"
+    },
+    {
+     "label": "Legal counsel",
+     "relation": "advises on hard cases",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, each case is decided from scratch by whoever sees it first, abusers learn what they can get away with, and honest people are blocked with no way back.",
+   "paragraphs": [
+    "Some users will misuse any product open to the public. The common kinds are fake accounts, stolen payment cards, people selling on something meant for one customer, and abusive or illegal messages, images and reviews. Tools at the edge (5.4) stop robots. They do not stop a real person with a stolen card.",
+    "Overreacting does harm too: a rule that catches fraud also catches a real customer who behaves unusually. If the only answer is \"your account is closed\", that customer is gone. So the rules, the reviewer and the [[appeal|appeal]] belong together."
+   ],
+   "gains": [
+    "The same case gets the same answer each time",
+    "Fraud is spotted in days, not at month end",
+    "A mistake can be put right"
+   ],
+   "costs": [
+    "Someone's time every week, including unpleasant reading",
+    "Extra checks that slow some honest customers",
+    "Rules that need updating as tricks change"
+   ],
+   "before": "Two people in support give opposite answers to the same report.",
+   "after": "The rule is on the page, the reviewer applies it, and the reason is recorded."
+  },
+  "who": {
+   "answer": "The product lead sets the rules, support reviews cases, developers build the report button and limits, legal counsel helps with hard cases, and users report and appeal.",
+   "personas": [
+    {
+     "role": "Product lead",
+     "icon": "list",
+     "interaction": "writes the rules and checks the numbers",
+     "cares": "Less harm, few honest people blocked.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "Support lead",
+     "icon": "chat",
+     "interaction": "reviews reports and decides most cases",
+     "cares": "Clear rules and a quick second opinion.",
+     "frequency": "Daily"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "builds the report button, limits and flags",
+     "cares": "Warning signs that are worth a look.",
+     "frequency": "As tricks change"
+    },
+    {
+     "role": "Legal counsel",
+     "icon": "building",
+     "interaction": "says what must be reported or removed",
+     "cares": "That duties and deadlines are met.",
+     "frequency": "Hard cases"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "person",
+     "interaction": "report misuse, or appeal a decision",
+     "cares": "To be heard, and told what happened.",
+     "frequency": "Rarely, but it matters"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The team writes a few rules, collects reports and warning signs in one queue, has a person decide with a set of fitting responses, and tells people how to appeal.",
+   "zones": [
+    "Rules",
+    "Queue",
+    "Decision"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Write the rules",
+     "detail": "One page: what is not allowed"
+    },
+    {
+     "zone": 1,
+     "icon": "flag",
+     "title": "Let people report",
+     "detail": "Button by messages and bookings",
+     "arrow": "open"
+    },
+    {
+     "zone": 1,
+     "icon": "alert",
+     "title": "Watch for signs",
+     "detail": "Over 20 bookings in 3 days",
+     "arrow": "also flag"
+    },
+    {
+     "zone": 2,
+     "icon": "person",
+     "title": "A person decides",
+     "detail": "Warn, limit, pause or close",
+     "arrow": "review",
+     "person": "Named reviewer"
+    },
+    {
+     "zone": 2,
+     "icon": "mail",
+     "title": "Say why",
+     "detail": "The rule, and how to appeal",
+     "arrow": "tell them"
+    },
+    {
+     "zone": 2,
+     "icon": "people",
+     "title": "Hear the appeal",
+     "detail": "Someone else looks again",
+     "arrow": "if asked"
+    },
+    {
+     "zone": 0,
+     "icon": "chart",
+     "title": "Learn from cases",
+     "detail": "Update rules and signs",
+     "arrow": "every month"
+    }
+   ],
+   "walk": [
+    "The product lead lists what is not allowed, in plain words with an example each, and links it from the terms of use.",
+    "Every place where people can post, message or book has a way to report. Reports land in one queue, usually the support desk.",
+    "Software adds [[warning-sign|warning signs]] to the same queue, such as many bookings from a new account. A sign may slow someone down, for example by asking for payment first. It never closes an account.",
+    "A named reviewer looks at the facts and picks a response that fits: do nothing, warn, set a limit, pause or close. Anyone in danger goes to emergency contacts at once, not into the queue.",
+    "The person is told what was decided, which rule it broke and how to appeal. It does not normally name who reported them, or give details that would help someone cheat. Some laws, such as the EU's Digital Services Act, also require you to say what facts you relied on and whether software was used.",
+    "An [[appeal|appeal]] goes to someone who did not make the first decision. Mistakes are put right, with an apology.",
+    "Each month the product lead looks at the cases, the losses and the share of decisions reversed, and updates the rules."
+   ],
+   "edge_cases": [
+    "What does the law ask for? It varies by place and by kind of service. The EU's Digital Services Act makes every service that hosts what users post offer a way to report illegal content, and give reasons when it acts on a post or account. The UK's Online Safety Act requires reporting and complaints routes on many services where users can see each other's posts. A US law gives platforms 48 hours to remove intimate images shared without consent once a valid request arrives.",
+    "What about material that is itself a crime, such as images of child abuse? Do not forward, copy or delete it. Follow a written step agreed on with legal counsel, because some places, such as the US, require providers to report it and keep what they reported.",
+    "What about the reviewer? Reading abuse takes a toll. Share the work, blur images and let people step away."
+   ]
+  },
+  "when": {
+   "answer": "Write the rules before launch if people can message or post. Otherwise have the full routine working within the first 90 days, when misuse usually starts to show.",
+   "fit": [
+    "Anyone can open an account",
+    "Money, credit or free trials are on offer",
+    "Users can message, post or review"
+   ],
+   "nofit": [
+    "Tools used only by your own staff, where workplace rules apply",
+    "A site with nothing to post, buy or sign up for"
+   ],
+   "alternative": "A small service can start with one paragraph: what is not allowed, the name of the person who decides, and the address to write to if they got it wrong."
+  },
+  "example": {
+   "answer": "In one May week, Larkway's new-company flag catches a real fraud and a real customer, and the appeal route tells them apart.",
+   "story": [
+    "Each company puts a card on file with the payment provider and is charged monthly, so a dishonest one could ride for weeks before the first charge. In April, the product lead writes one page of rules and one [[warning-sign|warning sign]]: more than 20 bookings in a company's first three days. The support lead reviews cases. The head of Larkway for Business hears appeals.",
+    "In May, a two-day-old company books 26 rides from 26 different homes. New bookings pause, and the support lead takes a look. The company's phone number does not work, and the payment provider says the card was reported stolen. Someone was selling cheap airport rides to strangers. The account is closed and the rides are canceled, with a message to each traveler.",
+    "That same week an events firm books 30 rides for a conference and hits the same flag. Its bookings pause too, with the reason and a link to [[appeal|appeal]]. The head of Larkway for Business calls the firm, sees that it is real, and lifts the pause within two hours.",
+    "The product lead changes the rule. A new company that passes the limit now pays for its first rides in advance, and the support lead looks at the account the same day. Bookings pause only if the payment fails or something looks wrong.",
+    "Without the flag, the fraud would have surfaced at the June invoice. Without the appeal, it would have lost the events firm."
+   ],
+   "timeline": [
+    {
+     "when": "April",
+     "what": "One page of rules, one warning sign"
+    },
+    {
+     "when": "May, Tuesday",
+     "what": "26 rides booked; stolen card found"
+    },
+    {
+     "when": "May, Thursday",
+     "what": "A real events firm is paused"
+    },
+    {
+     "when": "Two hours on",
+     "what": "Appeal heard, pause lifted"
+    },
+    {
+     "when": "Next week",
+     "what": "Pay first, then a same-day look"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "trust-and-safety",
+    "term": "Trust and safety",
+    "def": "The work of keeping people from using a service to cheat or harm others. Large platforms have teams with this name."
+   },
+   {
+    "slug": "appeal",
+    "term": "Appeal",
+    "def": "A request for someone else to look again at a decision to limit, remove or close something."
+   },
+   {
+    "slug": "warning-sign",
+    "term": "Warning sign",
+    "def": "A pattern that often comes with misuse, such as many bookings from a new account. It is a reason to look, not proof."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Digital Services Act, articles 16, 17 and 20 (EUR-Lex)",
+    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32022R2065"
+   },
+   {
+    "title": "Online Safety Act 2023, section 21: complaints procedures (legislation.gov.uk)",
+    "url": "https://www.legislation.gov.uk/ukpga/2023/50/section/21"
+   },
+   {
+    "title": "Complying with the Take It Down Act (US Federal Trade Commission)",
+    "url": "https://www.ftc.gov/business-guidance/resources/complying-take-it-down-act"
+   },
+   {
+    "title": "The Santa Clara Principles on transparency and accountability in content moderation",
+    "url": "https://santaclaraprinciples.org/"
+   },
+   {
+    "title": "Reporting requirements of providers, 18 U.S.C. 2258A (Cornell Legal Information Institute)",
+    "url": "https://www.law.cornell.edu/uscode/text/18/2258A"
+   },
+   {
+    "title": "Coop, an open source review tool (ROOST)",
+    "url": "https://roost.tools/coop/"
+   }
+  ],
+  "source_note": "Drawn from EU, UK and US rules on reporting and removing harmful content, the Santa Clara Principles and tool pages, read 25 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-25",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Card, explainer and practice notes written"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Reviewed: independent review applied"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Product lead",
+  "last_reviewed": "2026-12-25",
+  "review_every_months": 6,
+  "facts_to_recheck": [
+   "UK Online Safety Act: draft code changes of 16 November 2026 add reporting and appeal measures and are not yet in force. Recheck in April 2027",
+   "Names of fraud and content checking products: confirmed 29 December 2026. Recheck in June 2027"
+  ]
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-25"
+ },
+ "lens": {
+  "comes_from": "General practice",
+  "reach": "Any team",
+  "travels": "Practice travels"
+ },
+ "roles": {
+  "does": "pl",
+  "works_with": [
+   "sup",
+   "legal",
+   "dev"
+  ]
+ },
+ "fit": {
+  "applies_if": {
+   "any": [
+    "outside_users"
+   ]
+  },
+  "matters_more": [
+   "charges"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "Software that closes accounts with no person looking",
+   "\"You broke our rules\", without saying which one",
+   "The person who made the decision also hears the appeal",
+   "Rules copied from a social network by a service that sells tickets"
+  ],
+  "key_questions": [
+   "What are the three ways someone would most likely misuse this?",
+   "Who decides, and who hears the appeal?",
+   "Which reports have a legal deadline, and who is on hand to meet it?"
+  ],
+  "signs": [
+   "A report gets a decision and a reply in the time you promised",
+   "Some decisions are reversed, and the rules change because of them"
+  ],
+  "measure": "Median hours from a report to a decision, with the share of decisions reversed on appeal",
+  "depends_on": [
+   "C143",
+   "C088"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "One page of rules in plain words, linked from the terms of use, with an example of each thing people may not do."
+   },
+   {
+    "kind": "Tool",
+    "text": "A way to report wherever people can post, message or book. Reports and software warning signs land in one queue."
+   },
+   {
+    "kind": "People",
+    "text": "A named reviewer who decides, and a different person who hears appeals. Software may flag or slow things down, but never closes an account."
+   },
+   {
+    "kind": "Written rule",
+    "text": "What to do first if someone is in danger, steps agreed on with legal counsel for material that is itself a crime, and any legal deadlines for reports."
+   },
+   {
+    "kind": "Routine",
+    "text": "A reply that names the broken rule and how to appeal, but not normally who reported it, and a monthly look at cases, losses and reversed decisions."
+   }
+  ],
+  "status": {
+   "have": "Rules, a report route, a named reviewer and a separate appeals person are in place. A person decides every account closure. People are told why and how to appeal. Danger, crime and legal deadlines have written steps.",
+   "partial": "Some of this works, but there is no report route or named reviewer, software closes accounts alone, people are not told why, one person both decides and hears appeals, or the steps for danger, crime or legal deadlines are missing.",
+   "missing": "There are no rules and no route to report, and nobody is named to decide."
+  },
+  "proof": [
+   {
+    "look_at": "A practice case",
+    "how": "Use two test accounts and a harmless, made-up breach of one rule. One reports the other, the reviewer limits it, and it appeals. Both get replies in the promised time, and a different person hears the appeal.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Time and reversals",
+    "how": "The product lead looks at the median hours from report to decision and the share reversed on appeal. Share only the numbers with the team.",
+    "when": "Monthly"
+   },
+   {
+    "look_at": "Account closures",
+    "how": "The appeals person checks that a named reviewer decided each closure and that the person was told which rule and how to appeal. Case details stay with them.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "The practice report was answered in five hours and the appeal in a day, by a different person. The median decision took seven hours, and two of ten appeals were reversed. A person had decided all six closures.",
+  "small_team": "Start with one paragraph: what is not allowed, who decides and where to write if they got it wrong. If one person decides everything, name someone outside the team for appeals."
+ },
+ "see_also": []
+}

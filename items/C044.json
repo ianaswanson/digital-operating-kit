@@ -1,0 +1,470 @@
+{
+ "id": "C044",
+ "number": "3.10",
+ "previous_numbers": [],
+ "area": "Engineering",
+ "name": "API standards",
+ "what": "Shared rules for how services talk to each other and to other systems, inside and outside the organization",
+ "needed_by": "First 90 days",
+ "owner_role": "Tech lead",
+ "notes": "",
+ "risk": {
+  "level": "Medium",
+  "text": "Services connect to each other in ad hoc ways that break whenever one changes, causing outages and rework."
+ },
+ "card": {
+  "story": "As a developer, I want API standards so that our services and other systems connect the same predictable way.",
+  "description": "Shared rules for how services talk to each other: naming, versioning, error formats, security and paging. Linters check API definitions against the rules automatically.",
+  "common": [
+   "OpenAPI 3.2",
+   "RFC 9457 problem details for errors"
+  ],
+  "open_source": [
+   "Spectral (Apache 2.0): lints OpenAPI files against the team's rules",
+   "oasdiff (Apache 2.0): flags breaking changes between API versions"
+  ],
+  "decision": "Choose whether to adopt a published API guide or write your own, and which APIs go behind a gateway. The usual default is REST and JSON described in OpenAPI, a published guide with a few local choices, automated checks on every change, and a gateway for APIs that other systems call. Calls inside one app can share a code library instead. The tradeoff: a gateway handles keys, limits and versions in one place, but adds cost and a network hop, so calls between your own services may skip it."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "3.10",
+  "name": "API standards",
+  "what": {
+   "answer": "[[api|API]] standards are the team's written rules for how its [[api|APIs]] look and behave: names, versions, errors, security and paging (splitting long lists into pages).",
+   "category": "It is a design standard enforced by a [[linter|linter]]. It usually adopts a published guide, such as Microsoft's Azure REST API Guidelines, Google's API design guide or Zalando's RESTful API guidelines, and sits between the developers who design [[api|APIs]] and the systems, inside and outside the company, that call them.",
+   "analogy": "It is like a standard layout for shipping labels: whatever the parcel, the handler finds the address, weight and barcode in the same places.",
+   "analogy_breaks": "A person can work around an odd form, but a program calling an [[api|API]] breaks outright when a field moves or an error looks different."
+  },
+  "context": {
+   "center": "API standards",
+   "boxes": [
+    {
+     "label": "Published guidelines",
+     "relation": "supply the rules",
+     "side": "left"
+    },
+    {
+     "label": "Developer",
+     "relation": "designs the API",
+     "side": "left"
+    },
+    {
+     "label": "API linter",
+     "relation": "checks each change",
+     "side": "left"
+    },
+    {
+     "label": "Other systems",
+     "relation": "call the API",
+     "side": "right"
+    },
+    {
+     "label": "API gateway",
+     "relation": "enforces sign-in",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without them, every [[api|API]] the team builds behaves differently, so each system that connects needs custom code, and a small change can break callers without warning.",
+   "paragraphs": [
+    "Suppose one service returns dates as 03/04/2026 and another as 2026-04-03. One reports a missing record with a 404 status and another with a 200 and the word \"error\" in the text. One lists the first 50 results and silently drops the rest. Every team that connects has to learn each quirk, and a developer who renames a field breaks callers they have never met.",
+    "A standard decides these questions once. The team picks a published guide rather than inventing one, writes down the few local choices, and turns the rules into a [[ruleset|ruleset]] for a [[linter|linter]]. Every change to an [[openapi|OpenAPI]] file is checked in the [[pipeline|pipeline]], so the rules hold even when an AI agent drafts the [[api|API]]."
+   ],
+   "gains": [
+    "Callers learn one pattern and reuse it for every service",
+    "Breaking changes are caught by version rules before release",
+    "Errors are machine-readable, so callers can handle them",
+    "Security rules, such as sign-in, checks on who may see each record, and rate limits, are the same everywhere"
+   ],
+   "costs": [
+    "The first standard takes a few days to agree and set up",
+    "Some older internal services will not match it and need adapters",
+    "Rules that are too strict get bypassed, so the list stays short"
+   ],
+   "before": "The data team writes three different scripts to read three of the team's own [[api|APIs]].",
+   "after": "One script reads all three, because they page, date and fail the same way."
+  },
+  "who": {
+   "answer": "Developers design to the standard, the tech lead owns it, and everyone who connects to the team's services benefits.",
+   "personas": [
+    {
+     "role": "Tech lead",
+     "icon": "gear",
+     "interaction": "owns the rules and the [[linter|linter]] [[ruleset|ruleset]]",
+     "cares": "A short standard people actually follow.",
+     "frequency": "A few times a year"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "designs each [[api|API]] to the standard",
+     "cares": "Clear answers on naming and versions without a meeting.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Data engineer",
+     "icon": "database",
+     "interaction": "pulls data into reports through the APIs",
+     "cares": "Predictable paging and dates.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Developer",
+     "icon": "building",
+     "interaction": "on a partner's team, connects their system to the [[api|API]]",
+     "cares": "That a new version never breaks the old one without notice.",
+     "frequency": "Each new integration"
+    },
+    {
+     "role": "Service owner",
+     "icon": "person",
+     "interaction": "never sees it but feels it when it fails",
+     "cares": "That business customers' systems keep receiving booking data.",
+     "frequency": "Only when something breaks"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The team writes each [[api|API]] as an [[openapi|OpenAPI]] file, and a [[linter|linter]] in the [[pipeline|pipeline]] checks every change against a [[ruleset|ruleset]] built from the standard.",
+   "zones": [
+    "Standard",
+    "Repository",
+    "Pipeline",
+    "Production"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Adopt a guide",
+     "detail": "A published REST guideline",
+     "person": "Tech lead picks"
+    },
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "Add local rules",
+     "detail": "Dates ISO 8601, page size 100",
+     "arrow": "narrow"
+    },
+    {
+     "zone": 0,
+     "icon": "gear",
+     "title": "Write a ruleset",
+     "detail": ".spectral.yaml",
+     "arrow": "encode"
+    },
+    {
+     "zone": 1,
+     "icon": "code",
+     "title": "Describe the API",
+     "detail": "openapi.yaml, OpenAPI 3.1",
+     "arrow": "design"
+    },
+    {
+     "zone": 2,
+     "icon": "pipeline",
+     "title": "Lint the change",
+     "detail": "spectral lint openapi.yaml",
+     "arrow": "pull request"
+    },
+    {
+     "zone": 2,
+     "icon": "alert",
+     "title": "Check for breaks",
+     "detail": "Removed field = new version",
+     "arrow": "compare"
+    },
+    {
+     "zone": 3,
+     "icon": "shield",
+     "title": "Serve via gateway",
+     "detail": "Sign-in token, rate limit",
+     "arrow": "deploy"
+    }
+   ],
+   "walk": [
+    "The tech lead adopts a published guide that is still maintained, such as Zalando's RESTful API guidelines or Microsoft's Azure REST API Guidelines, instead of writing rules from scratch.",
+    "The team adds a few local choices: dates in the ISO 8601 format, a maximum page size, and errors in the [[problem-details|problem details]] format. They also decide how a caller can safely repeat a request after a network failure, usually by sending a unique request ID so the same ride is not booked twice.",
+    "The rules become a [[ruleset|ruleset]] file for [[spectral|Spectral]], an open source [[linter|linter]] for [[api|API]] descriptions.",
+    "A developer describes the [[api|API]] in an [[openapi|OpenAPI]] file before or alongside the code, so callers can review the design early.",
+    "On each [[pull-request|pull request]], the [[pipeline|pipeline]] runs [[spectral|Spectral]] and fails if a rule breaks, such as a field name in the wrong style.",
+    "A second check compares the new file with the last release. Removing or renaming a field, changing its type, or requiring a new input counts as a breaking change and needs a new [[api-version|version]]. The check cannot see a change in meaning, such as a price that now includes tax, so reviewers look for that.",
+    "In production, an [[api-gateway|API gateway]] such as Kong, AWS API Gateway or Azure API Management checks each caller's sign-in token and limits how often they can call. The gateway does not know which records a caller may see, so the service itself must check that on every request. Without that check, one customer could read another's bookings by changing a number in the address."
+   ],
+   "edge_cases": [
+    "What if an older internal service cannot follow the standard? The team puts a small adapter in front of it and applies the standard to the adapter.",
+    "What if a change truly must break callers? It ships as a new [[api-version|version]], the old one stays up for an announced period, and callers are told in writing.",
+    "Which [[openapi|OpenAPI]] version? Version 3.2 was released in September 2025 and is backward compatible with 3.1, but some tools still support only 3.1, so teams check their tools first."
+   ]
+  },
+  "when": {
+   "answer": "It matters from the first [[api|API]] that anyone outside the building team will call.",
+   "fit": [
+    "[[api|APIs]] used by other teams' services inside the company",
+    "[[api|APIs]] feeding the data team's reports and dashboards",
+    "Partner [[api|APIs]], such as a feed of bookings for customers' expense systems",
+    "Several [[api|APIs]] built by different people or agents"
+   ],
+   "nofit": [
+    "A private call between two parts of one small app, changed together",
+    "Vendor [[api|APIs]] the team calls but does not design",
+    "One-off file exports with no ongoing callers"
+   ],
+   "alternative": "For calls inside one app that always change together, a shared code library is often simpler than a formal [[api|API]]."
+  },
+  "example": {
+   "answer": "The standard's version rule stopped a field rename from breaking a business customer's expense system.",
+   "story": [
+    "For scheduled rides for business, Larkway offers an [[api|API]] that lists a company's completed rides, so its expense system can match them to staff claims. The first customer's IT team has built an import against it, and Larkway's data engineer also pulls from the [[api|API]] for monthly reports.",
+    "A developer asks an AI agent to tidy the [[api|API]] and rename the field pickup_zip to pickup_postal_code. The agent updates the code and the [[openapi|OpenAPI]] file. The [[spectral|Spectral]] check passes, because the new name follows the style rule.",
+    "The breaking-change check does not pass. It sees a field removed from version 1 and fails the [[pull-request|pull request]] with a note to add a new [[api-version|version]] instead.",
+    "The developer keeps version 1 as it was and adds the new name in version 2. The customer's IT team gets an email with three months' notice. The data engineer updates the report script in ten minutes, because paging and errors work the same in both versions.",
+    "Without the standard, the rename would have shipped on a Friday and the customer's expense system would have rejected every ride on Monday morning."
+   ],
+   "timeline": [
+    {
+     "when": "Tuesday",
+     "what": "Agent renames a field"
+    },
+    {
+     "when": "Tuesday",
+     "what": "Style check passes"
+    },
+    {
+     "when": "Tuesday",
+     "what": "Breaking-change check fails"
+    },
+    {
+     "when": "Wednesday",
+     "what": "Version 2 added, version 1 kept"
+    },
+    {
+     "when": "Thursday",
+     "what": "Customer notified, 3 months' notice"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "api",
+    "term": "API",
+    "def": "Application programming interface: a defined way for one program to ask another for data or actions over the network, usually by sending web requests."
+   },
+   {
+    "slug": "openapi",
+    "term": "OpenAPI",
+    "def": "An open standard file format, usually YAML, that describes an API's addresses, inputs, outputs and errors so people and tools can read it. Run by the OpenAPI Initiative under the Linux Foundation."
+   },
+   {
+    "slug": "linter",
+    "term": "Linter",
+    "def": "A tool that reads a file and flags anything that breaks a set of rules, without running the program."
+   },
+   {
+    "slug": "ruleset",
+    "term": "Ruleset",
+    "def": "A file listing the rules a linter should apply. For Spectral it is usually named .spectral.yaml and can extend built-in rulesets."
+   },
+   {
+    "slug": "pipeline",
+    "term": "Pipeline",
+    "def": "An automated sequence of checks that runs when code changes, for example in GitHub Actions or GitLab CI."
+   },
+   {
+    "slug": "problem-details",
+    "term": "Problem details",
+    "def": "A standard error format for web APIs, defined in RFC 9457, with fields such as type, title, status and detail so programs can read what went wrong."
+   },
+   {
+    "slug": "spectral",
+    "term": "Spectral",
+    "def": "An open source linter from Stoplight for API descriptions such as OpenAPI and AsyncAPI files. Teams can add their own rules on top of its built-in ones."
+   },
+   {
+    "slug": "pull-request",
+    "term": "Pull request",
+    "def": "A request on a source host such as GitHub or GitLab to merge a set of changes. Teammates read it, comment and approve before it is merged."
+   },
+   {
+    "slug": "api-version",
+    "term": "API version",
+    "def": "A label, such as v1 or a date, that lets an API change in incompatible ways while older callers keep using the earlier behavior."
+   },
+   {
+    "slug": "api-gateway",
+    "term": "API gateway",
+    "def": "A service in front of APIs that checks who is calling, limits how often, and logs use, for example Kong, AWS API Gateway or Azure API Management."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Zalando RESTful API and Event Guidelines",
+    "url": "https://opensource.zalando.com/restful-api-guidelines/"
+   },
+   {
+    "title": "RFC 9457: Problem Details for HTTP APIs",
+    "url": "https://www.rfc-editor.org/rfc/rfc9457.html"
+   },
+   {
+    "title": "Spectral (Stoplight, GitHub)",
+    "url": "https://github.com/stoplightio/spectral"
+   },
+   {
+    "title": "Upgrading from OpenAPI 3.1 to 3.2 (OpenAPI Initiative)",
+    "url": "https://learn.openapis.org/upgrading/v3.1-to-v3.2.html"
+   },
+   {
+    "title": "OpenAPI Specification v3.2.0 (19 September 2025)",
+    "url": "https://spec.openapis.org/oas/v3.2.0.html"
+   }
+  ],
+  "source_note": "Drawn from Zalando's RESTful API guidelines, the IETF problem details standard, the Spectral project and the OpenAPI Initiative, read 24 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Core text made neutral"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Tech lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Software only",
+  "travels": "Stays in software"
+ },
+ "roles": {
+  "does": "tl",
+  "works_with": [
+   "dev"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": [
+   "many_teams",
+   "many_products"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "Each API designed differently",
+   "Breaking changes without warning",
+   "No versioning",
+   "Checking who is calling but not which records they may see"
+  ],
+  "key_questions": [
+   "Would a developer find our APIs consistent?",
+   "How do we announce a breaking change?"
+  ],
+  "signs": [
+   "APIs follow one written standard",
+   "Breaking changes are versioned and announced"
+  ],
+  "measure": "Breaking changes shipped without notice",
+  "depends_on": []
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "One written standard, based on a published guide. It covers names, versions, errors, paging, sign-in and how a caller can safely repeat a request."
+   },
+   {
+    "kind": "Record",
+    "text": "A machine-readable description of each API that others call."
+   },
+   {
+    "kind": "Setting",
+    "text": "Checks on every pull request. One compares the description with the rules, and one looks for changes that would break callers."
+   },
+   {
+    "kind": "Setting",
+    "text": "Each API checks who is calling, limits how often, and checks which records that caller may see on every request. A gateway can do the first two."
+   },
+   {
+    "kind": "Routine",
+    "text": "A breaking change ships as a new version. The old one stays up for an announced period, and callers are told in writing."
+   }
+  ],
+  "status": {
+   "have": "Every API that others call follows the standard and is checked on each change. Breaking changes get a new version and written notice, and each request is checked for which records the caller may see.",
+   "partial": "Some rules or checks exist, but some APIs do not follow them, breaking changes can ship without notice, or an API does not check which records a caller may see.",
+   "missing": "There is no standard and no checking. Each API is designed its own way and changes without warning."
+  },
+  "proof": [
+   {
+    "look_at": "Another customer's record",
+    "how": "In a test environment, set up two test customers with made-up data. Sign in as one and ask each API for a record that belongs to the other. It is refused.",
+    "when": "Every 6 months, and for each new API"
+   },
+   {
+    "look_at": "A blocked breaking change",
+    "how": "On a test branch, rename a field in an API description. The check fails and asks for a new version.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Breaking changes shipped",
+    "how": "List the breaking changes from the past six months. Each has a new version and a dated notice to callers.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "All four APIs refused the other test customer's record, and the renamed field was blocked. The one breaking change this half shipped as version 2, with three months' notice."
+ },
+ "see_also": [
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "Contract Design",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "covered"
+  },
+  {
+   "framework": "GOV.UK Service Standard",
+   "item": "Use and contribute to open standards, common components and patterns",
+   "url": "https://www.gov.uk/service-manual/service-standard",
+   "match": "covered"
+  }
+ ]
+}

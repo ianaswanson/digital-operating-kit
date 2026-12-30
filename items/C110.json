@@ -1,0 +1,459 @@
+{
+ "id": "C110",
+ "number": "8.2",
+ "previous_numbers": [],
+ "area": "Data",
+ "name": "Personal data handling",
+ "what": "What personal data a service collects, why, and how it's protected",
+ "needed_by": "Before first launch",
+ "owner_role": "Data lead",
+ "notes": "",
+ "risk": {
+  "level": "High",
+  "text": "Services collect more personal data than needed and protect it unevenly, inviting a privacy breach, complaints and legal penalties."
+ },
+ "card": {
+  "story": "As a designer, I want a clear record of what personal data a service collects and why so that we only ask people for what we truly need.",
+  "description": "For each service, the team writes down which personal data it collects, the purpose, who can see it, how long it is kept and how it is protected. Collecting less is the first protection.",
+  "common": [
+   "Privacy impact assessment",
+   "Fair Information Practice Principles (data minimization)"
+  ],
+  "open_source": [],
+  "decision": "Choose how much personal data each service collects and how strictly that is checked. The usual default is not to collect a field without a written purpose, and to keep a short record per service of fields, purpose, who sees them, retention and protection, plus the legal ground where the law asks for one, reviewed at design time and on change. Personal data stays out of logs and test environments and is encrypted at rest. Public bodies also check what public records law could make them release. The tradeoff: the review takes time and rules out some later uses of the data, but there is less to protect, leak or explain."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "8.2",
+  "name": "Personal data handling",
+  "what": {
+   "answer": "Personal data handling means writing down, for each service, which personal details it collects about people, why, who can see them, how long they are kept and how they are protected, and collecting nothing beyond what the purpose needs.",
+   "category": "It is a practice with two documents: a short record per service of the [[personal-data|personal data]] it holds, and, for new or riskier uses, a [[pia|privacy impact assessment]] that weighs the risks to people before the work goes ahead. It builds on [[data-classification|data classification]] and feeds the retention schedule and the breach reporting plan.",
+   "analogy": "It is like a packing list for a trip where every item must justify its weight: if you cannot say why you need it, it stays home.",
+   "analogy_breaks": "A packing list is private, but this list becomes a public commitment in the privacy notice, and privacy law lets people ask what you hold about them."
+  },
+  "context": {
+   "center": "Personal data handling",
+   "boxes": [
+    {
+     "label": "Designer",
+     "relation": "questions each field",
+     "side": "left"
+    },
+    {
+     "label": "Data lead",
+     "relation": "owns the record",
+     "side": "left"
+    },
+    {
+     "label": "Service form",
+     "relation": "collects the data",
+     "side": "right"
+    },
+    {
+     "label": "Retention schedule",
+     "relation": "sets how long",
+     "side": "right"
+    },
+    {
+     "label": "Legal counsel",
+     "relation": "reviews risky uses",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, services collect more customer data than they need, protect it unevenly, and keep it forever, which invites breaches, complaints and legal trouble.",
+   "paragraphs": [
+    "Forms grow. Someone adds date of birth because it might be useful, and an employee ID in case. A year later a booking system holds birthdays and home addresses for thousands of people, much of which the booking never needed. Each extra field is something to protect, something that can leak, and something people can ask about under privacy law such as the EU's GDPR or a US state privacy law.",
+    "The simplest protection is not collecting the data at all, a principle called [[data-minimization|data minimization]]. GDPR puts it as data being limited to what is necessary for the purpose. A short record per service makes the team justify each field, state its purpose, decide how long it is kept and who can see it."
+   ],
+   "gains": [
+    "Less data to protect, and less to lose in a breach",
+    "Shorter forms that people finish more often",
+    "A clear answer when someone asks what the company holds about them",
+    "Retention and deletion are planned, not forgotten"
+   ],
+   "costs": [
+    "Each service needs a short assessment before launch",
+    "Business staff may push back on dropping fields they want",
+    "The record must be updated when the service changes"
+   ],
+   "before": "A business booking form asks for each traveler's date of birth, which nobody uses.",
+   "after": "The field is cut at design, and the booking stores a name, phone, pickup address and flight only."
+  },
+  "who": {
+   "answer": "Designers and researchers question each field, the data lead keeps the record, developers build the protections, and legal counsel reviews the riskier cases.",
+   "personas": [
+    {
+     "role": "Designer and researcher",
+     "icon": "people",
+     "interaction": "challenges each field on the form",
+     "cares": "Asking people only for what is needed.",
+     "frequency": "Each new form"
+    },
+    {
+     "role": "Data lead",
+     "icon": "database",
+     "interaction": "owns the record for each service",
+     "cares": "A complete, current list of [[personal-data|personal data]] held.",
+     "frequency": "Each new service"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "builds access limits and deletion",
+     "cares": "Knowing which fields need extra protection.",
+     "frequency": "Each new service"
+    },
+    {
+     "role": "Legal counsel",
+     "icon": "building",
+     "interaction": "reviews sensitive or unusual uses",
+     "cares": "A valid legal reason for each kind of data collected.",
+     "frequency": "A few times a year"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "person",
+     "interaction": "reads a clear privacy notice and can ask questions",
+     "cares": "Knowing why the company wants their details.",
+     "frequency": "Each time they use a service"
+    }
+   ]
+  },
+  "how": {
+   "answer": "For each service the team lists every personal field, states its purpose, cuts what is not needed, sets access and retention, and writes a plain notice for users.",
+   "zones": [
+    "Design",
+    "Build",
+    "Live service"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "List every field",
+     "detail": "Name, email, phone, address"
+    },
+    {
+     "zone": 0,
+     "icon": "search",
+     "title": "State the purpose",
+     "detail": "Phone: driver can call rider",
+     "arrow": "for each"
+    },
+    {
+     "zone": 0,
+     "icon": "check",
+     "title": "Cut the unneeded",
+     "detail": "Date of birth: removed",
+     "arrow": "challenge",
+     "person": "Researcher asks why"
+    },
+    {
+     "zone": 0,
+     "icon": "flag",
+     "title": "Set level and keep",
+     "detail": "Confidential, keep 2 years",
+     "arrow": "decide"
+    },
+    {
+     "zone": 1,
+     "icon": "lock",
+     "title": "Build protections",
+     "detail": "Role access, encrypted storage",
+     "arrow": "build"
+    },
+    {
+     "zone": 1,
+     "icon": "doc",
+     "title": "Write the notice",
+     "detail": "Plain words on the form",
+     "arrow": "publish"
+    },
+    {
+     "zone": 2,
+     "icon": "clock",
+     "title": "Delete on schedule",
+     "detail": "Monthly job removes old records",
+     "arrow": "over time"
+    }
+   ],
+   "walk": [
+    "The team lists every piece of [[personal-data|personal data]] the service will collect, including hidden ones such as IP addresses in logs and location from the app.",
+    "Each field gets a purpose. If nobody can say what a field is for, that is a sign it should go. Under laws such as GDPR, each use also needs a legal ground, for example that the person agreed or that the booking cannot be made without it. Both are checked again before any new use. How to ask people to agree is covered separately (8.14).",
+    "The designer and researcher challenges each field with the business staff who asked for it. Fields that are 'nice to have' are removed. Sometimes a less sensitive version works, such as a postcode instead of a full address.",
+    "The team sets the [[data-classification|classification]] level and how long the data is kept, using the company's retention schedule. Some kinds carry stricter rules in many countries, such as health data, fingerprints, face scans and data about children, and in some places precise location. Those go to legal counsel early (8.15).",
+    "Developers limit who can see the data by role, store it [[encryption|encrypted]], and keep it out of test environments.",
+    "A plain-language notice on the form says what is collected, why, who sees it, how long it is kept and how to ask for a copy or deletion.",
+    "A scheduled job deletes records when their retention period ends, unless a legal hold applies, meaning an order to keep records for a lawsuit, investigation or audit. The record is updated whenever fields change, and the [[pia|privacy impact assessment]] when a change adds risk."
+   ],
+   "edge_cases": [
+    "What if the business insists on a field? Write down the purpose and who approved it. If no purpose can be stated, do not collect it. If the purpose is disputed or risky, ask legal counsel.",
+    "What if the data is needed for analysis later? Keep totals that identify nobody. Records with only the names removed can often be linked back to a person, so still treat them as [[personal-data|personal data]].",
+    "What if a vendor's tool handles or collects the data? List it in the record, check its settings, and have data protection terms in the contract before any data flows. Ask which country the data goes to."
+   ]
+  },
+  "when": {
+   "answer": "It applies to every service that collects anything about a person, and it should happen at design time, before the form is built.",
+   "fit": [
+    "Sign-up, booking and payment forms",
+    "Surveys and research interviews",
+    "Sign-in systems and contact lists",
+    "Analytics and logs that record IP addresses, locations or user IDs"
+   ],
+   "nofit": [
+    "Services that collect nothing about people",
+    "Fully aggregated statistics with no way to identify anyone"
+   ],
+   "alternative": "For low-risk services, such as a newsletter sign-up, a few privacy questions in the design checklist can stand in for a full assessment, but a small service that handles sensitive data may still need one by law."
+  },
+  "example": {
+   "answer": "A review of Larkway's new business traveler form cut it from twelve personal fields to six and set a deletion date for the rest.",
+   "story": [
+    "For scheduled rides for business, a company's travel booker enters details for each staff member who needs an airport ride. The first draft of the form asks for twelve personal fields, including date of birth, employee ID, home address, job title, a photo and a passport number.",
+    "The designer and researcher walks the list with the head of Larkway for Business. The photo was meant to help drivers spot travelers, but the driver app already shows a name and the driver can call. The passport number and date of birth have no stated purpose, and a second phone number and a personal email only repeat the work ones, so all five go. Job title and employee ID become one optional cost center field for the monthly invoice, and the home address becomes a pickup address. Six fields are left.",
+    "The data lead records the six remaining fields, their purposes, and a one-year retention period. The developer limits traveler details to the company's own bookers and the assigned driver, hides the pickup address from the driver once the trip ends, and adds a monthly deletion job.",
+    "The form's notice explains each field in a sentence. Because the booker enters other people's details, each traveler also gets the notice in their first ride message. In testing, travel bookers finish the form faster.",
+    "Without the review, Larkway would have held passport numbers, birth dates and photos for every business traveler, with no plan to ever delete them."
+   ],
+   "timeline": [
+    {
+     "when": "Week 1",
+     "what": "Draft form has 12 personal fields"
+    },
+    {
+     "when": "Week 2",
+     "what": "Review cuts it to 6 fields"
+    },
+    {
+     "when": "Week 3",
+     "what": "Access limits and deletion job built"
+    },
+    {
+     "when": "Week 4",
+     "what": "Form launches with a plain notice"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "pia",
+    "term": "Privacy impact assessment",
+    "def": "An assessment, done before a service or change goes live, of the risks its use of personal data creates for people and how to reduce them. GDPR calls it a data protection impact assessment and requires it when the risk to people is likely to be high."
+   },
+   {
+    "slug": "data-classification",
+    "term": "Data classification",
+    "def": "Sorting data into levels, such as public, internal, confidential and restricted, by how much harm exposure would cause, with rules for each level."
+   },
+   {
+    "slug": "data-minimization",
+    "term": "Data minimization",
+    "def": "Collecting only the personal data needed for a stated purpose and keeping it only as long as needed. It appears in GDPR and in the Fair Information Practice Principles."
+   },
+   {
+    "slug": "personal-data",
+    "term": "Personal data",
+    "def": "Any information that can identify a person or be linked to them, such as a name, email, phone number, address, ID number, location or IP address."
+   },
+   {
+    "slug": "encryption",
+    "term": "Encryption",
+    "def": "Scrambling data so it can be read only with a key."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Fair Information Practice Principles (Federal Privacy Council, PDF)",
+    "url": "https://www.councils.gov/docs/fipps_fpc-resource.pdf"
+   },
+   {
+    "title": "Art. 5 GDPR: Principles relating to processing of personal data",
+    "url": "https://gdpr-info.eu/art-5-gdpr/"
+   },
+   {
+    "title": "Art. 14 GDPR: Information where data was not obtained from the person",
+    "url": "https://gdpr-info.eu/art-14-gdpr/"
+   },
+   {
+    "title": "Art. 30 GDPR: Records of processing activities",
+    "url": "https://gdpr-info.eu/art-30-gdpr/"
+   },
+   {
+    "title": "Art. 35 GDPR: Data protection impact assessment",
+    "url": "https://gdpr-info.eu/art-35-gdpr/"
+   }
+  ],
+  "source_note": "Drawn from the Federal Privacy Council's FIPPs and GDPR Articles 5, 14, 30 and 35, read 24 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Pointed to 8.14 for consent and 8.15 for health and children's data; shortened a step title"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Data lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Government",
+  "reach": "Any team",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "dl",
+  "works_with": [
+   "dr",
+   "dev",
+   "rec",
+   "legal"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": [
+   "regulated_data"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "Collecting data just in case",
+   "Personal data copied into test systems",
+   "No record of what is held or why"
+  ],
+  "key_questions": [
+   "What personal data do we collect, and why do we need each part?",
+   "Where are copies of it?"
+  ],
+  "signs": [
+   "Each service has a current record of what personal data it holds and why",
+   "Only needed personal data is collected",
+   "Copies outside production are masked",
+   "Records past their retention date are gone"
+  ],
+  "measure": "Systems holding unmasked personal data outside production",
+  "depends_on": [
+   "C109"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Record",
+    "text": "One short record per service: each personal field, including those in logs and vendor tools, its purpose, who sees it, how long it is kept, how it is protected, and the legal ground where one is needed."
+   },
+   {
+    "kind": "Written rule",
+    "text": "No field without a written purpose, checked at design time and on every change. Legal counsel or privacy staff say when a fuller assessment is needed and which kinds of data carry stricter rules."
+   },
+   {
+    "kind": "Setting",
+    "text": "Access is limited by role and stored data is encrypted. Real personal data stays out of test environments, and out of logs unless the record says why. Any copy outside production is masked."
+   },
+   {
+    "kind": "Setting",
+    "text": "A scheduled job deletes records when their time is up, unless a legal hold applies (8.12)."
+   },
+   {
+    "kind": "Written rule",
+    "text": "Each form has a plain notice, and vendors sign data protection terms before they receive anything."
+   }
+  ],
+  "status": {
+   "have": "Every service has a current record and collects only fields with a purpose, and people are told. Access is limited, logs hold nothing unexplained, copies outside production are masked, vendors have signed terms, and old records are deleted on time.",
+   "partial": "Some of this is done, but a service has no current record, collects fields nobody can explain, has personal data in logs without a reason, holds unmasked copies, or keeps data past its date.",
+   "missing": "Nobody has written down what personal data is held or why, and nothing limits what is collected, copied or kept."
+  },
+  "proof": [
+   {
+    "look_at": "Service against record",
+    "how": "For one service, compare the live form, the names of logged fields and the vendor tools with its record. Nothing is missing from the record, and every field has a purpose.",
+    "when": "Every 3 months, a different service each time"
+   },
+   {
+    "look_at": "A test deletion",
+    "how": "On a test copy, add two made-up records past their date, one of them on hold. Run the deletion job. Only the held one is left.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "Logs and copies",
+    "how": "List the logs, test systems, exports and shared files. Run a scan that reports how many unmasked personal fields it finds and where, never the values. Any in logs are ones the record explains.",
+    "when": "Every 3 months"
+   }
+  ],
+  "proof_example": "The booking form matched its record except for one phone field, which we removed. The test deletion worked, and the scan found no unmasked copies and nothing unexplained in the logs."
+ },
+ "see_also": [
+  {
+   "framework": "EnterpriseReady",
+   "item": "GDPR",
+   "url": "https://www.enterpriseready.io/",
+   "match": "covered"
+  },
+  {
+   "framework": "GOV.UK Service Standard",
+   "item": "Create a secure service which protects users' privacy",
+   "url": "https://www.gov.uk/service-manual/service-standard",
+   "match": "covered"
+  },
+  {
+   "framework": "Microsoft Engineering Fundamentals Checklist",
+   "item": "Security",
+   "url": "https://microsoft.github.io/code-with-engineering-playbook/engineering-fundamentals-checklist/",
+   "match": "covered"
+  },
+  {
+   "framework": "OWASP SAMM v2",
+   "item": "Operational Management",
+   "url": "https://owaspsamm.org/model/",
+   "match": "covered"
+  },
+  {
+   "framework": "US Digital Services Playbook",
+   "item": "Manage security and privacy through reusable processes",
+   "url": "https://playbook.usds.gov/",
+   "match": "covered"
+  }
+ ]
+}

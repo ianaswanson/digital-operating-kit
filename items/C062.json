@@ -1,0 +1,400 @@
+{
+ "id": "C062",
+ "number": "4.9",
+ "previous_numbers": [],
+ "area": "Delivery pipeline",
+ "name": "Container image scanning",
+ "what": "Images are checked for known vulnerabilities before deploy, and again as new ones are published",
+ "needed_by": "Before first launch",
+ "owner_role": "Platform and operations lead",
+ "notes": "Review suggested combining into 4.7",
+ "risk": {
+  "level": "Medium",
+  "text": "Containers ship with known vulnerabilities in the ready-made images they are built on, giving attackers more ways into every service."
+ },
+ "card": {
+  "story": "As a platform lead, I want container images scanned before deploy so that images with known vulnerabilities never reach production.",
+  "description": "The pipeline scans each built image for known vulnerable packages and fails the build on serious findings. Registries keep scanning stored images as new vulnerabilities are published.",
+  "common": [
+   "Scanning built into the registry, for example Amazon ECR or Google Artifact Registry",
+   "Image scanning services, for example Docker Scout or Snyk Container",
+   "Scan results shown on the code host, for example in GitHub or GitLab"
+  ],
+  "open_source": [
+   "Trivy (Apache 2.0): image scan in the pipeline",
+   "Grype (Apache 2.0): image vulnerability scanner",
+   "Syft (Apache 2.0): lists image contents for scanning"
+  ],
+  "decision": "The choice: which findings stop a release. The usual default is to scan in two places: the pipeline fails the build on critical findings that already have a fix, and the registry keeps rescanning stored images. Small, maintained base images keep the list short. The tradeoff: failing on every finding stalls releases, while a loose limit lets known flaws through."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "4.9",
+  "name": "Container image scanning",
+  "what": {
+   "answer": "Container image scanning checks every [[container-image|container image]] the [[pipeline|pipeline]] builds against public lists of known security flaws, and stops the deploy if it finds a serious one.",
+   "category": "It is a practice carried out by a scanner such as [[trivy|Trivy]] or Grype, or by the scanning built into a cloud provider's [[container-registry|container registry]]. It sits between the build step and the registry, and it keeps running after deploy as new flaws are published. It is closely related to dependency scanning (4.7), which checks the libraries listed in the code, while this checks the whole packaged image, including the operating system layer.",
+   "analogy": "It is like checking every ingredient in a packed lunch against the latest food recall list, both before it leaves the kitchen and every day it sits in the fridge.",
+   "analogy_breaks": "A recall list names exact products, but a scanner sometimes cannot tell whether the flawed part of a package is ever actually used by the app."
+  },
+  "context": {
+   "center": "Image scanning",
+   "boxes": [
+    {
+     "label": "Pipeline build",
+     "relation": "produces the image",
+     "side": "left"
+    },
+    {
+     "label": "CVE databases",
+     "relation": "list known flaws",
+     "side": "left"
+    },
+    {
+     "label": "Platform lead",
+     "relation": "sets the threshold",
+     "side": "left"
+    },
+    {
+     "label": "Container registry",
+     "relation": "stores passed images",
+     "side": "right"
+    },
+    {
+     "label": "Container hosting",
+     "relation": "runs the image",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, the team ships images full of known, published flaws it never chose, because most of an image is a base operating system and packages that someone else wrote.",
+   "paragraphs": [
+    "A [[container-image|container image]] for a small web app often holds hundreds of packages. The team writes a few files. The rest comes from a [[base-image|base image]], such as a slim Linux system, and from libraries the app depends on. Each of those packages can have a flaw with a public [[cve|CVE]] number, and new ones are published every day.",
+    "A scanner lists every package in the image, compares it with flaw databases and reports each match with a severity. The [[pipeline|pipeline]] fails the build when a finding is above the agreed level. Because new flaws appear after an image is built, the registry side keeps rescanning images that are still in use."
+   ],
+   "gains": [
+    "Known flaws are blocked before they reach production",
+    "New flaws in already-running images show up within a day",
+    "Upgrading a [[base-image|base image]] fixes many findings at once",
+    "Each release has a record of what was checked and when"
+   ],
+   "costs": [
+    "Many findings have no fix yet, so someone must decide which to accept",
+    "Scanners disagree, so two tools give different counts for the same image",
+    "The scanner is itself software in the [[pipeline|pipeline]] and must be pinned and updated with care"
+   ],
+   "before": "An image built in January is still running in June with a flaw that was published in March, and nobody knows.",
+   "after": "The registry flags the March flaw the next day, the team rebuilds on a patched [[base-image|base image]], and the warning clears."
+  },
+  "who": {
+   "answer": "The platform lead sets the rules, developers fix the images, and business staff rely on the result without knowing it exists.",
+   "personas": [
+    {
+     "role": "Platform and operations lead",
+     "icon": "shield",
+     "interaction": "sets the blocking threshold and reviews accepted risks",
+     "cares": "That nothing critical reaches production.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "upgrades [[base-image|base images]] and packages when a build fails",
+     "cares": "That a failed scan says exactly what to upgrade.",
+     "frequency": "A few times a month"
+    },
+    {
+     "role": "IT security",
+     "icon": "eye",
+     "interaction": "reads the list of accepted findings",
+     "cares": "That every exception has an owner and an end date.",
+     "frequency": "Quarterly"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "never sees it but feels it when it fails",
+     "cares": "That the booking site is not taken over through an old flaw.",
+     "frequency": "Only when something breaks"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The [[pipeline|pipeline]] builds the image, a scanner lists its packages and checks them against flaw databases, and only images under the threshold are pushed and deployed, then rescanned daily.",
+   "zones": [
+    "CI pipeline",
+    "Registry",
+    "Hosting platform"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "pipeline",
+     "title": "Build the image",
+     "detail": "docker build: booking-api:1.8.0"
+    },
+    {
+     "zone": 0,
+     "icon": "search",
+     "title": "Scan the image",
+     "detail": "Trivy, pinned to one exact version",
+     "arrow": "then"
+    },
+    {
+     "zone": 0,
+     "icon": "alert",
+     "title": "Apply threshold",
+     "detail": "Fail on Critical that has a fix",
+     "arrow": "results"
+    },
+    {
+     "zone": 0,
+     "icon": "code",
+     "title": "Fix and rebuild",
+     "detail": "Bump base image to patched tag",
+     "arrow": "if failed"
+    },
+    {
+     "zone": 1,
+     "icon": "database",
+     "title": "Push to registry",
+     "detail": "Only passed images are pushed",
+     "arrow": "passes"
+    },
+    {
+     "zone": 2,
+     "icon": "cloud",
+     "title": "Deploy",
+     "detail": "Platform pulls by digest",
+     "arrow": "deploys"
+    },
+    {
+     "zone": 1,
+     "icon": "clock",
+     "title": "Daily rescan",
+     "detail": "Registry rescans images in use",
+     "arrow": "every day"
+    },
+    {
+     "zone": 1,
+     "icon": "flag",
+     "title": "New flaw flagged",
+     "detail": "Finding raised in registry",
+     "arrow": "if new CVE",
+     "person": "Platform lead triages"
+    }
+   ],
+   "walk": [
+    "The [[pipeline|pipeline]] packages the booking API into a [[container-image|container image]].",
+    "A scanner such as [[trivy|Trivy]] lists every package in the image and looks each one up in public flaw databases. The scanner's own version is pinned so it cannot change silently.",
+    "The [[pipeline|pipeline]] fails if any finding is Critical and has a fix available. Other findings are reported but do not block. Some teams also block on High once the backlog is small.",
+    "If it fails, a developer usually switches to a newer [[base-image|base image]] or package version and pushes again.",
+    "An image that passes is pushed to the [[container-registry|container registry]].",
+    "The hosting platform pulls the image by its [[digest|digest]], so it runs exactly the bytes that were scanned.",
+    "The registry's scanner, such as Amazon ECR enhanced scanning, Google Artifact Analysis or [[defender-for-containers|Microsoft Defender for Containers]], rescans images that are still in use as new flaws are published.",
+    "When a new [[cve|CVE]] matches a running image, the registry raises a finding, and the platform lead decides how fast to rebuild. Many teams also rebuild every image on a schedule, such as weekly, so [[base-image|base image]] fixes arrive before anyone has to ask."
+   ],
+   "edge_cases": [
+    "What if a Critical flaw has no fix yet? The team records an exception with an owner and a review date, and checks whether the flawed part is reachable.",
+    "What if the scanner itself is compromised? In March 2026 attackers published a malicious [[trivy|Trivy]] release and moved the tags of its GitHub Action, so pinning a tool to one exact commit ID, which cannot be moved, matters for scanners too.",
+    "What if an old image is not rescanned? Some registry scanners stop updating results for images that have not been pushed or pulled for a set period, often 30 days. A long-running service can fall into that gap, so check the scanner's rule, rebuild or pull running images regularly, and delete images nobody uses."
+   ]
+  },
+  "when": {
+   "answer": "It fits any service the team ships as a container, and matters most for public-facing services.",
+   "fit": [
+    "Every image built by the team's own [[pipeline|pipeline]]",
+    "Third-party images the team runs, such as a database admin tool",
+    "Long-running services that are rarely rebuilt",
+    "Anything that faces the public internet"
+   ],
+   "nofit": [
+    "Apps deployed as code to a platform that manages the runtime for you",
+    "Finding flaws in the team's own source code, which is code scanning (4.8)",
+    "Software the team rents as a service"
+   ],
+   "alternative": "For code deployed without containers, teams rely on dependency scanning of the package list and the hosting platform's own patching."
+  },
+  "example": {
+   "answer": "A daily rescan flagged a new flaw in Larkway's booking API image weeks after release, and a [[base-image|base image]] upgrade fixed it before the first big business customer went live.",
+   "story": [
+    "Nadia, who runs Larkway for Business, has a large customer starting scheduled airport rides in June. The booking API was built and scanned in April and passed with no Critical or High findings.",
+    "In late May, a serious flaw is published in a compression library that is part of the [[base-image|base image]]. Nothing in the team's code changed, but the daily registry rescan flags the running image the next morning.",
+    "The platform lead reads the finding, sees that a patched [[base-image|base image]] is available, and opens an issue. Jess, a developer, changes one line to the new [[base-image|base image]] tag, the [[pipeline|pipeline]] scans the new image, and it passes.",
+    "The new image is deployed that afternoon. The platform lead closes the issue with a link to the scan result, which the security reviewer later uses in the quarterly review and in answering the customer's security questionnaire.",
+    "Without rescanning, the flaw would have sat in production through the launch, and an attacker who found a way to reach it could have used a published method to break in."
+   ],
+   "timeline": [
+    {
+     "when": "12 April",
+     "what": "Image 1.8.0 built and passes scan"
+    },
+    {
+     "when": "27 May",
+     "what": "New CVE published in a base package"
+    },
+    {
+     "when": "28 May 8am",
+     "what": "Daily rescan flags running image"
+    },
+    {
+     "when": "28 May 11am",
+     "what": "Base image bumped, new scan passes"
+    },
+    {
+     "when": "28 May 3pm",
+     "what": "Patched image live"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "container-image",
+    "term": "Container image",
+    "def": "A packaged bundle of an app plus everything it needs to run, such as a slim operating system and libraries. It runs the same way on any machine that supports containers."
+   },
+   {
+    "slug": "pipeline",
+    "term": "Pipeline",
+    "def": "An automated sequence of steps that runs when code changes, such as building, testing, scanning and deploying, run by a CI service such as GitHub Actions or GitLab CI/CD."
+   },
+   {
+    "slug": "container-registry",
+    "term": "Container registry",
+    "def": "A private store for container images, such as Amazon ECR, Google Artifact Registry, Azure Container Registry or GitHub Packages. Hosting services pull images from it to run them."
+   },
+   {
+    "slug": "base-image",
+    "term": "Base image",
+    "def": "The starting image an app is built on top of, usually a small operating system published by someone else. Most packages in an image come from it."
+   },
+   {
+    "slug": "cve",
+    "term": "CVE",
+    "def": "Common Vulnerabilities and Exposures: a public numbering system for known security flaws. Each flaw gets an ID like CVE-2026-33634."
+   },
+   {
+    "slug": "trivy",
+    "term": "Trivy",
+    "def": "A widely used open source scanner from Aqua Security for container images, code dependencies and configuration files."
+   },
+   {
+    "slug": "defender-for-containers",
+    "term": "Microsoft Defender for Containers",
+    "def": "One example of a cloud provider's paid scanning service. It scans images in Azure's registry and rescans them as new flaws are published. AWS and Google Cloud offer similar services for their registries."
+   },
+   {
+    "slug": "digest",
+    "term": "Digest",
+    "def": "A long fingerprint computed from the exact contents of an image or file. Unlike a tag such as latest, it cannot be moved to point at something else."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Trivy ecosystem supply chain compromise, GHSA-69fq-xp46-6x23 (GitHub)",
+    "url": "https://github.com/aquasecurity/trivy/security/advisories/GHSA-69fq-xp46-6x23"
+   },
+   {
+    "title": "Grype: a vulnerability scanner for container images and filesystems (Anchore, GitHub)",
+    "url": "https://github.com/anchore/grype"
+   },
+   {
+    "title": "Scan images for vulnerabilities, enhanced scanning (Amazon ECR)",
+    "url": "https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-scanning-enhanced.html"
+   },
+   {
+    "title": "Container scanning overview (Google Cloud Artifact Analysis)",
+    "url": "https://docs.cloud.google.com/artifact-analysis/docs/container-scanning-overview"
+   },
+   {
+    "title": "Vulnerability assessment for Azure (Microsoft Defender for Cloud)",
+    "url": "https://learn.microsoft.com/en-us/azure/defender-for-cloud/agentless-vulnerability-assessment-azure"
+   }
+  ],
+  "source_note": "Drawn from the Trivy security advisory for the March 2026 compromise and the Grype project page, read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "merged",
+  "date": "2026-12-24",
+  "reason": "Dependency and image scanning already covers checking images; one item now covers both, including which findings stop a release",
+  "replaced_by": [
+   "C060"
+  ],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Merged into C060 (4.7): Dependency and image scanning already covers checking images; one item now covers both, including which findings stop a release"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Platform and operations lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Software only",
+  "travels": "Stays in software"
+ },
+ "roles": {
+  "does": "plat",
+  "works_with": [
+   "sec",
+   "dev"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Base images years out of date",
+   "Scanning images but never rebuilding",
+   "Pulling unverified public images"
+  ],
+  "key_questions": [
+   "When were our base images last updated?",
+   "Where do our images come from?"
+  ],
+  "signs": [
+   "Images are rebuilt regularly from current bases",
+   "Critical image issues are fixed within a set time"
+  ],
+  "measure": "Age of the oldest base image in production",
+  "depends_on": [
+   "C054",
+   "C073"
+  ]
+ },
+ "see_also": []
+}

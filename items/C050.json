@@ -1,0 +1,471 @@
+{
+ "id": "C050",
+ "number": "3.16",
+ "previous_numbers": [],
+ "area": "Engineering",
+ "name": "API documentation",
+ "what": "A published, current description of each API so other systems can connect without asking the developers",
+ "needed_by": "First 90 days",
+ "owner_role": "Developer",
+ "notes": "",
+ "risk": {
+  "level": "Medium",
+  "text": "Other teams guess how the API works, build fragile connections, and break when it changes."
+ },
+ "card": {
+  "story": "As a developer on another system, I want published, current API documentation so that I can connect to a service without waiting on its developers.",
+  "description": "Each API has a machine-readable description, usually OpenAPI, generated from or checked against the code and published as a browsable page with examples.",
+  "common": [
+   "OpenAPI",
+   "Static site hosting, for example GitHub Pages, GitLab Pages or Cloudflare Pages",
+   "Shared request collections, for example in Postman or Bruno"
+  ],
+  "open_source": [
+   "Swagger UI (Apache 2.0): interactive API page",
+   "Redocly CLI (MIT): lints and builds reference docs",
+   "Scalar (MIT): modern API reference pages"
+  ],
+  "decision": "Choose whether the API description comes from the code or is written first and the code checked against it. The usual default is to generate it from code, check it in CI and publish it with every release, on the API gateway's portal if there is one or as a static page otherwise. The tradeoff: starting from code is quicker, while writing the description first catches design mistakes earlier."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "3.16",
+  "name": "API documentation",
+  "what": {
+   "answer": "[[api|API]] documentation is a published, always current description of each of the team's [[api|APIs]], built from a machine-readable [[openapi|OpenAPI]] file, with examples and a way to try calls, so other systems can connect without asking the developers.",
+   "category": "It is a documentation practice backed by tools. The [[openapi|OpenAPI]] file is generated from or checked against the code, and a docs tool or [[developer-portal|developer portal]] turns it into readable pages. It follows from the team's [[api|API]] standards, which say how [[api|APIs]] should look.",
+   "analogy": "It is like the published timetable and route map for a bus line: riders plan trips without phoning the depot, and the timetable changes when the service does.",
+   "analogy_breaks": "A rider can cope with a timetable that is a little off, but a program written against wrong [[api|API]] docs simply fails."
+  },
+  "context": {
+   "center": "API documentation",
+   "boxes": [
+    {
+     "label": "Service code",
+     "relation": "generates the file",
+     "side": "left"
+    },
+    {
+     "label": "OpenAPI file",
+     "relation": "describes the API",
+     "side": "left"
+    },
+    {
+     "label": "CI pipeline",
+     "relation": "checks and publishes",
+     "side": "left"
+    },
+    {
+     "label": "Developer portal",
+     "relation": "shows the pages",
+     "side": "right"
+    },
+    {
+     "label": "Partner developers",
+     "relation": "build against it",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without published docs, every team that wants to connect has to email the developers, wait, and guess at details, and docs written by hand drift away from what the [[api|API]] really does.",
+   "paragraphs": [
+    "An [[api|API]] is only useful if someone can call it correctly. Without docs, a developer at a partner company or on another team sends a message asking what fields exist, waits a day, then builds against a half-remembered answer. The team's own developers become a help desk. When the [[api|API]] changes, nobody tells the caller, and their integration breaks.",
+    "Good [[api|API]] docs are produced from the same source as the [[api|API]]. The code produces an [[openapi|OpenAPI]] file, or the file comes first and the code is checked against it. A [[pipeline|pipeline]] publishes it as browsable pages with example requests and responses. Because generation is automatic, the docs change in the same release as the [[api|API]], and an [[ai-agent|AI agent]] on another team can read the same file to write its integration code."
+   ],
+   "gains": [
+    "Other teams and partners connect on their own, without waiting on the builders",
+    "Docs match the live [[api|API]] because they come from the same source",
+    "Callers can try requests safely in a test environment",
+    "The file doubles as input for client code generators and [[ai-agent|AI agents]]"
+   ],
+   "costs": [
+    "Developers must write good descriptions and examples, not just types",
+    "A [[developer-portal|developer portal]] is one more thing to host and secure",
+    "Generated docs still need a human-written getting-started page"
+   ],
+   "before": "A partner developer waits three days for an email explaining one field.",
+   "after": "The developer finds the field, an example and its meaning on the docs page in two minutes."
+  },
+  "who": {
+   "answer": "Developers produce the [[openapi|OpenAPI]] file and examples, the [[pipeline|pipeline]] publishes it, and developers on other teams and at partner companies use it.",
+   "personas": [
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "writes descriptions and examples in the code or file",
+     "cares": "Fewer questions in their inbox.",
+     "frequency": "Every API change"
+    },
+    {
+     "role": "Tech lead",
+     "icon": "gear",
+     "interaction": "sets up generation and publishing",
+     "cares": "That docs can never lag behind a release.",
+     "frequency": "Once per service, then rarely"
+    },
+    {
+     "role": "Data engineer",
+     "icon": "database",
+     "interaction": "uses it to build data feeds",
+     "cares": "Clear field meanings and units.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Developer",
+     "icon": "globe",
+     "interaction": "at a partner company, builds against it without contacting the team",
+     "cares": "Working examples and a test environment.",
+     "frequency": "Each new integration"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "never sees it but feels it when it is missing",
+     "cares": "That partner deals are not stuck waiting on the company's developers.",
+     "frequency": "Each partnership"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The build produces an [[openapi|OpenAPI]] file from the code, the [[pipeline|pipeline]] checks and publishes it as pages, and callers read and try the [[api|API]] there.",
+   "zones": [
+    "Code",
+    "Pipeline",
+    "Docs site"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "code",
+     "title": "Describe in code",
+     "detail": "Summaries, examples on routes"
+    },
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Generate the file",
+     "detail": "openapi.json at build time",
+     "arrow": "build"
+    },
+    {
+     "zone": 1,
+     "icon": "check",
+     "title": "Lint and compare",
+     "detail": "Rules pass, no breaking change",
+     "arrow": "pull request"
+    },
+    {
+     "zone": 1,
+     "icon": "eye",
+     "title": "Review wording",
+     "detail": "Field meanings make sense",
+     "arrow": "review",
+     "person": "Reviewer reads"
+    },
+    {
+     "zone": 1,
+     "icon": "pipeline",
+     "title": "Build the pages",
+     "detail": "redocly build-docs",
+     "arrow": "merge"
+    },
+    {
+     "zone": 2,
+     "icon": "globe",
+     "title": "Publish",
+     "detail": "Portal shows version 2",
+     "arrow": "deploy"
+    },
+    {
+     "zone": 2,
+     "icon": "search",
+     "title": "Try it",
+     "detail": "Test key, test environment",
+     "arrow": "callers"
+    }
+   ],
+   "walk": [
+    "Developers add short summaries, field descriptions and example values next to each route in the code. They also describe how to sign in, what each error means and how many calls are allowed.",
+    "The build generates an [[openapi|OpenAPI]] file. Many frameworks do this: ASP.NET Core has a built-in package, and Python's FastAPI does it automatically.",
+    "On each [[pull-request|pull request]], the [[pipeline|pipeline]] checks the file against the team's [[api|API]] rules and compares it with the last release to catch breaking changes.",
+    "The reviewer reads the descriptions as a caller would. A field called status with no list of values gets sent back.",
+    "On merge, the [[pipeline|pipeline]] turns the file into pages with a tool such as [[swagger-ui|Swagger UI]] or [[redocly|Redocly CLI]].",
+    "The pages go to the docs site or a [[developer-portal|developer portal]]. Many [[api|API]] gateways, such as Azure API Management or Kong, include one that lists every published [[api|API]].",
+    "Callers read the pages and send test requests against the test environment, using a test key, before writing any code."
+   ],
+   "edge_cases": [
+    "What if some of the [[api|API]] is internal only? Publish those docs behind the company's single sign-on, and leave internal and admin routes out of the public file, because generated files often include them by default. Hiding a route is not protection, so it still needs its own access check.",
+    "What if the docs page lets people try calls? Point it only at a test environment with fake data, never at production with real records.",
+    "What about a guide, not just a reference? Add a short getting-started page that shows one complete call from sign-in to result."
+   ]
+  },
+  "when": {
+   "answer": "Publish docs as soon as anyone outside the building team needs to call an [[api|API]].",
+   "fit": [
+    "[[api|APIs]] used by other teams' services inside the company",
+    "Partner [[api|APIs]], such as quotes for a corporate travel platform",
+    "[[api|APIs]] that customers' IT teams build against",
+    "[[api|APIs]] the data team pulls from for reporting"
+   ],
+   "nofit": [
+    "Internal calls between parts of one app that change together",
+    "Prototype [[api|APIs]] that will change daily for a few weeks",
+    "Outside [[api|APIs]] the team only calls, which their own providers document"
+   ],
+   "alternative": "For internal calls inside one app, the generated [[openapi|OpenAPI]] file in the [[repository|repository]] is enough without a published site."
+  },
+  "example": {
+   "answer": "Published docs let a corporate travel platform connect to Larkway's scheduled ride quote [[api|API]] in a day without a single meeting.",
+   "story": [
+    "As part of scheduled rides for business, Larkway runs an [[api|API]] that returns an upfront price for an airport ride up to seven days ahead. A corporate travel booking platform wants to show those quotes next to flight bookings.",
+    "The platform's developer finds the docs page from a link Larkway's business owner sent. It shows each field with an example, explains that pickup times are in the airport's local time, notes that some high quotes come back as 'pending review' while a person checks them, and lists the error format. They try three requests against the test environment from the page itself.",
+    "They have a working prototype the same afternoon. Their only email to the team asks for a production key.",
+    "Two months later the team adds a field for the airport terminal. The docs update in the same release, and the change log on the portal tells callers it is a new, optional field.",
+    "Without the docs, the partner would have needed a meeting to learn the fields, might have treated 'pending review' as an error, and the new field might have gone unnoticed for months."
+   ],
+   "timeline": [
+    {
+     "when": "Monday 10am",
+     "what": "Partner finds the docs page"
+    },
+    {
+     "when": "Monday 11am",
+     "what": "Test calls work from the page"
+    },
+    {
+     "when": "Monday 3pm",
+     "what": "Prototype running; asks for a key"
+    },
+    {
+     "when": "Two months on",
+     "what": "New field added, docs update same day"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "api",
+    "term": "API",
+    "def": "Application programming interface: a defined way for one program to ask another for data or actions over the network, usually by sending web requests."
+   },
+   {
+    "slug": "openapi",
+    "term": "OpenAPI",
+    "def": "An open standard file format that describes an API's addresses, inputs, outputs and errors so people and tools can read it. Version 3.2 was released in September 2025."
+   },
+   {
+    "slug": "developer-portal",
+    "term": "Developer portal",
+    "def": "A website where developers find an organization's APIs, read their docs, get access keys and try calls."
+   },
+   {
+    "slug": "pipeline",
+    "term": "Pipeline",
+    "def": "An automated sequence of steps, such as testing and publishing, that runs when code changes, for example in GitHub Actions or GitLab CI."
+   },
+   {
+    "slug": "ai-agent",
+    "term": "AI agent",
+    "def": "An AI tool that can carry out multi-step work, such as reading files and writing code, not just answer questions."
+   },
+   {
+    "slug": "pull-request",
+    "term": "Pull request",
+    "def": "A request on a source host such as GitHub or GitLab to merge a set of changes. Teammates read it, comment and approve before it is merged."
+   },
+   {
+    "slug": "swagger-ui",
+    "term": "Swagger UI",
+    "def": "A free, open source tool from SmartBear that shows an OpenAPI file as interactive pages where you can send test requests."
+   },
+   {
+    "slug": "redocly",
+    "term": "Redocly CLI",
+    "def": "An open source command line tool that checks, bundles and turns OpenAPI files into documentation pages."
+   },
+   {
+    "slug": "repository",
+    "term": "Repository",
+    "def": "A folder of files tracked by Git, on a source host such as GitHub or GitLab, that keeps every past version and who changed it."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Overview of OpenAPI support in ASP.NET Core (Microsoft Learn)",
+    "url": "https://learn.microsoft.com/en-us/aspnet/core/fundamentals/openapi/overview"
+   },
+   {
+    "title": "Redocly CLI documentation",
+    "url": "https://redocly.com/docs/cli"
+   },
+   {
+    "title": "Upgrading from OpenAPI 3.1 to 3.2 (OpenAPI Initiative)",
+    "url": "https://learn.openapis.org/upgrading/v3.1-to-v3.2.html"
+   },
+   {
+    "title": "OpenAPI Specification v3.2.0 (19 September 2025)",
+    "url": "https://spec.openapis.org/oas/v3.2.0.html"
+   }
+  ],
+  "source_note": "Drawn from Microsoft Learn on ASP.NET Core OpenAPI support, Redocly's documentation and the OpenAPI Initiative, as used in the earlier page, dated 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Core text made neutral"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Tech lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Software only",
+  "travels": "Stays in software"
+ },
+ "roles": {
+  "does": "dev",
+  "works_with": [
+   "tl"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": [
+   "many_teams",
+   "software_is_product"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "Docs that differ from how the API really behaves",
+   "Examples that do not run",
+   "No changelog"
+  ],
+  "key_questions": [
+   "Can a new developer make a first call from the docs alone?",
+   "Are docs generated from the API's definition?"
+  ],
+  "signs": [
+   "Docs are generated from the API definition",
+   "Examples run in tests"
+  ],
+  "measure": "Time for a new developer to make a first successful call",
+  "depends_on": [
+   "C044"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Record",
+    "text": "A machine-readable description of each API that others call. It is generated from the code, or written first and checked against it."
+   },
+   {
+    "kind": "Setting",
+    "text": "The pipeline checks the description on every change and publishes the pages with each release."
+   },
+   {
+    "kind": "Record",
+    "text": "Pages with a first complete call, an example for each field, how to sign in, what each error means, the call limits and a change log."
+   },
+   {
+    "kind": "Setting",
+    "text": "Examples run as tests. The page can only try calls against a test environment with made-up data."
+   },
+   {
+    "kind": "Setting",
+    "text": "Internal and admin routes are left out of public pages. Internal docs sit behind staff sign-in."
+   }
+  ],
+  "status": {
+   "have": "Every API that others call has published docs that match how it behaves and are updated with each release, and the examples run as tests. Test calls use made-up data only, and internal routes are not in the public pages.",
+   "partial": "Docs exist, but some APIs have none, pages are updated by hand and fall behind, examples do not run, or public pages show internal routes or call live data.",
+   "missing": "There are no docs. Callers have to ask the developers or guess."
+  },
+  "proof": [
+   {
+    "look_at": "A first call",
+    "how": "Give the docs and a test key to a developer who has never used the API. Time how long they take to make a successful call, with no help.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Docs against behavior",
+    "how": "Run every example in the docs against the test environment. Each gives the answer the page shows.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "The public pages",
+    "how": "Read the list of routes on the public pages. None is internal or for admins.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "A developer from another team made a first call in 20 minutes. All 34 examples gave the answer shown, and the public pages listed no internal routes."
+ },
+ "see_also": [
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "Contract Design",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "covered"
+  },
+  {
+   "framework": "CNCF Platforms white paper and Platform Engineering Maturity Model",
+   "item": "APIs (and CLIs)",
+   "url": "https://tag-app-delivery.cncf.io/whitepapers/platforms/",
+   "match": "covered"
+  },
+  {
+   "framework": "EnterpriseReady",
+   "item": "Integrations",
+   "url": "https://www.enterpriseready.io/",
+   "match": "covered"
+  },
+  {
+   "framework": "US Digital Services Playbook",
+   "item": "Default to open",
+   "url": "https://playbook.usds.gov/",
+   "match": "covered"
+  }
+ ]
+}

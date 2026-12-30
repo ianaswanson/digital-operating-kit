@@ -1,0 +1,461 @@
+{
+ "id": "C045",
+ "number": "3.11",
+ "previous_numbers": [],
+ "area": "Engineering",
+ "name": "Technical debt routine",
+ "what": "How the team finds technical debt, writes it down and ranks it by what it costs, so the worst is fixed first",
+ "needed_by": "First 90 days",
+ "owner_role": "Tech lead",
+ "notes": "Review suggested combining into 9.8",
+ "risk": {
+  "level": "Medium",
+  "text": "Shortcuts pile up until simple changes take weeks and the team spends its time firefighting."
+ },
+ "card": {
+  "story": "As a developer, I want the shortcuts that slow us down found, written down and ranked by what they cost so that the worst one gets fixed first.",
+  "description": "Developers log slow builds, fragile code and outdated parts as they meet them, and a regular scan finds more. Each item says what it costs, and the tech lead ranks the list. How much time goes to it is set in the planning cycle (9.8).",
+  "common": [
+   "A tech-debt label in the work tracker, for example GitHub Projects, Jira or Linear",
+   "Code quality services, for example SonarQube Cloud or Codacy",
+   "Hotspot analysis, for example CodeScene, or a count of how often each file changes"
+  ],
+  "open_source": [
+   "SonarQube Community Build (core LGPL 3.0; its language analyzers are source-available, not open source): tracks code quality trends"
+  ],
+  "decision": "Choose how debt gets onto the list and what decides the order. The usual default is that anyone can add an item with a label and one line on what it costs, a scan adds more each month, and the tech lead ranks the list by time lost and risk, before each planning meeting. The planning cycle (9.8) sets how much time the top items get. The tradeoff: a cost on every item takes a few minutes and is only an estimate, but without it the loudest complaint wins."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "3.11",
+  "name": "Technical debt routine",
+  "what": {
+   "answer": "A [[tech-debt|technical debt]] routine is how a team finds the slow builds, fragile code and outdated parts that slow it down, writes each one down with what it costs, and ranks them so the worst is fixed first.",
+   "category": "It is a team habit, not a tool. The list lives in the same [[backlog|backlog]] as features, on a board such as GitHub Projects, Jira or Linear. It answers which debt to fix. How much of each [[work-cycle|work cycle]] goes to debt is a separate decision, set in the planning cycle (9.8).",
+   "analogy": "It is like the repair list for a vehicle fleet: drivers report faults, a regular inspection finds more, and the workshop fixes the one that costs most trips first.",
+   "analogy_breaks": "Fleet wear shows up in breakdowns everyone sees, but [[tech-debt|technical debt]] is hidden inside the code, so the team must list it on purpose or nobody else will see it."
+  },
+  "context": {
+   "center": "Tech debt routine",
+   "boxes": [
+    {
+     "label": "Developers",
+     "relation": "spot and log debt",
+     "side": "left"
+    },
+    {
+     "label": "Planning board",
+     "relation": "holds debt items",
+     "side": "left"
+    },
+    {
+     "label": "Code quality scanner",
+     "relation": "finds hard-to-read code",
+     "side": "left"
+    },
+    {
+     "label": "Tech lead",
+     "relation": "ranks the list",
+     "side": "right"
+    },
+    {
+     "label": "Planning cycle",
+     "relation": "gives it time",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without a routine, debt lives in people's heads. The team fixes whatever someone complained about last, while the shortcut that costs the most keeps slowing every change.",
+   "paragraphs": [
+    "Every team takes shortcuts to hit a date. That is often the right call. The cost comes later, as what Martin Fowler calls interest: the extra time each future change takes because of the shortcut. A test suite that takes 25 minutes, a copy-pasted module nobody dares touch, a library three versions behind. None is urgent today, so none gets fixed, and the interest keeps growing.",
+    "Not all debt is worth paying. Messy code that nobody touches costs almost nothing. Slightly messy code that changes every week costs something every week. A written cost shows which is which. AI agents add to the need: they write code fast, and that includes copying an existing bad pattern into many new places."
+   ],
+   "gains": [
+    "The time set aside goes to the debt that costs most",
+    "Debt is visible on the board, so leaders can see the tradeoff",
+    "Slow builds and tests that fail at random get fixed before they wear people down",
+    "Fewer emergencies caused by long-ignored problems"
+   ],
+   "costs": [
+    "Each item needs a short write-up, or the ranking is guesswork",
+    "Someone has to rank the list and keep it short",
+    "Costs are estimates, so the order is sometimes wrong"
+   ],
+   "before": "The test suite takes 25 minutes, so developers stop running it and bugs reach staging.",
+   "after": "One [[cool-down|cool-down]] week cuts it to six minutes, and developers run it before every push again."
+  },
+  "who": {
+   "answer": "Developers and data staff log debt, the tech lead ranks it, the product lead gives the top items their time, and business owners feel the result as steady delivery.",
+   "personas": [
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "logs debt items with their cost, and fixes them",
+     "cares": "Getting time to fix the thing that slows them daily.",
+     "frequency": "Every cycle"
+    },
+    {
+     "role": "Tech lead",
+     "icon": "list",
+     "interaction": "ranks the list and checks fixes land",
+     "cares": "Fixing the debt with the highest interest first.",
+     "frequency": "Every cycle"
+    },
+    {
+     "role": "Product lead",
+     "icon": "flag",
+     "interaction": "uses the ranked list to fill the time set for debt",
+     "cares": "Knowing what a week of debt work buys.",
+     "frequency": "Every planning meeting"
+    },
+    {
+     "role": "Data engineer",
+     "icon": "chart",
+     "interaction": "adds data pipeline debt to the same list",
+     "cares": "That fragile report scripts get the same attention as app code.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "never sees it but feels it when it is skipped",
+     "cares": "That small changes to the business booking flow stay small.",
+     "frequency": "Each request"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The team logs debt as labeled items with what each one costs, adds what a monthly scan finds, ranks the list, takes the top items into the next cycle, and shows what the fix saved.",
+   "zones": [
+    "Daily work",
+    "Board",
+    "Cycle"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "bug",
+     "title": "Spot the debt",
+     "detail": "CI takes 25 min, up from 8"
+    },
+    {
+     "zone": 1,
+     "icon": "list",
+     "title": "Log an item",
+     "detail": "Label: tech-debt",
+     "arrow": "write up"
+    },
+    {
+     "zone": 1,
+     "icon": "chart",
+     "title": "Note the interest",
+     "detail": "\"Costs each dev 1 hour a day\"",
+     "arrow": "size it"
+    },
+    {
+     "zone": 1,
+     "icon": "search",
+     "title": "Add scan findings",
+     "detail": "Hard to read and changed often",
+     "arrow": "monthly"
+    },
+    {
+     "zone": 1,
+     "icon": "flag",
+     "title": "Rank the list",
+     "detail": "Time lost and risk, worst first",
+     "arrow": "compare",
+     "person": "Tech lead ranks"
+    },
+    {
+     "zone": 2,
+     "icon": "clock",
+     "title": "Fix the top items",
+     "detail": "In the time planning sets",
+     "arrow": "each cycle"
+    },
+    {
+     "zone": 2,
+     "icon": "check",
+     "title": "Show the result",
+     "detail": "CI now 6 min, shown at demo",
+     "arrow": "close"
+    }
+   ],
+   "walk": [
+    "A developer notices something that slows the team, such as the [[ci|continuous integration]] run creeping from 8 to 25 minutes.",
+    "They log it on the board with a tech-debt label, so it sits next to feature work rather than in someone's head.",
+    "The write-up says what the debt costs, in time or risk, such as an hour a day for each developer. That number is the interest, and it decides the ranking.",
+    "Once a month, someone looks for debt nobody logged. A scanner such as [[sonarqube|SonarQube Community Build]] or Codacy lists code that is hard to change. Checking that against how often each file changes shows the [[hotspot|hotspots]]. CodeScene does both, and the code history gives a rough count for free.",
+    "Before each planning meeting the tech lead ranks the list by time lost and risk, and closes items that no longer matter. Code that is ugly but never changes goes to the bottom.",
+    "The top items go into the time the planning cycle has set aside for debt (9.8), such as a [[cool-down|cool-down]] week. Small clean-ups still happen inside everyday feature work, in the code being changed anyway; the list is for what is too big for that.",
+    "Fixed items are shown at the demo with the before and after, so stakeholders see what the time bought."
+   ],
+   "edge_cases": [
+    "What if nobody can put a number on it? Write a rough one, such as hours a week or the number of bugs it caused last quarter. Rough is enough to put items in order.",
+    "What if an item is too big for the time set? Break it into smaller items, or propose it as its own project with a [[decision-record|decision record]].",
+    "What if people use the time for pet projects? Only items at the top of the ranked list count."
+   ]
+  },
+  "when": {
+   "answer": "It is worth starting once a team has code it expects to keep changing for more than a few months.",
+   "fit": [
+    "Services that will be maintained for years",
+    "Codebases with several contributors, including AI agents",
+    "Teams where feature requests always outnumber capacity",
+    "Work where slow tests or builds already cause skipped checks"
+   ],
+   "nofit": [
+    "A prototype that will be rebuilt or thrown away",
+    "Code that is frozen and only run, never changed",
+    "The first few weeks of a new service, before patterns settle",
+    "Urgent security fixes, which follow their own deadlines (7.10) and do not wait in this list"
+   ],
+   "alternative": "For frozen code, teams skip the routine and plan a single clean-up only if the code needs to change again."
+  },
+  "example": {
+   "answer": "A written cost put a slow test suite at the top of the booking service's debt list, and fixing it brought back the habit of testing before every push.",
+   "story": [
+    "Larkway's booking service has grown fast since scheduled rides for business began. Its test suite now takes 25 minutes. Developers have started pushing without running it, and two bugs reached staging in a month.",
+    "A developer logs a tech-debt item saying the slow tests cost each developer about an hour a day. The list has eleven items, and the loudest complaint is about an old settings page. The tech lead compares the costs. The page is ugly but changes twice a year, so the tests go first for the next [[cool-down|cool-down]].",
+    "In the [[cool-down|cool-down]] week, the developer and an AI agent find that most of the time goes to tests rebuilding a fake database for every case. They share one setup across tests and split slow checks into a nightly run. The suite drops to six minutes.",
+    "At the demo, the product lead shows the head of Larkway for Business the before and after. The next cycle's features land on time.",
+    "Without the ranked list, the [[cool-down|cool-down]] week would have gone to the settings page, and developers would still be skipping the tests."
+   ],
+   "timeline": [
+    {
+     "when": "May",
+     "what": "Suite reaches 25 minutes"
+    },
+    {
+     "when": "May",
+     "what": "Debt item logged, costed, ranked first"
+    },
+    {
+     "when": "June wk 1",
+     "what": "Cool-down week: shared test setup"
+    },
+    {
+     "when": "June wk 1",
+     "what": "Suite drops to 6 minutes"
+    },
+    {
+     "when": "June wk 2",
+     "what": "Result shown at demo"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "backlog",
+    "term": "Backlog",
+    "def": "The ordered list of work a team might do next, usually kept as items on a board."
+   },
+   {
+    "slug": "work-cycle",
+    "term": "Work cycle",
+    "def": "A fixed block of time, such as two or six weeks, that a team plans and delivers work in."
+   },
+   {
+    "slug": "tech-debt",
+    "term": "Technical debt",
+    "def": "Shortcuts and weak spots in code that make future changes slower or riskier. The extra time they cost is often called interest."
+   },
+   {
+    "slug": "ci",
+    "term": "Continuous integration",
+    "def": "Running automated checks, tests and builds on every change pushed to the source host. Often shortened to CI."
+   },
+   {
+    "slug": "sonarqube",
+    "term": "SonarQube Community Build",
+    "def": "The free, self-managed edition of SonarQube, a tool that scans code for maintainability, reliability and security issues."
+   },
+   {
+    "slug": "cool-down",
+    "term": "Cool-down",
+    "def": "A short stretch after a work cycle with no scheduled projects, used to fix bugs, clean up and explore ideas. Basecamp's Shape Up method uses two weeks; some teams use one."
+   },
+   {
+    "slug": "decision-record",
+    "term": "Decision record",
+    "def": "A one-page note in the repository explaining a significant technical choice and why it was made."
+   },
+   {
+    "slug": "hotspot",
+    "term": "Hotspot",
+    "def": "A part of the code that is hard to read and also changes often, so its problems cost time every week."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Technical Debt (Martin Fowler)",
+    "url": "https://martinfowler.com/bliki/TechnicalDebt.html"
+   },
+   {
+    "title": "Shape Up: The Cycle (Basecamp)",
+    "url": "https://basecamp.com/shapeup/2.2-chapter-08"
+   },
+   {
+    "title": "SonarQube Community Build documentation",
+    "url": "https://docs.sonarsource.com/sonarqube-community-build/"
+   },
+   {
+    "title": "Technical Debt and hotspots (CodeScene documentation)",
+    "url": "https://codescene.io/docs/guides/technical/hotspots.html"
+   }
+  ],
+  "source_note": "Drawn from Martin Fowler's writing on technical debt, Basecamp's Shape Up book and SonarSource documentation, read 23 December 2026, and CodeScene's documentation on hotspots, read 25 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Meaning changed to how debt is found and ranked; C126 (9.8) sets the share of time"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Reviewed: independent review of this round's changes applied"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Tech lead",
+  "last_reviewed": "2026-12-25",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Software only",
+  "travels": "Stays in software"
+ },
+ "roles": {
+  "does": "tl",
+  "works_with": [
+   "dev",
+   "pl"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Debt only paid when something breaks",
+   "A debt list nobody ranks",
+   "Fixing the ugliest code instead of the most costly"
+  ],
+  "key_questions": [
+   "What slows us down most today, and what does it cost us?",
+   "How does debt get on the list, and who ranks it?"
+  ],
+  "signs": [
+   "Every debt item says what it costs",
+   "The top item is always the next one fixed",
+   "The worst debt items shrink over time"
+  ],
+  "measure": "Time saved by the debt fixed each cycle, such as minutes off the build",
+  "depends_on": [
+   "C126"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "Anyone can add a debt item, with a label and one line on what it costs in time or risk."
+   },
+   {
+    "kind": "Record",
+    "text": "One list, kept on the same board as feature work."
+   },
+   {
+    "kind": "Routine",
+    "text": "Once a month, someone scans for debt nobody logged. They look for code that is both hard to change and changed often."
+   },
+   {
+    "kind": "Routine",
+    "text": "Before each planning meeting, the tech lead ranks the list by time lost and risk, and closes items that no longer matter."
+   },
+   {
+    "kind": "Routine",
+    "text": "The top items go into the time set in the planning cycle (9.8), and the team shows what each fix saved."
+   }
+  ],
+  "status": {
+   "have": "Every debt item says what it costs. A monthly scan adds more, the tech lead ranks the list before each planning meeting, and the top items are the next ones fixed.",
+   "partial": "Debt is written down, but items lack a cost, there is no regular scan or ranking, or the items fixed are not the ones at the top.",
+   "missing": "Debt is not written down. It is fixed only when something breaks or someone complains loudly."
+  },
+  "proof": [
+   {
+    "look_at": "What the fixes saved",
+    "how": "For the items fixed in the past six months, compare the time lost before and after, such as minutes off the build.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Fixed against ranked",
+    "how": "Save a dated copy of the ranked list at each planning meeting. Compare the last five items fixed with the copy from that time. They came from the top.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Asking the developers",
+    "how": "Ask the team what slows them down most today. It is on the list, near the top.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "The last five fixes all came from the top of the list, and one cut the build from 25 minutes to 6. The team named slow test data as today's biggest drag, and it is ranked second.",
+  "small_team": "Three people can skip the scanning tool and use the code history to see which files change most. Keep the cost line and the ranking."
+ },
+ "see_also": [
+  {
+   "framework": "DORA capability catalog",
+   "item": "Code maintainability",
+   "url": "https://dora.dev/capabilities",
+   "match": "covered"
+  },
+  {
+   "framework": "Microsoft Engineering Fundamentals Checklist",
+   "item": "Engineering feedback",
+   "url": "https://microsoft.github.io/code-with-engineering-playbook/engineering-fundamentals-checklist/",
+   "match": "partial"
+  }
+ ]
+}

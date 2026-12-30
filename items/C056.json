@@ -1,0 +1,470 @@
+{
+ "id": "C056",
+ "number": "4.3",
+ "previous_numbers": [],
+ "area": "Delivery pipeline",
+ "name": "Environments and staging",
+ "what": "The separate copies of a service you build, test and release in, and how closely staging, the last copy before release, matches production",
+ "needed_by": "Before first launch",
+ "owner_role": "Platform and operations lead",
+ "notes": "How far apart to keep the accounts is a separate choice: 5.2",
+ "risk": {
+  "level": "High",
+  "text": "Testing happens against live data, so one experiment can corrupt customer records. Or staging differs from production, and a release that passed its tests breaks in front of customers."
+ },
+ "card": {
+  "story": "As a developer, I want safe places to test that behave like the live service so that what passes in staging also works for customers.",
+  "description": "Most teams have development, staging and production. One set of infrastructure files builds them all, and a short written list says what may differ, such as size and secrets. Preview environments can be made for each change and deleted when it merges.",
+  "common": [
+   "Deployment environments on the code host, for example in GitHub or GitLab",
+   "Infrastructure code with separate settings for each environment, for example Terraform (source-available, BUSL)",
+   "Preview environments for each pull request, built into many hosting platforms",
+   "A scheduled check that compares what is running with the files"
+  ],
+  "open_source": [
+   "OpenTofu (MPL 2.0): infrastructure code with settings for each environment"
+  ],
+  "decision": "Choose which environments you have, and which differences you accept between staging and production. The usual default is development, staging and production, all built from the same files with the same versions, settings and build. Only size, names, secrets and test modes for payments and messages differ, and staging holds made-up data. The tradeoff: a closer match finds more problems before release but costs more to run. A small or static service can use a preview for each change instead of a permanent staging."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "4.3",
+  "name": "Environments and staging",
+  "what": {
+   "answer": "Environments are separate copies of a service. Developers try things in development, the team rehearses each release in staging, and customers use production.",
+   "category": "It is a practice that spans the code host and the cloud platform. How far apart to keep the cloud accounts is covered in Separate accounts per environment (5.2), and what data staging holds is covered in Test data (13.5).",
+   "analogy": "It is like a theater's rehearsal room, dress rehearsal and opening night: the same script and set each time, but only one has a paying audience.",
+   "analogy_breaks": "A dress rehearsal happens once. Staging is used for every release, so small differences that creep in over months matter more."
+  },
+  "context": {
+   "center": "Environments",
+   "boxes": [
+    {
+     "label": "Infrastructure files",
+     "relation": "build every copy",
+     "side": "left"
+    },
+    {
+     "label": "Settings files",
+     "relation": "say what differs",
+     "side": "left"
+    },
+    {
+     "label": "Test data",
+     "relation": "fills staging",
+     "side": "left"
+    },
+    {
+     "label": "Release pipeline",
+     "relation": "moves one build along",
+     "side": "right"
+    },
+    {
+     "label": "Customers",
+     "relation": "meet only production",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without a separate, faithful staging, the first real test of a release happens in front of customers.",
+   "paragraphs": [
+    "Two failures are common. In the first, there is only production, so every test risks real bookings and real records. In the second, there is a staging, but someone set it up by hand months ago. It runs an older database, lacks a setting or uses a simpler sign-in. A release passes every check there and then fails live, because the team was testing a different system.",
+    "Two things fix this. Keeping the copies apart, each with its own data and passwords, stops a mistake in development from reaching live data (5.2). Building them all from the same [[iac|infrastructure files]] makes a pass in staging mean something. The Twelve-Factor App, a widely cited set of rules for online services, calls keeping copies alike [[dev-prod-parity|dev/prod parity]]. It asks for the same type and version of database everywhere, even on a developer's laptop."
+   ],
+   "gains": [
+    "Tests never touch real customers or their data",
+    "A pass in staging predicts what happens live",
+    "Settings mistakes show up before launch",
+    "The business can preview a change at a real address"
+   ],
+   "costs": [
+    "A faithful staging can cost a good share of what production costs",
+    "Keeping the copies alike takes regular checks",
+    "Realistic made-up data has to be created and kept fresh"
+   ],
+   "before": "A release passes in staging, then fails live because production runs a newer database version.",
+   "after": "One set of files builds both, and a nightly check flags changes made by hand."
+  },
+  "who": {
+   "answer": "The platform lead builds the environments and keeps them alike, developers and designers test in them, and customers only ever meet production.",
+   "personas": [
+    {
+     "role": "Platform and operations lead",
+     "icon": "cloud",
+     "interaction": "builds them and keeps the list of differences",
+     "cares": "That no difference creeps in unrecorded.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "experiments in development, checks releases in staging",
+     "cares": "That a pass in staging means safe to ship.",
+     "frequency": "Daily"
+    },
+    {
+     "role": "Designer and researcher",
+     "icon": "eye",
+     "interaction": "tries releases and runs test sessions in staging",
+     "cares": "A realistic service with no real data.",
+     "frequency": "Each release"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "previews a change before it goes live",
+     "cares": "Seeing it before customers do.",
+     "frequency": "Each big change"
+    },
+    {
+     "role": "Records and privacy",
+     "icon": "shield",
+     "interaction": "approves what data each environment may hold",
+     "cares": "That real personal data stays in production.",
+     "frequency": "A few times a year"
+    }
+   ]
+  },
+  "how": {
+   "answer": "One set of files builds every environment, a short list says what may differ, one build moves through them in order, and a regular check looks for drift.",
+   "zones": [
+    "Set up",
+    "Each release",
+    "Every night"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "One set of files",
+     "detail": "main.tf for all environments"
+    },
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "List differences",
+     "detail": "Size, names, secrets, test modes",
+     "arrow": "write down"
+    },
+    {
+     "zone": 0,
+     "icon": "cloud",
+     "title": "Build all three",
+     "detail": "Same services, same versions",
+     "arrow": "run"
+    },
+    {
+     "zone": 1,
+     "icon": "pipeline",
+     "title": "Deploy one build",
+     "detail": "To development, then staging",
+     "arrow": "each merge"
+    },
+    {
+     "zone": 1,
+     "icon": "eye",
+     "title": "Try the release",
+     "detail": "Tests, then a person",
+     "arrow": "in staging",
+     "person": "Quality owner"
+    },
+    {
+     "zone": 1,
+     "icon": "flag",
+     "title": "Go live",
+     "detail": "The same build, not a rebuild",
+     "arrow": "approved"
+    },
+    {
+     "zone": 2,
+     "icon": "search",
+     "title": "Compare",
+     "detail": "Running copies against files",
+     "arrow": "scheduled"
+    }
+   ],
+   "walk": [
+    "The platform lead writes the cloud setup once, as [[iac|infrastructure files]].",
+    "A small [[parameter-file|settings file]] for each environment holds what differs: size, names, secrets and test modes, so staging cannot charge a card or message a real person. With made-up data, those are the accepted differences. Any other difference is a defect.",
+    "Each environment is built from those files with the same services, versions, sign-in setup and network rules. Staging gets made-up records and its own passwords, never production's.",
+    "Every merged change is built once into a [[build-artifact|build artifact]] and deployed to development, then to staging. Some teams also make a preview for each open [[pull-request|pull request]]. A preview runs code nobody has reviewed, so it gets made-up data and no production secrets.",
+    "Automated tests run in staging. Then the week's quality owner (13.2) tries the release, and the business can preview it.",
+    "The same build goes to production, once it is approved (4.4). On the code host, a [[github-environment|deployment environment]] for production can hold its secrets, so only production deploys can read them, and can be set to accept only the main branch.",
+    "A scheduled job compares what is running with the files and reports any [[drift|drift]]. It sees only what the files cover. Settings made by hand elsewhere, and gaps between the settings files, need a person to compare them."
+   ],
+   "edge_cases": [
+    "What if a full-size staging costs too much? Make it smaller, or shut it down overnight. Keep the same services, versions and settings, because size is the safest thing to change.",
+    "What does staging still miss? Heavy traffic, which needs its own test (6.15). Data volume too: a database change that takes a second on small tables can lock a large live one for minutes, so big changes are timed on a full-size set of made-up data.",
+    "What if part of the service is a vendor's product? Use the vendor's test account if there is one, and write down what it cannot show."
+   ]
+  },
+  "when": {
+   "answer": "Before a service holds real data or serves customers, have production plus somewhere separate to test: usually a staging, or previews for a small service.",
+   "fit": [
+    "Services with logins, payments or personal data",
+    "Services that send emails, texts or charges",
+    "Services made of several parts wired together",
+    "Releases the business wants to preview"
+   ],
+   "nofit": [
+    "A static page with no data and a quick way back",
+    "A short-lived prototype with only made-up data",
+    "Vendor software where the vendor runs the environments"
+   ],
+   "alternative": "Small or static services often use a preview for each pull request plus production, with no permanent staging."
+  },
+  "example": {
+   "answer": "At Larkway, a staging that matched production caught a sign-in problem that would have hidden saved addresses from every booker who signs in through their company.",
+   "story": [
+    "Larkway used to have a staging environment with a simpler sign-in than production, where some customers' staff sign in through their own company. In January, the platform lead moves both onto one set of [[iac|infrastructure files]]. The accepted differences are written down: size, names, secrets, made-up data, and test modes for payments and texts.",
+    "In June, Jess, a developer, builds saved addresses, so a travel booker can schedule an airport ride in three taps. It passes every automated test and moves to staging, which holds 300 made-up bookings and sends texts only to a test inbox.",
+    "Sam, the designer and that week's quality owner, signs in through a test company's sign-in page and sees no saved addresses. A cookie setting stops the browser from sending Larkway's cookie on the way back from another site. The automated tests missed it because they skip that page. Jess fixes the setting in an hour and adds a test that uses it.",
+    "Two days later the same build goes live, with no problem reported.",
+    "With the old staging, the feature would have passed, then failed for every booker who signed in through their company that morning."
+   ],
+   "timeline": [
+    {
+     "when": "January",
+     "what": "Both built from one set of files"
+    },
+    {
+     "when": "9 June",
+     "what": "Saved addresses merged"
+    },
+    {
+     "when": "10 June",
+     "what": "Staging shows the fault, fixed"
+    },
+    {
+     "when": "12 June",
+     "what": "Live, no problems"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "iac",
+    "term": "Infrastructure as code",
+    "def": "Describing cloud resources in text files, such as Terraform, OpenTofu or Pulumi files, that a pipeline uses to build them the same way every time."
+   },
+   {
+    "slug": "parameter-file",
+    "term": "Settings file",
+    "def": "A small file with the values that differ between environments, such as names and sizes. Also called a parameter or variable file.",
+    "example": "for example, a Terraform .tfvars file for each environment"
+   },
+   {
+    "slug": "build-artifact",
+    "term": "Build artifact",
+    "def": "The packaged output of a build, such as a container image or a zip file, that is deployed as is to each environment."
+   },
+   {
+    "slug": "pull-request",
+    "term": "Pull request",
+    "def": "A request to merge a set of changes into the main code. Teammates read it, comment and approve before it is merged. GitLab calls it a merge request."
+   },
+   {
+    "slug": "github-environment",
+    "term": "Deployment environment",
+    "def": "A named deployment target on the source host, such as production, that holds its own secrets and can limit which branches may deploy to it. GitHub and GitLab both call these environments."
+   },
+   {
+    "slug": "drift",
+    "term": "Drift",
+    "def": "A difference between what the files describe and what is actually running, usually from a change made by hand."
+   },
+   {
+    "slug": "dev-prod-parity",
+    "term": "Dev/prod parity",
+    "def": "Keeping development, staging and production as alike as possible in code, tools, service versions and the people who run them."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Managing environments for deployment (GitHub Docs)",
+    "url": "https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments"
+   },
+   {
+    "title": "Dev/prod parity (The Twelve-Factor App)",
+    "url": "https://12factor.net/dev-prod-parity"
+   }
+  ],
+  "source_note": "Drawn from The Twelve-Factor App on dev/prod parity and GitHub Docs on deployment environments, read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added preview environments per change (from AWS DevOps Guidance and the Microsoft checklist)"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Absorbed C182 (13.6 Staging that matches production)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Renamed from \"Environments\" and rewritten to cover both items; account separation left to 5.2"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: independent review of the merged page, ten findings applied"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Platform and operations lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "Practice travels"
+ },
+ "roles": {
+  "does": "plat",
+  "works_with": [
+   "dev",
+   "dr",
+   "rec"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Staging that differs from production in ways nobody wrote down",
+   "Environments built by hand and drifting apart",
+   "Staging so often broken that people skip it",
+   "Real personal data copied into staging"
+  ],
+  "key_questions": [
+   "What differs between staging and production, and who accepted it?",
+   "Which bugs reached production that staging missed?",
+   "Can a reviewer see a change running before it merges?"
+  ],
+  "signs": [
+   "Every environment is built from the same files",
+   "The allowed differences fit on a short list",
+   "Every release passes through staging first"
+  ],
+  "measure": "Production problems caused by a difference between environments",
+  "depends_on": [
+   "C076",
+   "C067",
+   "C181"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Setting",
+    "text": "Somewhere separate from production to try each release: usually development and staging, or a preview of each change for a small service."
+   },
+   {
+    "kind": "Setting",
+    "text": "Every environment is built from the same files, with the same versions and settings. One build moves through them and is not rebuilt for production."
+   },
+   {
+    "kind": "Written rule",
+    "text": "A short list of what may differ: size, names, secrets, made-up data, and test modes for payments and messages. Any other difference is a defect."
+   },
+   {
+    "kind": "Setting",
+    "text": "Test copies hold made-up data (13.5) and their own passwords. They cannot charge a card or message a real person."
+   },
+   {
+    "kind": "Routine",
+    "text": "A scheduled job compares what is running with the files, and a person compares the settings the files do not cover."
+   }
+  ],
+  "status": {
+   "have": "Every release is tried first in a separate copy built from the same files as production. Only the listed differences exist. No test copy holds real personal data or production secrets, or can charge or message a real person.",
+   "partial": "A separate copy exists, but releases can skip it, it was built by hand, nobody has listed what differs, it holds real personal data or production secrets, or it can charge or message real people.",
+   "missing": "There is nowhere separate to test, so changes are first tried on the live service."
+  },
+  "proof": [
+   {
+    "look_at": "Staging beside production",
+    "how": "Compare versions and settings in the two, including any set by hand. Every difference is on the short list.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "A pretend customer",
+    "how": "In staging, check that test modes are on. Then complete the main task with a test account. No real charge is made, and messages reach only the test inbox.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "Problems staging missed",
+    "how": "List production problems caused by a difference between environments. Each one led to a fix in the files.",
+    "when": "Every 3 months"
+   }
+  ],
+  "proof_example": "We found one difference that was not on the list, an older database version in staging, and fixed it in the files. The test booking charged nothing and its text went to the test inbox.",
+  "small_team": "With a small or static service, use a preview of each change plus production. Skip the permanent staging, but keep the made-up data and separate secrets."
+ },
+ "see_also": [
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "Environment Provisioning",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "covered"
+  },
+  {
+   "framework": "AWS Well-Architected DevOps Guidance",
+   "item": "Dynamic environment provisioning",
+   "url": "https://docs.aws.amazon.com/wellarchitected/latest/devops-guidance/the-devops-sagas.html",
+   "match": "covered"
+  },
+  {
+   "framework": "AWS Well-Architected DevOps Guidance",
+   "item": "Test environment management",
+   "url": "https://docs.aws.amazon.com/wellarchitected/latest/devops-guidance/the-devops-sagas.html",
+   "match": "covered"
+  },
+  {
+   "framework": "Microsoft Engineering Fundamentals Checklist",
+   "item": "CI/CD",
+   "url": "https://microsoft.github.io/code-with-engineering-playbook/engineering-fundamentals-checklist/",
+   "match": "covered"
+  }
+ ]
+}

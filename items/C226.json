@@ -1,0 +1,384 @@
+{
+ "id": "C226",
+ "number": "9.20",
+ "previous_numbers": [],
+ "area": "Running the team",
+ "name": "Team health and well-being",
+ "what": "A regular, simple check on how the team is doing (workload, satisfaction, burnout), with action on what it shows and sensible working conditions",
+ "needed_by": "First 90 days",
+ "owner_role": "Team manager",
+ "notes": "",
+ "risk": {
+  "level": "Medium",
+  "text": "Burnout and quiet frustration go unseen until people leave, on-call and deadlines wear people down, and the team loses the knowledge that leaves with them."
+ },
+ "card": {
+  "story": "As a team member, I want my manager to know when the workload is too much, so that it gets fixed before I burn out.",
+  "description": "Every month or quarter the team answers a short health check on workload, clarity, satisfaction and stress. The manager looks at trends, discusses them openly, and acts on the worst. Working conditions such as remote work, equipment and focus time are agreed.",
+  "common": [
+   "A short monthly survey, anonymous if the team prefers",
+   "A team health check workshop with traffic-light ratings",
+   "One-on-ones that ask about workload",
+   "Limits on out-of-hours work and on-call load"
+  ],
+  "open_source": [
+   "Team health check formats shared publicly by product companies (various licenses)"
+  ],
+  "decision": "Choose how often to check and what you promise to do with the results. The usual default is a five-question monthly check, discussed openly, with one action each time. The tradeoff: asking and not acting is worse than not asking."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "name": "Team health and well-being",
+  "what": {
+   "answer": "Team health and well-being is a regular, simple check on how the team is doing, with action on what it shows before stress turns into [[burnout|burnout]].",
+   "category": "It is a management practice. It sits next to day-to-day people management (9.13) and support hours and paging policy (6.5), which shape workload.",
+   "analogy": "It is like a regular health check-up rather than waiting for a trip to the emergency room.",
+   "analogy_breaks": "A check-up is private; a team check works best when the team discusses the results together."
+  },
+  "context": {
+   "center": "Health check",
+   "boxes": [
+    {
+     "label": "Team members",
+     "relation": "answer",
+     "side": "left"
+    },
+    {
+     "label": "Workload and on-call",
+     "relation": "drive it",
+     "side": "left"
+    },
+    {
+     "label": "Team manager",
+     "relation": "acts on it",
+     "side": "right"
+    },
+    {
+     "label": "Human resources",
+     "relation": "helps when needed",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without a check, [[burnout|burnout]] and frustration go unseen until people leave and take their knowledge with them.",
+   "paragraphs": [
+    "A small team pushes hard for a launch, then takes on [[on-call|on-call]], then a second project. Nobody complains openly, but one person starts working nights and another stops speaking in meetings. The first sign the manager sees is a resignation letter.",
+    "A short, regular check catches this earlier. Five questions each month on workload, clarity, satisfaction and stress show trends. The team discusses them openly, and the manager acts on the worst one, such as moving a deadline or sharing [[on-call|on-call]] more widely.",
+    "[[dora|DORA]], a long-running research program on software teams, counts job satisfaction and well-being among its core capabilities. It finds that higher well-being predicts better results for the organization and people staying longer in their jobs. It also studies how painful deploys, rework and burnout affect well-being, so fixing how the team releases software is part of looking after the team."
+   ],
+   "gains": [
+    "Problems are seen before people leave",
+    "Workload decisions rest on evidence",
+    "People trust that their well-being matters"
+   ],
+   "costs": [
+    "A few minutes a month from everyone",
+    "Managers must act, which may mean saying no to work",
+    "Small teams need care to keep answers anonymous"
+   ],
+   "before": "A developer resigns citing [[burnout|burnout]]; nobody saw it coming.",
+   "after": "Stress scores rise for two months; the manager spreads [[on-call|on-call]] and moves a deadline."
+  },
+  "who": {
+   "answer": "The team manager runs it and acts on it, the delivery manager adjusts the plan, human resources supports when needed, and every team member answers.",
+   "personas": [
+    {
+     "role": "Team manager",
+     "icon": "person",
+     "interaction": "runs the check and acts on it",
+     "cares": "A team that lasts.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "Delivery manager",
+     "icon": "list",
+     "interaction": "adjusts the plan when load is too high",
+     "cares": "Sustainable pace.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "Team member",
+     "icon": "people",
+     "interaction": "answers honestly",
+     "cares": "Being heard without risk.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "Human resources",
+     "icon": "building",
+     "interaction": "helps with harder cases",
+     "cares": "Early support.",
+     "frequency": "Rarely"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Ask five short questions each month, look at trends, discuss them with the team, and act on the worst one.",
+   "zones": [
+    "Team",
+    "Manager"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "Answer the check",
+     "detail": "Workload, clarity, stress"
+    },
+    {
+     "zone": 1,
+     "icon": "chart",
+     "title": "Look at trends",
+     "detail": "Month on month",
+     "arrow": "collect"
+    },
+    {
+     "zone": 0,
+     "icon": "chat",
+     "title": "Discuss together",
+     "detail": "What is behind the scores",
+     "arrow": "share"
+    },
+    {
+     "zone": 1,
+     "icon": "flag",
+     "title": "Act on one thing",
+     "detail": "Move a deadline, add help",
+     "arrow": "decide"
+    },
+    {
+     "zone": 1,
+     "icon": "check",
+     "title": "Report back",
+     "detail": "What changed since last time",
+     "arrow": "next month"
+    }
+   ],
+   "walk": [
+    "Each month, team members answer five questions. The team decides together whether answers are named or anonymous, the same for everyone. In a small team people can often guess who said what, so say so openly and never promise more privacy than you can give.",
+    "The manager looks at trends rather than single answers.",
+    "The team discusses the results together, without singling anyone out.",
+    "The manager acts on the worst issue, such as moving a deadline, sharing [[on-call|on-call]] or adding help. Some fixes are about working conditions: better equipment, protected focus time, agreed remote days, or no messages out of hours.",
+    "Next month starts with what changed since the last check."
+   ],
+   "edge_cases": [
+    "What if one person is clearly struggling? Talk privately, listen, and do not press for medical details. Point them to confidential support, such as an employee assistance program or their doctor. Ask human resources about changes to their work, because the rules differ by country. If someone may be in immediate danger, call the local emergency number.",
+    "What if the cause is outside the team, such as an executive deadline? The manager takes the evidence to the sponsor.",
+    "What if the manager is the cause? People need another route, such as human resources or the manager's own manager, and should know it before the first check."
+   ]
+  },
+  "when": {
+   "answer": "Start in the team's first months and keep it going, especially through launches and [[on-call|on-call]].",
+   "fit": [
+    "Any team",
+    "Teams [[on-call|on call]] or near a launch",
+    "Teams that have recently lost people",
+    "Teams with people working remotely, where strain is harder to see"
+   ],
+   "nofit": [
+    "A one-off survey with no plan to act on it"
+   ],
+   "alternative": "In a very small team, asking about workload in every one-on-one can replace the survey."
+  },
+  "example": {
+   "answer": "Rising stress scores led Larkway to spread [[on-call|on-call]] before anyone burned out.",
+   "story": [
+    "After scheduled rides launch, the Business team's monthly five-question check shows stress rising two months in a row.",
+    "In the discussion, the cause is clear. Airport rides start early, so [[on-call|on-call]] begins at 3am, and two people carry most of those shifts.",
+    "The team manager adds two more people to the rotation after training, and agrees with Priya, the product lead, to move a minor deadline. The next month, stress scores fall.",
+    "The team also agrees that nobody takes more than one [[on-call|on-call]] week in four, and that an early-morning page means a late start that day. Both rules go in the team handbook.",
+    "Without the check, the two [[on-call|on-call]] people might simply have left."
+   ],
+   "timeline": [
+    {
+     "when": "Month 2",
+     "what": "Stress rises"
+    },
+    {
+     "when": "Month 3",
+     "what": "On-call cause found"
+    },
+    {
+     "when": "Month 4",
+     "what": "Rotation widened, scores fall"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "burnout",
+    "term": "Burnout",
+    "def": "Long-term exhaustion from work stress, showing as tiredness, distance from the work and lower performance."
+   },
+   {
+    "slug": "on-call",
+    "term": "On call",
+    "def": "Being the named person who responds to alerts and outages during a set period, including nights, with the others free to ignore alerts."
+   },
+   {
+    "slug": "dora",
+    "term": "DORA",
+    "def": "DevOps Research and Assessment, a long-running research program that studies what makes software teams effective."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Well-being (DORA)",
+    "url": "https://dora.dev/capabilities/well-being/"
+   },
+   {
+    "title": "Job satisfaction (DORA)",
+    "url": "https://dora.dev/capabilities/job-satisfaction/"
+   },
+   {
+    "title": "Organizational adoption (AWS DevOps Guidance)",
+    "url": "https://docs.aws.amazon.com/wellarchitected/latest/devops-guidance/organizational-adoption.html"
+   }
+  ],
+  "source_note": "Drawn from DORA's pages on well-being and job satisfaction and the AWS DevOps Guidance on organizational adoption, read 24 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-23",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Content written after the check against outside frameworks: DORA job satisfaction and well-being, AWS DevOps Guidance adaptive work environment"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Team manager",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "General practice",
+  "reach": "Any team",
+  "travels": "Human work"
+ },
+ "roles": {
+  "does": "tm",
+  "works_with": [
+   "dm",
+   "hr"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Asking how people are and doing nothing with the answer",
+   "Checking only in annual surveys",
+   "Ranking teams or managers by their scores",
+   "On-call and deadlines that wear the same people down"
+  ],
+  "key_questions": [
+   "How is workload this month, honestly?",
+   "What will we change because of the last check?"
+  ],
+  "signs": [
+   "A short check runs monthly and leads to one action",
+   "Scores improve or hold after hard periods"
+  ],
+  "measure": "Monthly workload and stress scores",
+  "depends_on": [
+   "C131"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Tool",
+    "text": "A five-question check that takes about two minutes to answer."
+   },
+   {
+    "kind": "Written rule",
+    "text": "Whether answers are named or anonymous, decided by the team, with an honest word about how private they can be."
+   },
+   {
+    "kind": "Routine",
+    "text": "A monthly talk about the results, without singling anyone out."
+   },
+   {
+    "kind": "People",
+    "text": "A manager who acts on one thing each time and reports back the next month."
+   },
+   {
+    "kind": "People",
+    "text": "Someone else to go to if the manager is the cause, such as human resources. Everyone knows who before the first check."
+   }
+  ],
+  "status": {
+   "have": "The check runs on a set rhythm, usually monthly. The team has agreed how answers are handled, and each check leads to one action.",
+   "partial": "The check runs now and then, the results are not shared with the team, or nothing changes afterward.",
+   "missing": "Nobody asks, or it comes up only in a yearly survey."
+  },
+  "proof": [
+   {
+    "look_at": "Actions taken",
+    "how": "For the past six months, list the one action from each check and whether it happened.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "The trend",
+    "how": "Look at the team's workload and stress scores over time, never one person's answers. Watch what happens after a hard period.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "Six checks led to six actions, and five were done. Workload scores recovered within a month of the launch.",
+  "small_team": "Answers cannot be anonymous among three people. Say so, and ask the questions in one-on-ones instead."
+ },
+ "see_also": [
+  {
+   "framework": "AWS Well-Architected DevOps Guidance",
+   "item": "Adaptive work environment",
+   "url": "https://docs.aws.amazon.com/wellarchitected/latest/devops-guidance/the-devops-sagas.html",
+   "match": "partial"
+  },
+  {
+   "framework": "DORA capability catalog",
+   "item": "Job satisfaction",
+   "url": "https://dora.dev/capabilities",
+   "match": "covered"
+  },
+  {
+   "framework": "DORA capability catalog",
+   "item": "Well-being",
+   "url": "https://dora.dev/capabilities",
+   "match": "covered"
+  }
+ ]
+}

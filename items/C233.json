@@ -1,0 +1,426 @@
+{
+ "id": "C233",
+ "number": "7.15",
+ "previous_numbers": [],
+ "area": "Security and compliance",
+ "name": "Staff device security",
+ "what": "Which laptops and phones may be used for work, how they are kept locked, encrypted and up to date, and what happens when one is lost",
+ "needed_by": "Before first launch",
+ "owner_role": "Platform and operations lead",
+ "notes": "Least privilege (7.2) limits what an account can do. This item protects the device the account is used on. In a larger organization central IT often does this already, so the item becomes a check",
+ "risk": {
+  "level": "High",
+  "text": "A stolen or infected laptop that is still signed in gives a stranger the same access as its owner, to code, customer data and admin tools, and nobody can switch it off."
+ },
+ "card": {
+  "story": "As a platform and operations lead, I want every device used for work to meet a few basic rules so that a lost laptop is a nuisance, not a breach.",
+  "description": "Staff reach code, customer data and admin tools from laptops and phones. This item lists those devices, sets a few basic rules (screen lock, encryption, updates, no daily admin rights), checks the rules automatically, and agrees on the steps to take when a device is lost.",
+  "common": [
+   "Device management tools, for example Iru (formerly Kandji), Jamf or Microsoft Intune",
+   "Device controls included in a work email and documents plan",
+   "Built-in disk encryption, such as BitLocker on Windows and FileVault on Mac",
+   "Sign-in rules that let in only devices that meet the basics",
+   "Security software that spots attacks on a device"
+  ],
+  "open_source": [
+   "osquery (Apache 2.0 or GPL 2.0), reports the state of each device",
+   "NanoMDM (MIT), a basic management server for Apple devices",
+   "Munki (Apache 2.0), installs and updates software on Macs",
+   "Headwind MDM Community Edition (Apache 2.0), manages Android devices; remote lock and wipe need the paid edition"
+  ],
+  "decision": "Choose which devices may be used for work, and how the basic rules are enforced. The usual default is a laptop the organization owns and manages for anyone who can reach code, customer data or admin tools, and personal phones only through managed work apps. The tradeoff: managed devices cost money and take setup time, while personal devices are cheap and liked but harder to check, and staff rightly worry about their privacy."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "name": "Staff device security",
+  "what": {
+   "answer": "Staff device security is a short set of rules for the laptops and phones people work on, checked automatically, with a plan for when one is lost.",
+   "category": "It is a mix of policy and tool. The tool is usually [[mdm|device management]], which applies the rules from one place. It sits beside [[least-privilege|least privilege]], which limits what each account can reach.",
+   "analogy": "It is like the rules for a set of building keys: you know who holds each one, copies are not allowed, and there is a number to call the moment one goes missing.",
+   "analogy_breaks": "A lost key opens a door. A lost laptop may hold copies of what is behind the door."
+  },
+  "context": {
+   "center": "Device rules",
+   "boxes": [
+    {
+     "label": "Staff laptops",
+     "relation": "must meet the rules",
+     "side": "left"
+    },
+    {
+     "label": "Work phones",
+     "relation": "must meet the rules",
+     "side": "left"
+    },
+    {
+     "label": "Contractors",
+     "relation": "follow the same rules",
+     "side": "left"
+    },
+    {
+     "label": "Sign-in system",
+     "relation": "lets in safe devices",
+     "side": "right"
+    },
+    {
+     "label": "Incident process",
+     "relation": "handles a loss",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "A laptop that is signed in to work is as good as its owner, so a thief or a piece of harmful software can use everything that person can.",
+   "paragraphs": [
+    "Teams spend weeks on access rules, then let people in from any device. A developer's laptop may hold code, saved logins and a copy of customer data. If it is not [[encryption|encrypted]], anyone who takes it can read the disk without a password. Encryption protects a laptop that is off or locked, not one taken while open and unlocked.",
+    "Most of the protection is simple and already built in: encryption, a screen lock and updates. What is usually missing is someone who checks that they are switched on, and a plan for the day a device disappears. Large customers and security auditors ask about both."
+   ],
+   "gains": [
+    "A lost laptop is an errand, not a breach",
+    "Known weaknesses are fixed within days on every device",
+    "A straight answer to a customer's security questions"
+   ],
+   "costs": [
+    "A monthly fee for each device",
+    "Setup time for each new starter",
+    "Some loss of freedom over what people can install"
+   ],
+   "before": "A laptop is stolen, and nobody knows what was on it or if it was locked.",
+   "after": "A laptop is stolen, and that morning's record shows encryption was on."
+  },
+  "who": {
+   "answer": "The platform lead sets and checks the rules, people operations handles joiners and leavers, everyone with a work device follows the rules, and customers are safer for it.",
+   "personas": [
+    {
+     "role": "Platform and operations lead",
+     "icon": "shield",
+     "interaction": "sets the rules and watches the list",
+     "cares": "No unknown devices.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "People operations",
+     "icon": "people",
+     "interaction": "tells the team who joins and leaves",
+     "cares": "A laptop ready on day one, back on the last.",
+     "frequency": "Each joiner or leaver"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "works on a managed laptop",
+     "cares": "Tools that still install without a long wait.",
+     "frequency": "Daily"
+    },
+    {
+     "role": "Anyone who travels",
+     "icon": "person",
+     "interaction": "reports a loss at once",
+     "cares": "One number to call, and no blame.",
+     "frequency": "Rarely"
+    },
+    {
+     "role": "IT security",
+     "icon": "eye",
+     "interaction": "advises and joins when a device is lost",
+     "cares": "Quick reports and good records.",
+     "frequency": "In incidents"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The team lists its devices, sets a few basic rules, lets a tool apply and check them, allows only devices that pass, and practices what to do when one is lost.",
+   "zones": [
+    "Your team",
+    "Device tool",
+    "When one is lost"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "List the devices",
+     "detail": "Who has what, contractors too"
+    },
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Set the basics",
+     "detail": "Lock, encrypt, update, no admin",
+     "arrow": "then"
+    },
+    {
+     "zone": 1,
+     "icon": "gear",
+     "title": "Enroll them",
+     "detail": "The tool applies the rules",
+     "arrow": "set up"
+    },
+    {
+     "zone": 1,
+     "icon": "check",
+     "title": "Check every day",
+     "detail": "Which devices fail, and why",
+     "arrow": "then"
+    },
+    {
+     "zone": 1,
+     "icon": "lock",
+     "title": "Block the rest",
+     "detail": "Sign-in lets in only safe devices",
+     "arrow": "enforce"
+    },
+    {
+     "zone": 2,
+     "icon": "phone",
+     "title": "Report the loss",
+     "detail": "One number, no blame",
+     "arrow": "if lost",
+     "person": "Owner calls"
+    },
+    {
+     "zone": 2,
+     "icon": "key",
+     "title": "Cut the access",
+     "detail": "End sessions, change passwords",
+     "arrow": "at once"
+    },
+    {
+     "zone": 2,
+     "icon": "flag",
+     "title": "Lock and record",
+     "detail": "Wipe, then open an incident",
+     "arrow": "then"
+    }
+   ],
+   "walk": [
+    "The team lists every laptop and phone that can reach work systems, and who has it. Contractors count.",
+    "It agrees on a few basic rules: a screen that locks itself, disk [[encryption|encryption]] with the recovery key kept by the organization, automatic updates on software that is still supported, virus protection left on, work saved online as well as on the device, and no [[admin-rights|admin rights]] for everyday work.",
+    "Each device is added to a [[mdm|device management]] tool, which applies the rules. A new laptop can set itself up the first time it is switched on.",
+    "The tool reports which devices no longer meet the rules. Updates do stop working sometimes, so someone looks at the list each week.",
+    "The sign-in system asks whether a device meets the rules before it lets it in. This is the step that turns a policy into a fact.",
+    "When a device is lost, its owner calls one number straight away. Nobody is blamed, because a late report does far more harm than a lost laptop.",
+    "The team ends every open session for that person, and changes any password or key the device held. This matters more than the wipe, and it works even if the device is switched off. Some apps can take an hour or more to notice, and files on the device stay there.",
+    "It then sends a command to lock or [[remote-wipe|wipe]] the device, which takes effect only when the device next goes online. The loss is logged as an incident, a theft is reported to the police, and the records are checked for any use since. Legal counsel is asked that day whether anyone must be told, because some deadlines are short."
+   ],
+   "edge_cases": [
+    "What about personal phones? Manage the work apps, not the whole phone. The organization can then remove work data and cannot see photos or messages. Tell people in writing what it can and cannot see.",
+    "What about a contractor's laptop that their own company manages? It usually cannot join your tool too. Get written proof that it meets your rules, or lend them a laptop.",
+    "What about developers who need [[admin-rights|admin rights]]? Grant them for a short time on request, or through a separate account used only for that.",
+    "What about a laptop with harmful software on it? Take it offline, change the person's passwords from a different device, then wipe it and set it up again.",
+    "What about the management tool itself? It can wipe every device you own, so it needs the strongest sign-in, very few admins, and a second person to approve a mass wipe.",
+    "What about AI agents on a laptop? They can reach what the person can, so run them in a closed space. See Agent sandboxing and permissions (11.2)."
+   ]
+  },
+  "when": {
+   "answer": "Set the basic rules before anyone can reach real customer data, and add a management tool once you cannot check every device by hand.",
+   "fit": [
+    "Any group whose staff can reach customer data",
+    "Teams with contractors or people who travel",
+    "Groups that sell to large customers"
+   ],
+   "nofit": [
+    "A group whose central IT already manages every device, where a yearly check is enough",
+    "A prototype with no real data"
+   ],
+   "alternative": "A group of three or four can check the basics by hand each month, with a photo of the settings screen, until it buys a tool."
+  },
+  "example": {
+   "answer": "A Larkway account manager's laptop was stolen from a cafe, and because it was encrypted, locked and quickly cut off, no customer data was exposed.",
+   "story": [
+    "In January, Larkway's platform lead lists every device that can reach the business booking service, or soon will. Two fail the basics: an old laptop that no longer gets updates, and the personal laptop of a contract developer due to start in February. Both people get a managed one. The sign-in check covers code and live systems first, and the support portal from May, after a stolen sign-in in April (7.14).",
+    "One Thursday in May, an account manager locks their screen and leaves a cafe table for a minute, and the laptop is gone. It is 1:10pm. They call the number on the back of their staff card at 1:20pm.",
+    "By 1:30pm the platform lead has ended the account manager's sessions and reset their password. The wipe command is sent, but the laptop is offline, so it waits.",
+    "The device list shows the laptop was encrypted and passed its check that morning. The screen was locked, and the sign-in and activity records show no use of the account after 1:10pm. Legal counsel reviews this and decides nobody needs to be told. The account manager is working on a spare by 4pm, because their files were saved online.",
+    "Without the list and the records, Larkway could not have shown that the data was safe, and might have had to tell every company whose bookings were on the laptop."
+   ],
+   "timeline": [
+    {
+     "when": "January",
+     "what": "Devices listed, two replaced"
+    },
+    {
+     "when": "May, 1:10pm",
+     "what": "Laptop stolen from a cafe"
+    },
+    {
+     "when": "1:20pm",
+     "what": "Loss reported by phone"
+    },
+    {
+     "when": "1:30pm",
+     "what": "Sessions ended, password reset"
+    },
+    {
+     "when": "4:00pm",
+     "what": "Working again on a spare laptop"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "mdm",
+    "term": "Device management",
+    "def": "A tool that applies settings to many laptops and phones from one place, checks them and can lock or wipe them. Often called MDM, for mobile device management."
+   },
+   {
+    "slug": "least-privilege",
+    "term": "Least privilege",
+    "def": "Giving each person and program only the access they need, and no more."
+   },
+   {
+    "slug": "encryption",
+    "term": "Encryption",
+    "def": "Scrambling data so it can be read only with the right key. On a laptop, the key is released when the owner signs in or, on many Windows laptops, when that same laptop starts up normally."
+   },
+   {
+    "slug": "admin-rights",
+    "term": "Admin rights",
+    "def": "Permission to change anything on a device, including switching off its protection."
+   },
+   {
+    "slug": "remote-wipe",
+    "term": "Remote wipe",
+    "def": "A command that erases a device from a distance the next time it is online."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Device security guidance (UK National Cyber Security Centre)",
+    "url": "https://www.ncsc.gov.uk/collection/device-security-guidance"
+   },
+   {
+    "title": "Bring your own device (UK National Cyber Security Centre)",
+    "url": "https://www.ncsc.gov.uk/collection/device-security-guidance/bring-your-own-device"
+   },
+   {
+    "title": "SP 800-124 Rev. 2: Managing the Security of Mobile Devices in the Enterprise (NIST)",
+    "url": "https://csrc.nist.gov/pubs/sp/800/124/r2/final"
+   },
+   {
+    "title": "What is Microsoft Intune? (Microsoft Learn)",
+    "url": "https://learn.microsoft.com/en-us/intune/fundamentals/what-is-intune"
+   }
+  ],
+  "source_note": "Drawn from guidance by the UK National Cyber Security Centre and NIST and one device management tool's guide, read 24 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-24",
+    "change": "Added after review: nothing covered the laptops and phones staff work on"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Platform and operations lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": [
+   "Names of the device management tools (Iru, Jamf, Microsoft Intune), and that Headwind's free edition still lacks lock and wipe: confirmed on 29 December 2026. Look again December 2027"
+  ]
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-24"
+ },
+ "lens": {
+  "comes_from": "General practice",
+  "reach": "Any team",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "plat",
+  "works_with": [
+   "sec",
+   "hr",
+   "dev",
+   "tl"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": [
+   "staff_users",
+   "public_sector"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "Rules in a policy document that nobody checks",
+   "A contractor working on customer data from a personal laptop nobody has looked at",
+   "Staff afraid to report a lost device, so it is reported days late"
+  ],
+  "key_questions": [
+   "If a laptop were stolen today, could we prove it was encrypted?",
+   "Who does a person call when a device is lost at 9pm on a Saturday?"
+  ],
+  "signs": [
+   "Every device that can reach work systems is on a list with an owner",
+   "The steps for a lost device have been practiced in the last year"
+  ],
+  "measure": "Share of devices that meet all the basic rules today, and time from loss to access shut off",
+  "depends_on": [
+   "C070"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Record",
+    "text": "A list of every laptop and phone that can reach work systems and who has it, contractors included."
+   },
+   {
+    "kind": "Written rule",
+    "text": "The basic rules: a screen that locks itself, encryption with the recovery key kept by the organization, automatic updates, virus protection, work saved online, and no admin rights for everyday work."
+   },
+   {
+    "kind": "Setting",
+    "text": "A device management tool applies the rules, and sign-in refuses devices that fail. Someone looks at the failures each week, and a mass wipe needs a second person's approval."
+   },
+   {
+    "kind": "Written rule",
+    "text": "On personal phones, only the work apps are managed. People are told in writing what the organization can and cannot see."
+   },
+   {
+    "kind": "Written rule",
+    "text": "One number to call when a device is lost, with no blame. Then: end sessions, change passwords, lock or wipe, log it, and ask legal counsel that day who must be told."
+   }
+  ],
+  "status": {
+   "have": "Every device that reaches work systems is listed and meets the basic rules, checked by a tool or, in tiny groups, by hand monthly. Failing ones are kept out. Everyone knows who to call about a loss and what the organization sees on personal phones.",
+   "partial": "Rules or a list exist, but some devices are not on it, nobody checks, failing devices can still sign in, or people do not know what to do about a loss or what is visible on their phones.",
+   "missing": "People work on whatever device they like. There are no rules and no list."
+  },
+  "proof": [
+   {
+    "look_at": "A refused device",
+    "how": "Take a spare laptop that breaks one rule and try to sign in with a test account. It is refused. Fix the rule, and it gets in.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "Devices against the list",
+    "how": "Compare the devices in last month's sign-in records with your list, by device number only, never by what people did. Then count how many meet every rule today.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "A lost laptop drill",
+    "how": "Pretend a spare laptop with a test account is gone. Call the number in the evening, and time how long until its sessions end and the wipe is sent.",
+    "when": "Yearly"
+   }
+  ],
+  "proof_example": "The spare laptop with updates off was refused. 38 of 40 devices meet every rule, and the other two are being replaced. In the drill, access was shut off 14 minutes after the call.",
+  "small_team": "Three or four people can check by hand each month, with a photo of each settings screen. Keep the list and the lost device steps, and remove access for any device that fails."
+ },
+ "see_also": []
+}

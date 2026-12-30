@@ -1,0 +1,413 @@
+{
+ "id": "C067",
+ "number": "5.2",
+ "previous_numbers": [],
+ "area": "Cloud platform",
+ "name": "Separate accounts per environment",
+ "what": "Separate cloud accounts, or projects, for development, staging and production, so a mistake in one cannot reach another",
+ "needed_by": "Before first launch",
+ "owner_role": "Platform and operations lead",
+ "notes": "",
+ "risk": {
+  "level": "High",
+  "text": "A mistake in dev can delete or expose production resources because nothing separates them."
+ },
+ "card": {
+  "story": "As a developer, I want separate dev, staging and production environments so that I can try changes freely without any risk of breaking the live service.",
+  "description": "Production gets its own cloud account or project, with its own access and budget, and the other environments are kept apart from it. Changes are tested in dev and staging first, and production access is kept tight.",
+  "common": [
+   "Deployment environments with required reviewers on the source host, for example GitHub or GitLab",
+   "Separate cloud accounts, subscriptions or projects per environment",
+   "Separate platform projects for production and preview",
+   "Environment-specific settings kept as code"
+  ],
+  "open_source": [],
+  "decision": "The choice: how strong the wall between environments is. The usual default is production in its own cloud account, with development and staging sharing a second one or having one each, and one build promoted through them by a separate deploy identity per environment. The tradeoff: separate accounts give hard limits on access, budget and rules but are more to manage. One shared account is simpler but leaks access and cost more easily."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "5.2",
+  "name": "Separate accounts per environment",
+  "what": {
+   "answer": "Each service runs in separate environments, usually dev, staging and production, and each environment gets its own cloud [[subscription|account]] or [[resource-group|resource group]] with its own access, budget and [[pipeline|pipeline]] identity.",
+   "category": "It is a design pattern for organizing cloud resources. It builds on the hosting accounts the organization owns (5.1) and gives the environments described in 4.3 a firm boundary. It pairs with [[github-environments|deployment environments]] on the source host, which hold the approval rules and secrets for deploying into each one. How closely staging matches production is also covered in 4.3.",
+   "analogy": "It is like a theater having a rehearsal room, a dress rehearsal on the real stage, and opening night: the same show moves through each, but only opening night has a paying audience.",
+   "analogy_breaks": "A theater reuses one stage, but cloud environments are separate copies, so mistakes in one cannot spill into another unless someone wires them together."
+  },
+  "context": {
+   "center": "Environments",
+   "boxes": [
+    {
+     "label": "Developers",
+     "relation": "try changes in dev",
+     "side": "left"
+    },
+    {
+     "label": "Release pipeline",
+     "relation": "promotes the build",
+     "side": "left"
+    },
+    {
+     "label": "Dev account",
+     "relation": "allows experiments",
+     "side": "right"
+    },
+    {
+     "label": "Staging account",
+     "relation": "mirrors production",
+     "side": "right"
+    },
+    {
+     "label": "Production account",
+     "relation": "serves customers",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, test work and live services share one space, so a test script can delete production data, a developer's broad access reaches live systems, and nobody can tell test costs from real ones.",
+   "paragraphs": [
+    "When everything lives in one place, small mistakes have large effects. A developer runs a cleanup script meant for test data and points it at the wrong database. A load test fills the same storage that riders' receipts are saved to. Everyone needs wide access to do their daily work, so everyone also has wide access to production.",
+    "Separate environments put a wall between trying things and running things. Developers have broad rights in dev and narrow rights in production. The [[pipeline|pipeline]] that deploys to production uses its own identity, which can only reach the production [[subscription|account]]. Each environment has its own budget, so a runaway test shows up on the dev line, not the live service."
+   ],
+   "gains": [
+    "A mistake in dev cannot touch live services or real data",
+    "Production access stays narrow without slowing daily work",
+    "Costs are visible per environment",
+    "Changes are proven in staging before customers see them"
+   ],
+   "costs": [
+    "Running three copies of a service costs more than one",
+    "Keeping environments alike takes discipline, ideally [[iac|infrastructure as code]]",
+    "Some platform features, such as swapping between staging and live copies of an app, only work inside one account"
+   ],
+   "before": "A cleanup script meant for test data deletes a week of real ride bookings.",
+   "after": "The same script runs in the dev account, where its identity cannot even see the production database."
+  },
+  "who": {
+   "answer": "The platform lead designs the split, developers work mostly in dev, approvers gate production, and the business owner sees only production.",
+   "personas": [
+    {
+     "role": "Platform and operations lead",
+     "icon": "cloud",
+     "interaction": "designs the environments and who can reach each",
+     "cares": "That production access stays tight.",
+     "frequency": "Per new service"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "builds and tests freely in dev and staging",
+     "cares": "Freedom to experiment without fear.",
+     "frequency": "Daily"
+    },
+    {
+     "role": "Tech lead",
+     "icon": "check",
+     "interaction": "approves deploys into production",
+     "cares": "That what reaches production was tested in staging.",
+     "frequency": "Every release"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "uses only production and tries new features in staging when asked",
+     "cares": "That tests never show up on the live booking page.",
+     "frequency": "Before each launch"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Each environment is its own [[subscription|account]] with its own access and budget, and one [[pipeline|pipeline]] promotes the same build from dev to staging to production, using a separate identity and approval rule for each step.",
+   "zones": [
+    "Source host",
+    "Dev account",
+    "Staging account",
+    "Prod account"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "pipeline",
+     "title": "Build once",
+     "detail": "Build biz-booking:4.2.0"
+    },
+    {
+     "zone": 1,
+     "icon": "cloud",
+     "title": "Deploy to dev",
+     "detail": "larkway-biz-dev, automatic",
+     "arrow": "on merge"
+    },
+    {
+     "zone": 2,
+     "icon": "cloud",
+     "title": "Deploy to staging",
+     "detail": "larkway-biz-stg, same build",
+     "arrow": "tests pass"
+    },
+    {
+     "zone": 2,
+     "icon": "eye",
+     "title": "Check in staging",
+     "detail": "Smoke tests and a quick look",
+     "arrow": "then"
+    },
+    {
+     "zone": 0,
+     "icon": "check",
+     "title": "Approve prod",
+     "detail": "Environment: production",
+     "arrow": "request",
+     "person": "Approver approves"
+    },
+    {
+     "zone": 3,
+     "icon": "cloud",
+     "title": "Deploy to prod",
+     "detail": "larkway-biz-prod, own identity",
+     "arrow": "approved"
+    },
+    {
+     "zone": 3,
+     "icon": "money",
+     "title": "Bills stay apart",
+     "detail": "One budget per account",
+     "arrow": "monthly"
+    }
+   ],
+   "walk": [
+    "The [[pipeline|pipeline]] builds the service once. The same build moves through every environment, so what was tested is what goes live.",
+    "On merge, it deploys automatically to the dev [[subscription|account]], where developers have broad rights.",
+    "If automated tests pass, it deploys the same build to staging, which is set up like production.",
+    "Quick checks that the main functions work, called smoke tests, run in staging, and the team looks at anything risky.",
+    "The production step uses a [[github-environments|deployment environment]] named production with a required reviewer. The deploy waits until an approver says yes.",
+    "The production deploy signs in with an identity that can reach only the production [[subscription|account]], so a mistake in the dev job cannot touch it.",
+    "Each [[subscription|account]] has its own budget, so test spending and live spending are reported separately."
+   ],
+   "edge_cases": [
+    "What if a service needs features that only work in one account? Teams can use one account with separate [[resource-group|resource groups]] and tight access for that case, accepting a weaker wall.",
+    "Should dev have looser security rules than production? One common approach, used in Microsoft's setup guide, is the same rules in dev, staging and production, so problems appear early, with a separate sandbox for loose experiments.",
+    "What if the repository is private? Some source hosts limit required reviewers on [[github-environments|deployment environments]] to higher plans. On GitHub, private repositories need the Enterprise plan for this."
+   ]
+  },
+  "when": {
+   "answer": "Separate environments fit any service that will hold real data or serve real users.",
+   "fit": [
+    "Customer-facing services and anything with personal data",
+    "Services with more than one developer",
+    "Changes to data structures that must be rehearsed",
+    "Anything with a launch date and a business sign-off"
+   ],
+   "nofit": [
+    "A one-day experiment, which belongs in a sandbox",
+    "A static information page with no data, where dev plus production may be enough",
+    "Rented software, where the vendor provides any test copy"
+   ],
+   "alternative": "For very small or static services, teams often run just dev and production in separate [[resource-group|resource groups]] of one [[subscription|account]], and add staging when the service grows."
+  },
+  "example": {
+   "answer": "Separate environments meant a broken test script hit only dev, while Larkway's live business booking page kept running.",
+   "story": [
+    "Nadia, who runs Larkway for Business, wants a self-service page where travel managers book scheduled airport rides for their staff. The team builds it with dev, staging and production [[subscription|accounts]].",
+    "During development, Jess, a developer, writes a script to reset test bookings every night. A typo makes it delete every booking, not just test ones. It runs in dev, wipes the dev data, and Jess fixes it the next morning. The production database was never reachable from that script's identity.",
+    "Before launch, Nadia tries the new page in staging and asks for a clearer cancellation message. The change goes through dev and staging again. Omar, the tech lead, approves, and the production deploy runs.",
+    "The first monthly bill after launch shows the dev environment cost more than expected because a test database was left at a large size. Because it is on its own budget line, the platform lead spots it and shrinks it.",
+    "Had everything lived in one account, the nightly script would have deleted real bookings, and the oversized test database would have been hidden inside the live service's costs."
+   ],
+   "timeline": [
+    {
+     "when": "17 November",
+     "what": "Three cloud accounts created"
+    },
+    {
+     "when": "9 February",
+     "what": "Bad script wipes dev data only"
+    },
+    {
+     "when": "16 February",
+     "what": "Business owner reviews in staging"
+    },
+    {
+     "when": "2 March",
+     "what": "Approved and live in production"
+    },
+    {
+     "when": "1 April",
+     "what": "Oversized dev database spotted"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "subscription",
+    "term": "Cloud account",
+    "def": "The top-level container for resources and billing on a cloud platform. Each has its own owners, rules and bill, which makes it a strong boundary between environments. AWS calls it an account, Azure a subscription and Google Cloud a project."
+   },
+   {
+    "slug": "resource-group",
+    "term": "Resource group",
+    "def": "On Azure, a folder inside a subscription that holds related resources, with access set per folder. It is a weaker boundary than a separate account. AWS uses the same name for a saved list of resources, which is no boundary at all."
+   },
+   {
+    "slug": "pipeline",
+    "term": "Pipeline",
+    "def": "An automated sequence of steps that runs when code changes, such as testing and deploying, run by a CI service such as GitHub Actions or GitLab CI/CD."
+   },
+   {
+    "slug": "github-environments",
+    "term": "Deployment environment",
+    "def": "A named deploy target on the source host, such as production, with its own secrets and rules like required reviewers, wait timers and allowed branches. GitHub and GitLab both offer these."
+   },
+   {
+    "slug": "iac",
+    "term": "Infrastructure as code",
+    "def": "Describing cloud resources in text files kept in Git, so every environment is built from the same files. See 5.11."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Organizing Your AWS Environment Using Multiple Accounts (AWS whitepaper)",
+    "url": "https://docs.aws.amazon.com/whitepapers/latest/organizing-your-aws-environment/organizing-your-aws-environment.html"
+   },
+   {
+    "title": "Deployments and environments (GitHub Docs)",
+    "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments"
+   }
+  ],
+  "source_note": "Drawn from AWS's multi-account whitepaper and GitHub Docs on deployment environments, read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Renamed from \"Subscriptions per environment\" to a neutral name"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Platform and operations lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "plat",
+  "works_with": [
+   "dev",
+   "tl"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Development and production in the same account",
+   "Real customer data copied from production into development",
+   "One set of credentials for all environments",
+   "A person or pipeline identity that can reach every environment"
+  ],
+  "key_questions": [
+   "Could a mistake in development touch production?",
+   "Are credentials different per environment?"
+  ],
+  "signs": [
+   "Each environment is a separate account or project",
+   "Production access is limited and logged"
+  ],
+  "measure": "Shared credentials across environments",
+  "depends_on": [
+   "C066"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Setting",
+    "text": "Production has its own cloud account or project, access and budget. Development and staging share a second or have one each. A very small service may use separate groups in one account, with the weaker wall written down."
+   },
+   {
+    "kind": "Setting",
+    "text": "Each environment has its own credentials and its own deploy identity, which cannot reach the others."
+   },
+   {
+    "kind": "Setting",
+    "text": "A named person approves each production deployment. Only a few people can reach production, and their access is logged."
+   },
+   {
+    "kind": "Tool",
+    "text": "One pipeline that builds once and moves the same build from development to staging to production."
+   },
+   {
+    "kind": "Written rule",
+    "text": "Real customer data is never copied from production into development."
+   }
+  ],
+  "status": {
+   "have": "Production has its own account, budget and credentials (a very small service may use a separate group, with the weaker wall written down). Development cannot reach it, access is limited and logged, deployments are approved, and development holds no real customer data.",
+   "partial": "Environments are separate in some ways, but they share an account with no written reason, share a credential, or one identity reaches them all. Or production access is loose or not logged, deployments go out unapproved, or real customer data sits in development.",
+   "missing": "Development and production run in the same place with the same credentials, or there is only production."
+  },
+  "proof": [
+   {
+    "look_at": "A refused request",
+    "how": "Use the development deploy identity to ask for a list of what is in production, and change nothing. It is refused. Repeat with a developer's everyday account.",
+    "when": "At setup, then every 3 months"
+   },
+   {
+    "look_at": "Credentials by environment",
+    "how": "Compare the names of the credentials each environment uses, never their values. None is used in two places.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "Production access",
+    "how": "Read last month's access log. Every entry is an approved person or the production deploy identity.",
+    "when": "Every 3 months"
+   }
+  ],
+  "proof_example": "The development identity and a developer's account were both refused. No credential was shared, and all 22 entries in last month's log were expected.",
+  "small_team": "A very small service can skip staging and keep development and production as two separate groups in one account, each with its own access. Write down that this wall is weaker, and split them as the service grows."
+ },
+ "see_also": []
+}

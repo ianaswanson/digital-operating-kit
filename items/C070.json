@@ -1,0 +1,471 @@
+{
+ "id": "C070",
+ "number": "5.5",
+ "previous_numbers": [],
+ "area": "Cloud platform",
+ "name": "Identity for staff and users",
+ "what": "Staff sign in through the organization's identity provider with multifactor authentication. Each service decides whether its users need accounts, kept apart from staff accounts",
+ "needed_by": "Before first launch",
+ "owner_role": "Platform and operations lead",
+ "notes": "",
+ "risk": {
+  "level": "High",
+  "text": "Staff accounts lack multifactor sign-in, customer accounts mix with staff identity, or stolen passwords open customer accounts, exposing data and money."
+ },
+ "card": {
+  "story": "As a developer, I want staff sign-in handled by our identity provider and a clear rule for user accounts so that I never build my own login or mix staff and public identities.",
+  "description": "Staff sign in with organization accounts and multifactor authentication. For public services, the team decides per service whether users need accounts at all, and if so uses a separate customer identity service. It also guards those accounts against takeover, when someone signs in as a customer with a stolen or reused password.",
+  "common": [
+   "Staff identity provider (for example Okta, Google Workspace or Microsoft Entra ID)",
+   "Customer identity service (for example Auth0, Amazon Cognito, Firebase Authentication or Microsoft Entra External ID)",
+   "Government sign-in services, for eligible public services (for example Login.gov or GOV.UK One Login)",
+   "OpenID Connect, the common sign-in standard",
+   "Protection from stolen passwords: sign-in limits, checks against leaked password lists, passkeys or a second factor"
+  ],
+  "open_source": [
+   "Keycloak (Apache 2.0): identity server a team runs itself",
+   "MSAL (MIT): Microsoft's sign-in libraries for apps"
+  ],
+  "decision": "Choose who needs an account for each service, and which system holds it. The usual default is staff sign-in through the organization's identity provider, and no account for outside users unless the service must remember them. If it must, use a separate hosted customer identity service, never a login you build, and turn on its protections against account takeover. The tradeoff: a hosted service costs money and adds a vendor, while running your own identity server gives control but leaves the team operating a security-critical system."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "5.5",
+  "name": "Identity for staff and users",
+  "what": {
+   "answer": "Staff sign in to the team's apps with their existing work accounts through the company's [[entra-id|identity provider]] with [[mfa|multifactor authentication]], and for each customer-facing service the team decides whether users need accounts at all and, if so, uses a separate [[external-id|customer identity service]] kept apart from staff accounts.",
+   "category": "It is an identity design decision, carried out with an identity provider for staff (such as Okta, Google Workspace or Microsoft Entra ID), a [[external-id|customer identity service]] for users (such as Auth0, Amazon Cognito, Firebase Authentication or Microsoft Entra External ID), and a standard sign-in library in the app. It sits in front of every app, next to the network protection (5.4).",
+   "analogy": "It is like an office building with staff badges for the back offices and visitor passes for guests: two different systems, issued differently, that never unlock each other's doors.",
+   "analogy_breaks": "A stolen badge opens one building, while a reused password can open the same person's accounts everywhere."
+  },
+  "context": {
+   "center": "Sign-in",
+   "boxes": [
+    {
+     "label": "Staff",
+     "relation": "sign in with work ID",
+     "side": "left"
+    },
+    {
+     "label": "Customers",
+     "relation": "sign in if needed",
+     "side": "left"
+    },
+    {
+     "label": "Staff identity provider",
+     "relation": "checks staff",
+     "side": "right"
+    },
+    {
+     "label": "Customer identity",
+     "relation": "checks customers",
+     "side": "right"
+    },
+    {
+     "label": "The app",
+     "relation": "trusts the result",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, teams build their own login systems, store passwords they should never hold, mix staff and customer accounts, and create accounts for customers who never needed one.",
+   "paragraphs": [
+    "Writing your own sign-in looks simple and is not. Storing passwords safely, handling resets and blocking guessing attacks are each specialist work. And when staff leave the company, their app accounts stay active.",
+    "Using the company's existing [[entra-id|identity provider]] for staff means the app never sees a password, the company's sign-in rules apply automatically, and disabling one account blocks new sign-ins to every connected app. For customers, the first question is whether they need an account at all. Where an account is truly needed, a separate [[external-id|customer identity service]] keeps customers out of the staff directory. It also has to stop [[account-takeover|account takeover]]: people reuse passwords, so criminals try lists stolen from other sites."
+   ],
+   "gains": [
+    "The team never stores or handles passwords",
+    "Staff use one work sign-in, with the company's MFA and access rules",
+    "When someone leaves, one change blocks their new sign-ins to every connected app",
+    "Customers are not forced into accounts they do not need"
+   ],
+   "costs": [
+    "Each app needs registering with the identity provider, which may need an admin",
+    "A customer identity service is another system with its own cost and setup"
+   ],
+   "before": "An internal support tool has its own usernames and passwords, and a staff member who left a year ago can still sign in.",
+   "after": "Staff sign in with work accounts, and offboarding in the identity provider removes access the same day."
+  },
+  "who": {
+   "answer": "The platform lead and the identity admin set up sign-in, developers connect apps to it, product and privacy decide on customer accounts, and staff and customers use it.",
+   "personas": [
+    {
+     "role": "Platform and operations lead",
+     "icon": "key",
+     "interaction": "registers apps and sets sign-in rules",
+     "cares": "That no app keeps its own passwords.",
+     "frequency": "Per new app"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "adds sign-in to the app with a standard library",
+     "cares": "Not writing login code by hand.",
+     "frequency": "Per new app"
+    },
+    {
+     "role": "Product lead",
+     "icon": "person",
+     "interaction": "decides per service whether customers need accounts",
+     "cares": "Not making customers sign up without a reason.",
+     "frequency": "Per public service"
+    },
+    {
+     "role": "IT security",
+     "icon": "shield",
+     "interaction": "owns the identity provider and its access rules",
+     "cares": "That new apps follow the company's identity rules.",
+     "frequency": "Per request"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "people",
+     "interaction": "signs in only where a service truly needs it",
+     "cares": "Getting the task done with as few steps as possible.",
+     "frequency": "Occasionally"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Each app is registered with an identity provider, and at sign-in the app sends the person to that provider, which checks them and sends back a signed [[token|token]] the app trusts.",
+   "zones": [
+    "App",
+    "Staff identity",
+    "Customer identity"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "Ask the question",
+     "detail": "Do customers need accounts?"
+    },
+    {
+     "zone": 1,
+     "icon": "gear",
+     "title": "Register staff app",
+     "detail": "App added to identity provider",
+     "arrow": "staff"
+    },
+    {
+     "zone": 1,
+     "icon": "shield",
+     "title": "Set sign-in rules",
+     "detail": "MFA and device checks",
+     "arrow": "then"
+    },
+    {
+     "zone": 2,
+     "icon": "people",
+     "title": "Customer directory",
+     "detail": "Own directory, takeover checks on",
+     "arrow": "if needed"
+    },
+    {
+     "zone": 0,
+     "icon": "code",
+     "title": "Add sign-in",
+     "detail": "Standard library, no password code",
+     "arrow": "connect"
+    },
+    {
+     "zone": 0,
+     "icon": "key",
+     "title": "Trust the token",
+     "detail": "Check signature, read roles",
+     "arrow": "at sign-in"
+    },
+    {
+     "zone": 1,
+     "icon": "lock",
+     "title": "Leaving removes it",
+     "detail": "Work account turned off once",
+     "arrow": "offboarding"
+    }
+   ],
+   "walk": [
+    "For each customer-facing service, the product lead asks whether users need an account. If the task can be done without one, no customer sign-in is built.",
+    "For staff, the app is registered in the company's [[entra-id|identity provider]] [[tenant|tenant]], usually with the identity admin's help.",
+    "The company's [[conditional-access|sign-in rules]] apply, such as requiring [[mfa|MFA]] or a company laptop.",
+    "If customers do need accounts, they live in a separate [[external-id|customer identity service]], not in the staff directory. Turn on its protections: limits on failed tries, a check against lists of leaked passwords, and [[mfa|MFA]] or passkeys, at least for accounts that hold money or personal details.",
+    "The developer adds sign-in with a standard library that speaks [[msal|OpenID Connect]], which sends people to the provider's sign-in page. The app never sees a password.",
+    "After sign-in, the provider returns a signed [[token|token]]. The app checks the signature and reads who the person is and which roles they have.",
+    "When a staff member leaves and their account is disabled, every app that uses the identity provider refuses their next sign-in. Open sessions can last until they expire, so apps keep them short, and for urgent departures someone ends them."
+   ],
+   "edge_cases": [
+    "What if a business customer wants its staff to sign in with their own company accounts? Most customer identity services can connect to the customer's identity provider through [[msal|OpenID Connect]] or SAML, an older sign-in standard. This is covered in 3.22.",
+    "What if a customer's account is taken over? End every open session, reset the sign-in, undo what was changed, such as the recovery email, and tell the customer through a contact detail you had before. Check whether it must be reported (7.5). Fake accounts are a separate problem (6.17).",
+    "What if a customer loses their phone or password? Recovery is the way in that attackers try next. Email the customer whenever a password, email address or second factor changes, and do not let support staff skip the checks.",
+    "What if a service needs proof of who someone is, not just an account? That is identity proofing, such as checking a driver's license, and it may need a specialist service.",
+    "What if a contractor needs access to internal tools? Most identity providers can invite guests, separate from customer accounts."
+   ]
+  },
+  "when": {
+   "answer": "Staff sign-in through the identity provider fits every internal app, and customer accounts fit only services that truly need to remember a person.",
+   "fit": [
+    "Any internal tool used by staff",
+    "Customer services that save details, such as a company's list of travelers",
+    "Services showing a customer their own records, such as past trips and invoices"
+   ],
+   "nofit": [
+    "Public information and lookups, such as a fare estimate, which need no sign-in",
+    "One-off forms, such as a contact or survey form, where an email confirmation is enough",
+    "Rented software, which connects through single sign-on instead"
+   ],
+   "alternative": "For one-off public tasks, teams skip accounts and send a confirmation email or reference number instead."
+  },
+  "example": {
+   "answer": "Larkway gave its business portal staff sign-in through the company identity provider and customer accounts in a separate service, and skipped accounts entirely for the public price estimate.",
+   "story": [
+    "The head of Larkway for Business wants a portal where company travel managers book scheduled airport rides for their staff and see one monthly invoice, and where Larkway's support staff can look up any booking.",
+    "The product lead decides travel managers need accounts. The platform lead sets them up in a separate [[external-id|customer identity service]], with required [[mfa|MFA]] because invoices are visible, so a stolen password alone does not open an account. Support staff sign in with their Larkway work accounts through the [[entra-id|identity provider]], under the company's existing [[conditional-access|sign-in rules]].",
+    "For the public price estimate page, the product lead decides no sign-in is needed.",
+    "Six months later a support agent leaves. Their work account is disabled on their last day, and the portal stops letting them in.",
+    "Had the team built its own login, it would be storing customer passwords, and the departed agent would still have access."
+   ],
+   "timeline": [
+    {
+     "when": "Jan",
+     "what": "Decision: travel managers need accounts"
+    },
+    {
+     "when": "Feb",
+     "what": "Customer identity service set up"
+    },
+    {
+     "when": "March",
+     "what": "Portal live with both sign-ins"
+    },
+    {
+     "when": "Sept",
+     "what": "Support agent leaves, access ends"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "entra-id",
+    "term": "Identity provider",
+    "def": "The directory and sign-in service for a company's staff, often shortened to IdP. Examples are Okta, Google Workspace and Microsoft Entra ID."
+   },
+   {
+    "slug": "mfa",
+    "term": "Multifactor authentication (MFA)",
+    "def": "Signing in with something more than a password, such as an approval on a phone app, a security key or a passkey. Security keys and passkeys are strongest, because they do not work on a fake sign-in page."
+   },
+   {
+    "slug": "external-id",
+    "term": "Customer identity service",
+    "def": "A sign-in service for customers or the public, kept separate from staff accounts. Examples are Auth0, Amazon Cognito, Firebase Authentication and Microsoft Entra External ID."
+   },
+   {
+    "slug": "msal",
+    "term": "OpenID Connect",
+    "def": "An open standard for sign-in, often shortened to OIDC. The app sends the person to the identity provider, which checks them and returns a signed token. Free libraries for most languages handle it."
+   },
+   {
+    "slug": "tenant",
+    "term": "Tenant",
+    "def": "An organization's own space in an identity provider, with its own users and rules. Staff and customers live in separate tenants or directories."
+   },
+   {
+    "slug": "conditional-access",
+    "term": "Sign-in rules",
+    "def": "Identity provider rules that decide when sign-in needs extra checks or is blocked, based on things like location, device or risk. Microsoft calls these Conditional Access."
+   },
+   {
+    "slug": "token",
+    "term": "Token",
+    "def": "A small signed message from the sign-in service that tells the app who the person is and what they may do. The app checks the signature instead of a password."
+   },
+   {
+    "slug": "account-takeover",
+    "term": "Account takeover",
+    "def": "When someone else gets into a real customer's account, usually with a password stolen from another site, a fake sign-in page or a weak recovery step."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Authentication Cheat Sheet (OWASP Cheat Sheet Series)",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+   },
+   {
+    "title": "How OpenID Connect Works (OpenID Foundation)",
+    "url": "https://openid.net/developers/how-connect-works/"
+   },
+   {
+    "title": "Introduction to Microsoft Entra External ID (Microsoft Learn)",
+    "url": "https://learn.microsoft.com/entra/external-id/external-identities-overview"
+   },
+   {
+    "title": "Credential Stuffing Prevention Cheat Sheet (OWASP Cheat Sheet Series)",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Credential_Stuffing_Prevention_Cheat_Sheet.html"
+   },
+   {
+    "title": "Forgot Password Cheat Sheet (OWASP Cheat Sheet Series)",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html"
+   },
+   {
+    "title": "SP 800-63B-4: Authentication and Authenticator Management (NIST)",
+    "url": "https://pages.nist.gov/800-63-4/sp800-63b.html"
+   }
+  ],
+  "source_note": "Drawn from the OWASP Authentication Cheat Sheet, the OpenID Foundation's guide to OpenID Connect and Microsoft's overview of one customer identity service, read 23 December 2026, and OWASP and NIST guidance on stolen passwords and account recovery, read 25 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Core text made neutral"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Renamed from \"Identity for staff and residents\" to a neutral name"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Added customer account takeover"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Reviewed: independent review of this round's changes applied"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Platform and operations lead",
+  "last_reviewed": "2026-12-25",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "plat",
+  "works_with": [
+   "sec",
+   "arch",
+   "dev",
+   "pl"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": [
+   "outside_users"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "Shared admin accounts",
+   "Separate passwords for every tool",
+   "No multifactor sign-in",
+   "Customer sign-in with no limit on tries and no check for leaked passwords"
+  ],
+  "key_questions": [
+   "Do staff sign in with their work accounts everywhere?",
+   "Is multifactor authentication required?",
+   "Which services need customer accounts, and how does a customer safely recover a lost one?",
+   "Would we notice a wave of sign-in tries with stolen passwords, and what would we do?"
+  ],
+  "signs": [
+   "Staff use single sign-on with multifactor authentication",
+   "No shared accounts"
+  ],
+  "measure": "Accounts without multifactor sign-in",
+  "depends_on": []
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Setting",
+    "text": "Staff sign in to every tool with their own work account and multifactor authentication. There are no shared accounts."
+   },
+   {
+    "kind": "Written rule",
+    "text": "For each customer-facing service, whether users need an account, and why."
+   },
+   {
+    "kind": "Setting",
+    "text": "Any customer accounts live in a separate, hosted identity service. It limits failed tries, checks for leaked passwords, and asks for a second factor or passkey where money or personal details are held."
+   },
+   {
+    "kind": "Written rule",
+    "text": "How a customer safely recovers an account, and what the team does when one is taken over, including whether it must be reported (7.5). Support staff cannot skip the checks."
+   },
+   {
+    "kind": "Routine",
+    "text": "A leaver's work account is turned off on their last day. An alert tells the team about a wave of failed customer sign-ins."
+   }
+  ],
+  "status": {
+   "have": "All staff use their own work account with multifactor sign-in everywhere, and leavers are shut out on their last day. Each service has a decision about accounts. Any customer accounts are separate, protected against stolen passwords, watched for attacks and safe to recover.",
+   "partial": "Part of this is in place, but a tool has a shared or password-only login, leavers keep access, a service has no decision about accounts, or customer accounts are mixed with staff, poorly protected, unwatched or easy to steal through recovery.",
+   "missing": "Every tool has its own password, multifactor sign-in is not required, and nobody has decided which services need accounts."
+  },
+  "proof": [
+   {
+    "look_at": "Missing second factors",
+    "how": "Pull the identity provider's report of staff accounts with no multifactor sign-in. The count is zero.",
+    "when": "Monthly"
+   },
+   {
+    "look_at": "A pretend leaver",
+    "how": "Create a test staff account, open the main apps with it, then turn it off. Every new sign-in is refused. Note how long open sessions last.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "A pretend customer",
+    "how": "In staging, use a test account to guess passwords until it is blocked, try to set a known leaked password, and go through recovery. If there are no customer accounts, confirm that is still right.",
+    "when": "Every 3 months"
+   }
+  ],
+  "proof_example": "No staff account lacks a second factor. The test leaver was refused by all six apps, and the last open session ended within an hour. The test customer was blocked, and the leaked password was rejected."
+ },
+ "see_also": [
+  {
+   "framework": "CNCF Platforms white paper and Platform Engineering Maturity Model",
+   "item": "Identity and secrets",
+   "url": "https://tag-app-delivery.cncf.io/whitepapers/platforms/",
+   "match": "covered"
+  }
+ ]
+}

@@ -1,0 +1,426 @@
+{
+ "id": "C090",
+ "number": "6.10",
+ "previous_numbers": [],
+ "area": "Operations and SRE",
+ "name": "Runbooks",
+ "what": "Step-by-step guides for a service's known failures, one for each failure or alert",
+ "needed_by": "Before first launch",
+ "owner_role": "Developer",
+ "notes": "",
+ "risk": {
+  "level": "Medium",
+  "text": "Only the person who built a service can fix it, so outages drag on when that person is away."
+ },
+ "card": {
+  "story": "As a developer on call, I want a step-by-step runbook for each known failure so that I can fix it at night without needing the person who built it.",
+  "description": "A runbook is a short guide for one known problem: how to recognize it, what to check and what to do. It lives with the code and is updated after each incident.",
+  "common": [
+   "Markdown runbooks in each service's repository",
+   "Runbook links in alert descriptions",
+   "Google SRE guidance on playbooks"
+  ],
+  "open_source": [
+   "MkDocs (BSD-2, renders repo docs; last stable release August 2024, version 2 in pre-release)",
+   "Zensical (MIT, renders repo docs and reads MkDocs projects; from the Material for MkDocs team)",
+   "Rundeck Community (Apache 2.0, self-service scripted fixes)"
+  ],
+  "decision": "Choose which failures get a runbook, where it lives, and which fixes to automate instead. The usual default is one runbook per alert or known failure, kept in the service's repository with a fixed template (symptoms, checks, safe fix, when to escalate) and linked from the alert. Automate a fix only after doing it by hand a few times. The tradeoff: runbooks in the repository change with the code but are harder for non-developers to edit, while a separate wiki is easier to edit but drifts."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "6.10",
+  "name": "Runbooks",
+  "what": {
+   "answer": "A runbook is a short, step-by-step guide for one known problem with one service: how to recognize it, what to check, what to do, and when to call for help.",
+   "category": "It is a document, usually a [[markdown|Markdown]] file kept in the service's [[repository|repository]] on GitHub, GitLab or Bitbucket and linked from the alert that it answers. Google calls them playbooks. Some steps can be turned into scripts run by a [[job-runner|job runner]] such as Rundeck or a cloud provider's automation service. They sit next to alerts, the incident process and the service catalog.",
+   "analogy": "It is like the laminated card next to a building's fire panel: what each light means and which switch to flip, written for whoever happens to be on duty.",
+   "analogy_breaks": "A fire panel card rarely changes, while a runbook must be updated whenever the service or its failures change, or it becomes dangerously wrong."
+  },
+  "context": {
+   "center": "Runbook",
+   "boxes": [
+    {
+     "label": "Alert",
+     "relation": "links to it",
+     "side": "left"
+    },
+    {
+     "label": "Code repository",
+     "relation": "stores it",
+     "side": "left"
+    },
+    {
+     "label": "Service catalog",
+     "relation": "lists it",
+     "side": "left"
+    },
+    {
+     "label": "On-call person",
+     "relation": "follows it",
+     "side": "right"
+    },
+    {
+     "label": "Postmortem",
+     "relation": "updates it",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without runbooks, the only person who can fix a known failure is the person who built the service, and when they are asleep or on vacation, the service stays broken.",
+   "paragraphs": [
+    "Most failures are not new. The same disk fills up, the same certificate expires, the same nightly job gets stuck. The person who built the service knows the fix by heart. Nobody else does, and at 2am, under pressure, even the builder can forget a step.",
+    "Google's SRE book reports that writing best practices down ahead of time in a playbook produces roughly three times faster repair than improvising. A runbook lets anyone on the [[on-call|on-call]] [[rotation|rotation]] handle a known problem safely, and tells them clearly when it is time to stop and escalate. Keeping it in the [[repository|repository]], next to the code, means it gets reviewed and changed with the code instead of drifting in a separate wiki."
+   ],
+   "gains": [
+    "Anyone [[on-call|on call]] can fix known problems, not just the builder",
+    "Faster, calmer fixes at night",
+    "Fewer risky improvised changes in production",
+    "New team members learn how the service fails"
+   ],
+   "costs": [
+    "Writing a good runbook takes an hour or two per failure",
+    "Out-of-date runbooks can mislead, so they need review",
+    "They cannot cover new, unknown failures"
+   ],
+   "before": "The person [[on-call|on call]] spends 50 minutes reading code to work out how to restart a stuck job.",
+   "after": "The alert links to a runbook, and the job is restarted safely in six minutes."
+  },
+  "who": {
+   "answer": "The tech lead makes sure each service has them, developers write and use them, and support and any team that takes over the service rely on them.",
+   "personas": [
+    {
+     "role": "Tech lead",
+     "icon": "people",
+     "interaction": "checks every alert has a runbook",
+     "cares": "That no service depends on one person's memory.",
+     "frequency": "Each new service"
+    },
+    {
+     "role": "On-call responder",
+     "icon": "phone",
+     "interaction": "follows it during an alert",
+     "cares": "Clear steps that work and say when to escalate.",
+     "frequency": "When an alert fires"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "writes it for the service they built",
+     "cares": "Not being called on vacation for a fix anyone could do.",
+     "frequency": "Each new alert or failure"
+    },
+    {
+     "role": "Support lead",
+     "icon": "building",
+     "interaction": "uses it to tell customers what to expect during known failures",
+     "cares": "Giving customers a true answer without waiting on a developer.",
+     "frequency": "A few times a month"
+    }
+   ]
+  },
+  "how": {
+   "answer": "For each alert or known failure, a short file in the [[repository|repository]] says how to confirm it, how to fix it safely and how to escalate, and the alert links straight to it.",
+   "zones": [
+    "Repository",
+    "Alert",
+    "Response"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Write the runbook",
+     "detail": "docs/runbooks/job-stuck.md"
+    },
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "Standard sections",
+     "detail": "Symptoms, checks, fix, escalate",
+     "arrow": "follow template"
+    },
+    {
+     "zone": 0,
+     "icon": "eye",
+     "title": "Review in a PR",
+     "detail": "Second developer tries it",
+     "arrow": "pull request",
+     "person": "Teammate tests steps"
+    },
+    {
+     "zone": 1,
+     "icon": "alert",
+     "title": "Link from alert",
+     "detail": "URL in the alert description",
+     "arrow": "connect"
+    },
+    {
+     "zone": 2,
+     "icon": "search",
+     "title": "Confirm symptoms",
+     "detail": "Job still running after 2 hours",
+     "arrow": "on alert"
+    },
+    {
+     "zone": 2,
+     "icon": "gear",
+     "title": "Apply the fix",
+     "detail": "Rerun with longer timeout",
+     "arrow": "follow"
+    },
+    {
+     "zone": 0,
+     "icon": "git",
+     "title": "Update after use",
+     "detail": "Fix wrong steps the same week",
+     "arrow": "improve"
+    }
+   ],
+   "walk": [
+    "The developer who built the service writes a runbook for each known failure, saved as a [[markdown|Markdown]] file next to the code.",
+    "Every runbook uses the same short template: what the symptoms look like, what to check first, the fix step by step, how to confirm it worked, and when to escalate and to whom.",
+    "A teammate reviews it in a [[pull-request|pull request]], ideally by trying the steps in a test environment.",
+    "The alert for that failure includes a link to the runbook, so the person paged lands right on it.",
+    "During an alert, the [[on-call|on-call]] person first checks the symptoms match. If they do not, the runbook says to escalate rather than guess.",
+    "They apply the fix. Where steps are routine and safe, they may be a single script started from a [[job-runner|job runner]], such as one that restarts a stuck job.",
+    "After any incident, the [[postmortem|postmortem]] checks the runbook and fixes anything that was wrong or missing."
+   ],
+   "edge_cases": [
+    "What if the steps need admin rights the [[on-call|on-call]] person does not have? The runbook says how to request temporary admin access, and that request is tested in advance.",
+    "What if the fix is risky, such as restoring a database? The runbook names the person who must approve it before anyone runs it.",
+    "When should a fix become a script? After someone has done it by hand a few times and the steps never change."
+   ]
+  },
+  "when": {
+   "answer": "Write one for every alert before it goes live, and one for each new failure after its [[postmortem|postmortem]].",
+   "fit": [
+    "Every alert that can page someone",
+    "Recurring failures such as stuck jobs or full storage",
+    "Risky manual tasks such as restores or rotating a secret",
+    "Services being handed to another team"
+   ],
+   "nofit": [
+    "New, never-seen failures, which need the incident process and judgment",
+    "Fixes simple and safe enough to automate entirely, which should become code"
+   ],
+   "alternative": "When a fix is fully safe and repeatable, teams automate it so the system heals itself and the runbook only describes what the automation does."
+  },
+  "example": {
+   "answer": "A runbook let the data engineer [[on-call|on call]] fix a stuck nightly job that feeds the price model, without waking the data lead who wrote it.",
+   "story": [
+    "Larkway's data team runs a nightly job that loads the next week's flight schedules, which the AI price model uses to estimate scheduled business rides. Business customers start booking at 7am. The data lead wrote a runbook for the most common failure: the job hangs waiting for a slow outside flight data feed.",
+    "One night the data lead is on vacation and the data engineer is [[on-call|on call]]. At 4am an alert fires: the job has not finished in two hours. It links to the runbook.",
+    "The runbook says to check the job's log for one specific message. It is there. Step two says to cancel the run and start it again with a longer wait setting, and gives the exact command. Step three says how to confirm the data loaded. It does, at 4:40am.",
+    "In the morning the data engineer adds one line to the runbook: the flight data provider posts maintenance notices on its status page, worth checking first. The change goes through a [[pull-request|pull request]].",
+    "Without the runbook, the data engineer would either have called the data lead on vacation or left the price model quoting from stale flight times at 7am."
+   ],
+   "timeline": [
+    {
+     "when": "Months ago",
+     "what": "Runbook written and reviewed"
+    },
+    {
+     "when": "4:00am",
+     "what": "Alert: nightly load not finished"
+    },
+    {
+     "when": "4:10am",
+     "what": "Symptom confirmed in the job log"
+    },
+    {
+     "when": "4:40am",
+     "what": "Job rerun, data loaded"
+    },
+    {
+     "when": "9:00am",
+     "what": "Runbook improved with one new tip"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "markdown",
+    "term": "Markdown",
+    "def": "A simple way of writing formatted text with plain symbols, such as # for a heading. Code hosts show Markdown files as formatted pages."
+   },
+   {
+    "slug": "repository",
+    "term": "Repository",
+    "def": "A folder of files tracked by Git that keeps every past version and who changed it."
+   },
+   {
+    "slug": "job-runner",
+    "term": "Job runner",
+    "def": "A tool that runs saved scripts on demand or on a schedule, with a log of who ran what, for example Rundeck, or the automation service of a cloud provider."
+   },
+   {
+    "slug": "on-call",
+    "term": "On call",
+    "def": "Being the named person who must respond to alerts during a set period."
+   },
+   {
+    "slug": "rotation",
+    "term": "Rotation",
+    "def": "A rotating schedule that says who is on call each day or week."
+   },
+   {
+    "slug": "pull-request",
+    "term": "Pull request",
+    "def": "A request to merge changes into the main version of the files. Teammates review and approve before it is merged. GitLab calls it a merge request."
+   },
+   {
+    "slug": "postmortem",
+    "term": "Postmortem",
+    "def": "A blameless written review after a serious incident that records what happened, why, and what will change."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Introduction (Google SRE book)",
+    "url": "https://sre.google/sre-book/introduction/"
+   },
+   {
+    "title": "Rundeck (GitHub)",
+    "url": "https://github.com/rundeck/rundeck"
+   }
+  ],
+  "source_note": "Drawn from the Google SRE book introduction and the Rundeck project page, read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Tech lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: reviewed text"
+ },
+ "roles": {
+  "does": "dev",
+  "works_with": [
+   "tl",
+   "oc"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Runbooks that describe a system that no longer exists",
+   "Runbooks only in one person's head",
+   "Steps that need access on-call does not have",
+   "Runbooks that cannot be opened when the code host or sign-in is down"
+  ],
+  "key_questions": [
+   "Could someone new to the service follow this at 3am?",
+   "When was it last used or tested?"
+  ],
+  "signs": [
+   "Common failures have tested runbooks",
+   "Runbooks are updated after each incident"
+  ],
+  "measure": "Share of runbooks used or tested in the last six months",
+  "depends_on": [
+   "C083"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Record",
+    "text": "One runbook for every alert that can page someone and for every known failure."
+   },
+   {
+    "kind": "Written rule",
+    "text": "One template: what it looks like, what to check, the safe fix, how to confirm it worked, and when to call for help and whom."
+   },
+   {
+    "kind": "Setting",
+    "text": "Each alert links straight to its runbook, and there is a way to open runbooks when the code host or sign-in is down."
+   },
+   {
+    "kind": "People",
+    "text": "The person on call has the access the steps need, or a tested way to ask for it. Risky fixes name who must approve them."
+   },
+   {
+    "kind": "Routine",
+    "text": "After every incident, the runbook is corrected or a new one is written."
+   }
+  ],
+  "status": {
+   "have": "Every paging alert and known failure has a runbook linked from its alert and updated after incidents. The person on call can open it in an outage and has the access it needs.",
+   "partial": "Runbooks exist for some failures, or they are out of date, not linked from alerts, cannot be opened in an outage, or need access the person on call does not have.",
+   "missing": "Nothing is written down, and fixes depend on whoever built the service."
+  },
+  "proof": [
+   {
+    "look_at": "A stranger's try",
+    "how": "Someone who did not write the runbook follows it in a test environment, without help. Note every step where they stopped.",
+    "when": "Every 6 months, a different runbook each time"
+   },
+   {
+    "look_at": "Used or tested lately",
+    "how": "Count the runbooks, then how many were used or tested in the last six months. Test the rest, oldest first.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Opening it offline",
+    "how": "Open one runbook without using the code host or the usual sign-in.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "A new developer cleared a stuck job in test from the runbook and stopped once, at a step we have now fixed. Nine of twelve runbooks were used or tested in six months, and the offline copy opened."
+ },
+ "see_also": [
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "Incident Response",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "covered"
+  }
+ ]
+}

@@ -1,0 +1,433 @@
+{
+ "id": "C096",
+ "number": "6.16",
+ "previous_numbers": [],
+ "area": "Operations and SRE",
+ "name": "Handover pack",
+ "what": "What a long-term owner or support team needs: access, costs, renewals, known issues and contacts",
+ "needed_by": "First 90 days",
+ "owner_role": "Product lead",
+ "notes": "",
+ "risk": {
+  "level": "Medium",
+  "text": "When a service changes hands, access, renewals and known problems are lost, and the new owner starts blind."
+ },
+ "card": {
+  "story": "As a support lead, I want a handover pack for each service so that I can run it long term without reverse-engineering what the team built.",
+  "description": "A handover pack gathers what a new owner needs: access, costs, renewals, dependencies, known issues and contacts. It is written while the builders are still around to answer questions.",
+  "common": [
+   "Service handover checklist in the repo",
+   "GOV.UK Service Manual guidance on running a service",
+   "Links to runbooks, service catalog and cost reports",
+   "ITIL guidance on moving services into live operation"
+  ],
+  "open_source": [],
+  "decision": "Choose who will support each service long term, and when the handover counts as done. The usual default is one pack per service, started at launch from a shared template and kept current in the repository. Handover is complete only when the new owner has walked through every item and proven their own access. The tradeoff: keeping a pack current takes regular effort for a date that may never come, but a pack written at the last minute misses what the builders have already forgotten."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "6.16",
+  "name": "Handover pack",
+  "what": {
+   "answer": "A handover pack is a single, maintained bundle of everything a new owner needs to run a service without the people who built it: who has access, what it costs, what renews when, what it depends on, its known problems, and whom to call.",
+   "category": "It is a document, usually a folder or page in the service's [[repository|repository]] or documentation home, built from a standard checklist. Some public services call it a [[service-operations-guide|service operations guide]]. It draws on the service catalog, [[runbook|runbooks]] and cost reports, and it is used when a service moves to another team, a central support group, a new owner or a vendor.",
+   "analogy": "It is like the binder a homeowner leaves for the next owner: warranties, who holds the alarm code, which breaker does what, the plumber's number.",
+   "analogy_breaks": "A house binder is written once at sale, while a handover pack should be kept current the whole time the service runs, because the handover date is rarely known in advance."
+  },
+  "context": {
+   "center": "Handover pack",
+   "boxes": [
+    {
+     "label": "Service catalog",
+     "relation": "provides the entry",
+     "side": "left"
+    },
+    {
+     "label": "Runbooks",
+     "relation": "linked inside",
+     "side": "left"
+    },
+    {
+     "label": "Cost reports",
+     "relation": "show spend",
+     "side": "left"
+    },
+    {
+     "label": "Receiving team",
+     "relation": "takes over",
+     "side": "right"
+    },
+    {
+     "label": "Service owner",
+     "relation": "signs off",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without a handover pack, a service outlives its builders as a mystery: logins nobody holds, [[renewal|renewals]] nobody sees coming, and fixes that require reverse engineering the code.",
+   "paragraphs": [
+    "Product teams build services and then move on to the next project. People change jobs. Sometimes a service is handed to a platform team or a parent company's operations staff for long-term support. In each case, knowledge that lived in someone's head leaves with them. The new owner finds out about the domain [[renewal|renewal]] when the site goes dark, or about the vendor API key when it expires.",
+    "A handover pack captures that knowledge while the builders are still around to answer questions. It is the difference between a service that keeps running quietly and one that becomes a crisis six months after the team has moved on. The GOV.UK Service Manual makes a similar point: support staff need to understand a service before it goes live, not after."
+   ],
+   "gains": [
+    "A new owner can run the service from week one",
+    "No surprise [[renewal|renewals]], expired keys or lost admin access",
+    "Builders are freed for new work without being called back",
+    "Clear evidence for auditors of who owns what"
+   ],
+   "costs": [
+    "A day or two to assemble the first time, then upkeep",
+    "Must be kept current or it misleads",
+    "Some items, such as vendor contacts, need chasing outside the team"
+   ],
+   "before": "Six months after handover, the flight data feed stops because its API key expired and the [[renewal|renewal]] emails went to a former developer.",
+   "after": "The pack lists the key, its [[renewal|renewal]] date and the team mailbox that receives notices, and the new owner renews it on time."
+  },
+  "who": {
+   "answer": "The product lead owns each pack, developers fill in the technical parts, the receiving team reviews it, and the service owner signs off the handover.",
+   "personas": [
+    {
+     "role": "Product lead",
+     "icon": "flag",
+     "interaction": "builds the pack and runs the handover",
+     "cares": "That nothing important stays in anyone's head.",
+     "frequency": "Each handover, reviewed twice a year"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "writes the technical sections",
+     "cares": "Not being called back to explain the service later.",
+     "frequency": "Each handover"
+    },
+    {
+     "role": "Platform and operations lead",
+     "icon": "building",
+     "interaction": "runs the service from it after taking over",
+     "cares": "Access, costs and known issues without reverse engineering.",
+     "frequency": "From handover on"
+    },
+    {
+     "role": "Service owner",
+     "icon": "person",
+     "interaction": "signs off the handover",
+     "cares": "That customers see no drop in service.",
+     "frequency": "Once per handover"
+    }
+   ]
+  },
+  "how": {
+   "answer": "A standard checklist is filled in for each service and kept current, then walked through with the new owner, who confirms they can use each item before sign-off.",
+   "zones": [
+    "Prepare",
+    "Hand over",
+    "After"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "Use the checklist",
+     "detail": "docs/handover.md template"
+    },
+    {
+     "zone": 0,
+     "icon": "key",
+     "title": "Record access",
+     "detail": "Groups, roles, break-glass",
+     "arrow": "fill in"
+    },
+    {
+     "zone": 0,
+     "icon": "money",
+     "title": "Record costs",
+     "detail": "Cloud, licenses, renewals",
+     "arrow": "then"
+    },
+    {
+     "zone": 0,
+     "icon": "alert",
+     "title": "Known issues",
+     "detail": "Open bugs and workarounds",
+     "arrow": "then"
+    },
+    {
+     "zone": 1,
+     "icon": "people",
+     "title": "Walk through it",
+     "detail": "Two sessions with new owner",
+     "arrow": "meet"
+    },
+    {
+     "zone": 1,
+     "icon": "check",
+     "title": "Prove each item",
+     "detail": "New owner signs in, runs a fix",
+     "arrow": "test",
+     "person": "New owner confirms"
+    },
+    {
+     "zone": 2,
+     "icon": "clock",
+     "title": "Twice-yearly check",
+     "detail": "Owner, dates, contacts current",
+     "arrow": "keep current"
+    }
+   ],
+   "walk": [
+    "The team uses one checklist for every service, saved as a template in the documentation home, so packs look the same.",
+    "The access section lists which groups and roles grant access, who holds admin, and where the [[break-glass|emergency access]] steps are. It never contains passwords; those stay in the [[secrets-vault|secrets vault]].",
+    "The cost section lists monthly cloud spend, licenses, and every [[renewal|renewal]] date: domains, certificates, vendor contracts, API keys.",
+    "The known issues section lists open bugs, [[workaround|workarounds]], fragile parts, and links to [[runbook|runbooks]] and the service catalog entry. It also names dependencies and contacts: vendors, partner teams, the service owner.",
+    "The product lead and developers walk the new owner through the pack, usually in two sessions.",
+    "The new owner proves they can use each item: sign in, find the logs, run one [[runbook|runbook]] step in test, see the cost report. Only then is the handover signed off.",
+    "After sign-off, alerts and tickets go to the new owner, the builders' access is removed and any keys they knew are changed. The new owner then reviews the pack twice a year and after any change."
+   ],
+   "edge_cases": [
+    "What if the handover date is not known? Keep the pack current from launch, so a sudden change of owner costs a walk-through, not a rescue.",
+    "What if the new owner cannot support part of the stack, such as an AI feature? Say so in the pack, and agree on who keeps that part or whether it is turned off.",
+    "What if the service goes to a parent company's central IT? Their own intake checklist may add items, such as security sign-off, so the team asks for it early."
+   ]
+  },
+  "when": {
+   "answer": "Start a pack at launch and finish it before any change of owner, whether that is another team, a new team member or a vendor.",
+   "fit": [
+    "Services moving to a platform or central support team",
+    "Services whose builder is leaving or changing roles",
+    "Services built by a contractor and handed back",
+    "Services with outside [[renewal|renewals]]: domains, certificates, contracts"
+   ],
+   "nofit": [
+    "Prototypes that will be switched off, not handed over",
+    "Rented software with no custom setup, where the contract register covers it"
+   ],
+   "alternative": "For prototypes being retired, teams write a short retirement note instead: what was turned off, where its data went and who approved it."
+  },
+  "example": {
+   "answer": "A handover pack let Larkway's platform team take over the flight data service without a single call back to the developer who built it.",
+   "story": [
+    "The scheduled rides team built a small service that reads flight arrival times so business pickups move when a flight is late. A year later, the CTO agrees that the platform team will support it long term, freeing the product team for new work.",
+    "The product lead starts from the pack that has been kept since launch. Most of it is current. Two gaps turn up: the flight data provider's API key expires in October, and the provider's billing notices still go to the developer's own work email.",
+    "Both are fixed: the key's owner and [[renewal|renewal]] date go in the pack, and notices move to a shared mailbox. Then the product lead and developer run two walk-throughs with the platform lead.",
+    "The platform lead proves each item: signs in with their own account, finds the logs, follows the [[runbook|runbook]] for a stuck data load in test, and opens the cost report. The head of Larkway for Business signs off the handover.",
+    "In October the API key is renewed on time by the platform team. Without the pack, late-flight pickups would have stopped working that month and the first call would have gone to a developer now working on something else."
+   ],
+   "timeline": [
+    {
+     "when": "Launch",
+     "what": "Pack started from the checklist"
+    },
+    {
+     "when": "Month 12",
+     "what": "Handover to platform team agreed"
+    },
+    {
+     "when": "Week 1",
+     "what": "Two gaps found and fixed"
+    },
+    {
+     "when": "Week 2",
+     "what": "Walk-throughs, each item proved"
+    },
+    {
+     "when": "October",
+     "what": "API key renewed on time"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "repository",
+    "term": "Repository",
+    "def": "A folder of files tracked by Git that keeps every past version and who changed it."
+   },
+   {
+    "slug": "service-operations-guide",
+    "term": "Service operations guide",
+    "def": "A name some public bodies use for the document that tells support staff how to run a live service. A handover pack covers the same ground."
+   },
+   {
+    "slug": "runbook",
+    "term": "Runbook",
+    "def": "A short written guide for handling one known problem: how to recognize it, what to check and what to do."
+   },
+   {
+    "slug": "break-glass",
+    "term": "Emergency access",
+    "def": "Special admin accounts kept locked away for when normal sign-in fails, also called break-glass accounts. Their use is alerted and logged."
+   },
+   {
+    "slug": "secrets-vault",
+    "term": "Secrets vault",
+    "def": "A secure store for passwords, keys and certificates, with access controlled and logged, for example HashiCorp Vault, AWS Secrets Manager or Azure Key Vault."
+   },
+   {
+    "slug": "renewal",
+    "term": "Renewal",
+    "def": "A date by which something must be renewed or paid to keep working, such as a domain name, a TLS certificate, a vendor contract or an API key."
+   },
+   {
+    "slug": "workaround",
+    "term": "Workaround",
+    "def": "A way to reduce or avoid a known problem's effect without a full fix."
+   }
+  ],
+  "sources": [
+   {
+    "title": "How the live phase works (GOV.UK Service Manual)",
+    "url": "https://www.gov.uk/service-manual/agile-delivery/how-the-live-phase-works"
+   },
+   {
+    "title": "Operational service readiness (Defra delivery group governance)",
+    "url": "https://defra.github.io/delivery-group-governance/assurance/operational-service-readiness"
+   }
+  ],
+  "source_note": "Drawn from the GOV.UK Service Manual live phase guidance and Defra's operational service readiness page, read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Core text made neutral"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Product lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Any team",
+  "travels": "As code: reviewed text"
+ },
+ "roles": {
+  "does": "pl",
+  "works_with": [
+   "dso",
+   "plat",
+   "sup",
+   "dev"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": [
+   "parent_org"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "Handover as a single meeting",
+   "Access and renewals not passed on",
+   "Known issues left undocumented",
+   "The old team keeps admin access and still gets the alerts"
+  ],
+  "key_questions": [
+   "Could another team run this service from the pack alone?",
+   "Does it list every account, cost and renewal?"
+  ],
+  "signs": [
+   "The handover pack is complete and tested by the receiving team",
+   "Nothing breaks in the first month after handover"
+  ],
+  "measure": "Incidents in the first month after handover",
+  "depends_on": [
+   "C049",
+   "C090",
+   "C142"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "People",
+    "text": "A named long-term owner for each service, agreed on with whoever will support it."
+   },
+   {
+    "kind": "Record",
+    "text": "One pack per service from a shared template, started at launch: access, costs, renewals, dependencies, known issues, runbooks and contacts."
+   },
+   {
+    "kind": "Written rule",
+    "text": "The pack says who has access and how to get it. It never contains passwords or keys, which stay in the secrets store (5.7)."
+   },
+   {
+    "kind": "Written rule",
+    "text": "A handover is done only when the new owner has walked through every item and proven their own access."
+   },
+   {
+    "kind": "Routine",
+    "text": "After sign-off, alerts and tickets move to the new owner, the builders' access is removed and keys they knew are changed. The new owner reviews the pack twice a year."
+   }
+  ],
+  "status": {
+   "have": "Every live service has a named long-term owner and a current pack with no passwords in it. Where a service has changed hands, the new owner proved their access, and the old team's access and alerts were removed and the keys they knew changed.",
+   "partial": "Some services lack a pack or a long-term owner, packs are out of date or hold passwords, or a handover happened without proven access or with the old team still holding admin or working keys.",
+   "missing": "No service has a pack, and what a new owner needs is only in the builders' heads."
+  },
+  "proof": [
+   {
+    "look_at": "A walk-through",
+    "how": "Someone who did not build the service uses only the pack to sign in, find the logs, run one runbook step in test and open the cost report.",
+    "when": "At each handover, or every 6 months"
+   },
+   {
+    "look_at": "Next renewals",
+    "how": "Compare the renewal dates in the pack with the vendor accounts. Each notice goes to a shared mailbox, not to one person.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "The first month after",
+    "how": "Count the incidents in the month after the last handover, and the times the new owner had to call the builders. Skip this if nothing has changed hands.",
+    "when": "One month after each handover"
+   }
+  ],
+  "proof_example": "The platform lead signed in, found the logs, ran a runbook step and opened the cost report from the pack alone. All six renewal dates matched. The month after handover had no incidents and no calls to the builders."
+ },
+ "see_also": [
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "Reverse Engineering",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "partial"
+  }
+ ]
+}

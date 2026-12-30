@@ -1,0 +1,426 @@
+{
+ "id": "C091",
+ "number": "6.11",
+ "previous_numbers": [],
+ "area": "Operations and SRE",
+ "name": "Postmortems",
+ "what": "Blameless review after every serious incident, with tracked action items",
+ "needed_by": "First 90 days",
+ "owner_role": "Product lead",
+ "notes": "Keep the template with the incident process",
+ "risk": {
+  "level": "Medium",
+  "text": "The same incidents keep happening because lessons are not captured and follow-up fixes are never tracked."
+ },
+ "card": {
+  "story": "As a team member, I want a blameless review after each serious incident so that we fix the system that allowed it rather than blaming the person who was there.",
+  "description": "A postmortem records what happened, why, and what will change, without finding fault with individuals. Its action items are tracked in the backlog until done.",
+  "common": [
+   "Google SRE blameless postmortem template",
+   "PagerDuty postmortem guide",
+   "Jira, Linear or GitHub Issues to track action items",
+   "Etsy Debriefing Facilitation Guide"
+  ],
+  "open_source": [],
+  "decision": "Choose which incidents get a full review. The usual default is every serious incident and any data loss, reviewed within five working days and written up by one responder, with each action in the team's tracker with an owner and a date. The tradeoff: more reviews teach more but take hours each, and unfinished actions, not the meeting, are the usual failure."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "6.11",
+  "name": "Postmortems",
+  "what": {
+   "answer": "A postmortem is a written review after a serious incident that records what happened, why it happened and what will change, without blaming the people involved, and whose [[action-item|action items]] are tracked until they are done.",
+   "category": "It is a process and a document, usually a template in the team's handbook or [[repository|repository]]. Google, PagerDuty and others publish templates. It comes after the incident process and feeds the backlog, the [[runbook|runbooks]] and alerting. Also called an incident review or after-action report.",
+   "analogy": "It is like the review an air safety board runs after a near miss: the aim is to change the system so it cannot happen again, not to punish the pilot.",
+   "analogy_breaks": "A safety board is independent and has legal powers, while a team's postmortem is run by the same people who fixed the problem."
+  },
+  "context": {
+   "center": "Postmortem",
+   "boxes": [
+    {
+     "label": "Incident timeline",
+     "relation": "feeds it",
+     "side": "left"
+    },
+    {
+     "label": "Logs and dashboards",
+     "relation": "supply evidence",
+     "side": "left"
+    },
+    {
+     "label": "Responders",
+     "relation": "write it together",
+     "side": "left"
+    },
+    {
+     "label": "Backlog",
+     "relation": "gets action items",
+     "side": "right"
+    },
+    {
+     "label": "Service owner",
+     "relation": "reads the summary",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without postmortems, the team fixes the symptom, moves on, and meets the same failure again a few months later, often with someone quietly blamed in between.",
+   "paragraphs": [
+    "After an outage, everyone is tired and relieved. The pull is to restart the service and get back to planned work. But the conditions that allowed the failure are still there: the missing test, the unclear alert, the manual step that is easy to get wrong. Nothing changes unless someone writes it down and assigns the fix.",
+    "Blame makes this worse. If people expect to be blamed, they hide mistakes and the real causes stay hidden. A [[blameless|blameless]] review assumes everyone acted reasonably with what they knew, and asks what about the system let a reasonable action cause harm. Google's SRE book puts it bluntly: an unreviewed postmortem might as well never have existed."
+   ],
+   "gains": [
+    "The same failure is much less likely to happen twice",
+    "People report mistakes early because they will not be punished",
+    "A searchable history of failures for new staff",
+    "Clear evidence for customers and auditors of what was done"
+   ],
+   "costs": [
+    "Writing and meeting take a few hours per serious incident",
+    "[[action-item|Action items]] compete with feature work and can stall",
+    "[[blameless|Blameless]] culture needs leaders to model it, not just state it"
+   ],
+   "before": "The same nightly job fails for the third time this year and someone says \"she should have checked it.\"",
+   "after": "The review finds the job had no alert, adds one, and the item is closed in two weeks."
+  },
+  "who": {
+   "answer": "The product lead owns the practice, one responder writes each review with the others, and leaders read the summaries and protect time for the fixes.",
+   "personas": [
+    {
+     "role": "Product lead",
+     "icon": "flag",
+     "interaction": "runs the review meeting and tracks [[action-item|action items]]",
+     "cares": "That [[action-item|action items]] actually get done.",
+     "frequency": "After each serious incident"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "writes the timeline and analysis",
+     "cares": "Being able to say what went wrong without fear.",
+     "frequency": "A few times a year"
+    },
+    {
+     "role": "Tech lead",
+     "icon": "people",
+     "interaction": "checks the causes go deep enough",
+     "cares": "That fixes address the system, not just the symptom.",
+     "frequency": "After each serious incident"
+    },
+    {
+     "role": "Executive sponsor",
+     "icon": "shield",
+     "interaction": "reads the summaries and briefs leaders and customers",
+     "cares": "A clear, honest account and confidence it will not recur.",
+     "frequency": "A few times a year"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Soon after resolution, one owner drafts a document from the incident timeline, the responders meet to agree causes and fixes, and each fix becomes a tracked backlog item.",
+   "zones": [
+    "Draft",
+    "Review",
+    "Follow through"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "flag",
+     "title": "Decide to review",
+     "detail": "SEV1, SEV2, or data lost"
+    },
+    {
+     "zone": 0,
+     "icon": "person",
+     "title": "Name an owner",
+     "detail": "A responder not behind the change",
+     "arrow": "assign"
+    },
+    {
+     "zone": 0,
+     "icon": "clock",
+     "title": "Build timeline",
+     "detail": "From channel, logs, alerts",
+     "arrow": "gather"
+    },
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Draft the doc",
+     "detail": "Impact, causes, what went well",
+     "arrow": "write"
+    },
+    {
+     "zone": 1,
+     "icon": "people",
+     "title": "Review meeting",
+     "detail": "45 minutes within 5 days",
+     "arrow": "share",
+     "person": "Tech lead challenges"
+    },
+    {
+     "zone": 2,
+     "icon": "git",
+     "title": "File action items",
+     "detail": "Issues with owner, due date",
+     "arrow": "agree"
+    },
+    {
+     "zone": 2,
+     "icon": "check",
+     "title": "Close the loop",
+     "detail": "Weekly check until all done",
+     "arrow": "track"
+    }
+   ],
+   "walk": [
+    "The team decides in advance which incidents get a review: for example any SEV1 or SEV2, any data loss, and any time monitoring missed a problem that a customer reported.",
+    "The [[incident-lead|incident lead]] names one owner to coordinate it. PagerDuty's guide notes the owner is not the person who \"caused\" it.",
+    "The owner builds a timeline from the incident channel, alerts and logs, with times.",
+    "They draft the document: impact on customers, timeline, [[contributing-factor|contributing factors]], what went well, and proposed fixes. Language stays [[blameless|blameless]]: \"the deploy step allowed\" rather than \"a developer forgot.\"",
+    "The responders meet within a few days, while memories are fresh. The tech lead asks whether the causes go deep enough. PagerDuty's own target is 3 days for its worst incidents and 5 business days for the next level.",
+    "Each agreed fix becomes an [[action-item|action item]] in the issue tracker, such as Jira, Linear or GitHub Issues, with an owner and a due date.",
+    "The product lead checks open items weekly. The postmortem is not finished until they are all closed."
+   ],
+   "edge_cases": [
+    "What if the incident involved personal data? Write the review with security, privacy and legal staff, because a regulator or court may later ask for it, and keep sensitive details in a restricted version.",
+    "What if the cause was a vendor? The review still covers what the team controls: detection, fallbacks, communication, and the contract."
+   ]
+  },
+  "when": {
+   "answer": "Run one after every serious incident from the first launch onward, and after any near miss that could have been serious.",
+   "fit": [
+    "Outages that customers or staff noticed",
+    "Any data loss or possible exposure",
+    "An AI feature that gave harmful or wrong answers to customers",
+    "Near misses caught just in time"
+   ],
+   "nofit": [
+    "Small bugs fixed in normal work",
+    "Planned maintenance that went as expected"
+   ],
+   "alternative": "Small incidents get a short note in the ticket and a mention at the weekly team meeting instead of a full review."
+  },
+  "example": {
+   "answer": "A [[blameless|blameless]] review of a lost day of business booking changes found three system gaps, and fixing them meant the same mistake could not lose data again.",
+   "story": [
+    "A database setting change on Larkway's business bookings database accidentally turns off automatic backups, and nobody notices. The next day a cleanup script, run by hand, overwrites part of the database, and the standby copies the damage at once. The newest backup is a day old, so one day of booking changes is lost. Support staff rebuild most of them from confirmation emails sent to travel managers.",
+    "The developer who changed the setting expects to be blamed. Instead the [[incident-lead|incident lead]] names the platform lead as postmortem owner, and the draft asks why a single setting change could turn off backups without anyone noticing.",
+    "The review meeting finds three [[contributing-factor|contributing factors]]. The setting and the script were both run by hand on the live database, with no review. There was no alert for backups stopping. And nobody had tested a restore in months.",
+    "Three [[action-item|action items]] are filed: move database settings and scripts into reviewed code, add a backup health alert, and schedule a quarterly restore drill. All three are closed within six weeks. The developer who made the change leads the first drill.",
+    "With a blame-focused review, the outcome would have been \"be more careful,\" and the next hand change could have done the same thing."
+   ],
+   "timeline": [
+    {
+     "when": "Day 0",
+     "what": "Bad script, one day of data lost"
+    },
+    {
+     "when": "Day 1",
+     "what": "Postmortem owner named"
+    },
+    {
+     "when": "Day 4",
+     "what": "Review meeting finds three causes"
+    },
+    {
+     "when": "Day 5",
+     "what": "Three action items filed"
+    },
+    {
+     "when": "Week 6",
+     "what": "All items closed, first drill run"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "repository",
+    "term": "Repository",
+    "def": "A folder of files tracked by Git that keeps every past version and who changed it."
+   },
+   {
+    "slug": "runbook",
+    "term": "Runbook",
+    "def": "A short written guide for handling one known problem. Postmortems often add or fix runbooks."
+   },
+   {
+    "slug": "blameless",
+    "term": "Blameless",
+    "def": "An approach to reviews that assumes people acted in good faith with the information they had, and looks for what in the system allowed the failure."
+   },
+   {
+    "slug": "incident-lead",
+    "term": "Incident lead",
+    "def": "The one person who directed the response during the incident. Also called the incident commander."
+   },
+   {
+    "slug": "contributing-factor",
+    "term": "Contributing factor",
+    "def": "One of the conditions that together allowed an incident to happen. Complex failures usually have several, rather than a single root cause."
+   },
+   {
+    "slug": "action-item",
+    "term": "Action item",
+    "def": "A specific fix agreed in a postmortem, with one owner and a due date, tracked in the backlog until done."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Postmortem Culture (Google SRE book)",
+    "url": "https://sre.google/sre-book/postmortem-culture/"
+   },
+   {
+    "title": "What is a postmortem (PagerDuty postmortem guide)",
+    "url": "https://docs.pagerduty.com/ops-guides/postmortem-best-practices/what-is-a-postmortem"
+   }
+  ],
+  "source_note": "Drawn from the Google SRE book chapter on postmortem culture and PagerDuty's open postmortem guide, read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Data loss now caused by a script, so the story agrees with the standby in 5.21"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Product lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Any team",
+  "travels": "Practice travels"
+ },
+ "roles": {
+  "does": "pl",
+  "works_with": [
+   "dev",
+   "tl"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Blaming a person",
+   "Actions agreed and never done",
+   "Reviewing only big outages, so near misses teach nothing"
+  ],
+  "key_questions": [
+   "What made this possible, rather than who did it?",
+   "Did last postmortem's actions get done?"
+  ],
+  "signs": [
+   "Postmortems are blameless and shared",
+   "Actions are tracked to completion"
+  ],
+  "measure": "Postmortem actions still open after 30 days",
+  "depends_on": [
+   "C087"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "Which incidents get a full review: every serious one and any data loss, within five working days. Near misses that could have been serious count too."
+   },
+   {
+    "kind": "People",
+    "text": "One responder writes it up. It is never the person whose change set off the incident."
+   },
+   {
+    "kind": "Written rule",
+    "text": "A blameless template that covers impact, timeline, causes, what went well and fixes. It names system gaps, not people at fault."
+   },
+   {
+    "kind": "Record",
+    "text": "Each fix is in the team's tracker with an owner and a date, and someone checks open ones weekly."
+   },
+   {
+    "kind": "Written rule",
+    "text": "Incidents with personal data are reviewed with security, privacy and legal staff, with sensitive details kept in a restricted version."
+   }
+  ],
+  "status": {
+   "have": "The rules are written, and every serious incident and any data loss gets a blameless written review within five working days. It is shared with the team, sensitive details are restricted, and each fix has an owner and a date and is followed until done.",
+   "partial": "Reviews happen for some incidents, come late, look for someone to blame, or end with actions that nobody tracks. Or the rules are agreed but not followed.",
+   "missing": "There are no rules for reviews. Once an incident is over, nothing is written down and no fixes are agreed on."
+  },
+  "proof": [
+   {
+    "look_at": "Old open actions",
+    "how": "Count the review actions still open after 30 days. Each has a new date and a reason.",
+    "when": "Monthly"
+   },
+   {
+    "look_at": "Incidents and reviews",
+    "how": "List the serious incidents and data losses since the last check. Each has a review held within five working days. If there were none, review a near miss or a practice incident.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Repeats",
+    "how": "Compare recent incidents with older reviews. If one has the same cause, find out which action failed or was never done.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "All three serious incidents were reviewed within five working days. One of eleven actions is open after 30 days, with a new date. No incident repeated an earlier cause."
+ },
+ "see_also": [
+  {
+   "framework": "DORA capability catalog",
+   "item": "Generative organizational culture",
+   "url": "https://dora.dev/capabilities",
+   "match": "partial"
+  },
+  {
+   "framework": "DORA capability catalog",
+   "item": "Learning culture",
+   "url": "https://dora.dev/capabilities",
+   "match": "covered"
+  }
+ ]
+}

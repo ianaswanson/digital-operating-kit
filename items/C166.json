@@ -1,0 +1,400 @@
+{
+ "id": "C166",
+ "number": "12.2",
+ "previous_numbers": [],
+ "area": "AI in the product",
+ "name": "Human review for consequential output",
+ "what": "A person checks AI output before it affects someone's money, rights, access or official record",
+ "needed_by": "Before first launch",
+ "owner_role": "Product lead",
+ "notes": "",
+ "risk": {
+  "level": "High",
+  "text": "AI wrongly affects someone's money, rights, access or record with no person catching it, creating legal and fairness harm."
+ },
+ "card": {
+  "story": "As a customer, I want a person to check AI output before it affects my money, account or record so that a machine error does not decide my case.",
+  "description": "Human review means a trained staff member approves or corrects AI suggestions before they change a consequential outcome. The system records who reviewed what and when.",
+  "common": [
+   "Approval step in the case or order system",
+   "Review queue with an audit trail",
+   "Approval workflow tools such as Power Automate or Jira, or a custom review screen",
+   "NIST AI Risk Management Framework, for deciding which outputs need review"
+  ],
+  "open_source": [],
+  "decision": "The choice is which AI outputs a person must accept or correct before they take effect. The usual default is anything that changes someone's money, rights, access or official record, decided by a named, trained person, with the reason logged. The tradeoff: too narrow and harmful errors get through; too broad and reviewers approve without looking. Planted errors show whether review is real; an override rate alone does not."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "12.2",
+  "name": "Human review for consequential output",
+  "what": {
+   "answer": "Human review means a trained staff member checks, and approves or corrects, any AI output before it changes a person's money, access, account or record, and the system records who decided and when.",
+   "category": "It is a design control built into the workflow, often called [[human-in-the-loop|human in the loop]]. It sits between the AI feature and the system of record, and it is one of the controls an [[ai-risk-assessment|AI risk assessment]] calls for on higher-risk uses.",
+   "analogy": "It is like a building inspector signing off on a contractor's work: the contractor does most of it, but nothing is official until a named person signs.",
+   "analogy_breaks": "An inspector looks at the work fresh, but a reviewer who sees hundreds of AI suggestions a day tends to start trusting them, so the design has to work against rubber-stamping."
+  },
+  "context": {
+   "center": "Human review",
+   "boxes": [
+    {
+     "label": "AI feature",
+     "relation": "suggests an outcome",
+     "side": "left"
+    },
+    {
+     "label": "Review queue",
+     "relation": "holds suggestions",
+     "side": "left"
+    },
+    {
+     "label": "Trained reviewer",
+     "relation": "approves or corrects",
+     "side": "right"
+    },
+    {
+     "label": "System of record",
+     "relation": "records the decision",
+     "side": "right"
+    },
+    {
+     "label": "Audit trail",
+     "relation": "keeps who and when",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, a machine error can decide what a person pays or receives with no one catching it, which is a legal, fairness and trust failure the organization owns.",
+   "paragraphs": [
+    "AI models are wrong in ways that look right. They misread a document, miss an exception in a rule, or treat an unusual case unfairly because the data they learned from was uneven. For a help question that is an annoyance. For a price someone is charged, an account being closed or an official record, it is a decision about someone's money or rights.",
+    "Putting a person at the decision point keeps a human accountable. The review has to be real: the reviewer sees the source information, not just the AI's summary, has time to disagree, and their decisions are recorded. Privacy law points the same way: GDPR, for example, gives people a right not to be subject to decisions based solely on automated processing when those decisions significantly affect them."
+   ],
+   "gains": [
+    "A named person is accountable for each consequential decision",
+    "AI errors are caught before they reach customers",
+    "Corrections become training cases and eval cases",
+    "Decisions can be explained and defended later"
+   ],
+   "costs": [
+    "Staff time for every reviewed item",
+    "A slower turnaround than full automation",
+    "Reviewers can drift into rubber-stamping without checks"
+   ],
+   "before": "An AI model quotes a business customer a price three times normal and the booking confirms it automatically.",
+   "after": "The same quote lands in a review queue. The reviewer sees that the model misread a road closure and corrects the price."
+  },
+  "who": {
+   "answer": "Support staff do the reviewing, the product lead designs the queue, developers build it, and customers are protected by it.",
+   "personas": [
+    {
+     "role": "Support lead",
+     "icon": "person",
+     "interaction": "approves or corrects each AI suggestion",
+     "cares": "Enough context and time to disagree with the AI.",
+     "frequency": "Daily"
+    },
+    {
+     "role": "Product lead",
+     "icon": "flag",
+     "interaction": "designs where review is required and what reviewers see",
+     "cares": "That review is real, not a click-through.",
+     "frequency": "Each AI feature"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "builds the queue and the audit trail",
+     "cares": "No path that skips the reviewer.",
+     "frequency": "When the workflow changes"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "people",
+     "interaction": "never sees it but feels it when it fails",
+     "cares": "A fair price checked by a person when it looks odd.",
+     "frequency": "Each booking"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The AI's output goes into a queue instead of the record, a reviewer sees it beside the source, decides, and only the reviewer's decision is written, with who and when.",
+   "zones": [
+    "AI feature",
+    "Review queue",
+    "System of record"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "robot",
+     "title": "AI suggests",
+     "detail": "Price estimate: $212, flagged high"
+    },
+    {
+     "zone": 1,
+     "icon": "list",
+     "title": "Queue it",
+     "detail": "No automatic action taken",
+     "arrow": "hold"
+    },
+    {
+     "zone": 1,
+     "icon": "doc",
+     "title": "Show the source",
+     "detail": "Route, date, inputs beside it",
+     "arrow": "open"
+    },
+    {
+     "zone": 1,
+     "icon": "person",
+     "title": "Decide",
+     "detail": "Approve, correct or reject",
+     "arrow": "review",
+     "person": "Trained reviewer"
+    },
+    {
+     "zone": 2,
+     "icon": "database",
+     "title": "Write decision",
+     "detail": "Reviewer's choice, not the AI's",
+     "arrow": "save"
+    },
+    {
+     "zone": 2,
+     "icon": "eye",
+     "title": "Log who and when",
+     "detail": "Who, when, why, AI value, final",
+     "arrow": "record"
+    },
+    {
+     "zone": 1,
+     "icon": "chart",
+     "title": "Check agreement",
+     "detail": "Sample re-reviewed monthly",
+     "arrow": "monthly"
+    }
+   ],
+   "walk": [
+    "The AI produces an output that would change something for a person, such as a price estimate above the agreed threshold.",
+    "The suggestion goes into a review queue. Nothing is sent to the customer and nothing changes in the record yet.",
+    "The reviewer sees the inputs the AI used beside its suggestion and its stated reason, not only a number.",
+    "The reviewer approves, corrects or rejects the suggestion and records a short reason. Overruling the AI must be as quick as agreeing with it, or people will just agree.",
+    "Only the reviewer's decision is written to the system of record.",
+    "The [[audit-trail|audit trail]] keeps what the AI suggested and which model version made it, what the reviewer chose and why, who they were and when.",
+    "Each month a second person re-reviews a small sample. If reviewers agree with the AI almost every time, the team checks for [[automation-bias|automation bias]], for example by inserting known wrong suggestions."
+   ],
+   "edge_cases": [
+    "What if the queue gets too long, or a reviewer is unsure? Add reviewers or narrow what the AI flags, and pass hard cases to a senior reviewer. Removing the review step is a risk decision, not a staffing fix.",
+    "What if the AI is wrong but nothing is flagged? A person also checks a random sample of outputs that skipped review, including unusually low ones, so the team learns what the threshold misses.",
+    "What does the customer see meanwhile? A message that a person is checking the price and when to expect an answer, so the wait does not look like a fault."
+   ]
+  },
+  "when": {
+   "answer": "It applies wherever AI output could change a person's money, rights, access or official record.",
+   "fit": [
+    "Prices, fees or credit limits set by a model",
+    "Eligibility or approval checks",
+    "Closing, suspending or flagging accounts",
+    "Anything a customer could dispute or appeal"
+   ],
+   "nofit": [
+    "Low-stakes help, such as how to change a pickup note",
+    "Internal drafts that a person edits anyway before sending"
+   ],
+   "alternative": "For low-stakes help, teams rely on clear disclosure, a feedback button and eval testing instead of reviewing every answer."
+  },
+  "example": {
+   "answer": "At Larkway, a reviewer caught a price estimate that would have charged a business customer triple because the model misread a road closure.",
+   "story": [
+    "In Scheduled rides for business, an AI model estimates the price of a ride up to seven days ahead. Estimates above an agreed threshold go to a person before the customer sees them. About 40 a day are flagged.",
+    "One morning the model estimates $212 for a ride that usually costs about $70. Because of the [[human-in-the-loop|human in the loop]] design, the estimate goes to an operations analyst trained as a reviewer instead of being shown to the booker.",
+    "The reviewer opens the inputs beside the estimate and sees the model treated a one-night bridge closure as lasting all week. They set the price from the normal route, and the [[audit-trail|audit trail]] records the AI's suggestion and the correction.",
+    "The correction becomes a new eval case, and the data engineer fixes how closures are passed to the model. Reviewers disagree with the AI about 6 percent of the time. That number alone does not prove they are checking, so each month the team slips in ten estimates it knows are wrong. Reviewers caught nine.",
+    "Without the review step, the customer would have seen a triple price on a ride they book every week, and the head of Larkway for Business would have spent the afternoon apologizing."
+   ],
+   "timeline": [
+    {
+     "when": "8am",
+     "what": "Model estimates $212 for a $70 ride"
+    },
+    {
+     "when": "8:05am",
+     "what": "Estimate held in the review queue"
+    },
+    {
+     "when": "8:20am",
+     "what": "Reviewer finds the closure error"
+    },
+    {
+     "when": "Next week",
+     "what": "Input fix and new eval case"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "human-in-the-loop",
+    "term": "Human in the loop",
+    "def": "A design where a person must review and approve an automated system's output before it takes effect."
+   },
+   {
+    "slug": "ai-risk-assessment",
+    "term": "AI risk assessment",
+    "def": "A structured check, done before launch, of who an AI use could harm, how badly and how likely, and which controls are needed."
+   },
+   {
+    "slug": "audit-trail",
+    "term": "Audit trail",
+    "def": "A permanent record of who did what and when, kept so decisions can be checked or explained later."
+   },
+   {
+    "slug": "automation-bias",
+    "term": "Automation bias",
+    "def": "The tendency of people to accept a computer's suggestion without checking it properly, especially when it is usually right."
+   }
+  ],
+  "sources": [
+   {
+    "title": "AI Risk Management Framework (NIST)",
+    "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+   },
+   {
+    "title": "Art. 22 GDPR: Automated individual decision-making, including profiling",
+    "url": "https://gdpr-info.eu/art-22-gdpr/"
+   }
+  ],
+  "source_note": "Drawn from NIST's AI Risk Management Framework and GDPR Article 22, rewritten as a neutral page on 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Product lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Any team",
+  "travels": "Practice travels"
+ },
+ "roles": {
+  "does": "pl",
+  "works_with": [
+   "sup",
+   "dev"
+  ]
+ },
+ "fit": {
+  "applies_if": {
+   "any": [
+    "ai_in_product"
+   ]
+  },
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "AI makes consequential decisions alone",
+   "Human review that rubber-stamps",
+   "Reviewers with no time or authority to overrule"
+  ],
+  "key_questions": [
+   "Which AI outputs need a person before they take effect?",
+   "How often do reviewers overrule the AI?"
+  ],
+  "signs": [
+   "Consequential outputs are reviewed by a person",
+   "Reviewers overrule when needed and it is logged"
+  ],
+  "measure": "Share of planted wrong suggestions that reviewers catch",
+  "depends_on": [
+   "C169"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "A list of the AI outputs that wait for a person: anything that changes someone's money, rights, access or official record."
+   },
+   {
+    "kind": "Setting",
+    "text": "Those outputs wait in a queue, and nothing changes until a person decides. The reviewer sees the facts the AI used beside its suggestion, and overruling is as quick as agreeing."
+   },
+   {
+    "kind": "People",
+    "text": "Named, trained reviewers with the time and authority to overrule, and a senior reviewer for hard cases."
+   },
+   {
+    "kind": "Record",
+    "text": "A log of what the AI suggested, which model version made it, what the reviewer chose and why, who they were and when."
+   },
+   {
+    "kind": "Routine",
+    "text": "Each month, a second person re-reviews a small sample and checks some outputs that skipped review. Known wrong suggestions are planted to see if reviewers catch them."
+   }
+  ],
+  "status": {
+   "have": "Every AI output that changes someone's money, rights, access or official record waits for a trained person who can overrule it. The decision and reason are logged, and someone checks every month that the reviews are real.",
+   "partial": "There is a list or some review, but some of those outputs take effect alone, reasons are not logged, reviewers lack time or authority, or nobody checks that they really look.",
+   "missing": "AI output changes people's money, rights, access or records with no person in between, and nobody has listed which outputs should wait."
+  },
+  "proof": [
+   {
+    "look_at": "Planted wrong suggestions",
+    "how": "Put made-up wrong suggestions in the review queue, set so that none can reach a customer or a record. Count how many the reviewers catch. Share the total, not each reviewer's score.",
+    "when": "Monthly"
+   },
+   {
+    "look_at": "The hold",
+    "how": "On a test copy, create one output of each kind on the list. Nothing is sent or saved until a reviewer decides.",
+    "when": "At setup, then every 3 months"
+   },
+   {
+    "look_at": "Twenty logged decisions",
+    "how": "Pick twenty with personal details hidden. Each shows the AI's suggestion, the final choice, a reason, a reviewer and a time.",
+    "when": "Every 3 months"
+   }
+  ],
+  "proof_example": "Reviewers caught nine of ten planted errors in March. All three kinds of output were held on the test copy, and 19 of 20 logged decisions had a reason."
+ },
+ "see_also": []
+}

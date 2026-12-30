@@ -1,0 +1,436 @@
+{
+ "id": "C072",
+ "number": "5.7",
+ "previous_numbers": [],
+ "area": "Cloud platform",
+ "name": "Secrets store and rotation",
+ "what": "One secrets store holds every password, key and certificate. Each has an owner and an expiry date, and is replaced on a schedule, after a leak and after someone leaves",
+ "needed_by": "Before first launch",
+ "owner_role": "Platform and operations lead",
+ "notes": "",
+ "risk": {
+  "level": "High",
+  "text": "Secrets live in config files or never change after staff leave, so former staff or attackers keep working access."
+ },
+ "card": {
+  "story": "As a developer, I want every secret in one vault with an owner and expiry so that nothing lives in code and a departing staff member's keys are rotated the same day.",
+  "description": "A secrets store holds passwords, keys and certificates, and apps fetch them at runtime. Each secret has an owner and expiry date, and is rotated on a schedule and when people leave.",
+  "common": [
+   "Secrets store (for example HashiCorp Vault, AWS Secrets Manager, Google Secret Manager or Azure Key Vault)",
+   "Workload identities, so apps reach the store without a password",
+   "Alerts before a secret expires",
+   "Secret scanning on the source host"
+  ],
+  "open_source": [
+   "OpenBao (MPL 2.0): secrets store you run yourself, a community fork of HashiCorp Vault",
+   "Gitleaks (MIT): scans code for secrets before commit and in CI. It now gets security patches only, as its author moves to a successor, Betterleaks"
+  ],
+  "decision": "The choice: where secrets live and how finely they are split. The usual default is the managed secrets store of the platform you already run on, kept separate per app and environment, with apps reading it through a workload identity so most need no stored password. Each secret has an owner and an expiry date. The tradeoff: more separate stores mean tighter access but more to track, and a store of your own that spans clouds is one more critical system to run."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "5.7",
+  "name": "Secrets store and rotation",
+  "what": {
+   "answer": "Every password, API key and certificate the team's apps need lives in one [[key-vault|secrets store]], where each [[secret|secret]] has a named owner and an expiry date, apps fetch it while running, and it is replaced on a schedule and whenever someone with access leaves.",
+   "category": "It is a practice carried out with a secrets store, such as HashiCorp Vault, AWS Secrets Manager, Google Secret Manager or Azure Key Vault, and with [[managed-identity|workload identities]], which let apps reach the store and many other cloud services without any secret at all. It sits beside every app and [[pipeline|pipeline]]. It pairs with secret scanning (4.6), which catches secrets that leak into code, and with offboarding (7.11).",
+   "analogy": "It is like a key cabinet at a building manager's office: every key is tagged with whose it is and when it must be cut again, and staff sign keys out instead of carrying copies home.",
+   "analogy_breaks": "A physical key can be copied without anyone knowing, but the store logs every time a secret is read, and the best setup removes the key entirely by using workload identities."
+  },
+  "context": {
+   "center": "Secrets store",
+   "boxes": [
+    {
+     "label": "Apps",
+     "relation": "fetch at runtime",
+     "side": "left"
+    },
+    {
+     "label": "Pipeline",
+     "relation": "reads deploy secrets",
+     "side": "left"
+    },
+    {
+     "label": "Secret owner",
+     "relation": "rotates on schedule",
+     "side": "left"
+    },
+    {
+     "label": "Expiry alerts",
+     "relation": "warn the owner",
+     "side": "right"
+    },
+    {
+     "label": "Outside services",
+     "relation": "issue the keys",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, secrets end up in code, config files, chat messages and personal notes, never expire, and stay valid long after the people who knew them have left.",
+   "paragraphs": [
+    "Every app talks to something that wants a credential: a database, a payment provider, a mapping API, a text message service. Left alone, those credentials scatter. One is in a config file, one is pasted in a chat thread, one lives in a developer's notes. Nobody knows which are still in use, and none of them ever change. When a contractor leaves, every key they ever saw is still valid.",
+    "A secrets store puts every [[secret|secret]] in one place with access control and a log. Apps fetch secrets at startup using a [[managed-identity|workload identity]], so the app itself needs no password to reach the store. Each secret gets an owner and an expiry date. The store or a monitoring job sends an alert before it expires, and the owner, or an automated job, replaces it. This replacement is called [[rotation|rotation]]."
+   ],
+   "gains": [
+    "No secrets in code or config files",
+    "Every read of a secret is logged",
+    "A leaked or departing person's secrets can be replaced in minutes",
+    "Expiry alerts stop surprise outages from forgotten keys"
+   ],
+   "costs": [
+    "Each secret needs an owner who acts on expiry alerts",
+    "Rotation can briefly break an app if the old key is removed too early",
+    "Some outside services offer no way to rotate keys automatically"
+   ],
+   "before": "A mapping API key from 2023 is in three repositories, and the contractor who created it left a year ago.",
+   "after": "The key lives only in the secrets store, has an owner and an expiry date, and was rotated the day the contractor left."
+  },
+  "who": {
+   "answer": "The platform lead runs the store, each secret has a named owner who rotates it, apps read from it, and auditors read its logs.",
+   "personas": [
+    {
+     "role": "Platform and operations lead",
+     "icon": "key",
+     "interaction": "runs the store, its access rules and alerts",
+     "cares": "That every secret has an owner and an expiry.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "reads secrets from the store in code, never pastes them",
+     "cares": "That adding a new secret is quick.",
+     "frequency": "Per new integration"
+    },
+    {
+     "role": "Data engineer",
+     "icon": "database",
+     "interaction": "owns and rotates the data pipeline's secrets when alerted",
+     "cares": "That rotation does not break the app.",
+     "frequency": "Every 90 days per secret"
+    },
+    {
+     "role": "Human resources",
+     "icon": "building",
+     "interaction": "triggers a rotation check when someone leaves",
+     "cares": "That departures close every door.",
+     "frequency": "Each departure"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Apps use a [[managed-identity|workload identity]] to read [[secret|secrets]] from the [[key-vault|secrets store]], an alert goes out before each secret expires, and the owner or an automated job creates a new version and updates the outside service.",
+   "zones": [
+    "App",
+    "Secrets store",
+    "Outside service"
+   ],
+   "steps": [
+    {
+     "zone": 1,
+     "icon": "lock",
+     "title": "Store the secret",
+     "detail": "maps-api-key, expires 90 days"
+    },
+    {
+     "zone": 1,
+     "icon": "person",
+     "title": "Tag the owner",
+     "detail": "Tag owner=data-lead",
+     "arrow": "then"
+    },
+    {
+     "zone": 0,
+     "icon": "key",
+     "title": "App reads it",
+     "detail": "Workload identity, no password",
+     "arrow": "at startup"
+    },
+    {
+     "zone": 1,
+     "icon": "alert",
+     "title": "Expiry warning",
+     "detail": "Near-expiry alert, 30 days out",
+     "arrow": "day 60"
+    },
+    {
+     "zone": 2,
+     "icon": "gear",
+     "title": "Make a new key",
+     "detail": "Generate key 2 at the provider",
+     "arrow": "owner acts",
+     "person": "Owner rotates"
+    },
+    {
+     "zone": 1,
+     "icon": "check",
+     "title": "New version",
+     "detail": "Store saves version 2",
+     "arrow": "saves"
+    },
+    {
+     "zone": 0,
+     "icon": "server",
+     "title": "App picks it up",
+     "detail": "Reload, then revoke key 1",
+     "arrow": "refresh"
+    }
+   ],
+   "walk": [
+    "The data team stores a mapping API key as a [[secret|secret]] in the [[key-vault|secrets store]] with a 90-day expiry date.",
+    "The secret is tagged with its owner, so there is always a person responsible for it.",
+    "The app reads the secret at startup using its [[managed-identity|workload identity]]. No password is needed to reach the store, and the read is logged.",
+    "Thirty days before expiry, the store or a small monitoring job raises a near-expiry alert, which notifies the owner or starts an automated job.",
+    "The owner signs in to the mapping provider and creates a second key, leaving the first one working.",
+    "The new key is saved in the store as version 2 of the same secret, so apps do not need a new name.",
+    "The app reloads and starts using version 2. Only then is the old key revoked at the provider, so nothing breaks in between."
+   ],
+   "edge_cases": [
+    "What if a secret leaks into a repository? Secret scanning (4.6) flags it, and the owner rotates it right away, because removing it from Git history alone is not enough.",
+    "What if someone deletes a secret by mistake? Most stores keep deleted secrets recoverable for a waiting period, such as 7 to 90 days with [[soft-delete|soft delete]] in Azure Key Vault, and can block anyone from erasing them early.",
+    "Can we avoid secrets altogether? Often yes. Many cloud services accept [[managed-identity|workload identities]] directly, which removes the secret and the need to rotate it."
+   ]
+  },
+  "when": {
+   "answer": "It fits every credential any of the team's apps or [[pipeline|pipelines]] use, from day one.",
+   "fit": [
+    "API keys for outside services such as maps, payments and text messages",
+    "Database passwords where a workload identity is not supported",
+    "Certificates for custom domains or signing",
+    "Any secret a departing person may have seen"
+   ],
+   "nofit": [
+    "Access between services in the same cloud that a [[managed-identity|workload identity]] can handle with no secret",
+    "Deploying from the CI service to the cloud, which uses federated tokens instead (5.6)",
+    "Staff passwords, which belong in the identity provider and a password manager"
+   ],
+   "alternative": "Where both sides are services in the same cloud, teams skip secrets entirely and grant the app's [[managed-identity|workload identity]] access directly."
+  },
+  "example": {
+   "answer": "When a contractor left Larkway, the store's access rules showed exactly which keys they could read, and all three were rotated the same afternoon without downtime.",
+   "story": [
+    "A contractor who helped build the maps and pickup point features for Larkway's scheduled rides finishes their contract on a Friday. Human resources sends the usual departure notice to the team.",
+    "The platform lead checks the store's access rules and its log, and finds the contractor could read three [[secret|secrets]]: the mapping API key, a flight status API key and the text message service key.",
+    "Each secret's owner creates a new key at the outside provider, saves it as a new version in the [[key-vault|secrets store]], waits for the apps to reload, and then revokes the old key. All three are done by 3pm with no outage.",
+    "A month later, the near-expiry alert fires for the flight status key. Its owner, Leo, rotates it in ten minutes, following the same steps.",
+    "Without the store, the keys would have been in config files and chat threads, nobody would have known which ones the contractor had seen, and they would have stayed valid indefinitely."
+   ],
+   "timeline": [
+    {
+     "when": "Fri 9am",
+     "what": "Contractor's last day notice"
+    },
+    {
+     "when": "Fri 10am",
+     "what": "Access rules show 3 secrets"
+    },
+    {
+     "when": "Fri 3pm",
+     "what": "All 3 rotated, no downtime"
+    },
+    {
+     "when": "Next month",
+     "what": "Expiry alert, routine rotation"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "key-vault",
+    "term": "Secrets store",
+    "def": "A service for storing secrets, encryption keys and certificates, with access control, logging and expiry. Examples are HashiCorp Vault, AWS Secrets Manager, Google Secret Manager and Azure Key Vault."
+   },
+   {
+    "slug": "secret",
+    "term": "Secret",
+    "def": "Any value that grants access and must be kept private, such as a password, API key or connection string."
+   },
+   {
+    "slug": "managed-identity",
+    "term": "Workload identity",
+    "def": "An identity the cloud gives an app automatically, so it can sign in to the secrets store or other cloud services without any stored password. AWS uses IAM roles, Google Cloud uses service accounts and Azure uses managed identities."
+   },
+   {
+    "slug": "rotation",
+    "term": "Rotation",
+    "def": "Replacing a secret with a new one and retiring the old one, on a schedule or after a possible leak."
+   },
+   {
+    "slug": "pipeline",
+    "term": "Pipeline",
+    "def": "An automated sequence of steps that runs when code changes, such as testing and deploying, run by a CI service such as GitHub Actions or GitLab CI/CD."
+   },
+   {
+    "slug": "soft-delete",
+    "term": "Soft delete",
+    "def": "A setting that keeps deleted items recoverable for a waiting period instead of erasing them at once."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Secrets Management Cheat Sheet (OWASP Cheat Sheet Series)",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
+   },
+   {
+    "title": "Rotate AWS Secrets Manager secrets (AWS documentation)",
+    "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html"
+   },
+   {
+    "title": "Azure Key Vault soft-delete overview (Microsoft Learn)",
+    "url": "https://learn.microsoft.com/azure/key-vault/general/soft-delete-overview"
+   }
+  ],
+  "source_note": "Drawn from the OWASP Secrets Management Cheat Sheet, AWS docs on secret rotation and Microsoft Learn on Key Vault soft delete, read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Platform and operations lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "plat",
+  "works_with": [
+   "sec",
+   "dev",
+   "de",
+   "hr"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Secrets in code or config files",
+   "Secrets never rotated",
+   "Everyone can read every secret"
+  ],
+  "key_questions": [
+   "Where do our secrets live, and who can read them?",
+   "When was each last rotated?",
+   "If a secret leaked today, how fast could we replace it without an outage?"
+  ],
+  "signs": [
+   "All secrets are in the secrets store",
+   "Rotation happens on schedule"
+  ],
+  "measure": "Secrets past their rotation date",
+  "depends_on": [
+   "C066"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Tool",
+    "text": "One managed secrets store, kept separate for each app and environment."
+   },
+   {
+    "kind": "Record",
+    "text": "A named owner and an expiry date on every password, key and certificate."
+   },
+   {
+    "kind": "Setting",
+    "text": "Apps fetch secrets while running, through their own identity. Each person and app can read only what they need, and reads are logged."
+   },
+   {
+    "kind": "Setting",
+    "text": "The owner is alerted before a secret expires, and a secret deleted by mistake can be recovered for a set time."
+   },
+   {
+    "kind": "Routine",
+    "text": "Secrets are replaced on a schedule, right after a leak, and when someone who could read them leaves (7.11). The new one works before the old one is turned off."
+   }
+  ],
+  "status": {
+   "have": "Every secret is in the store with an owner, an expiry date and limited readers. Secrets are replaced on schedule, after a leak and when someone who could read them leaves.",
+   "partial": "Some secrets are in a store, but others live elsewhere, have no owner or date, can be read by everyone, or are not replaced when they are due or when someone leaves.",
+   "missing": "Secrets sit in code, config files or chat, and nobody tracks who has seen them or when to replace them."
+  },
+  "proof": [
+   {
+    "look_at": "A practice replacement",
+    "how": "In staging, replace one test key from start to finish: new key in, app switched over, old key turned off. The app stays up. Time it.",
+    "when": "Every 3 months, a different secret each time"
+   },
+   {
+    "look_at": "Overdue secrets",
+    "how": "List secrets past their date or with no owner. Look at names and dates only, never values.",
+    "when": "Monthly"
+   },
+   {
+    "look_at": "After a departure",
+    "how": "For each person who left, compare the secrets they could read with the date each was replaced.",
+    "when": "Every 3 months"
+   }
+  ],
+  "proof_example": "The practice replacement took 15 minutes with no downtime. No secrets are overdue. One person left this quarter, and the three keys they could read were replaced the same day."
+ },
+ "see_also": [
+  {
+   "framework": "CNCF Platforms white paper and Platform Engineering Maturity Model",
+   "item": "Identity and secrets",
+   "url": "https://tag-app-delivery.cncf.io/whitepapers/platforms/",
+   "match": "covered"
+  },
+  {
+   "framework": "Microsoft Engineering Fundamentals Checklist",
+   "item": "Security",
+   "url": "https://microsoft.github.io/code-with-engineering-playbook/engineering-fundamentals-checklist/",
+   "match": "covered"
+  },
+  {
+   "framework": "OWASP SAMM v2",
+   "item": "Secure Deployment",
+   "url": "https://owaspsamm.org/model/",
+   "match": "covered"
+  }
+ ]
+}

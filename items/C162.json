@@ -1,0 +1,422 @@
+{
+ "id": "C162",
+ "number": "11.15",
+ "previous_numbers": [],
+ "area": "AI-native building",
+ "name": "Prototypes built with AI",
+ "what": "Anyone on the team can build a working prototype with AI, with a rule for when it must stop being a prototype and go through the full pipeline",
+ "needed_by": "First 90 days",
+ "owner_role": "Tech lead",
+ "notes": "Watch for AI-built shadow IT",
+ "risk": {
+  "level": "High",
+  "text": "A prototype built by product or data staff slips into public use without testing, security or accessibility checks."
+ },
+ "card": {
+  "story": "As a designer, I want to build prototypes with AI and know when one must go through the full pipeline so that quick experiments do not become shadow IT.",
+  "description": "Product, design and data staff can build working prototypes with AI. Each prototype has an owner and an end date, and a clear rule says when it must move into the team's reviewed, tested pipeline.",
+  "common": [
+   "Coding agents, for example Claude Code or GitHub Copilot",
+   "Design-to-prototype tools, for example Figma Make, v0 or Lovable",
+   "Prototype-to-production checklist"
+  ],
+  "open_source": [],
+  "decision": "Choose when a prototype must stop being a prototype. The usual default is that prototypes run only in a separate sandbox with made-up data, and a small, invited group tests them for a fixed time. Real personal data, wider use, a link to live systems or passing the end date means a move to the main pipeline. A team of three can keep the rule as a short list. The tradeoff: people who do not write code move fast, but someone must police the sandbox or prototypes turn into unowned live systems."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "11.15",
+  "name": "Prototypes built with AI",
+  "what": {
+   "answer": "Prototypes built with AI are working mockups and small tools that product, design and data staff make themselves, with a written rule for when one must move into the team's reviewed, tested [[pipeline|pipeline]].",
+   "category": "It is a team practice with two parts: a safe place to build, and a [[prototype-to-production|prototype-to-production]] rule. It sits next to the AI coding tool rules (3.3) and the [[sandbox|sandbox account]] where experiments live. Learning to use the tools belongs in the training plan (9.2).",
+   "analogy": "It is like a community workshop where anyone trained can use the tools to build a model, but anything that will carry weight in a real building goes through the engineer and the inspector.",
+   "analogy_breaks": "A model of a bridge cannot carry traffic by accident, but a prototype web page can be shared with customers in one click, so the rule needs a technical check as well as a written one."
+  },
+  "context": {
+   "center": "AI-built prototypes",
+   "boxes": [
+    {
+     "label": "Designer",
+     "relation": "prototypes screens",
+     "side": "left"
+    },
+    {
+     "label": "Data staff",
+     "relation": "build quick tools",
+     "side": "left"
+    },
+    {
+     "label": "Sandbox account",
+     "relation": "hosts experiments",
+     "side": "left"
+    },
+    {
+     "label": "Promotion checklist",
+     "relation": "gates real use",
+     "side": "right"
+    },
+    {
+     "label": "Delivery pipeline",
+     "relation": "takes it to production",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, either non-developers cannot use agents at all, or their prototypes quietly become live services with no testing, security or accessibility checks.",
+   "paragraphs": [
+    "Agents let a designer turn a sketch into a clickable app in an afternoon, and let a data engineer build a small tool that cleans a spreadsheet every week. That is a real gain for a small team. The risk is that a prototype that works gets shared, bookmarked and used, and becomes [[shadow-it|shadow IT]]: software nobody reviewed, tested or owns.",
+    "The practice makes both sides explicit. Each role gets the tools and a safe place to prototype. A short rule then says when a prototype must leave the [[sandbox|sandbox]]: when it touches real customer data, when anyone beyond a small invited test group will use it, or when it will run longer than a set time. At that point it goes to a developer and through the normal [[pipeline|pipeline]]."
+   ],
+   "gains": [
+    "Ideas are tested with something clickable in days, not weeks",
+    "Developers spend time on production work, not every mockup",
+    "Prototypes cannot slip into real use without review",
+    "People learn what AI can do without risk to customers"
+   ],
+   "costs": [
+    "People need time to learn the tools",
+    "Some prototypes are rebuilt properly, which can feel like double work",
+    "Someone must police the sandbox and its expiry dates"
+   ],
+   "before": "A booking prototype built by a designer is emailed to a business customer and quietly becomes the real system.",
+   "after": "The same prototype runs in the sandbox for two weeks of testing, then a developer rebuilds it through the pipeline."
+  },
+  "who": {
+   "answer": "Product, design and data staff build prototypes, developers take promoted ones to production, the tech lead owns the rule, and customers test what comes out.",
+   "personas": [
+    {
+     "role": "Designer and researcher",
+     "icon": "eye",
+     "interaction": "builds clickable prototypes with an agent",
+     "cares": "Testing ideas with real people quickly.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Data engineer",
+     "icon": "chart",
+     "interaction": "builds small data tools with an agent",
+     "cares": "Automating repeated chores without waiting for a developer.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Tech lead",
+     "icon": "shield",
+     "interaction": "owns the promotion rule and checks the sandbox",
+     "cares": "That nothing goes into real use without review.",
+     "frequency": "Every promotion"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "person",
+     "interaction": "tests a prototype",
+     "cares": "A tool that works and is still there next month.",
+     "frequency": "During a test"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Prototypes are built and run only in a sandbox, each has an owner and an expiry date, and a checklist decides when one must move into the production pipeline.",
+   "zones": [
+    "Laptop",
+    "Sandbox",
+    "Production path"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "robot",
+     "title": "Build with agent",
+     "detail": "Coding agent or design AI tool"
+    },
+    {
+     "zone": 1,
+     "icon": "cloud",
+     "title": "Run in sandbox",
+     "detail": "Sandbox account, fake data",
+     "arrow": "deploy"
+    },
+    {
+     "zone": 1,
+     "icon": "list",
+     "title": "Register it",
+     "detail": "Owner, purpose, expires in 30 days",
+     "arrow": "record"
+    },
+    {
+     "zone": 1,
+     "icon": "people",
+     "title": "Test with users",
+     "detail": "5 travel bookers try it a week",
+     "arrow": "share link"
+    },
+    {
+     "zone": 2,
+     "icon": "flag",
+     "title": "Check the rule",
+     "detail": "Real data? Public? Long-lived?",
+     "arrow": "it worked",
+     "person": "Tech lead decides"
+    },
+    {
+     "zone": 2,
+     "icon": "code",
+     "title": "Rebuild properly",
+     "detail": "Repo, tests, review, a11y check",
+     "arrow": "promote"
+    },
+    {
+     "zone": 1,
+     "icon": "clock",
+     "title": "Sandbox expires",
+     "detail": "Unpromoted apps deleted",
+     "arrow": "day 30"
+    }
+   ],
+   "walk": [
+    "A designer or data engineer builds a prototype with an agent tool, such as a coding agent like Claude Code or a design tool like Figma Make, which turns prompts into working prototypes.",
+    "It runs only in the [[sandbox|sandbox account]], using made-up or public data, never real customer records.",
+    "A one-line entry records who owns it, what it is for and when it expires.",
+    "A small, invited group of real users tries it, so the team learns whether the idea works. The prototype says it is a test and asks for made-up details, and anything typed in is deleted afterwards.",
+    "If it worked, the tech lead checks the rule: will it use real data, serve people outside the test group, or run past the expiry date? Any yes means promotion.",
+    "A developer rebuilds or hardens it in a proper repo, with tests, code review, security checks and an [[a11y|accessibility]] check, and ships it through the [[pipeline|pipeline]].",
+    "Anything not promoted is deleted when the expiry date arrives, so nothing lingers in the [[sandbox|sandbox]]."
+   ],
+   "edge_cases": [
+    "What if a prototype is urgently needed for a real customer demo next week? The tech lead can approve a short, supervised exception, written down with an end date.",
+    "What if the prototype code is good? The developer can keep it, but it still goes through review and tests like any other change."
+   ]
+  },
+  "when": {
+   "answer": "It fits any team where people outside the developer role have access to agent tools.",
+   "fit": [
+    "Testing a service idea with customers or staff before committing",
+    "Small internal tools for repeated data chores",
+    "Design concepts that need to be clicked, not just looked at",
+    "Workshops and hackathons"
+   ],
+   "nofit": [
+    "Anything that must handle real customer data from day one",
+    "Work already planned for the production pipeline"
+   ],
+   "alternative": "For work that will clearly be a real service, teams skip the prototype stage and start with a spec and a developer."
+  },
+  "example": {
+   "answer": "At Larkway, the designer's group booking prototype proved the idea in a week, then moved into the pipeline before customers relied on it.",
+   "story": [
+    "In September, group bookings join the plan. Until now, business customers who book rides for several staff at once, such as a team flying to a conference, have booked one ride at a time or sent a request form. Larkway's designer thinks a group booking page would help and builds a prototype with an agent in an afternoon.",
+    "It runs in the [[sandbox|sandbox account]] with made-up traveler names. Five travel bookers at customer companies try it for a week and want to keep it.",
+    "The tech lead checks the rule. The real version would store staff names, phone numbers and flight times, and customers would use it, so it must be promoted.",
+    "A developer moves the code into a repo, adds tests, fixes two [[a11y|accessibility]] problems the prototype had, and ships it through the [[pipeline|pipeline]]. The sandbox copy is deleted.",
+    "Without the rule, travel bookers would have kept using the sandbox link, and real phone numbers would have ended up in an untested app with no owner."
+   ],
+   "timeline": [
+    {
+     "when": "Day 1",
+     "what": "Prototype built in an afternoon"
+    },
+    {
+     "when": "Days 2 to 8",
+     "what": "Five bookers test with fake data"
+    },
+    {
+     "when": "Day 9",
+     "what": "Rule says promote: real data, customers"
+    },
+    {
+     "when": "Day 20",
+     "what": "Production version ships; sandbox gone"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "pipeline",
+    "term": "Pipeline",
+    "def": "The team's automated path from code to production: tests, security checks and review run on every change before it goes live."
+   },
+   {
+    "slug": "prototype-to-production",
+    "term": "Prototype-to-production rule",
+    "def": "A short checklist that decides when an experiment must stop being a prototype and be built and reviewed as a real service."
+   },
+   {
+    "slug": "sandbox",
+    "term": "Sandbox account",
+    "def": "A separate cloud account or project for experiments, with no access to production systems or real data, often wiped on a schedule."
+   },
+   {
+    "slug": "shadow-it",
+    "term": "Shadow IT",
+    "def": "Software or services in real use that the technical team never approved, reviewed or knows about."
+   },
+   {
+    "slug": "a11y",
+    "term": "Accessibility (a11y)",
+    "def": "Making software usable by people with disabilities, such as people using screen readers or a keyboard only. \"a11y\" is shorthand: a, 11 letters, y."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Figma Make",
+    "url": "https://www.figma.com/make/"
+   },
+   {
+    "title": "Introducing the DORA AI Capabilities Model (Google Cloud blog)",
+    "url": "https://cloud.google.com/blog/products/ai-machine-learning/introducing-doras-inaugural-ai-capabilities-model"
+   }
+  ],
+  "source_note": "Drawn from Figma's product page and DORA's AI Capabilities Model, read 25 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Renamed from \"AI skills per role\" to \"Prototypes built with AI\""
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Text now matches the name: the prototype and its rule, not skills per role"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Reviewed: independent review of this round's changes applied"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Tech lead",
+  "last_reviewed": "2026-12-25",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Any team",
+  "travels": "Practice travels"
+ },
+ "roles": {
+  "does": "tl",
+  "works_with": [
+   "dr",
+   "de",
+   "dev"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Waiting for a developer to build every rough idea",
+   "A prototype shared by link that quietly becomes the real system",
+   "Prototypes with real personal data, no owner or no end date"
+  ],
+  "key_questions": [
+   "Where may people build prototypes, and with what data?",
+   "What makes a prototype move into the main pipeline, and who decides?"
+  ],
+  "signs": [
+   "People outside development test ideas with something clickable in days",
+   "Every prototype has an owner and an end date, and expired ones are gone"
+  ],
+  "measure": "Prototypes running past their expiry date or in real use without review",
+  "depends_on": [
+   "C037",
+   "C057",
+   "C120"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Setting",
+    "text": "A separate sandbox account where product, design and data staff can build. It holds only made-up or public data and has no link to live systems."
+   },
+   {
+    "kind": "Record",
+    "text": "One line for each prototype: its owner, what it is for and its end date."
+   },
+   {
+    "kind": "Written rule",
+    "text": "Real personal data, wider use, a link to live systems or a need to run past the end date means moving to the main pipeline. The tech lead decides."
+   },
+   {
+    "kind": "Written rule",
+    "text": "Only a small, invited group tests a prototype. It says it is a test and asks for made-up details, and what people type is deleted afterward."
+   },
+   {
+    "kind": "Routine",
+    "text": "On the end date, a prototype is moved or deleted. Moving means tests, code review, and security and accessibility checks before real use."
+   }
+  ],
+  "status": {
+   "have": "People outside development build prototypes in a separate sandbox with made-up data, for a small, invited test group. Each has an owner and an end date. A written rule says when one must move to the main pipeline, and expired ones are gone.",
+   "partial": "There is a sandbox or a written rule but not both, or some prototypes run elsewhere, use real data, are open to anyone, have no owner or end date, or stay up after it.",
+   "missing": "There is no agreed place or rule. Ideas wait for a developer, or prototypes are shared by link with no limits."
+  },
+  "proof": [
+   {
+    "look_at": "What is running",
+    "how": "Compare everything running in the sandbox with the list of prototypes. Each has an owner and an end date that has not passed.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "A refused connection",
+    "how": "From the sandbox, try to connect to the test copy of a live system. It is refused.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "The last one moved",
+    "how": "Its tests, code review, security check and accessibility check are dated before real use began. If none has moved, check that the last expired one is gone.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "Five of six running prototypes were on the list and in date, and the sixth was deleted. The test connection was refused. The last one moved had all four checks done before customers used it.",
+  "small_team": "A team of three can keep the rule and the prototypes on one short list. The sandbox, the made-up data and the end dates stay."
+ },
+ "see_also": [
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "Rough Mockups",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "covered"
+  }
+ ]
+}

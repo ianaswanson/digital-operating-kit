@@ -1,0 +1,460 @@
+{
+ "id": "C089",
+ "number": "6.9",
+ "previous_numbers": [],
+ "area": "Operations and SRE",
+ "name": "Reliability targets (SLOs)",
+ "what": "An agreed availability and speed target per service",
+ "needed_by": "First 90 days",
+ "owner_role": "Product lead",
+ "notes": "",
+ "risk": {
+  "level": "Low",
+  "text": "Nobody agrees on what good enough looks like, so the team cannot balance new features against reliability work."
+ },
+ "card": {
+  "story": "As a product lead, I want an agreed availability and speed target per service so that we know when reliability work should outrank new features.",
+  "description": "A service level objective is a measurable target, such as 99.5 percent of requests succeeding within two seconds. The gap to 100 percent is an error budget that guides how much risk to take. Where customers pay, a published service level agreement with service credits may be built on these targets.",
+  "common": [
+   "Google SRE Workbook on SLOs and error budgets",
+   "Error budget policy agreed with the service owner"
+  ],
+  "open_source": [
+   "OpenSLO (Apache 2.0, SLO specification)",
+   "Sloth (Apache 2.0, SLO generator for Prometheus)",
+   "Pyrra (Apache 2.0, SLO dashboards)"
+  ],
+  "decision": "Choose how reliable each service aims to be. The usual default is one or two targets on the main user journey, for example 99.5 percent successful bookings over 30 days, agreed with the service owner, plus a written rule for what happens when the error budget runs out. The tradeoff: a stricter target means fewer failures but slower feature work and more on-call."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "6.9",
+  "name": "Reliability targets (SLOs)",
+  "what": {
+   "answer": "A reliability target, or [[slo|SLO]], is an agreed and measured goal for how well a service should work, such as 99.5 percent of requests succeeding within two seconds over 30 days.",
+   "category": "It is a practice from [[sre|site reliability engineering]], described in Google's SRE books. Each target has a measure, the [[sli|SLI]], and a goal. The gap below 100 percent is the [[error-budget|error budget]]. It sits between monitoring, which provides the measure, and alerting and planning, which act on it. Tools such as Sloth, Pyrra or the [[slo|SLO]] features of Datadog and Grafana help track it. These targets are measured at the server, across all requests. How fast the product feels on one person's phone is speed for users (13.14).",
+   "analogy": "It is like a bus agency's on-time goal: not that every bus is always on time, but that 95 percent are, measured each month and reported.",
+   "analogy_breaks": "A bus agency publishes its goal to riders, while most software targets are internal agreements, and promises to outsiders are a separate thing called an SLA."
+  },
+  "context": {
+   "center": "Reliability target",
+   "boxes": [
+    {
+     "label": "Monitoring",
+     "relation": "measures it",
+     "side": "left"
+    },
+    {
+     "label": "Service owner",
+     "relation": "agrees on the goal",
+     "side": "left"
+    },
+    {
+     "label": "Support hours",
+     "relation": "follow from it",
+     "side": "left"
+    },
+    {
+     "label": "Alerting",
+     "relation": "fires on burn",
+     "side": "right"
+    },
+    {
+     "label": "Backlog planning",
+     "relation": "uses error budget",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without a target, nobody can say whether a service is reliable enough, so the team either chases perfection it cannot afford or keeps shipping features while customers quietly suffer.",
+   "paragraphs": [
+    "\"The app should always work\" sounds right but is not a goal anyone can meet or measure. Every system fails sometimes. Without a number, every outage feels like a crisis and every quiet month feels like success, even if the app was slow the whole time.",
+    "A target turns reliability into a shared, measured decision. The business owner and the team agree on what good enough looks like. The [[error-budget|error budget]] then guides choices. Plenty of budget left means the team can take risks and ship. Budget nearly spent means reliability work moves to the top of the backlog, as agreed in an [[error-budget-policy|error budget policy]]."
+   ],
+   "gains": [
+    "A clear, agreed answer to \"is it reliable enough?\"",
+    "Alerts tied to what customers feel, not internal noise",
+    "An objective reason to pause features for reliability work",
+    "Support hours sized to the real need"
+   ],
+   "costs": [
+    "Picking the first target is guesswork and needs revising",
+    "Measuring it well takes monitoring work per service",
+    "A target nobody acts on is just another dashboard"
+   ],
+   "before": "After every outage, the business asks for \"100 percent uptime\" and the team cannot say no or yes.",
+   "after": "The business and team agree 99.5 percent, see it was 99.7 last month, and decide together what to do with the margin."
+  },
+  "who": {
+   "answer": "The product lead owns the targets with each service owner, the platform lead measures them, and developers plan work around the [[error-budget|error budget]].",
+   "personas": [
+    {
+     "role": "Product lead",
+     "icon": "flag",
+     "interaction": "agrees targets with service owners and enforces the policy",
+     "cares": "That reliability work gets time when the budget runs low.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "Platform and operations lead",
+     "icon": "chart",
+     "interaction": "builds the measures and the budget dashboard",
+     "cares": "That the number really reflects what customers experience.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "uses it to decide whether a risky change can ship",
+     "cares": "Knowing when to slow down and when it is safe to move fast.",
+     "frequency": "Every release"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "agrees on the goal for their service",
+     "cares": "A plain promise they can explain to customers and to leadership.",
+     "frequency": "Once a year"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Pick a measure of good events over all events, set a goal over a rolling window, track how much of the allowed failure is used, and agree in advance what happens when it runs out.",
+   "zones": [
+    "Agree",
+    "Measure",
+    "Act"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "person",
+     "title": "Pick user journey",
+     "detail": "Book a business airport ride"
+    },
+    {
+     "zone": 0,
+     "icon": "chart",
+     "title": "Define the SLI",
+     "detail": "Good bookings / all bookings",
+     "arrow": "measure"
+    },
+    {
+     "zone": 0,
+     "icon": "flag",
+     "title": "Set the goal",
+     "detail": "99.5% over 30 days",
+     "arrow": "agree",
+     "person": "Owner agrees"
+    },
+    {
+     "zone": 1,
+     "icon": "database",
+     "title": "Count events",
+     "detail": "No server error, done within 2s",
+     "arrow": "collect"
+    },
+    {
+     "zone": 1,
+     "icon": "clock",
+     "title": "Track the budget",
+     "detail": "0.5% allowed: about 3.6 hours",
+     "arrow": "compute"
+    },
+    {
+     "zone": 2,
+     "icon": "alert",
+     "title": "Alert on burn",
+     "detail": "Fast burn pages, slow tickets",
+     "arrow": "watch"
+    },
+    {
+     "zone": 2,
+     "icon": "list",
+     "title": "Apply the policy",
+     "detail": "Budget spent: reliability first",
+     "arrow": "if spent"
+    }
+   ],
+   "walk": [
+    "The team picks a journey customers care about, such as booking a business airport ride, rather than an internal component.",
+    "They define the [[sli|SLI]] as a ratio: good events divided by all events. A good event might be a booking request that succeeds and responds within two seconds.",
+    "With the service owner, they set the [[slo|SLO]]: the share of good events required over a rolling 30-day window. 100 percent is never the goal, because it leaves no room for change.",
+    "Monitoring counts good and total events continuously.",
+    "The [[error-budget|error budget]] is 100 percent minus the goal. At 99.5 percent over 30 days, the service can be fully down for about 3.6 hours before the budget is gone, or partly broken for longer.",
+    "Alerts fire on [[burn-rate|burn rate]]: using the budget fast pages someone, using it slowly opens a ticket.",
+    "An [[error-budget-policy|error budget policy]], agreed in advance by the product lead, developers and owner, says what happens when the budget is spent, such as pausing feature releases until reliability recovers."
+   ],
+   "edge_cases": [
+    "What if the outage was caused by an outside service such as a payment or maps provider? It still counts, because customers felt it. The fix might be a better fallback rather than better code.",
+    "What if the business wants 99.99 percent? That allows about four minutes of failure a month, which needs round-the-clock staff the team may not have. The target and the staffing must match.",
+    "What if a business customer wants a guarantee in the contract? That is a service level agreement (SLA), a promise that usually pays credits when broken. It is normally looser than the internal target, for example 99 percent against 99.5, so the team has a warning before it owes money."
+   ]
+  },
+  "when": {
+   "answer": "Set a first target in the first 90 days after launch, once there is enough data to know what normal looks like.",
+   "fit": [
+    "Customer-facing services with steady use",
+    "Services where the team must choose between features and reliability work",
+    "Any service considered for out-of-hours support",
+    "Data pipelines, with a target like \"loaded by 7am on 99 percent of days\""
+   ],
+   "nofit": [
+    "Prototypes and pilots with a handful of users",
+    "Services with too little traffic for percentages to mean anything"
+   ],
+   "alternative": "For low-traffic services, teams use an uptime check percentage and a simple written promise of support hours instead."
+  },
+  "example": {
+   "answer": "A nearly spent [[error-budget|error budget]] on business bookings gave the team an agreed reason to pause a new feature and fix the cause of repeated slowdowns.",
+   "story": [
+    "The head of Larkway for Business and the product lead agree on a target for scheduled business bookings: 99.5 percent of booking requests succeed within two seconds, over 30 days. The platform lead builds a dashboard showing the [[error-budget|error budget]] left.",
+    "In May, the service has three slow evenings when a data sync that refreshes driver availability runs late and overlaps with the hour when travel managers book next-day rides. No single event is an outage, but by 20 May the budget is 90 percent spent.",
+    "The developers had planned to ship recurring weekly bookings that week. The [[error-budget-policy|error budget policy]] says that when the budget is nearly spent, reliability work comes first. The product lead explains this to the head of Larkway for Business using the dashboard, and the feature waits until the cause is fixed and the fix has held.",
+    "The data engineer moves the sync to 3am and adds a check that stops it from running in peak hours. After a week of normal evenings, the product lead and the head of Larkway for Business agree to ship recurring bookings on 3 June. The budget refills over the next weeks as the slow May evenings drop out of the 30-day window.",
+    "Without a target, the slow evenings would have been shrugged off, and the new feature would have added load to a service already struggling."
+   ],
+   "timeline": [
+    {
+     "when": "February",
+     "what": "Target agreed: 99.5% within 2 seconds"
+    },
+    {
+     "when": "20 May",
+     "what": "Error budget 90 percent spent"
+    },
+    {
+     "when": "21 May",
+     "what": "Feature paused under the policy"
+    },
+    {
+     "when": "27 May",
+     "what": "Sync moved out of peak hours"
+    },
+    {
+     "when": "3 June",
+     "what": "Recurring bookings ship"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "sre",
+    "term": "Site reliability engineering (SRE)",
+    "def": "An approach to running services, started at Google, that treats operations as an engineering problem with measured targets."
+   },
+   {
+    "slug": "sli",
+    "term": "SLI",
+    "def": "Service level indicator: the measure behind a target, usually good events divided by all events.",
+    "example": "for example, successful bookings under two seconds divided by all booking attempts"
+   },
+   {
+    "slug": "slo",
+    "term": "SLO",
+    "def": "Service level objective: the goal for an SLI over a time window, such as 99.5 percent over 30 days."
+   },
+   {
+    "slug": "error-budget",
+    "term": "Error budget",
+    "def": "The amount of failure a target allows over its window: 100 percent minus the goal. At 99.5 percent over 30 days, that is 0.5 percent of requests."
+   },
+   {
+    "slug": "error-budget-policy",
+    "term": "Error budget policy",
+    "def": "A written agreement, made in advance, about what the team will do when the error budget is used up, such as pausing feature releases."
+   },
+   {
+    "slug": "burn-rate",
+    "term": "Burn rate",
+    "def": "How fast the error budget is being used compared with a steady pace that would use it exactly by the end of the window."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Implementing SLOs (Google SRE Workbook)",
+    "url": "https://sre.google/workbook/implementing-slos/"
+   },
+   {
+    "title": "Alerting on SLOs (Google SRE Workbook)",
+    "url": "https://sre.google/workbook/alerting-on-slos/"
+   },
+   {
+    "title": "OpenSLO specification (GitHub)",
+    "url": "https://github.com/OpenSLO/OpenSLO"
+   }
+  ],
+  "source_note": "Drawn from the Google SRE Workbook chapters on implementing and alerting on SLOs and the OpenSLO project, read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added published customer SLA (from EnterpriseReady)"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Drew the line between this and Speed for users (13.14)"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Product lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Any team",
+  "travels": "Practice travels"
+ },
+ "roles": {
+  "does": "pl",
+  "works_with": [
+   "plat",
+   "dso"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": [
+   "charges"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "Aiming for 100 percent",
+   "Targets set by guess and never checked",
+   "Targets with no effect on decisions"
+  ],
+  "key_questions": [
+   "What reliability do users actually need?",
+   "What do we do when we miss the target?"
+  ],
+  "signs": [
+   "Each service has a target based on user needs",
+   "Missing it changes priorities"
+  ],
+  "measure": "Error budget remaining this month",
+  "depends_on": [
+   "C082"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "One or two targets for each service, set on the main thing users do: the share of requests that must succeed, how fast, and over how many days."
+   },
+   {
+    "kind": "People",
+    "text": "A service owner who agreed to each target, and to the support hours it needs."
+   },
+   {
+    "kind": "Setting",
+    "text": "Monitoring counts good requests against all requests and shows how much of the allowed failure, the error budget, is left."
+   },
+   {
+    "kind": "Written rule",
+    "text": "What the team does when the error budget runs out, such as pausing new features until the service recovers."
+   }
+  ],
+  "status": {
+   "have": "Each service with steady use has a target agreed with its owner and tracked all the time, plus a written rule for when the error budget runs out. A low-traffic service has an uptime percentage and written support hours instead.",
+   "partial": "Some services have a target, or targets exist but nobody measures them, the owner has not agreed, or missing one changes nothing.",
+   "missing": "No service has a target, and good enough is a matter of opinion."
+  },
+  "proof": [
+   {
+    "look_at": "Budget left",
+    "how": "Open the dashboard and read the error budget left for each service. Compare it with the incidents you know about. A bad week should show.",
+    "when": "Monthly"
+   },
+   {
+    "look_at": "The last miss",
+    "how": "Find the last time a budget ran out. Something in the plan changed, as the rule says. If none has, walk through the rule with the owner using a made-up month.",
+    "when": "Every 12 months"
+   },
+   {
+    "look_at": "The target itself",
+    "how": "Ask the service owner whether users complained while the target was met. If they did, change the target.",
+    "when": "Every 12 months"
+   }
+  ],
+  "proof_example": "Two of three services have over half their budget left. The third ran out in May, and a feature waited two weeks while the cause was fixed. Owners reported no complaints in months when targets were met."
+ },
+ "see_also": [
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "Feedback & Optimization",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "covered"
+  },
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "NFR Requirements",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "covered"
+  },
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "Observability Setup",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "covered"
+  },
+  {
+   "framework": "EnterpriseReady",
+   "item": "SLA and Support",
+   "url": "https://www.enterpriseready.io/",
+   "match": "covered"
+  },
+  {
+   "framework": "GOV.UK Service Standard",
+   "item": "Operate a reliable service",
+   "url": "https://www.gov.uk/service-manual/service-standard",
+   "match": "covered"
+  },
+  {
+   "framework": "US Digital Services Playbook",
+   "item": "Use data to drive decisions",
+   "url": "https://playbook.usds.gov/",
+   "match": "covered"
+  }
+ ]
+}

@@ -1,0 +1,462 @@
+{
+ "id": "C137",
+ "number": "10.1",
+ "previous_numbers": [],
+ "area": "Government obligations",
+ "name": "Public records",
+ "what": "Code, tickets, chat, texts and agent logs can be public records, so each tool must let the organization search and export them by the legal deadline",
+ "needed_by": "Before first launch",
+ "owner_role": "Records and privacy",
+ "notes": "",
+ "risk": {
+  "level": "High",
+  "text": "A records request cannot be answered fully or on time because chat, tickets or agent logs cannot be searched or exported."
+ },
+ "card": {
+  "story": "As a product lead, I want every tool we use to support records search and export so that we can answer a public records request on time.",
+  "description": "Under public records laws, code, tickets, chat, texts and AI agent logs can all be public records. Each tool must let the organization find and export what is requested within the law's response deadlines.",
+  "common": [
+   "Code host audit log and repository export",
+   "Chat and email retention with export",
+   "Agent and AI tool log export",
+   "A records request checklist per tool",
+   "Contract clause requiring vendors to produce and preserve records"
+  ],
+  "open_source": [],
+  "decision": "The choice is which tools may hold public business. The usual default is to adopt only tools whose content, including chat and AI agent logs, the organization can search and export within its response deadlines. The tradeoff: some convenient tools are ruled out, and any tool without export becomes a records risk."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "10.1",
+  "name": "Public records",
+  "what": {
+   "answer": "Under a [[public-records-law|public records law]], almost anything a government team writes for work can be a public record that anyone may request. That includes code, tickets, chat, texts and AI agent logs, so every tool must let the organization find and export them by the response deadline.",
+   "category": "It is a legal obligation that applies to public bodies, carried out by records and legal staff with help from the team. Each place has its own version: US states have open records laws, US federal agencies follow the Freedom of Information Act, and the UK has Freedom of Information Acts, with a separate one for Scotland. It sits next to [[retention|records retention]], which says how long records are kept, and shapes the [[tool-register|tool register]] and the choice of every tool.",
+   "analogy": "It is like a glass-walled office: the public has a right to look in at most of the work, except for specific things the law lets you cover.",
+   "analogy_breaks": "A glass wall shows everything at once, while public records are released on request, after staff search, review and redact what the law exempts."
+  },
+  "context": {
+   "center": "Public records",
+   "boxes": [
+    {
+     "label": "Requester",
+     "relation": "asks for records",
+     "side": "left"
+    },
+    {
+     "label": "Records officer",
+     "relation": "runs the response",
+     "side": "left"
+    },
+    {
+     "label": "City attorney",
+     "relation": "decides exemptions",
+     "side": "left"
+    },
+    {
+     "label": "Team tools",
+     "relation": "hold the records",
+     "side": "right"
+    },
+    {
+     "label": "Team members",
+     "relation": "search and export",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without planning for it, a request arrives for messages or code in a tool nobody can search or export, and the organization misses a legal deadline or cannot produce records it must provide.",
+   "paragraphs": [
+    "Public records laws usually define a record broadly: any writing about the public's business that a public body prepares, owns, uses or keeps, in any form, including electronic ones. So an [[issue|issue]] about the permit fee calculator, a work chat about a payment bug, a text on a personal phone about an inspection, or an AI agent's log of the changes it made can all be records.",
+    "The laws also set deadlines, which vary by place. In the UK, for example, most public authorities have up to 20 working days to respond. Some US state laws set short acknowledgment and completion deadlines measured in business days. Meeting a deadline depends on tools that can search content and export it in a usable form. Choosing those tools is the team's part of the job."
+   ],
+   "gains": [
+    "Requests can be answered on time with complete results",
+    "Staff are not scrambling through personal phones and lost chats",
+    "The city can show the public what it did and why",
+    "Tool choices weigh records needs up front, not after a request"
+   ],
+   "costs": [
+    "Some convenient tools are ruled out because they cannot export",
+    "Staff must keep work on approved tools, not personal apps",
+    "Searching and reviewing records takes team time when requests come"
+   ],
+   "before": "A request asks for all messages about a fee change, and half the discussion was in a chat app that keeps nothing exportable.",
+   "after": "The discussion lived in the city's work chat and code host, and records staff searched and exported both in two days."
+  },
+  "who": {
+   "answer": "The records officer runs each request, the city attorney decides what is exempt, and the team makes sure its tools can be searched and helps find what was asked for.",
+   "personas": [
+    {
+     "role": "Records and privacy",
+     "icon": "doc",
+     "interaction": "receives requests and coordinates the response",
+     "cares": "Meeting the deadlines with a complete search.",
+     "frequency": "Every request"
+    },
+    {
+     "role": "Legal counsel",
+     "icon": "shield",
+     "interaction": "decides exemptions and redactions",
+     "cares": "Releasing what the law requires and protecting what it exempts.",
+     "frequency": "When exemptions may apply"
+    },
+    {
+     "role": "Product lead",
+     "icon": "list",
+     "interaction": "checks each new tool can search and export",
+     "cares": "Not adopting a tool that creates records it cannot produce.",
+     "frequency": "Each new tool"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "helps find and export from the code host and agent logs",
+     "cares": "Clear instructions on what to search and where.",
+     "frequency": "A few times a year"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "person",
+     "interaction": "a resident or reporter who requests records and receives them",
+     "cares": "A timely, complete answer.",
+     "frequency": "When they ask"
+    }
+   ]
+  },
+  "how": {
+   "answer": "A request goes to the records officer, who acknowledges it, asks the right people to search the right tools, has legal staff review the results, and releases them within the deadlines.",
+   "zones": [
+    "Records office",
+    "Team tools",
+    "Release"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "mail",
+     "title": "Request arrives",
+     "detail": "Written request to the city"
+    },
+    {
+     "zone": 0,
+     "icon": "check",
+     "title": "Acknowledge",
+     "detail": "Within the law's deadline",
+     "arrow": "log it",
+     "person": "Records officer"
+    },
+    {
+     "zone": 1,
+     "icon": "list",
+     "title": "Find the tools",
+     "detail": "Tool register: data held column",
+     "arrow": "scope"
+    },
+    {
+     "zone": 1,
+     "icon": "search",
+     "title": "Search",
+     "detail": "Email, chat, code host, agent logs",
+     "arrow": "collect"
+    },
+    {
+     "zone": 1,
+     "icon": "database",
+     "title": "Export",
+     "detail": "Files in a usable format",
+     "arrow": "gather"
+    },
+    {
+     "zone": 0,
+     "icon": "eye",
+     "title": "Review and redact",
+     "detail": "Exemptions the law allows",
+     "arrow": "review",
+     "person": "Legal decides"
+    },
+    {
+     "zone": 2,
+     "icon": "doc",
+     "title": "Release records",
+     "detail": "Or a written date, if allowed",
+     "arrow": "respond"
+    },
+    {
+     "zone": 2,
+     "icon": "clock",
+     "title": "Close and log",
+     "detail": "Record what was searched",
+     "arrow": "done"
+    }
+   ],
+   "walk": [
+    "A person sends a written request to the city. In most places anyone may ask, and they do not have to say why.",
+    "The records officer logs it and acknowledges it, within whatever time the local law sets. Many laws let the city charge fees for large requests, often after sending a cost estimate.",
+    "The records officer and the team use the [[tool-register|tool register]] to see which tools might hold matching records: chat, email, the code host, the work board, AI agent logs.",
+    "Staff search each tool. Email, chat and shared files are searched with an [[ediscovery|eDiscovery]] tool. Code host content is searched in the [[repository|repositories]] and its [[audit-log|audit log]].",
+    "Results are exported in a form the requester can use. Many laws ask for the requested electronic format if the body has it.",
+    "The city attorney's office reviews the results and decides what is [[exemption|exempt]], such as some personal information or security details. Exempt parts are redacted.",
+    "By the response deadline, the city releases the records or, where the law allows, tells the requester in writing when it will. Many laws allow limited extensions, which legal staff confirm.",
+    "The records officer closes the request and notes which tools were searched, so the next similar request is faster."
+   ],
+   "edge_cases": [
+    "What if the record is a text on a personal phone? Under many public records laws it is still a record if it is about city business. Many cities ask staff to forward such texts to work email, or capture them, and to avoid texting for work.",
+    "What if an AI agent tool keeps no logs? Then its work may be hard to produce. The team checks logging and export before adopting the tool, and asks records staff whether the logs are records.",
+    "What if a vendor holds the records? Records a vendor or contractor keeps for the city are usually still the city's records. Contracts often require the vendor to search, export and preserve them on request, within the response deadlines."
+   ]
+  },
+  "when": {
+   "answer": "It applies all the time to all of a public body's work; the team acts on it whenever it chooses a tool, sets up a service, or gets a request.",
+   "fit": [
+    "Choosing any tool that stores messages, files or logs",
+    "Setting up AI agents that act or record what they did",
+    "Deciding where the team discusses decisions",
+    "Responding to any records request"
+   ],
+   "nofit": [
+    "Purely personal content unrelated to city work, even on a work device",
+    "Exact legal judgments about exemptions, which legal staff make",
+    "How long records are kept, which [[retention|retention]] covers"
+   ],
+   "alternative": "For a public body this is not optional. For any tool that cannot search or export, the alternative is to not use it for public business."
+  },
+  "example": {
+   "answer": "Keeping work in searchable tools let the City of Alder Falls answer a request about a permit fee change on time, including code host and agent records.",
+   "story": [
+    "A local reporter asked the City of Alder Falls for all records about a change to building permit fees, including the code that changed the fee in the online permits service. Ruth, the city's records and privacy officer, acknowledged it within the deadline.",
+    "Using the [[tool-register|tool register]], Ruth and Maya, the product lead, listed where records might be: work chat, email, the [[repository|repository]] for the permits service, the work board, and logs from the AI coding agent that drafted the change.",
+    "Records staff searched chat and email with the [[ediscovery|eDiscovery]] tool. Dev, a developer, exported the relevant [[pull-request|pull requests]], [[issue|issues]] and the agent's session log. All were in approved tools because the team's norms keep work discussion out of personal apps.",
+    "The city attorney's office redacted a security setting from one log, which it found exempt. Ruth released the rest on time.",
+    "If the discussion had happened in a personal chat app, or the agent tool kept no logs, the city could have missed the deadline or been unable to produce the full record."
+   ],
+   "timeline": [
+    {
+     "when": "Day 0",
+     "what": "Written request arrives"
+    },
+    {
+     "when": "Day 3",
+     "what": "Acknowledged by records officer"
+    },
+    {
+     "when": "Day 6",
+     "what": "Chat, email, code host, logs searched"
+    },
+    {
+     "when": "Day 10",
+     "what": "Legal review and redaction"
+    },
+    {
+     "when": "Day 12",
+     "what": "Records released"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "public-records-law",
+    "term": "Public records law",
+    "def": "A law that gives the public a right to see records held by government bodies, except for parts the law exempts, and sets deadlines for answering requests. Examples include US state open records laws and the UK Freedom of Information Act."
+   },
+   {
+    "slug": "retention",
+    "term": "Records retention",
+    "def": "Keeping each type of record for the period an official schedule sets, then disposing of it properly."
+   },
+   {
+    "slug": "tool-register",
+    "term": "Tool register",
+    "def": "A list of every app and service the team uses, with owner, cost, renewal date and what data it holds."
+   },
+   {
+    "slug": "issue",
+    "term": "Issue",
+    "def": "A ticket on a code host or work board describing one piece of work, such as a bug or a small feature."
+   },
+   {
+    "slug": "ediscovery",
+    "term": "eDiscovery",
+    "def": "Tools for finding, holding and exporting electronic content for legal or records purposes, such as Microsoft Purview eDiscovery or Google Vault for email, chat and shared files."
+   },
+   {
+    "slug": "repository",
+    "term": "Repository",
+    "def": "A folder of files tracked by Git, usually hosted on a code host such as GitHub, GitLab or Bitbucket, that keeps every past version and who changed it."
+   },
+   {
+    "slug": "audit-log",
+    "term": "Audit log",
+    "def": "A system's record of who did what and when, such as who changed a setting or opened a repository. Many code hosts keep it for only a few months unless it is copied elsewhere."
+   },
+   {
+    "slug": "exemption",
+    "term": "Exemption",
+    "def": "A specific reason in law that allows or requires a public body to withhold part of a record, such as certain personal or security information."
+   },
+   {
+    "slug": "pull-request",
+    "term": "Pull request",
+    "def": "A request on a code host to merge a set of changes into the main version of the files, with its discussion and approvals."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Timescales: guide to managing an FOI request (UK Information Commissioner's Office)",
+    "url": "https://ico.org.uk/for-organisations/foi/guide-to-managing-an-foi-request/timescales"
+   },
+   {
+    "title": "Frequently asked questions (FOIA.gov)",
+    "url": "https://www.foia.gov/faq.html"
+   },
+   {
+    "title": "What are audit logs? (GitHub Docs)",
+    "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/concepts/security-and-compliance/audit-log-for-an-enterprise"
+   },
+   {
+    "title": "ORS 192.329, response to public records requests (Oregon, one state example)",
+    "url": "https://oregon.public.law/statutes/ors_192.329"
+   }
+  ],
+  "source_note": "Drawn from UK ICO guidance on FOI timescales, the US FOIA.gov FAQ and GitHub Docs, read 23 December 2026. Deadlines and exemptions differ by jurisdiction; each body's records and legal staff confirm how its own law applies."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Core text made neutral"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "IT executive",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Government",
+  "reach": "Any team",
+  "travels": "As code: reviewed text"
+ },
+ "roles": {
+  "does": "rec",
+  "works_with": [
+   "pl",
+   "legal",
+   "dev"
+  ]
+ },
+ "fit": {
+  "applies_if": {
+   "any": [
+    "public_sector"
+   ]
+  },
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Records spread across chat and personal drives",
+   "Searching for records only when a request arrives",
+   "Deleting, or letting tools auto-delete, records that are the subject of a pending request",
+   "Work discussed in disappearing-message or personal apps"
+  ],
+  "key_questions": [
+   "If a public records request arrived today, where would we search?",
+   "Who answers it?"
+  ],
+  "signs": [
+   "Records are kept where they can be found",
+   "Requests are answered within the legal time"
+  ],
+  "measure": "Share of requests answered within the legal deadline, and tools in use that cannot be searched and exported",
+  "depends_on": [
+   "C138",
+   "C129"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Record",
+    "text": "The tool register (9.11) shows which tools hold public business and how to search and export each one, including chat, code, tickets and AI agent logs."
+   },
+   {
+    "kind": "Written rule",
+    "text": "Public business stays in tools that can be searched and exported, not in personal or disappearing-message apps. Work texts on personal phones are forwarded or captured where the law here counts them as records."
+   },
+   {
+    "kind": "People",
+    "text": "A records officer who logs each request and runs the search, and legal staff who decide what is exempt."
+   },
+   {
+    "kind": "Written rule",
+    "text": "The deadlines, extensions and fees that apply here, confirmed by legal staff. Records matching an open request are kept from deletion (8.12)."
+   },
+   {
+    "kind": "Written rule",
+    "text": "Contracts that make vendors search, export and preserve the records they hold for you."
+   }
+  ],
+  "status": {
+   "have": "Every tool and vendor holding public business can be searched and exported within the deadline. A records officer runs requests, legal staff review them, and matching records are safe from deletion.",
+   "partial": "Requests are handled, but some work sits in apps, tools or vendor systems nobody can search or export, deadlines are missed, or matching records could still be deleted.",
+   "missing": "Nobody is named to answer requests, and nobody knows which tools hold records or how to export them."
+  },
+  "proof": [
+   {
+    "look_at": "A practice request",
+    "how": "Records staff pick an old, finished topic with nothing personal in it, and note one item each tool should return. They search, export and pass the results to legal staff. Nothing is released. Compare the time with the deadline.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "The request log",
+    "how": "Count the requests closed and how many met the deadline. If none came in, use the practice request.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "Tools in use",
+    "how": "Compare the register with the tools staff sign in to for work. Each has a tested export, or is not used for public business.",
+    "when": "Every 3 months"
+   }
+  ],
+  "proof_example": "The practice request found the expected item in six of seven tools in two days, and the agent log export is being fixed. All fourteen real requests met the deadline."
+ },
+ "see_also": []
+}

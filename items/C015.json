@@ -1,0 +1,439 @@
+{
+ "id": "C015",
+ "number": "2.1",
+ "previous_numbers": [],
+ "area": "Design and research",
+ "name": "Research operations",
+ "what": "How we recruit, get consent from and pay research participants, including disabled people, and keep notes with personal data locked away",
+ "needed_by": "Before first launch",
+ "owner_role": "Designer and researcher",
+ "notes": "One example of a law that covers only some groups: the US Paperwork Reduction Act applies to federal agencies",
+ "risk": {
+  "level": "High",
+  "text": "Participant personal data ends up in open notes or drives, and consent or payment is handled inconsistently, risking a privacy breach."
+ },
+ "card": {
+  "story": "As a designer, I want research operations in place so that I can recruit and pay participants, including disabled people, without reinventing consent and data handling each time.",
+  "description": "The shared machinery behind research: recruiting panels, consent forms, incentive payments, scheduling and secure storage for notes with personal data. It lets researchers spend time on research instead of logistics.",
+  "common": [
+   "ResearchOps Community framework",
+   "User Interviews or Respondent for recruiting",
+   "Tremendous or gift cards for incentives",
+   "Restricted shared folder with a deletion date (SharePoint, OneDrive or Google Drive)"
+  ],
+  "open_source": [
+   "LimeSurvey (GPL 2.0) screeners and consent surveys"
+  ],
+  "decision": "Choose whether to run research logistics on tools you already have or pay a recruiting service. The usual default is your own setup: consent forms and screeners in your form tool, recordings in a restricted folder with a deletion date, incentives paid by a route finance has approved, and a standing panel that includes disabled people. A paid service fits when you need hard-to-find participants. The tradeoff: your own tools keep data in-house, but recruiting services find people faster."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "2.1",
+  "name": "Research operations",
+  "what": {
+   "answer": "Research operations is the shared setup behind user research: how the team recruits participants, gets consent, pays them, schedules sessions and stores notes with personal data safely, so each study does not start from scratch.",
+   "category": "It is an operational practice, often shortened to [[researchops|ResearchOps]]. It sits behind [[discovery|discovery]] and usability testing, which are the research itself, and next to the team's records and privacy rules.",
+   "analogy": "It is like a hospital's clinical trial office: doctors design the study, and the office handles consent forms, participant payments and secure records.",
+   "analogy_breaks": "A trial office follows strict legal research rules, while product research usually has lighter formal rules and relies more on the organization's own privacy and records policies."
+  },
+  "context": {
+   "center": "Research operations",
+   "boxes": [
+    {
+     "label": "Participant panel",
+     "relation": "supplies people",
+     "side": "left"
+    },
+    {
+     "label": "Consent form",
+     "relation": "records permission",
+     "side": "left"
+    },
+    {
+     "label": "Incentive vendor",
+     "relation": "pays participants",
+     "side": "left"
+    },
+    {
+     "label": "Researchers",
+     "relation": "run sessions",
+     "side": "right"
+    },
+    {
+     "label": "Secure storage",
+     "relation": "holds the notes",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without research operations, every study stalls on logistics, researchers talk only to whoever is easy to reach, and recordings with customers' faces and voices end up on personal laptops.",
+   "paragraphs": [
+    "A researcher who wants to talk to eight customers faces a list of chores before the first interview: find people, check they fit, explain the study, get signed consent, book times, arrange an interpreter or captioner, pay them, and store the recordings somewhere safe. If each step is improvised, a two-week study takes six, and corners get cut.",
+    "The corners matter. Researchers drift toward colleagues and friends because they are easy to reach, and the people least served, such as disabled users, people who do not speak the main language or people with old phones, are left out. Notes and videos with personal details fall under privacy law such as [[gdpr|GDPR]] or a US state privacy law, and often under retention rules. Shared setup solves this once."
+   ],
+   "gains": [
+    "Studies start in days, not weeks",
+    "Participants include people who are usually missed",
+    "Consent, payment and storage are handled the same way every time",
+    "Past findings can be found and reused"
+   ],
+   "costs": [
+    "[[incentive|Incentive]] payments need a budget and finance approval",
+    "Someone must own the panel, templates and storage rules"
+   ],
+   "before": "A researcher records interviews on her phone and pays participants with gift cards bought on her own card.",
+   "after": "She books from the panel, uses the standard consent form, sends payment through the approved vendor and uploads recordings to the locked folder."
+  },
+  "who": {
+   "answer": "The design lead owns the setup, researchers use it, finance and records staff set the rules it follows, and customers take part.",
+   "personas": [
+    {
+     "role": "Designer and researcher",
+     "icon": "search",
+     "interaction": "as design lead, builds and maintains the templates, panel and storage",
+     "cares": "That any researcher can start a study in a week.",
+     "frequency": "Ongoing"
+    },
+    {
+     "role": "Product lead",
+     "icon": "people",
+     "interaction": "sometimes runs sessions and uses the findings",
+     "cares": "Reaching the right people without weeks of admin.",
+     "frequency": "Every study"
+    },
+    {
+     "role": "Records and privacy",
+     "icon": "doc",
+     "interaction": "sets how long recordings and notes are kept",
+     "cares": "That recordings are kept and destroyed on schedule.",
+     "frequency": "Once, then yearly"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "person",
+     "interaction": "take part in sessions and get paid",
+     "cares": "Clear information, accessible sessions and prompt payment.",
+     "frequency": "Occasionally"
+    }
+   ]
+  },
+  "how": {
+   "answer": "A researcher writes a short study plan, recruits from a [[participant-panel|participant panel]] using a [[screener|screener]], gets signed consent, runs accessible sessions, pays an [[incentive|incentive]] through an approved route and stores data in a restricted folder with a deletion date.",
+   "zones": [
+    "Plan",
+    "Sessions",
+    "After"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Write study plan",
+     "detail": "Goal, who, how many, dates"
+    },
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "Recruit",
+     "detail": "Screener sent to panel",
+     "arrow": "plan ready"
+    },
+    {
+     "zone": 0,
+     "icon": "check",
+     "title": "Get consent",
+     "detail": "Plain-language form, signed",
+     "arrow": "selected"
+    },
+    {
+     "zone": 1,
+     "icon": "people",
+     "title": "Run sessions",
+     "detail": "Interpreter or captions booked",
+     "arrow": "scheduled"
+    },
+    {
+     "zone": 1,
+     "icon": "money",
+     "title": "Pay incentive",
+     "detail": "50 dollars, sent within 3 days",
+     "arrow": "after each"
+    },
+    {
+     "zone": 2,
+     "icon": "lock",
+     "title": "Store securely",
+     "detail": "Restricted folder, no laptops",
+     "arrow": "upload"
+    },
+    {
+     "zone": 2,
+     "icon": "search",
+     "title": "Log the findings",
+     "detail": "Summary in research library",
+     "arrow": "synthesize"
+    },
+    {
+     "zone": 2,
+     "icon": "clock",
+     "title": "Delete on schedule",
+     "detail": "Recordings removed per schedule",
+     "arrow": "when due",
+     "person": "Records staff check"
+    }
+   ],
+   "walk": [
+    "The researcher writes a one-page plan: the question, the kinds of people needed, how many, and the dates.",
+    "They send a short [[screener|screener]] to the [[participant-panel|participant panel]] or to partner community groups, and pick a mix that includes people who are often missed.",
+    "Each participant gets a plain-language consent form that says what is recorded, who sees it, when it is deleted and that they can stop at any time. They sign it, or, if they cannot read or sign it, the researcher reads it aloud and records a spoken yes.",
+    "Sessions are run in a way each person can take part: an interpreter, captions, a screen reader-friendly prototype, or an in-person visit.",
+    "Each participant receives an [[incentive|incentive]] through the approved payment route soon after the session, even if they stop early. Finance checks whether the payment counts as income, because it can affect tax or benefits.",
+    "Recordings and notes go straight to a restricted shared folder. Nothing stays on personal devices.",
+    "The researcher writes a short summary in the team's research library, without personal details, so others can reuse it.",
+    "Raw recordings are deleted when the [[retention-schedule|retention schedule]] allows, and whoever handles records can check that this happens."
+   ],
+   "edge_cases": [
+    "Does a study need [[ethics-board|ethics board]] approval? Product research usually does not. Formal academic or medical research often does, and the rules differ by country, so the design lead checks with legal counsel when unsure. Health data does not by itself mean ethics approval, but it does bring stricter privacy rules.",
+    "What if a participant withdraws consent? Their recording and notes are deleted, and the deletion is logged.",
+    "What if a study involves children, people at risk or very sensitive topics? The design lead and legal review the plan before recruiting. A child and a parent or guardian both agree to take part, and the researcher plans what to do if someone is upset or reveals a risk of harm."
+   ]
+  },
+  "when": {
+   "answer": "It is needed before the team's first study with customers or the public, and grows as the team does more research.",
+   "fit": [
+    "Any research with customers or members of the public",
+    "Studies that include disabled people or people who speak other languages",
+    "Teams running more than a few studies a year",
+    "Research that produces recordings or personal notes"
+   ],
+   "nofit": [
+    "Informal chats with a few colleagues about an internal tool",
+    "Analysis of anonymous usage data, which needs no participants",
+    "Formal academic research, which may need approval from an [[ethics-board|ethics board]]"
+   ],
+   "alternative": "For quick checks with staff, teams use a lightweight consent note and skip [[incentive|incentives]] and [[participant-panel|panels]]."
+  },
+  "example": {
+   "answer": "At Larkway, shared research setup let the team run a fast, inclusive study of scheduled booking, including riders who would normally be left out.",
+   "story": [
+    "The team needs to test the new scheduled booking screens with office managers and the staff riders they book for, in three weeks. The designer and researcher wants ten participants, including people who use screen readers and people who speak Spanish or Vietnamese at home.",
+    "Using the team's [[participant-panel|participant panel]] and staff networks at two client companies, the researcher sends a [[screener|screener]] and picks ten people in four days. Each signs the standard consent form, translated where needed. The researcher books an interpreter for three sessions and asks two participants to use their own screen readers.",
+    "After each session, participants receive their [[incentive|incentive]] within three days through the approved vendor. Recordings go to the restricted folder.",
+    "The study finds that the airport list does not work with a screen reader and that the confirmation text is confusing in translation. Both are fixed before launch. The summary goes into the research library.",
+    "Without the setup, recruiting alone would have taken the full three weeks, and the study would likely have used English-speaking Larkway staff who would not have found either problem."
+   ],
+   "timeline": [
+    {
+     "when": "Day 1",
+     "what": "Study plan written"
+    },
+    {
+     "when": "Day 5",
+     "what": "Ten participants selected"
+    },
+    {
+     "when": "Days 8-12",
+     "what": "Sessions with interpreters"
+    },
+    {
+     "when": "Day 15",
+     "what": "Two barriers found"
+    },
+    {
+     "when": "Day 21",
+     "what": "Fixes in before launch"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "researchops",
+    "term": "ResearchOps",
+    "def": "Short for research operations. The ResearchOps Community describes it as the people, processes and tools that let researchers do research well, grouped into eight areas including recruitment, governance and data management."
+   },
+   {
+    "slug": "discovery",
+    "term": "Discovery",
+    "def": "A short research phase before building, to learn who has the problem and what they need."
+   },
+   {
+    "slug": "participant-panel",
+    "term": "Participant panel",
+    "def": "A list of people who have agreed to be contacted for future research, with basic details to help pick the right mix."
+   },
+   {
+    "slug": "screener",
+    "term": "Screener",
+    "def": "A short questionnaire that checks whether someone fits a study before they are invited."
+   },
+   {
+    "slug": "incentive",
+    "term": "Incentive",
+    "def": "A payment or gift card given to thank a participant for their time.",
+    "example": "for example, 50 dollars for an hour-long interview"
+   },
+   {
+    "slug": "retention-schedule",
+    "term": "Retention schedule",
+    "def": "An approved list saying how long each type of record must be kept before it may be destroyed."
+   },
+   {
+    "slug": "gdpr",
+    "term": "GDPR",
+    "def": "The General Data Protection Regulation, the European Union's main law on how organizations may collect, use and store personal data."
+   },
+   {
+    "slug": "ethics-board",
+    "term": "Ethics board",
+    "def": "A group that checks whether a study treats the people in it fairly and safely before it starts. Universities and hospitals usually have one."
+   }
+  ],
+  "sources": [
+   {
+    "title": "About ResearchOps (ResearchOps Community)",
+    "url": "https://researchops.community/about/"
+   },
+   {
+    "title": "How the discovery phase works (GOV.UK Service Manual)",
+    "url": "https://www.gov.uk/service-manual/agile-delivery/how-the-discovery-phase-works"
+   },
+   {
+    "title": "Art. 5 GDPR, Principles relating to processing of personal data",
+    "url": "https://gdpr-info.eu/art-5-gdpr/"
+   }
+  ],
+  "source_note": "Drawn from the ResearchOps Community and the GOV.UK Service Manual, read 21 December 2026, and Article 5 of the GDPR, read 23 December 2026; reset in a neutral example setting on 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Designer and researcher",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Any team",
+  "travels": "Practice travels"
+ },
+ "roles": {
+  "does": "dr",
+  "works_with": [
+   "legal",
+   "rec",
+   "fin"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": [
+   "outside_users",
+   "many_teams"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "Recruiting the same few friendly users every time",
+   "No consent or data rules for research",
+   "Researchers spend more time on admin than research"
+  ],
+  "key_questions": [
+   "How do we find participants who reflect our real users?",
+   "Where do consent forms and recordings live, and for how long?"
+  ],
+  "signs": [
+   "Recruiting a round takes days, not weeks",
+   "Consent and storage follow one routine"
+  ],
+  "measure": "Days to recruit a round of participants",
+  "depends_on": [
+   "C110"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Routine",
+    "text": "One way to recruit: a short study plan, a screener, and a standing panel or a recruiting service. Each round includes disabled people and others who are often missed."
+   },
+   {
+    "kind": "Written rule",
+    "text": "A plain-language consent form. It says what is recorded, who sees it, when it is deleted and that people can stop at any time. A recorded spoken yes also counts."
+   },
+   {
+    "kind": "Setting",
+    "text": "Recordings and notes go to a restricted folder with a deletion date. Nothing stays on personal devices."
+   },
+   {
+    "kind": "Routine",
+    "text": "Participants are paid soon after the session, even if they stop early, by a route finance has approved. Finance also checks whether the payment affects tax or benefits."
+   },
+   {
+    "kind": "Written rule",
+    "text": "What happens when someone withdraws, and which studies legal reviews before recruiting, such as those with children, people at risk or very sensitive topics."
+   }
+  ],
+  "status": {
+   "have": "Every study with customers or the public follows one routine. It includes disabled people, gets consent first, pays by the approved route, and keeps recordings restricted until a deletion date. Withdrawals are honored, and legal reviews sensitive studies first.",
+   "partial": "Only some studies follow the routine, or a part of it is missing, such as consent, approved payment, disabled participants, restricted storage, deletion, withdrawal or legal review.",
+   "missing": "No routine is agreed. Each researcher handles recruiting, consent, payment and storage in their own way."
+  },
+  "proof": [
+   {
+    "look_at": "Who can get in",
+    "how": "Try the recordings folder from an ordinary staff account. It is refused. Then read the list of people with access, and check that each still needs it. Do not open any recordings.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "The latest study",
+    "how": "Count the participants, the consents and the payments. The three numbers match. Use counts only, with no names.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "Deletions",
+    "how": "For three past studies, compare the deletion date with what is still in the folder. Look at file names and dates only.",
+    "when": "Every 3 months"
+   }
+  ],
+  "proof_example": "An ordinary account was refused, and we removed two people who had changed jobs. The latest study had ten participants, ten consents and ten payments. All three past studies were deleted on time."
+ },
+ "see_also": []
+}

@@ -1,0 +1,446 @@
+{
+ "id": "C082",
+ "number": "6.2",
+ "previous_numbers": [],
+ "area": "Operations and SRE",
+ "name": "Monitoring",
+ "what": "Errors, speed, traffic and load for each service, measured from the inside and shown on one team dashboard",
+ "needed_by": "Before first launch",
+ "owner_role": "Platform and operations lead",
+ "notes": "The check from outside is 6.4",
+ "risk": {
+  "level": "Medium",
+  "text": "Slowdowns and rising errors go unseen until users complain, so problems grow before anyone acts."
+ },
+ "card": {
+  "story": "As a developer, I want a dashboard of errors, speed and traffic for each service so that we spot trouble before users start emailing.",
+  "description": "Monitoring tracks how each service is behaving from the inside: how many requests fail, how long they take, how many arrive and how close it is to full. The numbers go on one dashboard and feed the alerts (6.3). A test from outside, the way a user would reach the service, is a separate item (6.4).",
+  "common": [
+   "The hosting platform's own monitoring, for example Amazon CloudWatch, Azure Monitor or Google Cloud Monitoring",
+   "Datadog or New Relic",
+   "A weekly look at the trends"
+  ],
+  "open_source": [
+   "Grafana (AGPL 3.0, dashboards)",
+   "Prometheus (Apache 2.0, metrics)"
+  ],
+  "decision": "Choose what to watch and how many tools to watch it with. The usual default is four signals per service (traffic, errors, response time and how close it is to full) on one team dashboard, using the hosting platform's built-in monitoring. Add a separate tool only when a real gap appears. The tradeoff: built-in monitoring is quick to start and has no extra login, while a dedicated tool shows more across platforms but adds a bill and upkeep."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "6.2",
+  "name": "Monitoring",
+  "what": {
+   "answer": "Monitoring means measuring how each service is behaving, mainly its errors, speed and traffic, and showing those numbers on a shared dashboard.",
+   "category": "It is a practice backed by tools. The numbers usually come from the hosting platform's built-in monitoring or a [[metric|metrics]] tool such as [[prometheus|Prometheus]], Datadog or New Relic, and are shown in dashboards such as [[grafana|Grafana]]. It sits between logging, which supplies raw records, and alerting (6.3), which tells a person when a number goes bad. It sees the service from the inside; uptime checks (6.4) test it from outside.",
+   "analogy": "It is like the instrument panel in a car: speed, fuel and engine temperature at a glance.",
+   "analogy_breaks": "A car has one driver watching one panel, while a service's dashboard is mostly read after an alert fires or during a weekly review, not watched all day."
+  },
+  "context": {
+   "center": "Monitoring",
+   "boxes": [
+    {
+     "label": "Each service",
+     "relation": "reports metrics",
+     "side": "left"
+    },
+    {
+     "label": "Logging",
+     "relation": "supplies records",
+     "side": "left"
+    },
+    {
+     "label": "Team dashboard",
+     "relation": "shows health",
+     "side": "right"
+    },
+    {
+     "label": "Alerting",
+     "relation": "acts on thresholds",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without monitoring, the team learns a service is broken or slow from customers' complaints, often hours after it started.",
+   "paragraphs": [
+    "Logs tell you what happened to one request. They do not tell you, at a glance, that one in ten requests has been failing since lunch. Monitoring adds up the records into a few numbers per service and plots them over time, so a change in the pattern is obvious.",
+    "Google's SRE book names four [[golden-signals|golden signals]] worth watching for any service: how long requests take, how many arrive, how many fail, and how close the service is to full. These come from inside the service, so they go quiet when nobody can reach it at all. That is why every public service also needs an uptime check from outside (6.4)."
+   ],
+   "gains": [
+    "Problems are visible before customers report them",
+    "A before and after view for every deploy",
+    "Shared numbers for talking about reliability with business owners",
+    "The raw material for alerts and [[slo|reliability targets]]"
+   ],
+   "costs": [
+    "Dashboards nobody looks at give false comfort",
+    "Collecting detailed data has a monthly cost that grows with traffic",
+    "Each new service needs its dashboard set up"
+   ],
+   "before": "Support forwards a third complaint before anyone notices the price quote screen has been slow all day.",
+   "after": "The chart for price quotes shows a jump in response time ten minutes after a deploy, and the developer rolls it back."
+  },
+  "who": {
+   "answer": "The platform lead sets it up, developers read it during and after changes, and the product lead reviews the trends each week.",
+   "personas": [
+    {
+     "role": "Platform and operations lead",
+     "icon": "gear",
+     "interaction": "builds the dashboards",
+     "cares": "That every service is covered from its first day.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "uses it to check a deploy and to dig into an alert",
+     "cares": "Seeing quickly whether a change made things worse.",
+     "frequency": "Every release"
+    },
+    {
+     "role": "Product lead",
+     "icon": "chart",
+     "interaction": "reviews the trends in a weekly meeting",
+     "cares": "Whether the service is meeting its target and getting better.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "never sees it but feels it when it fails",
+     "cares": "That business customers can book rides on launch day.",
+     "frequency": "Only when something breaks"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The service reports counts and timings to a [[metric|metrics]] store, and a dashboard charts them so people and alert rules can see trouble.",
+   "zones": [
+    "Service",
+    "Metrics store",
+    "Dashboard"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "code",
+     "title": "Instrument the app",
+     "detail": "OpenTelemetry SDK added"
+    },
+    {
+     "zone": 0,
+     "icon": "chart",
+     "title": "Emit metrics",
+     "detail": "Requests, failures, duration",
+     "arrow": "every request"
+    },
+    {
+     "zone": 1,
+     "icon": "database",
+     "title": "Collect metrics",
+     "detail": "Stored as time series",
+     "arrow": "sends"
+    },
+    {
+     "zone": 2,
+     "icon": "eye",
+     "title": "Chart the signals",
+     "detail": "Errors, latency, traffic, load",
+     "arrow": "query"
+    },
+    {
+     "zone": 2,
+     "icon": "alert",
+     "title": "Feed the alerts",
+     "detail": "Rules watch the same numbers",
+     "arrow": "at all times"
+    },
+    {
+     "zone": 2,
+     "icon": "people",
+     "title": "Review weekly",
+     "detail": "Trends against the target",
+     "arrow": "each week",
+     "person": "Product lead reviews"
+    }
+   ],
+   "walk": [
+    "A developer adds the [[opentelemetry|OpenTelemetry]] library, or the hosting platform's own agent, to the app.",
+    "From then on the app reports every request, whether it failed, and how long it took. These summaries are called [[metric|metrics]].",
+    "A [[metric|metrics]] store such as [[prometheus|Prometheus]] or the platform's monitoring service keeps the [[metric|metrics]] over time, next to the logs, so a spike on a chart can be traced to the records behind it.",
+    "A dashboard such as [[grafana|Grafana]] shows the four [[golden-signals|golden signals]] for each service on one screen. For speed, it charts the slowest requests as well as the average, which can hide them. Uptime check results (6.4) can sit beside them.",
+    "Alert rules (6.3) watch the same numbers all the time, so nobody has to stare at the screen.",
+    "The team looks at the trends each week and compares them with the service's [[slo|reliability target]]."
+   ],
+   "edge_cases": [
+    "What if the dashboard looks green but customers say it is broken? The numbers probably cover the whole service, and one feature is failing inside them. Chart the key action on its own, such as bookings completed, and make sure an outside check covers it (6.4).",
+    "What if numbers jump after a deploy? Compare the chart before and after the release time, then roll back if the change is the cause.",
+    "What if there are already three monitoring tools? Each adds a login and a bill, so teams usually pick one main dashboard and add another tool only for a real gap."
+   ]
+  },
+  "when": {
+   "answer": "Any service customers or staff depend on needs it before launch, so the team has a normal baseline to compare against when trouble starts.",
+   "fit": [
+    "Public apps and APIs, such as ride booking or price quotes",
+    "Internal tools staff use every day",
+    "Data pipelines, where the useful number is rows loaded and time taken",
+    "AI features, where response time and error rate change with the model"
+   ],
+   "nofit": [
+    "A prototype only the team uses for a week",
+    "Rented software where the vendor runs monitoring and gives you a status page instead"
+   ],
+   "alternative": "For rented software, teams subscribe to the vendor's status page and add an uptime check on its login page (6.4)."
+  },
+  "example": {
+   "answer": "Monitoring showed the business booking screen slowing down after a deploy, and the team rolled back before the launch morning.",
+   "story": [
+    "The head of Larkway for Business opens scheduled rides to all business customers on Monday at 9am. The developers ship a small change to the booking screen on Friday afternoon.",
+    "On Friday evening the platform lead does the team's routine after-release check of the dashboard. The response time chart for price quotes, normally flat at under one second, has crept up to four seconds since the deploy. Error counts are still low, because the page does load, just slowly.",
+    "The developer compares the before and after charts, sees that every slow request calls a new flight time lookup, and rolls the change back. The chart drops to normal within minutes.",
+    "On Monday the launch runs smoothly. The team fixes the flight lookup later that week and watches the chart again after release.",
+    "Without monitoring, the slowdown would have hit every new business customer at once on Monday morning, and the first signal would have been emails from travel managers."
+   ],
+   "timeline": [
+    {
+     "when": "Fri 2pm",
+     "what": "Small change to the booking screen"
+    },
+    {
+     "when": "Fri 7pm",
+     "what": "Chart shows quotes at 4 seconds"
+    },
+    {
+     "when": "Fri 7:30pm",
+     "what": "Change rolled back, chart normal"
+    },
+    {
+     "when": "Mon 9am",
+     "what": "Business launch without trouble"
+    },
+    {
+     "when": "Thursday",
+     "what": "Fixed version released and watched"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "prometheus",
+    "term": "Prometheus",
+    "def": "A widely used open source tool that collects and stores metrics as time series. It is a Cloud Native Computing Foundation project."
+   },
+   {
+    "slug": "grafana",
+    "term": "Grafana",
+    "def": "A popular open source dashboard tool made by Grafana Labs that charts data from Prometheus and many other sources."
+   },
+   {
+    "slug": "golden-signals",
+    "term": "Golden signals",
+    "def": "Four measures from Google's SRE book that describe any service's health: latency (how long requests take), traffic (how many arrive), errors (how many fail) and saturation (how full the service is)."
+   },
+   {
+    "slug": "slo",
+    "term": "Reliability target (SLO)",
+    "def": "A service level objective: an agreed goal for how often a service should work and how fast, measured over a period.",
+    "example": "for example, 99.5 percent of requests succeed within two seconds over 30 days"
+   },
+   {
+    "slug": "opentelemetry",
+    "term": "OpenTelemetry",
+    "def": "An open standard and set of libraries for collecting logs, timings and counts from software in one common format, accepted by most monitoring tools."
+   },
+   {
+    "slug": "metric",
+    "term": "Metric",
+    "def": "A number measured repeatedly over time, such as requests per minute or average response time. Metrics are cheap to store and quick to chart."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Monitoring Distributed Systems (Google SRE book)",
+    "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+   },
+   {
+    "title": "Overview (Prometheus)",
+    "url": "https://prometheus.io/docs/introduction/overview/"
+   }
+  ],
+  "source_note": "Drawn from the Google SRE book chapter on monitoring and the Prometheus overview, read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Renamed from \"Monitoring and uptime checks\" to \"Monitoring\""
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Outside check moved fully to 6.4; this item covers the view from inside"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Reviewed: independent review of this round's changes applied"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Platform and operations lead",
+  "last_reviewed": "2026-12-25",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "plat",
+  "works_with": [
+   "dev",
+   "pl"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Dashboards nobody looks at",
+   "Monitoring only that the server is up, not that users can do their task",
+   "A different dashboard per person",
+   "Charting only average speed, which hides the slowest users"
+  ],
+  "key_questions": [
+   "What one screen shows whether the service is healthy?",
+   "Does it show what users experience?"
+  ],
+  "signs": [
+   "One dashboard shows errors, speed and key actions",
+   "On-call looks at it in every incident"
+  ],
+  "measure": "Incidents found by monitoring rather than by users",
+  "depends_on": [
+   "C081"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Tool",
+    "text": "One team dashboard, shared by everyone, not one per person."
+   },
+   {
+    "kind": "Setting",
+    "text": "Four signals for each service: traffic, errors, response time and how close it is to full. Response time shows the slowest requests as well as the average."
+   },
+   {
+    "kind": "Setting",
+    "text": "A chart of the key thing users come to do, such as bookings completed, so a broken feature cannot hide inside healthy totals."
+   },
+   {
+    "kind": "Routine",
+    "text": "A look at the trends each week, and a look after each release to compare before and after."
+   }
+  ],
+  "status": {
+   "have": "One dashboard shows the four signals for every live service, including the slowest requests, plus the key user action. The team reviews it weekly and uses it in every incident.",
+   "partial": "Some signals or services are charted, but the slowest requests or the key user action are missing, the charts are spread over several places, or they are not used both weekly and in every incident.",
+   "missing": "Nothing measures the services from the inside, so the team learns about trouble from users."
+  },
+  "proof": [
+   {
+    "look_at": "Who noticed first",
+    "how": "List the incidents since the last check. Count how many monitoring found and how many users reported first. If there were none, use the line below.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "A made-up slowdown",
+    "how": "In a test environment, make one page slow and one request fail. Both show on the test copy of the dashboard.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "The weekly look",
+    "how": "Ask whoever did the last review what changed on the charts and what the team did about it.",
+    "when": "Monthly"
+   }
+  ],
+  "proof_example": "Monitoring found four of the last five incidents before any user did. The made-up slowdown and failed request both showed on the test dashboard, and last week's review led to one slow query being fixed."
+ },
+ "see_also": [
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "Observability Setup",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "covered"
+  },
+  {
+   "framework": "AWS Well-Architected DevOps Guidance",
+   "item": "Continuous monitoring",
+   "url": "https://docs.aws.amazon.com/wellarchitected/latest/devops-guidance/the-devops-sagas.html",
+   "match": "covered"
+  },
+  {
+   "framework": "CNCF Platforms white paper and Platform Engineering Maturity Model",
+   "item": "Application observability",
+   "url": "https://tag-app-delivery.cncf.io/whitepapers/platforms/",
+   "match": "covered"
+  },
+  {
+   "framework": "DORA capability catalog",
+   "item": "Monitoring and observability",
+   "url": "https://dora.dev/capabilities",
+   "match": "covered"
+  },
+  {
+   "framework": "Microsoft Engineering Fundamentals Checklist",
+   "item": "Observability",
+   "url": "https://microsoft.github.io/code-with-engineering-playbook/engineering-fundamentals-checklist/",
+   "match": "covered"
+  },
+  {
+   "framework": "US Digital Services Playbook",
+   "item": "Use data to drive decisions",
+   "url": "https://playbook.usds.gov/",
+   "match": "covered"
+  }
+ ]
+}

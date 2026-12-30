@@ -1,0 +1,397 @@
+{
+ "id": "C192",
+ "number": "14.3",
+ "previous_numbers": [],
+ "area": "Data engineering and platform",
+ "name": "Orchestration and scheduling",
+ "what": "One tool that runs every pipeline in order, retries failures and shows what ran",
+ "needed_by": "First 90 days",
+ "owner_role": "Data engineer",
+ "notes": "Added 22 Dec 2026. Applies when the team runs its own data platform or lake.",
+ "risk": {
+  "level": "Medium",
+  "text": "Jobs run on scattered timers, run out of order, and failures go unnoticed until a report is wrong."
+ },
+ "card": {
+  "story": "As a data engineer, I want one scheduler for every pipeline so that jobs run in the right order, retry on failure and tell me when they don't.",
+  "description": "An orchestrator runs pipelines as a graph of steps with dependencies, retries, schedules and a history of every run. It replaces scattered timers and scripts.",
+  "common": [
+   "Dagster+ (managed; owned by Prefect since July 2026)",
+   "Astro, from Astronomer (managed Airflow)"
+  ],
+  "open_source": [
+   "Apache Airflow (Apache 2.0)",
+   "Dagster (Apache 2.0)",
+   "Prefect (Apache 2.0)"
+  ],
+  "decision": "Choose between the scheduler built into your data platform and a separate orchestrator where pipelines are written as code. The usual default is the built-in one, so there is one less system to run, moving to a code-first tool when pipelines span several platforms. Whichever it is, steps wait for the ones they depend on, and failures retry and then alert a person. The tradeoff: built-in scheduling is simpler but often weaker at testing and code review."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "14.3",
+  "name": "Orchestration and scheduling",
+  "what": {
+   "answer": "Orchestration is one tool that runs every data pipeline in the right order, retries failed steps, and keeps a record of what ran and when.",
+   "category": "It is a platform service, called an [[orchestrator|orchestrator]], that sees pipelines as a graph of steps with dependencies. It sits above ingestion and transformations and tells them when to run.",
+   "analogy": "It is like an air traffic controller: each plane flies itself, but one controller decides the order, holds planes when the runway is busy and logs every landing.",
+   "analogy_breaks": "A controller reacts to planes in real time, while most data orchestration runs on schedules set in advance."
+  },
+  "context": {
+   "center": "Orchestrator",
+   "boxes": [
+    {
+     "label": "Ingestion pipelines",
+     "relation": "started by it",
+     "side": "left"
+    },
+    {
+     "label": "Transformations",
+     "relation": "run after loads",
+     "side": "left"
+    },
+    {
+     "label": "Alerts",
+     "relation": "fired on failure",
+     "side": "right"
+    },
+    {
+     "label": "Run history",
+     "relation": "kept for every job",
+     "side": "right"
+    },
+    {
+     "label": "Report refresh",
+     "relation": "triggered last",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without one orchestrator, jobs run on scattered timers and out of order, and failures go unnoticed until a report is wrong.",
+   "paragraphs": [
+    "A common early setup has a database job at 1am, a notebook scheduled at 2am and a report refresh at 6am. When the 1am load runs long, the 2am step processes half the data, and the report shows a dip that never happened.",
+    "An orchestrator replaces fixed times with dependencies: the transformation starts when the load finishes, and the report refreshes when the transformation succeeds. It retries flaky steps, alerts a person when retries run out, and keeps a [[run-history|run history]] that shows exactly where a failure happened. Open source tools such as Apache Airflow and Dagster define pipelines in Python; the big cloud data platforms also include their own pipeline schedulers."
+   ],
+   "gains": [
+    "Steps run in the right order every time",
+    "Failures are retried and then alerted",
+    "One place to see what ran and what failed",
+    "Rerunning a failed step or a past period is easier"
+   ],
+   "costs": [
+    "Another system to learn and run",
+    "Pipelines must be broken into clear steps",
+    "Code-first tools need engineering skills"
+   ],
+   "before": "The 6am report refreshes before the late-running load finishes.",
+   "after": "The report refreshes only after the load and transformation succeed."
+  },
+  "who": {
+   "answer": "Data engineers build and watch the pipelines, the on-call person acts on its alerts, and business owners see whether data is ready.",
+   "personas": [
+    {
+     "role": "Data engineer",
+     "icon": "gear",
+     "interaction": "builds pipelines and their dependencies",
+     "cares": "Clear run history when something fails.",
+     "frequency": "Daily"
+    },
+    {
+     "role": "On-call responder",
+     "icon": "alert",
+     "interaction": "responds to its failure alerts",
+     "cares": "Alerts that say which step failed.",
+     "frequency": "When alerted"
+    },
+    {
+     "role": "Platform and operations lead",
+     "icon": "cloud",
+     "interaction": "runs the orchestrator itself",
+     "cares": "One tool, not three.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "never sees it but relies on complete dashboards",
+     "cares": "Knowing before a meeting if data is late.",
+     "frequency": "Daily"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Pipelines are defined as steps with dependencies; the orchestrator starts them on a schedule or event, runs each step when its inputs are ready, retries failures and alerts when it gives up.",
+   "zones": [
+    "Orchestrator",
+    "Data platform",
+    "People"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "clock",
+     "title": "Schedule fires",
+     "detail": "Daily at 2am"
+    },
+    {
+     "zone": 1,
+     "icon": "pipeline",
+     "title": "Load feeds",
+     "detail": "Trips, payments, app events",
+     "arrow": "start"
+    },
+    {
+     "zone": 1,
+     "icon": "gear",
+     "title": "Transform",
+     "detail": "Runs when all loads finish",
+     "arrow": "then"
+    },
+    {
+     "zone": 1,
+     "icon": "check",
+     "title": "Run tests",
+     "detail": "Keys, nulls, row counts",
+     "arrow": "then"
+    },
+    {
+     "zone": 1,
+     "icon": "chart",
+     "title": "Refresh reports",
+     "detail": "Only if tests pass",
+     "arrow": "then"
+    },
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "Record the run",
+     "detail": "Status and duration per step",
+     "arrow": "log"
+    },
+    {
+     "zone": 2,
+     "icon": "alert",
+     "title": "Alert on failure",
+     "detail": "After 2 retries",
+     "arrow": "if it fails",
+     "person": "On-call responds"
+    }
+   ],
+   "walk": [
+    "A schedule or event starts the pipeline, such as 2am daily.",
+    "All the ingestion steps run, in parallel where they don't depend on each other.",
+    "Transformations start only when the loads they need have finished.",
+    "Tests run on the results before anything is published.",
+    "Report refreshes run last, and only if the tests pass.",
+    "Every step's status and duration go into the [[run-history|run history]].",
+    "If a step still fails after its retries, the on-call responder gets an alert naming the step."
+   ],
+   "edge_cases": [
+    "What if one feed is late? Steps that depend on it wait; others continue.",
+    "What if a step fails halfway? Rerun from that step, not the whole pipeline. This is safe only if each step replaces its earlier output instead of adding to it (14.6).",
+    "What if the [[orchestrator|orchestrator]] itself stops? Then nothing runs and nothing fails, so no alert is sent. A separate check outside it should alert when the daily run has not reported in by a set time."
+   ]
+  },
+  "when": {
+   "answer": "Use an orchestrator once there is more than a handful of scheduled steps that depend on each other.",
+   "fit": [
+    "Several feeds and transformations that depend on each other",
+    "Pipelines that must finish before a deadline",
+    "Teams that need run history for troubleshooting",
+    "Work that will grow over time"
+   ],
+   "nofit": [
+    "A single nightly copy with nothing after it",
+    "Purely real-time streaming, which needs streaming tools"
+   ],
+   "alternative": "For one or two jobs, the platform's built-in scheduler on each job is enough."
+  },
+  "example": {
+   "answer": "An orchestrator stopped the business rides dashboard from showing false drops every Monday.",
+   "story": [
+    "Every Monday, Larkway's business rides dashboard showed bookings down by half. The weekend trip load was slower, so the 6am refresh ran before it finished, and the Head of Larkway for Business started her week with a scare.",
+    "The data engineer rebuilt the work as one pipeline: load trips, transform, test, then refresh the report. The refresh now waits for the earlier steps.",
+    "On the first Monday the load took until 6:40. The refresh ran at 6:45 with complete data.",
+    "Two weeks later the trips database was down for maintenance. The load failed, both retries failed, and the on-call responder was alerted. The dashboard kept showing the last complete data with a note rather than a false drop.",
+    "Without orchestration, the business team would have kept discounting Monday numbers, and eventually stopped trusting the dashboard altogether."
+   ],
+   "timeline": [
+    {
+     "when": "Mondays",
+     "what": "Dashboard shows false 50% drop"
+    },
+    {
+     "when": "Week 1",
+     "what": "Steps chained as one pipeline"
+    },
+    {
+     "when": "Monday",
+     "what": "Refresh waits until 6:45"
+    },
+    {
+     "when": "Week 3",
+     "what": "Source down, alert fires"
+    },
+    {
+     "when": "Same day",
+     "what": "Dashboard notes stale data"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "orchestrator",
+    "term": "Orchestrator",
+    "def": "A tool that runs pipelines as connected steps, in order, with retries, schedules and a record of each run.",
+    "example": "Apache Airflow, Dagster or Prefect"
+   },
+   {
+    "slug": "run-history",
+    "term": "Run history",
+    "def": "The log of every pipeline run, showing each step's start time, duration and success or failure."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Apache Airflow documentation",
+    "url": "https://airflow.apache.org/docs/apache-airflow/stable/index.html"
+   },
+   {
+    "title": "Overview (Dagster Docs)",
+    "url": "https://dagster.io/docs"
+   }
+  ],
+  "source_note": "Drawn from the Apache Airflow and Dagster documentation, read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-22",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Data lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "de",
+  "works_with": [
+   "plat",
+   "oc"
+  ]
+ },
+ "fit": {
+  "applies_if": {
+   "any": [
+    "own_data_platform"
+   ]
+  },
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Jobs run by cron on someone's laptop",
+   "Dependencies between jobs nobody knows",
+   "Failures that do not retry"
+  ],
+  "key_questions": [
+   "What runs when, and what depends on what?",
+   "What happens when a job fails?"
+  ],
+  "signs": [
+   "All jobs run in one orchestrator with dependencies",
+   "Failures retry and alert"
+  ],
+  "measure": "Jobs running outside the orchestrator",
+  "depends_on": [
+   "C191"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Tool",
+    "text": "One scheduler that runs every recurring pipeline, either the one built into the platform or a separate one."
+   },
+   {
+    "kind": "Setting",
+    "text": "Each step waits for the steps it depends on. Reports refresh last, and only if the tests pass."
+   },
+   {
+    "kind": "Setting",
+    "text": "A failed step retries. If it still fails, the person on call gets an alert that names the step."
+   },
+   {
+    "kind": "Setting",
+    "text": "A check outside the scheduler sends an alert when the daily run has not reported in by a set time."
+   },
+   {
+    "kind": "Record",
+    "text": "A run history with the status and duration of every step."
+   }
+  ],
+  "status": {
+   "have": "Every recurring job runs in one scheduler, and steps wait for the ones they need. Failures retry, then alert a person, and a separate check notices a stopped scheduler. One or two jobs can use the platform's own timers.",
+   "partial": "A scheduler or failure alerts exist, but some jobs run elsewhere, steps start before their inputs are ready, failures do not retry or alert, or nothing notices when the scheduler stops.",
+   "missing": "Jobs run on scattered timers or by hand, and a failure alerts nobody."
+  },
+  "proof": [
+   {
+    "look_at": "A failed load",
+    "how": "In development, make one load fail. It retries, the steps after it wait, the report keeps its last complete data, and the alert names the step.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "A stopped schedule",
+    "how": "In development, turn off the daily schedule. The outside check sends an alert at the set time.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Jobs outside the scheduler",
+    "how": "Ask each data owner what refreshes on its own, and compare the answers with the run history. Count the jobs that appear nowhere in it.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "The failed test load retried twice, held back the report and alerted the right person. The stopped schedule was noticed at the set time. We found one spreadsheet refresh outside the scheduler and moved it in."
+ },
+ "see_also": []
+}

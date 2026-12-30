@@ -1,0 +1,412 @@
+{
+ "id": "C167",
+ "number": "12.3",
+ "previous_numbers": [],
+ "area": "AI in the product",
+ "name": "AI disclosure, feedback and appeal",
+ "what": "People are told when AI is involved, can flag a wrong answer, reach a person, and get a decision corrected",
+ "needed_by": "Before first launch",
+ "owner_role": "Designer and researcher",
+ "notes": "",
+ "risk": {
+  "level": "High",
+  "text": "Users do not know AI was involved and have no way to flag a wrong answer, reach a person or get it corrected."
+ },
+ "card": {
+  "story": "As a customer, I want to know when AI is involved, flag a wrong answer and reach a person so that I can get a bad decision fixed.",
+  "description": "Disclosure tells people when AI shapes a response. Feedback and appeal routes let them report errors, talk to a human and have decisions corrected, with each report tracked.",
+  "common": [
+   "AI disclosure labels in the interface",
+   "Feedback buttons that open a ticket in the issue tracker or case system",
+   "Human contact route and appeal process",
+   "GovAI Coalition templates (for public agencies)"
+  ],
+  "open_source": [],
+  "decision": "The choice is how people learn that AI is involved, report a wrong answer and reach a person. The usual default is a plain label on AI output, a one-tap flag and a visible route to a person on every AI screen. The product lead sorts flags within a working day, dangerous ones go straight to the incident process, and confirmed errors become eval cases. Appeals use the organization's existing correction process. The tradeoff: more reports and staff time, in return for errors found and fixed early."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "12.3",
+  "name": "AI disclosure, feedback and appeal",
+  "what": {
+   "answer": "AI disclosure, feedback and appeal means users are told when AI shapes what they see, can flag an answer as wrong, can reach a person, and can get a decision looked at again and corrected.",
+   "category": "It is a set of interface features backed by a staff process. It sits in the customer-facing screens next to the AI feature, and connects to the team's issue tracker and to whichever staff own the decision.",
+   "analogy": "It is like a receipt that names the cashier and has a returns desk phone number: you know who served you and where to go if something is wrong.",
+   "analogy_breaks": "A returns desk handles mistakes after the fact, but AI feedback also feeds back into testing, so one report can stop the same wrong answer reaching the next thousand people."
+  },
+  "context": {
+   "center": "Disclosure and appeal",
+   "boxes": [
+    {
+     "label": "Customer",
+     "relation": "sees the label",
+     "side": "left"
+    },
+    {
+     "label": "AI feature",
+     "relation": "shows the notice",
+     "side": "left"
+    },
+    {
+     "label": "Feedback button",
+     "relation": "creates a report",
+     "side": "left"
+    },
+    {
+     "label": "Issue tracker",
+     "relation": "tracks each report",
+     "side": "right"
+    },
+    {
+     "label": "Support staff",
+     "relation": "decide appeals",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, users do not know AI was involved, have no way to flag a wrong answer, and cannot reach a person to fix a decision.",
+   "paragraphs": [
+    "People treat an answer from a company's own app as official. If an AI wrote it, they deserve to know, so they can judge how much to rely on it. A label is not a shield, though: the company can still be held to what its assistant tells people. They also need an exit: a way to say \"this is wrong\" and a way to talk to someone. Without those, a wrong answer is a dead end, and the customer's only recourse is an angry review or a lost account.",
+    "Disclosure, feedback and appeal turn that dead end into a loop. The label sets expectations. The feedback button catches errors the team's tests missed. The appeal route makes sure a person, not the model, has the final word on anything that matters. Laws are moving the same way: the EU AI Act, for example, requires that people be told when they are interacting with an AI system unless it is obvious, and privacy law such as GDPR limits decisions made solely by machines."
+   ],
+   "gains": [
+    "Users know when to double-check an answer",
+    "Wrong answers are reported and fixed, not repeated",
+    "A person can always be reached",
+    "Reports become new [[eval-case|eval cases]] for the AI"
+   ],
+   "costs": [
+    "Someone must read and answer feedback promptly",
+    "Appeals need staff time and a written process",
+    "Labels that are too long get ignored"
+   ],
+   "before": "The booking assistant gives a wrong airport fee and the booker has no way to report it.",
+   "after": "The booker taps \"This is wrong\", a ticket opens, and staff fix the fee data within a day."
+  },
+  "who": {
+   "answer": "The designer owns the screens, support staff answer appeals, the product lead triages reports, and customers use it whenever something looks wrong.",
+   "personas": [
+    {
+     "role": "Designer and researcher",
+     "icon": "eye",
+     "interaction": "designs the label, button and contact route",
+     "cares": "Notices people actually read.",
+     "frequency": "Each AI feature"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "globe",
+     "interaction": "uses it to flag a problem or reach a person",
+     "cares": "Getting a wrong answer fixed without a fight.",
+     "frequency": "Rarely, when needed"
+    },
+    {
+     "role": "Support lead",
+     "icon": "phone",
+     "interaction": "answers escalations and decides appeals",
+     "cares": "Clear cases with the AI's answer attached.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Product lead",
+     "icon": "list",
+     "interaction": "triages feedback into fixes and eval cases",
+     "cares": "Spotting patterns across reports.",
+     "frequency": "Every working day"
+    }
+   ]
+  },
+  "how": {
+   "answer": "A plain notice labels AI output, a one-tap control files feedback with the context attached, staff triage it, and any decision can be routed to a person who can change it.",
+   "zones": [
+    "Customer screen",
+    "Team tools",
+    "Support staff"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "flag",
+     "title": "Label the answer",
+     "detail": "\"Written by AI. Check details.\""
+    },
+    {
+     "zone": 0,
+     "icon": "chat",
+     "title": "Flag it",
+     "detail": "\"This is wrong\" button",
+     "arrow": "customer taps"
+    },
+    {
+     "zone": 1,
+     "icon": "bug",
+     "title": "Open a ticket",
+     "detail": "Question, answer, time attached",
+     "arrow": "creates"
+    },
+    {
+     "zone": 1,
+     "icon": "search",
+     "title": "Triage",
+     "detail": "Data error, prompt or model?",
+     "arrow": "within 1 day",
+     "person": "Product lead"
+    },
+    {
+     "zone": 0,
+     "icon": "phone",
+     "title": "Reach a person",
+     "detail": "Link: talk to support",
+     "arrow": "or"
+    },
+    {
+     "zone": 2,
+     "icon": "person",
+     "title": "Decide appeal",
+     "detail": "Staff can overturn the outcome",
+     "arrow": "route",
+     "person": "Support staff"
+    },
+    {
+     "zone": 1,
+     "icon": "check",
+     "title": "Close the loop",
+     "detail": "Fix plus a new eval case",
+     "arrow": "learn"
+    }
+   ],
+   "walk": [
+    "Every AI answer carries a short, plain label saying AI wrote it and what to check. Higher-risk features add a link to the feature's [[fact-sheet|fact sheet]].",
+    "Next to each answer is a simple control to flag it as wrong or unhelpful.",
+    "Flagging opens a ticket in the team's tracker, such as Jira, Linear or GitHub Issues, with the question, the answer and the time, but with personal details removed. A request to change a decision goes to the support desk instead, where staff can see whose case it is.",
+    "The product lead [[triage|triages]] each ticket within a working day: wrong source data, a prompt problem, or a model problem. Reports of danger, abuse or exposed personal data skip the queue and go straight to the incident process.",
+    "Every AI screen also offers a way to reach a person, by chat, form or phone, without the customer having to argue with the AI first.",
+    "If the AI shaped a decision, such as a fee or a price, the customer is told the main reasons in plain words and can [[appeal|appeal]]. A staff member looks at the facts again, can overturn the decision, and replies.",
+    "Each confirmed error is fixed and becomes a new [[eval-case|eval case]], so the same mistake is tested for from then on."
+   ],
+   "edge_cases": [
+    "What if feedback floods in after a bad change? A spike in flags is itself an alert. The team can switch the AI off and use the fallback while it investigates.",
+    "What if a customer includes personal details in feedback? The form warns them not to, and the ticket strips obvious identifiers before storage.",
+    "What if someone in danger types into the AI? They should reach a person at once. See Input and output safeguards (12.13)."
+   ]
+  },
+  "when": {
+   "answer": "Every customer-facing AI feature needs disclosure and feedback from launch, and anything that shapes a decision also needs an appeal route.",
+   "fit": [
+    "Chat assistants in apps and on websites",
+    "AI-drafted emails or messages sent to customers",
+    "AI that prices, scores or routes requests",
+    "Translated or summarized help content"
+   ],
+   "nofit": [
+    "Internal tools where staff edit every output",
+    "Features where AI only fixes spelling"
+   ],
+   "alternative": "For purely internal tools, the team's AI use policy and staff training cover disclosure instead of on-screen labels."
+  },
+  "example": {
+   "answer": "At Larkway, one booker's \"This is wrong\" tap fixed an airport fee that the AI had been quoting wrongly for a week.",
+   "story": [
+    "Larkway's business booking page has an AI assistant that answers questions about scheduled airport rides. Each answer is labeled as AI-written with a reminder that the upfront price at checkout is the one that counts.",
+    "A travel booker asks about the airport pickup fee and is told $5. At checkout the fee is $8. They tap \"This is wrong\" and, still unsure, use the link to chat with support.",
+    "The ticket lands with the product lead with the question and answer attached. The help file the assistant reads still has the old fee. The data is fixed the same day, and a new [[eval-case|eval case]] checks the current fee.",
+    "The support lead refunds the $3 difference on that booking, a decision only a person could make. The ticket shows two other bookers asked the same question that week.",
+    "Without the label, button and contact route, bookers would have blamed the checkout, and the wrong fee would have kept appearing until someone complained to their account manager."
+   ],
+   "timeline": [
+    {
+     "when": "Monday",
+     "what": "Booker quoted the wrong fee"
+    },
+    {
+     "when": "Monday",
+     "what": "Flag filed; booker chats with support"
+    },
+    {
+     "when": "Monday pm",
+     "what": "Fee data fixed; eval case added"
+    },
+    {
+     "when": "Tuesday",
+     "what": "Support refunds the difference"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "fact-sheet",
+    "term": "Fact sheet",
+    "def": "A short public page about one AI feature: what it does, what data it uses, its limits and how to reach a person."
+   },
+   {
+    "slug": "appeal",
+    "term": "Appeal",
+    "def": "A request by a customer for a person to look again at a decision and change it if it was wrong."
+   },
+   {
+    "slug": "eval-case",
+    "term": "Eval case",
+    "def": "One test question for an AI feature with a description of a good answer. The full set is run automatically whenever the feature changes."
+   },
+   {
+    "slug": "triage",
+    "term": "Triage",
+    "def": "Sorting incoming reports by cause and urgency so each goes to the right person."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Article 50: Transparency obligations (EU AI Act)",
+    "url": "https://artificialintelligenceact.eu/article/50/"
+   },
+   {
+    "title": "Art. 22 GDPR: Automated individual decision-making, including profiling",
+    "url": "https://gdpr-info.eu/art-22-gdpr/"
+   },
+   {
+    "title": "AI Risk Management Framework (NIST)",
+    "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+   }
+  ],
+  "source_note": "Drawn from Article 50 of the EU AI Act, GDPR Article 22 and NIST's AI Risk Management Framework, rewritten as a neutral page on 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Pointer added to the new item C231 Input and output safeguards"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Designer and researcher",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Government",
+  "reach": "Any team",
+  "travels": "As code: reviewed text"
+ },
+ "roles": {
+  "does": "dr",
+  "works_with": [
+   "pl",
+   "sup"
+  ]
+ },
+ "fit": {
+  "applies_if": {
+   "any": [
+    "ai_in_product"
+   ]
+  },
+  "matters_more": [
+   "public_sector",
+   "outside_users"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "Hiding that AI is involved",
+   "No way to ask why or appeal",
+   "Feedback that never reaches the team"
+  ],
+  "key_questions": [
+   "Do users know when AI is involved?",
+   "How do they challenge an AI result?"
+  ],
+  "signs": [
+   "AI involvement is disclosed",
+   "Appeals reach a person and are answered"
+  ],
+  "measure": "Appeals answered within the stated time",
+  "depends_on": [
+   "C166"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Setting",
+    "text": "A plain label on every AI answer saying AI wrote it and what to check."
+   },
+   {
+    "kind": "Setting",
+    "text": "On every AI screen, a one-tap way to flag a wrong answer and a visible way to reach a person, without arguing with the AI first."
+   },
+   {
+    "kind": "People",
+    "text": "A product lead who sorts flags within a working day. Reports of danger, abuse or exposed personal data go straight to the incident process."
+   },
+   {
+    "kind": "Written rule",
+    "text": "How someone appeals a decision AI shaped: they get the main reasons in plain words, a staff member who can overturn it, and a reply within a stated time."
+   },
+   {
+    "kind": "Routine",
+    "text": "Personal details are removed from each flag before it is stored. Each confirmed error is fixed and becomes a test case (12.1)."
+   }
+  ],
+  "status": {
+   "have": "Every AI screen has a label, a flag and a route to a person. Flags are sorted within a working day, urgent ones go to the incident process, and appeals are answered on time by staff who can overturn the decision.",
+   "partial": "Some of these exist, but a screen lacks one of them, flags sit unread, urgent reports wait in the same line, or appeals are late or reach nobody who can change the outcome.",
+   "missing": "People are not told AI is involved, and they have no way to flag an answer or appeal."
+  },
+  "proof": [
+   {
+    "look_at": "A test flag",
+    "how": "With a test account, open each AI screen, find the label, flag an answer and ask for a person. Check that the flag reaches the product lead and a person replies.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "Reply times",
+    "how": "From the dates in the tracker, count the flags sorted within a working day and the appeals answered within the stated time. There is no need to open the cases.",
+    "when": "Monthly"
+   },
+   {
+    "look_at": "A made-up appeal",
+    "how": "Send one through the real route from a test account. Staff explain the main reasons, look at the facts again and can change the outcome.",
+    "when": "Every 3 months"
+   }
+  ],
+  "proof_example": "The test flag was sorted in three hours, and the made-up appeal was overturned in two days. Last month 41 of 43 flags were sorted within a working day, and all four appeals were answered on time."
+ },
+ "see_also": []
+}

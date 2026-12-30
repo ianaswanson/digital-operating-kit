@@ -1,0 +1,464 @@
+{
+ "id": "C185",
+ "number": "13.9",
+ "previous_numbers": [],
+ "area": "Quality",
+ "name": "End-to-end journey tests",
+ "what": "Automated tests of the three or four journeys that matter most to users",
+ "needed_by": "First 90 days",
+ "owner_role": "Developer",
+ "notes": "",
+ "risk": {
+  "level": "Medium",
+  "text": "A change breaks a key journey, such as booking or paying, and customers find it before the team does."
+ },
+ "card": {
+  "story": "As a developer, I want automated tests of the three or four journeys that matter most so that a release cannot break signing in, booking or paying.",
+  "description": "End-to-end tests drive a real browser through key user journeys, such as signing in and submitting a form. They run in the pipeline and against staging before release.",
+  "common": [
+   "Pipeline runs on every pull request and on a schedule (GitHub Actions, GitLab CI or Jenkins)",
+   "Hosted browser services such as BrowserStack or Sauce Labs",
+   "Synthetic monitoring that runs a scripted browser journey, such as Checkly or Datadog browser tests",
+   "Simple uptime checks alongside, which only show that a page responds"
+  ],
+  "open_source": [
+   "Playwright (Apache 2.0) for browser tests",
+   "Cypress (MIT) for browser tests",
+   "Selenium (Apache 2.0) for browser tests"
+  ],
+  "decision": "Choose which journeys are worth a slow test, and where the tests run. The usual default is the three or four journeys that matter most, run on every pull request, on staging before release and on a timer against production. The tradeoff: more journeys catch more breakage but run longer and fail at random more often, so detail is usually tested in unit and integration tests."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "13.9",
+  "name": "End-to-end journey tests",
+  "what": {
+   "answer": "End-to-end journey tests are a small set of automated tests that drive a real browser through the three or four tasks that matter most to users, such as booking a ride, exactly as a person would.",
+   "category": "It is a kind of automated test, at the top of the [[test-pyramid|test pyramid]]. It runs in the [[pipeline|pipeline]] and on a schedule against [[staging|staging]] or production, alongside the many faster [[unit-test|unit tests]] that check pieces of code alone.",
+   "analogy": "It is like a mystery shopper who visits the store every day and buys the same three items, checking that the whole trip still works, from the door to the receipt.",
+   "analogy_breaks": "A mystery shopper notices a dirty floor or a rude clerk, while a journey test only checks what it was told to check."
+  },
+  "context": {
+   "center": "Journey tests",
+   "boxes": [
+    {
+     "label": "Product lead",
+     "relation": "picks the journeys",
+     "side": "left"
+    },
+    {
+     "label": "Browser test tool",
+     "relation": "drives the browser",
+     "side": "left"
+    },
+    {
+     "label": "CI pipeline",
+     "relation": "runs them",
+     "side": "left"
+    },
+    {
+     "label": "Staging",
+     "relation": "is tested",
+     "side": "right"
+    },
+    {
+     "label": "On-call responder",
+     "relation": "gets the failure",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without them, each part of a service can pass its own tests while the whole journey is broken, and customers are the first to try it end to end.",
+   "paragraphs": [
+    "A booking flow touches many parts: the page, the sign-in, the price lookup, the database, the confirmation email. Each can have good [[unit-test|unit tests]] and still fail together. A changed field name, a slow login or a broken link between two pages slips through. Only a test that goes through the whole journey sees it.",
+    "These tests are slow and can be fragile, so the advice from Martin Fowler's widely read guide is to keep them few: cover only the high-value journeys and test edge cases lower down. For a customer-facing product that usually means three or four journeys, the ones that would lose customers if they broke."
+   ],
+   "gains": [
+    "The most important tasks are proven to work on every release",
+    "Scheduled runs catch breakage caused by outside changes, such as an expired certificate",
+    "Failures come with a recording or trace showing exactly which step broke",
+    "New staff and agents can read the tests to see how the main journeys work"
+   ],
+   "costs": [
+    "Each journey test takes seconds to minutes to run, far slower than [[unit-test|unit tests]]",
+    "They break when page layouts change, so they need upkeep",
+    "Badly written ones become [[flaky-test|flaky]] and erode trust"
+   ],
+   "before": "A sign-in change ships on Friday, and on Monday business customers report they cannot book rides.",
+   "after": "The booking journey test fails on the pull request, and the change is fixed before merge."
+  },
+  "who": {
+   "answer": "The tech lead owns the suite, developers and agents keep it working, with a tester's help where there is one, and the product lead decides which journeys count.",
+   "personas": [
+    {
+     "role": "Tech lead",
+     "icon": "shield",
+     "interaction": "owns the suite and keeps it small and reliable",
+     "cares": "That a red result always means something real.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "updates tests when pages change",
+     "cares": "Clear failure traces that point at the broken step.",
+     "frequency": "Every change to a journey"
+    },
+    {
+     "role": "Product lead",
+     "icon": "list",
+     "interaction": "chooses the three or four journeys",
+     "cares": "That the tests cover what matters to customers.",
+     "frequency": "A few times a year"
+    },
+    {
+     "role": "On-call responder",
+     "icon": "alert",
+     "interaction": "gets alerted when a scheduled run fails",
+     "cares": "Knowing before customers do.",
+     "frequency": "Only when something breaks"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "never sees it but feels it when it fails",
+     "cares": "That business customers can book airport rides.",
+     "frequency": "Only when something breaks"
+    }
+   ]
+  },
+  "how": {
+   "answer": "A browser test tool such as [[playwright|Playwright]] scripts each journey in a real browser, the [[pipeline|pipeline]] runs the suite on every change and on a timer, and failures produce a trace a developer can replay.",
+   "zones": [
+    "Repository",
+    "CI pipeline",
+    "Staging and live"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "Pick journeys",
+     "detail": "Book, change, cancel, sign in"
+    },
+    {
+     "zone": 0,
+     "icon": "code",
+     "title": "Script each one",
+     "detail": "tests/e2e/book-ride.spec.ts",
+     "arrow": "write"
+    },
+    {
+     "zone": 0,
+     "icon": "database",
+     "title": "Use test accounts",
+     "detail": "Seeded fake companies",
+     "arrow": "needs"
+    },
+    {
+     "zone": 1,
+     "icon": "pipeline",
+     "title": "Run on each PR",
+     "detail": "All journeys, three browsers",
+     "arrow": "push"
+    },
+    {
+     "zone": 2,
+     "icon": "cloud",
+     "title": "Run on staging",
+     "detail": "After each staging deploy",
+     "arrow": "deployed"
+    },
+    {
+     "zone": 2,
+     "icon": "clock",
+     "title": "Run on a timer",
+     "detail": "Every few minutes on production",
+     "arrow": "schedule"
+    },
+    {
+     "zone": 1,
+     "icon": "alert",
+     "title": "Report failure",
+     "detail": "Trace file and screenshot",
+     "arrow": "if red",
+     "person": "On-call looks"
+    }
+   ],
+   "walk": [
+    "The product lead picks the journeys that matter most. For scheduled business rides: sign in, book a ride, change it, cancel it.",
+    "A developer, often with an AI agent's help, writes one test file per journey. [[playwright|Playwright]] opens a browser, clicks and types like a person, and checks what appears on screen.",
+    "Each test signs in as a fake business account created by the test data scripts, so no real customer is touched and no real driver is sent.",
+    "The [[pipeline|pipeline]], in a tool such as GitHub Actions, GitLab CI or Jenkins, runs the suite on every [[pull-request|pull request]], usually in Chromium, Firefox and WebKit, which cover Chrome, Firefox and Safari.",
+    "After each deploy to [[staging|staging]], the suite runs again against the deployed service, catching problems from settings and real connections.",
+    "A scheduled run repeats a safe, read-only part of the journey against production, such as signing in and getting a price quote. This is [[synthetic-monitoring|synthetic monitoring]]. Teams often run a critical journey every few minutes and others hourly. It uses a marked test account, left out of business reports, with its password stored securely.",
+    "When a test fails, [[playwright|Playwright]] can save a [[trace|trace]] with screenshots of each step, if that setting is on. The starter setup records one when a failed test is retried in the pipeline. The developer opens it and sees exactly where the journey broke."
+   ],
+   "edge_cases": [
+    "What if a test fails at random? It is a [[flaky-test|flaky test]]. Common fixes are waiting for the right element instead of a fixed time, and giving each test its own fresh data.",
+    "What if the suite gets too slow? Teams run tests in parallel, split them across several machines, or use a hosted browser service such as BrowserStack or Sauce Labs.",
+    "Can journey tests replace manual checks? No. They check what they were told to. Screen reader and real device checks still need a person."
+   ]
+  },
+  "when": {
+   "answer": "It fits any product with a handful of tasks that must never break.",
+   "fit": [
+    "Bookings, payments, sign-up and sign-in",
+    "Journeys that cross several systems or vendors",
+    "Services that change often, with agents writing much of the code",
+    "Services where an outage would be public and costly"
+   ],
+   "nofit": [
+    "Testing every edge case, which belongs in unit and integration tests",
+    "Pages that change layout weekly, where upkeep would outweigh value",
+    "Journeys that move real money or dispatch real drivers, unless a safe test mode exists"
+   ],
+   "alternative": "For edge cases and rules, teams use fast unit and integration tests lower in the pyramid."
+  },
+  "example": {
+   "answer": "A journey test caught a sign-in change that would have stopped business customers on iPhones booking scheduled rides.",
+   "story": [
+    "The head of Larkway for Business relies on travel managers booking airport rides through the business portal. The team has four journey tests for it: sign in, book, change, cancel.",
+    "A developer asks an AI agent to tidy up the sign-in code. The agent changes where the sign-in button sends people and updates the [[unit-test|unit tests]] to match. They all pass.",
+    "On the [[pull-request|pull request]], the journey tests fail in WebKit, the engine behind Safari. The [[trace|trace]] shows the sign-in button now leads to a blank page. The developer finds a redirect that only WebKit handled differently, fixes it, and the suite turns green.",
+    "Without the journey test, the change would have merged on Friday. Travel managers on iPhones would have been unable to sign in over the weekend, with no alert, until complaints reached the business owner on Monday."
+   ],
+   "timeline": [
+    {
+     "when": "Thu 3pm",
+     "what": "Agent refactors sign-in code"
+    },
+    {
+     "when": "Thu 3:20pm",
+     "what": "Unit tests pass; journey tests fail"
+    },
+    {
+     "when": "Thu 4pm",
+     "what": "Trace shows blank page in WebKit"
+    },
+    {
+     "when": "Fri 10am",
+     "what": "Redirect fixed, suite green, merged"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "test-pyramid",
+    "term": "Test pyramid",
+    "def": "A common picture of a healthy test suite: many fast unit tests at the bottom, fewer integration tests in the middle, and a handful of slow end-to-end tests at the top."
+   },
+   {
+    "slug": "pipeline",
+    "term": "Pipeline",
+    "def": "An automated sequence of steps that runs when code changes, such as running tests and then deploying."
+   },
+   {
+    "slug": "staging",
+    "term": "Staging",
+    "def": "A copy of the live service, set up the same way, where changes are tried before they reach customers."
+   },
+   {
+    "slug": "unit-test",
+    "term": "Unit test",
+    "def": "A small, fast automated test of one piece of code on its own, such as one function."
+   },
+   {
+    "slug": "flaky-test",
+    "term": "Flaky test",
+    "def": "A test that sometimes passes and sometimes fails on exactly the same code, usually because of timing or shared data."
+   },
+   {
+    "slug": "playwright",
+    "term": "Playwright",
+    "def": "A free, open source tool that drives real browsers for testing. It runs Chromium, Firefox and WebKit, the engine behind Safari. Cypress and Selenium are common alternatives."
+   },
+   {
+    "slug": "pull-request",
+    "term": "Pull request",
+    "def": "A request to merge a set of changes into the main version of the code. Teammates review it before it is merged."
+   },
+   {
+    "slug": "synthetic-monitoring",
+    "term": "Synthetic monitoring",
+    "def": "Running scripted user actions against a live service on a schedule, to find problems before real users report them."
+   },
+   {
+    "slug": "trace",
+    "term": "Trace",
+    "def": "In Playwright, a saved recording of a test run with screenshots, network calls and timings for every step, which can be replayed in a viewer."
+   }
+  ],
+  "sources": [
+   {
+    "title": "The Practical Test Pyramid (martinfowler.com)",
+    "url": "https://martinfowler.com/articles/practical-test-pyramid.html"
+   },
+   {
+    "title": "Playwright release notes",
+    "url": "https://playwright.dev/docs/release-notes"
+   }
+  ],
+  "source_note": "Drawn from Martin Fowler's site and the Playwright docs, read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Now builds on C056 Environments and staging, which absorbed C182"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Tester or quality engineer added as a helper"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Added the tester or quality engineer role to the text"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Reviewed: independent review of this round's changes applied"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Tech lead",
+  "last_reviewed": "2026-12-25",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Software only",
+  "travels": "Stays in software"
+ },
+ "roles": {
+  "does": "dev",
+  "works_with": [
+   "pl",
+   "tl",
+   "qa"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Only testing parts, never the whole journey",
+   "Journey tests that are flaky, so people ignore them",
+   "Tests that skip payment or sign-in"
+  ],
+  "key_questions": [
+   "Do we test the key journeys end to end?",
+   "Are those tests reliable?"
+  ],
+  "signs": [
+   "Key journeys are tested end to end on every release",
+   "Flaky tests are fixed quickly"
+  ],
+  "measure": "Key journey failures found by users before a test caught them",
+  "depends_on": [
+   "C177",
+   "C181",
+   "C056"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "The three or four journeys that matter most, chosen by the product lead. They include signing in and paying, if you have them."
+   },
+   {
+    "kind": "Setting",
+    "text": "Each journey runs in real browsers on every pull request, and again on staging before release."
+   },
+   {
+    "kind": "Setting",
+    "text": "A safe part that changes nothing runs on a timer against production. It uses a marked test account, left out of reports, with its password stored securely."
+   },
+   {
+    "kind": "People",
+    "text": "Someone who looks at each failure, with a saved recording of where the journey broke."
+   },
+   {
+    "kind": "Routine",
+    "text": "A test that fails at random is fixed quickly, so people keep trusting the results."
+   }
+  ],
+  "status": {
+   "have": "The journeys that matter most are tested from start to finish on every change and before each release. A safe part runs on a timer in production, and someone acts on every failure.",
+   "partial": "Some journeys are tested, but a key one is missing, tests stop short of signing in or paying, run only now and then, never touch production, or fail so often that people ignore them.",
+   "missing": "No automated test follows a whole journey, so customers are the first to find a broken one."
+  },
+  "proof": [
+   {
+    "look_at": "A broken button",
+    "how": "On a practice branch, break one step of a key journey. The test fails and shows where. Delete the branch.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Ten recent releases",
+    "how": "Each has a passing run of every key journey on staging before it went live. Note how many needed a rerun.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Who found it first",
+    "how": "List every key journey that broke for users. Count how many a test caught before a person reported it.",
+    "when": "Every 3 months"
+   }
+  ],
+  "proof_example": "The broken button was caught in eight minutes, with a picture of the failed step. All ten releases passed first, two after a rerun. One journey broke in production, and the timed test saw it before any customer wrote in."
+ },
+ "see_also": [
+  {
+   "framework": "AWS Well-Architected DevOps Guidance",
+   "item": "Functional testing",
+   "url": "https://docs.aws.amazon.com/wellarchitected/latest/devops-guidance/the-devops-sagas.html",
+   "match": "covered"
+  },
+  {
+   "framework": "US Digital Services Playbook",
+   "item": "Automate testing and deployments",
+   "url": "https://playbook.usds.gov/",
+   "match": "covered"
+  }
+ ]
+}

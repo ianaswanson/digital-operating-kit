@@ -1,0 +1,414 @@
+{
+ "id": "C219",
+ "number": "3.20",
+ "previous_numbers": [],
+ "area": "Engineering",
+ "name": "Integrations and webhooks for customers",
+ "what": "Ways for customers to connect the product to their own tools: webhooks that notify them of events, a stable public API, and ready-made integrations with common tools",
+ "needed_by": "First year",
+ "owner_role": "Tech lead",
+ "notes": "",
+ "risk": {
+  "level": "Medium",
+  "text": "Customers copy data by hand or build fragile scrapers, larger customers will not buy without integrations, and every one-off connection becomes support work."
+ },
+ "card": {
+  "story": "As a customer's administrator, I want the product to tell our systems when something happens, so that we do not copy data by hand.",
+  "description": "The product sends signed webhooks for key events, offers a versioned public API with documented limits, and provides integrations with the few tools most customers use. Changes to the API follow a published deprecation policy.",
+  "common": [
+   "Signed webhooks with retries and a delivery log",
+   "A versioned REST or GraphQL API, with keys that can be limited and canceled, or OAuth for connected apps",
+   "Integrations with common tools such as Slack, Microsoft Teams or Salesforce",
+   "Automation platforms such as Zapier"
+  ],
+  "open_source": [
+   "Svix (MIT) webhook sending service",
+   "OpenAPI (Apache 2.0) for describing APIs"
+  ],
+  "decision": "Choose which events and tools to support first. The usual default is webhooks for the five or so events customers ask about most, plus the public API, before building any tool-specific integration. The tradeoff: every integration is a promise to keep working, so fewer, well-kept ones beat many fragile ones."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "name": "Integrations and webhooks for customers",
+  "what": {
+   "answer": "Integrations let customers connect the product to their own tools in three ways: [[webhook|webhooks]] that tell their systems when something happens, a public [[api|API]] they can call, and ready-made links to common tools.",
+   "category": "It is a product feature with an engineering promise behind it. It builds on [[api|API]] standards (3.10) and [[api|API]] documentation (3.16).",
+   "analogy": "It is like a shop offering delivery notifications and a phone line for orders, rather than making every customer walk in.",
+   "analogy_breaks": "A shop can change its phone menu freely, while customers' code breaks if an [[api|API]] changes without warning."
+  },
+  "context": {
+   "center": "Integrations",
+   "boxes": [
+    {
+     "label": "Our product",
+     "relation": "sends events",
+     "side": "left"
+    },
+    {
+     "label": "Public API",
+     "relation": "answers calls",
+     "side": "left"
+    },
+    {
+     "label": "Customer systems",
+     "relation": "receive and act",
+     "side": "right"
+    },
+    {
+     "label": "Common tools",
+     "relation": "ready-made links",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without integrations, customers copy data by hand, larger customers hesitate to buy, and each one-off connection becomes the team's support burden.",
+   "paragraphs": [
+    "A business customer wants every completed trip added to its expense system. Without a [[webhook|webhook]], an assistant exports a spreadsheet each Friday. Errors creep in, and the customer starts looking at competitors that connect directly.",
+    "[[webhook|Webhooks]] and a public [[api|API]] fix this once for every customer. The product sends a [[signature|signed]] message when a trip completes, retries if the customer's system is down, and keeps a log the customer can check. Changes to the [[api|API]] are [[api-version|versioned]] and announced well ahead."
+   ],
+   "gains": [
+    "Customers automate their own work",
+    "Integrations help win and keep larger customers",
+    "One general mechanism replaces many custom requests"
+   ],
+   "costs": [
+    "A public [[api|API]] is a promise that limits how fast it can change",
+    "[[webhook|Webhooks]] need retries, signing and monitoring",
+    "Each tool-specific integration needs upkeep"
+   ],
+   "before": "A customer exports trips by hand every week.",
+   "after": "Each completed trip reaches the customer's expense system within a minute."
+  },
+  "who": {
+   "answer": "The tech lead designs it, developers build and keep it, the product lead picks which events and tools come first, and customers' developers use it.",
+   "personas": [
+    {
+     "role": "Tech lead",
+     "icon": "code",
+     "interaction": "designs the [[webhook|webhooks]] and [[api|API]] [[api-version|versioning]]",
+     "cares": "Changes that do not break customers.",
+     "frequency": "Per release"
+    },
+    {
+     "role": "Product lead",
+     "icon": "person",
+     "interaction": "chooses which events and tools to support",
+     "cares": "Integrations that win deals.",
+     "frequency": "Quarterly"
+    },
+    {
+     "role": "Support lead",
+     "icon": "chat",
+     "interaction": "handles \"my [[webhook|webhook]] stopped\" tickets",
+     "cares": "A [[delivery-log|delivery log]] customers can read.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "laptop",
+     "interaction": "as a customer's developer, connects their own systems",
+     "cares": "Clear docs and stable behavior.",
+     "frequency": "At setup, then rarely"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Pick the key events, send each as a [[signature|signed]] [[webhook|webhook]] with retries, offer a [[api-version|versioned API]], and announce changes through a [[deprecation-policy|deprecation policy]].",
+   "zones": [
+    "Our product",
+    "Customer"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "Pick events",
+     "detail": "trip.completed, invoice.paid"
+    },
+    {
+     "zone": 0,
+     "icon": "lock",
+     "title": "Sign and send",
+     "detail": "Signed webhook, retries",
+     "arrow": "on event"
+    },
+    {
+     "zone": 1,
+     "icon": "server",
+     "title": "Customer receives",
+     "detail": "Checks signature, acts",
+     "arrow": "deliver"
+    },
+    {
+     "zone": 0,
+     "icon": "search",
+     "title": "Delivery log",
+     "detail": "Customer sees each attempt",
+     "arrow": "record"
+    },
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Version changes",
+     "detail": "Published notice before retiring",
+     "arrow": "policy"
+    }
+   ],
+   "walk": [
+    "The team lists the events customers most need to know about.",
+    "When one happens, the product sends a [[webhook|webhook]] with a unique event ID, the time and a [[signature|signature]], usually made with a secret shared only with that customer. If delivery fails, it retries over a few days, with longer gaps each time.",
+    "The customer's system checks the [[signature|signature]] and the time, replies quickly to say it received the message, and then acts. It keeps the event IDs it has handled, because a retry can deliver the same event twice, and events can arrive out of order.",
+    "A [[delivery-log|delivery log]] shows the customer every attempt, so many problems are solved without a ticket.",
+    "[[api|API]] and [[webhook|webhook]] changes are [[api-version|versioned]], and old versions are retired only after a published notice period."
+   ],
+   "edge_cases": [
+    "What if a customer's [[endpoint|endpoint]] is down for days? Stop retrying after a set time, alert the customer, and let them replay events.",
+    "What if a [[webhook|webhook]] carries personal data? Send an ID and let the customer fetch details through the [[api|API]] with its own access checks.",
+    "What if someone enters an address inside the product's own network? The product could be tricked into calling its own private systems. Block internal addresses each time a [[webhook|webhook]] is sent, and send from a part of the network that cannot reach them."
+   ]
+  },
+  "when": {
+   "answer": "Add it when customers start asking to connect their systems, usually in the first year of selling to organizations.",
+   "fit": [
+    "Software sold to businesses",
+    "Products whose data customers need elsewhere",
+    "Customers asking for spreadsheet exports"
+   ],
+   "nofit": [
+    "Consumer apps with no business customers",
+    "Internal tools with one consuming system"
+   ],
+   "alternative": "Before a full [[api|API]], a scheduled export file can cover the most common need cheaply."
+  },
+  "example": {
+   "answer": "One [[webhook|webhook]] ended a weekly manual export for Larkway's business customers.",
+   "story": [
+    "Larkway's business customers ask, one by one, for trip data in their expense tools. Nadia's sales team has been sending each of them a custom export.",
+    "Omar, the tech lead, designs a [[signature|signed]] trip.completed [[webhook|webhook]] with retries and a [[delivery-log|delivery log]]. Jess, a developer, builds it, plus a ready-made link to the expense tool most customers use.",
+    "Within a month of launch, most business customers are connected. Custom export requests stop, and Nadia has a new answer for large prospects.",
+    "Without it, each new customer would have added another manual export to someone's week."
+   ],
+   "timeline": [
+    {
+     "when": "Week 8",
+     "what": "Webhook and delivery log built"
+    },
+    {
+     "when": "Launch",
+     "what": "Expense tool link released"
+    },
+    {
+     "when": "A month on",
+     "what": "Manual exports stop"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "webhook",
+    "term": "Webhook",
+    "def": "A message one system sends to another system's web address when something happens, such as a trip completing."
+   },
+   {
+    "slug": "api",
+    "term": "API",
+    "def": "Application programming interface: a defined way for one program to ask another for data or actions over the network."
+   },
+   {
+    "slug": "api-version",
+    "term": "API version",
+    "def": "A label, such as v1 or v2, that lets an API change while older callers keep using the earlier behavior."
+   },
+   {
+    "slug": "signature",
+    "term": "Signature",
+    "def": "A code added to a message, made with a secret both sides know, so the receiver can check who sent it and that nobody changed it."
+   },
+   {
+    "slug": "endpoint",
+    "term": "Endpoint",
+    "def": "The web address where a system receives messages or requests."
+   },
+   {
+    "slug": "delivery-log",
+    "term": "Delivery log",
+    "def": "A list of every message the product tried to send, when, and whether it arrived."
+   },
+   {
+    "slug": "deprecation-policy",
+    "term": "Deprecation policy",
+    "def": "A published promise about how much notice callers get before an old version is switched off."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Integrations (EnterpriseReady)",
+    "url": "https://www.enterpriseready.io/features/integrations/"
+   },
+   {
+    "title": "Standard Webhooks",
+    "url": "https://www.standardwebhooks.com/"
+   },
+   {
+    "title": "Validating webhook deliveries (GitHub Docs)",
+    "url": "https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries"
+   },
+   {
+    "title": "Manage webhook endpoints (Stripe Docs)",
+    "url": "https://docs.stripe.com/events/manage-webhook-endpoints"
+   }
+  ],
+  "source_note": "Drawn from EnterpriseReady, the Standard Webhooks project, GitHub Docs and Stripe Docs, read 24 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-23",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Content written after the check against outside frameworks: EnterpriseReady integrations"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Tech lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 3: first year",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Software only",
+  "travels": "Stays in software"
+ },
+ "roles": {
+  "does": "tl",
+  "works_with": [
+   "dev",
+   "pl",
+   "sup"
+  ]
+ },
+ "fit": {
+  "applies_if": {
+   "all": [
+    "outside_users"
+   ],
+   "any": [
+    "charges",
+    "software_is_product"
+   ]
+  },
+  "matters_more": [
+   "software_is_product",
+   "charges"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "Breaking webhooks or APIs without notice",
+   "No retries, so customers miss events",
+   "A custom integration for every customer"
+  ],
+  "key_questions": [
+   "What happens if a customer's system is down for a day?",
+   "How much notice do we give before changing an API?",
+   "What happens if the same event arrives twice?",
+   "Can someone point a webhook at our internal systems?"
+  ],
+  "signs": [
+   "Webhooks retry and have a delivery log",
+   "API changes follow a published notice period"
+  ],
+  "measure": "Webhook delivery success rate",
+  "depends_on": [
+   "C044",
+   "C050"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "Which events and tools come first, chosen from what customers ask for most."
+   },
+   {
+    "kind": "Setting",
+    "text": "Webhooks, which are messages the product sends when something happens. Each has a signature, a unique ID and the time, and is retried if delivery fails."
+   },
+   {
+    "kind": "Tool",
+    "text": "A log where customers see every delivery attempt and can send events again."
+   },
+   {
+    "kind": "Written rule",
+    "text": "A public API with versions, documented limits and a published notice period before an old version is retired."
+   },
+   {
+    "kind": "Setting",
+    "text": "Webhooks cannot reach internal addresses. Where personal data is involved, they carry an ID and the customer fetches the details with its own access."
+   }
+  ],
+  "status": {
+   "have": "Customers can use signed webhooks that retry and a versioned public API. They can see each delivery, and changes follow a published notice period. Webhooks cannot reach internal systems and never carry personal details.",
+   "partial": "Customers can connect in some way, but it lacks signatures, retries, a delivery log, versions, a published notice period or the block on internal addresses, or its webhooks carry personal details.",
+   "missing": "Customers cannot connect their tools. They copy data by hand or ask for a custom export."
+  },
+  "proof": [
+   {
+    "look_at": "Deliveries that arrive",
+    "how": "Read the delivery success rate for the past month. Look at which failures were never delivered and whether the customer was told.",
+    "when": "Monthly"
+   },
+   {
+    "look_at": "A receiver switched off",
+    "how": "In a test environment, turn off a test receiver, trigger an event, then turn it back on. The event arrives with a valid signature, and the log shows each attempt.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "An internal address",
+    "how": "In the test environment, enter an address from inside your own network as a webhook. The product refuses to send to it.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "99.6 percent of last month's deliveries arrived, and the two customers with failures were told. The test event arrived on the third try, with every attempt logged. The internal address was refused.",
+  "small_team": "Start with a scheduled export file, which covers the most common need cheaply and counts as Partial. Add webhooks when several customers ask, and avoid a custom connection for each one."
+ },
+ "see_also": [
+  {
+   "framework": "EnterpriseReady",
+   "item": "Integrations",
+   "url": "https://www.enterpriseready.io/",
+   "match": "covered"
+  }
+ ]
+}

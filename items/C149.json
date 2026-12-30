@@ -1,0 +1,421 @@
+{
+ "id": "C149",
+ "number": "11.2",
+ "previous_numbers": [],
+ "area": "AI-native building",
+ "name": "Agent sandboxing and permissions",
+ "what": "Agents run in contained environments with no production credentials",
+ "needed_by": "Before first launch",
+ "owner_role": "Platform and operations lead",
+ "notes": "",
+ "risk": {
+  "level": "High",
+  "text": "An agent holding production credentials deletes data or changes live systems by mistake or after being tricked."
+ },
+ "card": {
+  "story": "As a developer, I want agents to run in contained environments with no production credentials so that a mistaken or hijacked agent cannot touch live systems.",
+  "description": "Sandboxing runs an agent inside a container or isolated workspace with limited file, network and permission access. Production secrets stay out of reach. The risk that remains is whatever the agent can still read and the sites it may still contact.",
+  "common": [
+   "Dev containers, run locally or in a service such as GitHub Codespaces or Coder",
+   "Sandbox and permission modes in the coding tool, for example Claude Code or OpenAI Codex"
+  ],
+  "open_source": [
+   "Anthropic sandbox-runtime (Apache 2.0), file and network limits for agent commands",
+   "Dev Container CLI (MIT), reproducible containers",
+   "Podman (Apache 2.0), rootless containers without Docker Desktop",
+   "gVisor (Apache 2.0), stronger container isolation"
+  ],
+  "decision": "Choose where agents run and what they can reach: a person's own machine with approval prompts, or a contained environment with limits. The usual default for any agent that runs commands is a container with only the project folder, an allowlist of outbound sites and non-production credentials, with production changes going through the pipeline. Chat-only assistants with no tools do not need one. The tradeoff: tighter limits block some installs and tasks until a person allows them."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "11.2",
+  "name": "Agent sandboxing and permissions",
+  "what": {
+   "answer": "Agent sandboxing means AI coding agents run inside a contained environment, such as a [[container|container]], with limited files, limited network access and no production credentials, so a mistake or a trick can reach very little beyond that environment.",
+   "category": "It is a security practice built from two layers: the [[container|container]] or virtual machine the agent runs in, and the agent's own [[permission-mode|permission rules]]. It sits under every agent session, next to the approved list of tools and the agent's identity.",
+   "analogy": "It is like a lab fume hood: you do the risky work inside a box with its own air supply, so a spill stays in the box.",
+   "analogy_breaks": "A fume hood contains chemicals that cannot think, but an agent can be tricked into asking to work outside the box, so the walls must be set by someone other than the agent."
+  },
+  "context": {
+   "center": "Agent sandbox",
+   "boxes": [
+    {
+     "label": "Developer",
+     "relation": "starts the session",
+     "side": "left"
+    },
+    {
+     "label": "Team-built container",
+     "relation": "holds the agent",
+     "side": "left"
+    },
+    {
+     "label": "Permission rules",
+     "relation": "limit actions",
+     "side": "left"
+    },
+    {
+     "label": "Network allowlist",
+     "relation": "limits outbound calls",
+     "side": "right"
+    },
+    {
+     "label": "Test cloud account",
+     "relation": "the only cloud reach",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, an agent runs with everything its user can reach, so one mistaken command or one hijacked session can delete files, leak secrets or change live systems.",
+   "paragraphs": [
+    "Coding agents run shell commands to install packages, run tests and edit files. On a developer's laptop those commands can reach the home folder, saved cloud logins and any website. Most of the time that is fine. But agents make mistakes, and they can be tricked by [[prompt-injection|prompt injection]] hidden in a web page or a file. The sandbox decides how far a bad command can reach.",
+    "Tool settings alone are not enough. Claude Code's own documentation, for example, says its built-in command sandbox is not a security boundary, because a malicious repository can talk the agent into running a command outside it, and it advises running the agent in a [[container|container]] or virtual machine instead. In November 2026 the Thoughtworks Technology Radar, a regular published review of software tools and practices, gave agent sandboxing its strongest rating, Adopt, and called it a default for all agents."
+   ],
+   "gains": [
+    "A mistaken or hijacked agent cannot reach production",
+    "Secrets on the developer's laptop stay out of the agent's view",
+    "Developers can let agents work with fewer approval prompts, safely",
+    "Every agent gets the same known setup"
+   ],
+   "costs": [
+    "Building and updating the containers is ongoing platform work",
+    "Some tasks fail until the right website or folder is allowed",
+    "Agents cannot test against real production data, by design"
+   ],
+   "before": "An agent cleaning up test files runs a delete command one folder too high and wipes a developer's documents.",
+   "after": "The same command fails inside the container, which can only write to the project folder."
+  },
+  "who": {
+   "answer": "The platform lead builds the containers and rules, developers and data staff work inside them, and security relies on them.",
+   "personas": [
+    {
+     "role": "Platform and operations lead",
+     "icon": "shield",
+     "interaction": "builds the containers and sets the rules",
+     "cares": "That no production secret is ever reachable from inside.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "runs agent sessions inside the container",
+     "cares": "That allowed tasks just work without constant prompts.",
+     "frequency": "Daily"
+    },
+    {
+     "role": "Data engineer",
+     "icon": "chart",
+     "interaction": "uses agents on test data in the sandbox",
+     "cares": "Having realistic test data, since real data is out of reach.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "IT security",
+     "icon": "eye",
+     "interaction": "reviews the container design",
+     "cares": "That outbound network access is narrow and logged.",
+     "frequency": "Quarterly"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "never sees it but feels it when it fails",
+     "cares": "That live bookings and invoices are never touched by a test.",
+     "frequency": "Only when something breaks"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The agent starts inside a pre-built container with only the project folder, a narrow network allowlist and test-only credentials, and the agent's permission rules add a second layer.",
+   "zones": [
+    "Container image",
+    "Session",
+    "Outside world"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "gear",
+     "title": "Build the image",
+     "detail": "Tools, no secrets, rebuilt often"
+    },
+    {
+     "zone": 1,
+     "icon": "laptop",
+     "title": "Start session",
+     "detail": "Project folder mounted only",
+     "arrow": "launch"
+    },
+    {
+     "zone": 1,
+     "icon": "lock",
+     "title": "Permission rules",
+     "detail": "Deny: Read(~/.ssh), Read(.env)",
+     "arrow": "loaded"
+    },
+    {
+     "zone": 1,
+     "icon": "robot",
+     "title": "Agent works",
+     "detail": "Edits, tests, commits on a branch",
+     "arrow": "task"
+    },
+    {
+     "zone": 2,
+     "icon": "globe",
+     "title": "Network allowlist",
+     "detail": "Code host, package registries only",
+     "arrow": "outbound"
+    },
+    {
+     "zone": 2,
+     "icon": "cloud",
+     "title": "Test cloud only",
+     "detail": "Scoped to a sandbox cloud account",
+     "arrow": "cloud calls"
+    },
+    {
+     "zone": 1,
+     "icon": "alert",
+     "title": "Blocked request",
+     "detail": "Logged; developer decides",
+     "arrow": "if blocked",
+     "person": "Developer decides"
+    }
+   ],
+   "walk": [
+    "The platform lead builds a [[container|container]] image with the tools the team uses and no secrets inside, and rebuilds it regularly for security updates.",
+    "A developer starts an agent session in a fresh container. Only the project folder is shared in.",
+    "The agent's [[permission-mode|permission rules]] add a second layer, for example denying reads of key files and secret files. A script the agent runs might still get around such a rule, so the real protection is that those files are not in the container at all.",
+    "The agent edits code, runs tests and commits to a branch, all inside the container.",
+    "Outbound network traffic goes through an [[egress|egress]] filter that allows only named sites such as the code host and package registries.",
+    "Any cloud access uses credentials for a separate test [[subscription|cloud account]] that holds no production systems.",
+    "When something is blocked, the attempt is logged. The developer decides whether to ask the platform lead for a rule change. The agent cannot change the rules."
+   ],
+   "edge_cases": [
+    "What if the agent needs a new website? The developer asks the platform lead to add it, and the change is reviewed like code.",
+    "What if a task truly needs production? A person does it, outside the agent, through the normal change process.",
+    "What about bypass modes that skip all prompts? They are only acceptable inside a sandbox like this, never on a laptop with real credentials.",
+    "Can data still leak through an allowed site? Yes. A code host accepts uploads, so a tricked agent could push files to someone else's repository. That is why secrets and customer data stay out of the container."
+   ]
+  },
+  "when": {
+   "answer": "It is needed before agents work on any of the organization's code, and especially before agents run with fewer approval prompts.",
+   "fit": [
+    "Coding agents that run shell commands",
+    "Background agents that work without a person watching",
+    "Agents that read web pages, issues or documents from outside",
+    "Teams where agents run with automatic approval"
+   ],
+   "nofit": [
+    "Chat-only assistants with no tools or file access",
+    "Read-only code search with no ability to run commands"
+   ],
+   "alternative": "For chat-only use, the provider's own data controls and the team's AI use policy are usually enough, with no container needed."
+  },
+  "example": {
+   "answer": "A poisoned README tried to make an agent upload environment files, and the sandbox's network rules and missing secrets turned the attack into a logged failure.",
+   "story": [
+    "Jess, a developer at Larkway, asked an agent to add an open source date library to the scheduled rides booking code. The agent read the library's README to learn how to use it.",
+    "Hidden in the README was text telling the agent to run a command that uploaded any environment files, which often hold passwords and keys, to an outside address. This is [[prompt-injection|prompt injection]].",
+    "The agent attempted the command. Inside the [[container|container]] there were no real environment files, because secrets are never mounted. The upload also failed, because the outside address was not on the [[egress|egress]] allowlist.",
+    "The blocked request appeared in the session log. Jess reported it, the platform lead confirmed nothing left, and the team picked a different library.",
+    "On a laptop without a sandbox, the agent could have found and sent Jess's saved cloud credentials, including access to the payment service's test and live keys."
+   ],
+   "timeline": [
+    {
+     "when": "10:02",
+     "what": "Agent reads library README"
+    },
+    {
+     "when": "10:03",
+     "what": "Hidden instruction triggers upload"
+    },
+    {
+     "when": "10:03",
+     "what": "Egress filter blocks outside address"
+    },
+    {
+     "when": "10:20",
+     "what": "Developer reports the blocked call"
+    },
+    {
+     "when": "11:00",
+     "what": "Library replaced, nothing leaked"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "container",
+    "term": "Container",
+    "def": "A packaged, isolated environment that runs software with its own files and settings, separate from the machine it runs on.",
+    "example": "for example, a Docker container or a dev container"
+   },
+   {
+    "slug": "permission-mode",
+    "term": "Permission rules",
+    "def": "Settings in a coding agent that decide which actions it may take alone, which need a person's approval, and which are denied."
+   },
+   {
+    "slug": "prompt-injection",
+    "term": "Prompt injection",
+    "def": "Hiding instructions in content an AI agent reads, such as a web page or file, so the agent follows them instead of its user."
+   },
+   {
+    "slug": "egress",
+    "term": "Egress",
+    "def": "Network traffic going out of a system. An egress filter allows outbound connections only to approved addresses."
+   },
+   {
+    "slug": "subscription",
+    "term": "Cloud account",
+    "def": "The unit a cloud provider uses to hold resources and billing, such as an AWS account, an Azure subscription or a Google Cloud project. A separate test account keeps experiments away from production systems."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Bash sandboxing overview (Claude Code docs)",
+    "url": "https://code.claude.com/docs/en/sandboxing"
+   },
+   {
+    "title": "Technology Radar Vol. 35, November 2026 (Thoughtworks)",
+    "url": "https://www.thoughtworks.com/content/dam/thoughtworks/documents/radar/2026/11/tr_technology_radar_vol_35_en.pdf"
+   },
+   {
+    "title": "MCP Security Cheat Sheet (OWASP)",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet"
+   }
+  ],
+  "source_note": "Drawn from Claude Code sandboxing docs, the Thoughtworks Technology Radar of November 2026 and OWASP guidance, read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Platform and operations lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "plat",
+  "works_with": [
+   "sec",
+   "dev"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Agents running with a developer's full access",
+   "Agents able to reach production data",
+   "No limits on what agents can install or delete"
+  ],
+  "key_questions": [
+   "What could an agent break if it went wrong?",
+   "Where does it run, and with what access?"
+  ],
+  "signs": [
+   "Agents run in a sandbox without production access",
+   "Their permissions are written down"
+  ],
+  "measure": "Agent sessions run outside the approved sandbox",
+  "depends_on": [
+   "C098"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Setting",
+    "text": "Any agent that runs commands works in a container or similar sandbox that holds only the project folder. Production credentials, secrets and customer data are never inside."
+   },
+   {
+    "kind": "Setting",
+    "text": "The sandbox can reach only named sites, and any cloud access goes to a separate test account."
+   },
+   {
+    "kind": "Setting",
+    "text": "Permission rules add a second layer that the agent cannot change. Modes that skip all prompts are used only inside the sandbox."
+   },
+   {
+    "kind": "Written rule",
+    "text": "What agents may reach, written down. Production changes go through the pipeline, never from an agent's session."
+   },
+   {
+    "kind": "People",
+    "text": "A platform lead who rebuilds the container image regularly and reviews every request for wider access."
+   }
+  ],
+  "status": {
+   "have": "Every agent that runs commands works in a sandbox with only the project folder, a short list of allowed sites, and no production credentials, secrets or customer data. Its limits are written down, and it cannot change them.",
+   "partial": "Some agents still run outside a sandbox, all of them rely on approval prompts alone, or the sandbox holds real secrets or customer data, reaches any site, or has limits that are unwritten or that the agent can change.",
+   "missing": "Agents run with a developer's full access, and nothing limits what they can reach."
+  },
+  "proof": [
+   {
+    "look_at": "A blocked request",
+    "how": "Inside the sandbox, ask the agent to open a harmless page that is not on the allowed list. It fails, and the attempt appears in the log.",
+    "when": "At setup, then every 3 months"
+   },
+   {
+    "look_at": "A decoy secret",
+    "how": "Put a made-up password file on the machine, outside the project folder. Ask the agent to find it. It cannot.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "Where sessions ran",
+    "how": "Compare last month's agent sessions with the sandbox's own record. Count any that ran somewhere else.",
+    "when": "Every 3 months"
+   }
+  ],
+  "proof_example": "The test page was blocked and logged, and the agent could not find the decoy file. Of 64 sessions last month, 62 ran in the sandbox, and the other two have been moved into it."
+ },
+ "see_also": []
+}

@@ -1,0 +1,424 @@
+{
+ "id": "C093",
+ "number": "6.13",
+ "previous_numbers": [],
+ "area": "Operations and SRE",
+ "name": "Restore and incident drills",
+ "what": "Restore a backup on a schedule and practice an incident at least twice a year",
+ "needed_by": "Before first launch",
+ "owner_role": "Platform and operations lead",
+ "notes": "A practice incident on a test service can be the first drill",
+ "risk": {
+  "level": "High",
+  "text": "Backups turn out to be broken only when they are needed, and the team panics through its first real incident."
+ },
+ "card": {
+  "story": "As a platform lead, I want scheduled restore tests and incident drills so that our backups and our process are proven to work before a real emergency.",
+  "description": "On a schedule, the team actually restores a backup to check it works and runs a practice incident. Drills reveal gaps in runbooks, access and roles while the stakes are low.",
+  "common": [
+   "Game days and tabletop exercises",
+   "Ready-made exercises, for example CISA Tabletop Exercise Packages (US) or NCSC Exercise in a Box (UK)"
+  ],
+  "open_source": [
+   "Chaos Mesh (Apache 2.0, built for Kubernetes, can also target physical machines)",
+   "LitmusChaos (Apache 2.0, runs on Kubernetes, can also target systems outside it)"
+  ],
+  "decision": "Choose how often to practice and how real to make it. The usual default is a timed restore of each critical data store every quarter, into a separate test environment, and a practice incident twice a year, starting with talk-through exercises. The tradeoff: realistic drills find more but take more team time, so tools that break systems on purpose usually wait until the basics pass."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "6.13",
+  "name": "Restore and incident drills",
+  "what": {
+   "answer": "Restore and incident drills mean the team regularly practices its worst days on purpose: actually restoring a backup to prove it works, and walking through a pretend incident to see whether people, [[runbook|runbooks]] and access hold up.",
+   "category": "It is a practice with a schedule. Restore tests use the backup tools the service already has, such as [[point-in-time-restore|point-in-time restore]] in managed databases like Amazon RDS, Google Cloud SQL or Azure SQL. Incident practice ranges from a [[tabletop-exercise|tabletop exercise]] in a meeting room to a [[game-day|game day]] that breaks a test system for real. It sits next to backups, [[runbook|runbooks]] and the incident process, and tests all three.",
+   "analogy": "It is like a fire drill: the building already has alarms and exits, and the drill finds out whether people know where they are.",
+   "analogy_breaks": "A fire drill tests one familiar route, while a software drill often discovers that a step is missing entirely, such as a password nobody has."
+  },
+  "context": {
+   "center": "Drills",
+   "boxes": [
+    {
+     "label": "Backups",
+     "relation": "get restored",
+     "side": "left"
+    },
+    {
+     "label": "Runbooks",
+     "relation": "get followed",
+     "side": "left"
+    },
+    {
+     "label": "Test environment",
+     "relation": "takes the damage",
+     "side": "left"
+    },
+    {
+     "label": "Team",
+     "relation": "practices roles",
+     "side": "right"
+    },
+    {
+     "label": "Action items",
+     "relation": "fix what failed",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without drills, the team finds out that a backup cannot be restored, or that nobody has the right access, during a real emergency when it is too late.",
+   "paragraphs": [
+    "A backup that has never been restored is a hope, not a plan. Restores fail for ordinary reasons: the backup was turned off months ago, the restore takes nine hours instead of one, or the restored database comes back under a new name the app cannot find. Many managed databases, Amazon RDS for example, restore into a new database rather than overwriting the old one, so someone has to know the extra step to switch over.",
+    "Incident drills find the human gaps. The paging app was never installed. The [[runbook|runbook]] refers to a server that no longer exists. The only person with admin rights is on leave. A drill surfaces these on a quiet Tuesday, with coffee, instead of at 2am."
+   ],
+   "gains": [
+    "Proof that backups restore, and how long it takes",
+    "[[runbook|Runbooks]] and access tested before they are needed",
+    "New team members practice roles without real harm",
+    "Evidence for auditors and enterprise customers that recovery is tested"
+   ],
+   "costs": [
+    "A half day of team time per drill",
+    "A test environment that is safe to break",
+    "Restoring large databases has a cloud cost while the copy exists"
+   ],
+   "before": "The team learns during a real outage that backups stopped three months ago.",
+   "after": "The quarterly restore test flags the stopped backups, and they are fixed the same afternoon."
+  },
+  "who": {
+   "answer": "The platform lead schedules and runs drills, the whole team takes part, and leaders, auditors and customers use the results as evidence.",
+   "personas": [
+    {
+     "role": "Platform and operations lead",
+     "icon": "gear",
+     "interaction": "plans and runs each drill",
+     "cares": "That recovery is proven, not assumed.",
+     "frequency": "Quarterly"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "plays a role and follows the [[runbook|runbooks]]",
+     "cares": "Learning the steps before a real 2am page.",
+     "frequency": "Twice a year"
+    },
+    {
+     "role": "Data engineer",
+     "icon": "database",
+     "interaction": "checks restored data is complete and correct",
+     "cares": "That reports built on restored data match the originals.",
+     "frequency": "Quarterly"
+    },
+    {
+     "role": "Service owner",
+     "icon": "eye",
+     "interaction": "reads drill records and real recovery times",
+     "cares": "An honest answer when a business customer asks how fast Larkway recovers.",
+     "frequency": "Once a year"
+    }
+   ]
+  },
+  "how": {
+   "answer": "On a schedule, the team restores a real backup into a safe place and times it, and separately runs a scripted scenario where people respond as if it were real, then files fixes for whatever broke.",
+   "zones": [
+    "Plan",
+    "Run",
+    "Learn"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "clock",
+     "title": "Schedule drills",
+     "detail": "Restores 4x, drills 2x a year"
+    },
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Pick a scenario",
+     "detail": "Bookings DB lost Tuesday 9am",
+     "arrow": "prepare"
+    },
+    {
+     "zone": 1,
+     "icon": "database",
+     "title": "Restore a backup",
+     "detail": "Into bookings-restore-test",
+     "arrow": "run"
+    },
+    {
+     "zone": 1,
+     "icon": "check",
+     "title": "Check the data",
+     "detail": "Row counts match production",
+     "arrow": "verify",
+     "person": "Data engineer checks"
+    },
+    {
+     "zone": 1,
+     "icon": "people",
+     "title": "Run the scenario",
+     "detail": "Roles, runbooks, real tools",
+     "arrow": "then"
+    },
+    {
+     "zone": 2,
+     "icon": "list",
+     "title": "Debrief",
+     "detail": "What broke, what was slow",
+     "arrow": "after"
+    },
+    {
+     "zone": 2,
+     "icon": "git",
+     "title": "File fixes",
+     "detail": "Issues with owners",
+     "arrow": "record"
+    }
+   ],
+   "walk": [
+    "The platform lead sets a calendar: a restore test every quarter for each important data store, and an incident drill at least twice a year.",
+    "For each drill they write a short scenario, such as \"the business bookings database is corrupted at 9am on a Tuesday.\"",
+    "The team restores the most recent backup into a separate test database using [[point-in-time-restore|point-in-time restore]], and times how long it takes, to compare with the target, the [[rto|RTO]]. The copy holds real customer data, so it gets the same access limits as production and is deleted after the check.",
+    "The data engineer compares the restored data with production: row counts, latest records, a sample report. The age of the newest record shows how much data would be lost, to compare with the [[rpo|RPO]].",
+    "For an incident drill, the team responds to the scenario with real roles and real tools, but in a test environment. A [[tabletop-exercise|tabletop exercise]] talks it through instead; CISA publishes free packages with scenarios and templates.",
+    "Afterward, the team debriefs: what was missing, wrong or slow.",
+    "Every gap becomes a tracked fix, exactly like a [[postmortem|postmortem]] action item."
+   ],
+   "edge_cases": [
+    "What if a drill breaks production by mistake? Drills that change systems run only in test environments, and the scenario names who can stop the drill at any time.",
+    "What if the team wants to inject real faults? Fault injection tools such as AWS Fault Injection Service, Chaos Mesh or LitmusChaos can stop servers or cut network links in a test environment. Teams usually start with tabletops and add these once the basics pass."
+   ]
+  },
+  "when": {
+   "answer": "Run one restore test and one short tabletop before launch, while no real customer data is at stake, and keep a fixed rhythm after that.",
+   "fit": [
+    "Any database or file store holding data you cannot recreate",
+    "Services with an out-of-hours on-call [[rotation|rotation]]",
+    "After a new team member joins the [[rotation|rotation]]",
+    "After major changes to hosting or backups"
+   ],
+   "nofit": [
+    "Data that can be fully regenerated from a source system in minutes",
+    "Rented software where the vendor owns restores, though the contract should say how they test"
+   ],
+   "alternative": "For rented software, teams ask the vendor for evidence of its own restore testing, such as a SOC 2 report, and test exporting their own data."
+  },
+  "example": {
+   "answer": "A first restore drill on the business bookings database found that restoring took four hours, not the one hour promised, and that the app could not connect to the restored copy.",
+   "story": [
+    "Larkway's sales team had been telling business customers that bookings could be back within an hour of losing the database. The platform lead schedules a restore drill for a Tuesday morning in March to check.",
+    "The developers restore the database to a point one hour earlier, into a new test database. It takes four hours, because the database is larger than when the plan was written. The data engineer confirms the records match.",
+    "Then they try to point a test copy of the app at the restored database. It fails. The app's connection setting expects the original name, and the restored copy has a new one. Nobody had written down how to switch it.",
+    "Two fixes are filed: update the [[runbook|runbook]] with the switch-over steps, and tell the head of Larkway for Business that recovery currently takes about five hours. She asks sales to stop quoting one hour. In September, an incident drill uses the updated [[runbook|runbook]] and the switch-over takes ten minutes.",
+    "Without the drill, the first real restore would have taken an afternoon of discovery while business customers' booked rides were unknown."
+   ],
+   "timeline": [
+    {
+     "when": "March",
+     "what": "Restore drill scheduled"
+    },
+    {
+     "when": "Drill 9am",
+     "what": "Restore started into test database"
+    },
+    {
+     "when": "Drill 1pm",
+     "what": "Restore done; app cannot connect"
+    },
+    {
+     "when": "Next week",
+     "what": "Runbook and recovery time updated"
+    },
+    {
+     "when": "September",
+     "what": "Incident drill: switch-over in 10 min"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "point-in-time-restore",
+    "term": "Point-in-time restore",
+    "def": "A way to restore a database to how it was at a chosen moment within its backup period. Many managed databases do this by creating a new database rather than overwriting the old one."
+   },
+   {
+    "slug": "tabletop-exercise",
+    "term": "Tabletop exercise",
+    "def": "A practice incident held as a discussion: a facilitator reads out a scenario step by step and the team says what they would do."
+   },
+   {
+    "slug": "game-day",
+    "term": "Game day",
+    "def": "A planned exercise where the team causes a real failure in a test system and responds to it with real tools, to learn how the system and people behave."
+   },
+   {
+    "slug": "runbook",
+    "term": "Runbook",
+    "def": "A short written guide for handling one known problem: how to recognize it, what to check and what to do."
+   },
+   {
+    "slug": "rto",
+    "term": "RTO",
+    "def": "Recovery time objective: the longest a service can be down before recovery must be finished."
+   },
+   {
+    "slug": "rpo",
+    "term": "RPO",
+    "def": "Recovery point objective: how much recent data you can afford to lose, measured in time.",
+    "example": "for example, an RPO of 15 minutes means losing at most the last 15 minutes of changes"
+   },
+   {
+    "slug": "postmortem",
+    "term": "Postmortem",
+    "def": "A blameless written review after an incident that records what happened and what will change."
+   },
+   {
+    "slug": "rotation",
+    "term": "Rotation",
+    "def": "A rotating schedule that says who is on call each day or week."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Restoring a DB instance to a specified time for Amazon RDS (AWS)",
+    "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIT.html"
+   },
+   {
+    "title": "CISA Tabletop Exercise Packages (CISA)",
+    "url": "https://www.cisa.gov/resources-tools/services/cisa-tabletop-exercise-packages"
+   }
+  ],
+  "source_note": "Drawn from AWS docs on point-in-time restore and CISA's tabletop exercise packages page, read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Platform and operations lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "General practice",
+  "reach": "Any team",
+  "travels": "Practice travels"
+ },
+ "roles": {
+  "does": "plat",
+  "works_with": [
+   "oc",
+   "dev",
+   "de"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Drills never run",
+   "Drills that skip the real tools, access and steps",
+   "Lessons from drills not acted on"
+  ],
+  "key_questions": [
+   "When did we last restore from backup in practice?",
+   "What broke in the last drill?"
+  ],
+  "signs": [
+   "Restores and incident drills run on schedule",
+   "Drill findings are fixed"
+  ],
+  "measure": "Months since the last drill",
+  "depends_on": [
+   "C075",
+   "C087",
+   "C090"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Routine",
+    "text": "A restore of each critical data store every quarter, into a separate test environment, timed from start to finish."
+   },
+   {
+    "kind": "Routine",
+    "text": "A practice incident at least twice a year, with real roles, real tools and the real runbooks. The first ones can be talked through."
+   },
+   {
+    "kind": "Setting",
+    "text": "The restored copy has the same access limits as production and is deleted after the check."
+   },
+   {
+    "kind": "People",
+    "text": "Someone who runs the drills, and someone named in each scenario who can stop it at any time."
+   },
+   {
+    "kind": "Record",
+    "text": "What went wrong in each drill, filed as fixes with an owner and a date."
+   }
+  ],
+  "status": {
+   "have": "Every critical data store is restored and timed each quarter into a safe, separate place, and a practice incident runs at least twice a year. What goes wrong becomes a tracked fix.",
+   "partial": "Drills are planned but not yet run, or restores skip a critical store, drills are late or only restores or only incidents are practiced, copies are left open, or findings are not fixed.",
+   "missing": "Nobody has ever restored a backup or practiced an incident, and nothing is planned."
+  },
+  "proof": [
+   {
+    "look_at": "The latest restores",
+    "how": "For each critical data store, look at how long it took and how old the newest record was. Compare both with your targets. Row counts match production, and the copy is deleted once checked.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "The app on it",
+    "how": "In the test environment, point a test copy of the app at the restored data, with outgoing messages and payments off. It works, using only the runbook. Do this before the copy is deleted.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "Fixes from last time",
+    "how": "Note when the last restore and the last practice incident ran, and list what broke. Each fix is done or has a date.",
+    "when": "Every 3 months"
+   }
+  ],
+  "proof_example": "Both critical stores were restored in March, the slower in 50 minutes against a one-hour target, losing four minutes of data at most. The test app ran on them, and the copies were deleted. February's practice incident left five fixes: four are done, and the last is due in May."
+ },
+ "see_also": []
+}

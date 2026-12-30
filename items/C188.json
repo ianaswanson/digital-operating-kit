@@ -1,0 +1,387 @@
+{
+ "id": "C188",
+ "number": "13.12",
+ "previous_numbers": [],
+ "area": "Quality",
+ "name": "Regression test per fixed bug",
+ "what": "Every fixed bug gets a test so it can't quietly return",
+ "needed_by": "First 90 days",
+ "owner_role": "Developer",
+ "notes": "Review suggested combining into 13.1",
+ "risk": {
+  "level": "Low",
+  "text": "Fixed bugs quietly return in later releases, eroding confidence in each release."
+ },
+ "card": {
+  "story": "As a developer, I want every fixed bug to come with a test so that the same bug cannot quietly come back.",
+  "description": "A regression test reproduces a bug, fails before the fix and passes after. It stays in the test suite so future changes that reintroduce the bug are caught.",
+  "common": [
+   "Pull request template with a test-added check",
+   "Bug issue template linking the test",
+   "Required checks on the source host (GitHub, GitLab or Bitbucket)"
+  ],
+  "open_source": [
+   "pytest (MIT), Jest or Vitest (MIT), xUnit (Apache 2.0)"
+  ],
+  "decision": "Choose whether every bug fix must bring a test, or only some. The usual default is every fix: the test fails before it, passes after it, and the reviewer checks both. The tradeoff: small fixes take longer, so many teams allow a written exception for bugs a test cannot reproduce."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "13.12",
+  "name": "Regression test per fixed bug",
+  "what": {
+   "answer": "A regression test per fixed bug means that every bug fix comes with an automated test that fails before the fix and passes after it, and stays in the test suite so the same bug cannot quietly come back.",
+   "category": "It is a team rule, part of the wider testing standard. It sits in the bug-fixing workflow, between the bug report and the merged fix, and is checked during [[code-review|code review]].",
+   "analogy": "It is like adding a new line to an aircraft maintenance checklist after a fault is found: the fix solves today's problem, and the checklist line makes sure every future inspection looks for it.",
+   "analogy_breaks": "A checklist line relies on a person remembering to look, while a regression test runs by itself on every change, forever."
+  },
+  "context": {
+   "center": "Regression test",
+   "boxes": [
+    {
+     "label": "Bug report",
+     "relation": "describes the fault",
+     "side": "left"
+    },
+    {
+     "label": "Developer or agent",
+     "relation": "writes failing test",
+     "side": "left"
+    },
+    {
+     "label": "Reviewer",
+     "relation": "checks it fails first",
+     "side": "right"
+    },
+    {
+     "label": "Test suite",
+     "relation": "keeps it forever",
+     "side": "right"
+    },
+    {
+     "label": "CI pipeline",
+     "relation": "runs it every change",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, a fixed bug can return months later through an unrelated change, and the team pays to find and fix the same problem twice, usually after customers report it again.",
+   "paragraphs": [
+    "A [[regression|regression]] is something that used to work and stopped working. Bugs that were fixed once are a common source, because the code around them keeps changing. A later refactor, a library update or an AI agent tidying up can undo a fix nobody remembers. Without a test, the only alarm is a customer or a support agent noticing.",
+    "Writing the test first has a second benefit. It proves the developer has reproduced the bug. A fix made without a failing test is a guess that the right thing was changed. Anthropic's guidance for Claude Code gives this exact pattern as an example: ask the agent to write a failing test that reproduces the bug, then fix it."
+   ],
+   "gains": [
+    "A fixed bug stays fixed, checked on every change",
+    "The fix is proven to address the real cause",
+    "The test documents the bug for anyone who reads the code later",
+    "Agents refactoring old code are stopped before they undo a fix"
+   ],
+   "costs": [
+    "Each fix takes longer, sometimes doubling the time for a small bug",
+    "Some bugs are hard to reproduce in a test, such as timing problems",
+    "The suite grows, so slow tests must be kept in check"
+   ],
+   "before": "The daylight saving time pickup bug is fixed in March, and comes back the next November.",
+   "after": "A test for the clock change fails on the pull request that would have reintroduced it."
+  },
+  "who": {
+   "answer": "The developer or agent fixing a bug writes the test, the reviewer checks it, and the tech lead keeps the rule in the standard.",
+   "personas": [
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "writes the failing test, then the fix",
+     "cares": "Reproducing the bug quickly and clearly.",
+     "frequency": "Every bug fix"
+    },
+    {
+     "role": "Tech lead",
+     "icon": "eye",
+     "interaction": "approves the fix after seeing the test fail without it, and keeps the [[pr-template|pull request template]] line",
+     "cares": "That the test checks the bug, and that exceptions are rare and written down.",
+     "frequency": "Every bug fix"
+    },
+    {
+     "role": "Support lead",
+     "icon": "phone",
+     "interaction": "files the bug with steps to reproduce",
+     "cares": "Not handling the same complaint twice.",
+     "frequency": "Each customer-reported bug"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "person",
+     "interaction": "never sees it but feels it when it fails",
+     "cares": "A pickup at the time they booked.",
+     "frequency": "Only when something breaks"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The fixer writes a small test that reproduces the bug and watches it fail, then fixes the code, watches it pass, and the [[pipeline|pipeline]] runs that test on every future change.",
+   "zones": [
+    "Bug report",
+    "Laptop or agent",
+    "Source host"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "bug",
+     "title": "Bug reported",
+     "detail": "Issue #212, steps to reproduce"
+    },
+    {
+     "zone": 1,
+     "icon": "code",
+     "title": "Write a test",
+     "detail": "test_dst_pickup_time",
+     "arrow": "assigned"
+    },
+    {
+     "zone": 1,
+     "icon": "alert",
+     "title": "See it fail",
+     "detail": "Expected 6am, got 7am",
+     "arrow": "run"
+    },
+    {
+     "zone": 1,
+     "icon": "gear",
+     "title": "Fix the code",
+     "detail": "Use time zone aware dates",
+     "arrow": "red"
+    },
+    {
+     "zone": 1,
+     "icon": "check",
+     "title": "See it pass",
+     "detail": "Plus whole suite still green",
+     "arrow": "run again"
+    },
+    {
+     "zone": 2,
+     "icon": "git",
+     "title": "Open the PR",
+     "detail": "Links issue #212 and the test",
+     "arrow": "push"
+    },
+    {
+     "zone": 2,
+     "icon": "eye",
+     "title": "Reviewer checks",
+     "detail": "Test fails on old code",
+     "arrow": "review",
+     "person": "Reviewer approves"
+    },
+    {
+     "zone": 2,
+     "icon": "pipeline",
+     "title": "Runs forever",
+     "detail": "Every PR, every night",
+     "arrow": "merged"
+    }
+   ],
+   "walk": [
+    "A bug arrives with steps to reproduce: a ride scheduled for the morning after a daylight saving clock change shows the wrong pickup time.",
+    "Before touching the fix, the developer writes a test using exactly those conditions. It should be the smallest test that shows the bug, usually a [[unit-test|unit test]], since lower-level tests are faster and easier to read.",
+    "They run it and it fails, with the same wrong time the customer saw. A test that passes at this point is not testing the bug.",
+    "Only now do they fix the code.",
+    "They run the test again and it passes. They run the whole suite to make sure the fix broke nothing else.",
+    "The [[pull-request|pull request]] links the bug issue and names the test. The [[pr-template|pull request template]] has a line: 'Bug fixes: regression test added'.",
+    "The reviewer checks that the test would have failed before the fix, by reading it or running it against the old code. For agent fixes, this step matters most.",
+    "Once merged, the test runs in the [[pipeline|pipeline]] on every change. If anyone reintroduces the bug, the test fails and names it."
+   ],
+   "edge_cases": [
+    "What if the bug cannot be reproduced in a test? Write down why on the issue, and add monitoring or a log message that would show if it happens again.",
+    "What if the bug is in data, not code? Add a [[data-test|data test]] that checks for the bad pattern, such as rides that end before they start.",
+    "What if the test is slow? Teams move it down to the smallest level that still shows the bug. A slow journey test often has a fast [[unit-test|unit test]] hiding inside it."
+   ]
+  },
+  "when": {
+   "answer": "It applies to almost every bug fix in code the team maintains.",
+   "fit": [
+    "Bugs in business rules, dates, money or prices",
+    "Bugs reported by customers or support",
+    "Any fix made by an AI agent",
+    "Bugs in code that changes often"
+   ],
+   "nofit": [
+    "Typos in page text, which a test would not usefully protect",
+    "Bugs in a vendor's product the team cannot test",
+    "Configuration mistakes fixed in [[infrastructure-as-code|infrastructure code]], which have their own checks"
+   ],
+   "alternative": "For bugs that cannot be tested in code, teams add a monitoring alert that would catch a repeat."
+  },
+  "example": {
+   "answer": "A test written for a daylight saving time pickup bug caught an agent's later refactor that would have brought the bug back.",
+   "story": [
+    "In March, Larkway's support lead reports that two drivers arrived at 7am instead of 6am on the morning after the clocks went forward. The booking page had been tested for clock changes, but the times sent to drivers had not. A developer writes a test with a ride booked across that night. It fails. They fix the date handling, the test passes, and the fix ships.",
+    "In October, a developer asks an AI agent to simplify the scheduling code. The agent replaces the date library calls with simpler ones. Every test it wrote passes.",
+    "On the [[pull-request|pull request]], the March regression test fails: 'expected 6am, got 7am'. The test name points straight at the old bug. The developer tells the agent to keep the time zone handling, and the suite goes green.",
+    "The November clock change passes without a single wrong pickup. Without the test, the bug would have returned the first weekend of November, and business travelers would have found drivers at their door an hour early."
+   ],
+   "timeline": [
+    {
+     "when": "March",
+     "what": "Clock change bug reported and reproduced"
+    },
+    {
+     "when": "March",
+     "what": "Fix ships with a regression test"
+    },
+    {
+     "when": "October",
+     "what": "Agent refactor undoes the fix"
+    },
+    {
+     "when": "October",
+     "what": "Old test fails on the pull request"
+    },
+    {
+     "when": "November",
+     "what": "Clock change passes cleanly"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "code-review",
+    "term": "Code review",
+    "def": "A teammate reading proposed changes before they are merged, to catch mistakes and share knowledge."
+   },
+   {
+    "slug": "regression",
+    "term": "Regression",
+    "def": "Something that used to work and stopped working after a change. A regression test is a test that guards against one returning."
+   },
+   {
+    "slug": "pr-template",
+    "term": "Pull request template",
+    "def": "A file in a repository whose text is copied into every new pull request, often as a checklist."
+   },
+   {
+    "slug": "pipeline",
+    "term": "Pipeline",
+    "def": "An automated sequence of steps that runs when code changes, such as running tests and then deploying."
+   },
+   {
+    "slug": "unit-test",
+    "term": "Unit test",
+    "def": "A small, fast automated test of one piece of code on its own, such as one function."
+   },
+   {
+    "slug": "pull-request",
+    "term": "Pull request",
+    "def": "A request to merge a set of changes into the main version of the code. Teammates review it before it is merged."
+   },
+   {
+    "slug": "data-test",
+    "term": "Data test",
+    "def": "An automated check on the data itself rather than the code, such as no rides with an end before their start."
+   },
+   {
+    "slug": "infrastructure-as-code",
+    "term": "Infrastructure as code",
+    "def": "Describing cloud resources in text files kept with the code, so a tool can build and check them."
+   }
+  ],
+  "sources": [
+   {
+    "title": "The Practical Test Pyramid (martinfowler.com)",
+    "url": "https://martinfowler.com/articles/practical-test-pyramid.html"
+   },
+   {
+    "title": "Best practices for Claude Code (Claude Code Docs)",
+    "url": "https://code.claude.com/docs/en/best-practices"
+   },
+   {
+    "title": "About protected branches (GitHub Docs)",
+    "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches"
+   }
+  ],
+  "source_note": "Drawn from Martin Fowler's site, Anthropic's Claude Code guidance and GitHub Docs, read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "merged",
+  "date": "2026-12-25",
+  "reason": "The testing standard already asks for a test with every fixed bug; one item now holds the rule and its details",
+  "replaced_by": [
+   "C177"
+  ],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Merged into C177 (13.1): The testing standard already asks for a test with every fixed bug; one item now holds the rule and its details"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Tech lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Software only",
+  "travels": "Stays in software"
+ },
+ "roles": {
+  "does": "dev",
+  "works_with": [
+   "tl"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "The same bug coming back",
+   "Fixing without a test",
+   "Tests added but not run"
+  ],
+  "key_questions": [
+   "Does every fixed bug have a test that would catch it again?",
+   "Has any fixed bug returned?"
+  ],
+  "signs": [
+   "Each fix comes with a regression test",
+   "Returning bugs are rare"
+  ],
+  "measure": "Bugs that came back",
+  "depends_on": [
+   "C177"
+  ]
+ },
+ "see_also": []
+}

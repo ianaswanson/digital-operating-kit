@@ -1,0 +1,456 @@
+{
+ "id": "C031",
+ "number": "2.17",
+ "previous_numbers": [],
+ "area": "Design and research",
+ "name": "Chart and data colors",
+ "what": "An accessible palette and rules for charts and dashboards",
+ "needed_by": "First 90 days",
+ "owner_role": "Data lead",
+ "notes": "",
+ "risk": {
+  "level": "Medium",
+  "text": "Charts use colors that color-blind readers cannot tell apart, so data is misread or unusable."
+ },
+ "card": {
+  "story": "As a data analyst, I want an accessible chart palette and rules so that dashboards are readable for color-blind users and consistent across teams.",
+  "description": "A small set of tested colors for charts plus rules on contrast, labeling and when not to rely on color alone. It is loaded as a theme in the reporting tools.",
+  "common": [
+   "Urban Institute Data Visualization Style Guide",
+   "Viz Palette",
+   "Okabe-Ito color-blind-safe palette (its yellow, orange and sky blue are too light for lines on white)"
+  ],
+  "open_source": [
+   "ColorBrewer palettes (Apache 2.0)",
+   "chroma.js (BSD 3-Clause) palette generation and contrast checks"
+  ],
+  "decision": "Choose between your own chart palette and a color-blind-safe one built into your reporting tool. The usual default for charts that others will see is your own tested set, with separate palettes for categories, ordered values and values around a midpoint, published as a report theme and as design tokens. The built-in one is enough for quick internal charts, but neither should rely on color alone. The tradeoff: a fixed palette limits designers but keeps every chart readable and consistent."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "2.17",
+  "name": "Chart and data colors",
+  "what": {
+   "answer": "Chart and data colors are a small, tested set of colors for charts, maps and dashboards, plus rules on [[contrast|contrast]], labeling and not relying on color alone, loaded as a theme in the team's reporting tools.",
+   "category": "It is a standard with a file behind it: a [[palette|palette]] and a few rules, packaged as a [[report-theme|report theme]] for the team's reporting tool and as [[design-token|design tokens]]. It sits next to the brand colors in the design system, but solves a different problem: telling data apart rather than looking like the brand.",
+   "analogy": "It is like the color code on a transit map: each line has one color everywhere, chosen so riders never confuse two lines.",
+   "analogy_breaks": "A transit map has a fixed set of lines, while a chart [[palette|palette]] has to work for data nobody has seen yet. Both still need labels, because color should never be the only clue."
+  },
+  "context": {
+   "center": "Chart color standard",
+   "boxes": [
+    {
+     "label": "Brand colors",
+     "relation": "inform the palette",
+     "side": "left"
+    },
+    {
+     "label": "Contrast rules",
+     "relation": "set the minimum",
+     "side": "left"
+    },
+    {
+     "label": "Data analysts",
+     "relation": "apply the theme",
+     "side": "left"
+    },
+    {
+     "label": "Reporting tool",
+     "relation": "loads the theme",
+     "side": "right"
+    },
+    {
+     "label": "Customer dashboards",
+     "relation": "show the result",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, charts use colors that [[color-blindness|color-blind]] readers cannot tell apart, each dashboard looks different, and data is misread or unusable.",
+   "paragraphs": [
+    "Default chart colors are chosen to look lively, not to be told apart. A red and green pair for 'on time' and 'late' looks identical to many people with the most common forms of [[color-blindness|color blindness]]. Pale yellow lines vanish against a white background. When each analyst picks colors by eye, the operations dashboard uses blue for airport trips and the finance dashboard uses blue for city trips.",
+    "A tested [[palette|palette]] with simple rules fixes both problems. Accessibility guidance in [[wcag|WCAG]] 2.1 and 2.2 asks that chart lines and bars needed to understand the data have at least 3 to 1 [[contrast|contrast]] against what surrounds them, and that color is not the only way information is shown. Accessibility law such as the ADA or the European Accessibility Act often points to [[wcag|WCAG]] AA as the measure, so dashboards that customers see are in scope."
+   ],
+   "gains": [
+    "Charts readable by [[color-blindness|color-blind]] customers and staff",
+    "The same meaning for the same color across dashboards",
+    "Analysts stop spending time picking colors",
+    "One [[report-theme|theme file]] to update when the [[palette|palette]] changes"
+   ],
+   "costs": [
+    "A limited [[palette|palette]] caps how many categories a chart can show",
+    "Existing dashboards need to be reworked to the new theme",
+    "Some brand colors fail [[contrast|contrast]] and cannot be used for data"
+   ],
+   "before": "A business customer's spend dashboard shows three cost centers in red, orange and green that many viewers cannot tell apart.",
+   "after": "The same chart uses three tested colors with direct labels, and a table of the numbers sits below it for people who cannot see the chart."
+  },
+  "who": {
+   "answer": "The data lead owns the [[palette|palette]], data engineers and analysts apply it, designers align it with the brand, and customers read the charts.",
+   "personas": [
+    {
+     "role": "Data lead",
+     "icon": "chart",
+     "interaction": "owns the [[palette|palette]] and the rules",
+     "cares": "Charts that are accurate, readable and consistent.",
+     "frequency": "A few times a year"
+    },
+    {
+     "role": "Data engineer",
+     "icon": "database",
+     "interaction": "applies the theme to every report",
+     "cares": "A ready theme so they can focus on the data.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Designer and researcher",
+     "icon": "eye",
+     "interaction": "aligns it with the brand and [[design-token|design tokens]]",
+     "cares": "That dashboards look like the rest of the product.",
+     "frequency": "When the palette changes"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "shows the charts to business customers",
+     "cares": "Charts customers can read correctly in a review meeting.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "people",
+     "interaction": "never sees it but feels it when it fails",
+     "cares": "Being able to read their own spending data.",
+     "frequency": "When reading reports"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The data lead picks separate [[palette|palettes]] for categories, ordered values and above-and-below values, tests them for [[color-blindness|color blindness]] and [[contrast|contrast]], writes a few rules, and publishes them as a [[report-theme|report theme]] and [[design-token|design tokens]].",
+   "zones": [
+    "Palette work",
+    "Repository",
+    "Reports"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "chart",
+     "title": "Pick palettes",
+     "detail": "Categorical, sequential, diverging"
+    },
+    {
+     "zone": 0,
+     "icon": "eye",
+     "title": "Color-blind check",
+     "detail": "All pairs still distinct",
+     "arrow": "test"
+    },
+    {
+     "zone": 0,
+     "icon": "check",
+     "title": "Check contrast",
+     "detail": "3:1 against white background",
+     "arrow": "measure"
+    },
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Write the rules",
+     "detail": "Max 6 categories, label directly",
+     "arrow": "document"
+    },
+    {
+     "zone": 1,
+     "icon": "code",
+     "title": "Build theme file",
+     "detail": "chart-theme.json, data colors",
+     "arrow": "package",
+     "person": "Data lead approves"
+    },
+    {
+     "zone": 2,
+     "icon": "gear",
+     "title": "Apply in reports",
+     "detail": "Import theme in reporting tool",
+     "arrow": "publish"
+    },
+    {
+     "zone": 2,
+     "icon": "search",
+     "title": "Review dashboards",
+     "detail": "Spot-check each release",
+     "arrow": "check"
+    }
+   ],
+   "walk": [
+    "The data lead chooses three kinds of [[palette|palette]]: a [[categorical|categorical]] one for unrelated groups such as cost centers, a [[sequential|sequential]] one for ordered values such as trips per hour, and a [[diverging|diverging]] one for values above and below a midpoint. Tools such as ColorBrewer and the Urban Institute style guide offer tested starting points.",
+    "They narrow the choices with ColorBrewer's colorblind-safe filter, then view every color pair in a [[color-blindness|color-blindness]] simulator and drop pairs that become hard to tell apart.",
+    "Each color used for lines and bars is checked for at least 3 to 1 [[contrast|contrast]] against the chart background. The light end of a [[sequential|sequential]] [[palette|palette]] cannot reach that, so map areas get an outline, and their values also appear in labels or a table.",
+    "A one-page rule sheet goes with the [[palette|palette]]: no more than six categories per chart, label lines and bars directly instead of relying on a [[legend|legend]], never use color as the only clue, and give every chart a one-sentence text summary and a table of the numbers for people who use a screen reader.",
+    "The [[palette|palette]] becomes a [[report-theme|report theme]] file for the reporting tool, and the same values go into the team's [[design-token|design tokens]]. In Power BI, for example, the theme is a JSON file whose dataColors list sets the series colors. The file lives in the team's repository.",
+    "Analysts import the theme into each report, so new charts start with the right colors.",
+    "Before each dashboard release, someone spot-checks the charts against the rule sheet."
+   ],
+   "edge_cases": [
+    "What if a chart truly needs more than six categories? Group the smallest into 'Other', or split it into [[small-multiples|small multiples]], one small chart per group.",
+    "What if a team insists on red and green for good and bad? Keep the colors if they want, but add icons or labels so the meaning does not depend on color."
+   ]
+  },
+  "when": {
+   "answer": "It fits any team that publishes charts, maps or dashboards, especially to the public.",
+   "fit": [
+    "Dashboards that customers see, such as monthly spend by cost center",
+    "Charts in reports to leadership or investors",
+    "Maps with colored areas, such as demand by city zone",
+    "Several analysts building reports in the same tool"
+   ],
+   "nofit": [
+    "One-off exploratory charts an analyst will never share",
+    "Photographs and illustrations",
+    "Brand marketing graphics that carry no data"
+   ],
+   "alternative": "For quick internal charts, analysts can use a built-in color-blind-safe [[palette|palette]] in their reporting tool or in Python without the full theme."
+  },
+  "example": {
+   "answer": "A tested [[palette|palette]] and direct labels turned a confusing business spend dashboard into one the customer's travel manager read without asking which line was which.",
+   "story": [
+    "Larkway's business owner is preparing a quarterly review with the first company using scheduled rides for business. The draft dashboard shows monthly ride spend for each of the customer's cost centers, using the reporting tool's default colors, with three cost centers in shades of green and red.",
+    "The designer views it through a [[color-blindness|color-blindness]] simulator and sees three nearly identical lines. The data engineer applies the team's [[report-theme|theme file]], which switches the lines to three tested colors from the [[categorical|categorical]] [[palette|palette]].",
+    "Following the rule sheet, the data engineer also labels each line with the cost center name at its end and removes the [[legend|legend]]. The data lead reviews the dashboard and approves it.",
+    "At the review, the customer's travel manager reads the chart without asking which line is which, and the dashboard passes the team's accessibility check.",
+    "Without the standard, the chart would have gone out with colors some viewers could not separate, and the comparison between cost centers would have been lost on them."
+   ],
+   "timeline": [
+    {
+     "when": "Monday",
+     "what": "Draft dashboard uses default colors"
+    },
+    {
+     "when": "Tuesday",
+     "what": "Simulator shows three lines look alike"
+    },
+    {
+     "when": "Tuesday",
+     "what": "Theme applied, lines relabeled"
+    },
+    {
+     "when": "Wednesday",
+     "what": "Data lead approves"
+    },
+    {
+     "when": "Thursday",
+     "what": "Customer review, chart read correctly"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "palette",
+    "term": "Palette",
+    "def": "A fixed set of colors chosen to be used together."
+   },
+   {
+    "slug": "categorical",
+    "term": "Categorical palette",
+    "def": "Colors for groups with no order, such as cost centers, where each color should look clearly different from the others."
+   },
+   {
+    "slug": "sequential",
+    "term": "Sequential palette",
+    "def": "Shades running from light to dark for ordered values, such as low to high population."
+   },
+   {
+    "slug": "diverging",
+    "term": "Diverging palette",
+    "def": "Two color ranges meeting at a neutral midpoint, for values above and below a reference, such as change from last year."
+   },
+   {
+    "slug": "color-blindness",
+    "term": "Color blindness",
+    "def": "A common condition where some colors, often red and green, are hard to tell apart."
+   },
+   {
+    "slug": "contrast",
+    "term": "Contrast",
+    "def": "How different two colors look in brightness, measured as a ratio. WCAG asks for at least 3 to 1 for chart elements needed to understand the data."
+   },
+   {
+    "slug": "wcag",
+    "term": "WCAG",
+    "def": "The Web Content Accessibility Guidelines, the international standard for accessible web content. Level AA is the usual legal target."
+   },
+   {
+    "slug": "design-token",
+    "term": "Design token",
+    "def": "A named value for a visual choice, such as a color, stored once and used by code, design tools and reports."
+   },
+   {
+    "slug": "legend",
+    "term": "Legend",
+    "def": "The key on a chart that says which color stands for which group."
+   },
+   {
+    "slug": "small-multiples",
+    "term": "Small multiples",
+    "def": "A grid of small charts with the same axes, one per group, instead of one crowded chart."
+   },
+   {
+    "slug": "report-theme",
+    "term": "Report theme",
+    "def": "A file that sets the colors and fonts for every chart in a reporting tool such as Power BI, Tableau or Looker, so new charts start with the agreed palette."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Understanding Success Criterion 1.4.11: Non-text Contrast (W3C)",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html"
+   },
+   {
+    "title": "Urban Institute Data Visualization Style Guide",
+    "url": "https://urbaninstitute.github.io/graphics-styleguide/"
+   },
+   {
+    "title": "ColorBrewer 2.0",
+    "url": "https://colorbrewer2.org/"
+   },
+   {
+    "title": "Create custom report themes in Power BI Desktop (Microsoft Learn)",
+    "url": "https://learn.microsoft.com/power-bi/create-reports/report-themes-create-custom"
+   }
+  ],
+  "source_note": "Drawn from W3C WCAG guidance, the Urban Institute style guide, ColorBrewer and Microsoft Learn on report themes, checked 24 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Data lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "General practice",
+  "reach": "Technical teams",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "dl",
+  "works_with": [
+   "dr",
+   "de"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": [
+   "own_data_platform"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "Colors that color-blind users cannot tell apart",
+   "Different colors for the same measure in different charts",
+   "Red and green as the only signal",
+   "Charts with no text summary or table of the numbers"
+  ],
+  "key_questions": [
+   "Can someone with color blindness read this chart?",
+   "Does the same measure use the same color everywhere?"
+  ],
+  "signs": [
+   "Charts use the agreed palette",
+   "Palettes pass a color-blindness check"
+  ],
+  "measure": "Charts using colors outside the palette",
+  "depends_on": [
+   "C026"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Setting",
+    "text": "A report theme and design tokens with three tested palettes: for categories, for ordered values, and for values around a midpoint."
+   },
+   {
+    "kind": "Written rule",
+    "text": "One page of chart rules: no more than six categories, labels on the lines and bars, enough contrast, and never color as the only clue."
+   },
+   {
+    "kind": "Written rule",
+    "text": "Every chart has a one-sentence text summary and a table of the numbers. The same measure has the same color everywhere."
+   },
+   {
+    "kind": "People",
+    "text": "A data lead who tests the palettes for color blindness and contrast, and approves them."
+   },
+   {
+    "kind": "Routine",
+    "text": "Before each dashboard release, someone checks the charts against the rules."
+   }
+  ],
+  "status": {
+   "have": "Charts that others see use one tested, color-blind-safe palette. None relies on color alone, and each has labels, a text summary and a table of the numbers.",
+   "partial": "A palette or some chart rules are agreed, but the palette is untested, or some shared charts ignore it, rely on color alone, or lack labels, a summary or a table.",
+   "missing": "No palette or rules are agreed, and charts use whatever colors the tool or the analyst picks."
+  },
+  "proof": [
+   {
+    "look_at": "Five shared charts",
+    "how": "View each in a color-blindness simulator. Every line and bar can still be told apart and has a label.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Reading without color",
+    "how": "Ask a colleague one question about a chart. They answer it from the text summary and table alone.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Colors off the palette",
+    "how": "In the latest reports, count the charts that use other colors. Each one is fixed or has a reason.",
+    "when": "Every 3 months"
+   }
+  ],
+  "proof_example": "Four of five charts passed in the simulator, and we added labels to the fifth. A colleague answered from the table alone. One chart in the latest reports was off the palette and is now fixed.",
+  "small_team": "Quick charts that only the team sees can use the color-blind-safe palette built into the reporting tool. They still need labels."
+ },
+ "see_also": []
+}

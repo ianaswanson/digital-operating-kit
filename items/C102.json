@@ -1,0 +1,453 @@
+{
+ "id": "C102",
+ "number": "7.6",
+ "previous_numbers": [],
+ "area": "Security and compliance",
+ "name": "Two owners and emergency access",
+ "what": "Every critical account (code host, cloud, billing, domains, identity, app stores, paging, AI admin) has two owners, a team mailbox and a tested emergency login",
+ "needed_by": "Before first launch",
+ "owner_role": "Platform and operations lead",
+ "notes": "",
+ "risk": {
+  "level": "High",
+  "text": "One person leaves or is unreachable and nobody can get into the code host or hosting accounts, pay the bill or renew a domain."
+ },
+ "card": {
+  "story": "As a platform lead, I want two owners and a tested emergency login for every critical account so that one person leaving or getting locked out never locks out the team.",
+  "description": "Critical accounts such as the code host, hosting, billing, domains and AI tools each have two named owners and use a team mailbox. A break-glass emergency account is stored safely and tested regularly.",
+  "common": [
+   "Code host organization (GitHub, GitLab or Bitbucket) with at least two owners",
+   "Shared team mailbox for every account's recovery email",
+   "Registrar, billing and paging accounts held by the organization, not a person"
+  ],
+  "open_source": [],
+  "decision": "Choose how many people can run each critical account, and how you get in when none of them can. The usual default is two named owners per account, recovery email to a team mailbox, and two emergency logins with hardware keys stored in separate places, an alert on any use, and a test every quarter. Where a central IT group already owns an account, agree on who covers what. The tradeoff: more owners make a lockout less likely, but every extra admin is another target for attackers."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "7.6",
+  "name": "Two owners and emergency access",
+  "what": {
+   "answer": "Every account the team cannot work without has at least two named people who can run it, recovery email that goes to a [[shared-mailbox|team mailbox]], and a sealed [[emergency-access-account|emergency login]] that is tested on a schedule.",
+   "category": "It is an access policy, not a product. It covers the code host, cloud accounts and their billing, domain names, paging tools and AI tool admin consoles, next to the organization's [[sso|single sign-on]] through an [[identity-provider|identity provider]] and the team's [[password-manager|password manager]]. Who owns the accounts is 5.1 and 5.14; this item covers who can get in when the usual person cannot.",
+   "analogy": "It is like a building with two keyholders and a fire key in a lockbox: daily access goes through the keyholders, and the lockbox opens only when neither can be reached.",
+   "analogy_breaks": "Opening a lockbox is silent, but an [[emergency-access-account|emergency login]] sends an alert the moment it is used."
+  },
+  "context": {
+   "center": "Two owners + emergency",
+   "boxes": [
+    {
+     "label": "Code host org",
+     "relation": "has two owners",
+     "side": "left"
+    },
+    {
+     "label": "Cloud account",
+     "relation": "has two owners",
+     "side": "left"
+    },
+    {
+     "label": "Domain registrar",
+     "relation": "renews the site name",
+     "side": "left"
+    },
+    {
+     "label": "Team mailbox",
+     "relation": "receives recovery mail",
+     "side": "right"
+    },
+    {
+     "label": "Emergency account",
+     "relation": "sealed in a safe",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, one resignation, lost phone or locked account can leave the whole team unable to deploy, pay a bill or renew the public website's name.",
+   "paragraphs": [
+    "On small teams, whoever sets up an account usually ends up owning it. A developer creates the code host organization with a personal email. A product lead puts the domain name on a personal card. Nobody notices until that person is on leave, has left, or loses the phone that holds their [[mfa|second sign-in factor]]. Recovery then means days of vendor support tickets, if it works at all.",
+    "Vendors now say this directly. GitHub's documentation says the [[organization-owner|organization owner]] role should be limited, but to no fewer than two people. AWS recommends a business-managed group email for the account's top-level login, strong multifactor sign-in on it, and an alert whenever it is used. Identity providers such as Microsoft Entra ID recommend at least two [[emergency-access-account|emergency access accounts]]. In a multi-account setup, AWS also recommends removing root credentials from member accounts and managing them centrally."
+   ],
+   "gains": [
+    "No single absence stops deploys, payments or renewals",
+    "Recovery email lands in a [[shared-mailbox|team mailbox]] that outlives any one job",
+    "Emergency logins are rare, alerted and reviewed after every use",
+    "Auditors get one current list of who holds admin rights"
+   ],
+   "costs": [
+    "Someone must update the owner list whenever people join or leave",
+    "Each [[emergency-access-account|emergency login]] needs a test at least every 90 days",
+    "Every admin is a target for attackers, so the count stays at two or three, not everyone",
+    "The team mailbox can reset every critical account, so only the named owners can read it, it needs strong sign-in, and forwarding rules are blocked and alerted."
+   ],
+   "before": "The only code host owner is hiking with no signal, and nobody else can add the new contractor.",
+   "after": "The second owner adds the contractor in two minutes, and the [[shared-mailbox|team mailbox]] gets the confirmation."
+  },
+  "who": {
+   "answer": "The platform lead keeps the list, two people per account hold the keys, IT security holds the deepest [[emergency-access-account|emergency logins]], and finance co-owns billing.",
+   "personas": [
+    {
+     "role": "Platform and operations lead",
+     "icon": "shield",
+     "interaction": "keeps the owner list and runs the quarterly test",
+     "cares": "That every critical account has two owners who can actually sign in.",
+     "frequency": "Quarterly, and at every staff change"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "is one of the two code host owners",
+     "cares": "Not being the one person a vacation depends on.",
+     "frequency": "Rarely, but it matters on the bad day"
+    },
+    {
+     "role": "IT security",
+     "icon": "key",
+     "interaction": "configures the [[emergency-access-account|emergency accounts]] and watches their alert",
+     "cares": "That [[emergency-access-account|emergency logins]] are used only in real emergencies.",
+     "frequency": "Every alert, and every 90 days"
+    },
+    {
+     "role": "Finance and budget",
+     "icon": "money",
+     "interaction": "co-owns the cloud and domain billing",
+     "cares": "That invoices and card changes never stall on one person.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "never sees it but feels it when it fails",
+     "cares": "That the business portal's web address never lapses.",
+     "frequency": "Never, if it works"
+    }
+   ]
+  },
+  "how": {
+   "answer": "You list the critical accounts, give each one two owners and a team recovery address, create [[emergency-access-account|emergency logins]] whose keys sit in separate safes, alert on any use, and test them on a schedule.",
+   "zones": [
+    "Shared list",
+    "Admin consoles",
+    "Locked safes",
+    "Alerting"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "List the accounts",
+     "detail": "Code, cloud, domain, billing, AI"
+    },
+    {
+     "zone": 1,
+     "icon": "people",
+     "title": "Add second owner",
+     "detail": "Code host org: 2 owners minimum",
+     "arrow": "for each"
+    },
+    {
+     "zone": 1,
+     "icon": "mail",
+     "title": "Set recovery email",
+     "detail": "Recovery goes to team mailbox",
+     "arrow": "then"
+    },
+    {
+     "zone": 1,
+     "icon": "key",
+     "title": "Create break-glass",
+     "detail": "2 accounts outside normal rules",
+     "arrow": "in identity",
+     "person": "IT security"
+    },
+    {
+     "zone": 2,
+     "icon": "lock",
+     "title": "Store the keys",
+     "detail": "Passkeys in 2 separate safes",
+     "arrow": "seal"
+    },
+    {
+     "zone": 3,
+     "icon": "alert",
+     "title": "Alert on use",
+     "detail": "Any sign-in: critical alert",
+     "arrow": "watch"
+    },
+    {
+     "zone": 2,
+     "icon": "check",
+     "title": "Test each quarter",
+     "detail": "Sign in, one admin task, log it",
+     "arrow": "every 90 days",
+     "person": "Two people present"
+    },
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Update the list",
+     "detail": "Swap owners when staff leave",
+     "arrow": "record"
+    }
+   ],
+   "walk": [
+    "The platform lead lists every account whose loss would stop work: the code host, cloud accounts and their top-level logins, billing, the [[identity-provider|identity provider]]'s top admin, the [[domain-registrar|domain registrar]] and DNS host, the [[password-manager|password manager]], mobile app store developer accounts, paging and AI tool admin consoles. For an app, include who can reach its signing keys (4.14).",
+    "Each account gets a second named owner. On GitHub, for example, that means two people with the [[organization-owner|organization owner]] role.",
+    "Recovery and billing email points to a [[shared-mailbox|team mailbox]], not a personal inbox, so password resets and renewal notices reach whoever is working. Domains are registered in the organization's legal name, with transfer lock on (5.14).",
+    "IT security creates two [[emergency-access-account|emergency access accounts]] in the [[identity-provider|identity provider]] and the cloud account. They are kept out of sign-in rules that could block them and do not depend on any one outside system.",
+    "Each account signs in with a [[passkey|passkey]] on a hardware key. The keys sit in two safes in different places, and only named people know the combinations.",
+    "Any sign-in to an [[emergency-access-account|emergency account]] sends a top-priority alert to administrators, so drills, real uses and misuse are all seen.",
+    "At least every 90 days, two people open a safe, sign in, perform one admin task and log the result. They also confirm who may open the safes.",
+    "When someone leaves or changes roles, their owner rights are removed, a replacement is named, and safe combinations are changed if they knew them."
+   ],
+   "edge_cases": [
+    "What if an [[emergency-access-account|emergency account]] is used and nobody expected it? The alert goes out, the sign-in logs are kept, and the team reviews whether it was a drill, a real emergency or misuse.",
+    "What if a vendor allows only one owner? The login belongs to the [[shared-mailbox|team mailbox]], it is stored in a shared [[password-manager|password manager]] vault that two people can open, and the exception goes on the list.",
+    "What if both owners leave at once? That is the case the [[emergency-access-account|emergency accounts]] cover, and why the quarterly test matters."
+   ]
+  },
+  "when": {
+   "answer": "It applies to any account whose loss would stop the team's work or take a public service offline.",
+   "fit": [
+    "Code hosting, such as a GitHub, GitLab or Bitbucket organization",
+    "Cloud accounts and their billing",
+    "Domain names for public websites and apps",
+    "Paging tools and admin consoles for AI coding tools"
+   ],
+   "nofit": [
+    "Personal accounts that hold no team data",
+    "Low-stakes tools a person could recreate in an hour",
+    "Systems a parent organization's central IT already manages with its own emergency process"
+   ],
+   "alternative": "For low-stakes tools, teams sign in through the organization's [[sso|single sign-on]], so IT security can restore access without a separate [[emergency-access-account|emergency login]]."
+  },
+  "example": {
+   "answer": "A broken sign-in rule locked every admin out of the cloud console the evening before a busy conference weekend, and an [[emergency-access-account|emergency account]] fixed it in ten minutes.",
+   "story": [
+    "In January, the lead of Larkway's platform team lists the critical accounts with the tech lead. Two surprises: the domain for the business portal is registered to a developer's personal email, and the code host organization has one owner.",
+    "The team moves domain recovery to the [[shared-mailbox|team mailbox]], adds a second [[organization-owner|organization owner]], and confirms with security that two [[emergency-access-account|emergency access accounts]] exist and were tested in the last 90 days.",
+    "In June, the developer who first registered the domain takes a job elsewhere. The renewal notice arrives in the [[shared-mailbox|team mailbox]], and finance renews it on time.",
+    "In October, a new sign-in rule in the [[identity-provider|identity provider]], meant for contractors, is set up wrong. It blocks every admin from the cloud console the evening before a conference weekend full of booked airport rides. A security engineer and a colleague open a safe, sign in with an [[emergency-access-account|emergency account]] that the rule cannot block, and undo the rule in ten minutes. The alert fires, and the next morning's review records a real emergency.",
+    "Without the plan, admins would have spent the weekend on a vendor support case with no way into the cloud console, and in June the domain could have lapsed, sending business customers to a dead page."
+   ],
+   "timeline": [
+    {
+     "when": "January",
+     "what": "List finds two one-person accounts"
+    },
+    {
+     "when": "February",
+     "what": "Second owner and team mailbox added"
+    },
+    {
+     "when": "June",
+     "what": "Domain renewed from the team mailbox"
+    },
+    {
+     "when": "Oct, Fri 6pm",
+     "what": "Bad sign-in rule locks out admins"
+    },
+    {
+     "when": "Oct, 6:10pm",
+     "what": "Emergency account undoes the rule"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "sso",
+    "term": "Single sign-on",
+    "def": "One organization login that opens many tools, so staff do not keep a separate password for each. Also called SSO."
+   },
+   {
+    "slug": "identity-provider",
+    "term": "Identity provider",
+    "def": "The service that holds staff accounts and handles sign-in to other tools, for example Okta, Google Workspace or Microsoft Entra ID."
+   },
+   {
+    "slug": "password-manager",
+    "term": "Password manager",
+    "def": "An encrypted app that stores logins, such as 1Password or Bitwarden. A shared vault in it lets several named people open the same login without passing it around in chat."
+   },
+   {
+    "slug": "mfa",
+    "term": "Second sign-in factor",
+    "def": "Something you have, such as a phone app or a hardware key, checked in addition to your password. Using one is called multifactor authentication, or MFA."
+   },
+   {
+    "slug": "organization-owner",
+    "term": "Organization owner",
+    "def": "The top role in a code host organization, for example an owner in GitHub or GitLab. Owners have full control, including adding and removing members, changing billing and deleting repositories."
+   },
+   {
+    "slug": "emergency-access-account",
+    "term": "Emergency access account",
+    "def": "A rarely used admin login kept for the moment normal admins cannot sign in. Often called a break-glass account.",
+    "example": "for example, when a sign-in rule accidentally blocks everyone"
+   },
+   {
+    "slug": "shared-mailbox",
+    "term": "Team mailbox",
+    "def": "An email address that belongs to the team, not a person, and that several members can read. Also called a shared mailbox or group email."
+   },
+   {
+    "slug": "domain-registrar",
+    "term": "Domain registrar",
+    "def": "The company you pay each year to hold a web address. If the renewal fails, the address stops working and someone else can buy it."
+   },
+   {
+    "slug": "passkey",
+    "term": "Passkey",
+    "def": "A sign-in method that replaces the password with a cryptographic key stored on a device, such as a USB hardware key. Fake login pages cannot steal it."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Roles in an organization (GitHub Docs)",
+    "url": "https://docs.github.com/en/organizations/managing-peoples-access-to-your-organization-with-roles/roles-in-an-organization"
+   },
+   {
+    "title": "Root user best practices for your AWS account (AWS IAM)",
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html"
+   },
+   {
+    "title": "Manage emergency access admin accounts (Microsoft Learn)",
+    "url": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access"
+   }
+  ],
+  "source_note": "Drawn from GitHub Docs on organization roles, AWS root user best practices and Microsoft's emergency access guidance, read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Core text made neutral"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Store accounts and signing keys named, pointing to Mobile app releases (4.14)"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Platform and operations lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "plat",
+  "works_with": [
+   "sec",
+   "fin",
+   "dev"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "One person holds the only keys",
+   "Emergency access that is never tested",
+   "Break-glass accounts used day to day"
+  ],
+  "key_questions": [
+   "If the main admin were unreachable, could someone else get in?",
+   "When did we last test emergency access?"
+  ],
+  "signs": [
+   "Every critical account has two owners",
+   "Emergency access is tested and logged"
+  ],
+  "measure": "Critical accounts with one owner",
+  "depends_on": [
+   "C066"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Record",
+    "text": "A list of every account you cannot work without: code host, cloud, billing, domains, sign-in, password manager, app stores, paging and AI admin. Each has two named owners."
+   },
+   {
+    "kind": "Setting",
+    "text": "Recovery and billing email goes to a team mailbox, and accounts and domains belong to the organization, not a person."
+   },
+   {
+    "kind": "Setting",
+    "text": "Two emergency logins that everyday sign-in rules cannot block. Their hardware keys sit in separate safe places, and any use sends an alert."
+   },
+   {
+    "kind": "Routine",
+    "text": "Every quarter, two people test an emergency login, log the result and confirm who may open the safes."
+   },
+   {
+    "kind": "Routine",
+    "text": "When an owner leaves or changes roles, a replacement is named, the old rights are removed, and safe combinations they knew are changed."
+   }
+  ],
+  "status": {
+   "have": "Every critical account has two owners and recovers through a team mailbox, or has a written exception that two people can open. Two emergency logins are stored apart and raise an alert when used.",
+   "partial": "The accounts are listed or some have two owners, but others rest on one person or a personal email, or the emergency logins are missing, stored together or silent when used.",
+   "missing": "Nobody has listed the critical accounts, and getting in depends on whoever set each one up."
+  },
+  "proof": [
+   {
+    "look_at": "An emergency sign-in",
+    "how": "Two people open a safe, sign in with the emergency login and do one harmless admin task. The alert reaches the administrators. Log it and lock the key away again.",
+    "when": "Every 3 months, taking the logins in turn"
+   },
+   {
+    "look_at": "Owners and recovery email",
+    "how": "Open the admin page of each critical account. The owners and recovery address shown there match your list, and both owners still work here.",
+    "when": "Every 3 months"
+   }
+  ],
+  "proof_example": "The second emergency login worked in six minutes, and the alert arrived in one. Thirteen of fourteen accounts matched the list. The paging tool had one owner, and a second was added that day.",
+  "small_team": "A person working alone names someone they trust, such as a business partner, as second owner. That person knows where the emergency key is and has used it once."
+ },
+ "see_also": []
+}

@@ -1,0 +1,430 @@
+{
+ "id": "C100",
+ "number": "7.4",
+ "previous_numbers": [],
+ "area": "Security and compliance",
+ "name": "AI use policy",
+ "what": "What data may go to AI tools, and what AI output must be checked",
+ "needed_by": "Before first launch",
+ "owner_role": "IT executive",
+ "notes": "",
+ "risk": {
+  "level": "High",
+  "text": "Staff paste confidential or personal data into AI tools, and unchecked AI output reaches customers."
+ },
+ "card": {
+  "story": "As a developer using AI coding agents, I want a clear policy on what data can go to AI tools so that I use them confidently without leaking customer information.",
+  "description": "An AI use policy says which tools are approved, what data may be shared with them and which outputs need human review. It sets the line between helpful use and risky use.",
+  "common": [
+   "NIST AI Risk Management Framework",
+   "AI use policy templates, such as the GovAI Coalition's for public bodies",
+   "ISO/IEC 42001 (AI management systems)"
+  ],
+  "open_source": [],
+  "decision": "Choose which AI tools are approved, what data each may receive, and which output a person must check. The usual default is one page tied to data classification (8.1): public and internal data in approved tools, confidential data only where a tool is cleared for it, and human review of all AI-written code and customer-facing text. Coding agents also follow 3.3. The tradeoff: a strict list protects data but pushes people toward unapproved tools if requests are slow, so answer quickly and review the page every six months."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "7.4",
+  "name": "AI use policy",
+  "what": {
+   "answer": "An AI use policy is a short written set of rules that says which AI tools the team may use, what data may go into them, and which AI output a person must check before it is used.",
+   "category": "It is a policy, owned by a manager and kept current by the team. It sits next to [[data-classification|data classification]], which decides what data is sensitive, and the tool register, which records which tools are approved, such as the business plans of ChatGPT, Claude, Gemini or Microsoft Copilot and an approved coding agent. Rules for coding agents live in 3.3.",
+   "analogy": "It works like a company's rules for outside contractors: which contractors are approved, which files they may see, and who checks their work before it is used.",
+   "analogy_breaks": "Contractors sign a contract and arrive in person, but AI tools can be added to a browser or an editor in seconds, so the policy must cover tools nobody announced."
+  },
+  "context": {
+   "center": "AI use policy",
+   "boxes": [
+    {
+     "label": "Data classification",
+     "relation": "sets data levels",
+     "side": "left"
+    },
+    {
+     "label": "Tech lead and CTO",
+     "relation": "own and approve",
+     "side": "left"
+    },
+    {
+     "label": "Team members",
+     "relation": "follow it daily",
+     "side": "left"
+    },
+    {
+     "label": "Approved AI tools",
+     "relation": "listed by name",
+     "side": "right"
+    },
+    {
+     "label": "Human reviewer",
+     "relation": "checks AI output",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, each person decides alone what to paste into AI tools, so customer data leaks into unapproved services and unchecked AI text reaches customers.",
+   "paragraphs": [
+    "Many teams now use AI coding agents and chat assistants every day. But every prompt is data leaving the team's hands. A developer debugging a booking import might paste a real company's staff list into a free chatbot. A researcher might ask an assistant to summarize interview notes that name riders. Nobody means harm, and nothing stops it.",
+    "The policy can also say where AI coding agents may run: away from real customer data, with access limited to what the task needs, and with their code reviewed like anyone's."
+   ],
+   "gains": [
+    "Staff use AI with confidence instead of guessing what is allowed",
+    "Customer and confidential data stays out of unapproved tools",
+    "AI-written code and customer-facing text always get a named human reviewer",
+    "A clear answer when an auditor or a business customer asks how the company uses AI"
+   ],
+   "costs": [
+    "Someone must keep the approved tool list current as tools change monthly",
+    "Some convenient free tools will be off limits",
+    "Review steps add time to AI-assisted work"
+   ],
+   "before": "A developer pastes a real business customer's staff list into a free chatbot to debug an import.",
+   "after": "The same developer uses an approved tool with made-up test data, and the policy says so in one line."
+  },
+  "who": {
+   "answer": "An IT executive owns and approves it, the tech lead and security staff keep it current, everyone on the team follows it, and customers feel it when it works because their data stays put.",
+   "personas": [
+    {
+     "role": "IT executive",
+     "icon": "flag",
+     "interaction": "approves the policy",
+     "cares": "That AI use is defensible to the board, auditors and customers.",
+     "frequency": "Reviewed twice a year"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "follows it when using coding agents",
+     "cares": "Knowing which tools and data are fine without asking each time.",
+     "frequency": "Daily"
+    },
+    {
+     "role": "Data lead",
+     "icon": "chart",
+     "interaction": "checks a dataset's level before using AI on it",
+     "cares": "Not breaking the rules by accident.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Records and privacy",
+     "icon": "doc",
+     "interaction": "advises on what privacy law allows and what to keep",
+     "cares": "That personal data use has a lawful basis and AI chats used for decisions can be found later.",
+     "frequency": "A few times a year"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "person",
+     "interaction": "never sees it but feels it when it fails",
+     "cares": "That details given to Larkway do not end up in someone else's AI service.",
+     "frequency": "Only when something goes wrong"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The policy maps each data level to the tools allowed for it, names the review each kind of output needs, and is checked whenever a new tool or use comes up.",
+   "zones": [
+    "Policy document",
+    "Daily work",
+    "Review"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "List approved tools",
+     "detail": "Business AI plan, coding agent"
+    },
+    {
+     "zone": 0,
+     "icon": "lock",
+     "title": "Map data to tools",
+     "detail": "Public and internal only",
+     "arrow": "then"
+    },
+    {
+     "zone": 0,
+     "icon": "eye",
+     "title": "Set review rules",
+     "detail": "Code: PR. Customer text: editor",
+     "arrow": "then"
+    },
+    {
+     "zone": 0,
+     "icon": "check",
+     "title": "Approve and publish",
+     "detail": "ai-use-policy.md in handbook",
+     "arrow": "sign off",
+     "person": "CTO approves"
+    },
+    {
+     "zone": 1,
+     "icon": "robot",
+     "title": "Use AI at work",
+     "detail": "Test data, never real records",
+     "arrow": "daily"
+    },
+    {
+     "zone": 1,
+     "icon": "chat",
+     "title": "Ask about new tool",
+     "detail": "Request form, answer in 5 days",
+     "arrow": "new need"
+    },
+    {
+     "zone": 2,
+     "icon": "people",
+     "title": "Human checks output",
+     "detail": "Reviewer named on the PR",
+     "arrow": "before use",
+     "person": "Reviewer signs off"
+    },
+    {
+     "zone": 2,
+     "icon": "clock",
+     "title": "Review the policy",
+     "detail": "Every 6 months or on new law",
+     "arrow": "on schedule"
+    }
+   ],
+   "walk": [
+    "The team lists the AI tools it may use, preferring business plans whose terms say the vendor does not train on or keep the team's prompts.",
+    "Each [[data-classification|data classification]] level is matched to what AI may touch. A common rule allows only public and internal data in general AI tools, and keeps confidential customer data out unless a tool is approved for it. The policy also covers AI that reads data on its own: meeting recorders and note takers, AI features turned on inside approved tools, browser extensions, and agent connectors (11.1).",
+    "The policy says what review each output needs. AI-written code goes through a normal [[pull-request|pull request]]. Text for customers gets a human editor. Decisions about people, such as a driver's account, are never left to AI alone.",
+    "The CTO approves it, and it goes into the team handbook where everyone can find it.",
+    "In daily work, people use approved tools with test data or public data. A developer debugging an import uses made-up records instead of a real company's file.",
+    "When someone wants a new tool or a new kind of use, they ask through a short form. The owner answers within a set time, so people are not tempted to work around the rule.",
+    "Before AI output is used, a named person checks it. This is called keeping a [[human-in-the-loop|human in the loop]].",
+    "The policy is reviewed on a schedule and whenever laws, vendor terms or tools change, using a framework such as the [[ai-rmf|NIST AI RMF]] (version 1.0, with a 2.0 draft out for comment) to check nothing is missed."
+   ],
+   "edge_cases": [
+    "What if a tool is approved but a vendor changes its terms? The tool register owner checks terms at renewal and the tool can be pulled from the list.",
+    "What if someone already pasted sensitive data? They report it at once. The team treats it as a possible breach and follows the breach reporting steps (7.5).",
+    "What if an AI model is part of the product, like a price estimate? The policy covers staff use; a product model also needs its own risk review and human checks on high-stakes outputs."
+   ]
+  },
+  "when": {
+   "answer": "It is needed before the team uses AI on any real work, and it matters most where customer data or customer-facing text is involved.",
+   "fit": [
+    "Any team whose staff use AI chat, coding agents or AI features in office tools",
+    "Services that handle personal data, such as bookings, payments or driver records",
+    "Code written or changed by AI agents"
+   ],
+   "nofit": [
+    "A setting with no AI tools at all, which is rare now",
+    "AI models built into the product that decide things about people, such as Larkway's price estimate: a staff use policy does not cover them, and they need their own risk review."
+   ],
+   "alternative": "Where a parent company or larger organization already has a policy, the team writes a one-page addendum covering its own tools and review steps instead of a separate policy."
+  },
+  "example": {
+   "answer": "The policy stopped a developer from sending a real customer's staff list to an unapproved tool and caught an AI-drafted email with a wrong date.",
+   "story": [
+    "Larkway's team is building the import that lets a business customer upload its staff list for scheduled rides. A developer hits a bug that only appears with real-looking data. Their first idea is to paste a customer's actual file into a free AI chatbot.",
+    "The policy is one page in the handbook, and the developer knows the rule: only public or internal data goes into AI tools, and only approved tools. They generate fake staff records instead and use the team's approved coding agent. The bug is found in an hour.",
+    "A week later, the designer uses an assistant to draft the email that tells business customers when monthly invoices start. The policy says customer-facing text needs a human editor. The product lead spots that the AI wrote 1 March instead of 1 April and fixes it before it is sent.",
+    "When a large prospective customer's security team asks how Larkway uses AI, the head of Larkway for Business sends the one-page policy and tool list.",
+    "Without the policy, a real company's staff details would have gone to a vendor with no contract, and every business customer would have been told the wrong date."
+   ],
+   "timeline": [
+    {
+     "when": "2 Feb",
+     "what": "Policy approved, added to handbook"
+    },
+    {
+     "when": "10 Feb",
+     "what": "Developer uses fake records"
+    },
+    {
+     "when": "17 Feb",
+     "what": "Editor catches wrong date in AI draft"
+    },
+    {
+     "when": "18 Feb",
+     "what": "Corrected email goes to customers"
+    },
+    {
+     "when": "3 March",
+     "what": "Policy shared with a prospect"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "data-classification",
+    "term": "Data classification",
+    "def": "Sorting information into levels, such as public, internal, confidential and restricted, by how much harm its exposure would cause. Each level has rules for how it may be used."
+   },
+   {
+    "slug": "pull-request",
+    "term": "Pull request",
+    "def": "A request to merge a set of code changes. Teammates read it and approve before it is merged, which is where AI-written code gets its human check."
+   },
+   {
+    "slug": "human-in-the-loop",
+    "term": "Human in the loop",
+    "def": "A rule that a qualified person reviews AI output before it is used or sent, instead of trusting it automatically.",
+    "example": "for example, an editor reading an AI-drafted email before it goes to customers"
+   },
+   {
+    "slug": "ai-rmf",
+    "term": "NIST AI RMF",
+    "def": "The AI Risk Management Framework from the US National Institute of Standards and Technology, published in January 2023, with a Generative AI Profile added in July 2024. It is voluntary and organized in four functions: Govern, Map, Measure and Manage. In December 2026 NIST released a draft version 2.0, renamed the Super Intelligence Risk Management Framework (NIST SP 2400-101), which keeps the same four functions; comments close in February 2027."
+   }
+  ],
+  "sources": [
+   {
+    "title": "AI Risk Management Framework (NIST)",
+    "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+   },
+   {
+    "title": "Generative AI Profile, NIST AI 600-1 (NIST)",
+    "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+   },
+   {
+    "title": "Super Intelligence Risk Management Framework (SI RMF 2.0), initial public draft (NIST)",
+    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.2400-101.ipd.pdf"
+   }
+  ],
+  "source_note": "Drawn from NIST's AI Risk Management Framework page, its Generative AI Profile and the December 2026 draft SI RMF 2.0, read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "IT executive",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": [
+   "Status of the NIST SI RMF 2.0 draft (SP 2400-101); comments close 8 February 2027"
+  ]
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "General practice",
+  "reach": "Any team",
+  "travels": "As code: reviewed text"
+ },
+ "roles": {
+  "does": "dcio",
+  "works_with": [
+   "sec",
+   "rec",
+   "tl"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "No policy, so people guess",
+   "A policy so strict that people ignore it",
+   "A policy that never changes as tools change"
+  ],
+  "key_questions": [
+   "What may AI tools be used for, and what never?",
+   "When did we last update the policy?"
+  ],
+  "signs": [
+   "Everyone knows the AI policy",
+   "It is reviewed at least every six months"
+  ],
+  "measure": "Months since the policy was reviewed",
+  "depends_on": [
+   "C109",
+   "C129"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "One page that lists the approved AI tools and what data each may receive, matched to your data levels (8.1). It also covers meeting recorders, browser extensions, AI features inside other tools and agent connectors."
+   },
+   {
+    "kind": "Written rule",
+    "text": "What a person must check before use: all AI-written code and all text for customers. Decisions about people are never left to AI alone."
+   },
+   {
+    "kind": "Routine",
+    "text": "A short form for asking about a new tool or use, answered within a set time."
+   },
+   {
+    "kind": "People",
+    "text": "A manager who owns the page and reviews it every six months, and sooner when a law, a vendor's terms or a tool changes."
+   },
+   {
+    "kind": "Written rule",
+    "text": "Anyone who shares sensitive data by mistake reports it at once, and it is handled as a possible breach (7.5)."
+   }
+  ],
+  "status": {
+   "have": "Everyone has the page and works by it: approved tools, allowed data, a person checking code and customer text, and no decision about people left to AI alone. It was reviewed in the last six months, and new requests get an answer on time.",
+   "partial": "There is a page, but it is out of date, unknown to some staff, or silent on data, checking or decisions about people. Or people follow habits that nobody has written down.",
+   "missing": "There is no page, and each person decides which AI tools to use and what to put in them."
+  },
+  "proof": [
+   {
+    "look_at": "A short quiz",
+    "how": "Everyone answers three made-up cases without giving a name: may this data go in this tool, who checks this text, what do you do after a mistake. Share only the totals.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "Ten pieces of work",
+    "how": "Pick ten recent code changes or customer texts made with AI help. Each shows who checked it before it was used.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "AI tools in use",
+    "how": "Compare the AI tools, extensions and connectors on work accounts with the approved list. Look at tool names only, never at what people typed.",
+    "when": "Every 3 months"
+   }
+  ],
+  "proof_example": "Eleven of twelve people got all three cases right, and the page now has a clearer line on meeting recorders. Ten of ten sampled pieces named a checker. One unapproved extension was removed."
+ },
+ "see_also": [
+  {
+   "framework": "DORA capability catalog",
+   "item": "Clear and communicated AI stance",
+   "url": "https://dora.dev/capabilities",
+   "match": "covered"
+  }
+ ]
+}

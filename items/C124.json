@@ -1,0 +1,425 @@
+{
+ "id": "C124",
+ "number": "9.6",
+ "previous_numbers": [],
+ "area": "Running the team",
+ "name": "Team handbook",
+ "what": "The written way of working the team adopts: meetings, review rules, tools and links to its other guides",
+ "needed_by": "First 90 days",
+ "owner_role": "Tech lead",
+ "notes": "The decisions from the design workshop are a good starting point. Review suggested combining with 9.14",
+ "risk": {
+  "level": "Low",
+  "text": "Everyone works their own way, so handoffs and reviews take longer than they should."
+ },
+ "card": {
+  "story": "As a team member, I want our way of working written in a handbook so that norms are clear, new people learn fast and we can improve it deliberately.",
+  "description": "A team handbook captures how the team works: values, meetings, review rules, communication and tools. It lives in version control so anyone can propose changes.",
+  "common": [
+   "Team handbook in a repository or wiki",
+   "GitLab Handbook (public example)",
+   "GOV.UK Service Manual",
+   "Working agreements"
+  ],
+  "open_source": [
+   "MkDocs 1.x (BSD 2-Clause), static site from Markdown; check its maintenance status before choosing it",
+   "Docusaurus (MIT), documentation site",
+   "Material for MkDocs (MIT), support ends 5 May 2027; its makers now build Zensical (MIT)"
+  ],
+  "decision": "Choose where the handbook lives: text files in a repository, or a wiki with version history. The usual default for a software team is text files changed by pull request, so anyone can propose a change, the history shows why, and AI agents can read it. The tradeoff: a wiki is easier for people who do not code, but changes can slip in without review."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "9.6",
+  "name": "Team handbook",
+  "what": {
+   "answer": "A team handbook is the written, versioned description of how the team works: its values, meetings, review rules, communication habits and tools, kept where anyone on the team can propose a change.",
+   "category": "It is a living document, usually a folder of short pages in a [[repository|repository]] on the source host or in a wiki. It sits below the [[team-charter|team charter]], which says why the team exists, and links out to detailed guides such as the [[onboarding-guide|onboarding guide]] and [[runbook|runbooks]].",
+   "analogy": "It is like a restaurant kitchen's binder of house rules and recipes: anyone new can read how things are done here, and the chef updates a page when a better way is found.",
+   "analogy_breaks": "A kitchen binder is usually changed by the chef alone, while a team handbook expects every member to propose edits through review."
+  },
+  "context": {
+   "center": "Team handbook",
+   "boxes": [
+    {
+     "label": "Team charter",
+     "relation": "sets its purpose",
+     "side": "left"
+    },
+    {
+     "label": "Team members",
+     "relation": "propose changes",
+     "side": "left"
+    },
+    {
+     "label": "Retrospectives",
+     "relation": "surface edits",
+     "side": "left"
+    },
+    {
+     "label": "Onboarding guide",
+     "relation": "links from it",
+     "side": "right"
+    },
+    {
+     "label": "Business partners",
+     "relation": "read how we work",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without a handbook, the team's way of working lives in people's heads, so new hires learn it by trial and error and improvements are forgotten after the meeting that agreed on them.",
+   "paragraphs": [
+    "Every team has habits: how a change gets reviewed, when stand-up happens, which chat channel is for urgent issues, what 'done' means. Unwritten, these habits drift. Two developers apply different review rules. A [[retrospective|retrospective]] agrees on a fix, and three weeks later nobody remembers it.",
+    "A handbook writes the habits down in one searchable place. Because it lives in version control, a change to how the team works is a [[pull-request|pull request]] that everyone can read and discuss. The history shows what changed, when and why. Public examples such as GitLab's company handbook and the GOV.UK Service Manual show the same idea at large scale."
+   ],
+   "gains": [
+    "New people learn the team's rules in days, not months",
+    "Agreed improvements stick, because they are written and reviewed",
+    "Disagreements point to a page, not to who remembers better",
+    "Partners on other teams can see how the team works"
+   ],
+   "costs": [
+    "Someone must prune stale pages, or readers stop trusting it",
+    "Writing things down takes time the team could spend building",
+    "Non-developers may need help using Git to propose edits"
+   ],
+   "before": "A new designer asks three people how code review works and gets three different answers.",
+   "after": "They read one page on review rules, then propose a fix to a confusing line in their first week."
+  },
+  "who": {
+   "answer": "The tech lead keeps it tidy, every team member edits it, and new hires and partners read it.",
+   "personas": [
+    {
+     "role": "Tech lead",
+     "icon": "people",
+     "interaction": "maintains it and approves changes",
+     "cares": "That each page is current and short.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "proposes edits after [[retrospective|retrospectives]]",
+     "cares": "That agreed rules are written down and followed.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "Designer and researcher",
+     "icon": "search",
+     "interaction": "writes the research and design pages",
+     "cares": "That research practice is part of how the team works, not an extra.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "Data engineer",
+     "icon": "person",
+     "interaction": "reads it first as a new hire",
+     "cares": "Learning the rules without feeling lost.",
+     "frequency": "First weeks"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "reads how to work with the team",
+     "cares": "Knowing how to request work and what to expect.",
+     "frequency": "Occasionally"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The handbook is a set of Markdown pages in a [[repository|repository]]; anyone proposes changes through a [[pull-request|pull request]], the team reviews, and the merged version is the current rule.",
+   "zones": [
+    "Retrospective",
+    "Source host",
+    "Team"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "chat",
+     "title": "Spot a problem",
+     "detail": "Reviews take 3 days to start"
+    },
+    {
+     "zone": 0,
+     "icon": "people",
+     "title": "Agree on a change",
+     "detail": "Review within 1 working day",
+     "arrow": "discuss"
+    },
+    {
+     "zone": 1,
+     "icon": "doc",
+     "title": "Edit the page",
+     "detail": "handbook/code-review.md",
+     "arrow": "owner writes"
+    },
+    {
+     "zone": 1,
+     "icon": "git",
+     "title": "Open pull request",
+     "detail": "Title: review within 1 day",
+     "arrow": "push"
+    },
+    {
+     "zone": 1,
+     "icon": "eye",
+     "title": "Team reviews",
+     "detail": "2 approvals for rule changes",
+     "arrow": "comments",
+     "person": "Tech lead approves"
+    },
+    {
+     "zone": 1,
+     "icon": "check",
+     "title": "Merge",
+     "detail": "History keeps the old rule",
+     "arrow": "approved"
+    },
+    {
+     "zone": 2,
+     "icon": "mail",
+     "title": "Announce",
+     "detail": "Post the change in team chat",
+     "arrow": "merged"
+    },
+    {
+     "zone": 2,
+     "icon": "clock",
+     "title": "Prune quarterly",
+     "detail": "Check pages older than 6 months",
+     "arrow": "each quarter"
+    }
+   ],
+   "walk": [
+    "A problem comes up, often in a [[retrospective|retrospective]]. For example, reviews take three days to start and work piles up.",
+    "The team agrees on a change: someone starts every review within one working day. One person takes the job of writing it down.",
+    "That person edits the right page in the handbook folder. Pages are short Markdown files, one topic each.",
+    "They open a [[pull-request|pull request]] so the change is visible and can be discussed in writing.",
+    "Teammates comment. Rule changes need two approvals so they are not one person's preference. The tech lead approves.",
+    "Merging makes the new rule current. Git history keeps the old wording, the date and who approved it.",
+    "The author posts a one-line note in team chat so nobody misses the change.",
+    "Every quarter, the tech lead lists pages not touched in six months, and each page's owner confirms or updates it."
+   ],
+   "edge_cases": [
+    "What if someone breaks a handbook rule? The first question is whether the rule is wrong. If it is, change the page. If not, talk it through.",
+    "What if a designer is not comfortable with Git? The web editors on GitHub, GitLab and Bitbucket let anyone edit a page and open a [[pull-request|pull request]] from the browser.",
+    "What if a page conflicts with company policy? Company policy wins, and the page links to it instead of restating it."
+   ]
+  },
+  "when": {
+   "answer": "Start it in the team's first 90 days with the rules the team already follows, and keep it alongside the work forever.",
+   "fit": [
+    "Any team that expects to hire or rotate people",
+    "Teams that run [[retrospective|retrospectives]] and want changes to stick",
+    "Teams with members from different backgrounds, such as design and data",
+    "Teams that other teams need to work with"
+   ],
+   "nofit": [
+    "Step-by-step procedures for one service, which belong in [[runbook|runbooks]]",
+    "Company-wide HR or IT policy, which the handbook should link to, not copy",
+    "Private matters about individuals, which do not belong in a shared document"
+   ],
+   "alternative": "Teams that do not keep documents in Git keep the same pages in a wiki such as Confluence, Notion or SharePoint with version history turned on."
+  },
+  "example": {
+   "answer": "A [[retrospective|retrospective]] fix to slow reviews at Larkway became a handbook rule, and the history later explained it to a confused new hire.",
+   "story": [
+    "The team building scheduled rides for business started its handbook with five short pages on the rules it already followed. In month three, a [[retrospective|retrospective]] found that reviews on the booking service often waited three days to start.",
+    "The team agreed that someone would start each review within one working day, and that the author would post the link in team chat. The developer edited the code review page and opened a [[pull-request|pull request]]. Two teammates approved and it merged the same afternoon.",
+    "Review waits dropped to under a day within two weeks. The tech lead noted it in the next [[retrospective|retrospective]].",
+    "In month seven, the newly hired data engineer asked why reviews were treated as so urgent. Instead of a long explanation, the tech lead linked the [[pull-request|pull request]] that changed the rule, with the original problem in its description.",
+    "Without the handbook, the rule would have faded once the people who agreed on it got busy, and the new engineer would have learned it by having a review sit for days."
+   ],
+   "timeline": [
+    {
+     "when": "Month 1",
+     "what": "Handbook started with five pages"
+    },
+    {
+     "when": "Month 3",
+     "what": "Retro: reviews wait 3 days"
+    },
+    {
+     "when": "Month 3",
+     "what": "Rule change merged"
+    },
+    {
+     "when": "Month 4",
+     "what": "Review waits under 1 day"
+    },
+    {
+     "when": "Month 7",
+     "what": "New hire reads the history"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "repository",
+    "term": "Repository",
+    "def": "A folder of files tracked by Git that keeps every past version and who changed it."
+   },
+   {
+    "slug": "team-charter",
+    "term": "Team charter",
+    "def": "A short document, signed off by leadership, stating why the team exists, who it serves and what work it does and does not take on."
+   },
+   {
+    "slug": "onboarding-guide",
+    "term": "Onboarding guide",
+    "def": "A checklist and guide that takes a new hire from day one to shipping a first small change."
+   },
+   {
+    "slug": "runbook",
+    "term": "Runbook",
+    "def": "Step-by-step instructions for running or fixing one service, such as how to restart it or restore its data."
+   },
+   {
+    "slug": "pull-request",
+    "term": "Pull request",
+    "def": "A request to merge a set of changes into the main version of the files. Teammates read it, comment and approve before it is merged."
+   },
+   {
+    "slug": "retrospective",
+    "term": "Retrospective",
+    "def": "A regular team meeting, often at the end of a work cycle, to discuss what went well, what did not, and what to change."
+   }
+  ],
+  "sources": [
+   {
+    "title": "The GitLab Handbook",
+    "url": "https://handbook.gitlab.com/handbook/about/"
+   },
+   {
+    "title": "Service Manual (GOV.UK)",
+    "url": "https://www.gov.uk/service-manual"
+   },
+   {
+    "title": "Working agreements play (Atlassian Team Playbook)",
+    "url": "https://www.atlassian.com/team-playbook/plays/working-agreements"
+   }
+  ],
+  "source_note": "Drawn from GitLab's public handbook, the GOV.UK Service Manual and Atlassian's Team Playbook. Page dated 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Tech lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "General practice",
+  "reach": "Any team",
+  "travels": "As code: reviewed text"
+ },
+ "roles": {
+  "does": "tl",
+  "works_with": [
+   "dev",
+   "dr"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "A handbook nobody reads",
+   "Rules that differ from what the team actually does",
+   "A handbook that never changes"
+  ],
+  "key_questions": [
+   "Could a new person learn how we work from the handbook?",
+   "When did we last change it?"
+  ],
+  "signs": [
+   "The handbook matches practice",
+   "It is updated after retrospectives"
+  ],
+  "measure": "Months since the handbook was updated",
+  "depends_on": [
+   "C122"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Record",
+    "text": "A handbook in one place, with short pages on one topic each: meetings, reviews, tools and links to other guides."
+   },
+   {
+    "kind": "Written rule",
+    "text": "How a page gets changed, and who approves a change to a rule."
+   },
+   {
+    "kind": "People",
+    "text": "A named owner for each page."
+   },
+   {
+    "kind": "Routine",
+    "text": "Each quarter, owners confirm or update pages nobody has touched in six months."
+   }
+  ],
+  "status": {
+   "have": "The main ways of working are written down, each page has an owner, and anyone can propose a change.",
+   "partial": "Pages exist but are out of date, have no owner, or cover only part of how the team works.",
+   "missing": "How the team works is learned by asking around."
+  },
+  "proof": [
+   {
+    "look_at": "A page against practice",
+    "how": "Pick two pages and compare them with what the team did last week. They match, or the page gets fixed.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Recent changes",
+    "how": "The history shows changes in the past quarter, some of them from retrospectives (9.19).",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "Two pages checked: one matched, and the other was corrected the same day. Five changes this quarter, two from retrospectives."
+ },
+ "see_also": []
+}

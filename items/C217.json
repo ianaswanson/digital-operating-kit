@@ -1,0 +1,392 @@
+{
+ "id": "C217",
+ "number": "1.19",
+ "previous_numbers": [],
+ "area": "Product",
+ "name": "Experiments and A/B tests",
+ "what": "Trying a change on some users and not others, and measuring the difference, before deciding to keep it",
+ "needed_by": "First year",
+ "owner_role": "Product lead",
+ "notes": "",
+ "risk": {
+  "level": "Medium",
+  "text": "Changes ship on opinion, nobody knows which ones helped, and a change that quietly hurt sign-ups stays in for months."
+ },
+ "card": {
+  "story": "As the product lead, I want to test a change on part of our users first, so that we keep what works and drop what does not.",
+  "description": "The team writes a hypothesis and a success measure before the test, shows the change to a random share of users with a feature flag or test tool, runs it long enough to be sure, and records the result and the decision.",
+  "common": [
+   "Feature flags with percentage rollouts",
+   "An experimentation tool such as Statsig (now run by Amplitude), Optimizely or LaunchDarkly experiments",
+   "Product analytics to measure the result",
+   "A shared log of experiments and outcomes"
+  ],
+  "open_source": [
+   "GrowthBook (MIT core) feature flags and experiments",
+   "Unleash (AGPL v3 from version 8) feature flags"
+  ],
+  "decision": "Choose which changes get an experiment and how results are decided. The usual default is to test changes to key steps such as sign-up or checkout, with one main measure set in advance and a minimum run time. The tradeoff: experiments take longer than shipping, and small services may not have enough users for a clear result."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "name": "Experiments and A/B tests",
+  "what": {
+   "answer": "An experiment, often called an [[ab-test|A/B test]], shows a change to some users and not others, so the team can measure whether the change helped before keeping it.",
+   "category": "It is a practice with a tool behind it. It relies on [[feature-flag|feature flags]] to show the change to some users, and on [[product-analytics|product analytics]] to measure what they do.",
+   "analogy": "It is like a shop trying a new layout in half its branches for a month before changing all of them.",
+   "analogy_breaks": "Branches differ in many ways, while an online test splits users at random, so the change is the only difference."
+  },
+  "context": {
+   "center": "Experiment",
+   "boxes": [
+    {
+     "label": "Hypothesis",
+     "relation": "says what to expect",
+     "side": "left"
+    },
+    {
+     "label": "Feature flags",
+     "relation": "split the users",
+     "side": "left"
+    },
+    {
+     "label": "Product analytics",
+     "relation": "measure the result",
+     "side": "right"
+    },
+    {
+     "label": "Experiment log",
+     "relation": "records the decision",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without experiments, changes ship on opinion and nobody knows which ones helped or hurt.",
+   "paragraphs": [
+    "A team redesigns its sign-up page and sign-ups fall the next month. Was it the new page, the season or a price change? Without a comparison, nobody can say, so the redesign stays and the argument continues.",
+    "An experiment settles it. Half of new visitors see the new page and half see the old one, at random, at the same time. The team decides in advance what counts as better, runs the test long enough to be sure, and keeps the winner."
+   ],
+   "gains": [
+    "Decisions rest on evidence, not the loudest opinion",
+    "Harmful changes are caught before everyone sees them",
+    "The team learns what users respond to"
+   ],
+   "costs": [
+    "Tests take weeks, not days",
+    "Small services may not have enough users for a clear answer",
+    "Running two versions adds code to clean up later"
+   ],
+   "before": "A redesign ships and sign-ups fall; nobody knows why.",
+   "after": "The redesign runs against the old page for three weeks and loses, so it is dropped."
+  },
+  "who": {
+   "answer": "The product lead decides what to test, the data lead checks the result is sound, developers build both versions, and each user sees just one of them.",
+   "personas": [
+    {
+     "role": "Product lead",
+     "icon": "person",
+     "interaction": "writes the hypothesis and makes the call",
+     "cares": "Keeping changes that help.",
+     "frequency": "Each test"
+    },
+    {
+     "role": "Data lead",
+     "icon": "chart",
+     "interaction": "sets the measure and checks the result",
+     "cares": "That a result is real, not noise.",
+     "frequency": "Each test"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "builds both versions behind a flag",
+     "cares": "Removing the loser afterwards.",
+     "frequency": "Each test"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "people",
+     "interaction": "never sees it, but gets the better version",
+     "cares": "A service that works well.",
+     "frequency": "Never knowingly"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Write the hypothesis and measure first, split users at random with a flag, run for a set time, then keep or drop the change and record why.",
+   "zones": [
+    "Team",
+    "Product",
+    "Analytics"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Write hypothesis",
+     "detail": "New form lifts sign-ups by 5%"
+    },
+    {
+     "zone": 1,
+     "icon": "flag",
+     "title": "Split users",
+     "detail": "50% see new, 50% old",
+     "arrow": "flag"
+    },
+    {
+     "zone": 2,
+     "icon": "chart",
+     "title": "Measure",
+     "detail": "Sign-ups per visitor",
+     "arrow": "collect"
+    },
+    {
+     "zone": 2,
+     "icon": "clock",
+     "title": "Run long enough",
+     "detail": "At least two full weeks",
+     "arrow": "wait"
+    },
+    {
+     "zone": 0,
+     "icon": "check",
+     "title": "Decide and record",
+     "detail": "Keep, drop or retest",
+     "arrow": "result",
+     "person": "Product lead"
+    }
+   ],
+   "walk": [
+    "The product lead writes a [[hypothesis|hypothesis]]: what the change should do, and the one measure that will show it. This happens before anything is built.",
+    "A [[feature-flag|feature flag]] shows the new version to a random half of users and the old version to the rest.",
+    "[[product-analytics|Product analytics]] count the measure for each group, plus one or two others that must not get worse, such as cancellations or complaints.",
+    "Before the test starts, the data lead works out how many users it needs to show the expected difference, and that sets the end date, at least two full weeks away. The test runs to that date even if early numbers look good. It stops early only if the change is doing harm.",
+    "The product lead keeps or drops the change, and the result goes in the experiment log."
+   ],
+   "edge_cases": [
+    "What if the result is unclear? That does not prove there is no difference; the test may have been too small. Keep the simpler version, or run a larger test if the change matters.",
+    "What if the test touches price, fairness or safety? Some changes should not be tested on people at all, and charging people different prices can break trust or the law. The team decides that before the test, with legal advice, and checks that the privacy notice and any cookie consent cover testing. A version that wins by hiding a fee or a way out is not a winner (2.23)."
+   ]
+  },
+  "when": {
+   "answer": "Use it for changes to steps that matter, once enough people use the service to measure a difference.",
+   "fit": [
+    "Sign-up, checkout and other key steps",
+    "Pricing pages and plan choices",
+    "Changes the team disagrees about"
+   ],
+   "nofit": [
+    "Fixes for clear bugs",
+    "Legal or accessibility changes that must ship to everyone",
+    "Services with only a few dozen users"
+   ],
+   "alternative": "With few users, usability testing with a handful of people gives faster, more useful answers."
+  },
+  "example": {
+   "answer": "A three-week test stopped a redesign that would have cut bookings.",
+   "story": [
+    "Larkway's Business team believes a shorter confirm screen will help more riders finish booking. Priya, the product lead, writes the [[hypothesis|hypothesis]]: the share of riders who finish booking rises by 5 percent.",
+    "Wen, the data lead, works out that the test needs three weeks of bookings. A flag shows the short screen to a random half of riders, and analytics count finished bookings for each half.",
+    "The short screen loses by 4 percent: riders miss the option to add a stop. Priya drops it and records why. The team then tests a version that keeps the stop option. That one wins, and it ships to everyone.",
+    "Without the test, the first short screen would have shipped to everyone, and the drop would have been blamed on the weather."
+   ],
+   "timeline": [
+    {
+     "when": "Week 0",
+     "what": "Hypothesis written"
+    },
+    {
+     "when": "Weeks 1-3",
+     "what": "Test runs"
+    },
+    {
+     "when": "Week 4",
+     "what": "Dropped and logged"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "ab-test",
+    "term": "A/B test",
+    "def": "An experiment where users are split at random between version A and version B and the results compared."
+   },
+   {
+    "slug": "feature-flag",
+    "term": "Feature flag",
+    "def": "A setting that turns part of a service on or off, for everyone or for some users, without deploying new code."
+   },
+   {
+    "slug": "product-analytics",
+    "term": "Product analytics",
+    "def": "Tools that count what people do in a product, such as how many who open a form finish it."
+   },
+   {
+    "slug": "hypothesis",
+    "term": "Hypothesis",
+    "def": "A written guess that a test can prove wrong, saying what a change should do and by how much.",
+    "example": "for example, a shorter form will lift sign-ups by 5 percent"
+   }
+  ],
+  "sources": [
+   {
+    "title": "A/B testing: comparative studies (GOV.UK)",
+    "url": "https://www.gov.uk/guidance/ab-testing-comparative-studies"
+   },
+   {
+    "title": "Digital Services Playbook (US DOGE Service, formerly US Digital Service)",
+    "url": "https://playbook.usds.gov/"
+   }
+  ],
+  "source_note": "Drawn from GOV.UK guidance on A/B testing, read 24 December 2026, and the US Digital Services Playbook, read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-23",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Content written after the check against outside frameworks: DORA team experimentation, US Digital Services Playbook play 12"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Pointed to 2.23 for tests that win through unfair design"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Product lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 3: first year",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "General practice",
+  "reach": "Any team",
+  "travels": "Practice travels"
+ },
+ "roles": {
+  "does": "pl",
+  "works_with": [
+   "dl",
+   "dev"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": [
+   "outside_users",
+   "software_is_product"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "Deciding the winner after looking at the results",
+   "Stopping a test the day it looks good",
+   "Testing everything, so nothing ships"
+  ],
+  "key_questions": [
+   "What result would make us keep this, decided now?",
+   "Before we start: how many users do we need to see the difference, and how long will that take?"
+  ],
+  "signs": [
+   "Each test has a measure set in advance",
+   "Results and decisions are logged"
+  ],
+  "measure": "Share of experiments with a measure set before launch",
+  "depends_on": [
+   "C064",
+   "C115"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "Which changes get a test, such as sign-up or checkout. Tests that touch price, fairness or safety need a decision first, with legal advice, and some are never run on people."
+   },
+   {
+    "kind": "Written rule",
+    "text": "What is set before each test: what the change should do, one main measure, how many users it needs, and an end date at least two full weeks away."
+   },
+   {
+    "kind": "Setting",
+    "text": "A feature flag that shows the change to a random share of users. The privacy notice and any cookie consent cover testing."
+   },
+   {
+    "kind": "Tool",
+    "text": "Analytics that count the measure for each group, plus one or two others that must not get worse, such as complaints."
+   },
+   {
+    "kind": "Record",
+    "text": "A log of each result and the decision to keep or drop the change."
+   }
+  ],
+  "status": {
+   "have": "Changes to key steps are tested on a random share of users, or with a handful of people when users are few. The measure and end date come first, sensitive tests and privacy are cleared, and results are logged.",
+   "partial": "Some key changes are tested, but others are not, the measure is chosen late, tests are stopped early for a reason other than harm, results are not logged, or sensitive tests and privacy are not cleared first.",
+   "missing": "No change to a key step is tested before it ships to everyone. Changes go out on opinion."
+  },
+  "proof": [
+   {
+    "look_at": "The last three tests",
+    "how": "Compare the date each measure was written with the start date, and the planned end with the real one. If none ran, say how the last key change was judged.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "The split",
+    "how": "For the latest test, compare the size of each group with the share planned. A big gap means the result cannot be trusted.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Decisions carried out",
+    "how": "Compare the log with the live service. Dropped changes are gone, and kept ones reach everyone.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "All three tests had a measure written first, and two ran to their planned end. The third stopped early because complaints rose. The latest split was 50 to 50, and the live service matches the log."
+ },
+ "see_also": [
+  {
+   "framework": "DORA capability catalog",
+   "item": "Team experimentation",
+   "url": "https://dora.dev/capabilities",
+   "match": "partial"
+  },
+  {
+   "framework": "US Digital Services Playbook",
+   "item": "Use data to drive decisions",
+   "url": "https://playbook.usds.gov/",
+   "match": "covered"
+  }
+ ]
+}

@@ -1,0 +1,436 @@
+{
+ "id": "C181",
+ "number": "13.5",
+ "previous_numbers": [],
+ "area": "Quality",
+ "name": "Test data",
+ "what": "Realistic test data with no real personal data in it",
+ "needed_by": "Before first launch",
+ "owner_role": "Data lead",
+ "notes": "",
+ "risk": {
+  "level": "High",
+  "text": "Real customer data is copied into test systems with weaker protection, risking a privacy breach."
+ },
+ "card": {
+  "story": "As a data engineer, I want realistic test data with no real personal data so that I can test thoroughly without exposing customers' information.",
+  "description": "Test data mimics the shape and variety of real records but is generated or fully de-identified. This lets teams test edge cases safely in development and staging.",
+  "common": [
+   "Seed scripts committed to the repo",
+   "Synthetic data services, for example Tonic.ai or MOSTLY AI",
+   "Data classification rules (8.1)"
+  ],
+  "open_source": [
+   "Faker (MIT) for Python and faker-js (MIT) for JavaScript"
+  ],
+  "decision": "Choose between generated data and a de-identified copy of real data for each test environment. The usual default is generated data from seed scripts in the repo, so any environment can rebuild it. A copy of production is used only when generated data cannot do the job, through a scripted and reviewed de-identification step, because masking alone is not enough. The tradeoff: generated data exposes nobody but misses real-world oddities, so edge cases have to be added on purpose."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "13.5",
+  "name": "Test data",
+  "what": {
+   "answer": "Test data is a made-up or fully scrubbed set of records that looks and behaves like real data, so the team can test thoroughly without ever copying customers' personal information into test systems.",
+   "category": "It is a practice with supporting tools. It sits between production data, which stays locked down, and the development and [[staging|staging]] environments, which get realistic but fake records from [[seed-script|seed scripts]] or [[de-identification|de-identified]] copies.",
+   "analogy": "It is like the crash test dummy in a car safety lab: built to the size and weight of a real person, so the test means something, without putting anyone at risk.",
+   "analogy_breaks": "A dummy is built once, while test data must be updated whenever the real data changes shape, or tests start passing against a world that no longer exists."
+  },
+  "context": {
+   "center": "Test data",
+   "boxes": [
+    {
+     "label": "Production database",
+     "relation": "stays locked",
+     "side": "left"
+    },
+    {
+     "label": "Privacy owner",
+     "relation": "sets the rules",
+     "side": "left"
+    },
+    {
+     "label": "Seed scripts",
+     "relation": "generate records",
+     "side": "right"
+    },
+    {
+     "label": "Staging",
+     "relation": "loads the data",
+     "side": "right"
+    },
+    {
+     "label": "AI coding agent",
+     "relation": "sees only fakes",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, teams either test on thin, unrealistic data and miss bugs, or copy real customer records into less protected places and create a privacy incident.",
+   "paragraphs": [
+    "The quick way to get realistic test data is to copy production. That puts names, addresses, phone numbers and sometimes payment details into [[staging|staging]], laptops and the context of AI coding agents. Test systems are rarely protected as well as production, and every copy is one more place a breach or a request under privacy law, such as the EU's data protection law (GDPR) or a US state law, has to reach.",
+    "The opposite mistake is a test database with ten tidy records named Test User. Real data has apostrophes in surnames, addresses without unit numbers and customers who sign up twice. Bugs hide in that variety. Good test data copies the variety without copying the people."
+   ],
+   "gains": [
+    "Developers, data staff and agents can work freely with no personal data exposure",
+    "Edge cases can be added on purpose, such as very long names or duplicate accounts",
+    "Every environment can be rebuilt with the same data from a script",
+    "Fewer systems fall inside privacy obligations"
+   ],
+   "costs": [
+    "Building a good generator takes days, and it must change when the schema does",
+    "Scrubbing tools miss things, so scrubbed copies still need review",
+    "Fake data can miss patterns only real data has, such as holiday spikes"
+   ],
+   "before": "A developer copies last month's business riders into staging to test a new invoice page.",
+   "after": "A script creates 2,000 realistic fake riders and companies, including the tricky cases, in two minutes."
+  },
+  "who": {
+   "answer": "The data lead owns the approach, developers and data staff use the data daily, and the privacy owner sets the rules on what may leave production.",
+   "personas": [
+    {
+     "role": "Data lead",
+     "icon": "database",
+     "interaction": "builds and maintains the generators",
+     "cares": "That fake data has the same shape and quirks as real data.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "loads it into local and test environments",
+     "cares": "One command that gives a working dataset.",
+     "frequency": "Daily"
+    },
+    {
+     "role": "Records and privacy",
+     "icon": "doc",
+     "interaction": "decides what may be copied, and how",
+     "cares": "That personal data does not spread into systems outside retention rules.",
+     "frequency": "A few times a year"
+    },
+    {
+     "role": "IT security",
+     "icon": "shield",
+     "interaction": "checks scrubbed copies before use",
+     "cares": "Proof that no real identifiers slipped through.",
+     "frequency": "Each new dataset"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "person",
+     "interaction": "never sees it but feels it when it fails",
+     "cares": "That their details are not sitting in a test system.",
+     "frequency": "Never, if it works"
+    }
+   ]
+  },
+  "how": {
+   "answer": "A script in the [[repository|repository]] generates realistic fake records with a library such as [[faker|Faker]], adds deliberate edge cases, and loads the same set into every test environment.",
+   "zones": [
+    "Repository",
+    "Pipeline",
+    "Test environments"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "search",
+     "title": "Profile real data",
+     "detail": "Counts and shapes, no values"
+    },
+    {
+     "zone": 0,
+     "icon": "code",
+     "title": "Write generator",
+     "detail": "seed/riders.py, fake-data library"
+    },
+    {
+     "zone": 0,
+     "icon": "bug",
+     "title": "Add edge cases",
+     "detail": "O'Brien, 80-char names, dupes",
+     "arrow": "extend"
+    },
+    {
+     "zone": 0,
+     "icon": "key",
+     "title": "Fix the seed",
+     "detail": "Seed 2027: same data every run",
+     "arrow": "pin"
+    },
+    {
+     "zone": 1,
+     "icon": "pipeline",
+     "title": "Generate on deploy",
+     "detail": "Runs on each staging rebuild",
+     "arrow": "commit"
+    },
+    {
+     "zone": 2,
+     "icon": "database",
+     "title": "Load into staging",
+     "detail": "2,000 riders, 300 companies",
+     "arrow": "load"
+    },
+    {
+     "zone": 2,
+     "icon": "shield",
+     "title": "Scan real copies",
+     "detail": "Look for names, phones, addresses",
+     "arrow": "if copied",
+     "person": "Reviewer checks"
+    }
+   ],
+   "walk": [
+    "The data lead looks at production only for its shape: how many records, how long names get, how often fields are empty. No actual values leave production.",
+    "A [[seed-script|seed script]] in the [[repository|repository]] uses [[faker|Faker]], an open source library that makes realistic names, addresses and dates for a chosen country or region.",
+    "The script adds cases on purpose: an apostrophe in a surname, a missing unit number, two accounts for one rider, a ride booked exactly seven days ahead.",
+    "A fixed random seed, with the library kept on one exact version, gives the same records every run, so a failing test can be repeated.",
+    "The [[pipeline|pipeline]] runs the script at each [[staging|staging]] rebuild. Dates are set relative to today, such as 'seven days from now', so rides do not slip into the past.",
+    "Every test environment and AI coding agent uses this same set, never a real record. Made-up phone numbers and emails can belong to real people, so the script uses ones reserved for testing, and test environments cannot send real messages or payments.",
+    "When a team truly needs a copy of real data, it is [[de-identification|de-identified]] first. A tool such as [[presidio|Presidio]] can find and replace names and numbers, and a person reviews the result, because no tool finds everything."
+   ],
+   "edge_cases": [
+    "What if a bug only appears with real data? Someone with approved, logged, read-only access studies the live record, adds a fake one with the same shape to the generator, and reproduces the bug in a test environment.",
+    "What if one test changes a record another needs? Each automated test creates its own. The generator lives with the code in the [[repository|repository]], so a change to the database structure updates both in one pull request.",
+    "Are scrubbed copies safe forever? No. Combining fields such as home address and usual pickup time can still identify people, so copies get a review and an expiry date."
+   ]
+  },
+  "when": {
+   "answer": "It is needed as soon as any service handles information about real people.",
+   "fit": [
+    "Services that collect names, contacts, locations or payment details",
+    "Data work on riders, drivers, customers or staff",
+    "Any environment where AI agents read or write data",
+    "Demos and sales sessions shown to prospective customers"
+   ],
+   "nofit": [
+    "Public data with no personal information, such as published service areas",
+    "Training a price model, which needs real data under its own access rules",
+    "Diagnosing one live record, which happens in production with normal access controls"
+   ],
+   "alternative": "For data that is already public, teams test with a direct copy of the published dataset."
+  },
+  "example": {
+   "answer": "At Larkway, a [[seed-script|seed script]] replaced a planned copy of real business riders, and its deliberate edge cases found a bug that real data might have missed.",
+   "story": [
+    "A developer is building the monthly invoice page for Scheduled rides for business and asks for last month's business riders in [[staging|staging]] to test with. The privacy owner says no: those records include staff home addresses, phone numbers and company billing details.",
+    "The data lead writes a [[seed-script|seed script]] instead. With a fake-data library it creates 2,000 riders across 300 companies, matching the real spread of company sizes, plus deliberate edge cases: very long company names, a surname with an apostrophe, and the same rider listed under two companies.",
+    "The very long company name breaks the invoice PDF. The apostrophe case breaks the rider search. Both are fixed before launch. Last month's real data had no company name over 60 characters, so a copy would have missed the first bug.",
+    "Without fake data, the team would either have tested on ten neat records or spread real riders' home addresses into a test system and an AI agent's context."
+   ],
+   "timeline": [
+    {
+     "when": "Week 1",
+     "what": "Request for a real data copy declined"
+    },
+    {
+     "when": "Week 1",
+     "what": "Seed script written with edge cases"
+    },
+    {
+     "when": "Week 2",
+     "what": "Long name breaks the invoice PDF"
+    },
+    {
+     "when": "Week 2",
+     "what": "Apostrophe breaks search; both fixed"
+    },
+    {
+     "when": "Launch",
+     "what": "No real rider data in staging"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "staging",
+    "term": "Staging",
+    "def": "A copy of the live service, set up the same way, where changes are tried before they reach customers."
+   },
+   {
+    "slug": "seed-script",
+    "term": "Seed script",
+    "def": "A program kept with the code that fills an empty database with starter data, so any environment can be rebuilt the same way."
+   },
+   {
+    "slug": "de-identification",
+    "term": "De-identification",
+    "def": "Removing or replacing details that could identify a person, such as names, addresses and ID numbers, so the data is much harder to link back to anyone. It lowers the risk but does not remove it."
+   },
+   {
+    "slug": "repository",
+    "term": "Repository",
+    "def": "A folder of files tracked by Git, on a source host such as GitHub, GitLab or Bitbucket, that keeps every past version and who changed it."
+   },
+   {
+    "slug": "faker",
+    "term": "Faker",
+    "def": "A free, open source Python library that generates realistic fake names, addresses, dates and more. Similar libraries exist for JavaScript and .NET.",
+    "example": "for example, Faker('en_US').address() returns a believable U.S. address"
+   },
+   {
+    "slug": "pipeline",
+    "term": "Pipeline",
+    "def": "An automated sequence of steps that runs when code changes, such as testing, building and deploying."
+   },
+   {
+    "slug": "presidio",
+    "term": "Presidio",
+    "def": "A free, open source tool that finds and masks personal information in text and data. It was started at Microsoft and is now a community-owned project. Its own site warns it will not find everything."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Faker documentation",
+    "url": "https://faker.readthedocs.io/en/master/"
+   },
+   {
+    "title": "Presidio: data protection and de-identification SDK",
+    "url": "https://presidio.dataprivacystack.org/"
+   },
+   {
+    "title": "Dev/prod parity (The Twelve-Factor App)",
+    "url": "https://12factor.net/dev-prod-parity"
+   }
+  ],
+  "source_note": "Drawn from the Faker and Presidio project sites and The Twelve-Factor App, rewritten as a neutral page on 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Data lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "dl",
+  "works_with": [
+   "rec",
+   "dev",
+   "sec"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Testing with copies of real personal data",
+   "Test data that does not reflect real cases",
+   "Shared test data that breaks other tests"
+  ],
+  "key_questions": [
+   "Where does our test data come from, and does it contain real people?",
+   "Does it cover edge cases?"
+  ],
+  "signs": [
+   "Test data is generated, or de-identified by a script and reviewed",
+   "It includes the odd cases found in real records",
+   "Any environment can be refilled with one command"
+  ],
+  "measure": "Test environments holding real personal data",
+  "depends_on": [
+   "C110"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Tool",
+    "text": "A script, kept with the code, that fills any test environment with made-up records in one command."
+   },
+   {
+    "kind": "Written rule",
+    "text": "Real personal data never goes into a test system, a demo or an AI agent's task. The rule says who can approve an exception."
+   },
+   {
+    "kind": "Routine",
+    "text": "A copy of real data is used only when made-up data cannot do the job. A script removes the personal details, a person reviews the result, and the copy gets an expiry date."
+   },
+   {
+    "kind": "Setting",
+    "text": "Test environments cannot send real messages or payments. Made-up phone numbers and emails are ones reserved for testing."
+   },
+   {
+    "kind": "Record",
+    "text": "The odd cases added on purpose, such as very long names, missing fields and duplicate accounts."
+   }
+  ],
+  "status": {
+   "have": "One command fills any test environment with made-up records, odd cases included. Any copy from production is stripped of personal details by a script, reviewed by a person and given an expiry date. Test systems cannot message or charge real people.",
+   "partial": "There is a rule or some made-up data, but it lacks odd cases or takes hand work to load. Or some test systems hold real records, copies that were only masked, never reviewed or never expire, or can message real people.",
+   "missing": "Test systems are filled with real customer records, or nobody knows where the data came from, and no rule says otherwise."
+  },
+  "proof": [
+   {
+    "look_at": "A fresh refill",
+    "how": "Pick a test environment nobody is using and check that it is not production. Empty it, run the one command, then run the tests. Everything loads and passes, odd cases included.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "Search for real people",
+    "how": "The privacy owner runs a tool that looks for names, phone numbers and addresses the script did not make. Share only the count. Treat any find as a possible breach, and handle it privately.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "Copies from production",
+    "how": "Each one on the list has a named reviewer and an expiry date. Expired copies are gone.",
+    "when": "Every 3 months"
+   }
+  ],
+  "proof_example": "Staging refilled in six minutes and every test passed. The search of three test environments found no real people. One reviewed copy was past its date and has been deleted."
+ },
+ "see_also": [
+  {
+   "framework": "DORA capability catalog",
+   "item": "Test data management",
+   "url": "https://dora.dev/capabilities",
+   "match": "covered"
+  }
+ ]
+}

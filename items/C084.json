@@ -1,0 +1,433 @@
+{
+ "id": "C084",
+ "number": "6.4",
+ "previous_numbers": [],
+ "area": "Operations and SRE",
+ "name": "Uptime checks",
+ "what": "An outside test that loads each public service every few minutes, the way a user would, and raises an alarm when it fails",
+ "needed_by": "Before first launch",
+ "owner_role": "Platform and operations lead",
+ "notes": "The view from inside the service is 6.2",
+ "risk": {
+  "level": "Medium",
+  "text": "A public service can be down from the outside while internal checks look fine, and nobody finds out until complaints arrive."
+ },
+ "card": {
+  "story": "As a product lead, I want an outside check hitting each public service every few minutes so that we know a site is down even when internal metrics look fine.",
+  "description": "An uptime check is a small robot that loads a page or endpoint from outside the network on a schedule. If it fails from several locations, it raises an alert.",
+  "common": [
+   "Hosted checkers, for example Better Stack or UptimeRobot",
+   "Checks built into cloud monitoring, for example Amazon CloudWatch Synthetics, Azure Application Insights availability tests or Google Cloud uptime checks",
+   "Certificate expiry checks in the same test"
+  ],
+  "open_source": [
+   "Uptime Kuma (MIT, self-hosted)",
+   "Upptime (MIT, runs on GitHub Actions)",
+   "Gatus (Apache 2.0, config-as-code health checks)"
+  ],
+  "decision": "Choose what each outside check tests, how often, and how many failures raise an alert. The usual default is a check every few minutes from several regions, alerting only when several fail together, on the pages users need most and not just the home page. Run at least one check from outside your hosting provider. The tradeoff: frequent, strict checks find outages sooner but cost more and raise false alarms, while a simple page check can pass when the form behind it is broken."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "6.4",
+  "name": "Uptime checks",
+  "what": {
+   "answer": "An [[uptime-check|uptime check]] is a small automated test that loads a public page or endpoint from several places on the internet every few minutes and raises an alarm if it stops answering correctly.",
+   "category": "It is a tool-backed practice, also called synthetic monitoring or an availability test. Hosted options include Better Stack, UptimeRobot and the checks built into cloud monitoring services; open source options include [[uptime-kuma|Uptime Kuma]], [[upptime|Upptime]] and Gatus. It is the one test that works when nothing reaches the service, or when the hosting itself is down. The numbers a service reports about itself are monitoring (6.2).",
+   "analogy": "It is like a mystery shopper who visits the store every five minutes from different neighborhoods and calls the manager if the door is locked.",
+   "analogy_breaks": "A mystery shopper judges the whole visit, while an [[uptime-check|uptime check]] usually tests one page or one request and knows nothing about the rest of the site."
+  },
+  "context": {
+   "center": "Uptime check",
+   "boxes": [
+    {
+     "label": "Test locations",
+     "relation": "send requests",
+     "side": "left"
+    },
+    {
+     "label": "Public site or API",
+     "relation": "answers or fails",
+     "side": "left"
+    },
+    {
+     "label": "TLS certificate",
+     "relation": "checked for expiry",
+     "side": "left"
+    },
+    {
+     "label": "Alerting",
+     "relation": "fires on failures",
+     "side": "right"
+    },
+    {
+     "label": "Status page",
+     "relation": "shows results",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without an outside check, a site can be unreachable for customers while every internal number looks normal, because a broken site sends no data at all.",
+   "paragraphs": [
+    "Inside monitoring measures requests that reach the service. If nothing reaches it, the charts simply go quiet, which can look like a slow night. Many real outages happen outside the code: an expired [[tls-certificate|TLS certificate]], a lapsed domain name, a broken [[dns|DNS]] record, a misconfigured firewall. None of these produce an error inside the app.",
+    "An [[uptime-check|uptime check]] behaves like a customer's browser or phone. It asks for the page from outside and checks the answer. Testing from several locations at once separates a real outage from one bad network path. Running at least one check from outside the team's hosting provider means a provider-wide problem still gets noticed."
+   ],
+   "gains": [
+    "Catches outages that leave no trace inside the service",
+    "Warns before a [[tls-certificate|certificate]] expires",
+    "Gives a simple uptime percentage for reports",
+    "Cheap and quick to set up for every public address"
+   ],
+   "costs": [
+    "A passing check on the home page can hide a broken form deeper in the site",
+    "Checks that are too strict raise false alarms during planned maintenance",
+    "Hosted checkers charge by number of checks and how often they run"
+   ],
+   "before": "The business booking site's certificate expires on a Sunday and nobody knows until Monday's emails.",
+   "after": "The check warns two weeks before the certificate expires, and it is renewed on a Tuesday."
+  },
+  "who": {
+   "answer": "The platform lead sets up a check for every public address, the on-call responder gets its alerts, and customers see its results on the status page.",
+   "personas": [
+    {
+     "role": "Platform and operations lead",
+     "icon": "gear",
+     "interaction": "configures a check for each public address",
+     "cares": "That no public service is launched without one.",
+     "frequency": "Each new service"
+    },
+    {
+     "role": "On-call responder",
+     "icon": "phone",
+     "interaction": "receives the alert when a check fails",
+     "cares": "Knowing whether the problem is real or one bad location.",
+     "frequency": "When it fires"
+    },
+    {
+     "role": "Product lead",
+     "icon": "chart",
+     "interaction": "reports uptime each month",
+     "cares": "A trustworthy uptime number to share with the business owner.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "person",
+     "interaction": "sees its results on the status page",
+     "cares": "That the booking site works when they need a ride.",
+     "frequency": "Whenever they visit"
+    }
+   ]
+  },
+  "how": {
+   "answer": "A scheduler in several regions sends a request to the address, checks the status code, response time and certificate, retries on failure, and fires an alert when enough locations fail together.",
+   "zones": [
+    "Test locations",
+    "Public service",
+    "Monitoring"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "gear",
+     "title": "Create the check",
+     "detail": "URL, GET, expect HTTP 200"
+    },
+    {
+     "zone": 0,
+     "icon": "globe",
+     "title": "Pick locations",
+     "detail": "5 regions, every 5 minutes",
+     "arrow": "configure"
+    },
+    {
+     "zone": 1,
+     "icon": "server",
+     "title": "Send request",
+     "detail": "GET /business/book",
+     "arrow": "on schedule"
+    },
+    {
+     "zone": 1,
+     "icon": "lock",
+     "title": "Check certificate",
+     "detail": "Warn if expiring in 14 days",
+     "arrow": "also"
+    },
+    {
+     "zone": 0,
+     "icon": "clock",
+     "title": "Retry on failure",
+     "detail": "Retry before it counts",
+     "arrow": "if failed"
+    },
+    {
+     "zone": 2,
+     "icon": "alert",
+     "title": "Alert on failures",
+     "detail": "3 of 5 locations failing",
+     "arrow": "results"
+    },
+    {
+     "zone": 2,
+     "icon": "chart",
+     "title": "Record uptime",
+     "detail": "Monthly availability percent",
+     "arrow": "store"
+    }
+   ],
+   "walk": [
+    "The platform lead creates a check with the address to call and the answer expected, usually HTTP status 200, and optionally a word that must appear on the page.",
+    "They choose several test locations, often five. A check every five minutes from five places means the site is checked about once a minute.",
+    "Each location sends the request on schedule, the same way a browser would.",
+    "The check also reads the [[tls-certificate|TLS certificate]] and can warn when it is close to expiry.",
+    "A failure at one location is retried, so a single dropped connection does not count as an outage.",
+    "The alert fires only when several locations fail together, for example three of five. This filters out one bad network path.",
+    "Results are stored, giving an availability percentage per day and month. Many teams show them beside the service's own numbers on the team dashboard (6.2)."
+   ],
+   "edge_cases": [
+    "What if the checker runs on the same provider as the app? A provider-wide outage could take both down at once, so at least one check runs somewhere else. It helps to know where the checker itself runs: [[upptime|Upptime]], for example, uses GitHub Actions, whose Linux machines run on Azure or AWS.",
+    "What if the site is down on purpose for maintenance? Pause the check or silence its alert for that window so it does not page anyone.",
+    "What if the page loads but the form is broken? Add a second check on the form's API endpoint, or a scripted multi-step test with a tool such as Playwright."
+   ]
+  },
+  "when": {
+   "answer": "Every public address the team runs needs one from launch day, and so does every outside service the team depends on.",
+   "fit": [
+    "Public websites and APIs, including the API the mobile app calls",
+    "The login page of rented software that customers or staff rely on",
+    "Domains and certificates that expire",
+    "Webhook endpoints that partners call"
+   ],
+   "nofit": [
+    "Internal services with no outside address, which need monitoring from the inside (6.2)",
+    "Multi-step journeys such as a full booking, which need scripted browser tests"
+   ],
+   "alternative": "For multi-step journeys, teams run a scheduled browser test with a tool such as Playwright or Cypress that clicks through the real flow."
+  },
+  "example": {
+   "answer": "An [[uptime-check|uptime check]] caught a broken domain name record on the business booking site within ten minutes, while the app's own dashboard showed nothing wrong.",
+   "story": [
+    "Larkway's business booking site is used every evening by travel managers booking the next morning's airport rides. One evening, a change to the [[dns|DNS]] records, made for a marketing campaign, points the booking address at the marketing site.",
+    "The app itself is healthy. Its dashboard shows no errors, because no requests are reaching it. Traffic just drops to zero, which at 7pm looks like a quiet evening.",
+    "The [[uptime-check|uptime check]] has no such blind spot. The marketing site has no booking page, so it answers \"404 not found.\" Within two rounds, four of the five locations report the failure. The alert fires and the developer on call sees that the address, not the app, is the problem.",
+    "The developer contacts the person who made the [[dns|DNS]] change, and the record is fixed within the hour. The next morning the platform lead adds a check on the exact page text, not just the status code.",
+    "Without the outside check, the first report would have come from business customers the next morning, after a night of missed bookings."
+   ],
+   "timeline": [
+    {
+     "when": "6:55pm",
+     "what": "DNS record changed for a campaign"
+    },
+    {
+     "when": "7:05pm",
+     "what": "4 of 5 locations fail, alert fires"
+    },
+    {
+     "when": "7:15pm",
+     "what": "On-call sees the address is wrong"
+    },
+    {
+     "when": "7:50pm",
+     "what": "DNS record restored"
+    },
+    {
+     "when": "Next day",
+     "what": "Check now also looks for page text"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "uptime-kuma",
+    "term": "Uptime Kuma",
+    "def": "A popular free, open source, self-hosted uptime checker with a web dashboard, status pages and many notification options."
+   },
+   {
+    "slug": "upptime",
+    "term": "Upptime",
+    "def": "A free, open source uptime checker that runs on GitHub Actions every five minutes, opens a GitHub issue when a site is down, and publishes a status page on GitHub Pages."
+   },
+   {
+    "slug": "tls-certificate",
+    "term": "TLS certificate",
+    "def": "The file that lets a browser confirm a website's identity and encrypt the connection, shown as the padlock. It expires on a fixed date and must be renewed."
+   },
+   {
+    "slug": "dns",
+    "term": "DNS",
+    "def": "The Domain Name System, which turns a web address such as business.example.com into the network address of the server that should answer."
+   },
+   {
+    "slug": "uptime-check",
+    "term": "Uptime check",
+    "def": "An automated test that calls a public address from outside on a schedule and records whether it answered correctly."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Uptime Kuma (GitHub)",
+    "url": "https://github.com/louislam/uptime-kuma"
+   },
+   {
+    "title": "Upptime (GitHub)",
+    "url": "https://github.com/upptime/upptime"
+   },
+   {
+    "title": "Monitoring Distributed Systems (Google SRE book)",
+    "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+   },
+   {
+    "title": "Application Insights availability tests (Microsoft Learn)",
+    "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/app/availability"
+   }
+  ],
+  "source_note": "Drawn from the Uptime Kuma and Upptime project pages, the Google SRE book chapter on monitoring and Microsoft Learn on availability tests, read 23 and 24 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Now the only home for the outside check, taken over from 6.2"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Reviewed: independent review of this round's changes applied"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Platform and operations lead",
+  "last_reviewed": "2026-12-25",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "plat",
+  "works_with": [
+   "oc"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": [
+   "outside_users"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "Checking only from inside the network",
+   "Checking the home page while sign-in is broken",
+   "No one sees the result"
+  ],
+  "key_questions": [
+   "Would we know within minutes if users could not reach the key task?",
+   "Where are checks run from?"
+  ],
+  "signs": [
+   "Outside checks load the pages and sign-in users rely on every few minutes",
+   "Failures page the person on call"
+  ],
+  "measure": "Minutes from outage to first alert",
+  "depends_on": [
+   "C083"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Tool",
+    "text": "An automatic check that loads each public service from several regions every few minutes. At least one check runs outside your hosting provider."
+   },
+   {
+    "kind": "Setting",
+    "text": "Checks cover the pages users need most, including sign-in, not only the home page. Each looks for the right answer, such as a word that must appear."
+   },
+   {
+    "kind": "Setting",
+    "text": "An alert fires only when several locations fail together, and it reaches the person on call."
+   },
+   {
+    "kind": "Routine",
+    "text": "Checks are added when a new public address goes live, and silenced only for planned maintenance."
+   }
+  ],
+  "status": {
+   "have": "Every public service has an outside check every few minutes on the pages and sign-in users rely on. At least one runs outside your hosting provider, and when several locations fail together, the person on call is told.",
+   "partial": "Checks run, but they cover only the home page or some services, run too rarely, all sit with your hosting provider, raise an alarm on a single failure, or alert nobody in particular.",
+   "missing": "Nothing tests the services from outside, so a user is the first to know that a site cannot be reached."
+  },
+  "proof": [
+   {
+    "look_at": "A forced failure",
+    "how": "Warn the person on call. Copy a live check, point the copy at a page that does not exist, and wait. The alert reaches the person on call within minutes. Then delete the copy.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Addresses and checks",
+    "how": "Put the list of public addresses beside the list of checks. Every service has one on its key page and one on sign-in, if it has sign-in.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Real outages",
+    "how": "For each outage since the last check, count the minutes from its start to the first alert.",
+    "when": "After each outage, or every 6 months"
+   }
+  ],
+  "proof_example": "The copied check raised an alert in six minutes. All seven public services have checks on their key page and sign-in, and the one real outage was flagged after five minutes."
+ },
+ "see_also": [
+  {
+   "framework": "DORA capability catalog",
+   "item": "Monitoring and observability",
+   "url": "https://dora.dev/capabilities",
+   "match": "covered"
+  },
+  {
+   "framework": "DORA capability catalog",
+   "item": "Proactive failure notification",
+   "url": "https://dora.dev/capabilities",
+   "match": "covered"
+  }
+ ]
+}

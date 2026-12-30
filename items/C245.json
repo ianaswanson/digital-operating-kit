@@ -1,0 +1,410 @@
+{
+ "id": "C245",
+ "number": "14.21",
+ "previous_numbers": [],
+ "area": "Data engineering and platform",
+ "name": "Data modeling standards",
+ "what": "Shared rules for the team's tables: what one row stands for, which column identifies it, how things are named, and what history is kept",
+ "needed_by": "First 90 days",
+ "owner_role": "Data engineer",
+ "notes": "Applies when the team runs its own data platform. This is the shape of the tables. Layers (14.1), the code that builds them (14.4) and the definitions of measures (14.15) are separate items",
+ "risk": {
+  "level": "Medium",
+  "text": "People disagree on what one row means, so joined tables repeat rows, totals are counted twice, and the wrong number looks normal."
+ },
+ "card": {
+  "story": "As a data engineer, I want agreed rules for how tables are built so that anyone can join two of them and still get the right total.",
+  "description": "Data modeling is deciding how facts are arranged in tables. The standards are a page of rules: what one row stands for, the column that identifies it, how columns are named, and when old values are kept. They matter most when two tables are joined, because that is where totals quietly double.",
+  "common": [
+   "Star schema: tables of events joined to tables of things, such as customers",
+   "One wide table for each thing or event, with common details already joined in",
+   "Dated rows that keep old values, often called type 2 history",
+   "A page of naming rules in the same place as the code"
+  ],
+  "open_source": [
+   "dbt Core v1 (Apache 2.0), tests that a key is unique and never empty",
+   "dbt project evaluator (Apache 2.0), lists tables with no key test; use version 1.x with dbt Core v1",
+   "SQLMesh (Apache 2.0), records what one row stands for and runs checks on it",
+   "SQLFluff (MIT), checks SQL style"
+  ],
+  "decision": "Choose what one row stands for in each shared table, and the few rules every table follows. The usual default is one written sentence per table, one tested key, the same column names everywhere, and history kept only where someone will ask about the past. The tradeoff: the rules add review time and some extra tables, but skipping them lets joins count money twice without any error."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "name": "Data modeling standards",
+  "what": {
+   "answer": "Data modeling standards are the team's shared rules for tables: what one row stands for, which column identifies it, how things are named and what history is kept.",
+   "category": "It is a short written standard, checked by tests. It covers the shape of the tables. The layers they sit in (14.1), the code that builds them (14.4) and the agreed meaning of each measure (14.15) are separate items that work with it.",
+   "analogy": "It is like agreeing how to fill in a shared spreadsheet before ten people start typing in it.",
+   "analogy_breaks": "In a spreadsheet you can often see a repeated row. In a table with a million rows, only a test will find it."
+  },
+  "context": {
+   "center": "Modeling standards",
+   "boxes": [
+    {
+     "label": "Source systems",
+     "relation": "supply the records",
+     "side": "left"
+    },
+    {
+     "label": "Data engineers",
+     "relation": "build by the rules",
+     "side": "left"
+    },
+    {
+     "label": "Shared tables",
+     "relation": "follow the rules",
+     "side": "right"
+    },
+    {
+     "label": "Key tests",
+     "relation": "catch repeated rows",
+     "side": "right"
+    },
+    {
+     "label": "Reports",
+     "relation": "add up the rows",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without them, joined tables repeat rows, totals are counted twice, and nothing shows an error.",
+   "paragraphs": [
+    "Suppose one table has a row for each order and another has a row for each item in an order. Join them, and an order with three items appears three times. Add up the order totals and that order counts three times. The query runs, the chart draws, and the number is wrong.",
+    "This happens when nobody has written down what one row stands for, which data people call the [[grain|grain]]. Names cause a slower version of the same problem. If a customer is client_id in one table and account_no in another, people join on the wrong column or give up and build their own copy."
+   ],
+   "gains": [
+    "Tables can be joined without guessing",
+    "Repeated rows are caught before a report shows them",
+    "Questions about the past can be answered"
+   ],
+   "costs": [
+    "A little more thought and review for each new table",
+    "Older tables need renaming or rebuilding over time"
+   ],
+   "before": "Revenue is 9 percent too high, and every query looks correct.",
+   "after": "A test fails overnight because a booking appears twice, and the report keeps yesterday's number."
+  },
+  "who": {
+   "answer": "A data engineer writes the rules, the data lead settles arguments, analysts rely on them, and finance feels it when a total is wrong.",
+   "personas": [
+    {
+     "role": "Data engineer",
+     "icon": "database",
+     "interaction": "writes the rules and builds tables to them",
+     "cares": "Tables that join cleanly.",
+     "frequency": "Every new table"
+    },
+    {
+     "role": "Data lead",
+     "icon": "person",
+     "interaction": "approves the rules and any exception",
+     "cares": "One way of doing it.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "Analyst",
+     "icon": "chart",
+     "interaction": "joins the tables and adds up the rows",
+     "cares": "Not having to check each total by hand.",
+     "frequency": "Daily"
+    },
+    {
+     "role": "Finance and budget",
+     "icon": "money",
+     "interaction": "compares totals with the invoices",
+     "cares": "Money counted once.",
+     "frequency": "Monthly"
+    }
+   ]
+  },
+  "how": {
+   "answer": "For each shared table, the team writes what one row is, picks a key, uses the agreed names, decides what history to keep, and lets tests check it every time the table is built.",
+   "zones": [
+    "Decide",
+    "Build",
+    "Use"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Say what a row is",
+     "detail": "One row is one booking"
+    },
+    {
+     "zone": 0,
+     "icon": "key",
+     "title": "Pick the key",
+     "detail": "booking_id, never empty",
+     "arrow": "then"
+    },
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "Use shared names",
+     "detail": "customer_id in every table",
+     "arrow": "then"
+    },
+    {
+     "zone": 0,
+     "icon": "clock",
+     "title": "Choose the history",
+     "detail": "Overwrite, or keep old rows",
+     "arrow": "then"
+    },
+    {
+     "zone": 1,
+     "icon": "check",
+     "title": "Test the key",
+     "detail": "Unique and not empty",
+     "arrow": "build"
+    },
+    {
+     "zone": 1,
+     "icon": "people",
+     "title": "Review the table",
+     "detail": "Four rules, one checklist",
+     "arrow": "review",
+     "person": "Data lead"
+    },
+    {
+     "zone": 2,
+     "icon": "chart",
+     "title": "Join and add up",
+     "detail": "Bring both to the same level",
+     "arrow": "use"
+    }
+   ],
+   "walk": [
+    "The engineer writes one sentence: one row is one booking, or one row is one customer per month. This is the [[grain|grain]]. If the sentence needs an \"or\", it is two tables.",
+    "The [[key|key]] is the column that picks out exactly one row. It can be the source system's own number, or a [[surrogate-key|surrogate key]] the data team creates. A created key helps when sources reuse numbers or when old versions of a row are kept.",
+    "Names follow a short list of rules: the same name for the same thing everywhere, the unit in the name (price_in_cents), and the time zone if it is not the agreed one.",
+    "For each value that can change, the team picks one of two answers. Overwrite it if nobody will ask what it used to be. Keep dated rows, called [[type-2-history|type 2 history]], if someone will.",
+    "Tests run each time the table is built and check that the key is unique and never empty. Many data warehouses accept a declared key without enforcing it, so the test does the real work. For key tables, build in a holding area and swap the new version in only if the tests pass (14.4).",
+    "The reviewer checks the four rules in the pull request (14.4).",
+    "Before joining, an analyst compares the two row sentences. If one table has many rows for each row in the other, they add up the detailed table first, then join."
+   ],
+   "edge_cases": [
+    "What if a table needs both bookings and monthly totals? Make two tables. Mixing levels in one table is the quickest way to count twice.",
+    "What if the source has no reliable number? Combine the columns that together are unique, such as vehicle and start time, and test the combination.",
+    "What if hundreds of tables already break the rules? Start with the few that feed money or board reports. Fix the rest when they next change.",
+    "Star schema or wide tables? Both are common, and either works if each table has one clear row meaning. Pick one as the usual shape so people know what to expect."
+   ]
+  },
+  "when": {
+   "answer": "Write the rules once a second person starts building tables, or when the first shared report is planned.",
+   "fit": [
+    "Several people building tables on one data platform",
+    "Reports that join two or more tables",
+    "Money, usage or safety numbers that others rely on"
+   ],
+   "nofit": [
+    "One report on one source, where nothing is joined",
+    "A quick exploration that will be thrown away"
+   ],
+   "alternative": "A team of three can start with half a page: one row sentence per table, one tested key and ten naming rules."
+  },
+  "example": {
+   "answer": "A Larkway report showed too much business revenue because one table had a row for each booking and the other had a row for each price change.",
+   "story": [
+    "In May, an analyst builds a report of the value of completed business rides by company. She joins the bookings table to the price history table, which has a new row every time a price changes. The total comes out 9 percent higher than finance's figure.",
+    "Leo, the data engineer, sees why. About one booking in eleven had its price changed once, so it has two price rows, and the join counted it twice. The invoices are right, because they use only the final price of each ride. Only the report is wrong.",
+    "Leo and Wen, the data lead, write one page of rules. Each shared table starts with its row sentence: \"one row is one booking\" and \"one row is one price for one booking.\" Leo then adds a table with one row per booking that holds only the final price, with a test that booking_id never repeats.",
+    "The history stays too. In June, a company asks why a ride cost more than the first estimate, and the dated price rows answer it in a minute.",
+    "Without the rules, the analyst might have adjusted this one report by hand, and the next person to join the two tables would have made the same mistake."
+   ],
+   "timeline": [
+    {
+     "when": "May",
+     "what": "Report is 9 percent above finance"
+    },
+    {
+     "when": "Same day",
+     "what": "Cause found: two rows for one booking"
+    },
+    {
+     "when": "That week",
+     "what": "One page of rules, one tested table"
+    },
+    {
+     "when": "June",
+     "what": "Price history answers a customer"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "grain",
+    "term": "Grain",
+    "def": "What one row in a table stands for, such as one booking or one customer per month."
+   },
+   {
+    "slug": "key",
+    "term": "Key",
+    "def": "The column, or set of columns, that identifies exactly one row. It must be unique and never empty."
+   },
+   {
+    "slug": "surrogate-key",
+    "term": "Surrogate key",
+    "def": "A made-up number or code the data team gives each row, so it does not depend on the source system's own numbers."
+   },
+   {
+    "slug": "type-2-history",
+    "term": "Type 2 history",
+    "def": "Keeping old values by adding a new row for each change, with the dates each version was true."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Grain (Kimball Group)",
+    "url": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/grain/"
+   },
+   {
+    "title": "Type 2: add new row (Kimball Group)",
+    "url": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/type-2/"
+   },
+   {
+    "title": "Understand star schema (Microsoft Learn)",
+    "url": "https://learn.microsoft.com/en-us/power-bi/guidance/star-schema"
+   },
+   {
+    "title": "How we style our dbt models (dbt Developer Hub)",
+    "url": "https://docs.getdbt.com/best-practices/how-we-style/1-how-we-style-our-dbt-models"
+   },
+   {
+    "title": "Understanding symmetric aggregates (Google Cloud, Looker)",
+    "url": "https://docs.cloud.google.com/looker/docs/best-practices/understanding-symmetric-aggregates"
+   }
+  ],
+  "source_note": "Drawn from Kimball Group modeling techniques and Microsoft, dbt and Looker documentation, read 25 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-25",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Content written"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Reviewed: independent review applied"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Data engineer",
+  "last_reviewed": "2026-12-25",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-25"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: reviewed text"
+ },
+ "roles": {
+  "does": "de",
+  "works_with": [
+   "dl"
+  ]
+ },
+ "fit": {
+  "applies_if": {
+   "any": [
+    "own_data_platform"
+   ]
+  },
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "A table where some rows are bookings and some are monthly totals",
+   "Adding DISTINCT to a query until the total looks right",
+   "The same customer number under three different column names",
+   "Overwriting a value that people will later ask about"
+  ],
+  "key_questions": [
+   "Can you finish the sentence \"one row is one ...\" for this table?",
+   "What test would fail if a row appeared twice?",
+   "Which past values will finance or a customer ask about?"
+  ],
+  "signs": [
+   "Every shared table says what one row is, in one sentence",
+   "Two people joining the same tables get the same total",
+   "A new table follows the rules without a debate"
+  ],
+  "measure": "Share of shared tables with a written row meaning and a passing key test",
+  "depends_on": [
+   "C190",
+   "C193"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "One page of rules that every shared table follows: what one row stands for, its key, how columns are named, and when old values are kept."
+   },
+   {
+    "kind": "Record",
+    "text": "One sentence at the start of each shared table: \"one row is one ...\". If it needs an \"or\", it becomes two tables."
+   },
+   {
+    "kind": "Setting",
+    "text": "A test each time a table is built that its key is unique and never empty. Key tables are swapped in only if the test passes."
+   },
+   {
+    "kind": "Written rule",
+    "text": "For each value that can change, the choice made: overwrite it, or keep dated rows because someone will ask about the past."
+   },
+   {
+    "kind": "Routine",
+    "text": "The reviewer checks the four rules in every pull request (14.4). The data lead approves any exception."
+   }
+  ],
+  "status": {
+   "have": "Every shared table says in one sentence what one row is, has a tested key, uses the shared names, and keeps history where someone will ask. A reviewer checks these rules before a table goes live.",
+   "partial": "The rules are written, or some tables follow them, but at least one shared table has no row sentence, tested key, shared names or decision about history, or tables go live without the check.",
+   "missing": "No rules are agreed. People guess what one row means by looking at the data."
+  },
+  "proof": [
+   {
+    "look_at": "Two people, one total",
+    "how": "Two people separately join the same two shared tables and add up an amount. Their totals match each other and the figure finance uses.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "A repeated row",
+    "how": "In development, add a made-up row that repeats a key. The test fails, and the table is not swapped in.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Tables covered",
+    "how": "Count the shared tables that have both a row sentence and a passing key test. Compare with the number of shared tables.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "Both people got the same order total, and it matched finance. The repeated row stopped the build. Of 24 shared tables, 21 have a row sentence and a passing key test. The other three are due when they next change.",
+  "small_team": "Half a page is enough: one row sentence per table, one tested key and ten naming rules."
+ },
+ "see_also": []
+}

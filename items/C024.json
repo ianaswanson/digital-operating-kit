@@ -1,0 +1,466 @@
+{
+ "id": "C024",
+ "number": "2.10",
+ "previous_numbers": [],
+ "area": "Design and research",
+ "name": "Usability testing routine",
+ "what": "Test with real users before each major release",
+ "needed_by": "Before first launch",
+ "owner_role": "Designer and researcher",
+ "notes": "",
+ "risk": {
+  "level": "Medium",
+  "text": "Confusing flows ship to the public and are only discovered through complaints, forcing costly rework after launch."
+ },
+ "card": {
+  "story": "As a designer, I want usability testing before each major release so that I catch confusing steps while they are still cheap to fix.",
+  "description": "A routine of watching a handful of real users try key tasks on a prototype or test build. Five or so sessions usually surface most of the usability problems in a design.",
+  "common": [
+   "Maze",
+   "Lyssna",
+   "Nielsen Norman five-user guidance"
+  ],
+  "open_source": [
+   "OBS Studio (GPL 2.0) session recording"
+  ],
+  "decision": "Choose between moderated sessions and unmoderated online tests, and how many people to include. The usual default is moderated sessions before each major release with about five people who match one kind of user, including someone who uses assistive technology, and agreed problems fixed before launch. Unmoderated tests fit questions about how many people struggle, not why. The tradeoff: unmoderated tools are quicker and reach more people, but miss the reasons behind failures."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "2.10",
+  "name": "Usability testing routine",
+  "what": {
+   "answer": "A [[usability-testing|usability testing]] routine means that before each major release, the team watches a handful of real people try key tasks on a [[prototype|prototype]] or test build, and fixes what trips them up.",
+   "category": "It is a recurring practice, run by design researchers with the whole team watching. It sits between the prototyping tool, which produces things to test, and the research repository, which keeps what was learned.",
+   "analogy": "It is like a dress rehearsal with a small audience: you see where people get lost before opening night.",
+   "analogy_breaks": "A rehearsal audience watches, while test participants do the tasks themselves, and the team stays silent so it does not help them."
+  },
+  "context": {
+   "center": "Usability testing",
+   "boxes": [
+    {
+     "label": "Prototype or test build",
+     "relation": "is what gets tested",
+     "side": "left"
+    },
+    {
+     "label": "Recruited participants",
+     "relation": "try the tasks",
+     "side": "left"
+    },
+    {
+     "label": "Researcher",
+     "relation": "runs the sessions",
+     "side": "left"
+    },
+    {
+     "label": "Product backlog",
+     "relation": "receives the fixes",
+     "side": "right"
+    },
+    {
+     "label": "Research repository",
+     "relation": "stores the findings",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, confusing steps ship to customers and the team only learns about them through complaints, after the fix has become expensive.",
+   "paragraphs": [
+    "Teams cannot see their own product the way a newcomer does. The developer who built the booking form knows that 'Continue' only saves a draft. A customer does not, and closes the tab. These problems are invisible from inside the team and obvious within minutes of watching someone outside it.",
+    "Testing does not need to be large. Nielsen Norman Group's long-standing guidance, from Jakob Nielsen's 2000 article, estimates that five people find about 85 percent of the usability problems in a design, and that several small rounds beat one big one. The figure is an average and holds only when the users are alike. The routine matters more than the size: test, fix, test again."
+   ],
+   "gains": [
+    "Confusing steps are fixed while they are still sketches",
+    "Arguments about design are settled by evidence, not opinion",
+    "Developers and business owners see real users struggle, which builds support for fixes",
+    "Accessibility problems surface when disabled people are included"
+   ],
+   "costs": [
+    "Recruiting and paying participants takes time and a small budget",
+    "Each round takes two to five days of researcher time",
+    "Findings can delay a release when they reveal a serious problem"
+   ],
+   "before": "The new scheduled booking launches and support gets thirty messages in a week about the same confusing step.",
+   "after": "Five testers stumble on that step in a [[prototype|prototype]], it is redesigned in a day, and the support line stays quiet."
+  },
+  "who": {
+   "answer": "Researchers run it, the rest of the team watches, customers take part, and business owners decide what to fix first.",
+   "personas": [
+    {
+     "role": "Designer and researcher",
+     "icon": "search",
+     "interaction": "plans and runs every session",
+     "cares": "Realistic tasks and participants who match real users.",
+     "frequency": "Before each major release"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "watches sessions and builds the fixes",
+     "cares": "Clear, specific problems they can act on.",
+     "frequency": "Every round"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "decides with the team which fixes come first",
+     "cares": "That customers can book without messaging support.",
+     "frequency": "Every round"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "person",
+     "interaction": "participants who try the tasks and [[think-aloud|think aloud]]",
+     "cares": "Being treated with respect and paid for their time.",
+     "frequency": "Once"
+    },
+    {
+     "role": "Records and privacy",
+     "icon": "doc",
+     "interaction": "sets how recordings are kept",
+     "cares": "[[consent-form|Consent forms]] on file and recordings deleted on schedule.",
+     "frequency": "A few times a year"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The researcher writes a few realistic tasks, recruits about five people who match real users, watches each one try the tasks while [[think-aloud|thinking aloud]], then the team agrees on which problems to fix before release.",
+   "zones": [
+    "Planning",
+    "Sessions",
+    "Team debrief"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "Write the tasks",
+     "detail": "'Book a ride for a colleague'"
+    },
+    {
+     "zone": 0,
+     "icon": "people",
+     "title": "Recruit people",
+     "detail": "5 people, 1 screen reader user",
+     "arrow": "screen"
+    },
+    {
+     "zone": 1,
+     "icon": "doc",
+     "title": "Get consent",
+     "detail": "Signed form, recording optional",
+     "arrow": "before start"
+    },
+    {
+     "zone": 1,
+     "icon": "eye",
+     "title": "Watch the tasks",
+     "detail": "45 minutes on a video call",
+     "arrow": "session",
+     "person": "Researcher moderates"
+    },
+    {
+     "zone": 1,
+     "icon": "chat",
+     "title": "Team takes notes",
+     "detail": "One sticky per problem",
+     "arrow": "observe"
+    },
+    {
+     "zone": 2,
+     "icon": "alert",
+     "title": "Rank the problems",
+     "detail": "Blocks the task? Goes first",
+     "arrow": "debrief"
+    },
+    {
+     "zone": 2,
+     "icon": "check",
+     "title": "Fix and retest",
+     "detail": "Top 3 fixed, next round",
+     "arrow": "decide",
+     "person": "Owner picks fixes"
+    }
+   ],
+   "walk": [
+    "The researcher writes three to five tasks in the customer's words, without naming buttons or menus, so the test does not give away the answer.",
+    "About five participants are recruited to match the real audience. Five works for one kind of user. If the service has very different groups, such as riders and drivers, the team recruits three or four from each. Including someone who uses a [[screen-reader|screen reader]], and someone who prefers another language, catches problems a general group misses.",
+    "Each participant signs a [[consent-form|consent form]] that says how the session will be recorded, used and deleted, and is paid for their time.",
+    "In a [[moderated-session|moderated session]], often over a video call tool such as Zoom, Google Meet or Microsoft Teams, the participant tries each task and [[think-aloud|thinks aloud]]. The moderator stays quiet and does not help.",
+    "Other team members watch and write one note per problem they see.",
+    "After the sessions, the team groups the notes and ranks each problem mainly by how badly it blocks the task. How many people hit it is only a hint with so few participants. A problem that stops a disabled person finishing goes to the top even if only one person hit it.",
+    "The business owner and the team agree on which fixes go to the top of the [[backlog|backlog]] before release. The next round checks that the fixes worked."
+   ],
+   "edge_cases": [
+    "What if the team cannot recruit customers in time? Testing with colleagues from other teams is better than nothing, but they know too much, so retest with customers later.",
+    "What if one participant hates a design the others found easy? One person is a signal to watch, not a reason to redesign."
+   ]
+  },
+  "when": {
+   "answer": "It fits before any release that changes what customers or staff do, and earlier still while the design is a cheap [[prototype|prototype]].",
+   "fit": [
+    "New customer forms, such as sign-ups, bookings and payments",
+    "Big changes to navigation or how customers find information",
+    "Internal tools that replace a paper or email process",
+    "Any flow that must work with [[assistive-technology|assistive technology]]"
+   ],
+   "nofit": [
+    "Pure back-end changes with no visible difference",
+    "Tiny copy edits, which a quick content check covers",
+    "Questions about how many people do something, which need analytics or surveys"
+   ],
+   "alternative": "For questions about scale rather than understanding, teams use analytics or [[unmoderated-test|unmoderated tests]] in tools such as Maze or Lyssna, which reach more people with less depth."
+  },
+  "example": {
+   "answer": "At Larkway, five sessions on a scheduled booking [[prototype|prototype]] found that most office managers mistook a pending request for a confirmed ride, and the fix took one day, before the real thing was built.",
+   "story": [
+    "The Head of Larkway for Business wants scheduled rides for business live before the spring travel season. The team has a clickable [[prototype|prototype]], made in code so that a [[screen-reader|screen reader]] can use it, and is ready to build the real thing. When the AI price estimate for a ride is high, the booking waits for a person to check the price before it is confirmed.",
+    "The designer and researcher recruits five office managers, including one [[screen-reader|screen reader]] user, and asks each to book an airport ride next Tuesday for a visiting colleague. The developers and the business owner watch from another room on a video call.",
+    "Three of the five book a ride whose estimate goes to price review. They reach a screen that says 'Your request is saved' and believe the ride is confirmed. The [[screen-reader|screen reader]] user also cannot tell which date is selected in the calendar. The team ranks both as [[severity|severe]].",
+    "The designer changes the wording to 'Not booked yet: we will confirm the price within one hour' and adds a message when the ride is confirmed. The developer fixes the calendar's labels. A second round with four new participants shows everyone understanding when their ride is booked.",
+    "Without the test, the team would likely have learned about the problem from colleagues standing at an airport waiting for rides that were never confirmed."
+   ],
+   "timeline": [
+    {
+     "when": "Monday",
+     "what": "Tasks written and five people recruited"
+    },
+    {
+     "when": "Wednesday",
+     "what": "Five sessions, team watching"
+    },
+    {
+     "when": "Thursday",
+     "what": "Debrief: two severe problems ranked"
+    },
+    {
+     "when": "Friday",
+     "what": "Wording and calendar labels fixed"
+    },
+    {
+     "when": "Next week",
+     "what": "Second round: all four succeed"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "usability-testing",
+    "term": "Usability testing",
+    "def": "Watching real people try to complete tasks with a design to see where they struggle."
+   },
+   {
+    "slug": "prototype",
+    "term": "Prototype",
+    "def": "An early, clickable model of a screen or service, made to test ideas before building the real thing."
+   },
+   {
+    "slug": "think-aloud",
+    "term": "Think aloud",
+    "def": "Asking a participant to say what they are looking at, expecting and deciding as they work, so observers can follow their reasoning."
+   },
+   {
+    "slug": "moderated-session",
+    "term": "Moderated session",
+    "def": "A test where a researcher is present, live or by video, to give tasks and ask follow-up questions."
+   },
+   {
+    "slug": "unmoderated-test",
+    "term": "Unmoderated test",
+    "def": "A test participants complete on their own through a tool that records what they do, with no researcher present."
+   },
+   {
+    "slug": "consent-form",
+    "term": "Consent form",
+    "def": "A document a participant signs that explains how their session will be recorded, used and deleted."
+   },
+   {
+    "slug": "severity",
+    "term": "Severity",
+    "def": "How badly a problem stops someone from completing their task, from cosmetic to blocking."
+   },
+   {
+    "slug": "screen-reader",
+    "term": "Screen reader",
+    "def": "Software that reads a screen aloud for people who are blind or have low vision."
+   },
+   {
+    "slug": "assistive-technology",
+    "term": "Assistive technology",
+    "def": "Tools people with disabilities use to work with computers, such as screen readers, magnifiers and voice control."
+   },
+   {
+    "slug": "backlog",
+    "term": "Backlog",
+    "def": "The team's ordered list of work still to do."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Why You Only Need to Test with 5 Users (Nielsen Norman Group)",
+    "url": "https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/"
+   },
+   {
+    "title": "Research Repositories (Nielsen Norman Group)",
+    "url": "https://www.nngroup.com/articles/research-repositories/"
+   }
+  ],
+  "source_note": "Drawn from Nielsen Norman Group articles (Nielsen, 2000, on five-user testing; research repositories), read 21 December 2026; reset in a neutral example setting on 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Designer and researcher",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Any team",
+  "travels": "Practice travels"
+ },
+ "roles": {
+  "does": "dr",
+  "works_with": [
+   "res",
+   "dev",
+   "dso"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Testing only at the end, when it is too late to change",
+   "Testing with colleagues instead of users",
+   "Findings presented, then not acted on"
+  ],
+  "key_questions": [
+   "When did we last watch a real user try this?",
+   "What did we change because of it?"
+  ],
+  "signs": [
+   "Usability tests happen before every major release",
+   "Each round leads to recorded changes"
+  ],
+  "measure": "Share of serious problems found in testing that are fixed before release",
+  "depends_on": [
+   "C015"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Routine",
+    "text": "Before each major release, about five people who match one kind of user try it, including someone who uses assistive technology."
+   },
+   {
+    "kind": "Written rule",
+    "text": "A few realistic tasks in the customer's words, without naming buttons. The person running the session watches and does not help."
+   },
+   {
+    "kind": "Written rule",
+    "text": "Each participant signs a consent form about recording, use and deletion, and is paid for their time (2.1)."
+   },
+   {
+    "kind": "Routine",
+    "text": "After the sessions, the team ranks problems by how badly they block the task. The business owner and the team agree on what gets fixed before release."
+   },
+   {
+    "kind": "Record",
+    "text": "What was found, what changed because of it, and whether the next round showed the fix worked."
+   }
+  ],
+  "status": {
+   "have": "Before every major release, the team watches about five matching users try key tasks, including someone who uses assistive technology. Everyone gives consent first. The problems it agrees on are fixed before launch.",
+   "partial": "Some testing happens, but it misses some major releases, uses only colleagues, leaves out assistive technology or consent, relies on online tests nobody watches, or does not lead to fixes.",
+   "missing": "Major releases go out without anyone being asked to try them first."
+  },
+  "proof": [
+   {
+    "look_at": "Last three major releases",
+    "how": "Each has session dates before its launch date, a note of the kinds of users who took part, and a ranked list of problems. Leave names out.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Serious problems",
+    "how": "From the latest round, count the serious problems found and the ones fixed before release. Try two of the fixes yourself on a test copy.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "All three major releases were tested first, each with a screen reader user. The latest round found four serious problems. All four were fixed before release, and the two we tried worked."
+ },
+ "see_also": [
+  {
+   "framework": "DORA capability catalog",
+   "item": "Customer feedback",
+   "url": "https://dora.dev/capabilities",
+   "match": "covered"
+  },
+  {
+   "framework": "DORA capability catalog",
+   "item": "User-centric focus",
+   "url": "https://dora.dev/capabilities",
+   "match": "covered"
+  },
+  {
+   "framework": "GOV.UK Service Standard",
+   "item": "Iterate and improve frequently",
+   "url": "https://www.gov.uk/service-manual/service-standard",
+   "match": "covered"
+  },
+  {
+   "framework": "GOV.UK Service Standard",
+   "item": "Make the service simple to use",
+   "url": "https://www.gov.uk/service-manual/service-standard",
+   "match": "covered"
+  },
+  {
+   "framework": "US Digital Services Playbook",
+   "item": "Understand what people need",
+   "url": "https://playbook.usds.gov/",
+   "match": "covered"
+  }
+ ]
+}

@@ -1,0 +1,417 @@
+{
+ "id": "C243",
+ "number": "9.23",
+ "previous_numbers": [],
+ "area": "Running the team",
+ "name": "Delivery risks, dependencies and forecasts",
+ "what": "A short list, looked at every week, of what could make the work late and who you are waiting on, and an honest way to give a date",
+ "needed_by": "First 90 days",
+ "owner_role": "Delivery manager",
+ "notes": "The roadmap (1.7) shows direction and the planning cycle (9.8) picks the work. This item covers what could make that work late",
+ "risk": {
+  "level": "Medium",
+  "text": "A launch slips in its last week because of something several people already knew, and nobody told the people who had planned around the date."
+ },
+ "card": {
+  "story": "As a delivery manager, I want a short weekly list of risks and people we wait on, and dates given as a range, so that others can plan and bad news comes early.",
+  "description": "The team keeps up to about ten lines: what could go wrong, who it is waiting on, who is chasing it and by when. Dates come from how fast the team has finished work before, and are given as a range with how sure the team is.",
+  "common": [
+   "A list or view in the tracker the team already uses",
+   "\"Blocked by\" links between tasks, for example in GitHub Issues, Jira or Linear",
+   "A premortem: an hour spent imagining the project has failed and asking why",
+   "Forecasting tools that read the tracker's history, for example ActionableAgile, or a spreadsheet"
+  ],
+  "open_source": [
+   "OpenProject (GPL 3.0): project tracker with links that show which work blocks other work"
+  ],
+  "decision": "Choose how the team tracks what could make work late, and how it gives a date. The usual default is one list of up to ten lines, looked at for 15 minutes a week, and dates given as a range from the team's own past pace, updated when it changes. The tradeoff: a range is honest but harder to plan around than one date, and a longer list feels thorough but soon stops being read. A team of three can keep the list at the top of its board."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "9.23",
+  "name": "Delivery risks, dependencies and forecasts",
+  "what": {
+   "answer": "The team keeps a short list of what could make its work late and who it is waiting on, looks at it every week, and gives dates as a range it can explain.",
+   "category": "It is a weekly habit, not a report. A [[risk|risk]] is something that might go wrong. A [[dependency|dependency]] is something you need from someone else before you can finish. A [[forecast|forecast]] is your best view of when. It sits beside the planning cycle (9.8), which picks the work, and feeds the roadmap (1.7).",
+   "analogy": "It is like a weather forecast: it gives a chance, not a promise, and it gets better as the day comes closer.",
+   "analogy_breaks": "Nobody can change the weather. A team can act on a risk, for example by starting the slow part first."
+  },
+  "context": {
+   "center": "Weekly risk look",
+   "boxes": [
+    {
+     "label": "Team board",
+     "relation": "shows past pace",
+     "side": "left"
+    },
+    {
+     "label": "Other teams, vendors",
+     "relation": "owe you something",
+     "side": "left"
+    },
+    {
+     "label": "Roadmap",
+     "relation": "shows the range",
+     "side": "right"
+    },
+    {
+     "label": "Sponsor",
+     "relation": "clears what is stuck",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, the date is a guess that turns into a promise, and the reason it slips is something people already knew.",
+   "paragraphs": [
+    "Late work is often late because of waiting: for an approval, a contract, another team's change or one person who is away. Each wait looks small, so nobody says it out loud. A weekly look makes it normal to say, \"We need this by the 20th and we have not heard back.\"",
+    "Dates have a similar problem. Someone asks when it will be done, a person guesses, and the guess is repeated until it sounds like a plan. The team's own record is a better start. If it has finished between two and six tasks a week, it is unlikely to finish ten next week."
+   ],
+   "gains": [
+    "Problems come up while there is still time to act",
+    "Others can plan around a range they understand",
+    "Changing a date is routine, not a confession",
+    "Someone is named to chase each wait"
+   ],
+   "costs": [
+    "About 15 minutes a week for the team",
+    "Some people will still ask for one date"
+   ],
+   "before": "Everyone says \"on track\" until the week before launch, and then it is three weeks late.",
+   "after": "The range moved by a week in March, the people affected heard the same day, and they changed their plans."
+  },
+  "who": {
+   "answer": "The delivery manager keeps the list and the range, the whole team adds to it, and the sponsor clears what the team cannot.",
+   "personas": [
+    {
+     "role": "Delivery manager",
+     "icon": "list",
+     "interaction": "keeps the list and updates the range",
+     "cares": "No surprises in the last week.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Tech lead",
+     "icon": "code",
+     "interaction": "names the technical unknowns",
+     "cares": "Starting the hard part early.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Product lead",
+     "icon": "person",
+     "interaction": "cuts or moves scope when the range slips",
+     "cares": "Keeping the part that matters most.",
+     "frequency": "When it moves"
+    },
+    {
+     "role": "Executive sponsor",
+     "icon": "building",
+     "interaction": "unblocks waits the team cannot",
+     "cares": "Hearing early, with a clear request.",
+     "frequency": "When asked"
+    },
+    {
+     "role": "Finance and budget",
+     "icon": "money",
+     "interaction": "plans around the range",
+     "cares": "Knowing how sure the date is.",
+     "frequency": "Monthly"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Ask what could go wrong at the start, look at the list each week, work out a range from past pace, and tell people when it moves.",
+   "zones": [
+    "Start of the work",
+    "Every week",
+    "Outside the team"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "chat",
+     "title": "Imagine it failed",
+     "detail": "One hour, everyone writes reasons"
+    },
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "Write the list",
+     "detail": "Up to 10 lines, each with a name",
+     "arrow": "top reasons"
+    },
+    {
+     "zone": 1,
+     "icon": "clock",
+     "title": "Look at the list",
+     "detail": "15 minutes, same time each week",
+     "arrow": "weekly"
+    },
+    {
+     "zone": 1,
+     "icon": "chart",
+     "title": "Count past pace",
+     "detail": "Tasks finished in each past week",
+     "arrow": "progress"
+    },
+    {
+     "zone": 1,
+     "icon": "search",
+     "title": "Work out a range",
+     "detail": "20 left: 5 to 6 weeks",
+     "arrow": "pace"
+    },
+    {
+     "zone": 2,
+     "icon": "mail",
+     "title": "Share the range",
+     "detail": "How sure, and what could move it",
+     "arrow": "forecast"
+    }
+   ],
+   "walk": [
+    "At the start, the team holds a [[premortem|premortem]]. Everyone imagines the work has failed and writes down why. It makes doubts safe to say.",
+    "The likeliest and most harmful reasons go on the list, with what the team is waiting for from others. Each line says what, who is chasing it, the date it is needed by and the next step.",
+    "Each week the team asks three things: what is new, what can come off, and what needs help from outside. A line that has not moved for two weeks goes to the sponsor.",
+    "The tracker shows how many tasks the team finished in each past week. Tasks do not need to be the same size, but very large ones are split first.",
+    "The team divides the tasks left by its average week to get a middle date, then adds a week or two for slow weeks to get a safer one. A tool or spreadsheet can go further and replay past weeks thousands of times, called a [[monte-carlo|Monte Carlo simulation]], to show how likely each date is.",
+    "People outside get the range, how sure the team is, and the one or two things that could change it. When it moves, they hear that day."
+   ],
+   "edge_cases": [
+    "What if the date is fixed, such as a legal deadline? Then the scope moves instead. The forecast shows how much will fit, and the product lead decides what waits.",
+    "What if the team is new and has no past weeks? Give a wide range, say it is a guess, and replace it after three or four weeks of real work.",
+    "What if tasks keep being added? Count that too. If the team finishes five a week and adds two, it moves forward by three.",
+    "What if a manager uses the range to push for the early end? Give the date you are nearly sure of first, and the early one only as a hope."
+   ]
+  },
+  "when": {
+   "answer": "Start when other people begin to plan around your dates, usually in the first 90 days.",
+   "fit": [
+    "Work that needs other teams, vendors or approvals",
+    "A launch that others have planned around",
+    "Work that lasts more than a few weeks",
+    "Several teams sharing one release"
+   ],
+   "nofit": [
+    "A few days of work inside one team",
+    "Steady support work with no end date"
+   ],
+   "alternative": "For small work, one question in the weekly meeting is enough: what are we waiting on? Risks to security or privacy have their own checks, such as threat modeling (7.8)."
+  },
+  "example": {
+   "answer": "At Larkway, a range from the team's own pace told finance how long invoices would be sent by hand, and a weekly look kept the range true when a developer left.",
+   "story": [
+    "In the week after launch, the finance lead asks when monthly invoices will be automated. The product lead had aimed for six weeks after launch, which is 13 April.",
+    "The delivery manager looks at the last five weeks. The team finished 3, 5, 2, 6 and 4 invoicing tasks, and 20 are left. Replaying those weeks in a spreadsheet gives a little better than even odds of finishing by 10 April, and about nine in ten by 17 April. The finance lead gets both dates, and plans to send the 1 April invoices by hand.",
+    "The list has two lines: the payment provider must approve automatic invoices on the live account, needed by 1 April, and one contract developer knows most of the code.",
+    "On 17 March, the contract developer gives two weeks' notice. At that week's look, the team says 17 April is now unlikely. The product lead moves four tasks, such as adding a customer's logo to the invoice, to the next cycle. The tech lead starts pairing on the code. The provider's approval, chased twice, arrives on 27 March.",
+    "Automated invoicing goes live on 15 April. Without the list, the developer's notice would still have come, but finance might have heard about a delay in the week the invoices were due."
+   ],
+   "timeline": [
+    {
+     "when": "9 March",
+     "what": "Range given: 10 to 17 April"
+    },
+    {
+     "when": "17 March",
+     "what": "Developer gives notice, four tasks moved"
+    },
+    {
+     "when": "27 March",
+     "what": "Payment provider approves"
+    },
+    {
+     "when": "1 April",
+     "what": "Invoices sent by hand, as planned"
+    },
+    {
+     "when": "15 April",
+     "what": "Automated invoicing goes live"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "risk",
+    "term": "Risk",
+    "def": "Something that might happen and would make the work late, costly or worse."
+   },
+   {
+    "slug": "dependency",
+    "term": "Dependency",
+    "def": "Something you need from another person, team or company before you can finish."
+   },
+   {
+    "slug": "forecast",
+    "term": "Forecast",
+    "def": "A view of when work is likely to be done, with how sure you are. It changes as you learn more."
+   },
+   {
+    "slug": "premortem",
+    "term": "Premortem",
+    "def": "A meeting before work starts in which people imagine it has failed and list the reasons why."
+   },
+   {
+    "slug": "monte-carlo",
+    "term": "Monte Carlo simulation",
+    "def": "A calculation that replays past results at random thousands of times to show how likely each outcome is."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Managing expectations on time estimates with probabilistic forecasting (LeadDev)",
+    "url": "https://leaddev.com/software-quality/managing-expectations-time-estimates-probabilistic-forecasting"
+   },
+   {
+    "title": "The Kanban Guide, May 2025",
+    "url": "https://kanbanguides.org/the-kanban-guide/2025.5/"
+   },
+   {
+    "title": "Performing a Project Premortem, summary (Harvard Business Review)",
+    "url": "https://hbr.org/2007/09/performing-a-project-premortem"
+   },
+   {
+    "title": "Governance principles for agile service delivery (GOV.UK Service Manual)",
+    "url": "https://www.gov.uk/service-manual/agile-delivery/governance-principles-for-agile-service-delivery"
+   },
+   {
+    "title": "Creating issue dependencies (GitHub Docs)",
+    "url": "https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/creating-issue-dependencies"
+   }
+  ],
+  "source_note": "Drawn from the Kanban Guide, a LeadDev article on forecasting, the public summary of Gary Klein's premortem article, the GOV.UK Service Manual and GitHub Docs, read 25 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-25",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Written in full: card, explainer and practice notes"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Reviewed: independent review applied"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Delivery manager",
+  "last_reviewed": "2026-12-25",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-25"
+ },
+ "lens": {
+  "comes_from": "General practice",
+  "reach": "Any team",
+  "travels": "Practice travels"
+ },
+ "roles": {
+  "does": "dm",
+  "works_with": [
+   "pl",
+   "tl",
+   "sp"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": [
+   "many_teams",
+   "parent_org"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "A long risk register nobody opens after the first month",
+   "One date given with no word on how sure it is",
+   "Everything green until the week it turns red",
+   "Colored scores in place of a next step and a name"
+  ],
+  "key_questions": [
+   "What are we waiting on, who is chasing it, and when do we need it?",
+   "What is the likeliest reason this will be late?",
+   "What does our own past pace say about this date?"
+  ],
+  "signs": [
+   "The list fits on one screen and changes most weeks",
+   "Dates are given as a range, with how sure the team is",
+   "People outside hear about a slip the week the team does"
+  ],
+  "measure": "Share of finished work that landed inside the range first given",
+  "depends_on": [
+   "C127",
+   "C126"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Record",
+    "text": "One list of up to ten lines: what could make the work late or who you are waiting on, who is chasing it, the date and the next step."
+   },
+   {
+    "kind": "Routine",
+    "text": "A 15-minute look at the list each week."
+   },
+   {
+    "kind": "Written rule",
+    "text": "Dates are given as a range from the team's own past pace, with how sure the team is."
+   },
+   {
+    "kind": "People",
+    "text": "A sponsor who takes on any line that has not moved for two weeks."
+   }
+  ],
+  "status": {
+   "have": "The list is looked at every week, and current dates are given as a range.",
+   "partial": "There is a list but it has not changed lately, or the team has only one of the two: a list, or dates given as a range.",
+   "missing": "There is no list and dates are single guesses, so the team learns that work is late when the date arrives."
+  },
+  "proof": [
+   {
+    "look_at": "Ranges against results",
+    "how": "For work finished in the past six months, compare the end date with the first range given.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "The last slip",
+    "how": "Compare the date the team knew with the date people outside were told. They are in the same week.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "Seven of nine pieces of work landed inside the first range. The last slip was shared the day we saw it.",
+  "small_team": "Three people can keep the list at the top of the board and read it at the start of the week."
+ },
+ "see_also": [
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "Delivery Planning",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "covered"
+  },
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "Feasibility & Constraints",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "covered"
+  }
+ ]
+}

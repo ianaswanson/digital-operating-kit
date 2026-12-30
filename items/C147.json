@@ -1,0 +1,449 @@
+{
+ "id": "C147",
+ "number": "10.11",
+ "previous_numbers": [],
+ "area": "Government obligations",
+ "name": "Union and labor considerations",
+ "what": "On-call, AI use and role changes checked against labor agreements",
+ "needed_by": "First 90 days",
+ "owner_role": "Human resources",
+ "notes": "",
+ "risk": {
+  "level": "Medium",
+  "text": "On-call duties or AI-driven role changes trigger grievances that halt the practice and strain labor relations."
+ },
+ "card": {
+  "story": "As a developer, I want on-call, AI use and role changes checked against labor agreements so that new ways of working do not trigger grievances.",
+  "description": "Union and labor considerations cover how changes to duties, hours, on-call pay and AI tools affect represented staff. HR and labor relations review these before they take effect.",
+  "common": [
+   "Collective bargaining agreement review",
+   "Impact bargaining where required",
+   "Written on-call and AI use policies"
+  ],
+  "open_source": [],
+  "decision": "The choice is which new ways of working go to labor relations before they start. The usual default is to bring on-call, AI tools, activity logging and duty changes to labor relations before rollout, let labor relations decide whether bargaining is needed, and scope agent activity logs to agents rather than people so they do not read as employee monitoring. The tradeoff: notice and bargaining can delay a start by weeks or months."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "10.11",
+  "name": "Union and labor considerations",
+  "what": {
+   "answer": "Union and labor considerations means checking new ways of working, such as on-call rotations, AI tools, activity logging and changed job duties, against labor agreements and labor law before they take effect.",
+   "category": "It is a legal and relationship obligation handled with HR and labor relations, not by the product team alone. It sits next to the team's operating policies, such as on-call and AI use rules, and it can change when and how those policies start. From 2 December 2027, the EU AI Act will also require employers to inform workers and their representatives before using high-risk AI at work.",
+   "analogy": "It is like changing the rules of a sports league mid-season: the league can propose changes, but the players' association has a say first, and skipping that step voids the change.",
+   "analogy_breaks": "A league negotiates rules for games, but here the subject is people's working conditions, and the law sets which topics must be bargained and on what timeline."
+  },
+  "context": {
+   "center": "Labor considerations",
+   "boxes": [
+    {
+     "label": "Product lead",
+     "relation": "proposes the change",
+     "side": "left"
+    },
+    {
+     "label": "HR and labor relations",
+     "relation": "leads the process",
+     "side": "left"
+    },
+    {
+     "label": "Union",
+     "relation": "may demand bargaining",
+     "side": "right"
+    },
+    {
+     "label": "Labor agreement",
+     "relation": "sets current terms",
+     "side": "right"
+    },
+    {
+     "label": "Team members",
+     "relation": "work under the result",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, a reasonable change such as a new on-call rotation or an AI tool can be reversed by a [[grievance|grievance]] or an [[ulp|unfair labor practice complaint]], and trust with staff suffers.",
+   "paragraphs": [
+    "In the US, private employers follow the National Labor Relations Act. It excludes government employees, so public employers follow other laws: a federal statute for federal staff, and state law for state and local staff, where [[bargaining-law|public employee bargaining laws]] range from full bargaining rights to none. Under the federal act, an employer may not change wages, hours or working conditions for [[represented-staff|represented staff]] without bargaining first. Even when a decision is the employer's to make, it must bargain the decision's effects, called [[impact-bargaining|impact bargaining]]. Many state laws for public employers work in a similar way. In much of Europe, [[works-council|works councils]] must be informed or consulted, and in some countries, such as Germany, they must agree before a system that can monitor staff is used.",
+    "Software teams make several changes that can trigger this. A 24-hour on-call rotation changes hours and may need pay. AI coding tools can change duties and expectations. [[agent-activity-log|Agent activity logs]] can record what a person did and when, which can look like employee monitoring. None of these is barred. Each goes through the process before it starts. Separately from unions, wage-and-hour and working time laws decide when on-call time counts as work, which affects pay and rest, for every employee, represented or not. HR confirms which staff this covers."
+   ],
+   "gains": [
+    "Changes stick because they were made the right way",
+    "Staff concerns surface early and can improve the policy",
+    "The organization avoids grievances and complaints that pause the work",
+    "Clear written policies on on-call and AI use protect staff and managers"
+   ],
+   "costs": [
+    "Bargaining can take weeks or months, which can push a start date back",
+    "The final policy may differ from what the team first proposed",
+    "Some details, such as on-call pay, may add cost"
+   ],
+   "before": "An on-call rotation starts on Monday and a grievance is filed on Wednesday.",
+   "after": "The rotation starts a quarter later with agreed pay and rest rules, and nobody files anything."
+  },
+  "who": {
+   "answer": "The product lead proposes changes, the IT executive decides which go forward, human resources and labor relations run the process with the union, and team members work under the result.",
+   "personas": [
+    {
+     "role": "Product lead",
+     "icon": "building",
+     "interaction": "proposes changes and plans around the timeline",
+     "cares": "That new practices start on time and last.",
+     "frequency": "A few times a year"
+    },
+    {
+     "role": "Human resources",
+     "icon": "doc",
+     "interaction": "labor relations staff send notices and lead bargaining",
+     "cares": "Following the agreement and the law exactly.",
+     "frequency": "Each proposed change"
+    },
+    {
+     "role": "Team manager",
+     "icon": "people",
+     "interaction": "explains changes to staff and passes their concerns to labor relations",
+     "cares": "That the team trusts the new rules and how they were made.",
+     "frequency": "Each proposed change"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "works under the on-call and AI policies",
+     "cares": "Knowing what is expected and how it is paid.",
+     "frequency": "Daily"
+    },
+    {
+     "role": "Platform and operations lead",
+     "icon": "pipeline",
+     "interaction": "designs logging so it records agents, not people",
+     "cares": "Logs good enough for security that do not become surveillance.",
+     "frequency": "When logging changes"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The team describes the proposed change, [[labor-relations|labor relations]] checks the agreement and sends written notice to the union, and any bargaining finishes before the change starts.",
+   "zones": [
+    "Team",
+    "Labor relations",
+    "Union"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Write the proposal",
+     "detail": "On-call: 1 week in 6, paid standby"
+    },
+    {
+     "zone": 1,
+     "icon": "search",
+     "title": "Check agreement",
+     "detail": "Hours, standby pay, monitoring",
+     "arrow": "send"
+    },
+    {
+     "zone": 1,
+     "icon": "mail",
+     "title": "Written notice",
+     "detail": "Notice sent to the union",
+     "arrow": "if needed"
+    },
+    {
+     "zone": 2,
+     "icon": "clock",
+     "title": "Demand window",
+     "detail": "Time set by law or agreement",
+     "arrow": "notice"
+    },
+    {
+     "zone": 2,
+     "icon": "chat",
+     "title": "Bargain",
+     "detail": "Time limits vary by law",
+     "arrow": "if demanded",
+     "person": "Both sides bargain"
+    },
+    {
+     "zone": 1,
+     "icon": "check",
+     "title": "Agreed policy",
+     "detail": "Written policy and start date",
+     "arrow": "agreement"
+    },
+    {
+     "zone": 0,
+     "icon": "flag",
+     "title": "Start the change",
+     "detail": "Rotation begins, policy published",
+     "arrow": "start"
+    }
+   ],
+   "walk": [
+    "The team writes a short proposal: what changes, for whom, from when, and why.",
+    "[[labor-relations|Labor relations]] checks the current labor agreement for anything it already covers, such as standby pay or rules on monitoring.",
+    "If the change affects working conditions, labor relations sends written notice to the union.",
+    "The union then has a period, set by the law or the agreement, to demand bargaining over the change or its effects.",
+    "If the union demands it, the two sides bargain. Some laws cap how long bargaining in the middle of a contract can last; labor relations knows the local rule.",
+    "The result is a written policy with a start date.",
+    "The team starts the change and publishes the policy where staff can find it."
+   ],
+   "edge_cases": [
+    "What if team members are not represented? The bargaining duty may not apply, though wage-and-hour and working time rules still do, and many teams still explain changes early.",
+    "What if the union does not respond in time? Under many laws and agreements, it then waives bargaining over that change. Labor relations confirms this.",
+    "What if a change is needed urgently for security? Labor relations can advise on interim steps, and notice usually still goes out promptly."
+   ]
+  },
+  "when": {
+   "answer": "It applies whenever a change affects represented staff's hours, pay, duties, workload or monitoring, and it is worth checking in the first 90 days.",
+   "fit": [
+    "Starting an on-call or after-hours support rotation",
+    "Introducing AI tools that change duties or performance expectations",
+    "Logging that records what individual staff do",
+    "Changing job descriptions or reporting lines, which in many public bodies also run through civil service job classes and pay grades",
+    "On-call for staff paid hourly or covered by working time rules"
+   ],
+   "nofit": [
+    "Changes to code, tools or processes with no effect on working conditions",
+    "Contractors, who follow their own contract terms"
+   ],
+   "alternative": "For changes with no effect on working conditions, a team announcement and the usual policy update are enough, with labor relations told in case they see an angle the team missed."
+  },
+  "example": {
+   "answer": "Checking an on-call plan and an AI logging plan with labor relations before launch produced agreed standby pay and a log design that tracks agents, not people.",
+   "story": [
+    "Ahead of launching online home renovation permits, Maya, the product lead for the City of Alder Falls digital services team, wanted a weekly on-call rotation for the service and wanted every AI agent session logged to a central store.",
+    "The city's labor relations staff read both proposals against the labor agreement that covers Dev and the other developers. Standby pay was not covered for these roles, and the logging plan recorded which person ran which agent session and when. They sent written notice to the union.",
+    "The union demanded bargaining. Over seven weeks the sides agreed on standby pay, a rest rule after night callouts, and a rule that logs would be used for security and records, not performance reviews. Ruth, the records and privacy officer, confirmed the logs still met records needs.",
+    "The platform lead in central IT adjusted the log design so routine reports showed agents and costs, with person-level detail available only for security investigations.",
+    "Without the check, the rotation and the logging would have started on launch day, and a likely grievance could have paused both while the team was busiest."
+   ],
+   "timeline": [
+    {
+     "when": "February",
+     "what": "Rotation and logging proposals written"
+    },
+    {
+     "when": "1 March",
+     "what": "Written notice sent to the union"
+    },
+    {
+     "when": "10 March",
+     "what": "Union demands bargaining"
+    },
+    {
+     "when": "28 April",
+     "what": "Policy agreed on pay, rest and logs"
+    },
+    {
+     "when": "2 June",
+     "what": "Service launches with rotation in place"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "bargaining-law",
+    "term": "Public employee bargaining law",
+    "def": "A law that sets how public employers and unions bargain, usually enforced by a labor board. In the US most states have one for state and local staff, some do not, and federal staff have their own federal law."
+   },
+   {
+    "slug": "impact-bargaining",
+    "term": "Impact bargaining",
+    "def": "Bargaining over the effects of a decision on employees, even when the decision itself is the employer's right to make.",
+    "example": "for example, pay and rest rules for a new on-call rotation"
+   },
+   {
+    "slug": "agent-activity-log",
+    "term": "Agent activity log",
+    "def": "A central record of what AI agents did, what they cost and which actions were approved. It can include who started each session."
+   },
+   {
+    "slug": "works-council",
+    "term": "Works council",
+    "def": "A group elected by employees that the employer must inform or consult on workplace changes, and in some countries must get agreement from. Public bodies often have a staff council instead."
+   },
+   {
+    "slug": "represented-staff",
+    "term": "Represented staff",
+    "def": "Employees covered by a union contract, whom the union speaks for in bargaining."
+   },
+   {
+    "slug": "grievance",
+    "term": "Grievance",
+    "def": "A formal complaint under the labor agreement that the employer broke the agreement."
+   },
+   {
+    "slug": "ulp",
+    "term": "Unfair labor practice complaint",
+    "def": "A complaint to a labor board that an employer or union broke labor law, such as by changing working conditions without bargaining."
+   },
+   {
+    "slug": "labor-relations",
+    "term": "Labor relations",
+    "def": "The HR staff who manage the employer's dealings with unions, including notices and bargaining."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Bargaining in good faith with employees' union representative (NLRB)",
+    "url": "https://www.nlrb.gov/about-nlrb/rights-we-protect/the-law/bargaining-in-good-faith-with-employees-union-representative"
+   },
+   {
+    "title": "Are you covered? (NLRB)",
+    "url": "https://www.nlrb.gov/about-nlrb/rights-we-protect/the-law/employees/are-you-covered"
+   },
+   {
+    "title": "Article 26 of the EU AI Act (European Commission)",
+    "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-26"
+   }
+  ],
+  "source_note": "Drawn from the US National Labor Relations Board's pages on the duty to bargain and on who the Act covers, read 23 December 2026. The EU date comes from the European Commission's AI Act pages, read 29 December 2026. Public employers follow state law, which varies; this explains the general process and is not legal advice."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Core text made neutral"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-29",
+    "change": "Dated the EU AI Act duty to inform workers: 2 December 2027"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Human resources",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": [
+   "EU AI Act Art. 26(7): applies from 2 December 2027 for workplace systems, confirmed 29 December 2026. Already moved once. Recheck in September 2027"
+  ]
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Government",
+  "reach": "Any team",
+  "travels": "Human work"
+ },
+ "roles": {
+  "does": "hr",
+  "works_with": [
+   "legal",
+   "dcio",
+   "pl",
+   "tm"
+  ]
+ },
+ "fit": {
+  "applies_if": {
+   "any": [
+    "public_sector",
+    "parent_org"
+   ]
+  },
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Bringing in AI or automation without talking to unions",
+   "Surprising staff with changes to their jobs",
+   "Not knowing which agreements apply"
+  ],
+  "key_questions": [
+   "Does this change affect represented staff's work?",
+   "When must we consult, and with whom?"
+  ],
+  "signs": [
+   "Changes affecting represented staff are discussed early",
+   "Agreements are checked before design is final"
+  ],
+  "measure": "Changes delayed by late consultation",
+  "depends_on": [
+   "C119"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "Which changes go to labor relations before they start: on-call, AI tools, activity logging, and changes to duties, hours or reporting lines."
+   },
+   {
+    "kind": "People",
+    "text": "A labor relations contact who checks the agreements and the local law, sends any notice to the union or other worker representatives, and says whether bargaining is needed."
+   },
+   {
+    "kind": "Record",
+    "text": "A short proposal for each change: what changes, for whom, from when and why, with labor relations' written answer."
+   },
+   {
+    "kind": "Routine",
+    "text": "The change starts only after notice and any bargaining are finished and the written policy is where staff can find it."
+   },
+   {
+    "kind": "Setting",
+    "text": "Routine reports from agent logs show agents, not people. Who may see more, and what for, is written down."
+   }
+  ],
+  "status": {
+   "have": "Every change to duties, hours, on-call, AI tools or staff logging goes to labor relations first and starts only once they confirm it can. Agent logs are not used to watch people.",
+   "partial": "Labor relations is asked about some changes but not others, or only after they start, or agent logs can be used to watch individual staff.",
+   "missing": "Nobody checks changes with labor relations, and nobody knows which agreements apply."
+  },
+  "proof": [
+   {
+    "look_at": "Changes against answers",
+    "how": "List the changes to on-call, AI tools, logging and duties in the past six months. Each has a labor relations answer dated before it started. If there were none, check the next one planned.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "The agent report",
+    "how": "Open the routine report. It shows agents and costs, with no staff names. An ordinary test account cannot open the detail behind it.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Asking labor relations",
+    "how": "Ask whether they heard of any change from staff or the union before the team told them. Ask for a count only, not for any case.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "Three of four changes had an answer before they started, and the fourth was paused until it did. The agent report showed no names, and labor relations had heard of one change from the union first."
+ },
+ "see_also": []
+}

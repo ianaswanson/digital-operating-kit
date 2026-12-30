@@ -1,0 +1,472 @@
+{
+ "id": "C022",
+ "number": "2.8",
+ "previous_numbers": [],
+ "area": "Design and research",
+ "name": "Design system setup and theme",
+ "what": "One design system set up for every service: installed as a shared package, themed with the brand, with a named owner and one way to ask for changes",
+ "needed_by": "First 90 days",
+ "owner_role": "Designer and researcher",
+ "notes": "Review suggested combining with 2.6, 2.12, 2.19",
+ "risk": {
+  "level": "Medium",
+  "text": "Every service looks and behaves differently, users find the organization confusing, and each team rebuilds the same pieces."
+ },
+ "card": {
+  "story": "As a developer, I want one design system already set up with our theme and a named owner so that I use one set of parts and know who approves changes.",
+  "description": "The team sets up the design system it chose (2.6) so every service can use it. The brand's colors and fonts go into its theme settings, one shared package carries it to each service, and a named owner handles change requests.",
+  "common": [
+   "Theme settings in a public design system, such as Material Design, Carbon or USWDS",
+   "A shared package in a private package registry, such as GitHub Packages, GitLab or npm",
+   "An issue form for change requests"
+  ],
+  "open_source": [
+   "Carbon by IBM (Apache 2.0) components with theming",
+   "Material UI (MIT) themeable React components",
+   "ReactUSWDS by Trussworks (Apache 2.0) React components for USWDS"
+  ],
+  "decision": "Choose where the theme lives, how services get it, and who approves changes. The usual default is to install a public system as a package, set the brand in its theme settings, and publish one shared package with a named owner, one route for changes and scheduled upgrades. A team of three with one service can keep the theme file in that service. The tradeoff: a shared package keeps every service consistent, but someone must own it, and each upgrade needs a test pass."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "2.8",
+  "name": "Design system setup and theme",
+  "what": {
+   "answer": "Design system setup and theme means installing one [[design-system|design system]] for every service, putting the brand's colors and fonts in its [[theme-settings|theme settings]], and naming one owner and one route for [[change-request|change requests]].",
+   "category": "It is setup work plus a small process: a code [[package|package]], a settings file, a named person and a request form. It follows the choice of which system to use (2.6), usually a [[public-design-system|public design system]]. [[design-token|Design tokens]], shared [[component|components]] and the design library are built on it.",
+   "analogy": "It is like a city that has picked a standard street sign system and now sets it up: its own colors and typeface, one workshop that makes the signs, and one office that approves new types.",
+   "analogy_breaks": "Street signs change slowly, while a [[public-design-system|public design system]] publishes several releases a year that the team must choose to take."
+  },
+  "context": {
+   "center": "Design system and theme",
+   "boxes": [
+    {
+     "label": "System releases",
+     "relation": "supply the base",
+     "side": "left"
+    },
+    {
+     "label": "Brand guidelines",
+     "relation": "sets colors and fonts",
+     "side": "left"
+    },
+    {
+     "label": "Design system owner",
+     "relation": "approves changes",
+     "side": "left"
+    },
+    {
+     "label": "Every service",
+     "relation": "uses the theme",
+     "side": "right"
+    },
+    {
+     "label": "AI coding agents",
+     "relation": "copy the parts",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, every service looks and behaves differently, each project rebuilds the same buttons and forms, and nobody can say who approves a change.",
+   "paragraphs": [
+    "Picking a system is only half the job. The team also has to install it, apply the brand's look in one place, and name who decides when someone wants a new pattern. Skip those steps and each project makes small local edits. Within a year there are five slightly different date pickers and no one to ask which is right.",
+    "[[public-design-system|Public design systems]] are built for this. Material Design, IBM's Carbon and the US Web Design System all let a team set values such as the primary color, fonts and spacing once, as [[theme-settings|theme settings]], and every [[component|component]] picks up the change. Keeping the brand in those settings, rather than in edits to the [[component|components]], lets the team take new releases of the system without redoing its work."
+   ],
+   "gains": [
+    "Customers get the same familiar parts across every service",
+    "Accessible [[component|components]] come tested by the system's own team",
+    "A brand color change is one edit to the [[theme-settings|theme file]]",
+    "Everyone knows who to ask about a new pattern"
+   ],
+   "costs": [
+    "Someone must spend time owning the system and reviewing requests",
+    "Each upgrade of the [[public-design-system|public design system]] needs a test pass before services take it",
+    "Some brand ideas may be refused because they break accessibility"
+   ],
+   "before": "A developer copies a button style from last year's project and changes the teal slightly.",
+   "after": "The developer uses the system's button, which already carries the brand color from the [[theme-settings|theme file]]."
+  },
+  "who": {
+   "answer": "The design lead owns it, developers maintain the theme [[package|package]], and every project uses it without having to think about it.",
+   "personas": [
+    {
+     "role": "Designer and researcher",
+     "icon": "shield",
+     "interaction": "as [[design-system|design system]] owner, decides on [[change-request|change requests]]",
+     "cares": "That the system stays consistent without blocking the team.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "configures the theme and upgrades the [[public-design-system|public design system]]",
+     "cares": "One [[package|package]] to install, and upgrades that do not break screens.",
+     "frequency": "Every release"
+    },
+    {
+     "role": "Content designer",
+     "icon": "eye",
+     "interaction": "writes labels and messages that fit its components",
+     "cares": "That the parts in the design tool match the code and the words fit.",
+     "frequency": "Daily"
+    },
+    {
+     "role": "Communications and web",
+     "icon": "building",
+     "interaction": "approves the colors and fonts in the theme",
+     "cares": "That the brand is applied correctly.",
+     "frequency": "When the brand changes"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "people",
+     "interaction": "never sees it but feels it when it fails",
+     "cares": "Forms that look and work the same in every part of the service.",
+     "frequency": "Every visit"
+    }
+   ]
+  },
+  "how": {
+   "answer": "A developer installs the [[public-design-system|public design system]] as a [[package|package]], sets the brand's values in a [[theme-settings|theme settings file]], builds the styles into a [[package|shared package]], and the owner handles [[change-request|change requests]] through an issue form.",
+   "zones": [
+    "Laptop",
+    "Source host",
+    "Every service"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "code",
+     "title": "Install the system",
+     "detail": "npm install the system package"
+    },
+    {
+     "zone": 0,
+     "icon": "gear",
+     "title": "Set the theme",
+     "detail": "Primary color in theme file",
+     "arrow": "configure"
+    },
+    {
+     "zone": 0,
+     "icon": "pipeline",
+     "title": "Compile styles",
+     "detail": "Build step makes the stylesheet",
+     "arrow": "build"
+    },
+    {
+     "zone": 1,
+     "icon": "git",
+     "title": "Publish package",
+     "detail": "larkway-theme, version 1.0",
+     "arrow": "release"
+    },
+    {
+     "zone": 2,
+     "icon": "cloud",
+     "title": "Services install",
+     "detail": "Rider, business, driver sites",
+     "arrow": "install"
+    },
+    {
+     "zone": 1,
+     "icon": "list",
+     "title": "Request a change",
+     "detail": "Issue form: new component",
+     "arrow": "need found"
+    },
+    {
+     "zone": 1,
+     "icon": "check",
+     "title": "Owner decides",
+     "detail": "Accept, adapt or decline",
+     "arrow": "review",
+     "person": "Owner decides"
+    }
+   ],
+   "walk": [
+    "A developer adds the official [[package|package]] for the [[public-design-system|public design system]] to a new project with [[npm|npm]], the standard [[package|package]] manager for web code.",
+    "They open the [[theme-settings|theme settings file]] and set the brand's values: primary color, fonts, and spacing. Most systems store these as [[design-token|design tokens]].",
+    "The system's build step turns the settings into a stylesheet. Every [[component|component]] now uses the brand's colors.",
+    "The theme is published once as a [[package|shared package]] in the organization's source host, with a version number.",
+    "Each service installs that [[package|package]] instead of copying styles, so a fix or a color change reaches all of them through an update.",
+    "When someone needs something the system lacks, they fill in a short [[change-request|change request]] as an issue in the source host. It asks what problem they found and what evidence they have.",
+    "The [[design-system|design system]] owner reviews the request against simple criteria and decides. Accepted changes become a new version of the [[package|package]]."
+   ],
+   "edge_cases": [
+    "What if a service needs a change before the owner can review it? It builds the piece locally, labels it as an exception, and files the request so the piece can be folded in later.",
+    "What if the [[public-design-system|public design system]] releases a breaking change? The owner upgrades the [[package|shared package]] in a test project first and publishes a new major version only after screens pass.",
+    "What if the brand colors break accessibility? The system's own team tested its default colors, not yours. After any theme change, the owner checks [[contrast|contrast]] and visible focus again and adjusts the brand shade if it fails."
+   ]
+  },
+  "when": {
+   "answer": "Do it once the design system is chosen, and before a second service starts copying styles from the first.",
+   "fit": [
+    "Customer-facing web forms, such as sign-ups and bookings",
+    "Teams too small to build and maintain their own [[component|component]] library",
+    "Services that must meet accessibility law and want tested parts",
+    "Organizations with several services that should feel like one"
+   ],
+   "nofit": [
+    "Native phone apps, when the chosen system covers only the web",
+    "Vendor products whose look cannot be changed",
+    "Marketing or event sites that need a distinctive look"
+   ],
+   "alternative": "A single small service can keep its theme settings in its own code, and move them to a shared package when a second service appears."
+  },
+  "example": {
+   "answer": "At Larkway, a brand color refresh reached three live services in one day because the colors lived in one [[theme-settings|theme file]].",
+   "story": [
+    "Eight months after adoption, Larkway's communications team updates the brand and moves the primary teal to a bluer shade with the same [[contrast|contrast]]. Three web services use the theme: rider booking, scheduled rides for business and driver sign-up.",
+    "Because the color lives only in the [[theme-settings|theme settings file]], a developer changes one value, compiles, and publishes a new minor version of the [[package|shared package]]. Each service updates the [[package|package]] in a small [[pull-request|pull request]].",
+    "The same month, a developer on driver sign-up asks for a multi-file upload [[component|component]] for license photos. They file a [[change-request|change request]]. The [[design-system|design system]] owner checks the [[public-design-system|public design system]], finds its file input already supports several files, and shows them how. The request is closed without new code.",
+    "All three services show the new teal by the end of the day. The communications lead checks each one and signs off.",
+    "Without the shared theme, the teal would have been hard-coded in dozens of places in each service, and the driver team would have built its own upload [[component|component]]."
+   ],
+   "timeline": [
+    {
+     "when": "9am",
+     "what": "New brand teal announced"
+    },
+    {
+     "when": "10am",
+     "what": "Theme file updated, version 1.4 published"
+    },
+    {
+     "when": "1pm",
+     "what": "Three services update the package"
+    },
+    {
+     "when": "3pm",
+     "what": "Upload request answered with existing part"
+    },
+    {
+     "when": "4pm",
+     "what": "Communications signs off on all three"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "public-design-system",
+    "term": "Public design system",
+    "def": "A design system that a company or government publishes for anyone to use, with ready-made components, guidance and code.",
+    "example": "for example, Google's Material Design, IBM's Carbon or the US Web Design System"
+   },
+   {
+    "slug": "design-system",
+    "term": "Design system",
+    "def": "A shared set of reusable screen parts, rules and code that a team uses so every service looks and works the same way."
+   },
+   {
+    "slug": "theme-settings",
+    "term": "Theme settings",
+    "def": "A file of values, such as the primary color or font, that a team changes to apply its own look to a design system. Every component reads from it.",
+    "example": "for example, setting the primary color to the brand's teal"
+   },
+   {
+    "slug": "component",
+    "term": "Component",
+    "def": "One reusable piece of interface, such as a button, a text field or an alert, built once and used on many screens."
+   },
+   {
+    "slug": "design-token",
+    "term": "Design token",
+    "def": "A named value for a visual choice, such as a color or a spacing size, stored once and used everywhere."
+   },
+   {
+    "slug": "npm",
+    "term": "npm",
+    "def": "The standard package manager for JavaScript and web projects. It downloads shared code packages and tracks their versions."
+   },
+   {
+    "slug": "package",
+    "term": "Package",
+    "def": "A bundle of code with a name and version number that other projects install and update."
+   },
+   {
+    "slug": "pull-request",
+    "term": "Pull request",
+    "def": "A request in a source host to merge a set of changes into the main version of the files. Teammates review it before it is merged."
+   },
+   {
+    "slug": "change-request",
+    "term": "Change request",
+    "def": "A short written ask to add or change something in the design system, stating the problem and the evidence for it."
+   },
+   {
+    "slug": "contrast",
+    "term": "Contrast",
+    "def": "How different two colors look in brightness. Accessibility rules set a minimum contrast so text and controls stay readable."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Design tokens (Material Design 3)",
+    "url": "https://m3.material.io/foundations/design-tokens/overview"
+   },
+   {
+    "title": "USWDS settings (designsystem.digital.gov)",
+    "url": "https://designsystem.digital.gov/documentation/settings/"
+   },
+   {
+    "title": "Design tokens (designsystem.digital.gov)",
+    "url": "https://designsystem.digital.gov/design-tokens/"
+   },
+   {
+    "title": "Carbon Design System (IBM)",
+    "url": "https://carbondesignsystem.com/"
+   }
+  ],
+  "source_note": "Drawn from the US Web Design System documentation, read 21 December 2026, and Material Design 3 and Carbon Design System pages, read 23 December 2026; reset in a neutral example setting on 23 December 2026 and matched to its new name on 25 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Core text made neutral"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Renamed from \"Design system decision\" to \"Design system setup and theme\""
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Text matched to the new name: the choice stays in C020, this item covers setup and theme"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Reviewed: independent review of this round's changes applied"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Designer and researcher",
+  "last_reviewed": "2026-12-25",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "Practice travels"
+ },
+ "roles": {
+  "does": "dr",
+  "works_with": [
+   "comms",
+   "dev"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": [
+   "many_products",
+   "many_teams"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "Brand colors edited inside components instead of the theme file",
+   "Each service copying styles by hand",
+   "No named owner, so requests go unanswered"
+  ],
+  "key_questions": [
+   "Where is the brand set, once, for every service?",
+   "Who approves a change or a new part, and how do we ask?"
+  ],
+  "signs": [
+   "Every service installs the same themed package",
+   "A brand change is one edit",
+   "Change requests get an answer"
+  ],
+  "measure": "Services on the current version of the shared theme",
+  "depends_on": [
+   "C020"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Setting",
+    "text": "The brand's colors, fonts and spacing, set once in the theme settings."
+   },
+   {
+    "kind": "Tool",
+    "text": "One shared package with a version number, which every service installs instead of copying styles."
+   },
+   {
+    "kind": "People",
+    "text": "A named owner who approves changes and new parts."
+   },
+   {
+    "kind": "Routine",
+    "text": "One form for change requests, and each request gets an answer."
+   },
+   {
+    "kind": "Routine",
+    "text": "Upgrades are scheduled and tried in a test project first. After any theme change, the owner checks contrast and visible focus again."
+   }
+  ],
+  "status": {
+   "have": "Every service gets the same theme from one place. A named owner answers change requests, and each upgrade is scheduled and tested. Contrast and visible focus are checked after any theme change.",
+   "partial": "There is a theme, but some services copy or change it by hand, nobody owns it, requests go unanswered, upgrades are skipped or untested, or theme changes skip the contrast check.",
+   "missing": "There is no shared theme, and each service sets its own colors and fonts."
+  },
+  "proof": [
+   {
+    "look_at": "A trial color change",
+    "how": "In a test project, change the main brand color in the theme settings. Every screen changes and none keeps the old color. Then undo it.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Versions in use",
+    "how": "List the theme version each service has installed. Compare it with the current one.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "Last five requests",
+    "how": "Each has an answer, a reason and a date.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "The trial color reached every test screen except one icon, now fixed. Two of three services are on the current version, and the third updates next week. All five requests had an answer.",
+  "small_team": "With one service, keep the theme file in that service. Move it to a shared package when a second service appears."
+ },
+ "see_also": []
+}

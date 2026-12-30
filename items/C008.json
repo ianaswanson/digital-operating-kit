@@ -1,0 +1,459 @@
+{
+ "id": "C008",
+ "number": "1.8",
+ "previous_numbers": [],
+ "area": "Product",
+ "name": "Success measures per service",
+ "what": "The two or three numbers that say a service is working for the people who use it",
+ "needed_by": "Before first launch",
+ "owner_role": "Product lead",
+ "notes": "",
+ "risk": {
+  "level": "Medium",
+  "text": "Nobody can show whether a service actually helps its users, so weak services keep running and good ones lose funding."
+ },
+ "card": {
+  "story": "As a product lead, I want two or three success numbers per service so that we know whether users are actually better off, not just that we shipped.",
+  "description": "Each service picks a few measures tied to its purpose, such as completion rate, time to finish a task or calls avoided. A product people choose to use also needs one for whether they come back. They are agreed before launch and checked regularly.",
+  "common": [
+   "HEART framework",
+   "OKRs",
+   "GOV.UK Service Manual performance measures"
+  ],
+  "open_source": [
+   "Matomo (GPL 3.0) privacy-friendly web analytics",
+   "Umami (MIT) lightweight web analytics",
+   "Apache Superset (Apache 2.0) dashboards"
+  ],
+  "decision": "Choose which few numbers will show the service works, and what target each must reach. The usual default is two or three outcome measures, such as completion rate and support contacts avoided, agreed before launch with a starting number and counted without personal details. For a one-off or tiny service, a usage count and a short feedback question are enough. The tradeoff: fewer measures get watched but can miss a side effect, while more dilute attention and add data to protect."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "1.8",
+  "name": "Success measures per service",
+  "what": {
+   "answer": "Success measures are the two or three numbers, agreed before launch, that show whether a service is actually working for the people who use it, not just that it shipped.",
+   "category": "It is a measurement practice. It sits between [[discovery|discovery]], where the team learns what users need, and the dashboards and [[impact-reporting|impact reports]] that show the numbers later.",
+   "analogy": "It is like a doctor choosing which readings to track after treatment, such as blood pressure, rather than just noting that the prescription was filled.",
+   "analogy_breaks": "Medical readings have known healthy ranges, while a new service has to set its own target and adjust it once real data arrives."
+  },
+  "context": {
+   "center": "Success measures",
+   "boxes": [
+    {
+     "label": "Discovery findings",
+     "relation": "suggest the goals",
+     "side": "left"
+    },
+    {
+     "label": "Business owner",
+     "relation": "agrees on the targets",
+     "side": "left"
+    },
+    {
+     "label": "Analytics events",
+     "relation": "supply the data",
+     "side": "left"
+    },
+    {
+     "label": "Dashboard",
+     "relation": "shows the trend",
+     "side": "right"
+    },
+    {
+     "label": "Impact report",
+     "relation": "tells the story",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without agreed measures, a team declares success when it launches, and nobody notices that most customers give up halfway through the new form.",
+   "paragraphs": [
+    "Shipping is easy to count. Helping people is not. A team that only tracks launches can deliver ten services and have no idea whether any of them made life easier. Leaders then judge the team on anecdotes, and the team cannot tell which service needs attention.",
+    "Picking a few measures before launch forces a clear statement of what the service is for. If the goal is fewer phone calls, count calls. If the goal is finished applications, measure [[completion-rate|completion rate]]. Agreeing early also means the team builds in the tracking it needs rather than trying to reconstruct numbers afterward."
+   ],
+   "gains": [
+    "The team knows which services need work and which are fine",
+    "Leaders get evidence instead of anecdotes",
+    "Arguments about features can be settled by watching the numbers",
+    "Tracking is built in from the first release"
+   ],
+   "costs": [
+    "Collecting data takes developer time and raises privacy questions",
+    "A badly chosen number can push the team toward the wrong behavior"
+   ],
+   "before": "The team celebrates the launch of an online booking form; six months later someone notices support chats about bookings have not dropped.",
+   "after": "The dashboard shows support chats flat and completion at 45 percent, so the team fixes the step where people stop."
+  },
+  "who": {
+   "answer": "The product lead and business owner choose the measures, data staff and developers make them measurable, and leaders read the results.",
+   "personas": [
+    {
+     "role": "Product lead",
+     "icon": "list",
+     "interaction": "proposes the measures and watches the trend",
+     "cares": "Numbers that reflect what users need.",
+     "frequency": "Weekly after launch"
+    },
+    {
+     "role": "Data lead",
+     "icon": "chart",
+     "interaction": "builds the dashboard and checks data quality",
+     "cares": "That each number has a clear definition and source.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "adds the tracking [[event|events]] to the service",
+     "cares": "Collecting only what is needed, without personal data.",
+     "frequency": "Each release"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "as the business owner, agrees on the targets",
+     "cares": "Fewer confused support chats and fewer unfinished bookings.",
+     "frequency": "Quarterly"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The team states each service's goals, picks the signal that would show each goal is met, turns signals into a few defined [[metric|metrics]] with targets, instruments the service, and reviews the numbers on a set schedule.",
+   "zones": [
+    "Planning",
+    "Service",
+    "Dashboard"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "flag",
+     "title": "State the goals",
+     "detail": "Fewer chats, more bookings"
+    },
+    {
+     "zone": 0,
+     "icon": "search",
+     "title": "Pick signals",
+     "detail": "Chats logged, bookings made",
+     "arrow": "for each goal"
+    },
+    {
+     "zone": 0,
+     "icon": "chart",
+     "title": "Define metrics",
+     "detail": "Completion = submitted / started",
+     "arrow": "make countable"
+    },
+    {
+     "zone": 0,
+     "icon": "check",
+     "title": "Agree targets",
+     "detail": "Completion above 80 percent",
+     "arrow": "propose",
+     "person": "Business owner agrees"
+    },
+    {
+     "zone": 1,
+     "icon": "code",
+     "title": "Add tracking",
+     "detail": "Events: form_started, submitted",
+     "arrow": "build"
+    },
+    {
+     "zone": 2,
+     "icon": "database",
+     "title": "Collect data",
+     "detail": "No names or addresses stored",
+     "arrow": "live"
+    },
+    {
+     "zone": 2,
+     "icon": "chart",
+     "title": "Show the trend",
+     "detail": "One chart per measure",
+     "arrow": "daily"
+    },
+    {
+     "zone": 2,
+     "icon": "people",
+     "title": "Review monthly",
+     "detail": "15 minutes in team meeting",
+     "arrow": "each month"
+    }
+   ],
+   "walk": [
+    "The team writes the service's goals in plain words, such as fewer support chats and more finished bookings.",
+    "For each goal they name a signal, something observable that would change if the goal is met. This is the goals, signals, [[metric|metrics]] process from Google's [[heart|HEART framework]].",
+    "Each signal becomes a defined metric with a formula. [[completion-rate|Completion rate]] is forms submitted divided by forms started.",
+    "Before launch, the team records today's number for each measure where one exists, such as support chats a month. The business owner agrees on a target against it. The first target is a guess and will be adjusted.",
+    "Developers add tracking [[event|events]] to the service, such as a form being started or submitted.",
+    "The events are stored without personal details. The team counts actions, not people's identities.",
+    "A dashboard shows each metric's trend. It refreshes automatically.",
+    "Once a month, the team spends 15 minutes on the numbers and decides whether anything needs work."
+   ],
+   "edge_cases": [
+    "What if a number goes up for the wrong reason? Pair each measure with a check, such as completion alongside complaints, so one cannot be gamed alone.",
+    "What if the service is too small to measure reliably? Use a simple count and a few user comments instead of percentages.",
+    "What if the data needed is held by another team? Agree access during [[discovery|discovery]], before launch."
+   ]
+  },
+  "when": {
+   "answer": "It fits every service that is meant to change something for customers or staff, and it must be set before launch.",
+   "fit": [
+    "Customer services replacing an email or phone process",
+    "Services funded on a promise of savings or better access",
+    "Services that will be reported to leaders or a board",
+    "Any service where the team must choose what to improve next"
+   ],
+   "nofit": [
+    "One-off tools that run for a single event",
+    "Work where the only goal is legal compliance",
+    "Measures that would need personal data the team should not hold"
+   ],
+   "alternative": "For one-off or tiny services, teams collect a short feedback question and a usage count instead of a full set of measures."
+  },
+  "example": {
+   "answer": "At Larkway, agreed measures showed that the new business booking form was failing at one step, and a fix nearly doubled completion.",
+   "story": [
+    "Before launching scheduled rides for business, the team and the Head of Larkway for Business agree on three measures: [[completion-rate|completion rate]] above 80 percent, support chats about business bookings down by a quarter within six months, and median time to book a ride under three minutes.",
+    "The developer adds tracking [[event|events]] for each step of the booking form. The data lead builds a dashboard and writes a one-line definition under each number.",
+    "Six weeks after launch, completion is 45 percent and support chats have not dropped. The dashboard shows most people stop on the step that asks for the client company's cost center code, the number that says which internal budget pays. The designer and researcher calls five office managers: none knew the code by heart.",
+    "The developer adds a list of the company's cost centers, which the company's admin enters once. Within a month, completion rises to 88 percent and support chats start to fall.",
+    "Without agreed measures, the team would have counted the launch as a success and moved on, and office managers would have kept messaging support or booking by email."
+   ],
+   "timeline": [
+    {
+     "when": "Pre-launch",
+     "what": "Three measures and targets agreed"
+    },
+    {
+     "when": "Launch",
+     "what": "Tracking events go live"
+    },
+    {
+     "when": "Week 6",
+     "what": "Completion stuck at 45 percent"
+    },
+    {
+     "when": "Week 8",
+     "what": "Cost center list added"
+    },
+    {
+     "when": "Week 12",
+     "what": "Completion at 88 percent"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "discovery",
+    "term": "Discovery",
+    "def": "A short research phase before building, to learn who has the problem and what they need."
+   },
+   {
+    "slug": "impact-reporting",
+    "term": "Impact report",
+    "def": "A regular summary for leaders of what the team shipped, who it helped and what it cost."
+   },
+   {
+    "slug": "completion-rate",
+    "term": "Completion rate",
+    "def": "The share of people who finish a task out of those who start it.",
+    "example": "for example, 450 submitted out of 1,000 started is 45 percent"
+   },
+   {
+    "slug": "event",
+    "term": "Event",
+    "def": "A record the service sends each time something happens, such as a page loading or a form being submitted. Counting events gives usage numbers."
+   },
+   {
+    "slug": "metric",
+    "term": "Metric",
+    "def": "A number with a fixed definition and source that is tracked over time."
+   },
+   {
+    "slug": "heart",
+    "term": "HEART framework",
+    "def": "A method from Google researchers Kerry Rodden, Hilary Hutchinson and Xin Fu. It groups user measures into Happiness, Engagement, Adoption, Retention and Task success, and picks metrics by moving from goals to signals to metrics."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Measuring the User Experience on a Large Scale (Google Research)",
+    "url": "https://research.google.com/pubs/archive/36299.pdf"
+   },
+   {
+    "title": "Google's HEART Framework for Measuring UX (Interaction Design Foundation)",
+    "url": "https://ixdf.org/literature/article/google-s-heart-framework-for-measuring-ux"
+   },
+   {
+    "title": "How the discovery phase works (GOV.UK Service Manual)",
+    "url": "https://www.gov.uk/service-manual/agile-delivery/how-the-discovery-phase-works"
+   }
+  ],
+  "source_note": "Drawn from the Google HEART paper, the Interaction Design Foundation and the GOV.UK Service Manual, read 21 December 2026; reset in a neutral example setting on 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Product lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Any team",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "pl",
+  "works_with": [
+   "dl",
+   "dso",
+   "dev"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Measuring what is easy, such as page views, not outcomes",
+   "Setting measures after launch to fit the result",
+   "Too many measures, so none drive decisions",
+   "One number pushed up while something it affects quietly gets worse"
+  ],
+  "key_questions": [
+   "What would tell us this service is working for its users?",
+   "What number would make us change course?"
+  ],
+  "signs": [
+   "Each service has two or three outcome measures with a baseline",
+   "Measures appear in reviews and change decisions"
+  ],
+  "measure": "Share of services with a baseline and target",
+  "depends_on": [
+   "C006"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "Two or three outcome measures for each service, each with a plain definition. A product people choose to use also measures whether they come back. A one-off or tiny service needs only a usage count and a feedback question."
+   },
+   {
+    "kind": "Record",
+    "text": "A target for each measure, and today's number where one exists. The business owner agrees on them before launch."
+   },
+   {
+    "kind": "Setting",
+    "text": "The service counts actions, such as a form started or sent, and stores no personal details with them."
+   },
+   {
+    "kind": "Tool",
+    "text": "A dashboard that shows each trend and refreshes by itself."
+   },
+   {
+    "kind": "Routine",
+    "text": "A 15-minute look at the numbers each month, ending in a decision on whether anything needs work."
+   }
+  ],
+  "status": {
+   "have": "Every service has two or three outcome measures with a target and a starting number where one exists, counted without personal details and checked monthly. New services set them before launch. Tiny or one-off services have a usage count and a feedback question.",
+   "partial": "Some services have no measures, or a new one launched without them. Or the measures have no target, count only activity such as page views, store personal details or are rarely looked at.",
+   "missing": "No service has agreed measures, and nobody can say whether users are better off."
+  },
+  "proof": [
+   {
+    "look_at": "A test entry",
+    "how": "Complete a task in the test version of a service with made-up details. The count goes up by one, and no personal detail is stored with it.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Decisions made",
+    "how": "Look back over the monthly checks from the past six months. Name what the team changed or decided because of a number.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Dates agreed",
+    "how": "For each service launched in the past year, compare the date its measures were agreed with its launch date. If none launched, use the latest one.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "The test entry was counted once, with no name attached. Six monthly checks led to two changes. Both services launched this year had their measures agreed first."
+ },
+ "see_also": [
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "Feedback & Optimization",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "covered"
+  },
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "Intent Capture & Framing",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "covered"
+  },
+  {
+   "framework": "DORA capability catalog",
+   "item": "Monitoring systems to inform business decisions",
+   "url": "https://dora.dev/capabilities",
+   "match": "partial"
+  },
+  {
+   "framework": "GOV.UK Service Standard",
+   "item": "Define what success looks like and publish performance data",
+   "url": "https://www.gov.uk/service-manual/service-standard",
+   "match": "partial"
+  },
+  {
+   "framework": "Open Practice Library",
+   "item": "Impact mapping and target outcomes",
+   "url": "https://openpracticelibrary.com/",
+   "match": "covered"
+  }
+ ]
+}

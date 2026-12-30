@@ -1,0 +1,427 @@
+{
+ "id": "C165",
+ "number": "12.1",
+ "previous_numbers": [],
+ "area": "AI in the product",
+ "name": "Eval suite",
+ "what": "Test cases that define what a good AI answer is, run on every change, with a pass mark the change must meet",
+ "needed_by": "Before first launch",
+ "owner_role": "Product lead",
+ "notes": "Evals act as the spec; product and subject experts write them. Fixing and recording the model version is in 12.6",
+ "risk": {
+  "level": "High",
+  "text": "A prompt or code change quietly makes AI answers worse, and users get wrong information before anyone notices."
+ },
+ "card": {
+  "story": "As a product lead, I want test cases that define good AI output run on every change so that a model or prompt update cannot quietly make answers worse.",
+  "description": "An eval suite is a set of sample questions with expected good answers, scored automatically. Any change to the prompt, the data or the model must meet the pass mark before it goes live.",
+  "common": [
+   "Evals run as a required check in the CI pipeline",
+   "Golden question sets written by subject experts",
+   "Evaluation tools from model and cloud providers, for example in Amazon Bedrock or Microsoft Foundry"
+  ],
+  "open_source": [
+   "Promptfoo (MIT, now part of OpenAI) for testing prompts, and answers built from fetched documents, in CI",
+   "DeepEval (Apache 2.0) for pytest-style LLM tests",
+   "Ragas (Apache 2.0) for retrieval quality metrics",
+   "Inspect AI (MIT) for structured eval tasks"
+  ],
+  "decision": "Choose what counts as good enough, and whether a failed eval blocks a release or only warns. The usual default is golden questions and pass rules written by subject experts, run in CI on every prompt, data or model change, with a merge blocked if the score drops below the bar or a critical case fails. The tradeoff: exact checks are reliable but narrow, while an AI judge covers more but drifts, so people must spot-check it."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "12.1",
+  "name": "Eval suite",
+  "what": {
+   "answer": "An eval suite is a set of sample questions with known good answers, scored automatically every time the AI feature changes.",
+   "category": "It is a testing practice for AI features, the AI version of an automated test suite. It is run with a cloud provider's evaluation tools or open source frameworks like [[promptfoo|promptfoo]] and [[deepeval|DeepEval]], inside the same [[pipeline|pipeline]] as the rest of the tests. The suite says what good looks like. Version control (12.6) fixes which model and prompt are live, and how a change reaches users.",
+   "analogy": "It is like a driving test with a fixed route: every new driver, or every new version of the same driver, drives the same route and is scored the same way before getting the keys.",
+   "analogy_breaks": "A driving examiner judges by eye, but many eval scores come from another AI model acting as the [[llm-judge|judge]], so the judge itself has to be spot checked by people."
+  },
+  "context": {
+   "center": "Eval suite",
+   "boxes": [
+    {
+     "label": "Subject experts",
+     "relation": "write the cases",
+     "side": "left"
+    },
+    {
+     "label": "Prompt and code",
+     "relation": "change often",
+     "side": "left"
+    },
+    {
+     "label": "Version control (12.6)",
+     "relation": "sends each change",
+     "side": "left"
+    },
+    {
+     "label": "CI pipeline",
+     "relation": "runs it on each PR",
+     "side": "right"
+    },
+    {
+     "label": "Release gate",
+     "relation": "blocks low scores",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, a small prompt edit or a provider's model update can quietly make answers worse, and customers get wrong information before anyone notices.",
+   "paragraphs": [
+    "Normal tests check that code gives the same output every time. AI output varies, so the question changes from \"is it exactly this?\" to \"is it good enough?\" Good enough has to be written down. The eval suite is where the team writes it: a few dozen to a few hundred real questions, each with what a good answer must contain and must never contain.",
+    "Because the cases define good output, they act as the spec. That is why product leads and subject experts, not only developers, write them. A support lead knows which answers about safety or fees are harmful if wrong. A new model version is just another change that must pass."
+   ],
+   "gains": [
+    "A prompt change that breaks answers is caught before release",
+    "A new model is judged on the team's own questions",
+    "Subject experts define quality in their own words",
+    "Scores over time show whether the feature is improving"
+   ],
+   "costs": [
+    "Writing good cases takes expert time",
+    "Each run costs model calls, so large suites cost money",
+    "Judge scores can be noisy and need human spot checks"
+   ],
+   "before": "A developer shortens the assistant's prompt, the written instructions it follows, and it starts telling bookers that teenagers can ride alone.",
+   "after": "The same change fails two critical eval cases in the pull request and never ships."
+  },
+  "who": {
+   "answer": "Product leads and subject experts write the cases, developers wire them into the pipeline, and customers feel the result.",
+   "personas": [
+    {
+     "role": "Product lead",
+     "icon": "flag",
+     "interaction": "owns the suite and the pass bar",
+     "cares": "That quality is defined before launch.",
+     "frequency": "Every release"
+    },
+    {
+     "role": "Support lead",
+     "icon": "person",
+     "interaction": "writes and reviews cases in their area",
+     "cares": "That harmful wrong answers are tested for.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "runs the suite in the pipeline",
+     "cares": "A clear pass or fail on every pull request.",
+     "frequency": "Every change"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "globe",
+     "interaction": "never sees it but feels it when it fails",
+     "cares": "Getting a correct answer about how bookings work.",
+     "frequency": "Whenever they ask"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Experts write cases with expected answers, every change runs them, a scorer grades each answer, and the release is blocked if the score falls below the agreed bar.",
+   "zones": [
+    "Repo",
+    "CI pipeline",
+    "Release"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "Write cases",
+     "detail": "evals/booking-help.yaml: 120 cases"
+    },
+    {
+     "zone": 0,
+     "icon": "flag",
+     "title": "Set the pass mark",
+     "detail": "95%, plus 15 critical cases",
+     "arrow": "with"
+    },
+    {
+     "zone": 0,
+     "icon": "code",
+     "title": "Make a change",
+     "detail": "Prompt, code or model version",
+     "arrow": "edit"
+    },
+    {
+     "zone": 1,
+     "icon": "pipeline",
+     "title": "Run the suite",
+     "detail": "Each case sent to the model",
+     "arrow": "triggers"
+    },
+    {
+     "zone": 1,
+     "icon": "check",
+     "title": "Score answers",
+     "detail": "Rules plus an AI judge",
+     "arrow": "grade"
+    },
+    {
+     "zone": 1,
+     "icon": "chart",
+     "title": "Compare to bar",
+     "detail": "Pass: 95%, no critical fails",
+     "arrow": "report"
+    },
+    {
+     "zone": 2,
+     "icon": "flag",
+     "title": "Gate release",
+     "detail": "Merge blocked if below bar",
+     "arrow": "decide",
+     "person": "Product lead sets bar"
+    }
+   ],
+   "walk": [
+    "Subject experts write cases in a file in the repo: a question, what a good answer must say, and anything it must never say. Some are marked critical.",
+    "The product lead sets the pass mark with the experts: an overall score, plus critical cases that must never fail.",
+    "A developer changes the prompt, the code or the model version and opens a [[pull-request|pull request]].",
+    "The [[pipeline|pipeline]] sends every case to the AI feature and collects the answers.",
+    "Each answer is scored. Simple checks look for required words or links; an [[llm-judge|AI judge]] rates harder qualities such as whether the answer stays [[groundedness|grounded]] in the policy documents it was given. First, people score a sample themselves to check that the judge agrees with them. Answers vary from run to run, so critical cases run several times and must pass every time.",
+    "The run reports a score and lists failures. A critical case failing counts as a fail even if the overall score is high. Scores are also shown by topic, language and user group, so a good average does not hide a weak spot.",
+    "Below the bar, the merge is blocked."
+   ],
+   "edge_cases": [
+    "What if the judge marks a good answer as bad? Someone reviews failures by hand, and judge mistakes become fixes to the judge instructions.",
+    "What if the provider changes the model without telling you? The suite runs only when something changes on your side, so fix the exact version (12.6). Teams that cannot do that also run the suite on a schedule.",
+    "What if customers ask questions nobody tested? Real questions from logs, with personal details removed, are added as new cases each month."
+   ]
+  },
+  "when": {
+   "answer": "Every AI feature that gives answers to customers or staff needs one before its first launch.",
+   "fit": [
+    "Chat assistants and question-answering features",
+    "AI that summarizes, classifies or estimates",
+    "Any feature where a wrong answer causes harm",
+    "Features where the prompt or model will change over time"
+   ],
+   "nofit": [
+    "A one-off internal experiment",
+    "AI used only by a developer as a coding helper"
+   ],
+   "alternative": "For one-off experiments, a person reads a sample of outputs by hand and writes down what they found."
+  },
+  "example": {
+   "answer": "At Larkway, the eval suite caught a prompt change that would have told business bookers that unaccompanied teenagers could ride.",
+   "story": [
+    "Larkway's business booking page has an AI assistant that answers travel bookers' questions about scheduled rides. The support lead wrote 120 eval cases, 15 marked critical, including several about who may ride alone, luggage and cancellation fees.",
+    "A developer shortens the assistant's prompt, the written instructions it follows, to cut cost. The answers read well in a quick manual check.",
+    "The [[pipeline|pipeline]] runs the suite on the [[pull-request|pull request]]. Overall the score is 96 percent, above the bar, but two critical cases fail: the assistant now says a 15-year-old can ride alone if the company booked the trip. Larkway's policy says riders must be adults. The merge is blocked.",
+    "The developer restores the rider rules section of the prompt, keeps the other cuts, and the suite passes. The cost saving mostly survives.",
+    "Without the suite, the change would have shipped, and the first sign would have been a driver turning away a teenager at an airport curb, or not turning one away."
+   ],
+   "timeline": [
+    {
+     "when": "10am",
+     "what": "Shorter prompt pushed in a PR"
+    },
+    {
+     "when": "10:12am",
+     "what": "Two critical rider-age cases fail"
+    },
+    {
+     "when": "11am",
+     "what": "Rider rules section restored"
+    },
+    {
+     "when": "11:15am",
+     "what": "Suite passes; change merges"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "promptfoo",
+    "term": "promptfoo",
+    "def": "An open source tool, under the MIT license, for running evals and security tests on AI prompts from the command line or a pipeline. OpenAI agreed to buy the company in March 2026, and promptfoo now says it is part of OpenAI and stays open source."
+   },
+   {
+    "slug": "deepeval",
+    "term": "DeepEval",
+    "def": "An open source evaluation framework, under the Apache 2.0 license, that lets developers write AI quality tests much like ordinary Python unit tests."
+   },
+   {
+    "slug": "pipeline",
+    "term": "Pipeline",
+    "def": "The automated steps that run on every code change, such as tests and checks, built with tools such as GitHub Actions, GitLab CI or Jenkins."
+   },
+   {
+    "slug": "llm-judge",
+    "term": "AI judge",
+    "def": "A second AI model given scoring instructions and asked to grade an answer, often called LLM-as-a-judge. It handles qualities that simple word checks cannot."
+   },
+   {
+    "slug": "pull-request",
+    "term": "Pull request",
+    "def": "A request to merge a set of changes into the main code. Checks run on it and a teammate reviews it."
+   },
+   {
+    "slug": "groundedness",
+    "term": "Groundedness",
+    "def": "Whether an AI answer is supported by the source documents it was given, rather than made up."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Promptfoo is joining OpenAI (promptfoo blog)",
+    "url": "https://promptfoo.dev/blog/promptfoo-joining-openai"
+   },
+   {
+    "title": "DeepEval (GitHub repository)",
+    "url": "https://github.com/confident-ai/deepeval"
+   }
+  ],
+  "source_note": "Drawn from the promptfoo blog and the DeepEval repository's README, read 25 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Renamed from \"Eval suite and model pinning\" to \"Eval suite\""
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Pinning the model left to 12.6; this item says what good looks like"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Reviewed: independent review of this round's changes applied"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Product lead",
+  "last_reviewed": "2026-12-25",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "pl",
+  "works_with": [
+   "dev",
+   "sup"
+  ]
+ },
+ "fit": {
+  "applies_if": {
+   "any": [
+    "ai_in_product"
+   ]
+  },
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Changing prompts or models without running evals",
+   "Evals that test easy cases only",
+   "Trusting an AI judge that was never compared with human ratings",
+   "A good average score that hides a failed critical case"
+  ],
+  "key_questions": [
+   "What must the model get right, and how do we test it?",
+   "Who decides what counts as good enough, and which cases may never fail?"
+  ],
+  "signs": [
+   "Evals run before any model or prompt change",
+   "Subject experts write the cases, and new ones come from real questions"
+  ],
+  "measure": "AI errors users found that the eval suite had missed",
+  "depends_on": [
+   "C054"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Record",
+    "text": "A file of questions kept with the code. Each says what a good answer must include and what it must never say. Subject experts write them, and the critical ones are marked."
+   },
+   {
+    "kind": "Written rule",
+    "text": "The pass mark, set by the product lead with the experts, and the critical cases that may never fail."
+   },
+   {
+    "kind": "Setting",
+    "text": "The suite runs on every prompt, code, data or model change. A low score or a failed critical case blocks the merge, or warns a named person if the team chose warnings."
+   },
+   {
+    "kind": "Routine",
+    "text": "If an AI judge scores answers, people score a sample too and check that the judge agrees with them."
+   },
+   {
+    "kind": "Routine",
+    "text": "Each month, real questions with personal details removed become new cases."
+   }
+  ],
+  "status": {
+   "have": "Expert-written cases, with new ones added from real questions, run on every prompt, code, data or model change. A low score or a failed critical case blocks the change or goes to a named person, and people check any AI judge.",
+   "partial": "Some cases exist, but they run only on some changes, cover only easy questions, are never added to, have no pass mark or critical cases, or rely on a judge nobody has checked.",
+   "missing": "There are no written cases. People try a few questions by hand, or nobody checks before a change goes live."
+  },
+  "proof": [
+   {
+    "look_at": "A bad change",
+    "how": "On a test branch, remove a rule from the prompt that a critical case covers, then open a pull request. The suite fails, and the merge is blocked or the named person is warned. Close it without merging.",
+    "when": "At setup, then every 6 months"
+   },
+   {
+    "look_at": "Errors users found",
+    "how": "List the confirmed wrong answers users reported. Count how many the suite had missed, and check that each is now a case.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "People against the judge",
+    "how": "Two people score 20 answers from the last run without seeing the judge's scores. Compare the results.",
+    "when": "Every 6 months, if a judge is used"
+   }
+  ],
+  "proof_example": "The branch with the luggage rule removed was blocked in eight minutes. Users found three wrong answers this quarter: the suite had missed two, and both are now cases."
+ },
+ "see_also": []
+}

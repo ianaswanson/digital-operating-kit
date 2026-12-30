@@ -1,0 +1,424 @@
+{
+ "id": "C169",
+ "number": "12.5",
+ "previous_numbers": [],
+ "area": "AI in the product",
+ "name": "AI risk assessment",
+ "what": "Each AI use is screened for impact on people before it ships, and its fairness test is repeated on a schedule after launch",
+ "needed_by": "Before first launch",
+ "owner_role": "Product lead",
+ "notes": "",
+ "risk": {
+  "level": "High",
+  "text": "A harmful AI use ships without anyone weighing its impact on people, and the organization learns from the damage."
+ },
+ "card": {
+  "story": "As a product lead, I want each AI use screened for impact on people before launch so that high-risk uses get extra testing and oversight.",
+  "description": "An AI risk assessment asks who could be harmed, how badly and how likely, then sets controls to match. Higher-risk uses get deeper testing, human review and monitoring, and their fairness test runs again on a schedule.",
+  "common": [
+   "NIST AI Risk Management Framework and its Generative AI Profile",
+   "ISO/IEC 42001, the international standard for managing AI"
+  ],
+  "open_source": [],
+  "decision": "Choose how to sort AI uses by risk, and who can say no. The usual default is a one-page form that sorts each use into low, medium, high or not allowed, by who could be harmed and how badly. High risk brings more testing, human review and monitoring. Someone who did not build it checks the answers, and the executive sponsor approves or stops the launch. Fairness tests are repeated on a schedule after launch. The tradeoff: a little time on every use, in return for catching the few that could do real harm."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "12.5",
+  "name": "AI risk assessment",
+  "what": {
+   "answer": "An AI risk assessment is a short structured review, done before an AI use ships, that asks who could be harmed, how badly and how likely, and sets the testing, human review and monitoring to match.",
+   "category": "It is a governance process, usually a form plus a review meeting. It is commonly based on the [[nist-ai-rmf|NIST AI Risk Management Framework]], and it sits before launch, feeding the eval suite, the human review design and any AI use inventory.",
+   "analogy": "It is like a playground safety inspection before opening: the inspector asks who will use it, what could hurt them and what rails are needed.",
+   "analogy_breaks": "A playground stays the same once built, but an AI feature changes when its model, prompt or data changes, and so do the people who use it. So the assessment is repeated on major changes, and the fairness test on a schedule."
+  },
+  "context": {
+   "center": "AI risk assessment",
+   "boxes": [
+    {
+     "label": "Product lead",
+     "relation": "fills in the form",
+     "side": "left"
+    },
+    {
+     "label": "Risk framework",
+     "relation": "gives the structure",
+     "side": "left"
+    },
+    {
+     "label": "Executive sponsor",
+     "relation": "signs off the tier",
+     "side": "left"
+    },
+    {
+     "label": "Eval suite",
+     "relation": "tests the risks",
+     "side": "right"
+    },
+    {
+     "label": "AI use inventory",
+     "relation": "lists the result",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, a harmful AI use can ship without anyone weighing its effect on people.",
+   "paragraphs": [
+    "An assistant that suggests how to word a pickup note is low stakes. A model that sets prices or suspends accounts is not.",
+    "The assessment sorts them. It asks a fixed set of questions: what decisions the AI touches, whose data it uses, who could be treated unfairly, what happens when it is wrong, and whether customers use it directly. The answers give a [[risk-tier|risk tier]], and each tier comes with required controls. Laws such as the EU AI Act use the same idea: higher-risk uses get stricter duties."
+   ],
+   "gains": [
+    "Effort goes where the risk is",
+    "Harms are considered before launch",
+    "Each higher-risk use gets written tests, review and monitoring",
+    "There is a record if something goes wrong"
+   ],
+   "costs": [
+    "An hour or two of several people's time per AI use",
+    "Someone has to own rerunning the tests",
+    "Forms become box-ticking if nobody reads the answers"
+   ],
+   "before": "A pricing model goes live because the demo looked good, and nobody asked whether it charges some neighborhoods more.",
+   "after": "The assessment flags it as higher risk, and a fairness test on past trips runs before launch."
+  },
+  "who": {
+   "answer": "The product lead writes it with business and data staff, the CTO approves the tier, and customers are the people it protects.",
+   "personas": [
+    {
+     "role": "Product lead",
+     "icon": "doc",
+     "interaction": "fills in the assessment with the business owner",
+     "cares": "Finding the real risks, not just finishing the form.",
+     "frequency": "Each AI use"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "explains how decisions affect customers",
+     "cares": "Fair prices for every business customer.",
+     "frequency": "Each AI use in their area"
+    },
+    {
+     "role": "Data lead",
+     "icon": "chart",
+     "interaction": "runs the fairness and accuracy tests, and repeats them",
+     "cares": "Tests that use realistic data.",
+     "frequency": "Before launch, then on schedule"
+    },
+    {
+     "role": "Executive sponsor",
+     "icon": "shield",
+     "interaction": "approves the tier and the controls",
+     "cares": "That high-risk uses get real oversight.",
+     "frequency": "Each AI use"
+    }
+   ]
+  },
+  "how": {
+   "answer": "A short form describes the use, a few screening questions set the tier, the tier sets required controls, and the result is approved and recorded. The fairness test is then repeated on a schedule, and the whole form after major changes.",
+   "zones": [
+    "Assessment",
+    "Testing",
+    "Approval"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Describe the use",
+     "detail": "Purpose, users, data, decisions"
+    },
+    {
+     "zone": 0,
+     "icon": "people",
+     "title": "See who it affects",
+     "detail": "Riders, drivers, business buyers",
+     "arrow": "then"
+    },
+    {
+     "zone": 0,
+     "icon": "flag",
+     "title": "Screen for tier",
+     "detail": "Money? Sensitive data? Public?",
+     "arrow": "answer"
+    },
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "Set controls",
+     "detail": "High: human review, red team",
+     "arrow": "tier sets"
+    },
+    {
+     "zone": 1,
+     "icon": "check",
+     "title": "Test the risks",
+     "detail": "Accuracy and fairness, pass/fail",
+     "arrow": "before launch"
+    },
+    {
+     "zone": 2,
+     "icon": "shield",
+     "title": "Approve",
+     "detail": "Signed tier and controls",
+     "arrow": "results",
+     "person": "Sponsor signs"
+    },
+    {
+     "zone": 2,
+     "icon": "clock",
+     "title": "Revisit",
+     "detail": "Fairness test monthly, form yearly",
+     "arrow": "after launch"
+    }
+   ],
+   "walk": [
+    "The product lead writes a page: what the AI is for, who uses it, what data it reads and what it decides.",
+    "With the business owner, they list who could be affected, including people who never touch the tool, such as drivers whose pay depends on the price.",
+    "A few yes or no questions set the [[risk-tier|risk tier]]: does it affect rights, money or safety, does it use sensitive data, is it used directly by customers?",
+    "Each tier has required controls. A high tier might require [[human-in-the-loop|human review]], [[red-teaming|red-team testing]], a fact sheet and monthly monitoring.",
+    "The team runs the tests the tier requires, such as accuracy on real past cases and a fairness check across groups, with pass or fail gates set in advance.",
+    "For a high tier, someone who did not build the feature, such as legal counsel or the privacy officer, checks the assessment first. The CTO then signs off the tier and the controls, or stops the launch, and the use is added to the AI inventory.",
+    "After launch, the fairness test runs again on a schedule set by the tier, such as every month or quarter, on real results and against the same gate. Results can drift even if nobody touches the model. The data comes from AI observability (12.9). The whole form is repeated after a major change, a serious incident or a run of complaints, and at least yearly."
+   ],
+   "edge_cases": [
+    "What if the risk cannot be brought down? Then the use does not ship. Some places ban certain uses outright. The EU AI Act, for example, lists prohibited practices.",
+    "What if a repeat test fails? Treat it as a problem in a live service: limit or switch off the AI (12.4), fix it, and test again.",
+    "What if the AI is inside a bought product? Assess it the same way, and use the vendor's documentation and contract terms as evidence."
+   ]
+  },
+  "when": {
+   "answer": "Every new AI use gets the short screening before it ships, and higher-risk ones get the full assessment.",
+   "fit": [
+    "AI that sets prices, fees, limits or eligibility",
+    "AI that screens job applicants or judges staff",
+    "Customer-facing chat or search",
+    "AI features inside newly bought software",
+    "A major model or data change to an existing AI use"
+   ],
+   "nofit": [
+    "Spelling and grammar tools",
+    "Developers' coding assistants, covered by the AI coding tool rules instead"
+   ],
+   "alternative": "For coding assistants and office tools, the team's AI use policy sets rules once for everyone instead of assessing each use."
+  },
+  "example": {
+   "answer": "At Larkway, the assessment of the scheduled ride price model found it priced some pickup areas higher for no fair reason, and the fix came before any customer was charged.",
+   "story": [
+    "For Scheduled rides for business, the data lead's team builds a model that estimates the upfront price of a ride up to seven days ahead. The demo is impressive.",
+    "The product lead and the head of Larkway for Business fill in the assessment. The model sets what customers pay and what drivers earn, so it screens as high tier. The required controls include a fairness test, [[human-in-the-loop|human review]] of high prices, and [[red-teaming|red-team testing]].",
+    "The data lead runs the model on last year's trips, where the real costs are known. It prices pickups from a few lower-income neighborhoods noticeably higher than trips of the same length, mostly because those areas had fewer drivers at night in the training data. That fails the agreed fairness gate.",
+    "Taking the neighborhood out of the inputs is not enough, because time and demand carry the same pattern. So the team adds more night trips from those areas to the training data and caps how far a shortage of drivers can raise a price. The fairness test, run again area by area, now passes, and the data lead will repeat it every month after launch. The CTO approves, and the use goes into the inventory with its fact sheet.",
+    "Without the assessment, some companies would have quietly been charged more because of where their staff live."
+   ],
+   "timeline": [
+    {
+     "when": "Week 1",
+     "what": "Use described and screened: high tier"
+    },
+    {
+     "when": "Week 2",
+     "what": "Fairness test fails on pickup areas"
+    },
+    {
+     "when": "Week 3",
+     "what": "Inputs fixed; re-test passes"
+    },
+    {
+     "when": "Week 4",
+     "what": "Approved and added to inventory"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "nist-ai-rmf",
+    "term": "NIST AI Risk Management Framework",
+    "def": "A free, voluntary US framework published in January 2023 that organizes AI risk work into four functions: Govern, Map, Measure and Manage. A companion, the Generative AI Profile (NIST AI 600-1), was added in July 2024. In December 2026 NIST released a draft version 2.0 under a new name, the Super Intelligence Risk Management Framework. Until that is final, version 1.0 stands."
+   },
+   {
+    "slug": "risk-tier",
+    "term": "Risk tier",
+    "def": "A level, such as low, medium or high, given to an AI use after screening. Each tier comes with a fixed set of required controls."
+   },
+   {
+    "slug": "human-in-the-loop",
+    "term": "Human review",
+    "def": "A design where a trained person must approve or correct the AI's output before it affects anyone. Often called human in the loop."
+   },
+   {
+    "slug": "red-teaming",
+    "term": "Red-team testing",
+    "def": "Deliberately trying to make an AI system misbehave, such as by tricking it into harmful answers, to find weaknesses before customers do."
+   }
+  ],
+  "sources": [
+   {
+    "title": "AI Risk Management Framework (NIST)",
+    "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+   },
+   {
+    "title": "AI RMF Core, Measure function (NIST)",
+    "url": "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/"
+   },
+   {
+    "title": "NIST AI 600-1: Generative AI Profile (NIST)",
+    "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+   },
+   {
+    "title": "Article 5: Prohibited AI practices (EU AI Act)",
+    "url": "https://artificialintelligenceact.eu/article/5/"
+   }
+  ],
+  "source_note": "Drawn from NIST's AI Risk Management Framework, its Core and Generative AI Profile, and Article 5 of the EU AI Act, read 24 and 25 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Core text made neutral"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "The fairness test is now repeated on a schedule after launch"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Reviewed: independent review of this round's changes applied"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "IT executive",
+  "last_reviewed": "2026-12-25",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Government",
+  "reach": "Any team",
+  "travels": "As code: reviewed text"
+ },
+ "roles": {
+  "does": "pl",
+  "works_with": [
+   "dl",
+   "rec",
+   "legal",
+   "dso",
+   "sp"
+  ]
+ },
+ "fit": {
+  "applies_if": {
+   "any": [
+    "ai_in_product"
+   ]
+  },
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Assessing risk after launch",
+   "A fairness test that runs once, before launch, and never again",
+   "Ignoring who could be harmed"
+  ],
+  "key_questions": [
+   "What could go wrong, and for whom?",
+   "What controls match each risk?",
+   "When does the fairness test run next, and who looks at the result?"
+  ],
+  "signs": [
+   "Each AI feature has a risk assessment with controls",
+   "It is revisited when the feature changes, and fairness tests are rerun on schedule"
+  ],
+  "measure": "AI features without a current risk assessment",
+  "depends_on": [
+   "C100"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "A one-page form that sorts each AI use into low, medium, high or not allowed, by who could be harmed and how badly. It includes people who never touch the tool."
+   },
+   {
+    "kind": "Written rule",
+    "text": "The controls each level needs. High risk brings more testing, human review (12.2) and monitoring."
+   },
+   {
+    "kind": "People",
+    "text": "Someone who did not build it checks the answers, and an executive sponsor can approve or stop the launch."
+   },
+   {
+    "kind": "Record",
+    "text": "The signed form for each use, with its risk level, controls, and test results against a pass line set in advance."
+   },
+   {
+    "kind": "Routine",
+    "text": "The fairness test repeats on a schedule set by the risk level. The form is redone after a major change, a serious incident or a run of complaints, and at least yearly."
+   }
+  ],
+  "status": {
+   "have": "Every live AI use has a current assessment, and new ones get theirs before launch. Each is checked by someone who did not build it and approved by a sponsor who can say no. Controls are running, and fairness tests repeat on schedule.",
+   "partial": "Some uses have a form, but others have none or an old one, new uses launch before approval, controls were listed and not put in, nobody independent checked it, or the fairness test ran only once.",
+   "missing": "AI uses ship with no form and no one asking who could be harmed."
+  },
+  "proof": [
+   {
+    "look_at": "Live uses against forms",
+    "how": "Compare the list of live AI uses (12.8) with the signed forms. Count those with no form, or one older than a year or than the last major change.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "Controls in practice",
+    "how": "Pick one of the highest-risk uses. For each control on its form, ask the owner to show it running.",
+    "when": "Every 3 months, a different use each time"
+   },
+   {
+    "look_at": "The latest fairness test",
+    "how": "Check that it ran on schedule against the agreed pass line, and what was done if it failed. Look at group totals only, never one person's record.",
+    "when": "Every 3 months"
+   }
+  ],
+  "proof_example": "All six live uses have a current form, and the March fairness test passed in every area. Four of five controls on the price model were running, and the missing one was added that week.",
+  "small_team": "Someone outside the team, such as an adviser or a colleague from another group, checks each form. The person who built it should not be the only one to approve it."
+ },
+ "see_also": []
+}

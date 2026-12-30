@@ -1,0 +1,429 @@
+{
+ "id": "C241",
+ "number": "13.14",
+ "previous_numbers": [],
+ "area": "Quality",
+ "name": "Speed for users",
+ "what": "One target for how fast the product feels to a person on an old phone with a weak signal, checked before each release",
+ "needed_by": "First 90 days",
+ "owner_role": "Developer",
+ "notes": "Reliability targets (6.9) are measured at the server, across everyone's requests. This one is measured on the person's own phone. Load testing (6.15) asks how many people the service can take at once",
+ "risk": {
+  "level": "Medium",
+  "text": "The product is fast on the team's own laptops and slow for people with older phones or a weak signal, who give up without telling anyone."
+ },
+ "card": {
+  "story": "As a developer, I want one speed target, checked on an old phone with a weak signal before each release, so that the product stays usable for everyone and does not get slower a little at a time.",
+  "description": "A page can be quick at the server and still take many seconds to appear on a cheap phone. The team picks one main task, sets one target for it, checks it automatically before each release, and compares that with what real visitors get.",
+  "common": [
+   "Core Web Vitals, Google's three measures of how a page feels",
+   "PageSpeed Insights, a free check of one public web page",
+   "Slow-phone and slow-network settings in browser developer tools",
+   "Speed measured on real visits (for example with Datadog or Sentry)"
+  ],
+  "open_source": [
+   "Lighthouse (Apache 2.0), tests one page and explains what is slow",
+   "Lighthouse CI (Apache 2.0), runs that test on every change",
+   "sitespeed.io (MIT), tests pages in real browsers"
+  ],
+  "decision": "Choose one speed target, for one main task, on the slowest phone and signal you mean to serve. The usual default for a website is that the main content appears within 2.5 seconds for at least three out of four visits, with a test on every change that fails when the page is slower than the target on the test phone. The tradeoff: the target rules out some large pictures, maps and add-on scripts, but the people it helps are the ones who otherwise leave without a word."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "name": "Speed for users",
+  "what": {
+   "answer": "Speed for users is a target for how quickly the product appears and responds on a real person's phone, not on your server or your laptop.",
+   "category": "It is a quality practice. It sits beside reliability targets (6.9), and the line between them is where you measure. A reliability target counts how often the server answers in time. This one starts when a person taps and ends when they can see and use the page.",
+   "analogy": "A restaurant can time how fast the kitchen finishes a dish. The guest cares about how long it took to reach the table.",
+   "analogy_breaks": "In a restaurant, everyone gets the same waiter. Online, each person's phone and signal does part of the work, so the same page can take one second for one person and ten for another."
+  },
+  "context": {
+   "center": "Speed target",
+   "boxes": [
+    {
+     "label": "Old phone, weak signal",
+     "relation": "sets the hard case",
+     "side": "left"
+    },
+    {
+     "label": "Main user task",
+     "relation": "is what you time",
+     "side": "left"
+    },
+    {
+     "label": "Release checks",
+     "relation": "stop a slower page",
+     "side": "right"
+    },
+    {
+     "label": "Real visits",
+     "relation": "show the true speed",
+     "side": "right"
+    },
+    {
+     "label": "Reliability target",
+     "relation": "covers the server side",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without a target, a product gets slower one small addition at a time, and nobody on the team notices because their own devices are fast.",
+   "paragraphs": [
+    "Speed is rarely lost in one change. A bigger picture, a map, a chat box and a tracking script each add a little. On an office laptop, all of them together are hard to notice. On a four-year-old phone at an airport curb they can add several seconds.",
+    "The usual numbers hide it as well. The server can report that it answered in time while the phone is still downloading and running code. An average hides it again, because many fast visits cover for the slow ones. People who give up rarely write in to complain."
+   ],
+   "gains": [
+    "People with older phones can finish the task",
+    "A slow page is caught before release, not months later",
+    "A clear reason to say no to one more script"
+   ],
+   "costs": [
+    "Some features have to be lighter or load later",
+    "Test results vary, so someone has to tune the check",
+    "Measuring real visits needs care with privacy"
+   ],
+   "before": "\"It loads fine for me,\" says everyone in the office.",
+   "after": "The release check says the page takes 3.9 seconds on the test phone, and the change waits."
+  },
+  "who": {
+   "answer": "Developers own the check, the designer and the product lead decide what is worth its weight, and people with old phones feel the result.",
+   "personas": [
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "runs the check and fixes what is slow",
+     "cares": "Finding the cause in minutes.",
+     "frequency": "Every release"
+    },
+    {
+     "role": "Designer and researcher",
+     "icon": "eye",
+     "interaction": "chooses pictures, fonts and maps that fit the target",
+     "cares": "A page that looks good and arrives.",
+     "frequency": "Each new page"
+    },
+    {
+     "role": "Product lead",
+     "icon": "flag",
+     "interaction": "agrees on the target and on exceptions",
+     "cares": "People finishing the task.",
+     "frequency": "Quarterly"
+    },
+    {
+     "role": "Communications and web",
+     "icon": "globe",
+     "interaction": "asks for tracking scripts and banners",
+     "cares": "Knowing what each one costs in speed.",
+     "frequency": "A few times a year"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "phone",
+     "interaction": "wait, or give up",
+     "cares": "Getting it done with one bar of signal.",
+     "frequency": "Every visit"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The team picks one task and one hard case, sets a target, checks it automatically before each release, and compares the result with real visits.",
+   "zones": [
+    "Decide",
+    "Before release",
+    "Real visits"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "flag",
+     "title": "Pick one task",
+     "detail": "The booking page"
+    },
+    {
+     "zone": 0,
+     "icon": "phone",
+     "title": "Pick the hard case",
+     "detail": "Older phone, slow connection",
+     "arrow": "on"
+    },
+    {
+     "zone": 0,
+     "icon": "clock",
+     "title": "Set the target",
+     "detail": "Main content in 2.5 seconds",
+     "arrow": "then",
+     "person": "Product lead agrees"
+    },
+    {
+     "zone": 1,
+     "icon": "pipeline",
+     "title": "Check each change",
+     "detail": "Same phone and speed setting",
+     "arrow": "automatic"
+    },
+    {
+     "zone": 1,
+     "icon": "alert",
+     "title": "Stop a slow one",
+     "detail": "Lighten it, or load it later",
+     "arrow": "if slower"
+    },
+    {
+     "zone": 2,
+     "icon": "chart",
+     "title": "Watch real visits",
+     "detail": "Slowest quarter, phones only",
+     "arrow": "after release"
+    }
+   ],
+   "walk": [
+    "The team starts with the page that matters most. One target people remember is better than twenty nobody reads.",
+    "It picks a phone and a connection from its own visitor data: not the worst that exists, but one that a real share of people have.",
+    "It sets one number. For websites a common start is Google's [[core-web-vitals|Core Web Vitals]]. The one for loading is [[lcp|LCP]], the time until the main content shows, and Google calls 2.5 seconds or less good.",
+    "A tool loads the page on every change, pretending to be that phone on that connection. This is a [[lab-test|lab test]]. It runs a few times and takes the middle result, because single runs jump around.",
+    "If the page is slower than the target, the check fails. The usual fixes are smaller pictures, less code, and loading extras only after the main content.",
+    "After release, the team looks at [[field-data|field data]], the times real visitors got. It judges by the [[75th-percentile|75th percentile]] on phones: three out of four visits were at least this fast. An average would hide the slow ones."
+   ],
+   "edge_cases": [
+    "What about the other two Core Web Vitals? [[inp|INP]] is how fast the page reacts to a tap: 200 milliseconds or less is good. [[cls|CLS]] is how much the page jumps while loading: 0.1 or less is good. Watch both, and make one of them your target only if it is your real problem.",
+    "What if the product is an installed app? The idea is the same. Time it from the tap on the icon to a first screen people can use, on an old phone.",
+    "What if the lab and real visits disagree? Believe the real visits and change the test setting to match them. The lab is there to catch a change before release.",
+    "What if the slow part is the server? Then it belongs to reliability targets (6.9) and load testing (6.15)."
+   ]
+  },
+  "when": {
+   "answer": "Set it in the first 90 days, once real visits show which phones and connections people use, and check it on every release after that.",
+   "fit": [
+    "A public website or app used on phones",
+    "A service people use while moving, or in places with poor signal",
+    "A page that marketing, maps and chat tools all add to"
+   ],
+   "nofit": [
+    "An internal tool used only on office computers",
+    "A prototype"
+   ],
+   "alternative": "A small team can open the main page on one old phone, with the browser's slow-network setting on, before each release and write down the time."
+  },
+  "example": {
+   "answer": "At Larkway, booking met its server target while a quarter of phone visits waited over five seconds, and one speed target fixed that and kept it fixed.",
+   "story": [
+    "In the weeks after launch, Larkway's reliability target looks healthy: almost every booking request succeeds within two seconds. Then a travel manager tells the support lead that she books from her phone on the train, and the page \"just sits there.\"",
+    "The data lead checks phone visits by how long they took. The [[75th-percentile|75th percentile]] for main content is 5.2 seconds. The tech lead tries it on a four-year-old Android phone with the connection slowed down. The server answers in under a second. The rest is the phone loading a pickup map that most bookers never touch.",
+    "The product lead and tech lead agree on one target: on phones, the booking page shows its main content within 2.5 seconds for three visits out of four. A developer makes the map load only when someone asks for it, and shrinks two pictures. By the end of April the 75th percentile is 2.3 seconds.",
+    "The check now runs on every change. In June, a new chat button pushes the test phone to 3.9 seconds and the check fails. The developer loads the button after the page is ready, and it ships the next day.",
+    "Without the target, the server graph would have stayed green, and the chat button would have made the wait longer still."
+   ],
+   "timeline": [
+    {
+     "when": "March",
+     "what": "Server target met, phone users wait"
+    },
+    {
+     "when": "April",
+     "what": "Cause found: a map few people use"
+    },
+    {
+     "when": "End of April",
+     "what": "From 5.2 seconds to 2.3"
+    },
+    {
+     "when": "June",
+     "what": "Check stops a slow chat button"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "core-web-vitals",
+    "term": "Core Web Vitals",
+    "def": "Three measures from Google of how a web page feels to visitors: loading, reacting and staying still."
+   },
+   {
+    "slug": "lcp",
+    "term": "LCP",
+    "def": "Largest Contentful Paint: the time until the biggest picture or block of text on the screen appears."
+   },
+   {
+    "slug": "inp",
+    "term": "INP",
+    "def": "Interaction to Next Paint: how long the page takes to show a reaction after a tap, click or key press."
+   },
+   {
+    "slug": "cls",
+    "term": "CLS",
+    "def": "Cumulative Layout Shift: a score for how much things move around on the page unexpectedly."
+   },
+   {
+    "slug": "lab-test",
+    "term": "Lab test",
+    "def": "A speed test run by a tool with fixed settings, so results can be compared between versions."
+   },
+   {
+    "slug": "field-data",
+    "term": "Field data",
+    "def": "Speed measured on real visits, with whatever phones and connections people have."
+   },
+   {
+    "slug": "75th-percentile",
+    "term": "75th percentile",
+    "def": "The value that three out of four results are at or below."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Web Vitals (web.dev)",
+    "url": "https://web.dev/articles/vitals"
+   },
+   {
+    "title": "Why lab and field data can be different (web.dev)",
+    "url": "https://web.dev/articles/lab-and-field-data-differences"
+   },
+   {
+    "title": "Performance budgets 101 (web.dev)",
+    "url": "https://web.dev/articles/performance-budgets-101"
+   }
+  ],
+  "source_note": "Drawn from Google's web.dev guides on Web Vitals, lab and field data, and performance budgets, read 25 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-25",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Written in full: what, card, explainer and practice"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Reviewed: independent review applied"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Developer",
+  "last_reviewed": "2026-12-25",
+  "review_every_months": 6,
+  "facts_to_recheck": [
+   "Core Web Vitals thresholds: LCP 2.5 seconds, INP 200 milliseconds, CLS 0.1, at the 75th percentile. Confirmed on 29 December 2026. Look again December 2027"
+  ]
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-25"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Software only",
+  "travels": "Stays in software"
+ },
+ "roles": {
+  "does": "dev",
+  "works_with": [
+   "dr",
+   "tl"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": [
+   "outside_users"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "Testing speed only on new laptops and office Wi-Fi",
+   "Reporting the average, which hides the slowest visits",
+   "Chasing a perfect score on a page few people use",
+   "One yearly speed project instead of a check on every release"
+  ],
+  "key_questions": [
+   "How long does our main page take on an old phone with a weak signal?",
+   "What did we add this year that made it slower, and was it worth it?"
+  ],
+  "signs": [
+   "Anyone on the team can say the target and the current number",
+   "A release has been held back because it was too slow",
+   "Someone tried the main task on an old phone this month"
+  ],
+  "measure": "Share of phone visits where the main content appears within the target",
+  "depends_on": [
+   "C017",
+   "C082"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "One target, for one main task, on the slowest phone and signal you mean to serve. For a website it is often main content within 2.5 seconds for three of four visits."
+   },
+   {
+    "kind": "Setting",
+    "text": "An automatic check on every change, set to that phone and connection. It fails when the page is slower than the target."
+   },
+   {
+    "kind": "Record",
+    "text": "The times real phone visitors get, judged by the slowest quarter of visits and never by the average."
+   },
+   {
+    "kind": "People",
+    "text": "Someone who compares real visits with the target after each release and acts when they are slower."
+   },
+   {
+    "kind": "Routine",
+    "text": "Once a month, someone tries the main task on an old phone with a weak signal."
+   }
+  ],
+  "status": {
+   "have": "One target is set for one main task on a slow phone and weak signal. Every release is checked against it, one that misses it is held back, and real phone visits are compared with it.",
+   "partial": "Speed gets some attention, but there is no agreed target, it is measured only on fast laptops or as an average, releases go out unchecked or too slow, or nobody looks at real visits.",
+   "missing": "There is no target and no check, so nobody knows how long the main task takes on an old phone."
+  },
+  "proof": [
+   {
+    "look_at": "A slow change",
+    "how": "On a practice branch, add a very large picture to the main page. The check fails. Delete the branch.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Real phone visits",
+    "how": "Look up the share of last month's phone visits that met the target. Use totals, never one person's visits.",
+    "when": "Monthly"
+   },
+   {
+    "look_at": "An old phone",
+    "how": "With a test account, do the main task on an old phone with the connection slowed down. Write down the time.",
+    "when": "Monthly"
+   }
+  ],
+  "proof_example": "The check stopped the large picture. Seventy-eight percent of phone visits met the target last month, up from 71. On our four-year-old phone, the main content took 2.4 seconds.",
+  "small_team": "Before each release, open the main page on one old phone with the slow-network setting on, and write down the time. That can replace the automatic check."
+ },
+ "see_also": [
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "NFR Requirements",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "covered"
+  },
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "Performance Validation",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "covered"
+  }
+ ]
+}

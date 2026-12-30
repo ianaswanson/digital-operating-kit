@@ -1,0 +1,463 @@
+{
+ "id": "C229",
+ "number": "7.14",
+ "previous_numbers": [],
+ "area": "Security and compliance",
+ "name": "Security monitoring and detection",
+ "what": "Which signs of attack are watched for, who looks at them and who they call, from the first launch",
+ "needed_by": "Before first launch",
+ "owner_role": "Platform and operations lead",
+ "notes": "Alerting (6.3) covers service health and the audit trail (7.7) keeps the evidence. This item watches for attack and hands over to the incident process (6.7)",
+ "risk": {
+  "level": "High",
+  "text": "An attacker signs in with a stolen account and nobody notices for weeks, so more data is taken and the team learns of it from a customer or the press."
+ },
+ "card": {
+  "story": "As a platform and operations lead, I want signs of an attack to reach a named person quickly so that a stolen account is shut off in minutes, not found months later.",
+  "description": "Security monitoring means actively looking through sign-in, admin and application records for signs of attack, and alerting someone who can act. It starts with a short list of signs, one person who answers, and a tested route into the incident process.",
+  "common": [
+   "Built-in cloud threat detection, for example Amazon GuardDuty, Microsoft Defender for Cloud or Google Security Command Center",
+   "Sign-in risk alerts from the identity provider",
+   "A SIEM, for example Microsoft Sentinel or Splunk Enterprise Security",
+   "A managed detection service that watches around the clock",
+   "Decoy credentials that raise an alert when used, for example Canarytokens"
+  ],
+  "open_source": [
+   "Wazuh (GPL 2.0, with its analysis engine under AGPL 3.0), collects and analyzes security events",
+   "Falco (Apache 2.0), flags odd behavior in containers and hosts",
+   "CrowdSec (MIT), spots and blocks attacking addresses"
+  ],
+  "decision": "Choose which signs of attack you watch for, who looks at them and who covers nights. The usual default is the built-in alerts of the identity provider, cloud and code host, plus five to ten rules of your own, sent to the on-call person with a named backup. The tradeoff: a managed service or full SIEM catches more and covers nights, but costs more than built-in alerts, some of which also need a paid plan, and still needs someone who knows your systems to act."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "name": "Security monitoring and detection",
+  "what": {
+   "answer": "Security monitoring means looking through the records your systems already keep for signs of an attack, and telling a person who can stop it.",
+   "category": "It is a practice supported by alert rules. It sits between two others: [[alerting|alerting]] says when a service is unhealthy, and the [[audit-trail|audit trail]] keeps the evidence of who did what. This one asks whether anyone is attacking you right now.",
+   "analogy": "It is like the difference between a shop that records its cameras and a shop where someone is told when a door opens at 3am.",
+   "analogy_breaks": "A break-in looks different from shopping, but an attacker with a stolen password looks almost like a normal member of staff."
+  },
+  "context": {
+   "center": "Security monitoring",
+   "boxes": [
+    {
+     "label": "Sign-in system",
+     "relation": "reports odd sign-ins",
+     "side": "left"
+    },
+    {
+     "label": "Cloud and code host",
+     "relation": "report admin changes",
+     "side": "left"
+    },
+    {
+     "label": "Audit trail",
+     "relation": "shows who did what",
+     "side": "left"
+    },
+    {
+     "label": "On-call person",
+     "relation": "gets the alert",
+     "side": "right"
+    },
+    {
+     "label": "Incident process",
+     "relation": "takes over",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, an attacker who gets in can stay for weeks, because everything looks healthy and nobody is reading the records that show otherwise.",
+   "paragraphs": [
+    "Many attacks break nothing. Someone signs in with a stolen password, reads customer records and leaves. The service stays up, so no health alert fires. The records show it all, but only to a person who looks.",
+    "Monitoring closes that gap. The team decides in advance which events are suspicious, turns them into rules, and names who answers. The sooner someone acts, the less an attacker can reach. It also gives the people doing [[breach-reporting|breach reporting]] the time the attack began and the time the team found out."
+   ],
+   "gains": [
+    "A stolen account is shut off in minutes or hours, not months",
+    "Records the team already keeps start to earn their cost",
+    "A clear answer when a customer asks how you would spot an attack"
+   ],
+   "costs": [
+    "Someone must answer alerts, including false ones",
+    "Rules need tuning as the service changes",
+    "Night cover costs money or sleep"
+   ],
+   "before": "A customer asks why their data is for sale, and the team starts looking.",
+   "after": "An odd sign-in reaches the on-call person two minutes after it happens."
+  },
+  "who": {
+   "answer": "The platform lead owns the list of signs and the rules, the on-call person answers first, IT security advises and backs them up, and customers are safer without seeing it.",
+   "personas": [
+    {
+     "role": "Platform and operations lead",
+     "icon": "shield",
+     "interaction": "keeps the list of signs and tunes the rules",
+     "cares": "Few alerts, each one worth reading.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "On-call responder",
+     "icon": "phone",
+     "interaction": "answers the alert and takes the first step",
+     "cares": "Knowing what they may switch off without asking.",
+     "frequency": "When an alert fires"
+    },
+    {
+     "role": "IT security",
+     "icon": "eye",
+     "interaction": "reviews the rules and joins when an alert is real",
+     "cares": "That the likely attacks are covered.",
+     "frequency": "Monthly, and in incidents"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "makes services record the events the rules need",
+     "cares": "A clear list of what to record.",
+     "frequency": "Each new feature"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "person",
+     "interaction": "never see it but are harmed when it fails",
+     "cares": "That their data stays private.",
+     "frequency": "Rarely"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Records from sign-in, cloud, code and services flow to one place, rules pick out the suspicious ones, and each match goes to a named person with a first step.",
+   "zones": [
+    "Your systems",
+    "Monitoring",
+    "People"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "List the signs",
+     "detail": "Five to ten, from the threat model"
+    },
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Record the events",
+     "detail": "Sign-ins, admin changes, exports",
+     "arrow": "so record"
+    },
+    {
+     "zone": 1,
+     "icon": "database",
+     "title": "Bring together",
+     "detail": "One searchable place",
+     "arrow": "send"
+    },
+    {
+     "zone": 1,
+     "icon": "search",
+     "title": "Match the rules",
+     "detail": "Sign-in from a new country",
+     "arrow": "check"
+    },
+    {
+     "zone": 2,
+     "icon": "alert",
+     "title": "Alert a person",
+     "detail": "Phone if urgent, ticket if not",
+     "arrow": "match",
+     "person": "On-call answers"
+    },
+    {
+     "zone": 2,
+     "icon": "lock",
+     "title": "Contain it",
+     "detail": "Turn off the account",
+     "arrow": "if real"
+    },
+    {
+     "zone": 2,
+     "icon": "flag",
+     "title": "Hand over",
+     "detail": "Open an incident",
+     "arrow": "then"
+    },
+    {
+     "zone": 1,
+     "icon": "gear",
+     "title": "Test and tune",
+     "detail": "A planned fake attack each quarter",
+     "arrow": "learn"
+    }
+   ],
+   "walk": [
+    "The team writes a short list of signs, based on how it is most likely to be attacked. A [[threat-model|threat model]] is a good source. Common ones are a sign-in from a new country, a new admin, a security setting switched off, a very large export and many failed sign-ins.",
+    "Each service and platform records the events those signs depend on, including failed sign-ins.",
+    "The records go to one place that can be searched. For a small group this can be the [[logging|logging]] tool it already has, not a separate [[siem|SIEM]]. An alert also fires if a system stops sending records, because silence can hide a fault or an intruder.",
+    "Rules check the records all the time. Many come ready-made from the cloud, sign-in and code platforms. Some are free, and some need a paid plan.",
+    "A match goes to a named person. Urgent ones call the [[on-call|on-call]] phone. The rest become tickets, read on working days.",
+    "The person checks whether it is real, often by phoning the account owner, not by email or chat that the attacker may be reading. If it is real, or they cannot tell, they take the first step written for that sign. For a staff account, that is turning it off and ending its open sessions in every app. For a leaked key, it is replacing the key. This was agreed in advance, and they already have the access to do it.",
+    "A real attack becomes an incident, with a lead and timed updates. The records are kept as evidence.",
+    "Each quarter someone sets off a planned, harmless test of a different sign, such as adding a test admin or using a [[decoy-credential|decoy credential]]. If no alert reaches the person, the rule or the route is fixed. Rules that only cause noise are changed or removed."
+   ],
+   "edge_cases": [
+    "What if there are no security staff? The on-call person still answers, with a second named person as backup. Alerts about an admin's account go to both, in case that account is the stolen one. A [[managed-detection|managed detection service]] can watch around the clock and call them. Naming a security lead is covered in Roles and responsibilities (9.1).",
+    "What about hours with no on-call cover? The team decides which signs may wait until morning, and lets the platform act by itself on the rest, such as blocking a risky sign-in.",
+    "What if the alert is about an AI agent? Pause the agent, turn off its account and keep its logs, then look. For accounts a live service depends on, the runbook says in advance what will stop working and who decides."
+   ]
+  },
+  "when": {
+   "answer": "Every group needs a basic version from its first launch. How far it goes depends on what an attacker could take.",
+   "fit": [
+    "Any service with sign-in, personal data or payments",
+    "Admin access to cloud, code and data platforms",
+    "Accounts used by outside contractors or AI agents"
+   ],
+   "nofit": [
+    "Test environments with fake data and no route to live systems, beyond the cloud account's own threat and spending alerts",
+    "A plain public site, where the host's own alerts and a watched admin account are enough"
+   ],
+   "alternative": "A group inside a larger organization can often send its records to a central security team, as long as both sides agree on who calls whom."
+  },
+  "example": {
+   "answer": "A stolen support sign-in at Larkway was shut off in 11 minutes, because a rule was watching for sign-ins from new countries.",
+   "story": [
+    "Before launch, Larkway's platform lead and a security reviewer pick seven signs to watch for in the business booking service. One is a staff sign-in from a country that person has never used. It calls the on-call phone. Outside on-call hours, the sign-in system blocks such a sign-in by itself.",
+    "On Tuesday 14 April a support agent types a password and sign-in code into a [[phishing|fake sign-in page]]. At 9:41pm someone abroad uses them to open the support portal. The alert reaches the developer on call at 9:43pm.",
+    "The developer calls the agent, who is at home and not traveling. At 9:52pm the developer turns off the account and ends its open sessions, a step the runbook allows without asking. Then they declare a Sev 1, because customer data may have been seen.",
+    "The audit trail shows the intruder opened three company accounts and exported nothing. The developer calls the security contact and legal counsel that night, because legal deadlines may already be running. Within a month support staff move to [[passkey|passkeys]], which a fake page cannot copy.",
+    "Without the rule, the service would have looked healthy all night. The sign-in might have come to light only when a customer complained."
+   ],
+   "timeline": [
+    {
+     "when": "February",
+     "what": "Seven signs agreed, rules tested"
+    },
+    {
+     "when": "14 Apr 9:41pm",
+     "what": "Stolen sign-in used from abroad"
+    },
+    {
+     "when": "9:43pm",
+     "what": "On-call phone rings"
+    },
+    {
+     "when": "9:52pm",
+     "what": "Account off, sessions ended"
+    },
+    {
+     "when": "By 10:30pm",
+     "what": "Security contact and legal told"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "alerting",
+    "term": "Alerting",
+    "def": "Rules that notify a person when a measure crosses a limit, such as too many errors."
+   },
+   {
+    "slug": "audit-trail",
+    "term": "Audit trail",
+    "def": "A protected record of who viewed, changed, exported or deleted something, kept as evidence."
+   },
+   {
+    "slug": "breach-reporting",
+    "term": "Breach reporting",
+    "def": "Telling the people affected, and the authorities where the law says so, that personal data was exposed."
+   },
+   {
+    "slug": "threat-model",
+    "term": "Threat model",
+    "def": "A short written list of how a service could be attacked and what is done about each way."
+   },
+   {
+    "slug": "logging",
+    "term": "Logging",
+    "def": "Recording what a program does, such as requests and errors, so people can look back at it."
+   },
+   {
+    "slug": "siem",
+    "term": "SIEM",
+    "def": "Security information and event management: a tool that collects records from many systems so security staff can search them and get alerts."
+   },
+   {
+    "slug": "on-call",
+    "term": "On call",
+    "def": "Being the named person who answers urgent alerts during a set period."
+   },
+   {
+    "slug": "decoy-credential",
+    "term": "Decoy credential",
+    "def": "A fake password or key left where only an intruder would find it. Any use of it raises an alert."
+   },
+   {
+    "slug": "managed-detection",
+    "term": "Managed detection service",
+    "def": "An outside company that watches your alerts, often around the clock, and calls you when one looks real."
+   },
+   {
+    "slug": "phishing",
+    "term": "Phishing",
+    "def": "Tricking someone into giving away a password or code, often with a copy of a real sign-in page."
+   },
+   {
+    "slug": "passkey",
+    "term": "Passkey",
+    "def": "A way to sign in with a device and a fingerprint, face or PIN instead of a password. It works only on the real site."
+   }
+  ],
+  "sources": [
+   {
+    "title": "OWASP Top 10:2025, A09 Security Logging and Alerting Failures",
+    "url": "https://top10.owasp.org/2025/A09_2025-Security_Logging_and_Alerting_Failures/"
+   },
+   {
+    "title": "10 Steps to Cyber Security: Logging and monitoring (UK National Cyber Security Centre)",
+    "url": "https://www.ncsc.gov.uk/collection/10-steps/logging-and-monitoring"
+   },
+   {
+    "title": "OWASP SAMM: Incident Detection",
+    "url": "https://owaspsamm.org/model/operations/incident-management/stream-a/"
+   },
+   {
+    "title": "Canarytokens guide",
+    "url": "https://docs.canarytokens.org/guide/"
+   }
+  ],
+  "source_note": "Drawn from OWASP, the UK National Cyber Security Centre and the Canarytokens guide, read 24 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-24",
+    "change": "Added after review: nothing on the list asked who watches for an attack in progress"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Pointer to naming a security lead in C119 Roles and responsibilities"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Platform and operations lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-24"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "plat",
+  "works_with": [
+   "sec",
+   "oc",
+   "dev",
+   "tl"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": [
+   "public_sector",
+   "charges"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "Collecting every log and assuming someone reads them",
+   "Security alerts sent to a shared inbox with no owner",
+   "Switching on every rule at once, so the real alert is lost in the noise"
+  ],
+  "key_questions": [
+   "If someone signed in with a stolen password tonight, what would tell us?",
+   "Who gets that alert, and what may they switch off without asking?"
+  ],
+  "signs": [
+   "A short written list of signs, each with an owner and a first step",
+   "A planned test attack raised an alert in the last three months"
+  ],
+  "measure": "Time from the first sign of an attack to a person acting on it",
+  "depends_on": [
+   "C081",
+   "C103",
+   "C087"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "A short list of signs of attack: the built-in alerts for sign-in, cloud and code, plus five to ten rules of your own. Each has an owner and a first step that may be taken without asking."
+   },
+   {
+    "kind": "People",
+    "text": "The on-call person and a named backup, or a central security team that has agreed who calls whom. Alerts about an admin's account go to two people."
+   },
+   {
+    "kind": "Setting",
+    "text": "Sign-in, admin and service records flow to one searchable place, and an alert fires if a system stops sending them."
+   },
+   {
+    "kind": "Setting",
+    "text": "Urgent signs call a phone. For hours nobody covers, it is agreed which signs can wait and which the platform blocks by itself."
+   },
+   {
+    "kind": "Routine",
+    "text": "A planned, harmless test each quarter. Noisy rules are changed or removed, and a real attack goes to the incident process (6.7)."
+   }
+  ],
+  "status": {
+   "have": "Chosen signs of attack raise alerts for sign-in, cloud, code and every live service. Each alert reaches a named person or their backup, who has a first step and the access to take it. Nights and weekends have an agreed answer.",
+   "partial": "A list or some alerts exist, but they miss a live service or platform, go to a shared inbox, come with no first step, or leave nights undecided.",
+   "missing": "Records may be collected, but no one has chosen signs to watch for and no alert would reach a person."
+  },
+  "proof": [
+   {
+    "look_at": "A planned test",
+    "how": "Tell the security contact first. Set off one harmless sign, such as using a decoy credential, and time how long until the right person acts. Undo anything you added.",
+    "when": "Every 3 months, a different sign each time"
+   },
+   {
+    "look_at": "A system gone quiet",
+    "how": "Stop a test system from sending its records. An alert says it has gone silent.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "Recent alerts",
+    "how": "The alert owner looks at the last ten. Each has a person, a time and an outcome. Share only the counts, never whose account it was.",
+    "when": "Monthly"
+   }
+  ],
+  "proof_example": "The decoy credential raised an alert in two minutes, and the on-call developer acted in nine. Of the last ten alerts, eight were noise from one rule, which we have narrowed.",
+  "small_team": "Two people cannot watch every night. Let the sign-in system block risky sign-ins by itself, or pay a service to watch around the clock and call you."
+ },
+ "see_also": [
+  {
+   "framework": "OWASP SAMM v2",
+   "item": "Incident Management",
+   "url": "https://owaspsamm.org/model/",
+   "match": "covered"
+  }
+ ]
+}

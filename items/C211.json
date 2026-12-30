@@ -1,0 +1,426 @@
+{
+ "id": "C211",
+ "number": "1.16",
+ "previous_numbers": [],
+ "area": "Product",
+ "name": "Web presence and findability",
+ "what": "Each service has one stable home on the organization's main website, findable by search and navigation in users' own words, with an owner for the page and redirects when things move",
+ "needed_by": "Before first launch",
+ "owner_role": "Product lead",
+ "notes": "",
+ "risk": {
+  "level": "Medium",
+  "text": "People search in their own words, land on an outdated page or a third-party site, and never reach the service; links on flyers and partner sites break when pages move."
+ },
+ "card": {
+  "story": "As a customer, I want to find the service by searching in my own words and land on one clear starting page, so that I don't give up or end up on an old page.",
+  "description": "A start page on the main website that names the service in users' words, says who it is for and what you need, and links into the service. The page has a named owner, the service's address does not change once printed, and old addresses redirect.",
+  "common": [
+   "A start page on the main website, agreed with the web team",
+   "Search reports, for example Google Search Console or Bing Webmaster Tools",
+   "Checkers for broken links and search problems, for example Siteimprove or Screaming Frog",
+   "Short, stable web addresses on printed material, with redirects"
+  ],
+  "open_source": [
+   "Drupal (GPL v2 or later) content management",
+   "Lighthouse (Apache 2.0) search and accessibility audits",
+   "lychee (MIT or Apache 2.0) broken-link checker"
+  ],
+  "decision": "Choose whether a service starts from a page on the organization's main website or from a site of its own. The usual default for a customer-facing service is a start page on the main site, owned with the web team and named in the words people search for, linking to the service at a stable address. The tradeoff: the team gives up some control of the page, but users find one consistent organization, and the page outlives the team that built the service."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "1.16",
+  "name": "Web presence and findability",
+  "what": {
+   "answer": "Web presence and findability means each service has one clear home on the organization's website, named in the words people search for, that stays at the same address and leads straight into the service.",
+   "category": "It is a content and website practice. It sits between the [[cms|content management system]] that runs the main website and the service itself, and it depends on [[seo|search engine optimization]], navigation and [[redirect|redirects]].",
+   "analogy": "It is like a building's street address and the sign on the door: the office inside can be excellent, but people only arrive if the address is right, stays put and matches what they were told.",
+   "analogy_breaks": "A building rarely moves, while web pages are moved and renamed often, so the address needs active care to keep working."
+  },
+  "context": {
+   "center": "Service start page",
+   "boxes": [
+    {
+     "label": "Search engines",
+     "relation": "send most visitors",
+     "side": "left"
+    },
+    {
+     "label": "Main website",
+     "relation": "hosts and links it",
+     "side": "left"
+    },
+    {
+     "label": "Printed material",
+     "relation": "points to its address",
+     "side": "left"
+    },
+    {
+     "label": "The service",
+     "relation": "where the task happens",
+     "side": "right"
+    },
+    {
+     "label": "Web team",
+     "relation": "owns the page",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without a findable home, people search, land on the wrong page or an old one, and never reach the service, however good it is.",
+   "paragraphs": [
+    "Many people reach a service through a search engine, not the home page; GOV.UK says most of its users do. They type what they call the thing, not what the organization calls it inside. GOV.UK's publishing guidance says to use the same language as your audience, starting with the page title.",
+    "The other failure is moving pages. A service address printed on 20,000 flyers breaks the day someone reorganizes the website without a [[redirect|redirect]]. GOV.UK's design system requires every service to start on a content page on the main site, so it is connected to search and navigation rather than standing alone."
+   ],
+   "gains": [
+    "Customers find the service in their own words",
+    "One consistent website, not a scatter of small separate ones",
+    "Printed and partner links keep working",
+    "The page survives the team that built it"
+   ],
+   "costs": [
+    "Agreeing names and page content with the web team takes time",
+    "Someone must keep the page current and check links"
+   ],
+   "before": "An office manager searches \"book airport rides for employees\", finds a year-old blog post about a pilot and emails to ask whether the service still exists.",
+   "after": "The same search lands on a start page titled \"Book airport rides for your team\", which links straight into sign-up and booking."
+  },
+  "who": {
+   "answer": "The product lead decides the name and what the page must say, the web team owns and publishes the page, developers keep the service address stable, and customers search for it.",
+   "personas": [
+    {
+     "role": "Product lead",
+     "icon": "flag",
+     "interaction": "picks the name from search terms and writes what the start page must say",
+     "cares": "That people arrive in the right place.",
+     "frequency": "At launch and each big change"
+    },
+    {
+     "role": "Communications and web",
+     "icon": "globe",
+     "interaction": "owns the start page in the [[cms|content management system]] and its place in navigation",
+     "cares": "A tidy, consistent website.",
+     "frequency": "Monthly checks"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "keeps the service address stable and sets [[redirect|redirects]] when anything moves",
+     "cares": "Never breaking a link someone printed.",
+     "frequency": "When addresses change"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "person",
+     "interaction": "never sees the work, only whether search found the right page",
+     "cares": "Getting the task done without hunting.",
+     "frequency": "When they need it"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The team finds the words people search for, names the service with them, publishes a start page on the main site with the web team, keeps the service at a stable address, and checks search terms and links after launch.",
+   "zones": [
+    "Before launch",
+    "Website",
+    "After launch"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "search",
+     "title": "Find the words",
+     "detail": "Search terms and support notes"
+    },
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Name it",
+     "detail": "Verb first: Book airport rides",
+     "arrow": "top terms"
+    },
+    {
+     "zone": 1,
+     "icon": "globe",
+     "title": "Start page",
+     "detail": "Who, what you need, start",
+     "arrow": "draft",
+     "person": "Web team publishes"
+    },
+    {
+     "zone": 1,
+     "icon": "list",
+     "title": "Link it in",
+     "detail": "Navigation and related pages",
+     "arrow": "same day"
+    },
+    {
+     "zone": 1,
+     "icon": "key",
+     "title": "Fix the address",
+     "detail": "Short, never reused",
+     "arrow": "before print"
+    },
+    {
+     "zone": 2,
+     "icon": "chart",
+     "title": "Check searches",
+     "detail": "What people typed to arrive",
+     "arrow": "monthly"
+    },
+    {
+     "zone": 2,
+     "icon": "check",
+     "title": "Check links",
+     "detail": "Broken links and old pages",
+     "arrow": "monthly"
+    }
+   ],
+   "walk": [
+    "The team looks at what people type into search engines and the site search, and what customers say to support, to learn what people call the service.",
+    "The service gets a plain name built from those words, usually starting with a verb, such as \"Book airport rides for your team\".",
+    "With the web team, the product lead writes a start page that says who it is for, what you need and how long it takes, with one clear button into the service.",
+    "The web team adds the page to navigation and links it from related pages, so people browsing find it too.",
+    "Developers fix a short address for the service that goes on printed material. It is never reused for something else.",
+    "Each month, someone checks [[search-console|Search Console]] and the site search to see which terms bring people in, and adjusts the page's words. They also ask an AI assistant the same questions, to see whether it points to the right page.",
+    "A link checker finds broken links. When anything moves, a [[redirect|redirect]] sends old addresses to the new place, and outdated pages are removed or pointed at the start page."
+   ],
+   "edge_cases": [
+    "What if the service is retired? The start page explains what replaced it, and the old address redirects there, rather than showing an error.",
+    "What if a partner links to an internal page of the service? A redirect keeps it working, and the partner is asked to link the start page instead.",
+    "What if a business unit wants its own separate website? Usually no: a separate site splits search results and is often abandoned when the team moves on."
+   ]
+  },
+  "when": {
+   "answer": "It fits every customer-facing service and any internal tool that people need to find on their own.",
+   "fit": [
+    "New customer-facing services",
+    "Services renamed or moved to a new address",
+    "Services promoted on printed material or by partners",
+    "Old services with many outdated pages about them"
+   ],
+   "nofit": [
+    "Internal tools reached only from a staff portal, which need a portal link instead",
+    "One-off campaigns that end on a set date",
+    "Pages that only exist to hold legal notices, which live where the web team puts them"
+   ],
+   "alternative": "For internal tools, a link in the staff portal and the onboarding guide does the job. For a phone app, the app store page plays the same part and needs the same care with names and wording."
+  },
+  "example": {
+   "answer": "At Larkway, renaming the business rides page in customers' words and fixing its address doubled the number of people who found it through search.",
+   "story": [
+    "Larkway launches scheduled rides for business with a start page named \"Larkway Corporate Mobility Program\", the name used in internal planning. After a month, few companies arrive through search, and the support team hears \"I searched for it and found nothing.\"",
+    "The product lead checks [[search-console|Search Console]] and the site search. People type \"book airport rides for employees\", \"company ride account\" and \"business taxi account\". Nobody types \"corporate mobility\".",
+    "The web team retitles the start page \"Book airport rides for your team\", adds those words to the opening line, and links it from the main site's menu and the rider help pages. The old blog post about the pilot now points to the start page.",
+    "A redesign of the website two months later moves the business section. Because the service has a fixed short address and [[redirect|redirects]] for old pages, the 5,000 leaflets handed out at a business travel trade show and the links on client companies' travel pages still work.",
+    "Without this, the service would have looked unpopular, and the leaflets would have pointed to an error page."
+   ],
+   "timeline": [
+    {
+     "when": "Launch",
+     "what": "Start page titled with the internal name"
+    },
+    {
+     "when": "Month one",
+     "what": "Few arrive by search, users complain"
+    },
+    {
+     "when": "Month two",
+     "what": "Retitled in customers' words"
+    },
+    {
+     "when": "Month three",
+     "what": "Search arrivals double"
+    },
+    {
+     "when": "Month five",
+     "what": "Site redesigned, redirects keep links"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "cms",
+    "term": "Content management system",
+    "def": "The software staff use to write and publish pages on a website without writing code. Often shortened to CMS.",
+    "example": "for example, WordPress, Drupal or Contentful"
+   },
+   {
+    "slug": "redirect",
+    "term": "Redirect",
+    "def": "A rule on a website that automatically sends anyone visiting an old address to the new one."
+   },
+   {
+    "slug": "search-console",
+    "term": "Search Console",
+    "def": "Google's free tool that shows website owners which search terms brought people to their pages and which pages have problems."
+   },
+   {
+    "slug": "seo",
+    "term": "Search engine optimization",
+    "def": "Writing and structuring pages so search engines show them for the words people actually type. Often shortened to SEO."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Help users to start using a service (GOV.UK Design System)",
+    "url": "https://design-system.service.gov.uk/patterns/start-using-a-service"
+   },
+   {
+    "title": "Write clear titles (GOV.UK content and publishing guidance)",
+    "url": "https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/writing-guidelines/clear-titles/"
+   },
+   {
+    "title": "Advanced search engine optimization (Digital.gov)",
+    "url": "https://digital.gov/resources/advanced-seo"
+   }
+  ],
+  "source_note": "Drawn from the GOV.UK Design System, GOV.UK publishing guidance and Digital.gov, read 23 December 2026; reset in a neutral example setting on 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-23",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Content written: card, risk, explainer"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Core text made neutral"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Profiles removed from the resources; facts to recheck that applied to one team dropped"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Product lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "General practice",
+  "reach": "Any team",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "pl",
+  "works_with": [
+   "comms",
+   "dev"
+  ]
+ },
+ "fit": {
+  "applies_if": {
+   "any": [
+    "outside_users"
+   ]
+  },
+  "matters_more": [
+   "charges",
+   "many_products"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "The service exists but search engines and users cannot find it",
+   "Pages named in the team's words, not users'",
+   "Several old pages compete with the new one"
+  ],
+  "key_questions": [
+   "What would a user type to find this?",
+   "Does the old page point to the new service?"
+  ],
+  "signs": [
+   "The service appears in search results for users' own words",
+   "Old pages redirect to the new one"
+  ],
+  "measure": "Share of the ten most common search phrases for the task where the start page is among the top results",
+  "depends_on": []
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Tool",
+    "text": "One start page for each customer-facing service, on the main website or its own site. It says who it is for, what you need and how long it takes. A phone app can use its app store page."
+   },
+   {
+    "kind": "Written rule",
+    "text": "A plain name for the service, built from the words people type and say."
+   },
+   {
+    "kind": "People",
+    "text": "A named owner for the page, agreed with the web team."
+   },
+   {
+    "kind": "Setting",
+    "text": "One stable address that is never reused, links from the menu and related pages, and redirects from old addresses."
+   },
+   {
+    "kind": "Routine",
+    "text": "A monthly look at search terms, at what an AI assistant tells people, and at broken or outdated pages."
+   }
+  ],
+  "status": {
+   "have": "Every customer-facing service has one start page with a named owner, in users' own words. Its address stays the same, old addresses redirect to it, and someone checks search terms and links every month.",
+   "partial": "There is a start page, but it has no owner, uses the team's own words, competes with older pages, has old links that break, or is not checked. Or only some services have one.",
+   "missing": "No service has a start page, and people reach it only with a direct link or by asking."
+  },
+  "proof": [
+   {
+    "look_at": "Ten search phrases",
+    "how": "Type the ten most common phrases for the task into a search engine and the site search. Count how often the start page is among the top results.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Old addresses",
+    "how": "Open the addresses on printed material, partner sites and retired pages. Each one lands on the right page.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "A newcomer's search",
+    "how": "Ask someone outside the team to find the service and reach its first step, with no link and no hints. They stop before sending anything.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "The start page came up for eight of ten phrases. All six old addresses redirected. A new colleague found the service in under a minute."
+ },
+ "see_also": []
+}

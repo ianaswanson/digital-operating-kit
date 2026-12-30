@@ -1,0 +1,432 @@
+{
+ "id": "C069",
+ "number": "5.4",
+ "previous_numbers": [],
+ "area": "Cloud platform",
+ "name": "Network, firewall and abuse protection",
+ "what": "Who can reach the apps, plus rate limits, a web firewall and bot rules in front of public forms and APIs",
+ "needed_by": "Before first launch",
+ "owner_role": "Platform and operations lead",
+ "notes": "",
+ "risk": {
+  "level": "High",
+  "text": "Public forms and APIs are open to bots and attacks, leading to spam, outages or exposed internal systems."
+ },
+ "card": {
+  "story": "As a platform lead, I want a web firewall and rate limits in front of public forms and APIs so that bots and floods cannot take services down.",
+  "description": "This controls who can reach each app over the network and filters traffic before it arrives. A web application firewall (WAF) blocks common attacks, and rate limits and bot rules slow abusive clients.",
+  "common": [
+   "Web application firewall and bot rules at the edge",
+   "Content delivery network with rate limiting",
+   "Private networking or IP allowlists for databases",
+   "DDoS protection included with the hosting platform"
+  ],
+  "open_source": [
+   "OWASP Core Rule Set (Apache 2.0, a free set of attack-detection rules for web firewalls)",
+   "OWASP Coraza (Apache 2.0, self-hosted WAF engine)"
+  ],
+  "decision": "Choose where abuse is stopped: at a shared edge in front of every app, inside each app, or both. The usual default is a web application firewall, bot rules and rate limits at the edge, from the hosting platform or a content delivery network, with databases off the public internet or locked to known callers. Apps still limit sign-in attempts per account. The tradeoff: a shared edge protects every app at once, but it costs money, can block real users until tuned, and becomes a shared dependency."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "5.4",
+  "name": "Network, firewall and abuse protection",
+  "what": {
+   "answer": "This is the set of controls that decide who can reach each app over the network and that filter traffic before it arrives: a [[waf|web application firewall]] that blocks common attacks, [[rate-limiting|rate limits]] that slow floods, and [[bot-protection|bot rules]] in front of public forms and APIs.",
+   "category": "It is a layer of services in front of the app, such as a content delivery network (servers around the world that pass pages to nearby users) with a firewall (Cloudflare, Fastly or Akamai) or a cloud provider's edge service (AWS WAF with CloudFront, Google Cloud Armor or Azure Front Door). It sits between the internet and the hosting target (5.3). It works with network settings that keep databases and internal tools off the public internet.",
+   "analogy": "It is like the front desk of an office lobby: anyone may come in, but the desk turns away people carrying obvious weapons, slows down anyone trying to rush in fifty times a minute, and keeps the staff-only floors locked.",
+   "analogy_breaks": "A front desk can judge each visitor, but a firewall judges requests by patterns, so it can block a real customer who happens to look like an attack."
+  },
+  "context": {
+   "center": "Edge protection",
+   "boxes": [
+    {
+     "label": "Riders and customers",
+     "relation": "send real requests",
+     "side": "left"
+    },
+    {
+     "label": "Bots and attackers",
+     "relation": "send floods and probes",
+     "side": "left"
+    },
+    {
+     "label": "Cloud network",
+     "relation": "keeps parts private",
+     "side": "left"
+    },
+    {
+     "label": "Public app",
+     "relation": "receives clean traffic",
+     "side": "right"
+    },
+    {
+     "label": "Private database",
+     "relation": "stays off the internet",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, every public form and API is open to automated attacks, spam floods and accidental overload, and databases may be reachable from the internet directly.",
+   "paragraphs": [
+    "Anything on the public internet is probed within hours by automated tools. They try known attack strings in every form field, guess at admin pages and hammer sign-in endpoints. Public sign-up and promo forms attract spam and fake accounts, and a single misconfigured script at a partner company can send thousands of requests a minute by accident.",
+    "Edge protection handles most of this before the app sees it. The [[waf|web application firewall]] blocks requests that match known attack patterns, often using a shared rule set such as the OWASP Core Rule Set. [[rate-limiting|Rate limits]] cap how many requests one client can send in a minute. Bot rules challenge or block traffic from known bad sources. Network rules keep the database and internal tools reachable only from inside the company's cloud network, using [[private-endpoint|private endpoints]]."
+   ],
+   "gains": [
+    "Common attacks are blocked before they reach the team's code",
+    "A flood from one source slows down instead of taking the service offline",
+    "Databases and admin tools are not on the public internet at all",
+    "Attack traffic is logged in one place for security staff"
+   ],
+   "costs": [
+    "WAF rules sometimes block real users and need tuning in [[detection-mode|detection mode]] first",
+    "Advanced features, such as managed bot protection, often need a higher paid tier",
+    "Network rules must be designed up front, which adds lead time to a new service"
+   ],
+   "before": "A script creates 40,000 fake business sign-ups overnight to claim a promo credit, and the accounts table fills up.",
+   "after": "The rate limit blocks the script after 100 requests in a minute, and real sign-ups keep flowing."
+  },
+  "who": {
+   "answer": "The platform lead and security set up the controls, developers design apps to work behind them, and customers only notice if a rule blocks them.",
+   "personas": [
+    {
+     "role": "Platform and operations lead",
+     "icon": "shield",
+     "interaction": "configures the firewall, rate limits and network rules",
+     "cares": "That attacks are blocked without blocking real customers.",
+     "frequency": "Weekly review"
+    },
+    {
+     "role": "IT security",
+     "icon": "shield",
+     "interaction": "reviews firewall rules and blocked-traffic logs",
+     "cares": "That new services follow the company's network design.",
+     "frequency": "Per new service"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "keeps the app reachable only through the front door",
+     "cares": "That legitimate requests are not blocked.",
+     "frequency": "When a rule misfires"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "person",
+     "interaction": "never sees it but feels it when it fails",
+     "cares": "That the form works on the first try.",
+     "frequency": "Every visit"
+    }
+   ]
+  },
+  "how": {
+   "answer": "All public traffic enters through one front door, which applies attack rules, bot rules and rate limits before passing clean requests to the app, while the database is reachable only over a private network.",
+   "zones": [
+    "Internet",
+    "Front door",
+    "Private network"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "globe",
+     "title": "Request arrives",
+     "detail": "POST /business/signup"
+    },
+    {
+     "zone": 1,
+     "icon": "shield",
+     "title": "Attack rules",
+     "detail": "WAF managed rule set",
+     "arrow": "enters"
+    },
+    {
+     "zone": 1,
+     "icon": "robot",
+     "title": "Bot rules",
+     "detail": "Known bad bots blocked",
+     "arrow": "passes"
+    },
+    {
+     "zone": 1,
+     "icon": "clock",
+     "title": "Rate limit",
+     "detail": "100 per client per minute",
+     "arrow": "passes"
+    },
+    {
+     "zone": 2,
+     "icon": "server",
+     "title": "App receives it",
+     "detail": "Accepts edge traffic only",
+     "arrow": "forwards"
+    },
+    {
+     "zone": 2,
+     "icon": "lock",
+     "title": "Database privately",
+     "detail": "Private endpoint, no public IP",
+     "arrow": "queries"
+    },
+    {
+     "zone": 1,
+     "icon": "list",
+     "title": "Log what's blocked",
+     "detail": "Firewall logs to monitoring",
+     "arrow": "records",
+     "person": "Platform lead reviews"
+    }
+   ],
+   "walk": [
+    "A travel manager's browser sends the business sign-up form.",
+    "The request reaches the [[front-door|edge service]], where the [[waf|web application firewall]] checks it against a managed set of rules for common attacks.",
+    "[[bot-protection|Bot rules]] check whether the source is a known bad bot and block it if so.",
+    "A [[rate-limiting|rate limit]] counts requests per client. Above 100 in a minute, further requests from that client are blocked or challenged for a set time, such as the next hour.",
+    "Clean requests are forwarded to the app, which is set to accept traffic only from the edge service, so nobody can go around the protection.",
+    "The app talks to its database over a [[private-endpoint|private endpoint]], so the database has no public address at all.",
+    "Blocked requests are logged, and the platform lead reviews them for rules that block real users."
+   ],
+   "edge_cases": [
+    "What if a rule blocks real customers? The team first runs new rules in [[detection-mode|detection mode]], which logs without blocking, then adds narrow exceptions before switching to prevention.",
+    "What if one office has many staff behind a single address, or an attacker uses thousands of addresses? Offices can be allowed by name. For spread-out password guessing, sign-in pages also need [[rate-limiting|limits]] per account, because a limit per address will not stop it.",
+    "What if the attack is a large network flood rather than web requests? These floods, sent from many machines at once, are called DDoS (distributed denial of service) attacks. Cloud providers and edge networks include basic protection, and paid plans add more.",
+    "What about real people who cheat or abuse by hand? Edge rules will not catch them. That takes rules, a reviewer and a way to appeal (6.17)."
+   ]
+  },
+  "when": {
+   "answer": "It fits anything reachable from the public internet, and network rules fit everything, public or not.",
+   "fit": [
+    "Public forms, such as sign-ups, bookings and promo codes",
+    "Public APIs used by apps or partner companies",
+    "Sign-in pages, which attract password guessing",
+    "Any service with a database that should never be public"
+   ],
+   "nofit": [
+    "Internal tools reachable only on the company's private network, which need network rules but not public bot protection",
+    "Static files served from a content delivery network with no forms",
+    "Rented software, where the vendor runs its own protection"
+   ],
+   "alternative": "For internal-only tools, teams rely on the private network, private endpoints and staff sign-in rather than a public web application firewall."
+  },
+  "example": {
+   "answer": "A rate limit stopped a script from flooding Larkway's business sign-up form during a launch promotion.",
+   "story": [
+    "Larkway launches scheduled rides for business with a promotion: a new company that signs up gets a credit on its first month's invoice. The sign-up form is linked from ads and social media, and real sign-ups arrive a few per hour.",
+    "On the second night, a script starts creating fake companies from a rented server, about 600 a minute, to claim the credit. The [[rate-limiting|rate limit]] lets the first 100 through, then blocks the script for the rest of the night. Real sign-ups keep arriving normally.",
+    "The next morning the platform lead sees the spike in the [[waf|WAF]] logs, deletes the 100 fake companies that got in, confirms the traffic came from one hosting provider, and adds a rule that challenges traffic from that network with a [[captcha|CAPTCHA]] instead of blocking it outright.",
+    "Later that week the WAF blocks a few hundred requests probing for a common database attack. None reach the app, and the database was never reachable from the internet anyway.",
+    "Without these controls, the accounts table would have filled with thousands of fake companies, and Nadia, who runs Larkway for Business, would have spent days separating them from real customers before sending invoices."
+   ],
+   "timeline": [
+    {
+     "when": "Day 1",
+     "what": "Business promo launches"
+    },
+    {
+     "when": "Day 2 11pm",
+     "what": "Sign-up script hits rate limit"
+    },
+    {
+     "when": "Day 3 9am",
+     "what": "Fakes deleted, challenge rule added"
+    },
+    {
+     "when": "Day 5",
+     "what": "WAF blocks attack probes"
+    },
+    {
+     "when": "Day 30",
+     "what": "Promo ends with only real accounts"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "waf",
+    "term": "Web application firewall (WAF)",
+    "def": "A filter in front of a web app that inspects each request and blocks ones matching known attack patterns, such as attempts to inject database commands."
+   },
+   {
+    "slug": "rate-limiting",
+    "term": "Rate limit",
+    "def": "A cap on how many requests one client can send in a set time, such as 100 a minute."
+   },
+   {
+    "slug": "bot-protection",
+    "term": "Bot rules",
+    "def": "Rules that classify automated traffic as good, bad or unknown, and block or challenge the bad kind. Edge services often sell these as a managed rule set."
+   },
+   {
+    "slug": "front-door",
+    "term": "Edge service",
+    "def": "A global entry point for web traffic that speeds up delivery and, with its firewall, filters requests before they reach the app. Examples are Cloudflare, Amazon CloudFront with AWS WAF, Google Cloud load balancing with Cloud Armor, and Azure Front Door."
+   },
+   {
+    "slug": "private-endpoint",
+    "term": "Private endpoint",
+    "def": "A private network address for a cloud service, such as a database, so it can be reached only from inside a chosen network and not from the internet. AWS calls this PrivateLink."
+   },
+   {
+    "slug": "detection-mode",
+    "term": "Detection mode",
+    "def": "A WAF setting that logs what it would have blocked without actually blocking, used to test new rules safely."
+   },
+   {
+    "slug": "captcha",
+    "term": "CAPTCHA",
+    "def": "A small challenge, such as ticking a box or picking images, that most people can pass easily and most automated scripts cannot."
+   }
+  ],
+  "sources": [
+   {
+    "title": "OWASP CRS Project (Core Rule Set)",
+    "url": "https://coreruleset.org/"
+   },
+   {
+    "title": "What is rate limiting? (Cloudflare Learning Center)",
+    "url": "https://www.cloudflare.com/learning/bots/what-is-rate-limiting/"
+   }
+  ],
+  "source_note": "Drawn from the OWASP Core Rule Set project and Cloudflare's explainer on rate limiting, read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Pointed misuse by people to 6.17; shortened a step title"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Platform and operations lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "plat",
+  "works_with": [
+   "sec",
+   "dev"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Everything open to the internet by default",
+   "No rate limits, so one client can take the service down",
+   "Firewall rules nobody understands",
+   "The app still answers on its original address, so traffic can go around the firewall"
+  ],
+  "key_questions": [
+   "What is exposed to the internet, and why?",
+   "What happens if someone floods our login page?"
+  ],
+  "signs": [
+   "Only intended endpoints are public",
+   "Rate limits and abuse protection are on"
+  ],
+  "measure": "Publicly exposed resources not on the approved list",
+  "depends_on": [
+   "C068"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Record",
+    "text": "An approved list of everything the public internet can reach, with the reason for each."
+   },
+   {
+    "kind": "Setting",
+    "text": "A web application firewall, bot rules and rate limits protect every public form and API, at a shared edge, inside each app, or both."
+   },
+   {
+    "kind": "Setting",
+    "text": "Databases are off the public internet or locked to known callers. Where there is a shared edge, apps accept traffic only from it."
+   },
+   {
+    "kind": "Setting",
+    "text": "Sign-in pages limit tries per account, because a limit per address misses password guessing from many addresses."
+   },
+   {
+    "kind": "Routine",
+    "text": "New blocking rules start by logging only. A named person reviews blocked requests and fixes rules that stop real users."
+   }
+  ],
+  "status": {
+   "have": "Only things on the approved list are public. Every public form and API has a firewall, bot rules and rate limits, with no way around them. Sign-in tries are limited per account, databases are closed off, and someone reviews what gets blocked.",
+   "partial": "Some protection is on, but something public is unlisted or lacks one of the protections, traffic can go around the firewall, a database is reachable, sign-in tries are unlimited, or nobody looks at what is blocked.",
+   "missing": "Everything is open to the internet by default, with no limits and no list of what should be public."
+  },
+  "proof": [
+   {
+    "look_at": "The way around",
+    "how": "From outside the company network, try to connect to each database. If a shared edge sits in front of your apps, also try each app's original address. All of them refuse.",
+    "when": "At setup, then every 3 months"
+   },
+   {
+    "look_at": "A small flood",
+    "how": "In staging, use a script to send more requests than the limit allows, then try too many wrong passwords on a test account. Both are stopped. Never do this to the live service.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "What is public",
+    "how": "Search the cloud accounts for anything public and compare it with the approved list.",
+    "when": "Monthly"
+   }
+  ],
+  "proof_example": "Every original address and database refused us. In staging the flood and the password guesses were both cut off at the limit. One old test page was public but not listed, and it is now gone."
+ },
+ "see_also": [
+  {
+   "framework": "Microsoft Engineering Fundamentals Checklist",
+   "item": "Security",
+   "url": "https://microsoft.github.io/code-with-engineering-playbook/engineering-fundamentals-checklist/",
+   "match": "covered"
+  }
+ ]
+}

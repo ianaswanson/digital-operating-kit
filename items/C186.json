@@ -1,0 +1,396 @@
+{
+ "id": "C186",
+ "number": "13.10",
+ "previous_numbers": [],
+ "area": "Quality",
+ "name": "Load and capacity testing",
+ "what": "A simple load test for any service that expects spikes; fuller capacity planning later",
+ "needed_by": "Before first launch",
+ "owner_role": "Platform and operations lead",
+ "notes": "Review suggested combining with 6.15",
+ "risk": {
+  "level": "Medium",
+  "text": "A service buckles under launch-day or seasonal traffic, and customers cannot get through."
+ },
+ "card": {
+  "story": "As a developer, I want a simple load test for any service expecting spikes so that a launch day rush does not take it down.",
+  "description": "Load testing sends many simulated users at a service to see where it slows or fails. Start with a basic test before launch and grow into capacity planning later.",
+  "common": [
+   "Managed load testing from the hosting provider",
+   "A capacity plan for launch and seasonal peaks",
+   "Database connection and query limits checked"
+  ],
+  "open_source": [
+   "Grafana k6 (AGPL 3.0) for scripted load tests",
+   "Locust (MIT) for Python-based load tests",
+   "Apache JMeter (Apache 2.0)"
+  ],
+  "decision": "Choose how big a rush to test for, and when. The usual default is one simple load test per service that expects spikes, sized to a realistic peak such as a launch or deadline day, and run against staging before go-live. The tradeoff: testing at production size costs more but gives a truer limit. Fuller capacity planning usually waits until there is real traffic data."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "13.10",
+  "name": "Load and capacity testing",
+  "what": {
+   "answer": "Load testing means sending many simulated users at a service on purpose, before a busy day, to find out how much traffic it can take and what breaks first.",
+   "category": "It is a kind of performance test, run with a load tool against [[staging|staging]] or a copy of production. It feeds [[capacity-planning|capacity planning]], the longer-term work of knowing a service's limits and paying for the right amount of computing power.",
+   "analogy": "It is like a fire drill for a stadium: you fill the exits on purpose, on a quiet day, to learn where people get stuck before a real crowd does.",
+   "analogy_breaks": "A fire drill uses real people, while a load test uses scripts that behave more simply and predictably than real visitors do."
+  },
+  "context": {
+   "center": "Load test",
+   "boxes": [
+    {
+     "label": "Product lead",
+     "relation": "predicts the crowd",
+     "side": "left"
+    },
+    {
+     "label": "Load test script",
+     "relation": "simulates users",
+     "side": "left"
+    },
+    {
+     "label": "Load tool or service",
+     "relation": "sends the traffic",
+     "side": "left"
+    },
+    {
+     "label": "Staging service",
+     "relation": "takes the load",
+     "side": "right"
+    },
+    {
+     "label": "Monitoring",
+     "relation": "shows what strains",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, a service's limit is discovered by customers, at the busiest and most visible moment, such as the morning a big client opens bookings for its whole staff.",
+   "paragraphs": [
+    "Most days a service gets steady traffic. A few days a year it gets a rush: a holiday travel peak, a big event, a large customer sending everyone to the same page at once. A service that handles 20 users at once may fall over at 2,000. The failure is rarely the web page itself. It is usually a database connection limit, a slow query, or an outside service that rations requests.",
+    "A load test finds that limit in an afternoon, on a test copy, with nobody watching. The team can then fix the [[bottleneck|bottleneck]], add capacity for the day, or put visitors in a [[queue|queue]] instead of letting the site crash."
+   ],
+   "gains": [
+    "The team knows the number of users the service can handle",
+    "The first [[bottleneck|bottleneck]] is found and fixed before launch",
+    "Scaling settings are tested, not just configured",
+    "The business owner gets an honest answer on whether the big day is safe"
+   ],
+   "costs": [
+    "Each test run uses paid cloud resources, both for the load and the scaled service",
+    "Realistic scripts take a day or two to write",
+    "A test on a smaller [[staging|staging]] setup underestimates production limits"
+   ],
+   "before": "A large customer opens summit ride bookings at 9am and the booking page is down by 9:03.",
+   "after": "A test three weeks earlier found the database limit at 600 users, and it was raised."
+  },
+  "who": {
+   "answer": "The platform lead runs the tests, developers fix what they find, and the business owner gets the answer they need for the big day.",
+   "personas": [
+    {
+     "role": "Platform and operations lead",
+     "icon": "server",
+     "interaction": "writes and runs the tests, reads the results",
+     "cares": "Finding the first thing that breaks, and why.",
+     "frequency": "Before each big launch"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "fixes slow queries and bottlenecks found",
+     "cares": "A clear pointer to the slow part.",
+     "frequency": "After each test"
+    },
+    {
+     "role": "Product lead",
+     "icon": "list",
+     "interaction": "estimates expected peak traffic",
+     "cares": "Realistic numbers from past events.",
+     "frequency": "Before each big launch"
+    },
+    {
+     "role": "Finance and budget",
+     "icon": "money",
+     "interaction": "sees the cost of extra capacity",
+     "cares": "Paying for a big day without paying for it all year.",
+     "frequency": "A few times a year"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "decides launch timing on the result",
+     "cares": "That a big customer's first week does not become a lost account.",
+     "frequency": "Each major launch"
+    }
+   ]
+  },
+  "how": {
+   "answer": "A script describes what a typical visitor does, a load tool runs thousands of copies of it against [[staging|staging]] while monitoring watches, and the team raises the load until something fails.",
+   "zones": [
+    "Planning",
+    "Load tool",
+    "Staging and monitoring"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "chart",
+     "title": "Estimate the peak",
+     "detail": "1,500 people at once at 9am"
+    },
+    {
+     "zone": 0,
+     "icon": "flag",
+     "title": "Set pass criteria",
+     "detail": "95% of pages under 2 seconds",
+     "arrow": "target"
+    },
+    {
+     "zone": 1,
+     "icon": "code",
+     "title": "Script a visitor",
+     "detail": "load/book-ride.js: quote, book",
+     "arrow": "write"
+    },
+    {
+     "zone": 1,
+     "icon": "cloud",
+     "title": "Ramp up users",
+     "detail": "100, then 500, then 2,000",
+     "arrow": "run"
+    },
+    {
+     "zone": 2,
+     "icon": "server",
+     "title": "Service takes it",
+     "detail": "Staging at production size",
+     "arrow": "traffic"
+    },
+    {
+     "zone": 2,
+     "icon": "chart",
+     "title": "Watch the metrics",
+     "detail": "CPU, database, error rate",
+     "arrow": "observe"
+    },
+    {
+     "zone": 2,
+     "icon": "bug",
+     "title": "Find bottleneck",
+     "detail": "Database connections maxed",
+     "arrow": "fails at 600"
+    },
+    {
+     "zone": 0,
+     "icon": "check",
+     "title": "Fix and rerun",
+     "detail": "Pass at 2,500 users",
+     "arrow": "fix"
+    }
+   ],
+   "walk": [
+    "The product lead estimates how many people will use the service at the same moment, from past events, sales plans or web analytics. If 150 arrive a minute and each stays three minutes, that is 450 at once. A fixed opening time pushes it far higher; here, to 1,500.",
+    "The team agrees [[pass-criteria|pass criteria]], such as 95 percent of pages loading in under two seconds with less than 1 percent errors. These are often written as a [[percentile|percentile]], because averages hide the slow cases.",
+    "The platform lead writes a script of a typical visit: sign in, get a price quote, book a ride with a test card. [[k6|Grafana k6]] scripts are JavaScript; Apache JMeter and Locust are common alternatives.",
+    "The tool starts small and ramps up. It runs from a laptop or from a hosted load testing service, sold by some cloud providers and tool vendors, which can send traffic from several regions.",
+    "The traffic goes to [[staging|staging]] scaled to production size, not the live service with its real riders and drivers. The team first switches off real texts, emails and paid lookups, and checks the hosting provider's rules on load tests.",
+    "Monitoring shows what strains first: processor use, memory, database connections, response times and errors.",
+    "Somewhere the service gives way. Here, the database runs out of connections at 600 users. That is the [[bottleneck|bottleneck]].",
+    "The developer adds connection pooling, so requests share database connections, and the platform lead enlarges the database for the event. The rerun passes at 2,500 users, well above the estimate."
+   ],
+   "edge_cases": [
+    "What if the [[bottleneck|bottleneck]] is a vendor, such as the payment provider? Its test version often has lower limits, so teams test with a stand-in that answers at a realistic speed. If its live limit is too low, a [[queue|queue]] page holds visitors back.",
+    "Can load tests run in the pipeline? Yes. A small test can run on each release with [[pass-criteria|pass criteria]], so a slow change fails the build. The full test stays manual.",
+    "What about tests that pass but production still fails? Real users behave more randomly than scripts. Leave a margin, often two or three times the estimate."
+   ]
+  },
+  "when": {
+   "answer": "It fits any service that expects a spike, and any service about to launch to a large audience.",
+   "fit": [
+    "Holiday peaks, big events and launches with a rush",
+    "Services that go live with a public announcement",
+    "Any service after a big change to its database or hosting",
+    "Services that rely on automatic scaling, which should be proven"
+   ],
+   "nofit": [
+    "Internal tools with a few dozen users",
+    "Static pages copied to servers around the world, which absorb spikes",
+    "Early prototypes whose design will change"
+   ],
+   "alternative": "For low-traffic services, teams rely on monitoring and alerts to spot slowdowns as they appear."
+  },
+  "example": {
+   "answer": "A load test three weeks before a large customer opened ride bookings found a database limit at 600 users, and on the day 1,700 people booked in the first ten minutes without errors.",
+   "story": [
+    "The head of Larkway for Business signs a large company that will fly 2,000 staff to its annual summit. Ride bookings open to all of them at 9am on 1 November.",
+    "The product lead expects up to 1,500 people booking at the same moment just after 9am. Larkway's platform team writes a script of a typical booking and runs it against [[staging|staging]]. At 600 simulated users, errors jump: the database has run out of connections.",
+    "A developer adds connection pooling. The platform team schedules a larger database for the week bookings open. The rerun handles 2,500 users with pages under two seconds, and the business owner confirms the 9am start.",
+    "On the day, 1,700 people book in the first ten minutes without errors. Without the test, the limit would have been found at 9:01, in front of Larkway's biggest new customer."
+   ],
+   "timeline": [
+    {
+     "when": "8 Oct",
+     "what": "Peak estimate: 1,500 people at once"
+    },
+    {
+     "when": "10 Oct",
+     "what": "First test fails at 600 users"
+    },
+    {
+     "when": "14 Oct",
+     "what": "Pooling added, larger database booked"
+    },
+    {
+     "when": "16 Oct",
+     "what": "Rerun passes at 2,500 users"
+    },
+    {
+     "when": "1 Nov 9am",
+     "what": "Bookings open, no errors"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "staging",
+    "term": "Staging",
+    "def": "A copy of the live service, set up the same way, where changes and tests run before they reach customers."
+   },
+   {
+    "slug": "capacity-planning",
+    "term": "Capacity planning",
+    "def": "Working out how much computing power a service needs for its expected busiest moments, and arranging to have it."
+   },
+   {
+    "slug": "queue",
+    "term": "Queue",
+    "def": "Here, a waiting-room page that lets visitors in a few at a time when demand is too high, instead of letting the site fail."
+   },
+   {
+    "slug": "pass-criteria",
+    "term": "Pass criteria",
+    "def": "The thresholds a load test must meet to count as a pass, such as response time and error rate. In k6 they are called thresholds."
+   },
+   {
+    "slug": "percentile",
+    "term": "Percentile",
+    "def": "A way to describe the slowest share of requests. The 95th percentile is the time that 95 percent of requests beat.",
+    "example": "for example, a 95th percentile of 2 seconds means 1 in 20 pages took longer"
+   },
+   {
+    "slug": "k6",
+    "term": "Grafana k6",
+    "def": "A free, open source load testing tool from Grafana Labs whose test scripts are written in JavaScript. Version 2.0 was released in May 2026."
+   },
+   {
+    "slug": "bottleneck",
+    "term": "Bottleneck",
+    "def": "The single part of a system that runs out of room first and limits everything else."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Grafana k6 documentation",
+    "url": "https://grafana.com/docs/k6/latest/"
+   },
+   {
+    "title": "k6 2.0 release (Grafana Labs blog)",
+    "url": "https://grafana.com/blog/k6-2-0-release/"
+   }
+  ],
+  "source_note": "Drawn from the Grafana k6 documentation and the Grafana Labs blog on k6 2.0, read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "merged",
+  "date": "2026-12-24",
+  "reason": "Both rest on the same load test for the same launch; one item now covers finding the limit and setting how far the service scales",
+  "replaced_by": [
+   "C095"
+  ],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Now builds on C056 Environments and staging, which absorbed C182"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Merged into C095 (6.15): Both rest on the same load test for the same launch; one item now covers finding the limit and setting how far the service scales"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Platform and operations lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Software only",
+  "travels": "Stays in software"
+ },
+ "roles": {
+  "does": "plat",
+  "works_with": [
+   "dev",
+   "pl"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": [
+   "outside_users",
+   "charges"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "Load testing once, years ago",
+   "Testing at average load, not peaks",
+   "Testing a smaller environment than production"
+  ],
+  "key_questions": [
+   "What happens at three times our busiest hour?",
+   "When did we last test it?"
+  ],
+  "signs": [
+   "Load tests run before launch and big changes",
+   "Results show headroom above peak"
+  ],
+  "measure": "Headroom above peak load in the last test",
+  "depends_on": [
+   "C082",
+   "C056"
+  ]
+ },
+ "see_also": []
+}

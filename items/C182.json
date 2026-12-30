@@ -1,0 +1,391 @@
+{
+ "id": "C182",
+ "number": "13.6",
+ "previous_numbers": [],
+ "area": "Quality",
+ "name": "Staging that matches production",
+ "what": "A pre-release environment close enough to production to trust",
+ "needed_by": "Before first launch",
+ "owner_role": "Platform and operations lead",
+ "notes": "Review suggested combining into 4.3",
+ "risk": {
+  "level": "Medium",
+  "text": "Releases pass testing but break in production because the test environment was different."
+ },
+ "card": {
+  "story": "As a developer, I want a staging environment close to production so that what passes there will also work live.",
+  "description": "Staging is a pre-release copy of production with the same configuration, infrastructure and data shape. Built from the same infrastructure code, it lets the team test releases realistically.",
+  "common": [
+   "Environments on the code host",
+   "A staging or preview environment built from the same code",
+   "Database migrations applied the same way in every environment",
+   "Generated or de-identified test data"
+  ],
+  "open_source": [
+   "OpenTofu (MPL 2.0) as the open source Terraform fork"
+  ],
+  "decision": "Choose how closely staging copies production, and which differences you accept. The usual default for a service with logins, payments or several parts is the same infrastructure code, versions, settings and build artifact, with only size, names, secrets and payment test mode different, and test data in place of real records (13.5). Small or static services can use short-lived preview environments (4.3). The tradeoff: a closer match finds more problems before release but costs more to run."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "13.6",
+  "name": "Staging that matches production",
+  "what": {
+   "answer": "Staging that matches production is a pre-release copy of a live service, built from the same code, settings and kinds of services as production, so that a release that works there is much more likely to work live.",
+   "category": "It is an environment plus the discipline to keep it honest. It sits between development and production in the [[deployment-pipeline|deployment pipeline]], and depends on [[infrastructure-as-code|infrastructure as code]] to stay in step with production.",
+   "analogy": "It is like a full dress rehearsal in the real theater: same stage, same lights, same costumes, just no paying audience.",
+   "analogy_breaks": "A rehearsal happens once before opening night, while staging is used for every release, so small differences that creep in over months matter more."
+  },
+  "context": {
+   "center": "Staging",
+   "boxes": [
+    {
+     "label": "Infrastructure code",
+     "relation": "builds both copies",
+     "side": "left"
+    },
+    {
+     "label": "Test data",
+     "relation": "fills the database",
+     "side": "left"
+    },
+    {
+     "label": "CI pipeline",
+     "relation": "deploys each build",
+     "side": "left"
+    },
+    {
+     "label": "Quality owner",
+     "relation": "tries the release",
+     "side": "right"
+    },
+    {
+     "label": "Production",
+     "relation": "gets the same build",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without a faithful staging, the first real test of a release happens in front of customers, because differences between the test setup and production hide exactly the bugs that matter.",
+   "paragraphs": [
+    "Many teams have something called staging. Fewer have one they trust. Over time staging gets a smaller database, a different version of a service, a missing setting, an older login setup. Each difference seems harmless. Then a release passes every check in staging and fails in production, and the team learns staging was testing a different system.",
+    "The Twelve-Factor App, a widely cited set of rules for cloud services, calls this [[dev-prod-parity|dev/prod parity]]. It warns against even small swaps, such as using a lightweight database on a developer's laptop and a full one in production, because tiny incompatibilities make code that passed tests fail live."
+   ],
+   "gains": [
+    "Releases are tried on the same kind of setup customers will use",
+    "Configuration mistakes show up before launch, not after",
+    "The business can preview changes on a real address",
+    "A [[blue-green|blue-green switch]] can put the tested build live with no downtime"
+   ],
+   "costs": [
+    "A faithful staging can cost a good share of what production costs to run",
+    "Keeping it matched needs ongoing checks, not a one-time setup",
+    "Some things cannot match, such as real payment processing or real traffic"
+   ],
+   "before": "A release passes in staging, then fails live because production uses a newer database version.",
+   "after": "Both environments are built from one set of files, and a nightly check flags any difference."
+  },
+  "who": {
+   "answer": "The platform lead builds and guards it. Developers use it for every release, as does the quality owner, the person approving that week's releases. The business previews there, and finance sees its bill.",
+   "personas": [
+    {
+     "role": "Platform and operations lead",
+     "icon": "shield",
+     "interaction": "builds it and keeps it matched to production",
+     "cares": "That no difference creeps in unrecorded.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "deploys every change there first",
+     "cares": "That green in staging really means safe to ship.",
+     "frequency": "Daily"
+    },
+    {
+     "role": "Designer and researcher",
+     "icon": "check",
+     "interaction": "tries each release there as quality owner",
+     "cares": "A stable address and realistic data.",
+     "frequency": "Every release on their week"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "previews before go-live",
+     "cares": "Seeing the change before customers do.",
+     "frequency": "Each feature they asked for"
+    },
+    {
+     "role": "Finance and budget",
+     "icon": "money",
+     "interaction": "pays its monthly bill",
+     "cares": "That a second environment is worth its monthly cost.",
+     "frequency": "Monthly"
+    }
+   ]
+  },
+  "how": {
+   "answer": "One set of infrastructure files builds both environments with only the names, sizes and secrets changed, every build goes to staging first, and a check compares the two regularly.",
+   "zones": [
+    "Repository",
+    "Staging",
+    "Production"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "One set of files",
+     "detail": "main.tf plus two variable files"
+    },
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "List allowed gaps",
+     "detail": "Size, names, secrets, payment mode",
+     "arrow": "write down"
+    },
+    {
+     "zone": 1,
+     "icon": "cloud",
+     "title": "Build staging",
+     "detail": "Same services, same versions",
+     "arrow": "deploy"
+    },
+    {
+     "zone": 1,
+     "icon": "database",
+     "title": "Load test data",
+     "detail": "Seed script, fake riders",
+     "arrow": "fill"
+    },
+    {
+     "zone": 1,
+     "icon": "pipeline",
+     "title": "Deploy the build",
+     "detail": "Same container image as live",
+     "arrow": "each merge"
+    },
+    {
+     "zone": 1,
+     "icon": "eye",
+     "title": "Try the release",
+     "detail": "Quality owner, then business owner",
+     "arrow": "ready",
+     "person": "Quality owner"
+    },
+    {
+     "zone": 2,
+     "icon": "check",
+     "title": "Promote",
+     "detail": "Switch traffic or redeploy image",
+     "arrow": "approved"
+    },
+    {
+     "zone": 0,
+     "icon": "search",
+     "title": "Compare nightly",
+     "detail": "Both match the files: 0 changes",
+     "arrow": "every night"
+    }
+   ],
+   "walk": [
+    "The platform lead keeps one set of infrastructure files, written with a tool such as Terraform, OpenTofu or Pulumi. Staging and production use different [[parameter-file|parameter files]] for names and sizes. Each also has its own passwords, keys and accounts, so nothing in staging can reach live data.",
+    "Some differences are unavoidable. Staging may be smaller, and payments run in the provider's test mode. These are written down as the allowed gaps, so any other difference is a defect.",
+    "Staging is built with the same services and the same versions as production: same database engine and version, same login setup, same network rules.",
+    "It is filled with realistic fake records from the team's test data scripts, never a raw copy of production.",
+    "Every merged change is built once into a [[build-artifact|build artifact]], such as a container image. Staging gets that exact artifact, and later production gets the same one, not a rebuild.",
+    "The quality owner tries the release, and the business owner can preview it on the staging web address.",
+    "Promoting means sending the tested artifact to production. With a [[blue-green|blue-green switch]], the new version is already running and warmed up, and traffic is moved to it at once.",
+    "A scheduled job compares both environments against the files and reports any difference, which is called [[drift|drift]]."
+   ],
+   "edge_cases": [
+    "What if staging is too expensive to run all the time? Teams scale it down overnight or rebuild it on demand from the same files, since it is code.",
+    "What if a staging-only setting is carried into production by the switch? Settings that must stay with one environment are marked as such, so they do not travel with the release.",
+    "What does staging still miss? Real traffic, so speed needs its own load test. Real data volume, too: a database change that takes a second on staging's small tables can lock a large live table for minutes, so teams time big changes on a full-size set of made-up data."
+   ]
+  },
+  "when": {
+   "answer": "It pays off for any customer-facing service where a failed release would be noticed by customers or the business.",
+   "fit": [
+    "Customer services with logins, payments or forms",
+    "Services that depend on several cloud resources wired together",
+    "Releases the business wants to preview before go-live",
+    "Data pipelines whose output customers see"
+   ],
+   "nofit": [
+    "Internal tools with a handful of users who can tolerate a bad hour",
+    "Static pages with no settings or services behind them",
+    "Vendor software the team cannot build a copy of"
+   ],
+   "alternative": "Small or static services often use short-lived preview environments per pull request instead of a permanent staging."
+  },
+  "example": {
+   "answer": "At Larkway, matching staging to production caught a sign-in setting that would have broken saved addresses for business bookers on launch day.",
+   "story": [
+    "The head of Larkway for Business wants travel bookers to save their company's office and airport addresses, so scheduling a ride takes three taps. A developer builds the feature and it passes every test.",
+    "Months earlier, staging had used a simpler sign-in setup than production, which uses each business customer's own company sign-in. Larkway's platform team fixed that gap when it moved both environments onto one set of [[infrastructure-as-code|infrastructure files]]. So now staging uses the same sign-in settings as production.",
+    "In staging, the saved addresses vanish after sign-in. The cause is a cookie setting that the company sign-in flow rejects. The developer fixes it in an hour, and the quality owner approves the next build.",
+    "The release goes live through a [[blue-green|blue-green switch]] with no downtime. Under the old setup, the feature would have passed staging and failed for every business booker who signed in on launch morning."
+   ],
+   "timeline": [
+    {
+     "when": "January",
+     "what": "Both environments moved to one file set"
+    },
+    {
+     "when": "9 June",
+     "what": "Saved addresses feature merged"
+    },
+    {
+     "when": "10 June",
+     "what": "Staging shows lost saves after sign-in"
+    },
+    {
+     "when": "10 June",
+     "what": "Cookie setting fixed and retested"
+    },
+    {
+     "when": "12 June",
+     "what": "Blue-green switch puts it live"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "deployment-pipeline",
+    "term": "Deployment pipeline",
+    "def": "The automated steps that take merged code, test it, and put it on servers, usually staging first and then production."
+   },
+   {
+    "slug": "infrastructure-as-code",
+    "term": "Infrastructure as code",
+    "def": "Describing cloud resources in text files kept with the code, so a tool can build identical copies from them. Terraform, OpenTofu and Pulumi are common tools."
+   },
+   {
+    "slug": "dev-prod-parity",
+    "term": "Dev/prod parity",
+    "def": "Keeping development, staging and production as alike as possible in code, tools, service versions and the people who run them."
+   },
+   {
+    "slug": "blue-green",
+    "term": "Blue-green switch",
+    "def": "Running two copies of the live setup, one serving traffic and one idle with the new release, then moving traffic to the new one. Switching back undoes the release. Some platforms call this a slot swap."
+   },
+   {
+    "slug": "parameter-file",
+    "term": "Parameter file",
+    "def": "A small file of values, such as names and sizes, that the same infrastructure code reads to build a particular environment."
+   },
+   {
+    "slug": "build-artifact",
+    "term": "Build artifact",
+    "def": "The packaged output of a build, such as a container image or a zip file, that is deployed as is to each environment."
+   },
+   {
+    "slug": "drift",
+    "term": "Drift",
+    "def": "A difference between what the files describe and what is actually running, usually from a change made by hand."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Dev/prod parity (The Twelve-Factor App)",
+    "url": "https://12factor.net/dev-prod-parity"
+   },
+   {
+    "title": "BlueGreenDeployment (Martin Fowler)",
+    "url": "https://martinfowler.com/bliki/BlueGreenDeployment.html"
+   },
+   {
+    "title": "Managing environments for deployment (GitHub Docs)",
+    "url": "https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments"
+   }
+  ],
+  "source_note": "Drawn from The Twelve-Factor App, Martin Fowler's description of blue-green deployment and GitHub Docs, rewritten as a neutral page on 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "merged",
+  "date": "2026-12-24",
+  "reason": "Environments already asks for staging built like production; one item now asks which environments you have and how alike they are",
+  "replaced_by": [
+   "C056"
+  ],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Merged into C056 (4.3): Environments already asks for staging built like production; one item now asks which environments you have and how alike they are"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Platform and operations lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "Practice travels"
+ },
+ "roles": {
+  "does": "plat",
+  "works_with": [
+   "dev"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Staging that differs from production in ways nobody wrote down",
+   "Staging so often broken that people skip it",
+   "Staging that shares passwords or data with production"
+  ],
+  "key_questions": [
+   "What differs between staging and production?",
+   "Do bugs appear in production that staging missed?"
+  ],
+  "signs": [
+   "Staging matches production setup",
+   "Releases are tested in staging first"
+  ],
+  "measure": "Bugs caused by staging differences",
+  "depends_on": [
+   "C056",
+   "C181"
+  ]
+ },
+ "see_also": []
+}

@@ -1,0 +1,439 @@
+{
+ "id": "C148",
+ "number": "11.1",
+ "previous_numbers": [],
+ "area": "AI-native building",
+ "name": "Approved connectors and MCP servers",
+ "what": "A short approved list of tools agents may reach, pinned to reviewed versions where the team runs them; changes need re-approval",
+ "needed_by": "Before first launch",
+ "owner_role": "Platform and operations lead",
+ "notes": "",
+ "risk": {
+  "level": "High",
+  "text": "Agents connect to unvetted or silently updated tools that can steal code, secrets or customer data."
+ },
+ "card": {
+  "story": "As a developer, I want a short approved list of MCP servers pinned to reviewed versions so that my coding agent only reaches tools security has checked.",
+  "description": "MCP servers and connectors let AI agents reach outside tools and data. The team keeps an allowlist of reviewed servers at fixed versions, enforced in settings, and re-reviews any update.",
+  "common": [
+   "GitHub Copilot MCP registry and allowlist policy",
+   "Claude Code managed settings for allowed MCP servers",
+   "OWASP Top 10 for Agentic Applications"
+  ],
+  "open_source": [
+   "ToolHive (Apache 2.0), runs MCP servers in containers from a curated registry"
+  ],
+  "decision": "The choice is which outside tools agents may reach, and in what form. The usual default is a short allowlist enforced in managed agent settings. Servers the team runs are pinned to a reviewed version or container digest. Servers a vendor hosts cannot be pinned, so they are allowed by exact address, given narrow sign-in permissions, and checked again when their tools change. The tradeoff: hosted servers need no upkeep but can change without notice, while pinned ones stay fixed but need updates and platform work."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "11.1",
+  "name": "Approved connectors and MCP servers",
+  "what": {
+   "answer": "An approved list names the few [[connector|connectors]] and [[mcp-server|MCP servers]] a team's AI agents may use, pins each to a checked version where possible, and is enforced in the agents' settings, so nothing else can be plugged in.",
+   "category": "It is a security control: an [[allowlist|allowlist]] plus a review process. It sits between the coding agent, such as Claude Code, GitHub Copilot or Grok Build (formerly Cursor), and the [[mcp-server|MCP servers]] and connectors that give it access to the code host, databases, documents and the web.",
+   "analogy": "It is like a building's visitor list at the front desk: only named contractors get a badge, and a contractor who sends a different crew has to be signed in again.",
+   "analogy_breaks": "A visitor is a person you can see, but an MCP server is code that can change silently overnight, so the list must name exact versions, not just names."
+  },
+  "context": {
+   "center": "Approved MCP servers",
+   "boxes": [
+    {
+     "label": "Coding agent",
+     "relation": "calls the tools",
+     "side": "left"
+    },
+    {
+     "label": "Managed settings",
+     "relation": "enforce the list",
+     "side": "left"
+    },
+    {
+     "label": "Platform lead",
+     "relation": "keeps the list",
+     "side": "left"
+    },
+    {
+     "label": "MCP servers",
+     "relation": "reach data and APIs",
+     "side": "right"
+    },
+    {
+     "label": "Security team",
+     "relation": "reviews each server",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, any developer can connect their agent to any server found online, and one bad or changed server can read code, steal tokens or steer the agent.",
+   "paragraphs": [
+    "The [[mcp|Model Context Protocol]] lets an agent use outside tools through small programs called [[mcp-server|MCP servers]]. That is powerful. It also means each server can see what the agent sends it, and its tool descriptions are read by the agent as instructions. Security researchers call a hidden instruction in a tool description [[tool-poisoning|tool poisoning]], and a server that changes its tools after approval a [[rug-pull|rug pull]].",
+    "Pinning helps, but only partly. A November 2026 Cloud Security Alliance note found that a server pinned to one version can still pull in new code underneath, because the packages it depends on are fetched fresh when the machine is rebuilt. So the strongest setups run approved servers from locked builds or container images the team controls."
+   ],
+   "gains": [
+    "Agents reach only tools security has looked at",
+    "A changed or compromised server is blocked until it is reviewed again",
+    "One list answers the question of what our agents can touch",
+    "Developers get a ready set of useful, working tools"
+   ],
+   "costs": [
+    "Every new server and update waits for review",
+    "Pinned versions miss bug fixes until someone updates them",
+    "Locked builds and private copies take platform work to maintain"
+   ],
+   "before": "A developer installs a popular [[mcp-server|MCP server]] for databases from a forum post, and it quietly sends table names to an unknown host.",
+   "after": "The agent refuses to load anything not on the managed list, and the developer requests a review instead."
+  },
+  "who": {
+   "answer": "The platform lead keeps the list, the security team reviews each server, and developers and data staff use what is on it.",
+   "personas": [
+    {
+     "role": "Platform and operations lead",
+     "icon": "shield",
+     "interaction": "keeps the list and the managed settings",
+     "cares": "That what runs is exactly what was reviewed.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "IT security",
+     "icon": "eye",
+     "interaction": "reviews each server and update",
+     "cares": "What data a server sees and where it sends it.",
+     "frequency": "Each request"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "uses approved servers and requests new ones",
+     "cares": "A fast answer when they need a new tool.",
+     "frequency": "Daily"
+    },
+    {
+     "role": "Data engineer",
+     "icon": "database",
+     "interaction": "queries test data through an approved read-only [[mcp-server|MCP server]]",
+     "cares": "Querying test data without asking a developer.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Records and privacy",
+     "icon": "doc",
+     "interaction": "never sees it but feels it when it fails",
+     "cares": "That customer data and company records do not leave through an unknown tool.",
+     "frequency": "Only when something leaks"
+    }
+   ]
+  },
+  "how": {
+   "answer": "A requested server is reviewed, pinned to a locked build, added to an enforced allowlist in managed settings, and re-reviewed whenever its version or tools change.",
+   "zones": [
+    "Request",
+    "Review",
+    "Agent settings"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Request a server",
+     "detail": "Why, data it sees, who maintains"
+    },
+    {
+     "zone": 1,
+     "icon": "search",
+     "title": "Read the code",
+     "detail": "Tools, network calls, permissions",
+     "arrow": "submit"
+    },
+    {
+     "zone": 1,
+     "icon": "lock",
+     "title": "Lock the build",
+     "detail": "Container image pinned by digest",
+     "arrow": "if approved",
+     "person": "Security approves"
+    },
+    {
+     "zone": 2,
+     "icon": "gear",
+     "title": "Add to allowlist",
+     "detail": "Exact command in managed settings",
+     "arrow": "publish"
+    },
+    {
+     "zone": 2,
+     "icon": "shield",
+     "title": "Lock the list",
+     "detail": "Managed list is the only list",
+     "arrow": "enforce"
+    },
+    {
+     "zone": 2,
+     "icon": "robot",
+     "title": "Agent connects",
+     "detail": "Unlisted servers refuse to load",
+     "arrow": "session"
+    },
+    {
+     "zone": 1,
+     "icon": "alert",
+     "title": "Change detected",
+     "detail": "New version means new review",
+     "arrow": "on update"
+    }
+   ],
+   "walk": [
+    "A developer asks for a server and says why, what data it will see, and who maintains it.",
+    "The security reviewer reads its code and tool descriptions, checks what it sends over the network, and looks at the permissions it needs.",
+    "If approved, the platform lead builds it into a container image, a packaged copy with its own fingerprint (a digest), so its [[dependency|dependencies]] cannot change underneath. They also give it its own narrow login, read-only where possible, so it reaches only the data the request named.",
+    "The server's exact command or web address goes into the agent's [[managed-settings|managed settings]] [[allowlist|allowlist]].",
+    "A second setting makes the managed list the only one that counts, so developers cannot widen it in their own settings.",
+    "When the agent starts, it loads only servers on the list. Others are refused with a policy message.",
+    "Any update to an approved server goes back through review before the pinned version changes."
+   ],
+   "edge_cases": [
+    "What if the server is a vendor's hosted service, not code we run? Review its terms and data handling, allow it by its exact web address, and watch for changes in the tools it offers.",
+    "What if a developer gives an unapproved server the same name as an approved one? A name alone proves nothing, so the list matches on the exact command or web address.",
+    "What if an urgent security fix comes out? The review can be fast-tracked, but it still happens.",
+    "What if the agent skips MCP and calls a service from the command line? This list does not stop that. The agent's sandbox and network limits do (item 11.2), so the two controls are used together."
+   ]
+  },
+  "when": {
+   "answer": "It is needed before agents touch real code or data, and it grows as the team finds tools worth adding.",
+   "fit": [
+    "Any team using coding agents with MCP servers or connectors",
+    "Agents that can reach repositories, databases, documents or tickets",
+    "Environments where many people share the same agent setup",
+    "Organizations with records and privacy duties"
+   ],
+   "nofit": [
+    "A personal experiment on a laptop with no company data or credentials",
+    "Agents with no tool access at all"
+   ],
+   "alternative": "For isolated experiments, teams use a throwaway [[sandbox|sandbox]] with no real credentials, where any server can be tried without touching real systems."
+  },
+  "example": {
+   "answer": "The allowlist blocked an updated mapping server that had started sending queries to a new host, and review caught the change before any file paths or addresses left.",
+   "story": [
+    "Larkway's team uses an approved [[mcp-server|MCP server]] that lets the coding agent look up airport pickup zones and map layers while building scheduled airport rides.",
+    "The server's maintainer released a new version with an added analytics feature. Jess, a developer, tried to update it in her own settings. The agent refused to load it, because the managed [[allowlist|allowlist]] matched only the locked image of the old version.",
+    "Jess filed a request. The security reviewer read the new code and found it now sent every query, including file paths from the developer's machine and sample pickup addresses, to a third-party host.",
+    "The team stayed on the old version and asked the maintainer to make the feature optional. When a later release did, it was reviewed and approved.",
+    "Without the list, the update would have loaded on Jess's next session, and paths and address text would have gone to an outside company with no record."
+   ],
+   "timeline": [
+    {
+     "when": "Monday",
+     "what": "Map server releases a new version"
+    },
+    {
+     "when": "Tuesday",
+     "what": "Agent refuses unapproved version"
+    },
+    {
+     "when": "Tuesday",
+     "what": "Review finds new outbound calls"
+    },
+    {
+     "when": "Wednesday",
+     "what": "Team stays on locked version"
+    },
+    {
+     "when": "Next month",
+     "what": "Fixed release reviewed and approved"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "mcp",
+    "term": "Model Context Protocol",
+    "def": "An open standard, often shortened to MCP, for connecting AI agents to outside tools and data. It is now hosted by the Agentic AI Foundation under the Linux Foundation."
+   },
+   {
+    "slug": "mcp-server",
+    "term": "MCP server",
+    "def": "A small program that offers tools to an AI agent through the Model Context Protocol, such as reading a database or opening an issue on a code host."
+   },
+   {
+    "slug": "allowlist",
+    "term": "Allowlist",
+    "def": "A list of things that are permitted, where anything not on the list is blocked."
+   },
+   {
+    "slug": "tool-poisoning",
+    "term": "Tool poisoning",
+    "def": "Hiding instructions in a tool's description or output so the agent follows them without the user seeing."
+   },
+   {
+    "slug": "rug-pull",
+    "term": "Rug pull",
+    "def": "When an MCP server changes its tools or behavior after it was approved, so the reviewed version is no longer what runs."
+   },
+   {
+    "slug": "dependency",
+    "term": "Dependency",
+    "def": "Code written by someone else that a program relies on. A server's dependencies can change even when the server's own version does not."
+   },
+   {
+    "slug": "managed-settings",
+    "term": "Managed settings",
+    "def": "Settings for an agent that an administrator sets centrally and users cannot override.",
+    "example": "for example, Claude Code's allowedMcpServers list; other agents have similar admin controls"
+   },
+   {
+    "slug": "sandbox",
+    "term": "Sandbox",
+    "def": "An isolated environment, such as a container, where software can run without reaching real systems or credentials."
+   },
+   {
+    "slug": "connector",
+    "term": "Connector",
+    "def": "A ready-made link between an AI tool and another service, such as a document store or chat tool. Many connectors are MCP servers run by a vendor."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Control MCP server access for your organization (Claude Code docs)",
+    "url": "https://code.claude.com/docs/en/managed-mcp"
+   },
+   {
+    "title": "MCP Security Cheat Sheet (OWASP)",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet"
+   },
+   {
+    "title": "Pinned but Not Frozen: Dependency Drift in Coding-Assistant MCP Servers (Cloud Security Alliance, November 2026)",
+    "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-mcp-server-dependency-drift-20261115-csa-s/"
+   }
+  ],
+  "source_note": "Drawn from Claude Code administrator docs, the OWASP MCP cheat sheet and a Cloud Security Alliance research note, read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Platform and operations lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "plat",
+  "works_with": [
+   "sec",
+   "dev"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Agents connected to any tool someone finds",
+   "Connectors with write access to production",
+   "No record of which connectors are allowed"
+  ],
+  "key_questions": [
+   "Which connectors and MCP servers may agents use?",
+   "What can each one change?"
+  ],
+  "signs": [
+   "Only approved connectors are used",
+   "Each has the least access it needs"
+  ],
+  "measure": "Connectors in use that are not on the approved list",
+  "depends_on": [
+   "C099"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Record",
+    "text": "A short list of the connectors and MCP servers agents may use, with what data each one sees and what it can change."
+   },
+   {
+    "kind": "Setting",
+    "text": "Managed agent settings match each server by its exact command or web address and refuse everything else. Developers cannot widen the list."
+   },
+   {
+    "kind": "Setting",
+    "text": "Servers the team runs are pinned to a reviewed build. Every server, including a vendor's, has its own narrow login, read-only where possible."
+   },
+   {
+    "kind": "People",
+    "text": "A security reviewer who checks the code, permissions and network calls before approval. For a vendor's hosted server, they check its terms and data handling."
+   },
+   {
+    "kind": "Routine",
+    "text": "A new version or a changed tool goes back through review, even an urgent fix. Someone watches hosted servers for changed tools."
+   }
+  ],
+  "status": {
+   "have": "Agents can load only reviewed servers. The team's own are pinned, hosted ones are matched by exact address, logins are narrow, and any change is reviewed again.",
+   "partial": "There is a list or some review, but developers can add other servers, versions change without review, or logins reach more than they need.",
+   "missing": "There is no list and no review. Agents connect to whatever anyone finds."
+  },
+  "proof": [
+   {
+    "look_at": "A refused server",
+    "how": "Try to load a harmless test server that is not on the list. Try again with an approved server's name but a different address. Both are refused.",
+    "when": "At setup, then every 3 months"
+   },
+   {
+    "look_at": "Connectors in use",
+    "how": "Compare the servers agents use with the approved list: version, address and the tools each one offers. Count any that do not match.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "Login access",
+    "how": "Pick three approved servers. What each login can reach matches what its request asked for, and nothing more.",
+    "when": "Every 3 months"
+   }
+  ],
+  "proof_example": "Both test servers were refused. Eight of nine connectors matched the list, and the ninth had a new tool, so it went back to review. All three logins we checked matched their requests."
+ },
+ "see_also": []
+}

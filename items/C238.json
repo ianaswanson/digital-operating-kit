@@ -1,0 +1,433 @@
+{
+ "id": "C238",
+ "number": "8.15",
+ "previous_numbers": [],
+ "area": "Data",
+ "name": "Sector data rules",
+ "what": "Which extra rules apply to health, payment card, student and children's data, how to hold less of it, and who confirms the answer",
+ "needed_by": "Before first launch",
+ "owner_role": "Product lead",
+ "notes": "Classification (8.1) sets your own levels. These rules come from outside, whatever level you choose. Keeping card details off your servers is set up in billing (1.18)",
+ "risk": {
+  "level": "High",
+  "text": "The group handles health, card, student or children's data without knowing the rules that come with it, and finds out from a regulator, a bank or a customer's lawyer."
+ },
+ "card": {
+  "story": "As a product lead, I want to know which special data rules apply to us before we build so that we can design our way out of most of them.",
+  "description": "Some kinds of data carry their own laws or contract rules: health, payment cards, students and children are the common ones. The team checks whether it touches any, including by accident, shrinks what it holds, and gets a named person to confirm what is left, in writing.",
+  "common": [
+   "A one-page record: the kind of data, the rule, where the data goes, who confirmed it",
+   "PCI DSS self-assessment questionnaires, for payment cards",
+   "Contracts that health bodies or schools require before sharing data",
+   "A payment provider's hosted checkout, so card numbers never reach you"
+  ],
+  "open_source": [
+   "Presidio (MIT), finds card numbers and other personal details in text",
+   "Synthea (Apache 2.0), makes realistic but fake patient records for testing"
+  ],
+  "decision": "Choose whether to hold this data yourself, let a specialist supplier hold it, or not collect it. The usual default is to not collect it or let a supplier hold it, then have legal counsel, the customer or the payment provider confirm in writing which rules remain. The tradeoff: you depend on the supplier and can do less with the data, but you have far less to protect and prove."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "name": "Sector data rules",
+  "what": {
+   "answer": "Sector data rules are the extra laws and standards that come with certain kinds of data, mainly health, payment card, student and children's data.",
+   "category": "It is a check done early, with a short written answer. It sits on top of data classification (8.1) and personal data handling (8.2), which apply to everyone. A group that handles none of these kinds can say so and move on.",
+   "analogy": "It is like shipping goods: most boxes follow the normal rules, but batteries and medicines need extra labels and papers.",
+   "analogy_breaks": "A shipper knows what is in the box. A product can collect health or card details by accident, typed into a chat."
+  },
+  "context": {
+   "center": "Sector data rules",
+   "boxes": [
+    {
+     "label": "Data classification",
+     "relation": "shows what you hold",
+     "side": "left"
+    },
+    {
+     "label": "Legal counsel",
+     "relation": "confirms which apply",
+     "side": "left"
+    },
+    {
+     "label": "Payment provider",
+     "relation": "holds the card data",
+     "side": "right"
+    },
+    {
+     "label": "Suppliers",
+     "relation": "sign matching terms",
+     "side": "right"
+    },
+    {
+     "label": "Customers",
+     "relation": "ask for proof",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, a team builds first, then learns that one field has brought in a whole set of rules it cannot meet by launch.",
+   "paragraphs": [
+    "These rules reach further than their names suggest. They often follow the data, not the industry. A software company that stores records for a clinic can be bound by health rules through its contract. An online shop is bound by card rules although it is not a bank. A game can be bound by children's rules because of its players.",
+    "Finding out early is cheap, because the design can still change. Card details can go straight to a payment provider. A date of birth can become \"over 18: yes\". Each step takes systems out of [[scope|scope]], which means fewer places to secure, test and prove."
+   ],
+   "gains": [
+    "Launch is not held up by a rule found late",
+    "Fewer systems to secure and check",
+    "A ready answer when a customer asks"
+   ],
+   "costs": [
+    "Legal or specialist advice early on",
+    "Contracts to sign with some customers and suppliers",
+    "Some features cannot be built the easy way"
+   ],
+   "before": "A school asks for a signed data agreement the week before it goes live, and nobody has seen one.",
+   "after": "The team knows it handles student data, and has agreed on the terms before writing the code."
+  },
+  "who": {
+   "answer": "The product lead owns the answer, legal counsel and security help find it, developers keep the data out, and customers rely on it.",
+   "personas": [
+    {
+     "role": "Product lead",
+     "icon": "list",
+     "interaction": "keeps the one-page record and its yes or no answers",
+     "cares": "No surprises before launch.",
+     "frequency": "Each new kind of data"
+    },
+    {
+     "role": "Legal counsel",
+     "icon": "building",
+     "interaction": "says which rules apply, and where",
+     "cares": "That the answer is in writing.",
+     "frequency": "Each new market or customer type"
+    },
+    {
+     "role": "IT security",
+     "icon": "shield",
+     "interaction": "checks where the data can go",
+     "cares": "A small, clear scope.",
+     "frequency": "Before launch and yearly"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "keeps the data out of systems that do not need it",
+     "cares": "Simple rules to build to.",
+     "frequency": "During the build"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "person",
+     "interaction": "trust you with sensitive details",
+     "cares": "That their details go no further than needed.",
+     "frequency": "Every use"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The team asks four plain questions about its data, shrinks what it holds, has the rest confirmed by someone who can answer for it, and checks again when things change.",
+   "zones": [
+    "Find",
+    "Shrink",
+    "Confirm"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "search",
+     "title": "Ask four questions",
+     "detail": "Health, cards, students, children"
+    },
+    {
+     "zone": 0,
+     "icon": "chat",
+     "title": "Look for accidents",
+     "detail": "Chat, notes, uploads, logs",
+     "arrow": "also check"
+    },
+    {
+     "zone": 1,
+     "icon": "money",
+     "title": "Hand it over",
+     "detail": "Card page run by the provider",
+     "arrow": "send away"
+    },
+    {
+     "zone": 1,
+     "icon": "lock",
+     "title": "Hold less",
+     "detail": "\"Over 18\", not a birth date",
+     "arrow": "trim"
+    },
+    {
+     "zone": 2,
+     "icon": "check",
+     "title": "Get it confirmed",
+     "detail": "Which rules, in writing",
+     "arrow": "ask",
+     "person": "Legal or provider"
+    },
+    {
+     "zone": 2,
+     "icon": "clock",
+     "title": "Check again",
+     "detail": "New data, customer or country",
+     "arrow": "every year"
+    }
+   ],
+   "walk": [
+    "For each of the four kinds, ask: do we collect it, store it, or only pass it on? \"None of these\" is a valid answer. Write it down with a date.",
+    "Look for data that arrives uninvited. People type card numbers into support chat, attach medical letters and mention their children.",
+    "Let a specialist hold what you can. With a [[hosted-checkout|hosted checkout]], card numbers go straight to the payment provider.",
+    "Trim what is left, delete it sooner, and keep it out of logs, tests and AI tools. Each cut takes systems out of [[scope|scope]].",
+    "Ask someone who can answer for it. For card data, that is the payment provider or the bank that handles your card payments. For health or student data, it is usually legal counsel and the customer who shares the data.",
+    "Look again each year, and whenever you add a field, a type of customer or a country."
+   ],
+   "edge_cases": [
+    "What are the health rules? They vary. The US law [[hipaa|HIPAA]] covers health plans, most care providers and the suppliers who handle records for them, under a contract. A wellness app people choose for themselves is often outside it, but other laws may apply: Washington State, for example, has its own consumer health data law. The EU's GDPR bans using health data unless one of its listed exceptions applies, such as explicit consent.",
+    "What are the card rules? [[pci-dss|PCI DSS]] is a worldwide industry standard, enforced through contracts, not a law. It covers anyone who stores, processes or passes on card data, or could affect its security.",
+    "What are the student rules? They usually bind the school, which passes them to you. Under the US law [[ferpa|FERPA]], a school that shares records with a supplier without asking for consent may do so only for the agreed purpose and under the school's control.",
+    "What are the children's rules? The age differs. The US rule [[coppa|COPPA]] covers commercial services aimed at under-13s, or that know they have them. EU countries set an age from 13 to 16 for a child's own consent online. The UK's children's code covers services that under-18s are likely to use.",
+    "What about other sensitive kinds? Fingerprints, face scans, precise location and bank records also carry extra rules in some places. GDPR, for example, puts fingerprints and face scans used to identify someone in the same group as health data. Ask the same questions about them."
+   ]
+  },
+  "when": {
+   "answer": "Do it before the first design is settled, because the cheapest way to meet a rule is to not hold the data.",
+   "fit": [
+    "You take card payments, even through a provider",
+    "Your customers are clinics, insurers, schools or colleges",
+    "Children are likely to use what you build",
+    "People can type or upload anything they like"
+   ],
+   "nofit": [
+    "A product with no payments, no free text and only adult business users, where one line saying so is enough",
+    "Made-up test data"
+   ],
+   "alternative": "A small team can answer the four questions in half an hour, and spend its money on advice only where the answer is yes."
+  },
+  "example": {
+   "answer": "Larkway handles one of the four kinds, payment cards, keeps them off its servers, and later finds the one place they still slip in.",
+   "story": [
+    "In January, the product lead answers the four questions with legal counsel and the security reviewer. Students: no. Children: no, because companies book rides for their own staff. Health: not collected on purpose, but a request for a wheelchair-accessible car can hint at it, so Larkway stores the type of car and never the reason. Payment cards: yes.",
+    "The tech lead connects the payment provider's [[hosted-checkout|hosted checkout]] (1.18), so card numbers never reach Larkway. The provider confirms which short yearly [[pci-dss|PCI DSS]] questionnaire Larkway fills in. The answers go on one page.",
+    "In late April, a travel manager types a full card number into the support chat. The page has a line for this. The support lead deletes the message and sends her the payment link. The security reviewer checks that the number did not reach any log.",
+    "The next day the support desk tool is set to hide anything that looks like a card number, and it catches two more in the next month.",
+    "Without the page, the number would have stayed in the chat history, and the support tool would have become one more system to protect and explain."
+   ],
+   "timeline": [
+    {
+     "when": "January",
+     "what": "Four questions, one yes: cards"
+    },
+    {
+     "when": "Before launch",
+     "what": "Provider confirms the questionnaire"
+    },
+    {
+     "when": "Late April",
+     "what": "A card number arrives in support chat"
+    },
+    {
+     "when": "Next day",
+     "what": "The chat tool hides card numbers"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "scope",
+    "term": "Scope",
+    "def": "All the systems, people and suppliers a rule applies to. Fewer in scope means less to secure and prove."
+   },
+   {
+    "slug": "hosted-checkout",
+    "term": "Hosted checkout",
+    "def": "A payment page run by the payment provider, so card details go straight to it and not to you."
+   },
+   {
+    "slug": "pci-dss",
+    "term": "PCI DSS",
+    "def": "The Payment Card Industry Data Security Standard, the card industry's security rules for anyone who handles card data."
+   },
+   {
+    "slug": "hipaa",
+    "term": "HIPAA",
+    "def": "A US law that sets privacy and security rules for health records held by health plans, most care providers and their suppliers."
+   },
+   {
+    "slug": "ferpa",
+    "term": "FERPA",
+    "def": "A US law that gives parents, and later the students themselves, rights over school records."
+   },
+   {
+    "slug": "coppa",
+    "term": "COPPA",
+    "def": "A US rule on children's privacy online. With few exceptions, a parent must agree before a service collects personal data from a child under 13."
+   }
+  ],
+  "sources": [
+   {
+    "title": "PCI Data Security Standard (PCI Security Standards Council)",
+    "url": "https://www.pcisecuritystandards.org/standards/pci-dss/"
+   },
+   {
+    "title": "HIPAA definitions, 45 CFR 160.103 (eCFR)",
+    "url": "https://www.ecfr.gov/current/title-45/section-160.103"
+   },
+   {
+    "title": "My Health My Data Act, chapter 19.373 RCW (Washington State Legislature)",
+    "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=19.373&full=true"
+   },
+   {
+    "title": "Special categories of personal data (GDPR, Article 9)",
+    "url": "https://gdpr-info.eu/art-9-gdpr/"
+   },
+   {
+    "title": "Responsibilities of third-party service providers under FERPA (US Department of Education)",
+    "url": "https://studentprivacy.ed.gov/resources/responsibilities-third-party-service-providers-under-ferpa"
+   },
+   {
+    "title": "Complying with COPPA: frequently asked questions (US Federal Trade Commission)",
+    "url": "https://www.ftc.gov/business-guidance/resources/complying-coppa-frequently-asked-questions"
+   },
+   {
+    "title": "Children's code overview (nibusinessinfo.co.uk, official guidance for Northern Ireland businesses)",
+    "url": "https://www.nibusinessinfo.co.uk/content/comply-childrens-code-protect-childrens-privacy-online"
+   }
+  ],
+  "source_note": "Drawn from the PCI standards body, US federal and Washington State rules, GDPR articles 8 and 9, and UK guidance on the children's code, read 25 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-25",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Card, explainer and practice notes written"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Reviewed: independent review applied"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Product lead",
+  "last_reviewed": "2026-12-25",
+  "review_every_months": 6,
+  "facts_to_recheck": [
+   "PCI DSS: v4.0.1 current on 29 December 2026. Next version reported for 2028. Recheck in December 2027",
+   "HIPAA privacy rule amendment: effective 19 January 2027, compliance due 19 July 2027, confirmed 29 December 2026. Page text unaffected. Recheck in July 2027, then remove",
+   "UK children's code: revision expected, none found on 29 December 2026 (the regulator's pages could not be read directly). Recheck in June 2027"
+  ]
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-25"
+ },
+ "lens": {
+  "comes_from": "General practice",
+  "reach": "Any team",
+  "travels": "Practice travels"
+ },
+ "roles": {
+  "does": "pl",
+  "works_with": [
+   "legal",
+   "sec",
+   "dl"
+  ]
+ },
+ "fit": {
+  "applies_if": {
+   "any": [
+    "regulated_data"
+   ]
+  },
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Assuming the rules do not apply because you are not a hospital, a bank or a school",
+   "Trusting a supplier's badge without checking what is still your job",
+   "Asking for a full birth date when a yes or no would do",
+   "Finding out which rules apply from a customer's contract, a week before launch"
+  ],
+  "key_questions": [
+   "Do we touch health, card, student or children's data, even by accident?",
+   "Who confirmed which rules apply, and where is that written?",
+   "What could we stop holding?"
+  ],
+  "signs": [
+   "One dated page names each kind, the rule and who confirmed it",
+   "Card numbers never appear in your logs, chats or databases"
+  ],
+  "measure": "Number of systems that hold health, card, student or children's data",
+  "depends_on": [
+   "C109",
+   "C110"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Record",
+    "text": "One dated page. For health, payment card, student and children's data, and other sensitive kinds, it says whether you collect, store or pass it on, which rule applies, where it goes and who confirmed it."
+   },
+   {
+    "kind": "People",
+    "text": "Someone who can confirm the rules in writing: the payment provider or bank for cards, legal counsel and the customer for health and student data, legal counsel for children's data."
+   },
+   {
+    "kind": "Setting",
+    "text": "A specialist supplier holds what it can. The rest is trimmed, deleted sooner, and kept out of logs, tests and AI tools."
+   },
+   {
+    "kind": "Written rule",
+    "text": "What staff do when such data arrives uninvited, for example in a support chat."
+   },
+   {
+    "kind": "Routine",
+    "text": "The page is checked yearly, and before a new field, kind of customer or country."
+   }
+  ],
+  "status": {
+   "have": "Every kind has a dated answer, and \"none of these\" counts. Rules for anything handled are confirmed in writing. What is not needed is not held, the rest stays out of logs, tests and AI tools, and staff know what to do with uninvited data.",
+   "partial": "Some kinds are answered, but others are not, a rule is assumed rather than confirmed, or this data still sits in logs, chats or systems that do not need it.",
+   "missing": "Nobody has asked whether the group handles this data or which rules come with it."
+  },
+  "proof": [
+   {
+    "look_at": "A planted number",
+    "how": "In a test chat, type a made-up number shaped like a card number. It is hidden or deleted as the page says, and it does not reach the logs.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "Page against systems",
+    "how": "Compare the page with the current forms, uploads and suppliers. Anything new has an answer, and each confirmation is less than a year old.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "A count of strays",
+    "how": "Run a scan of logs and chats for card numbers. It reports how many it finds and where, never the numbers.",
+    "when": "Every 3 months"
+   }
+  ],
+  "proof_example": "The planted number was hidden at once and reached no log. The scan found two real ones in old chats, now deleted, and one new upload form was added to the page.",
+  "small_team": "Answer the questions in half an hour, and date the page. Pay for advice only where the answer is yes."
+ },
+ "see_also": []
+}

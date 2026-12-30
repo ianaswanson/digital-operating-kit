@@ -1,0 +1,402 @@
+{
+ "id": "C191",
+ "number": "14.2",
+ "previous_numbers": [],
+ "area": "Data engineering and platform",
+ "name": "Ingestion and connectors",
+ "what": "How data gets in from source systems, APIs and files, including picking up changes as they happen",
+ "needed_by": "Before first launch",
+ "owner_role": "Data engineer",
+ "notes": "Added 22 Dec 2026. Applies when the team runs its own data platform or lake.",
+ "risk": {
+  "level": "Medium",
+  "text": "Each feed is a one-off script on someone's laptop, and loads silently stop when a source changes."
+ },
+ "card": {
+  "story": "As a data engineer, I want a standard way to bring data in from each source so that feeds are reliable and I know when one breaks.",
+  "description": "How data enters the lake: scheduled copies from databases, pulls from vendor APIs, file drops, and change data capture, which streams only the rows that changed. Each feed has an owner, a schedule and a data contract.",
+  "common": [
+   "Fivetran",
+   "Airbyte (source-available, Elastic License 2.0)"
+  ],
+  "open_source": [
+   "Debezium (Apache 2.0): change data capture from databases",
+   "dlt (Apache 2.0): Python library for loading APIs and files",
+   "Meltano (MIT): runs Singer connectors, which carry their own licenses; Singer's original taps are AGPL 3.0"
+  ],
+  "decision": "Choose how each source comes in: the platform's own mirroring or connectors, a separate connector product, or custom code. The usual default is the simplest built-in option that covers the source, on a nightly schedule, with custom code only where no connector exists and continuous feeds only where someone needs them. Everything lands in the raw layer unchanged. The tradeoff: managed connectors charge by use but remove most upkeep; custom code is cheaper to run and costlier to keep alive."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "14.2",
+  "name": "Ingestion and connectors",
+  "what": {
+   "answer": "Ingestion is how data gets into the lake from source systems, vendor APIs and file drops, on a schedule or as changes happen, using standard connectors rather than one-off scripts.",
+   "category": "It is a set of pipelines and tools at the front door of the platform. Each feed has a source, a schedule, an owner and a [[data-contract|data contract]]. It sits before the raw layer of the lake.",
+   "analogy": "It is like the receiving dock at a warehouse: deliveries arrive on a schedule, get logged against a purchase order and go onto the shelf unopened.",
+   "analogy_breaks": "A dock can refuse a damaged delivery on sight, but bad data often looks fine until a later check catches it."
+  },
+  "context": {
+   "center": "Ingestion",
+   "boxes": [
+    {
+     "label": "Product databases",
+     "relation": "copied or mirrored",
+     "side": "left"
+    },
+    {
+     "label": "Vendor APIs",
+     "relation": "pulled on schedule",
+     "side": "left"
+    },
+    {
+     "label": "Partner file drops",
+     "relation": "picked up daily",
+     "side": "left"
+    },
+    {
+     "label": "Raw layer",
+     "relation": "receives every feed",
+     "side": "right"
+    },
+    {
+     "label": "Orchestrator",
+     "relation": "runs and retries it",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without a standard way in, each feed is a one-off script on someone's laptop, and loads stop silently when a source changes.",
+   "paragraphs": [
+    "Most data platforms fail first at the edges. A vendor changes an API field, a partner renames a file, or the person who wrote the script leaves. Nobody notices until someone asks why last month's numbers are missing.",
+    "Standard connectors and patterns make feeds boring. Managed connectors, from tools such as Fivetran, Airbyte or the cloud platforms' own data movement services, handle authentication, paging and retries for common systems. [[cdc|Change data capture]] copies only the rows that changed in a database, so large tables can stay current without reloading everything. Every feed lands unchanged in the raw layer and is recorded with its owner and schedule."
+   ],
+   "gains": [
+    "Feeds survive staff changes",
+    "Failures are visible and retried",
+    "Large databases stay current without full reloads",
+    "Every source is documented with an owner"
+   ],
+   "costs": [
+    "Managed connectors cost money per row or per capacity",
+    "Change capture needs database permissions and setup",
+    "Each new source still needs a contract and an owner"
+   ],
+   "before": "A scheduled script on an analyst's laptop stops when the laptop is replaced.",
+   "after": "A managed pipeline loads the feed nightly and alerts the data team when it fails."
+  },
+  "who": {
+   "answer": "Data engineers build and own feeds, source system owners agree on the contract, security approves access, and analysts and finance rely on feeds arriving on time.",
+   "personas": [
+    {
+     "role": "Data engineer",
+     "icon": "pipeline",
+     "interaction": "builds and maintains each feed",
+     "cares": "Feeds that don't break silently.",
+     "frequency": "Daily"
+    },
+    {
+     "role": "Tech lead",
+     "icon": "server",
+     "interaction": "agrees on what the product database sends and when",
+     "cares": "That extraction doesn't slow the live app.",
+     "frequency": "When a feed changes"
+    },
+    {
+     "role": "IT security",
+     "icon": "shield",
+     "interaction": "approves credentials and network paths",
+     "cares": "No stored passwords, least access.",
+     "frequency": "Per new source"
+    },
+    {
+     "role": "Finance and budget",
+     "icon": "money",
+     "interaction": "uses the data once it lands",
+     "cares": "Data arriving complete and on time.",
+     "frequency": "Daily"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Each source gets a connector, a schedule or [[cdc|change data capture]], a secret stored in a secrets manager, and a landing spot in raw, all run by the orchestrator.",
+   "zones": [
+    "Sources",
+    "Ingestion",
+    "Lake"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "database",
+     "title": "Pick the source",
+     "detail": "Trips PostgreSQL database"
+    },
+    {
+     "zone": 1,
+     "icon": "doc",
+     "title": "Set the contract",
+     "detail": "Fields, schedule, owner",
+     "arrow": "define"
+    },
+    {
+     "zone": 1,
+     "icon": "key",
+     "title": "Store the secret",
+     "detail": "Secrets manager, read-only login",
+     "arrow": "secure"
+    },
+    {
+     "zone": 1,
+     "icon": "gear",
+     "title": "Choose connector",
+     "detail": "Mirroring, managed or CDC",
+     "arrow": "configure"
+    },
+    {
+     "zone": 1,
+     "icon": "clock",
+     "title": "Schedule it",
+     "detail": "Nightly 2am, or continuous",
+     "arrow": "run"
+    },
+    {
+     "zone": 2,
+     "icon": "database",
+     "title": "Land in raw",
+     "detail": "raw.trips, unchanged",
+     "arrow": "load"
+    },
+    {
+     "zone": 2,
+     "icon": "alert",
+     "title": "Alert on failure",
+     "detail": "Retry, then page the owner",
+     "arrow": "if it fails"
+    }
+   ],
+   "walk": [
+    "The data engineer picks a source, such as the trips database behind the rider app.",
+    "The source owner and engineer agree on a [[data-contract|data contract]]: which fields, how often, and who to call.",
+    "Credentials are a read-only account stored in a secrets manager, such as AWS Secrets Manager, Google Secret Manager, Azure Key Vault or HashiCorp Vault, never in the pipeline code.",
+    "The engineer picks the simplest connector that works: mirroring, where the data platform keeps its own live copy of a database; a managed connector; or [[cdc|change data capture]] for large, busy tables, with a tool such as Debezium. Loads that fetch only recently updated rows miss deleted ones, so those feeds need change capture or a regular full comparison.",
+    "The feed is scheduled, nightly for most sources and continuous only where someone needs it.",
+    "Data lands unchanged in the raw layer, with the load time recorded.",
+    "If a load fails, the orchestrator retries, then alerts the feed's owner."
+   ],
+   "edge_cases": [
+    "What if a vendor changes a field name? The contract check stops that load before it reaches the cleaned layer and alerts the owner. The raw copy is still kept, so nothing is lost and nothing broken is published.",
+    "What if the source can't handle the load? Read from a replica, or use [[cdc|change data capture]] instead of full nightly copies. Change capture carries its own risk: if the reader stops, some databases keep their logs for it until the disk fills. Alert on how far behind it is, and remove feeds nobody uses.",
+    "What if no connector exists? Write a small, reviewed script using a library such as dlt, kept in the repository.",
+    "What if data also flows the other way? Some groups send scores or lists from the platform back to working tools, such as sales or email. A mistake there reaches customers, not just a report, so each feed needs an owner and a check before anything is sent."
+   ]
+  },
+  "when": {
+   "answer": "Use standard ingestion for every recurring feed, and skip it only for one-off file analysis.",
+   "fit": [
+    "Recurring loads from databases, APIs or files",
+    "Sources other teams depend on",
+    "Large tables that must stay current",
+    "Feeds that must survive staff changes"
+   ],
+   "nofit": [
+    "A single spreadsheet analyzed once",
+    "Data that already lives in the platform"
+   ],
+   "alternative": "For one-off analysis, upload the file to a sandbox area and discard it afterwards."
+  },
+  "example": {
+   "answer": "Standard ingestion turned the payment provider's daily payout report from a fragile export into a reliable nightly load.",
+   "story": [
+    "Larkway's payment provider emailed a payout spreadsheet each morning, which an analyst copied into a shared drive. When she went on leave, two weeks of payouts were missing from the finance dashboard that tracks driver earnings and business invoices.",
+    "The data engineer found the provider had an API. The provider and the data lead agreed on a contract for daily payouts by account type, and the engineer set up a managed connector with the API key in the secrets manager.",
+    "The feed now runs at 3am, lands in the raw layer, and pages the engineer if it fails twice.",
+    "In March the provider renamed a field. The contract check stopped the load and alerted the engineer, who updated the mapping the same morning.",
+    "Without it, the renamed field would have loaded as blanks, and the dashboard would have shown zero payouts for the busiest week of the quarter."
+   ],
+   "timeline": [
+    {
+     "when": "Before",
+     "what": "Daily spreadsheet copied by hand"
+    },
+    {
+     "when": "Week 1",
+     "what": "Contract agreed with the provider"
+    },
+    {
+     "when": "Week 2",
+     "what": "Managed connector loads nightly"
+    },
+    {
+     "when": "March",
+     "what": "Renamed field stops the load"
+    },
+    {
+     "when": "Same day",
+     "what": "Mapping fixed, data complete"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "cdc",
+    "term": "Change data capture",
+    "def": "Copying only the rows that were added, changed or deleted in a database, usually by reading its transaction log.",
+    "example": "streaming new trips every few minutes instead of reloading the whole table"
+   },
+   {
+    "slug": "data-contract",
+    "term": "Data contract",
+    "def": "A written agreement on what a feed contains, its format and schedule, and who to contact when it changes."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Airbyte licenses (Airbyte docs)",
+    "url": "https://docs.airbyte.com/community/licenses/"
+   },
+   {
+    "title": "Debezium documentation",
+    "url": "https://debezium.io/documentation/reference/stable/index.html"
+   }
+  ],
+  "source_note": "Drawn from the Airbyte license docs and the Debezium documentation, read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-22",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "One line added on sending data back to working tools"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Data lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "de",
+  "works_with": [
+   "dl",
+   "tl",
+   "sec"
+  ]
+ },
+ "fit": {
+  "applies_if": {
+   "any": [
+    "own_data_platform"
+   ]
+  },
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Custom scripts for every source",
+   "Ingestion failures nobody notices",
+   "Sources added with no owner"
+  ],
+  "key_questions": [
+   "How does a new source get into the lake?",
+   "Who is told when ingestion fails?"
+  ],
+  "signs": [
+   "Sources use standard connectors with owners",
+   "Failures alert the right person"
+  ],
+  "measure": "Ingestion failures not noticed within a day",
+  "depends_on": [
+   "C190"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "A contract for each feed, agreed with the source's owner: which fields, how often, who owns the feed and who to call."
+   },
+   {
+    "kind": "Tool",
+    "text": "The simplest standard connector that covers the source. Custom scripts are only for sources with no connector, and they are reviewed and kept in the repository."
+   },
+   {
+    "kind": "Setting",
+    "text": "Each feed uses a read-only login held in the secrets store (5.7), never written in the code."
+   },
+   {
+    "kind": "Setting",
+    "text": "Data lands in raw unchanged with its load time. A failed load retries, then alerts the feed's owner, and a changed field stops the load before the cleaned layer."
+   },
+   {
+    "kind": "Setting",
+    "text": "Feeds that fetch only updated rows also catch deleted ones, through change capture or a regular full comparison."
+   }
+  ],
+  "status": {
+   "have": "Every recurring feed has an owner, a contract, a schedule and a standard connector or reviewed script. Logins are read-only and in the secrets store, deleted rows are caught, and a failed or changed load alerts the owner.",
+   "partial": "Some feeds have an owner, a contract or a standard connector, but at least one lacks a needed part, such as an alert, a safely stored login or a way to catch deleted rows.",
+   "missing": "Every feed is a one-off script or a hand copy, with no owner and nobody told when it stops."
+  },
+  "proof": [
+   {
+    "look_at": "A broken feed",
+    "how": "In development, rename one field in a made-up copy of a feed and run the load. It stops before the cleaned layer, and the owner gets the alert.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Source against platform",
+    "how": "For three feeds, compare the number of records in the source with the number in the platform for the same day. Rows deleted at the source are gone from the current tables too.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Last month's failures",
+    "how": "For each failed load, note when it failed and when its owner knew. The gap is under a day. A month with no failures is fine if the broken feed test passed.",
+    "when": "Monthly"
+   }
+  ],
+  "proof_example": "The renamed field stopped the test load, and the owner was alerted in five minutes. Counts matched on two of three feeds. The third had missed deleted rows and now gets a weekly full comparison. Both failures last month were noticed the same morning."
+ },
+ "see_also": []
+}

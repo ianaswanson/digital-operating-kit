@@ -1,0 +1,442 @@
+{
+ "id": "C028",
+ "number": "2.14",
+ "previous_numbers": [],
+ "area": "Design and research",
+ "name": "Design library for designers",
+ "what": "The same components in the design tool, kept in step with the code",
+ "needed_by": "First 90 days",
+ "owner_role": "Designer and researcher",
+ "notes": "Review suggested combining into 2.13",
+ "risk": {
+  "level": "Low",
+  "text": "Designs show components that do not match the code, so handoffs cause rework and arguments about which is right."
+ },
+ "card": {
+  "story": "As a designer, I want the code components mirrored in my design tool so that my mockups use parts developers already have.",
+  "description": "A design-tool library holding the same buttons, forms and layouts as the code library, updated whenever the code changes. It prevents designs that need custom work nobody planned.",
+  "common": [
+   "Shared libraries in a design tool such as Figma or Sketch",
+   "Design kits published with a component library, such as those for Material UI, Carbon or USWDS",
+   "Links from design parts to their code, for example Figma Code Connect or a Storybook design add-on",
+   "Library release notes tied to code releases"
+  ],
+  "open_source": [
+   "Penpot shared libraries (MPL 2.0)"
+  ],
+  "decision": "Choose whether to keep a library in the design tool as well as in code, and which one wins when they differ. The usual default for teams that draw screens before building is to start from the design system's published kit, apply the brand variables, and republish with each code release, with the code version winning. Teams that design in code can skip it. The tradeoff: designers work with real parts, but keeping two libraries in step is ongoing work, so put it on the release checklist."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "2.14",
+  "name": "Design library for designers",
+  "what": {
+   "answer": "The [[design-library|design library]] is the set of buttons, form fields, layouts and other parts inside the design tool, matching the code library part for part, that designers drag into [[mockup|mockups]] and that is updated whenever the code changes.",
+   "category": "It is the design-tool half of the shared [[component|components]] (2.13): a published [[design-library|team library]] in a design tool such as Figma, Penpot or Sketch, often started from the [[design-kit|design kit]] that the team's base [[component|component]] library publishes, and styled with the team's [[variables|variables]]. It sits between the prototyping tool and the code library it mirrors.",
+   "analogy": "It is like a catalog of stock parts that a furniture designer drops into drawings, where every part in the catalog is something the workshop already makes.",
+   "analogy_breaks": "A furniture catalog is printed once a year, while a [[design-library|design library]] update reaches every designer's file within minutes of being published."
+  },
+  "context": {
+   "center": "Design library",
+   "boxes": [
+    {
+     "label": "Base design kit",
+     "relation": "is the starting file",
+     "side": "left"
+    },
+    {
+     "label": "Design tokens",
+     "relation": "set the variables",
+     "side": "left"
+    },
+    {
+     "label": "Code library",
+     "relation": "is what it copies",
+     "side": "left"
+    },
+    {
+     "label": "Designers' mockups",
+     "relation": "use the parts",
+     "side": "right"
+    },
+    {
+     "label": "Developers",
+     "relation": "recognize the parts",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, designers draw parts that do not exist in code, so every [[handoff|handoff]] turns into rework and arguments about whether the design or the code is right.",
+   "paragraphs": [
+    "A designer working from a blank canvas will draw a button that looks right but differs from the coded one by a few pixels, a slightly different shade and a new hover style. The developer then has to choose: build a new button nobody planned, or quietly ignore the design. Either way, trust between design and development drops.",
+    "A [[design-library|design library]] removes that choice. Designers drag in the real parts, with the same names and options as the code. When the code library adds a [[variant|variant]] or fixes an error state, the [[design-library|design library]] is updated and published, and designers accept the update in their files."
+   ],
+   "gains": [
+    "[[mockup|Mockups]] use only parts the developers already have",
+    "Designers work faster by assembling rather than drawing",
+    "Fixes to parts appear in every design file after an update",
+    "Reviews focus on the service, not on pixel differences"
+   ],
+   "costs": [
+    "Someone must update the [[design-library|library]] every time the code changes",
+    "Designers may feel limited when a part they need is missing",
+    "Shared team libraries usually need a paid plan in the design tool"
+   ],
+   "before": "A designer draws a custom tab bar and the developer spends two days building it.",
+   "after": "The designer uses the [[design-library|library]]'s side navigation, which the developer already has in code."
+  },
+  "who": {
+   "answer": "The design lead maintains it, every designer uses it, and developers rely on it matching the code.",
+   "personas": [
+    {
+     "role": "Designer and researcher",
+     "icon": "person",
+     "interaction": "as design lead, builds, updates and publishes the [[design-library|library]]",
+     "cares": "That the [[design-library|library]] never drifts from the code.",
+     "frequency": "Every component release"
+    },
+    {
+     "role": "Designer and researcher",
+     "icon": "eye",
+     "interaction": "as a contract or new designer, uses the parts in every [[mockup|mockup]]",
+     "cares": "Finding the right part quickly with the right options.",
+     "frequency": "Daily"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "reads component names and settings from it at [[handoff|handoff]]",
+     "cares": "Seeing [[component|component]] names they recognize from code.",
+     "frequency": "Every handoff"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "never sees it but feels it when it fails",
+     "cares": "That approved designs get built as shown.",
+     "frequency": "Each project"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The design lead starts from a [[design-kit|design kit]], applies the brand [[variables|variables]], publishes it as a [[design-library|team library]], and republishes with notes each time the code library releases a change.",
+   "zones": [
+    "Design library file",
+    "Designers' files",
+    "Code library"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Start from the kit",
+     "detail": "Base library's design kit"
+    },
+    {
+     "zone": 0,
+     "icon": "gear",
+     "title": "Apply brand styles",
+     "detail": "Variables from token file",
+     "arrow": "style"
+    },
+    {
+     "zone": 0,
+     "icon": "check",
+     "title": "Name like the code",
+     "detail": "Button / Primary / Default",
+     "arrow": "match"
+    },
+    {
+     "zone": 0,
+     "icon": "flag",
+     "title": "Publish library",
+     "detail": "Release notes: v2.3",
+     "arrow": "publish",
+     "person": "Design lead"
+    },
+    {
+     "zone": 1,
+     "icon": "eye",
+     "title": "Designers accept",
+     "detail": "Update banner in each file",
+     "arrow": "notify"
+    },
+    {
+     "zone": 2,
+     "icon": "code",
+     "title": "Code changes",
+     "detail": "components 2.4.0",
+     "arrow": "later"
+    },
+    {
+     "zone": 0,
+     "icon": "search",
+     "title": "Sync check",
+     "detail": "Compare parts each release",
+     "arrow": "triggers"
+    }
+   ],
+   "walk": [
+    "The design lead copies the [[design-kit|design kit]] that the team's base [[component|component]] library publishes, or builds a first file by hand if there is none.",
+    "They swap the default colors and fonts for the brand's, using [[variables|variables]] that come from the same [[design-token|design tokens]] as the code.",
+    "Every part gets the same name and the same options as its code version, so designers and developers talk about the same thing.",
+    "The file is published as a [[design-library|team library]], with short release notes saying what changed.",
+    "Designers see an update notice in their own files and accept it, which swaps in the new versions of parts they used.",
+    "When the code library releases a new version, for example a new error state, the [[design-library|design library]] needs the same change.",
+    "Each release, the design lead checks the two libraries against each other. A design-to-code link such as Figma's [[code-connect|Code Connect]], where available, ties each design part to its code so gaps are easy to spot."
+   ],
+   "edge_cases": [
+    "What if a designer needs a part that is not in the [[design-library|library]]? They mark it as a proposal in their file and raise it with the design system owner, rather than adding it to the [[design-library|library]] themselves.",
+    "What if the team switches design tools, for example from Figma to Penpot? Penpot has shared libraries and native [[design-token|design tokens]] too, but a [[design-kit|design kit]] built for one tool usually has to be imported or rebuilt in the other.",
+    "What if an update breaks an existing design? Accepting a new version can move things or reset changed text. The release notes flag big changes, and designers accept them when they can check the affected screens."
+   ]
+  },
+  "when": {
+   "answer": "It fits as soon as there is a code [[component|component]] library and at least one designer drawing screens for it.",
+   "fit": [
+    "Teams with one or more designers working in a shared tool",
+    "Products built on a shared code [[component|component]] library",
+    "Design reviewed by developers before it is built",
+    "Teams onboarding new designers or contractors"
+   ],
+   "nofit": [
+    "Teams that prototype directly in code with no design tool",
+    "Pure research projects with no screens",
+    "Vendor products whose interface cannot change"
+   ],
+   "alternative": "Teams that design in code use [[storybook|Storybook]] as their only library and skip a separate design-tool file."
+  },
+  "example": {
+   "answer": "A contract designer produced a complete business account dashboard [[mockup|mockup]] in two days by using the [[design-library|library]], and the developer built it without adding a single new part.",
+   "story": [
+    "Larkway hires a contract designer for a month to design the account dashboard for scheduled rides for business, where a company's travel manager sees upcoming bookings and monthly invoices. In the past, contractors drew their own versions of common parts, and developers spent weeks reconciling them.",
+    "On day one, the designer enables Larkway's [[design-library|design library]] in their files. It has every part the team uses, already in brand colors and named exactly as in the code.",
+    "The designer builds the full dashboard and the booking flow in two days. At one point they want a progress bar for the multi-step booking form. The [[design-library|library]] already has a step indicator, so they use it instead of drawing one.",
+    "At [[handoff|handoff]], the developer inspects the [[mockup|mockup]] and recognizes every part name. The dashboard is built using only existing [[component|components]].",
+    "Without the [[design-library|library]], the contractor would have drawn custom parts that looked almost right, and the developer would have had to rebuild or argue about each one."
+   ],
+   "timeline": [
+    {
+     "when": "Day 1",
+     "what": "Contractor enables the team library"
+    },
+    {
+     "when": "Day 2",
+     "what": "Step indicator found in library"
+    },
+    {
+     "when": "Day 3",
+     "what": "Full flow ready for review"
+    },
+    {
+     "when": "Day 4",
+     "what": "Developer starts with no new parts"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "design-library",
+    "term": "Design library",
+    "def": "A collection of reusable parts inside the design tool, such as buttons and form fields, that match the parts in code."
+   },
+   {
+    "slug": "variables",
+    "term": "Variables",
+    "def": "In design tools such as Figma or Penpot, named values for colors and sizes that design elements reference, like tokens in code."
+   },
+   {
+    "slug": "design-token",
+    "term": "Design token",
+    "def": "A named value for a visual choice, such as a color or spacing step, stored once and used by code and design tools."
+   },
+   {
+    "slug": "component",
+    "term": "Component",
+    "def": "One reusable piece of interface, such as a button or a text field, built once and used on many screens."
+   },
+   {
+    "slug": "variant",
+    "term": "Variant",
+    "def": "One version of a component, such as a primary or secondary button, or a field in its error state."
+   },
+   {
+    "slug": "code-connect",
+    "term": "Code Connect",
+    "def": "A Figma feature that links a component in a design file to the matching component in code. Other design tools offer similar links."
+   },
+   {
+    "slug": "handoff",
+    "term": "Handoff",
+    "def": "The point where an approved design passes from designers to developers to be built."
+   },
+   {
+    "slug": "mockup",
+    "term": "Mockup",
+    "def": "A picture of what a screen will look like, made in the design tool before building."
+   },
+   {
+    "slug": "storybook",
+    "term": "Storybook",
+    "def": "A free, open source tool that shows each code component on its own, in every state, with its documentation."
+   },
+   {
+    "slug": "design-kit",
+    "term": "Design kit",
+    "def": "A ready-made design-tool file of components that a design system or component library publishes, so designers can start from parts that match the code.",
+    "example": "for example, the Figma kits for Material UI (the full kit is paid) or the US Web Design System (free)"
+   }
+  ],
+  "sources": [
+   {
+    "title": "Code Connect (Figma Help Center)",
+    "url": "https://help.figma.com/hc/en-us/articles/23920389749655-Code-Connect"
+   },
+   {
+    "title": "Penpot (GitHub)",
+    "url": "https://github.com/penpot/penpot"
+   },
+   {
+    "title": "Design kits (Material UI)",
+    "url": "https://mui.com/design-kits/"
+   },
+   {
+    "title": "Getting started for designers (US Web Design System)",
+    "url": "https://designsystem.digital.gov/documentation/getting-started-for-designers/"
+   }
+  ],
+  "source_note": "Drawn from Figma's help center, the Penpot repository and the Material UI and US Web Design System design kit pages, checked 24 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Designer and researcher",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "Practice travels"
+ },
+ "roles": {
+  "does": "dr",
+  "works_with": [
+   "dev"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": [
+   "many_teams"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "Designers keep personal copies of components",
+   "Library updates break existing designs silently",
+   "Nobody knows which version is current"
+  ],
+  "key_questions": [
+   "Are all designers working from the current library?",
+   "How are library changes announced?"
+  ],
+  "signs": [
+   "Designers use the shared library, not local copies",
+   "Updates come with release notes"
+  ],
+  "measure": "Parts in design files that are no longer linked to the shared library",
+  "depends_on": [
+   "C027"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Tool",
+    "text": "One shared library in the design tool, with the same names and options as the parts in code (2.13)."
+   },
+   {
+    "kind": "Setting",
+    "text": "Colors and fonts come from the same design tokens as the code (2.12)."
+   },
+   {
+    "kind": "Written rule",
+    "text": "Which version wins when design and code differ. Usually it is the code."
+   },
+   {
+    "kind": "Routine",
+    "text": "Each code release includes a check of the two libraries, an update to the design one, and short release notes."
+   },
+   {
+    "kind": "Written rule",
+    "text": "A designer who needs a missing part marks it as a proposal and raises it with the design system owner."
+   }
+  ],
+  "status": {
+   "have": "Designers use one shared library that matches the code and is updated, with notes, at each code release. Or the team designs in code, has decided to skip it, and uses the code library.",
+   "partial": "There is a shared library, but parts differ from the code, updates are late or come without notes, or designers keep their own copies.",
+   "missing": "There is no shared library in the design tool, and nobody has decided to go without one."
+  },
+  "proof": [
+   {
+    "look_at": "Ten parts compared",
+    "how": "Pick ten parts. Compare the name, options and look of each with the version in code.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Unlinked parts",
+    "how": "In three recent design files, count the parts that are no longer linked to the shared library.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "Nine of ten parts matched the code, and the tenth was missing a new error state, now added. Three recent files had two unlinked parts between them.",
+  "small_team": "A team that designs in code keeps no design file. The proof is then five recent screens built from the parts in the code library."
+ },
+ "see_also": [
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "Refined Mockups",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "covered"
+  }
+ ]
+}

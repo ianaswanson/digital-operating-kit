@@ -1,0 +1,480 @@
+{
+ "id": "C006",
+ "number": "1.6",
+ "previous_numbers": [],
+ "area": "Product",
+ "name": "Discovery before build",
+ "what": "Each project starts by learning who has the problem and their whole journey, then makes a go or no-go call",
+ "needed_by": "Before first launch",
+ "owner_role": "Designer and researcher",
+ "notes": "",
+ "risk": {
+  "level": "Medium",
+  "text": "The team builds the wrong thing for months before learning users never had that problem, wasting the budget."
+ },
+ "card": {
+  "story": "As a designer, I want every project to start with discovery so that we learn who has the problem before we commit developers to building the wrong thing.",
+  "description": "A short, time-boxed phase where the team talks to the people affected, maps their whole journey and tests assumptions. It ends with a clear go, change course or stop decision.",
+  "common": [
+   "GOV.UK Service Manual discovery phase",
+   "Double Diamond",
+   "Journey mapping",
+   "Opportunity Solution Tree"
+  ],
+  "open_source": [],
+  "decision": "Choose how much discovery each project gets and who makes the call at the end. The usual default is a fixed time box of four to eight weeks, shorter for low-risk work, ending in a written go, change course or stop decision by the business owner. The tradeoff: discovery delays visible output, but it is the cheapest point to find that new software is not the answer."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "1.6",
+  "name": "Discovery before build",
+  "what": {
+   "answer": "Discovery is a short, time-boxed research phase at the start of each project where the team learns who has the problem and their whole journey, and ends with a decision to go ahead, change course or stop.",
+   "category": "It is a delivery practice, the first phase in the [[service-manual|GOV.UK Service Manual]] model of discovery, [[alpha|alpha]], [[beta|beta]] and live. It sits after [[intake|intake]] has accepted a request and before any developer starts building.",
+   "analogy": "It is like a doctor taking a history and running tests before prescribing: the patient arrived asking for a specific pill, and the doctor checks what is actually wrong first.",
+   "analogy_breaks": "A doctor usually sees one patient, while discovery talks to many people with different versions of the same problem."
+  },
+  "context": {
+   "center": "Discovery",
+   "boxes": [
+    {
+     "label": "Accepted request",
+     "relation": "starts it",
+     "side": "left"
+    },
+    {
+     "label": "Customers and staff",
+     "relation": "are interviewed",
+     "side": "left"
+    },
+    {
+     "label": "Policy and law",
+     "relation": "set constraints",
+     "side": "left"
+    },
+    {
+     "label": "Go or no-go",
+     "relation": "ends it",
+     "side": "right"
+    },
+    {
+     "label": "Alpha prototypes",
+     "relation": "come next",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without discovery, teams build the solution the requester described, then find that it solves the wrong problem, misses most users or duplicates something that already exists.",
+   "paragraphs": [
+    "Requests usually arrive as solutions: build an app, add a portal, make a dashboard. The person asking knows their part of the problem well but rarely sees all of it. Customers may struggle earlier in the journey, staff may have a workaround nobody mentioned, or a policy or contract rule may make the requested feature impossible.",
+    "Discovery spends a few weeks finding that out before developers are committed. It ends with an explicit decision, and the [[service-manual|GOV.UK Service Manual]] says stopping at this point is not a failure. Stopping after four weeks of research is far cheaper than stopping after six months of code."
+   ],
+   "gains": [
+    "The team builds for the real problem, not the first description of it",
+    "Hard constraints such as law, records rules or legacy systems surface early",
+    "Some projects are stopped or replaced by a simpler fix, saving months",
+    "Success measures are planned before building starts"
+   ],
+   "costs": [
+    "Four to eight weeks pass before any visible software",
+    "Requesters may feel second-guessed when told their idea is not the answer"
+   ],
+   "before": "The team spends three months on a mobile app that customers never install, because the real barrier was a confusing sign-up page.",
+   "after": "Discovery finds the sign-up page is the barrier, and a clearer page ships in six weeks."
+  },
+  "who": {
+   "answer": "The designer and researcher leads it, developers and data staff join to check feasibility, and the business owner makes the go or no-go call.",
+   "personas": [
+    {
+     "role": "Designer and researcher",
+     "icon": "search",
+     "interaction": "plans and runs interviews and [[journey-map|journey mapping]]",
+     "cares": "Hearing from the people least served today, not just the easiest to reach.",
+     "frequency": "Every new project"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "checks what existing systems and data allow",
+     "cares": "Knowing about legacy systems before promising anything.",
+     "frequency": "A few hours a week during discovery"
+    },
+    {
+     "role": "Data lead",
+     "icon": "chart",
+     "interaction": "pulls numbers on how many people hit each problem",
+     "cares": "Sizing the problem with real counts.",
+     "frequency": "During discovery"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "as the business owner, makes the go or no-go decision",
+     "cares": "That the money and people's time go to something that will work.",
+     "frequency": "End of each discovery"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The team sets a goal and a time box, questions the requested solution, researches users and constraints, maps the whole journey, considers options that need no new software, and presents findings for a go, pivot or stop decision.",
+   "zones": [
+    "Kickoff",
+    "Research",
+    "Decision"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "flag",
+     "title": "Set the goal",
+     "detail": "One question, 4 to 8 week box"
+    },
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "Restate problem",
+     "detail": "Problem, not the asked-for fix",
+     "arrow": "agree scope"
+    },
+    {
+     "zone": 1,
+     "icon": "people",
+     "title": "Talk to users",
+     "detail": "8 to 12 interviews, mixed needs",
+     "arrow": "recruit"
+    },
+    {
+     "zone": 1,
+     "icon": "search",
+     "title": "Find constraints",
+     "detail": "Law, records, legacy systems",
+     "arrow": "in parallel"
+    },
+    {
+     "zone": 1,
+     "icon": "doc",
+     "title": "Map the journey",
+     "detail": "From first need to final outcome",
+     "arrow": "synthesize"
+    },
+    {
+     "zone": 1,
+     "icon": "gear",
+     "title": "List options",
+     "detail": "Include no-build options",
+     "arrow": "ideas"
+    },
+    {
+     "zone": 2,
+     "icon": "chart",
+     "title": "Present findings",
+     "detail": "30-minute readout to owners",
+     "arrow": "time box ends"
+    },
+    {
+     "zone": 2,
+     "icon": "check",
+     "title": "Go, pivot or stop",
+     "detail": "Decision logged with reasons",
+     "arrow": "decide",
+     "person": "Business owner decides"
+    }
+   ],
+   "walk": [
+    "The team agrees on one clear goal for discovery and a fixed time box, typically four to eight weeks, shorter when the risk is low.",
+    "They rewrite the request as a problem. \"Build an app for office managers\" becomes \"office managers find it hard to set up a company account.\" Out-of-scope areas are written down.",
+    "Researchers interview 8 to 12 people affected, deliberately including people with disabilities, low digital skills or limited English.",
+    "In parallel, developers and data staff look at constraints: laws, contracts, records rules, existing systems, data quality. Each is marked hard or changeable. For a product people pay for, the product lead also checks what customers use today and whether they would pay to switch.",
+    "The team builds a [[journey-map|journey map]] from the moment someone first has the need to the final outcome, marking where people get stuck.",
+    "They list options, including ones that need no new software, such as rewriting a letter or changing a policy. If software is the answer, build, buy or reuse (1.22) picks the route after a go decision.",
+    "At the end of the time box, the team presents findings and options to the business owner and [[product-owner|product owner]].",
+    "The business owner decides: go to [[alpha|alpha]], change direction, or stop. The decision and reasons are logged."
+   ],
+   "edge_cases": [
+    "What if the time box ends with no clear answer? The team asks for one short extension with a narrower question, or stops.",
+    "What if the requester already knows exactly what to build? Discovery can be shorter, but still checks users and constraints.",
+    "What if the answer is stop? The findings are shared, so the next team asking a similar question starts ahead."
+   ]
+  },
+  "when": {
+   "answer": "It fits any new service or major change where the problem, the users or the constraints are not yet well understood.",
+   "fit": [
+    "New customer-facing services",
+    "Requests that arrive as a specific solution",
+    "Problems that cross several teams or business areas",
+    "Services for people who are often left out, such as non-English speakers"
+   ],
+   "nofit": [
+    "Small fixes to a live service with clear feedback",
+    "Legally mandated changes where the solution is fixed",
+    "Well-understood problems already researched by another team"
+   ],
+   "alternative": "For small, well-understood changes, teams go straight to a prototype and test it with a few users. Teams with a live product often run discovery all the time instead: they talk to customers every week and test small ideas alongside the building."
+  },
+  "example": {
+   "answer": "At Larkway, discovery on a request for a business booking app found the real barrier was billing terms nobody could understand, and a much smaller fix solved it.",
+   "story": [
+    "The Head of Larkway for Business asks for a mobile app so office managers at client companies can book airport rides for their staff. The team starts a six-week discovery instead of building.",
+    "The designer and researcher interviews ten office and travel managers, including one who uses a screen reader and two who work mainly in Spanish. Almost all book travel from a laptop at work. The data lead finds that a third of business accounts started last quarter were never finished.",
+    "Mapping the journey shows where people stop: a page explaining monthly invoicing and cancellation charges, written in contract language, makes managers unsure what they are agreeing to. Several give up there. The developer confirms the existing web sign-up can show a short plain summary and a five-question setup check without a rebuild.",
+    "At the readout, the team presents three options: the original app, a rewritten billing page with a setup check, or both. The Head of Larkway for Business, as business owner, chooses the rewrite and setup check and stops the app.",
+    "The fix ships in five weeks. Without discovery, the team would have spent months on an app for a problem that happened on laptops, on a page the app would not have changed."
+   ],
+   "timeline": [
+    {
+     "when": "Week 1",
+     "what": "Goal set, problem restated"
+    },
+    {
+     "when": "Weeks 2-4",
+     "what": "Ten interviews, journey mapped"
+    },
+    {
+     "when": "Week 5",
+     "what": "Billing page found as drop-off"
+    },
+    {
+     "when": "Week 6",
+     "what": "Owner stops app, picks setup check"
+    },
+    {
+     "when": "Week 11",
+     "what": "Setup check and rewrite live"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "service-manual",
+    "term": "GOV.UK Service Manual",
+    "def": "The UK government's public guide to building digital services. Many teams, in and out of government, borrow its phases and practices."
+   },
+   {
+    "slug": "alpha",
+    "term": "Alpha",
+    "def": "The phase after discovery, where the team builds quick, throwaway prototypes to test ideas with real users."
+   },
+   {
+    "slug": "beta",
+    "term": "Beta",
+    "def": "The phase after alpha, where the team builds the real service and opens it to some or all users while still improving it."
+   },
+   {
+    "slug": "intake",
+    "term": "Intake",
+    "def": "The single route through which people across the organization ask the team for work, so every request is recorded and reviewed."
+   },
+   {
+    "slug": "journey-map",
+    "term": "Journey map",
+    "def": "A diagram of every step a person goes through to get something done, from first need to final outcome, with the pain points marked."
+   },
+   {
+    "slug": "product-owner",
+    "term": "Product owner",
+    "def": "The team member with the final say on what gets built and in what order for one service."
+   }
+  ],
+  "sources": [
+   {
+    "title": "How the discovery phase works (GOV.UK Service Manual)",
+    "url": "https://www.gov.uk/service-manual/agile-delivery/how-the-discovery-phase-works"
+   },
+   {
+    "title": "What each role does in a service team (GOV.UK Service Manual)",
+    "url": "https://www.gov.uk/service-manual/the-team/what-each-role-does-in-service-team"
+   }
+  ],
+  "source_note": "Drawn from the GOV.UK Service Manual, read 21 December 2026; reset in a neutral example setting on 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Points to Build, buy or reuse (1.22)"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Product lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Any team",
+  "travels": "Practice travels"
+ },
+ "roles": {
+  "does": "dr",
+  "works_with": [
+   "pl",
+   "dso",
+   "dev",
+   "res",
+   "dl"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Building the first idea without talking to users",
+   "Discovery that goes on for months with no decision",
+   "Research done, then ignored"
+  ],
+  "key_questions": [
+   "What do we not yet know that could sink this?",
+   "Who have we watched trying to do this today?"
+  ],
+  "signs": [
+   "Each project starts with research on real users",
+   "Discovery ends with a clear go, change or stop"
+  ],
+  "measure": "Share of new projects with a written go, change or stop decision before building starts",
+  "depends_on": [
+   "C015"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Routine",
+    "text": "A fixed time box at the start of each new service or major change, usually four to eight weeks, shorter when risk is low. Small, well-understood changes can go straight to a tested prototype."
+   },
+   {
+    "kind": "Routine",
+    "text": "Research with the people affected, including people with disabilities, low digital skills or limited English."
+   },
+   {
+    "kind": "Record",
+    "text": "A map of the whole journey, and a list of limits such as laws, contracts, records rules and existing systems. Each limit is marked hard or changeable."
+   },
+   {
+    "kind": "People",
+    "text": "A business owner who makes the call at the end, with options that include needing no new software."
+   },
+   {
+    "kind": "Record",
+    "text": "The written decision, go, change course or stop, with the reasons."
+   }
+  ],
+  "status": {
+   "have": "Every new service or major change is researched with the people affected, in a time box or as steady weekly work. The business owner makes a written go, change course or stop decision before building starts.",
+   "partial": "Some projects skip the research, a one-off study drags on with no end date, it leaves out the people affected, or building starts before the decision is written.",
+   "missing": "Projects go straight from request to building, and nobody checks who has the problem."
+  },
+  "proof": [
+   {
+    "look_at": "Decision dates",
+    "how": "For each project started in the past six months, compare the date of the written decision with the date building began. If none started, use the latest one.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "What research changed",
+    "how": "For the last two projects, name one thing in the decision that came from the research and was not in the original request.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Who was heard",
+    "how": "Count the people in the last round of research and the groups they came from. Use totals only, never names or notes.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "Three projects started, and all three decisions came before building. Research turned one app request into a simpler billing page. The last round heard ten people, two of them screen reader users."
+ },
+ "see_also": [
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "Intent Capture & Framing",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "covered"
+  },
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "Market Research",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "partial"
+  },
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "User Stories",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "covered"
+  },
+  {
+   "framework": "DORA capability catalog",
+   "item": "Team experimentation",
+   "url": "https://dora.dev/capabilities",
+   "match": "partial"
+  },
+  {
+   "framework": "DORA capability catalog",
+   "item": "User-centric focus",
+   "url": "https://dora.dev/capabilities",
+   "match": "covered"
+  },
+  {
+   "framework": "GOV.UK Service Standard",
+   "item": "Solve a whole problem for users",
+   "url": "https://www.gov.uk/service-manual/service-standard",
+   "match": "covered"
+  },
+  {
+   "framework": "GOV.UK Service Standard",
+   "item": "Understand users and their needs",
+   "url": "https://www.gov.uk/service-manual/service-standard",
+   "match": "covered"
+  },
+  {
+   "framework": "US Digital Services Playbook",
+   "item": "Address the whole experience, from start to finish",
+   "url": "https://playbook.usds.gov/",
+   "match": "covered"
+  },
+  {
+   "framework": "US Digital Services Playbook",
+   "item": "Understand what people need",
+   "url": "https://playbook.usds.gov/",
+   "match": "covered"
+  }
+ ]
+}

@@ -1,0 +1,469 @@
+{
+ "id": "C063",
+ "number": "4.10",
+ "previous_numbers": [],
+ "area": "Delivery pipeline",
+ "name": "Versioning and change log",
+ "what": "Every release has a version number and an entry in a technical change log, so the team can say exactly what is live and what changed",
+ "needed_by": "First 90 days",
+ "owner_role": "Developer",
+ "notes": "Notes that users and support staff read are 1.10, which draws on this log",
+ "risk": {
+  "level": "Medium",
+  "text": "Nobody can say exactly what is running in production, which slows incident response and makes rollbacks guesswork."
+ },
+ "card": {
+  "story": "As a developer, I want every release versioned with a change log so that I can say what is live, what changed and when a bug first appeared.",
+  "description": "Each release gets a version number and an automatically generated list of what changed. The team can look up which version is live in each environment. This is the technical record; the plain-language notes that people read are written from it (1.10).",
+  "common": [
+   "Semantic Versioning",
+   "Conventional Commits",
+   "Keep a Changelog format",
+   "Release pages on the code host, for example GitHub Releases or GitLab Releases",
+   "A deploy history that shows the version live in each environment"
+  ],
+  "open_source": [
+   "release-please (Apache 2.0): versions and change logs from commits",
+   "Changesets (MIT): change notes written with each pull request",
+   "git-cliff (MIT or Apache 2.0): change log generator"
+  ],
+  "decision": "Choose how releases are named and how much of the log is written by hand. The usual default is a change log generated from commit messages or pull request titles, a number such as 2.3.0 for each release, and the live version shown in one place. A team that deploys on every merge can use the commit ID as the name. The tradeoff: a generated log is complete and nearly free, but only as clear as the messages developers write."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "4.10",
+  "name": "Versioning and change log",
+  "what": {
+   "answer": "Every release gets a version number and an entry in a [[changelog|change log]], the technical list of what changed, so the team can always say what is live and when each change went out.",
+   "category": "It is a practice, usually supported by tools such as [[release-please|release-please]] or [[changesets|Changesets]], the release pages on a code host, such as [[github-releases|GitHub Releases]] or GitLab Releases, and the [[semver|Semantic Versioning]] convention. It sits at the end of the release [[pipeline|pipeline]]. The notes that users and support staff read (1.10) are written from it.",
+   "analogy": "It is like the service record kept with a car: each visit has a date, a number and a list of what was replaced.",
+   "analogy_breaks": "A mechanic fills in a service record by hand, but most of a software [[changelog|change log]] is built automatically from the messages developers already write."
+  },
+  "context": {
+   "center": "Change log",
+   "boxes": [
+    {
+     "label": "Developers",
+     "relation": "write commit messages",
+     "side": "left"
+    },
+    {
+     "label": "Pull requests",
+     "relation": "carry the labels",
+     "side": "left"
+    },
+    {
+     "label": "Release tool",
+     "relation": "builds the log",
+     "side": "left"
+    },
+    {
+     "label": "On-call responder",
+     "relation": "checks what changed",
+     "side": "right"
+    },
+    {
+     "label": "Notes for users (1.10)",
+     "relation": "are written from it",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, nobody can say exactly what is running or what changed last, so bugs are hard to trace, rollbacks are guesswork and incidents take longer.",
+   "paragraphs": [
+    "A small team can ship several times a week. Each release might fix a bug, change a form field and update a library. When something breaks, the first question is what changed. If the answer is spread over a dozen merges and three people's memories, the first hour goes on finding out.",
+    "A version number gives every release a name people can point to. A [[changelog|change log]] lists every change under that name, built from the [[pull-request|pull request]] titles and commit messages the team already writes. A record of which version is live in each [[environment|environment]] closes the loop."
+   ],
+   "gains": [
+    "Anyone can see which version is live, and where",
+    "A bug can be traced to the release that introduced it",
+    "A rollback has a clear target",
+    "Audits, customer questions and user notes draw on one record"
+   ],
+   "costs": [
+    "Developers must write commit messages or labels in a set format",
+    "Vague messages make a complete but useless log",
+    "The tools add a release [[pull-request|pull request]] that has to be reviewed and merged"
+   ],
+   "before": "Booking errors start on a Wednesday, and three people argue about what went out that week.",
+   "after": "The log shows two releases that week, and the second one touched the booking form."
+  },
+  "who": {
+   "answer": "Developers feed the log, the tech lead publishes the release, whoever is on call reads it first in an incident, and the product lead uses it to write notes for users.",
+   "personas": [
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "writes commit messages in the agreed format",
+     "cares": "That the format is quick and the log builds itself.",
+     "frequency": "Every change"
+    },
+    {
+     "role": "Tech lead",
+     "icon": "git",
+     "interaction": "reviews and merges the release [[pull-request|pull request]]",
+     "cares": "That version numbers signal breaking changes honestly.",
+     "frequency": "Every release"
+    },
+    {
+     "role": "On-call responder",
+     "icon": "alert",
+     "interaction": "checks the last release when something breaks",
+     "cares": "Knowing what changed, and what to roll back to.",
+     "frequency": "Every incident"
+    },
+    {
+     "role": "Product lead",
+     "icon": "doc",
+     "interaction": "picks out the changes users will notice",
+     "cares": "A complete list to write from (1.10).",
+     "frequency": "Every release"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Developers label each change as a fix, feature or breaking change, a tool collects those labels into a release [[pull-request|pull request]] with the next version number and log, and each deploy records which version went live.",
+   "zones": [
+    "Laptop",
+    "Code host",
+    "Live service"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "code",
+     "title": "Label the change",
+     "detail": "feat: accept flight numbers"
+    },
+    {
+     "zone": 1,
+     "icon": "git",
+     "title": "Merge to main",
+     "detail": "Reviewed, then merged",
+     "arrow": "review"
+    },
+    {
+     "zone": 1,
+     "icon": "robot",
+     "title": "Release PR opens",
+     "detail": "release-please: v2.3.0",
+     "arrow": "tool runs"
+    },
+    {
+     "zone": 1,
+     "icon": "list",
+     "title": "Log is drafted",
+     "detail": "CHANGELOG.md: Features, Fixes",
+     "arrow": "collects"
+    },
+    {
+     "zone": 1,
+     "icon": "check",
+     "title": "Merge release PR",
+     "detail": "Tag v2.3.0 created",
+     "arrow": "ready",
+     "person": "Tech lead merges"
+    },
+    {
+     "zone": 1,
+     "icon": "flag",
+     "title": "Publish release",
+     "detail": "Release page with the log",
+     "arrow": "triggers"
+    },
+    {
+     "zone": 2,
+     "icon": "cloud",
+     "title": "Deploy and record",
+     "detail": "Live in production: v2.3.0",
+     "arrow": "deploys"
+    },
+    {
+     "zone": 2,
+     "icon": "search",
+     "title": "Look it up",
+     "detail": "What is live? What changed?",
+     "arrow": "when needed"
+    }
+   ],
+   "walk": [
+    "A developer starts the commit message with feat:, fix: or a ! for a breaking change, following the [[conventional-commits|Conventional Commits]] format.",
+    "The change is reviewed and merged to the main branch like any other.",
+    "[[release-please|release-please]] reads the new commits and opens or updates a release [[pull-request|pull request]]. A feature means the middle number goes up, from 2.2.4 to 2.3.0.",
+    "The release [[pull-request|pull request]] includes an updated [[changelog|CHANGELOG.md]] with each change listed under Features or Bug fixes.",
+    "When the tech lead merges it, the tool tags the commit with the version.",
+    "It also creates a release page on the code host, such as a [[github-releases|GitHub Release]], holding the log. The deploy [[pipeline|pipeline]] can use it as its trigger, though on GitHub that needs an extra access token.",
+    "The pipeline deploys and records the version, the time and the [[environment|environment]]. Many teams also have each service report its own version, on a status address or in every log line. Teams that deploy on every merge (4.4) work differently: the commit ID names each deploy, and the numbered release sums up what already shipped.",
+    "When something breaks, the person on call looks up what is live and what changed since the last good version. The product lead uses the same log to write the notes for users (1.10)."
+   ],
+   "edge_cases": [
+    "What if a developer forgets the format? The change still merges, but it is left out of the log, so many teams add a check that rejects badly formatted [[pull-request|pull request]] titles.",
+    "What if a change only touches internal code? With [[release-please|release-please]], types such as chore: do not start a release by default, so the change stays in the Git history until the next feature or fix ships.",
+    "What if the team does not want a tool? GitHub can generate notes from merged [[pull-request|pull request]] titles and labels. GitLab can build a [[changelog|change log]] from commit titles, but only for commits that carry a Changelog line in their message.",
+    "What if a release is rolled back? Record that too. The log should show the version that is live now, not the newest one built."
+   ]
+  },
+  "when": {
+   "answer": "It fits any service that real people use and that changes more than a few times a year.",
+   "fit": [
+    "Customer-facing apps and sites",
+    "Internal tools staff use every day",
+    "APIs that other teams or customers call, where breaking changes matter",
+    "Services subject to audits or customer security reviews"
+   ],
+   "nofit": [
+    "A throwaway prototype shown once in a research session",
+    "Notes written for users and support staff, which are a separate job (1.10)",
+    "Rented software whose vendor publishes its own notes"
+   ],
+   "alternative": "For prototypes and internal-only changes, the team relies on the Git history and [[pull-request|pull request]] descriptions instead of a formal release."
+  },
+  "example": {
+   "answer": "A version number and a change log let Larkway trace a pickup time bug to one release in minutes.",
+   "story": [
+    "Larkway's scheduled rides for business let a travel manager book a colleague's airport ride up to seven days ahead. Travel managers ask to add a flight number so the driver can track delays. A developer adds the field and labels the commit as a feature.",
+    "The next morning, the release tool has opened a release [[pull-request|pull request]] for version 2.3.0, with the new field listed under Features and two small bug fixes below it. The tech lead merges it. The deploy runs, and the deploy history shows 2.3.0 live in production from 8am. The product lead uses the [[changelog|change log]] to write the note for customers and support.",
+    "Two weeks later a travel manager reports a pickup set half an hour too early. Support finds a few more. The earliest was booked on the morning 2.3.0 went out, and none before it.",
+    "The developer opens the log for 2.3.0. One of the two small fixes changed how pickup times are rounded. That is the cause, found in minutes, and the correction goes out that afternoon as 2.5.1, with its own line in the log.",
+    "Without the log, the team would have been guessing which of a dozen changes caused it."
+   ],
+   "timeline": [
+    {
+     "when": "Mon 4pm",
+     "what": "Flight number field merged"
+    },
+    {
+     "when": "Tue 8am",
+     "what": "v2.3.0 live in production"
+    },
+    {
+     "when": "Two weeks on",
+     "what": "Early pickup reported"
+    },
+    {
+     "when": "Same day",
+     "what": "Bug traced to v2.3.0"
+    },
+    {
+     "when": "Same day",
+     "what": "Fix live as v2.5.1"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "changelog",
+    "term": "Change log",
+    "def": "A file, often named CHANGELOG.md, that lists every change in each release under its version number, newest first."
+   },
+   {
+    "slug": "semver",
+    "term": "Semantic Versioning",
+    "def": "A widely used rule for version numbers in the form major.minor.patch. A bug fix raises the last number, a new feature the middle one, and a breaking change the first.",
+    "example": "for example, 2.2.4 to 2.3.0 for a new feature"
+   },
+   {
+    "slug": "conventional-commits",
+    "term": "Conventional Commits",
+    "def": "A format for commit messages that starts each one with a type such as feat: or fix:, so tools can read them."
+   },
+   {
+    "slug": "release-please",
+    "term": "release-please",
+    "def": "An open source tool from Google, often run as a GitHub Action, that reads Conventional Commits, proposes the next version in a pull request and writes the change log."
+   },
+   {
+    "slug": "changesets",
+    "term": "Changesets",
+    "def": "An open source tool, common in JavaScript projects, where each pull request adds a small file describing its change. The files are combined into the change log at release time."
+   },
+   {
+    "slug": "github-releases",
+    "term": "GitHub Releases",
+    "def": "A source host feature that turns a version tag into a page with notes and downloadable files. GitHub calls it Releases, and GitLab has the same idea. GitHub can generate the notes from merged pull requests; GitLab can build a change log from specially marked commits."
+   },
+   {
+    "slug": "pull-request",
+    "term": "Pull request",
+    "def": "A request to merge a set of changes into the main code. Teammates review it before it is merged. GitLab calls it a merge request."
+   },
+   {
+    "slug": "pipeline",
+    "term": "Pipeline",
+    "def": "An automated sequence of steps that runs when code changes, such as testing and deploying, run by a CI service such as GitHub Actions or GitLab CI/CD."
+   },
+   {
+    "slug": "environment",
+    "term": "Environment",
+    "def": "A separate copy of a service used for one stage of work, such as staging or production."
+   }
+  ],
+  "sources": [
+   {
+    "title": "release-please (GitHub repository)",
+    "url": "https://github.com/googleapis/release-please"
+   },
+   {
+    "title": "Automatically generated release notes (GitHub Docs)",
+    "url": "https://docs.github.com/en/repositories/releasing-projects-on-github/automatically-generated-release-notes"
+   },
+   {
+    "title": "Semantic Versioning 2.0.0",
+    "url": "https://semver.org/"
+   },
+   {
+    "title": "Viewing deployment history (GitHub Docs)",
+    "url": "https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/view-deployment-history"
+   }
+  ],
+  "source_note": "Drawn from the release-please project README and GitHub Docs on generated release notes, read 23 December 2026, and the Semantic Versioning site and GitHub Docs on deployment history, read 25 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Renamed from \"Release notes and change log\" to \"Versioning and change log\""
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Now the technical record of what is live; plain-language notes left to 1.10"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Reviewed: independent review of this round's changes applied"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Tech lead",
+  "last_reviewed": "2026-12-25",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: reviewed text"
+ },
+ "roles": {
+  "does": "dev",
+  "works_with": [
+   "pl",
+   "sup",
+   "tl"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "No record of what changed in each release",
+   "Commit messages such as \"fixes\", which make a useless log",
+   "Changes made straight to the live service, outside any release",
+   "Version numbers that say nothing about breaking changes"
+  ],
+  "key_questions": [
+   "Which version is running in production right now, and how do we know?",
+   "What changed in the last release, and where is it written?",
+   "Which version would we roll back to?"
+  ],
+  "signs": [
+   "Each release has a version and a log entry",
+   "Anyone on the team can see which version is live in each environment",
+   "Bugs are traced to a release, not guessed"
+  ],
+  "measure": "Releases with no version or log entry",
+  "depends_on": [
+   "C057"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "How releases are named: a number such as 2.3.0, or the commit ID if you deploy on every merge. It says how breaking changes are marked."
+   },
+   {
+    "kind": "Tool",
+    "text": "A change log built from commit messages or pull request titles, and a rule that those say what changed."
+   },
+   {
+    "kind": "Record",
+    "text": "One place that shows the version live in each environment, updated after a rollback too."
+   },
+   {
+    "kind": "Written rule",
+    "text": "Nothing changes on the live service outside a release."
+   }
+  ],
+  "status": {
+   "have": "Every release has a version and a clear log entry, and nothing changes on the live service outside a release. Anyone on the team can look up what is live in each environment, even after a rollback.",
+   "partial": "Some releases have no version or entry, the log says little more than \"fixes\", changes reach the live service outside a release, or only one person can say what is live.",
+   "missing": "Releases have no names and no list of changes, so finding out what is live takes guesswork."
+  },
+  "proof": [
+   {
+    "look_at": "Three quick questions",
+    "how": "Ask a teammate who did not run the last release: what is live, what changed, and which version would we go back to? Check the answers against the service itself.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Last ten deploys",
+    "how": "Match the deploy history to the change log. Each deploy, rollbacks included, has a version and a line that makes sense.",
+    "when": "Every 12 months"
+   }
+  ],
+  "proof_example": "Our designer answered all three questions in two minutes, and the service agreed. Nine of ten deploys had a clear log line. The tenth just said \"update\", so we rewrote it."
+ },
+ "see_also": [
+  {
+   "framework": "EnterpriseReady",
+   "item": "Change Management",
+   "url": "https://www.enterpriseready.io/",
+   "match": "covered"
+  },
+  {
+   "framework": "GOV.UK Service Standard",
+   "item": "Iterate and improve frequently",
+   "url": "https://www.gov.uk/service-manual/service-standard",
+   "match": "covered"
+  }
+ ]
+}

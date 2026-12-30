@@ -1,0 +1,442 @@
+{
+ "id": "C230",
+ "number": "3.21",
+ "previous_numbers": [],
+ "area": "Engineering",
+ "name": "When something you depend on fails",
+ "what": "For each outside service the product relies on, what users get when it is slow or down, decided at design time and tested",
+ "needed_by": "Before first launch",
+ "owner_role": "Tech lead",
+ "notes": "Fallback when AI fails (12.4) covers AI models. The incident process (6.7) covers what people do during an outage. This item covers what the product does by itself",
+ "risk": {
+  "level": "Medium",
+  "text": "A payment, maps or sign-in provider goes down and takes the whole product with it, including the parts that never needed it, while users see a frozen page and try again."
+ },
+ "card": {
+  "story": "As a tech lead, I want an agreed answer for each outside service we rely on so that when one fails, users keep what still works and get a clear message about the rest.",
+  "description": "Products rely on outside services for payments, maps, sign-in, email and more, and each one fails at times. For each one the team decides in advance whether to wait, try again, use saved data, offer less or stop with a clear message, then tests that choice by switching the service off.",
+  "common": [
+   "A one-page table of outside services and what happens when each fails",
+   "Time limits, limited retries and circuit breakers, built into many cloud and web libraries",
+   "Saved copies of data that changes slowly",
+   "A queue for work that can wait, such as emails",
+   "A stand-in for the outside service that can be made slow or broken, or tools that disrupt your own cloud setup, for example AWS Fault Injection Service or Azure Chaos Studio"
+  ],
+  "open_source": [
+   "Resilience4j (Apache 2.0), time limits, retries and circuit breakers for Java",
+   "Polly (BSD 3-Clause), the same for .NET; from its next major version, companies that earn at least $20,000 from a product using it are asked for $20 a month",
+   "Tenacity (Apache 2.0), retries for Python",
+   "Toxiproxy (MIT), makes a connection slow or broken for testing"
+  ],
+  "decision": "Choose, for each outside service, what users get when it is slow or down: wait, try again, use saved data, offer less, or stop with a clear message. The usual default is a short time limit on every call, one or two retries only where repeating is safe, a clear message for tasks that cannot go on, and everything else kept working. The tradeoff: a richer fallback keeps more users going, but it is extra code to write, test and keep correct, so stopping with a clear message is often the right answer."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "name": "When something you depend on fails",
+  "what": {
+   "answer": "This is the plan for what your product does by itself when a service it relies on, such as payments, maps or sign-in, is slow or down.",
+   "category": "It is a design decision, made once for each outside service, or [[dependency|dependency]]. The [[incident-process|incident process]] says what people do in an outage. This says what users see in the first minute, before anyone has been called.",
+   "analogy": "It is like a cafe deciding in advance what to do if the card machine stops: take cash, write down the order, or put up a sign. The coffee still gets made.",
+   "analogy_breaks": "Cafe staff notice at once and adapt. Software does only what someone wrote in advance."
+  },
+  "context": {
+   "center": "Your product",
+   "boxes": [
+    {
+     "label": "Payments",
+     "relation": "takes the money",
+     "side": "left"
+    },
+    {
+     "label": "Maps",
+     "relation": "gives distances",
+     "side": "left"
+    },
+    {
+     "label": "Sign-in",
+     "relation": "proves who you are",
+     "side": "left"
+    },
+    {
+     "label": "Users",
+     "relation": "see what still works",
+     "side": "right"
+    },
+    {
+     "label": "On-call person",
+     "relation": "gets the alert",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without a plan, one failing provider can take down your whole product, including the parts that never needed it.",
+   "paragraphs": [
+    "Every outside service fails at times, and you cannot fix it when it does. What you control is how far the damage spreads. If a page waits for maps with no [[time-limit|time limit]], it freezes. Waiting pages pile up, use up the servers, and soon people who only wanted an invoice cannot get in either.",
+    "The choice is also a product decision. Should a customer be able to book when the price cannot be checked? That is hard to answer well in the middle of an outage and easy to answer in a design meeting."
+   ],
+   "gains": [
+    "A provider outage hurts one feature, not the whole product",
+    "Users know what happened and what to do next",
+    "The on-call person starts from a known state"
+   ],
+   "costs": [
+    "Each fallback is code to write, test and maintain",
+    "Saved data can be out of date",
+    "Testing means switching things off on purpose"
+   ],
+   "before": "Maps is down, so the invoice page will not load either.",
+   "after": "Maps is down. New quotes pause with a clear message and all else works."
+  },
+  "who": {
+   "answer": "The tech lead keeps the table, the product lead decides what users should get, developers build and test it, and users feel the result.",
+   "personas": [
+    {
+     "role": "Tech lead",
+     "icon": "code",
+     "interaction": "lists the services and keeps the table",
+     "cares": "No surprise links between parts.",
+     "frequency": "Each new service"
+    },
+    {
+     "role": "Product lead",
+     "icon": "list",
+     "interaction": "decides what users get in each case",
+     "cares": "That the main task keeps going where it safely can.",
+     "frequency": "Each new service"
+    },
+    {
+     "role": "Developer",
+     "icon": "gear",
+     "interaction": "builds the limits and tests them",
+     "cares": "Clear answers before writing code.",
+     "frequency": "Each new service"
+    },
+    {
+     "role": "On-call responder",
+     "icon": "phone",
+     "interaction": "relies on it during an outage",
+     "cares": "Knowing what the product is already doing.",
+     "frequency": "In outages"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "person",
+     "interaction": "see less, or a clear message, not a frozen page",
+     "cares": "Knowing if their booking or payment went through.",
+     "frequency": "In outages"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The team lists its outside services, picks an answer for each, builds that answer with time limits, and then switches each service off in a test to see what happens.",
+   "zones": [
+    "Design",
+    "Your product",
+    "Test and live"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "List the services",
+     "detail": "Payments, maps, sign-in, email"
+    },
+    {
+     "zone": 0,
+     "icon": "chat",
+     "title": "Pick an answer",
+     "detail": "Wait, retry, saved, less, stop",
+     "arrow": "for each",
+     "person": "Product lead decides"
+    },
+    {
+     "zone": 1,
+     "icon": "clock",
+     "title": "Set time limits",
+     "detail": "Give up after a few seconds",
+     "arrow": "build"
+    },
+    {
+     "zone": 1,
+     "icon": "gear",
+     "title": "Retry with care",
+     "detail": "Only if repeating is safe",
+     "arrow": "then"
+    },
+    {
+     "zone": 1,
+     "icon": "lock",
+     "title": "Stop calling",
+     "detail": "Pause after repeated failures",
+     "arrow": "still failing"
+    },
+    {
+     "zone": 1,
+     "icon": "doc",
+     "title": "Show the answer",
+     "detail": "Saved data, less, or a message",
+     "arrow": "fall back"
+    },
+    {
+     "zone": 2,
+     "icon": "search",
+     "title": "Switch it off",
+     "detail": "Try each one in a test",
+     "arrow": "check"
+    },
+    {
+     "zone": 2,
+     "icon": "alert",
+     "title": "Alert in real use",
+     "detail": "On-call knows it is on fallback",
+     "arrow": "live"
+    }
+   ],
+   "walk": [
+    "The team lists every outside service the product calls, and what users cannot do without it.",
+    "For each one, the product lead and tech lead choose an answer. Email can wait in a [[queue|queue]]. A list of airports can come from a saved copy. If a payment cannot be confirmed, the user is told it is being checked and not to pay again.",
+    "Every call gets a [[time-limit|time limit]], so a slow provider counts as a failed one. Some common code libraries wait forever unless you set one.",
+    "A short failure often clears by itself, so the product may try once or twice more. Each wait is a little longer and slightly random, so that everyone does not retry at the same moment. It never retries after a clear refusal, such as a declined card. A payment that timed out may still have gone through, so the retry carries the same [[idempotency-key|idempotency key]], if the provider supports one, and the customer is not charged twice. If there is still no answer, the product asks the provider what happened before it says the payment failed.",
+    "After repeated failures a [[circuit-breaker|circuit breaker]] stops the calls for a while. Users get an answer at once, and the provider gets room to recover. Now and then it lets one call through to check. A small product with few calls may not need one.",
+    "The user sees the agreed answer. A good message says what is not working, whether anything was saved or charged, or is still being checked, and what to do now.",
+    "Before launch, each service is switched off and also made slow in a test environment. Slow is often worse than down.",
+    "When a fallback starts in real use, an alert tells the on-call person. Otherwise a product can run on old data for days without anyone knowing."
+   ],
+   "edge_cases": [
+    "What if we use saved data? Check that the provider's terms let you keep it, because some maps services limit this. Decide how old is too old, and show the time it was saved if it matters to the user.",
+    "What if the service checks something, such as sign-in, permission or fraud? If the check cannot run, the safe answer is usually to refuse, not to let everyone through. People already signed in can often carry on until their session ends.",
+    "What about a second provider? It helps for services you cannot do without, but it is a second contract, a second connection and one more thing to test.",
+    "What if the service is an AI model? That is covered in Fallback when AI fails (12.4)."
+   ]
+  },
+  "when": {
+   "answer": "Do it at design time for every product that calls an outside service, and again each time you add one.",
+   "fit": [
+    "Taking payments, bookings or applications",
+    "Sign-in through another company",
+    "Any page that calls several services"
+   ],
+   "nofit": [
+    "A site with no outside calls",
+    "A prototype that only the team uses"
+   ],
+   "alternative": "An internal tool can often use one rule for everything: a time limit and a message that says to try again later."
+  },
+  "example": {
+   "answer": "When Larkway's maps provider failed one Friday, new quotes paused but every booked ride went ahead, because the team had switched maps off in a test weeks before.",
+   "story": [
+    "In the week 5 design review, Omar, the tech lead, lists the five outside services that Scheduled rides for business calls: maps, payments, sign-in, text messages and the AI price model. Priya, the product lead, picks an answer for each.",
+    "For maps, she chooses to stop. A guessed distance means a wrong price, so new quotes will pause with a message. Rides already booked must carry on, using the pickup, drop-off and price saved with each booking. If payments is down, the on-call developer can switch to taking bookings and charging cards later. Text messages will wait in a [[queue|queue]], and any that would arrive too late to help are dropped.",
+    "In week 11, Jess, a developer, switches maps off in the test environment. New quotes stop as planned. But the page of booked rides freezes too, because it loads a small map. She adds a three-second limit and shows the address instead.",
+    "On a Friday after launch, at 4:40pm, the maps provider fails. Travel managers who ask for a quote are told that new quotes are paused and booked rides are not affected. The on-call developer gets an alert. The provider recovers at 6:10pm, and quotes start again by themselves.",
+    "Without the test, the first people to find the frozen page would have been travelers looking for their ride."
+   ],
+   "timeline": [
+    {
+     "when": "Week 5",
+     "what": "An answer agreed for five services"
+    },
+    {
+     "when": "Week 11",
+     "what": "Maps switched off, frozen page found"
+    },
+    {
+     "when": "Friday 4:40pm",
+     "what": "Real outage: only new quotes pause"
+    },
+    {
+     "when": "6:10pm",
+     "what": "Maps back, quotes restart"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "dependency",
+    "term": "Dependency",
+    "def": "Something your product needs in order to work, such as another company's payment service."
+   },
+   {
+    "slug": "incident-process",
+    "term": "Incident process",
+    "def": "The agreed steps people follow when a service breaks: who leads, who is told and how it is fixed."
+   },
+   {
+    "slug": "time-limit",
+    "term": "Time limit",
+    "def": "The longest a product waits for an answer before giving up. Developers call it a timeout."
+   },
+   {
+    "slug": "queue",
+    "term": "Queue",
+    "def": "A waiting line for work. Items stay safe in it and are handled when the service is back."
+   },
+   {
+    "slug": "idempotency-key",
+    "term": "Idempotency key",
+    "def": "A unique label sent with a request, so that if the same request arrives twice it is carried out only once."
+   },
+   {
+    "slug": "circuit-breaker",
+    "term": "Circuit breaker",
+    "def": "Code that stops calling a service after repeated failures, then tests it now and then until it works again."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Timeouts, retries, and backoff with jitter (AWS Builder Center)",
+    "url": "https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter"
+   },
+   {
+    "title": "Circuit Breaker pattern (Microsoft Azure Architecture Center)",
+    "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker"
+   },
+   {
+    "title": "Addressing Cascading Failures (Google SRE book)",
+    "url": "https://sre.google/sre-book/addressing-cascading-failures/"
+   },
+   {
+    "title": "Circuit Breaker (Martin Fowler)",
+    "url": "https://martinfowler.com/bliki/CircuitBreaker.html"
+   }
+  ],
+  "source_note": "Drawn from guidance by Amazon, Microsoft and Google and an article by Martin Fowler, read 24 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-24",
+    "change": "Added after review: only AI features were asked what the service does when a provider fails"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-29",
+    "change": "Said who pays the Polly maintenance fee and how much"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Tech lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": [
+   "Polly maintenance fee: $20 a month for companies earning $20,000 or more from a product that uses it, from the next major version after 16 November 2026. Not released on 29 December 2026 (latest 8.9.1). Look again June 2027"
+  ]
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-24"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "Practice travels"
+ },
+ "roles": {
+  "does": "tl",
+  "works_with": [
+   "pl",
+   "dev",
+   "dr",
+   "oc"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": [
+   "outside_users",
+   "charges"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "No time limit on a call, so one slow provider freezes the whole product",
+   "Trying again at once and without end, which adds load to a service that is already struggling",
+   "A fallback that was written once and never tested"
+  ],
+  "key_questions": [
+   "Which outside services would stop our users today, and what would they see?",
+   "If we try this call again, could someone be charged or booked twice?"
+  ],
+  "signs": [
+   "Every outside service is in the table, with an agreed answer and an owner",
+   "Each one has been switched off on purpose in a test environment"
+  ],
+  "measure": "Share of outside services with an agreed answer that has been tested in the last year",
+  "depends_on": [
+   "C052"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Record",
+    "text": "A table of every outside service the product calls. Each has an owner and an agreed answer for when it is slow or down: wait, try again, use saved data, offer less or stop with a clear message."
+   },
+   {
+    "kind": "Setting",
+    "text": "A short time limit on every call. Retries are few, and only where repeating cannot charge or book someone twice."
+   },
+   {
+    "kind": "Setting",
+    "text": "If a sign-in, permission or fraud check cannot run, the product refuses rather than letting people through."
+   },
+   {
+    "kind": "Setting",
+    "text": "An alert tells on-call when a fallback starts."
+   },
+   {
+    "kind": "Routine",
+    "text": "Before launch, each service is switched off and also made slow in a test environment."
+   }
+  ],
+  "status": {
+   "have": "Every outside service has an agreed answer that is built, with a time limit on each call. Retries cannot charge or book twice, failed safety checks refuse, and on-call is alerted.",
+   "partial": "Some failures are handled, but some services have no agreed answer, an answer is not built, calls have no time limit, retries could repeat a charge, failed safety checks let people through, or fallbacks start without an alert.",
+   "missing": "Nobody has decided what users see when an outside service fails, and nothing in the product handles it."
+  },
+  "proof": [
+   {
+    "look_at": "A service switched off",
+    "how": "In a test environment, switch one service off, then make it slow. Users see the agreed answer, the rest of the product works, and the alert arrives. If it is a sign-in, permission or fraud check, nobody gets through unchecked.",
+    "when": "Every 3 months, covering every service within a year"
+   },
+   {
+    "look_at": "A repeated payment",
+    "how": "In a test environment with test cards, make a payment time out and retry. One charge is recorded. If you take no payments, use a booking or a sent form.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "Table against code",
+    "how": "Compare the table with the outside services the product really calls. Count those with an agreed answer tested in the past year.",
+    "when": "Every 3 months"
+   }
+  ],
+  "proof_example": "With maps switched off, new quotes paused, booked rides still loaded and the alert arrived in a minute. The timed-out payment was charged once. All five services are in the table, and four were tested in the past year. The fifth is next.",
+  "small_team": "A small internal tool can use one rule for everything: a time limit and a message to try again later. A product that takes payments still needs an answer for each service."
+ },
+ "see_also": [
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "NFR Design",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "covered"
+  },
+  {
+   "framework": "GOV.UK Service Standard",
+   "item": "Operate a reliable service",
+   "url": "https://www.gov.uk/service-manual/service-standard",
+   "match": "covered"
+  }
+ ]
+}

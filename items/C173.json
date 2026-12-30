@@ -1,0 +1,425 @@
+{
+ "id": "C173",
+ "number": "12.9",
+ "previous_numbers": [],
+ "area": "AI in the product",
+ "name": "AI observability",
+ "what": "Traces of each AI call (inputs, outputs, cost and quality over time), and a repeat of the fairness test on real results",
+ "needed_by": "Before first launch",
+ "owner_role": "Platform and operations lead",
+ "notes": "",
+ "risk": {
+  "level": "Medium",
+  "text": "When an AI feature misbehaves or its costs spike, the team cannot see which calls caused it."
+ },
+ "card": {
+  "story": "As a developer, I want a trace of each AI call with inputs, outputs, cost and quality so that I can debug bad answers and spot drift.",
+  "description": "AI observability records every model call and the steps around it. Dashboards show cost, speed and quality scores over time, and a scheduled fairness test compares results across groups, so problems are found before users report them.",
+  "common": [
+   "OpenTelemetry tracing of model calls",
+   "Langfuse (MIT core, self-hostable)",
+   "Arize Phoenix (source-available, Elastic License 2.0)",
+   "Vendor dashboards for usage and errors"
+  ],
+  "open_source": [
+   "OpenTelemetry (Apache 2.0) with GenAI semantic conventions",
+   "Langfuse (MIT core, now part of ClickHouse) for traces and scoring"
+  ],
+  "decision": "Choose how much of each AI call to record, and who can see it. The usual default is to trace every call with OpenTelemetry, so the data can move between tools, mask personal details before storing, keep traces for a set period, limit who can read them, score a sample of live answers, and repeat the fairness test on a schedule. The tradeoff: fuller text makes bad answers easier to fix but puts more personal data at risk; storing less is safer but leaves some problems unexplained."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "12.9",
+  "name": "AI observability",
+  "what": {
+   "answer": "AI observability means recording a [[trace|trace]] of every AI call, including the question, the documents fetched, the answer, the cost and the time taken, and watching quality scores over time on a dashboard.",
+   "category": "It is an operations capability, the AI part of the team's monitoring. It is built with [[opentelemetry|OpenTelemetry]] and a back end such as the open source Langfuse, the source-available Arize Phoenix, or a cloud provider's monitoring service. It sits next to the eval suite (12.1), and it supplies the data for repeating the fairness test set in the AI risk assessment (12.5).",
+   "analogy": "It is like a flight data recorder plus the airline's daily report: one shows what happened on a single flight, the other whether the whole fleet is slipping.",
+   "analogy_breaks": "Flight recorders are read only after something goes wrong, but AI traces are also scored every day, because a model can drift into bad answers without any crash."
+  },
+  "context": {
+   "center": "AI observability",
+   "boxes": [
+    {
+     "label": "Customer app",
+     "relation": "sends questions",
+     "side": "left"
+    },
+    {
+     "label": "Tracing library",
+     "relation": "records each step",
+     "side": "left"
+    },
+    {
+     "label": "Model and search",
+     "relation": "are traced",
+     "side": "left"
+    },
+    {
+     "label": "Trace store",
+     "relation": "stores the traces",
+     "side": "right"
+    },
+    {
+     "label": "Dashboard and alerts",
+     "relation": "show cost and quality",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, when an AI feature gives a bad answer or its costs spike, the team cannot see which calls caused it or why.",
+   "paragraphs": [
+    "Ordinary monitoring tells you a service is up and how fast it answers. An AI service can be up, fast and wrong. When a customer reports a bad answer, a developer without a trace cannot see what was asked, which documents the feature looked up, or what the model received.",
+    "Traces answer those questions for each call. Together they show trends: cost per day, slow calls, and quality scores from an automatic judge, a second AI model that grades a sample of real answers. A drop in the score is often the first sign that data or a model changed. An average can still hide a group of people who get worse results, so the fairness test from before launch is run again on live data."
+   ],
+   "gains": [
+    "Bad answers can be traced to their cause",
+    "Cost spikes point to specific features or prompts",
+    "Quality drift is seen before customers complain",
+    "Unfair results show up after launch, not only before it"
+   ],
+   "costs": [
+    "Traces contain what customers typed, so they need privacy controls",
+    "Storing every trace costs money; sampling needs tuning",
+    "Traces may be needed for legal or privacy requests"
+   ],
+   "before": "A booker says the assistant gave the wrong airport pickup spot, and the developer has no way to see the conversation.",
+   "after": "The developer finds the trace, sees an outdated help page was fetched, and fixes the source."
+  },
+  "who": {
+   "answer": "The platform lead runs it, developers read traces to debug, the product lead watches quality trends, and privacy sets what is kept.",
+   "personas": [
+    {
+     "role": "Platform and operations lead",
+     "icon": "server",
+     "interaction": "sets up tracing, storage and alerts",
+     "cares": "Complete traces with customer data protected.",
+     "frequency": "Set up once, checked weekly"
+    },
+    {
+     "role": "Developer",
+     "icon": "bug",
+     "interaction": "reads traces to debug bad answers",
+     "cares": "Seeing exactly what the model saw.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Product lead",
+     "icon": "chart",
+     "interaction": "watches quality and cost trends",
+     "cares": "Spotting a slide in quality early.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Records and privacy",
+     "icon": "shield",
+     "interaction": "approves what is stored and for how long",
+     "cares": "Retention that follows privacy law and policy.",
+     "frequency": "When retention is set or changed"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The app's code records a span for each step of an AI call, sends them to a trace store, removes personal details, scores a sample, and alerts when cost or quality crosses a line. The fairness test is repeated on the same data.",
+   "zones": [
+    "App",
+    "Trace store",
+    "Team"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "code",
+     "title": "Instrument code",
+     "detail": "OpenTelemetry SDK in the app"
+    },
+    {
+     "zone": 0,
+     "icon": "search",
+     "title": "Span: retrieval",
+     "detail": "3 help pages fetched",
+     "arrow": "each call"
+    },
+    {
+     "zone": 0,
+     "icon": "robot",
+     "title": "Span: model call",
+     "detail": "Model, tokens in/out, 1.8 s",
+     "arrow": "then"
+    },
+    {
+     "zone": 1,
+     "icon": "lock",
+     "title": "Redact and store",
+     "detail": "Mask emails, phones; 90 days",
+     "arrow": "export"
+    },
+    {
+     "zone": 1,
+     "icon": "check",
+     "title": "Score a sample",
+     "detail": "5% judged for groundedness",
+     "arrow": "daily"
+    },
+    {
+     "zone": 1,
+     "icon": "alert",
+     "title": "Watch for drift",
+     "detail": "Score, cost, gaps between groups",
+     "arrow": "threshold"
+    },
+    {
+     "zone": 2,
+     "icon": "eye",
+     "title": "Open the trace",
+     "detail": "Find the bad call by time",
+     "arrow": "investigate",
+     "person": "Developer"
+    }
+   ],
+   "walk": [
+    "Developers add [[opentelemetry|OpenTelemetry]] to the app. Many AI libraries record AI calls automatically once it is switched on.",
+    "Each step becomes a [[span|span]]: here, the search that fetched three help pages to answer from.",
+    "The model call is another [[span|span]], with the exact model and prompt version, [[token|tokens]] in and out, cost and time taken.",
+    "Before storage, emails, phone numbers and other personal details are masked. [[trace|Traces]] go to the trace store and are kept for a period the privacy owner approves. Only the people who need them to fix problems can open them, and access is logged.",
+    "Every day an automatic judge scores a small sample of real answers, for example for [[groundedness|groundedness]]: whether each answer is supported by the pages it fetched. Each week, someone who knows the subject also reads a few dozen, because people spot problems nobody told the judge to look for.",
+    "Alerts fire if the quality score drops below a set line or cost per day jumps. On a schedule, such as monthly or quarterly, the data lead also repeats the fairness test from the risk assessment (12.5) on real results, against the same pass or fail line. That means comparing groups, such as pickup areas or languages.",
+    "When a customer reports a problem, the developer finds the trace by time and feature and sees every step."
+   ],
+   "edge_cases": [
+    "What if a customer types sensitive personal information? Redaction catches common patterns, but treat every stored trace as if it holds personal data.",
+    "What if you do not know which group people belong to? Do not guess from their name. Compare something the service already holds, such as area or language, with privacy approval. Small groups need several months of data before a gap means much, so keep monthly totals for each group after the traces are deleted.",
+    "What if a customer asks for their data under privacy law, such as GDPR or a US state privacy law? Traces kept under a clear rule can be searched and exported."
+   ]
+  },
+  "when": {
+   "answer": "Every AI feature in production needs tracing from launch; quality scoring matters most for features that answer customers.",
+   "fit": [
+    "Chat assistants and question answering",
+    "Features that fetch documents before answering",
+    "Agents that call several tools in a row",
+    "Any AI feature with a budget to watch"
+   ],
+   "nofit": [
+    "Short experiments with fake data",
+    "One-off batch jobs checked by a person afterwards"
+   ],
+   "alternative": "For experiments, developers read the tool's own console logs and skip long-term storage."
+  },
+  "example": {
+   "answer": "At Larkway, a trace showed the booking assistant was answering from a stale page, and the fix took an hour instead of days of guessing.",
+   "story": [
+    "A travel booker emails that the assistant told her staff to meet their driver at the old airport pickup zone. The airport moved ride pickups to a new garage a month ago, and three staff members missed their rides.",
+    "The developer searches the booking assistant's traces for Monday afternoon, when she asked. The trace shows the question, the three help pages the search fetched, and the answer. One page still describes the old pickup zone.",
+    "The dashboard shows that customers' \"This is wrong\" flags on airport questions had been climbing since the move, and nobody had set an alert on them. The [[groundedness|groundedness]] score had stayed high, because the answers matched the page they came from. The page itself was out of date.",
+    "The page's owner retires the old page (12.14), the developer adds a check that prefers the newest dated page, and the product lead adds an alert on customer flags by topic. The [[trace|trace]] becomes a new eval case.",
+    "Without traces, the stale page would have kept sending business riders to the wrong curb."
+   ],
+   "timeline": [
+    {
+     "when": "Four weeks",
+     "what": "Wrong-answer flags slowly climb"
+    },
+    {
+     "when": "Tuesday 6am",
+     "what": "Three riders sent to the old zone"
+    },
+    {
+     "when": "Tuesday 9am",
+     "what": "Trace shows a stale page was used"
+    },
+    {
+     "when": "Tuesday 10am",
+     "what": "Page retired; alert and eval added"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "trace",
+    "term": "Trace",
+    "def": "A record of everything that happened while handling one request, made of linked steps, so you can follow it from start to finish."
+   },
+   {
+    "slug": "opentelemetry",
+    "term": "OpenTelemetry",
+    "def": "An open source standard and set of libraries for recording traces, metrics and logs from software. Its conventions for AI calls let different tools read the same data, but they are still in development, so field names can change."
+   },
+   {
+    "slug": "span",
+    "term": "Span",
+    "def": "One step inside a trace, such as a search or a model call, with its start time, end time and details."
+   },
+   {
+    "slug": "token",
+    "term": "Token",
+    "def": "The unit AI models count and bill by: a short piece of a word."
+   },
+   {
+    "slug": "groundedness",
+    "term": "Groundedness",
+    "def": "Whether an AI answer is supported by the source documents it was given, rather than made up or taken from elsewhere."
+   }
+  ],
+  "sources": [
+   {
+    "title": "OpenTelemetry GenAI semantic conventions (GitHub repository)",
+    "url": "https://github.com/open-telemetry/semantic-conventions-genai"
+   },
+   {
+    "title": "Langfuse joins ClickHouse (Langfuse blog)",
+    "url": "https://langfuse.com/blog/joining-clickhouse"
+   },
+   {
+    "title": "Arize Phoenix (GitHub repository)",
+    "url": "https://github.com/Arize-ai/phoenix"
+   },
+   {
+    "title": "AI RMF Core, Measure function (NIST)",
+    "url": "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/"
+   }
+  ],
+  "source_note": "Drawn from the OpenTelemetry and Phoenix repositories, the Langfuse blog and NIST's AI RMF Core, read 25 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Repeats the fairness test on live results on a schedule"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Reviewed: independent review of this round's changes applied"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Platform and operations lead",
+  "last_reviewed": "2026-12-25",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "plat",
+  "works_with": [
+   "dev",
+   "pl",
+   "rec"
+  ]
+ },
+ "fit": {
+  "applies_if": {
+   "any": [
+    "ai_in_product"
+   ]
+  },
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "No logs of AI calls",
+   "Logging personal data in prompts",
+   "No alert when quality drops, or only an average that hides one group"
+  ],
+  "key_questions": [
+   "Could we see what the model was asked and said for a reported problem?",
+   "Would we notice if quality fell, for everyone or for one group?"
+  ],
+  "signs": [
+   "AI calls are logged safely and monitored",
+   "Quality drops raise alerts, and the fairness test runs on schedule"
+  ],
+  "measure": "Time to detect a drop in AI quality",
+  "depends_on": [
+   "C081"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Setting",
+    "text": "Every AI call leaves a trace: each step, the model and prompt version, the answer, cost and time."
+   },
+   {
+    "kind": "Setting",
+    "text": "Personal details are masked before storage. Traces are deleted after a period the privacy owner approves, only the people who need them can open them, and access is logged."
+   },
+   {
+    "kind": "Routine",
+    "text": "An automatic judge scores a small sample of answers every day. Each week, someone who knows the subject reads a few dozen, with personal details masked."
+   },
+   {
+    "kind": "Setting",
+    "text": "Alerts to a named person when quality drops below a set line or daily cost jumps."
+   },
+   {
+    "kind": "Routine",
+    "text": "The data lead repeats the fairness test from the risk assessment (12.5) on real results, monthly or quarterly, against the same pass line."
+   }
+  ],
+  "status": {
+   "have": "Every live AI feature is traced, with personal details masked, access limited and old traces deleted on time. Quality is scored on a sample, alerts reach a named person, and the fairness test repeats on schedule.",
+   "partial": "Calls are recorded, but some features are left out, personal details are unmasked, too many people can open traces, old ones are never deleted, or nobody scores quality, gets alerts or repeats the fairness test.",
+   "missing": "AI calls leave no usable record, so a reported bad answer cannot be looked up."
+  },
+  "proof": [
+   {
+    "look_at": "One test question",
+    "how": "Ask a live feature a harmless question containing a made-up name, email and phone number. Find its trace. Every step, the version and the cost are there, and the made-up details are masked.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "A test alert",
+    "how": "In a test environment, feed in poor scores and a cost jump. Both alerts reach the right person. Note how long they took.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Access and deletion",
+    "how": "Compare who can open traces with who needs to. Check that the oldest trace is within the agreed period, by its date only.",
+    "when": "Every 3 months"
+   }
+  ],
+  "proof_example": "The test question was found in two minutes with its email and phone masked, but the made-up name was not, so the rule was fixed. Both test alerts arrived within ten minutes, and two people who no longer needed access were removed."
+ },
+ "see_also": []
+}

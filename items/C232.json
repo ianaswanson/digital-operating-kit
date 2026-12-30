@@ -1,0 +1,424 @@
+{
+ "id": "C232",
+ "number": "5.20",
+ "previous_numbers": [],
+ "area": "Cloud platform",
+ "name": "Email sending and domain protection",
+ "what": "How the product sends email so that it arrives, and how others are stopped from sending email in your name",
+ "needed_by": "Before first launch",
+ "owner_role": "Platform and operations lead",
+ "notes": "Domains and certificates (5.14) covers the web address. This item covers email sent from it. The same questions apply to text messages and push notices",
+ "risk": {
+  "level": "High",
+  "text": "Password resets and receipts land in spam, so customers cannot get in or think they were not charged, and a criminal sends fake invoices from what looks like your address."
+ },
+ "card": {
+  "story": "As a platform and operations lead, I want our email to arrive and nobody else to send as us so that customers get their receipts and password resets and can trust them.",
+  "description": "Products send receipts, password resets, reminders and news. Mail providers check whether each message really comes from the name it claims, and put the rest in spam or refuse it. This item sets up those proofs, picks a sending service and watches for messages that do not arrive.",
+  "common": [
+   "An email sending service, for example Amazon SES, Mailgun, Postmark or SendGrid",
+   "SPF, DKIM and DMARC records for every domain that sends email, and records that refuse everything for domains that send none",
+   "Separate sending names for account messages and for news",
+   "DMARC reports read by a tool, not by hand",
+   "For text messages and push notices, a sending service with a registered sender name where the country asks for one"
+  ],
+  "open_source": [
+   "Mailpit (MIT), catches test email so it never reaches real people",
+   "parsedmarc (Apache 2.0), turns DMARC reports into something readable",
+   "MJML (MIT), builds emails that look right in most mail apps",
+   "listmonk (AGPL 3.0), a newsletter manager you host, which sends through your sending service"
+  ],
+  "decision": "Choose which service sends your email, and how strictly other mail providers should treat messages that fail the check for your name. The usual default is a hosted sending service, SPF, DKIM and DMARC on every domain that sends, and a policy that starts at watch only and moves to refuse once every real sender passes. The tradeoff: a strict policy stops people faking your address, but if you move too soon it also blocks your own email from tools you forgot about, and it can block staff messages sent through mailing lists."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "name": "Email sending and domain protection",
+  "what": {
+   "answer": "This is how your product sends email that reaches the inbox, and how you stop other people from sending email that pretends to be from you.",
+   "category": "It is part settings, part service. A sending service delivers the messages, and three records on your [[domain|domain]] prove they are real: [[spf|SPF]], [[dkim|DKIM]] and [[dmarc|DMARC]].",
+   "analogy": "It is like a company letterhead with a guest list and a wax seal. The list says who may send letters for you, the seal shows the letter was not changed, and a note tells the mailroom what to do with letters that have neither.",
+   "analogy_breaks": "A fake letter costs a stamp. Fake email is almost free, so criminals send millions."
+  },
+  "context": {
+   "center": "Email sending",
+   "boxes": [
+    {
+     "label": "Your product",
+     "relation": "asks to send",
+     "side": "left"
+    },
+    {
+     "label": "Other tools",
+     "relation": "also send as you",
+     "side": "left"
+    },
+    {
+     "label": "Domain records",
+     "relation": "prove it is you",
+     "side": "left"
+    },
+    {
+     "label": "Mail providers",
+     "relation": "check, then deliver",
+     "side": "right"
+    },
+    {
+     "label": "Customers",
+     "relation": "read the message",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Email that is not set up properly lands in spam or is refused, and nobody tells you, so customers simply never hear from you.",
+   "paragraphs": [
+    "For many products email is the only way back in. If the password reset goes to spam, the customer is locked out. If the receipt does, they think the payment failed and pay again.",
+    "The other half is trust. Without protection, anyone can send a message that shows your address. A fake invoice that looks like yours is a common fraud. Gmail and Yahoo now ask every sender for [[spf|SPF]] or [[dkim|DKIM]]. They and Outlook ask those who send a lot for all three proofs."
+   ],
+   "gains": [
+    "Receipts and password resets arrive",
+    "Under a strict policy, most fake email from your exact address is refused or sent to spam",
+    "You see which tools send as you"
+   ],
+   "costs": [
+    "A few hours of setup, then weeks of watching before the strict setting",
+    "A monthly bill from the sending service",
+    "Every new tool that sends email must be added"
+   ],
+   "before": "Password resets land in spam, and support finds out from angry customers.",
+   "after": "Resets arrive in seconds, and a rise in returned mail alerts the team."
+  },
+  "who": {
+   "answer": "The platform lead owns the records and the sending service, developers send through it, communications uses it for news, and customers rely on what arrives.",
+   "personas": [
+    {
+     "role": "Platform and operations lead",
+     "icon": "shield",
+     "interaction": "sets up the records and reads the reports",
+     "cares": "That no real sender is blocked.",
+     "frequency": "Weekly at first"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "sends messages from the product",
+     "cares": "One simple way to send, and safe tests.",
+     "frequency": "Each new message"
+    },
+    {
+     "role": "Communications",
+     "icon": "chat",
+     "interaction": "sends news from its own name",
+     "cares": "That announcements reach people.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "Finance",
+     "icon": "list",
+     "interaction": "sends invoices from a separate tool",
+     "cares": "That invoices arrive and are trusted.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "person",
+     "interaction": "read receipts, resets and reminders",
+     "cares": "Knowing a message is really from you.",
+     "frequency": "Often"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The team lists everything that sends email in its name, sets up the proofs, watches the reports, and only then tells mail providers to refuse anything that fails.",
+   "zones": [
+    "Your team",
+    "Domain and sender",
+    "Mail providers"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "List the senders",
+     "detail": "Product, finance, support tools"
+    },
+    {
+     "zone": 1,
+     "icon": "gear",
+     "title": "Pick a service",
+     "detail": "Do not run your own mail server",
+     "arrow": "then"
+    },
+    {
+     "zone": 1,
+     "icon": "key",
+     "title": "Add the proofs",
+     "detail": "SPF, DKIM, and DMARC on watch",
+     "arrow": "set up"
+    },
+    {
+     "zone": 1,
+     "icon": "people",
+     "title": "Split the names",
+     "detail": "Account messages apart from news",
+     "arrow": "then"
+    },
+    {
+     "zone": 2,
+     "icon": "search",
+     "title": "Providers check",
+     "detail": "Is this really from you?",
+     "arrow": "send"
+    },
+    {
+     "zone": 0,
+     "icon": "chart",
+     "title": "Read the reports",
+     "detail": "Find senders you forgot",
+     "arrow": "report back"
+    },
+    {
+     "zone": 1,
+     "icon": "lock",
+     "title": "Refuse the fakes",
+     "detail": "Tighten the policy in steps",
+     "arrow": "when all pass"
+    },
+    {
+     "zone": 0,
+     "icon": "alert",
+     "title": "Watch delivery",
+     "detail": "Returned mail and complaints",
+     "arrow": "keep going"
+    }
+   ],
+   "walk": [
+    "The team writes down every tool that sends email in its name. It is always more than the product: finance, support, surveys and calendars often do too.",
+    "It picks a sending service. Running your own mail server is hard, because mail providers do not trust new, unknown senders.",
+    "It adds three records to the [[domain|domain]]. [[spf|SPF]] lists who may send. [[dkim|DKIM]] signs each message. [[dmarc|DMARC]] checks that at least one of them matches the address people see, and says what to do when neither does. Set up each tool with your domain, or it proves only its own name. The policy starts at \"none\", which means only watch.",
+    "Messages people need, such as resets and receipts, go from one name, for example mail.example.com. News goes from another, such as news.example.com. If people mark the news as spam, the receipts are less likely to suffer. Both follow the main domain's policy unless given their own. New names start small, because providers distrust a sudden rush.",
+    "The receiving provider checks the proofs, how many people complain, and more. Then it chooses inbox, spam or refusal.",
+    "Providers send back [[dmarc|DMARC]] reports that show who is sending as you. Most teams find a forgotten tool here.",
+    "When every real sender passes, the policy moves to \"quarantine\", which sends failures to spam, and then to \"reject\", which refuses them. A domain that never sends email, even from a subdomain, can go straight to reject, with an [[spf|SPF]] record that lists no senders.",
+    "The service reports each [[bounce|bounce]] and complaint back to the product, which stops writing to addresses that fail for good. Support can unblock an address, so nobody stays locked out. An alert tells the team if either rises."
+   ],
+   "edge_cases": [
+    "Can a strict policy block real email? Yes. Forwarding breaks [[spf|SPF]], so every sender also needs [[dkim|DKIM]], which usually survives. Some mailing lists break both. If staff write to such lists, the [[dmarc|DMARC]] standard advises against reject: stay at quarantine, or warn staff first.",
+    "What about tools you stop using? Take them off the [[spf|SPF]] list and delete their [[dkim|DKIM]] keys, or they can still send as you. The list also stops working if checking it takes more than ten lookups.",
+    "What about news and offers? People must have a clear way to stop them, and many places require consent first. The large mail providers ask big senders for one-click unsubscribe. A password reset does not need one, but its link should work once and expire soon.",
+    "What if a test system emails real people? Send test email to a catcher that shows it on a screen and delivers nothing.",
+    "Does this stop every fake? No. It protects your exact name, not a lookalike with one letter changed."
+   ]
+  },
+  "when": {
+   "answer": "Set it up before the first real email goes out, and start early, because the watching stage takes weeks.",
+   "fit": [
+    "Any product that sends receipts, resets or reminders",
+    "Any group that sends invoices",
+    "Any domain you own, even one that sends no email"
+   ],
+   "nofit": [
+    "A prototype with no real users",
+    "A team whose central IT office already runs all of this, though it should still ask to be added to the list"
+   ],
+   "alternative": "A very small group can let its sign-in and payment providers send the reset and receipt emails, and protect its own domain with the three records."
+  },
+  "example": {
+   "answer": "Weeks before launch, a report showed Larkway that email from its finance tool would be refused under a strict policy, in time to fix it before the first business invoices.",
+   "story": [
+    "In January, the platform lead lists what sends email as Larkway: the app, the support desk and the newsletter tool. They add the three records and set the policy to watch only.",
+    "Two weeks later the reports show a fourth sender that fails every check. It is the finance tool, which nobody had listed. It sends payment notices now, and finance will send the first business invoices from it. Under a strict policy, they would have been refused. The finance lead and the platform lead add it the same day.",
+    "By mid-February all four pass. The policy moves to quarantine. Booking confirmations and password resets go from one name, and news from another.",
+    "On 2 March the email announcing Scheduled rides for business goes to 4,000 companies from the news name, after two weeks of smaller mailings. A few people mark it as spam. Booking confirmations keep arriving as usual. In late March, after a month with no real message failing and a test invoice that passes, the policy moves to reject.",
+    "Without the watching stage, the first sign would have been business customers asking on 1 April where their invoice was."
+   ],
+   "timeline": [
+    {
+     "when": "January",
+     "what": "Three records added, policy on watch"
+    },
+    {
+     "when": "Two weeks on",
+     "what": "Finance tool found failing, then fixed"
+    },
+    {
+     "when": "Mid-February",
+     "what": "Policy moves to quarantine"
+    },
+    {
+     "when": "2 March",
+     "what": "Opening email to 4,000 companies"
+    },
+    {
+     "when": "Late March",
+     "what": "Policy moves to reject"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "domain",
+    "term": "Domain",
+    "def": "The name you own on the internet, such as example.com, used for both web and email addresses."
+   },
+   {
+    "slug": "spf",
+    "term": "SPF",
+    "def": "Sender Policy Framework: a public list of the servers allowed to send email for your domain."
+   },
+   {
+    "slug": "dkim",
+    "term": "DKIM",
+    "def": "DomainKeys Identified Mail: a hidden signature on each message that shows who sent it and that it was not changed on the way."
+   },
+   {
+    "slug": "dmarc",
+    "term": "DMARC",
+    "def": "A public record that checks SPF and DKIM against the address people see, tells providers what to do when neither matches, and asks for reports. The current version of the standard is from May 2026."
+   },
+   {
+    "slug": "bounce",
+    "term": "Bounce",
+    "def": "A message that comes back because it could not be delivered, for example to an address that no longer exists."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Email sender guidelines (Google)",
+    "url": "https://support.google.com/mail/answer/81126"
+   },
+   {
+    "title": "Sender best practices (Yahoo)",
+    "url": "https://senders.yahooinc.com/best-practices/"
+   },
+   {
+    "title": "Email security and anti-spoofing (UK National Cyber Security Centre)",
+    "url": "https://www.ncsc.gov.uk/collection/email-security-and-anti-spoofing"
+   },
+   {
+    "title": "RFC 9989: DMARC, May 2026 (IETF)",
+    "url": "https://datatracker.ietf.org/doc/rfc9989/"
+   }
+  ],
+  "source_note": "Drawn from Google's and Yahoo's rules for senders, the UK National Cyber Security Centre and the DMARC standard, read 24 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-24",
+    "change": "Added after review: nothing asked how email is sent or how to stop others faking the address"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Platform and operations lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": [
+   "Gmail, Yahoo and Outlook sender rules, including the 5,000 a day line (Gmail and Outlook; Yahoo gives no number) and the 0.3 percent spam rate (Gmail and Yahoo). Confirmed on 29 December 2026. Look again December 2027"
+  ]
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-24"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "plat",
+  "works_with": [
+   "dev",
+   "pl",
+   "sec",
+   "comms"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": [
+   "outside_users",
+   "charges"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "Password resets and marketing sent from the same name, so complaints about one hurt the other",
+   "A DMARC policy left at watch only for years",
+   "Test systems that can email real customers"
+  ],
+  "key_questions": [
+   "If a password reset did not arrive, how would we find out?",
+   "Which tools send email in our name today, including finance and support tools?"
+  ],
+  "signs": [
+   "Every tool that sends as us is on a list and passes the checks",
+   "Someone is alerted when returned mail or spam complaints rise"
+  ],
+  "measure": "Share of messages delivered, and spam complaints as a share of messages sent",
+  "depends_on": [
+   "C079"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Record",
+    "text": "A list of every tool that sends email in your name, including finance, support and survey tools."
+   },
+   {
+    "kind": "Setting",
+    "text": "Three records, SPF, DKIM and DMARC, on every domain that sends, to prove the email is yours. Domains that send nothing refuse everything."
+   },
+   {
+    "kind": "Written rule",
+    "text": "The policy for failed messages starts at watch only and moves to refuse once every real sender passes. It may stop at the spam folder only if staff write to mailing lists, with that reason recorded."
+   },
+   {
+    "kind": "Setting",
+    "text": "Account messages and news go from separate names. News is easy to stop and follows consent rules, and test systems cannot email real people."
+   },
+   {
+    "kind": "People",
+    "text": "Someone who reads the reports with a tool and is alerted when returned mail or spam complaints rise."
+   }
+  ],
+  "status": {
+   "have": "Every sender is listed and passes. Fakes are refused, or sent to spam only because staff write to mailing lists. News is separate and easy to stop, test systems cannot reach real people, and someone is alerted to problems.",
+   "partial": "There is a list or some records, but a sender is unlisted or failing, the policy is watch only or stops at spam without the mailing list reason, news and account messages share a name, tests can reach real people, or nobody is alerted.",
+   "missing": "No records prove your email is yours, and nobody knows which tools send in your name."
+  },
+  "proof": [
+   {
+    "look_at": "A test reset",
+    "how": "Ask for a password reset with test accounts at three mail providers. Each arrives in the inbox within minutes and passes the checks.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "A fake message",
+    "how": "From a tool that is not on your list, send a message in your name to your own test inbox. It is refused or lands in spam.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Senders in the reports",
+    "how": "Compare the senders in last month's reports with your list. Any other name is a forgotten tool or a fake.",
+    "when": "Monthly"
+   }
+  ],
+  "proof_example": "Resets reached all three inboxes within a minute. The fake was refused. The reports showed five real senders, all on the list, and one stranger whose messages were refused.",
+  "small_team": "Let your sign-in and payment providers send the reset and receipt emails, and protect your own domain with the three records."
+ },
+ "see_also": []
+}

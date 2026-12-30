@@ -1,0 +1,499 @@
+{
+ "id": "C068",
+ "number": "5.3",
+ "previous_numbers": [],
+ "area": "Cloud platform",
+ "name": "Hosting provider and target",
+ "what": "Which hosting provider the team builds on, where apps run on it by default (a platform service, managed containers or functions), and how the team would leave",
+ "needed_by": "Before first launch",
+ "owner_role": "Platform and operations lead",
+ "notes": "",
+ "risk": {
+  "level": "Medium",
+  "text": "Each developer hosts apps differently, making them hard to secure, monitor or hand over, and nobody knows what it would take to leave a provider."
+ },
+ "card": {
+  "story": "As a developer, I want one provider and one standard place to run apps so that shipping a new service is a known recipe, not a fresh research project.",
+  "description": "This settles two things together: the provider, either a large cloud or a platform service (ready-made hosting that runs the servers for you), and the hosting target, the service on it that runs the code by default. It also records how the team would leave. The accounts come next (5.1).",
+  "common": [
+   "A large cloud provider (for example AWS, Azure or Google Cloud)",
+   "Platform services for web apps and APIs (for example Vercel, Netlify or Render), often with a separate database service",
+   "Managed containers (for example Amazon ECS Express Mode, Azure Container Apps or Google Cloud Run)",
+   "Serverless functions for small jobs",
+   "A half-page exit note for each provider"
+  ],
+  "open_source": [
+   "Dapr (Apache 2.0): ready-made building blocks for services that call each other",
+   "KEDA (Apache 2.0): adds and removes copies of an app as load changes, on Kubernetes"
+  ],
+  "decision": "Choose which provider to build on, and the default way to run code there: a platform service, managed containers, functions or Kubernetes. The usual default is a platform service when few people can run infrastructure, or managed containers on a large cloud when you need its breadth or already run there. Write half a page on how you would leave. The tradeoff: a large cloud gives control and breadth but needs upkeep, while platforms give speed with fewer settings and more vendor limits. Either way, one default means one recipe to learn, with recorded exceptions."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "5.3",
+  "name": "Hosting provider and target",
+  "what": {
+   "answer": "This is the choice of which hosting provider the team builds on, and which service on it, the [[hosting-target|hosting target]], runs the team's code by default.",
+   "category": "It is a platform decision, written down once and made before any lasting account is opened (5.1). The provider can be a large cloud, a [[app-service|platform service]] that runs the servers for you, or a mix. Where built images are kept is a separate item (5.8), and so are databases (5.21).",
+   "analogy": "It is like a company picking one landlord and one standard office layout for every new branch: staff already know how each one works.",
+   "analogy_breaks": "An office is the same size all year, but a host can add copies of the app when traffic rises and remove them when it falls."
+  },
+  "context": {
+   "center": "Provider and target",
+   "boxes": [
+    {
+     "label": "Skills on the team",
+     "relation": "limit the choice",
+     "side": "left"
+    },
+    {
+     "label": "Data location rules",
+     "relation": "limit the regions",
+     "side": "left"
+    },
+    {
+     "label": "Hosting accounts",
+     "relation": "are opened on it",
+     "side": "right"
+    },
+    {
+     "label": "Release pipeline",
+     "relation": "deploys to it",
+     "side": "right"
+    },
+    {
+     "label": "Riders and customers",
+     "relation": "use the apps",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without one choice, each new service starts with a research project about where to run it, and the team ends up operating five hosting setups that each need their own skills, monitoring and security.",
+   "paragraphs": [
+    "Every provider offers many ways to run code: virtual machines, [[app-service|app platforms]], [[container-apps|managed container services]], [[serverless-function|serverless functions]], [[kubernetes|Kubernetes]] and more. Each is reasonable for some job. A small team that picks freshly each time ends up with a different way to deploy, read logs and set security for every service.",
+    "Picking a provider and a default turns hosting into a recipe. It also raises the hard question early: what would it take to leave? Providers retire services, raise prices and have outages. The more a team uses features only one provider has, the more work a move becomes. That can be a fair trade, if somebody chose it."
+   ],
+   "gains": [
+    "New services follow a known recipe instead of fresh research",
+    "Security and monitoring settings are set once and reused",
+    "The cost of leaving is known, not discovered"
+   ],
+   "costs": [
+    "The default will not fit every service, so exceptions need a rule",
+    "Switching provider later means moving running services and their data",
+    "[[scale-to-zero|Scale to zero]] saves money but adds a short delay on the first request after a quiet period"
+   ],
+   "before": "Three services run on three different cloud products, and only the developer who built each one knows how to deploy it.",
+   "after": "All three run on the same host, deployed the same way, and any team member can ship a fix."
+  },
+  "who": {
+   "answer": "The platform lead or tech lead compares the options, an IT executive approves the provider, developers deploy onto it, and riders and customers use the result.",
+   "personas": [
+    {
+     "role": "Platform and operations lead",
+     "icon": "server",
+     "interaction": "compares providers and writes the recipe",
+     "cares": "Fewer kinds of thing to run and secure.",
+     "frequency": "Once, then reviewed yearly"
+    },
+    {
+     "role": "IT executive",
+     "icon": "building",
+     "interaction": "approves the provider and the spend",
+     "cares": "A choice the organization can afford and could undo.",
+     "frequency": "Once, then yearly"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "deploys apps using the recipe",
+     "cares": "That shipping a new service takes a day, not a month.",
+     "frequency": "Every new service"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "never sees it but feels it when it fails",
+     "cares": "That the booking portal stays up when a big customer launches.",
+     "frequency": "Only when something breaks"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The team compares two or three providers against its own needs, writes down the choice and how it would leave, then turns the default into a template that every new service starts from.",
+   "zones": [
+    "Decide",
+    "Recipe",
+    "Live service"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "List what you need",
+     "detail": "Skills, regions, data, budget"
+    },
+    {
+     "zone": 0,
+     "icon": "search",
+     "title": "Compare options",
+     "detail": "Two or three, same questions",
+     "arrow": "then"
+    },
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Write the choice",
+     "detail": "Provider, target, first region",
+     "arrow": "decide",
+     "person": "IT executive agrees"
+    },
+    {
+     "zone": 0,
+     "icon": "flag",
+     "title": "Write an exit note",
+     "detail": "What moves, what is rebuilt",
+     "arrow": "add"
+    },
+    {
+     "zone": 1,
+     "icon": "code",
+     "title": "Make the template",
+     "detail": "Deploy, logs and alerts built in",
+     "arrow": "turn into"
+    },
+    {
+     "zone": 2,
+     "icon": "cloud",
+     "title": "Deploy the service",
+     "detail": "The exact build that was tested",
+     "arrow": "new service"
+    },
+    {
+     "zone": 2,
+     "icon": "chart",
+     "title": "Scale with load",
+     "detail": "min 2, max 20 copies",
+     "arrow": "traffic rises"
+    },
+    {
+     "zone": 0,
+     "icon": "clock",
+     "title": "Check once a year",
+     "detail": "Cost, fit, exit note",
+     "arrow": "repeat"
+    }
+   ],
+   "walk": [
+    "The platform lead lists what matters: what the team can already run, where data may sit (5.19), what the services do, and what it can spend.",
+    "Two or three options are compared on the same questions. Deploying one test page, in a trial account with no real data that is closed afterward, shows more than a feature list.",
+    "The choice goes in a short decision record (3.8): the provider, the default [[hosting-target|hosting target]], the first region and when an exception is allowed. An IT executive approves it.",
+    "The team adds an [[exit-note|exit note]]: how to get the data out, which parts are standard and could move as they are, which would need rebuilding, and roughly how long it would take.",
+    "The default becomes a [[service-template|service template]] (3.12) with the deploy, logging and monitoring setup already in place.",
+    "A new service starts from the template. The [[pipeline|pipeline]] builds it once, tests it and deploys that same build.",
+    "The host adds [[replica|copies]] when traffic rises and removes them when it falls, within limits the team sets. Two or more, in separate data centers, keep the service up if one fails.",
+    "Once a year the team checks the cost, the fit and the exit note."
+   ],
+   "edge_cases": [
+    "What if a service needs full [[kubernetes|Kubernetes]] control? A managed service such as Amazon EKS, Google GKE or Azure AKS offers it, but it is much more work for a small team. Record it as an exception, with the reason.",
+    "What if the provider retires the service? It happens: AWS App Runner is closed to new customers. Apps packaged as standard [[container-image|container images]], with settings kept in code (5.11), move with far less work.",
+    "What does leaving cost? Mostly people's time. Some providers waive the fee for moving data out when you close down, on conditions. In the EU, the Data Act bars cloud providers from charging customers to switch from 12 January 2027. Rules differ elsewhere, so check yours and the contract (7.3)."
+   ]
+  },
+  "when": {
+   "answer": "Choose before opening any lasting account, and settle a default as soon as the team expects to run more than one service.",
+   "fit": [
+    "A new team about to host its first service",
+    "Web apps and APIs for customers or staff",
+    "Background workers and scheduled data jobs",
+    "Services with sudden peaks, such as a launch morning"
+   ],
+   "nofit": [
+    "Software the team rents as a service",
+    "Workloads that need special hardware",
+    "Tools that run on staff laptops"
+   ],
+   "alternative": "Inside a larger organization, central IT has often chosen the provider already, and the team picks only the default way to run code on it."
+  },
+  "example": {
+   "answer": "Staying on one provider and one default host let Larkway have its business booking portal running in staging in two days, and any developer could fix it later.",
+   "story": [
+    "The head of Larkway for Business needs a web portal where travel managers book airport rides for their staff. A developer suggests hosting it on a newer platform he likes.",
+    "The tech lead spends an afternoon comparing it with the provider Larkway already uses, on the same questions. The new one deploys faster, but it would mean a second bill, a second set of security settings, and trip data in one more place. The portal stays on the default: managed containers with the current provider, in the region that already holds trip data. The CTO agrees the same day.",
+    "The tech lead updates the [[exit-note|exit note]]. The apps are standard [[container-image|containers]] and could move in weeks. The database exports in a common format. The message queue is the provider's own and would need rebuilding.",
+    "A developer starts from the [[service-template|service template]] and has a first version in staging in two days. The data engineer adds a nightly job on the same host. On launch morning the host starts with ten [[replica|copies]] and has room to grow to 20.",
+    "A month later a different developer, who did not build the portal, ships a fix in an hour. On its own platform, the fix would have waited for one person."
+   ],
+   "timeline": [
+    {
+     "when": "Mon wk 1",
+     "what": "Options compared, default kept"
+    },
+    {
+     "when": "Tue wk 1",
+     "what": "Service started from template"
+    },
+    {
+     "when": "Thu wk 1",
+     "what": "Running in staging"
+    },
+    {
+     "when": "2 March",
+     "what": "Launch morning, ten copies ready"
+    },
+    {
+     "when": "A month on",
+     "what": "Another developer ships a fix"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "hosting-target",
+    "term": "Hosting target",
+    "def": "The service that actually runs the code, such as a platform service, a container service or a set of functions."
+   },
+   {
+    "slug": "exit-note",
+    "term": "Exit note",
+    "def": "A half page saying how the team would leave a provider: how the data comes out, what could move as it is, what must be rebuilt and how long it might take."
+   },
+   {
+    "slug": "app-service",
+    "term": "Platform service",
+    "def": "Ready-made hosting, also called an app platform, that runs web apps and APIs without the team managing servers. Examples are Vercel, Render, Heroku and Azure App Service."
+   },
+   {
+    "slug": "container-apps",
+    "term": "Managed container service",
+    "def": "A cloud service that runs containers without the team managing servers or Kubernetes. It scales on traffic, and some can scale to zero or run scheduled jobs. Examples are Google Cloud Run, Azure Container Apps and Amazon ECS Express Mode."
+   },
+   {
+    "slug": "serverless-function",
+    "term": "Serverless function",
+    "def": "A small piece of code the cloud runs only when something triggers it, such as a file upload or a timer, with no server for the team to manage."
+   },
+   {
+    "slug": "kubernetes",
+    "term": "Kubernetes",
+    "def": "An open source system that runs and restarts containers across many servers. It is powerful, but it needs people with the skills to run it."
+   },
+   {
+    "slug": "container-image",
+    "term": "Container image",
+    "def": "A packaged bundle of an app plus everything it needs to run. It runs the same way on any host that supports containers."
+   },
+   {
+    "slug": "service-template",
+    "term": "Service template",
+    "def": "A starter repository with the team's standard build, deploy and monitoring setup already in place."
+   },
+   {
+    "slug": "pipeline",
+    "term": "Pipeline",
+    "def": "An automated sequence of steps that runs when code changes, such as building, testing and deploying, run by a CI service such as GitHub Actions or GitLab CI/CD."
+   },
+   {
+    "slug": "replica",
+    "term": "Copy (instance)",
+    "def": "One running copy of an app, also called a replica. The host adds instances to handle more traffic."
+   },
+   {
+    "slug": "scale-to-zero",
+    "term": "Scale to zero",
+    "def": "Stopping every copy of an app when nobody is using it, so it costs nothing while idle. The next request waits a few seconds while a copy starts."
+   }
+  ],
+  "sources": [
+   {
+    "title": "What is Cloud Run (Google Cloud Documentation)",
+    "url": "https://docs.cloud.google.com/run/docs/overview/what-is-cloud-run"
+   },
+   {
+    "title": "Azure Container Apps overview (Microsoft Learn)",
+    "url": "https://learn.microsoft.com/azure/container-apps/overview"
+   },
+   {
+    "title": "What is AWS App Runner? (AWS)",
+    "url": "https://docs.aws.amazon.com/apprunner/latest/dg/what-is-apprunner.html"
+   },
+   {
+    "title": "Exit free data transfer request (Google Cloud)",
+    "url": "https://cloud.google.com/exit-cloud"
+   },
+   {
+    "title": "Regulation (EU) 2023/2854, the Data Act (EUR-Lex)",
+    "url": "https://eur-lex.europa.eu/eli/reg/2023/2854/oj/eng"
+   },
+   {
+    "title": "Data Act explained (European Commission)",
+    "url": "https://digital-strategy.ec.europa.eu/en/factpages/data-act-explained"
+   }
+  ],
+  "source_note": "Drawn from Google Cloud and Microsoft overviews of managed container services, read 23 December 2026, and AWS, Google Cloud and EU pages on retired services and leaving a provider, read 25 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Core text made neutral"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Renamed from \"Hosting target and registry\" to \"Hosting provider and target\""
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Now holds the whole provider and target choice, taken over from 5.1; image store left to 5.8; added how you would leave a provider"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Reviewed: independent review of this round's changes applied"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Platform and operations lead",
+  "last_reviewed": "2026-12-25",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Software only",
+  "travels": "Stays in software"
+ },
+ "roles": {
+  "does": "plat",
+  "works_with": [
+   "dev"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Each service hosted differently",
+   "Unmanaged servers that need patching",
+   "A provider picked because one developer already knew it",
+   "No idea what leaving would take until a price rise or a shutdown notice"
+  ],
+  "key_questions": [
+   "Where does a new service run by default, and who can approve an exception?",
+   "Who patches what it runs on?",
+   "Does it run in more than one data center, and what happens if one fails?",
+   "If we had to leave this provider, what would move easily and what would not?"
+  ],
+  "signs": [
+   "New services use the default hosting target",
+   "Hosting is managed, not hand-built servers",
+   "The exit note was checked in the last year"
+  ],
+  "measure": "Services on non-standard hosting",
+  "depends_on": []
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Record",
+    "text": "A short decision record: the provider, the default place to run code, the first region, the options compared, and who may approve an exception. An IT executive has approved it."
+   },
+   {
+    "kind": "Record",
+    "text": "A half-page exit note: how to get the data out, what could move as it is, what would need rebuilding, and roughly how long it would take."
+   },
+   {
+    "kind": "Tool",
+    "text": "A service template that puts each new service on the default, with deployment, logging and monitoring ready."
+   },
+   {
+    "kind": "Setting",
+    "text": "Hosting where the provider looks after the servers. Services that must stay up run copies in two or more data centers."
+   },
+   {
+    "kind": "Routine",
+    "text": "A yearly check of the cost, the fit and the exit note."
+   }
+  ],
+  "status": {
+   "have": "The provider and default are approved and written down. Services run on that managed default or have a recorded exception, and the exit note was checked in the last year.",
+   "partial": "There is a usual choice, but it is not written down or approved, some services run elsewhere or on servers the team patches with no recorded reason, or the exit note is missing or more than a year old.",
+   "missing": "Each developer hosts things their own way, and nobody has thought about how the team would leave."
+  },
+  "proof": [
+   {
+    "look_at": "Where services run",
+    "how": "List every running service and where it runs. Anything off the default has a recorded exception.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "A trial service",
+    "how": "Start a test service from the template in a non-production account. It lands on the default with logging working. Delete it afterward.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "A trial exit",
+    "how": "Follow the exit note to export a database of made-up data, and load it somewhere outside the provider. Count the records on both sides.",
+    "when": "Once a year, with the exit note"
+   }
+  ],
+  "proof_example": "Eleven of twelve services run on the default, and the twelfth has a recorded exception. The test service was up in an hour. The trial export matched, record for record."
+ },
+ "see_also": [
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "Infrastructure Design",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "covered"
+  },
+  {
+   "framework": "CNCF Platforms white paper and Platform Engineering Maturity Model",
+   "item": "Infrastructure services",
+   "url": "https://tag-app-delivery.cncf.io/whitepapers/platforms/",
+   "match": "covered"
+  },
+  {
+   "framework": "US Digital Services Playbook",
+   "item": "Deploy in a flexible hosting environment",
+   "url": "https://playbook.usds.gov/",
+   "match": "covered"
+  }
+ ]
+}

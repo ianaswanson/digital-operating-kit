@@ -1,0 +1,439 @@
+{
+ "id": "C046",
+ "number": "3.12",
+ "previous_numbers": [],
+ "area": "Engineering",
+ "name": "Service template",
+ "what": "A starter repo with CI, logging, security and agent instructions already set up",
+ "needed_by": "First 90 days",
+ "owner_role": "Tech lead",
+ "notes": "Practice repo is a starting point",
+ "risk": {
+  "level": "Medium",
+  "text": "Every new service starts without logging, security checks or CI, so gaps are discovered only after launch."
+ },
+ "card": {
+  "story": "As a developer, I want a starter repo with CI, logging, security and agent instructions built in so that new services begin compliant on day one.",
+  "description": "A template repository that new projects copy. It includes working pipelines, logging, security scanning, a dev container and agent instructions, so teams skip the setup and inherit good defaults.",
+  "common": [
+   "Template repositories on the code host, for example GitHub or GitLab",
+   "Shared pipeline parts, for example GitHub reusable workflows or GitLab CI/CD components"
+  ],
+  "open_source": [
+   "Copier (MIT): templates that can push later updates into existing projects",
+   "Cookiecutter (BSD 3): one-time project scaffolding",
+   "Backstage (Apache 2.0): software templates inside a developer portal"
+  ],
+  "decision": "The choice is how new services start and how they keep up with later changes. The usual default is a template repository plus pipeline steps kept in one shared place, so a pipeline fix reaches every service. The tradeoff: copied files drift from day one. A generator such as Copier can carry later changes over, but only to services created with it, and a developer portal such as Backstage suits larger groups with people to run it."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "3.12",
+  "name": "Service template",
+  "what": {
+   "answer": "A service template is a starter [[repository|repository]] that every new project copies, with a working [[pipeline|pipeline]], logging, security scanning, a [[dev-container|dev container]] and agent instructions already set up.",
+   "category": "It is a reusable starting point, kept as a [[template-repository|template repository]] on the source host or as a [[project-generator|project generator]]. It turns the team's standards into files, and sits between the written strategy and each new service. Larger companies sometimes offer templates through a developer portal such as Backstage.",
+   "analogy": "It is like the standard fit-out kit for a chain's new stores: wiring, lighting and accessible entrances are already in the plans, so each site only designs what is unique to it.",
+   "analogy_breaks": "A finished store rarely changes its plans again, but services keep changing, so the hard part is passing template improvements to services that were copied earlier."
+  },
+  "context": {
+   "center": "Service template",
+   "boxes": [
+    {
+     "label": "Technical strategy",
+     "relation": "sets the stack",
+     "side": "left"
+    },
+    {
+     "label": "Tech lead",
+     "relation": "maintains it",
+     "side": "left"
+    },
+    {
+     "label": "New service repo",
+     "relation": "is copied from it",
+     "side": "right"
+    },
+    {
+     "label": "CI pipeline",
+     "relation": "works on day one",
+     "side": "right"
+    },
+    {
+     "label": "AI coding agent",
+     "relation": "reads its rules",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without a template, each new service starts from an empty folder, setup takes weeks, and services quietly miss pieces such as security scanning or logging that the team agreed to.",
+   "paragraphs": [
+    "Starting a service by hand means rebuilding the same things every time: the [[ci|continuous integration]] workflow, the linter settings, the logging setup, the secret scanning, the README sections, the agent instruction file. Under deadline, some of it gets skipped. Six months later one service has no logging and another has no scanning, and nobody chose that.",
+    "A template makes the agreed defaults the easy path. A new [[repository|repository]] starts with all of it working, and a \"hello world\" page deploys to a test environment on the first day. Teams then spend their time on what is unique to the service, and reviewers can assume the basics are there."
+   ],
+   "gains": [
+    "A new service deploys to test on day one",
+    "Security, logging and accessibility checks are present from the start",
+    "Every service has the same layout, so anyone can find their way around",
+    "AI agents start with the right instructions and stack"
+   ],
+   "costs": [
+    "The template needs an owner and regular updates",
+    "Changes to the template do not flow automatically to existing services",
+    "A template that tries to cover every case becomes hard to understand"
+   ],
+   "before": "A new driver payouts service spends three weeks on setup and launches without error alerts.",
+   "after": "The service is created from the template in an hour and has alerts, scanning and a test deploy before lunch."
+  },
+  "who": {
+   "answer": "The tech lead maintains the template, developers create services from it, and everyone who later supports those services benefits.",
+   "personas": [
+    {
+     "role": "Tech lead",
+     "icon": "gear",
+     "interaction": "builds and updates the template",
+     "cares": "That the standards are in files, not just documents.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "creates each new service from it",
+     "cares": "Skipping setup and starting on the real problem.",
+     "frequency": "Each new service"
+    },
+    {
+     "role": "Data engineer",
+     "icon": "database",
+     "interaction": "uses a data variant for [[pipeline|pipelines]] and jobs",
+     "cares": "That data jobs get the same logging and scanning.",
+     "frequency": "A few times a year"
+    },
+    {
+     "role": "IT security",
+     "icon": "shield",
+     "interaction": "reviews the template once instead of each service",
+     "cares": "That every service starts with scanning turned on.",
+     "frequency": "When the template changes"
+    },
+    {
+     "role": "On-call responder",
+     "icon": "alert",
+     "interaction": "finds logs and health checks in the same place at night",
+     "cares": "That every service logs and alerts the same way.",
+     "frequency": "Each on-call shift"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The team keeps one [[repository|repository]] marked as a template, creates each new service from it, and periodically carries template improvements over to older services.",
+   "zones": [
+    "Template repo",
+    "New service repo",
+    "Test environment"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "Build the template",
+     "detail": "CI, logging, scans, devcontainer"
+    },
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Add agent rules",
+     "detail": "CLAUDE.md, AGENTS.md",
+     "arrow": "include"
+    },
+    {
+     "zone": 0,
+     "icon": "flag",
+     "title": "Mark as template",
+     "detail": "Settings: Template repository",
+     "arrow": "publish"
+    },
+    {
+     "zone": 1,
+     "icon": "git",
+     "title": "Create new repo",
+     "detail": "Use this template",
+     "arrow": "copy",
+     "person": "Developer creates"
+    },
+    {
+     "zone": 1,
+     "icon": "gear",
+     "title": "Fill placeholders",
+     "detail": "Service name, owner, cost tag",
+     "arrow": "rename"
+    },
+    {
+     "zone": 2,
+     "icon": "cloud",
+     "title": "First deploy",
+     "detail": "Hello page live in test",
+     "arrow": "push"
+    },
+    {
+     "zone": 0,
+     "icon": "clock",
+     "title": "Carry updates over",
+     "detail": "Quarterly: copy changes over",
+     "arrow": "every quarter"
+    }
+   ],
+   "walk": [
+    "The tech lead builds a [[repository|repository]] with a working [[pipeline|pipeline]], linter settings, logging, secret and dependency scanning, a [[dev-container|dev container]] and [[infrastructure-as-code|infrastructure code]].",
+    "It includes short agent instruction files, so AI agents know the stack and rules from the first session.",
+    "On the source host the [[repository|repository]] is marked as a [[template-repository|template repository]]; on GitHub this adds a Use this template button.",
+    "A developer creates the new service from it. The host copies the files into a fresh [[repository|repository]] with one starting commit and no history.",
+    "They replace placeholder values, such as the service name, owner and cost tags. A [[project-generator|project generator]] such as [[copier|Copier]] can ask for these and fill them in.",
+    "The first push runs the [[pipeline|pipeline]] and deploys a placeholder page to the test environment, proving the setup works before any real code.",
+    "When the template improves, older services need the change too. [[copier|Copier]] can carry it over, but only to projects first created with [[copier|Copier]]. With a plain [[template-repository|template repository]], the team copies changes by hand or with an agent. Many teams also keep the [[pipeline|pipeline]] steps in one shared file that every service calls, so a fix there reaches them all."
+   ],
+   "edge_cases": [
+    "What if a service needs something the template lacks? Add it to the service, and if a second service needs it too, add it to the template.",
+    "What if the template's [[pipeline|pipeline]] breaks? Every new service inherits the break, so the template has its own test run that creates a throwaway service each week.",
+    "Why not one template per kind of service? A few variants, such as web app and data job, are common. More than three or four become hard to keep current."
+   ]
+  },
+  "when": {
+   "answer": "It pays off once a team expects to create more than two or three services that share a stack.",
+   "fit": [
+    "Teams that create new services or data jobs several times a year",
+    "Organizations with security or accessibility checks every service must have",
+    "Teams that rely on AI agents to scaffold new code",
+    "Services that will be handed over and must look alike"
+   ],
+   "nofit": [
+    "A team that runs one large application",
+    "Services built on very different stacks with little in common",
+    "Software bought from a vendor and configured, not built"
+   ],
+   "alternative": "For one large application, teams keep standards in a shared library and a checklist instead of a template."
+  },
+  "example": {
+   "answer": "A new flight delay service for scheduled rides went from idea to a live test page in one morning because it started from the template.",
+   "story": [
+    "Scheduled rides for business are mostly airport trips. Nadia, who runs Larkway for Business, wants pickups to move automatically when a staff member's flight is delayed. The developer has two weeks before the holiday travel season starts.",
+    "They create the [[repository|repository]] from the team template at 9am. By 10am the placeholders are filled in, and the first push deploys a placeholder page to the test environment. Logging, error alerts and secret scanning are already on.",
+    "The developer and an AI agent spend the two weeks on the flight data feed and the rules for moving pickups, not on setup. The agent follows the template's instruction file and uses the approved framework without being told.",
+    "In the quarterly update, the tech lead adds a new dependency check to the template and opens a pull request that adds it to each older service. In the flight delay service, it flags one outdated library to upgrade.",
+    "Without the template, setup would have eaten the first week, and the service might have launched without alerts, as an earlier hand-built service did."
+   ],
+   "timeline": [
+    {
+     "when": "Monday 9am",
+     "what": "Repo created from the template"
+    },
+    {
+     "when": "Monday 10am",
+     "what": "Placeholder page live in test"
+    },
+    {
+     "when": "Weeks 1-2",
+     "what": "Flight feed and pickup rules built"
+    },
+    {
+     "when": "Launch day",
+     "what": "Service live for holiday travel"
+    },
+    {
+     "when": "Next quarter",
+     "what": "Template update adds dependency check"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "repository",
+    "term": "Repository",
+    "def": "A folder of files tracked by Git, on a source host such as GitHub or GitLab, that keeps every past version and who changed it."
+   },
+   {
+    "slug": "pipeline",
+    "term": "Pipeline",
+    "def": "An automated sequence of steps, such as testing and deploying, that runs when code changes, for example in GitHub Actions or GitLab CI."
+   },
+   {
+    "slug": "dev-container",
+    "term": "Dev container",
+    "def": "A ready-made coding environment described in a file in the repository, so everyone works with the same tools and versions."
+   },
+   {
+    "slug": "template-repository",
+    "term": "Template repository",
+    "def": "A repository marked so that others can create new repositories from it, offered by GitHub and GitLab. The copy gets the files but not the history, and keeps no link back to the template."
+   },
+   {
+    "slug": "ci",
+    "term": "Continuous integration",
+    "def": "Running automated checks, tests and builds on every change pushed to the source host. Often shortened to CI."
+   },
+   {
+    "slug": "infrastructure-as-code",
+    "term": "Infrastructure as code",
+    "def": "Describing cloud resources, such as web apps and databases, in text files that a pipeline uses to build them."
+   },
+   {
+    "slug": "project-generator",
+    "term": "Project generator",
+    "def": "A tool that builds a new project from a template, asking questions and filling in names and settings.",
+    "example": "for example, Copier or Cookiecutter"
+   },
+   {
+    "slug": "copier",
+    "term": "Copier",
+    "def": "An open source project generator. Unlike a plain template repository, it can update a project when the template it came from changes, if the template supports it."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Creating a repository from a template (GitHub Docs)",
+    "url": "https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template"
+   },
+   {
+    "title": "Copier documentation",
+    "url": "https://copier.readthedocs.io/en/stable/"
+   }
+  ],
+  "source_note": "Drawn from GitHub Docs on template repositories and the Copier documentation, as used in the earlier page, dated 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Tech lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Software only",
+  "travels": "Stays in software"
+ },
+ "roles": {
+  "does": "tl",
+  "works_with": [
+   "dev",
+   "sec"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": [
+   "many_products",
+   "many_teams"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "Every new service starts from scratch",
+   "A template that drifts from current practice",
+   "Templates nobody maintains"
+  ],
+  "key_questions": [
+   "How long does it take to start a new service?",
+   "Does the template include logging, tests and the pipeline?"
+  ],
+  "signs": [
+   "New services start from the template",
+   "The template is updated when practice changes"
+  ],
+  "measure": "Hours to create a deployable new service",
+  "depends_on": [
+   "C043"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Tool",
+    "text": "A starting point that new services are created from, such as a template repository or a project generator. It has a working pipeline, tests, logging, security scanning, a dev environment and agent instructions."
+   },
+   {
+    "kind": "People",
+    "text": "A named person who keeps it current."
+   },
+   {
+    "kind": "Setting",
+    "text": "The template has its own test run, which regularly creates a throwaway service to prove it still works."
+   },
+   {
+    "kind": "Routine",
+    "text": "Each quarter, improvements to the template are carried over to older services. Pipeline steps kept in one shared place reach them all at once."
+   }
+  ],
+  "status": {
+   "have": "New services start from a maintained template that includes the pipeline, tests, logging, security scanning and agent instructions. Improvements reach older services each quarter.",
+   "partial": "There is a template, but it lacks one of those parts, new services do not always use it, nobody keeps it current, or older services never get the improvements.",
+   "missing": "There is no template. Each new service is set up from scratch or copied from whichever one is handy."
+  },
+  "proof": [
+   {
+    "look_at": "A throwaway service",
+    "how": "Create a service from the template and push it to the test environment. A page loads, a log entry arrives and the scans run. Note the hours, then delete it.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Services against the template",
+    "how": "List the services created in the past six months and whether each started from the template. Then pick two older ones and look for the latest improvement.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "The throwaway service was live in the test environment in two hours, with logs and scans working. All three new services came from the template, and both older ones had the latest dependency check.",
+  "small_team": "A team that runs one large application does not need a template. Keep the same standards in a shared library and a short checklist."
+ },
+ "see_also": [
+  {
+   "framework": "CNCF Platforms white paper and Platform Engineering Maturity Model",
+   "item": "Golden path templates and docs",
+   "url": "https://tag-app-delivery.cncf.io/whitepapers/platforms/",
+   "match": "covered"
+  },
+  {
+   "framework": "DORA capability catalog",
+   "item": "Platform engineering",
+   "url": "https://dora.dev/capabilities",
+   "match": "covered"
+  }
+ ]
+}

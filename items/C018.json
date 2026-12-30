@@ -1,0 +1,429 @@
+{
+ "id": "C018",
+ "number": "2.4",
+ "previous_numbers": [],
+ "area": "Design and research",
+ "name": "Language access",
+ "what": "Each customer-facing service follows the organization's language plan: required notices at launch, fuller translation after",
+ "needed_by": "Before first launch",
+ "owner_role": "Designer and researcher",
+ "notes": "",
+ "risk": {
+  "level": "High",
+  "text": "People with limited English cannot use a service or read required notices, and the organization falls short of its language-access duties."
+ },
+ "card": {
+  "story": "As a customer with limited English, I want key notices in my language at launch so that I can use the service and know where to get help.",
+  "description": "Each service follows the language plan: required notices, and short lines saying free language help is available, are translated before launch, and fuller translation follows based on community need. Translation is planned in, not bolted on.",
+  "common": [
+   "Professional translation vendors",
+   "Crowdin or Lokalise translation management"
+  ],
+  "open_source": [
+   "i18next (MIT) translation files in the app",
+   "Weblate (GPL 3.0) translation management",
+   "FormatJS react-intl (BSD 3-Clause) message formatting for React"
+  ],
+  "decision": "Choose which content is translated at launch, into which languages, and by whom. The usual default is professional translation of vital content into the languages your users need most, a line in every plan language offering free interpretation, and all interface text kept in translation files from the first line of code. Machine translation is only for low-risk drafts a person checks. The tradeoff: translating more at launch serves more people but adds cost and time to every release."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "2.4",
+  "name": "Language access",
+  "what": {
+   "answer": "Language access means each customer-facing service follows the organization's [[language-plan|language plan]]: notices and key content are available in the languages its users need at launch, interpreters can be reached, and fuller translation follows based on need.",
+   "category": "It is a legal and fairness duty turned into a delivery practice. It rests on the organization's own [[language-plan|language plan]] and on whatever law applies where it operates, and it sits next to accessibility as part of what makes a service usable by everyone. On the technical side it relies on [[i18n|internationalization]] in the code.",
+   "analogy": "It is like a transit system's multilingual signs: the core directions are posted in several languages from day one, and staff can call an interpreter for anything else.",
+   "analogy_breaks": "Signs change rarely, while a digital service changes weekly, so translation has to be part of the release process rather than a one-time job."
+  },
+  "context": {
+   "center": "Language access",
+   "boxes": [
+    {
+     "label": "Language plan",
+     "relation": "sets the languages",
+     "side": "left"
+    },
+    {
+     "label": "Legal counsel",
+     "relation": "confirms the duty",
+     "side": "left"
+    },
+    {
+     "label": "Translators",
+     "relation": "translate content",
+     "side": "left"
+    },
+    {
+     "label": "Translation files",
+     "relation": "hold each language",
+     "side": "right"
+    },
+    {
+     "label": "Customers",
+     "relation": "use their language",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without language access planned in, services launch in one language only, people who read it poorly cannot use them or find help, and adding languages later means reworking the code.",
+   "paragraphs": [
+    "In most places a large share of people are more comfortable in a language other than the main one. A service in one language only leaves them to phone for help, ask a relative or give up. Usage data, such as the language people choose in an app's settings, usually shows which languages matter most.",
+    "The legal picture differs by country and sector. In Wales, language standards tell many public bodies which services and web pages must be in Welsh. California requires a translation of many consumer contracts, such as loans and home leases, when they are negotiated in Spanish, Chinese, Tagalog, Vietnamese or Korean. US health rules make many health programs post a notice of free language help in at least 15 languages besides English. Title VI of the US Civil Rights Act covers organizations that receive federal money. The Justice Department withdrew its 2002 language guidance in 2025, but said the duty to comply with Title VI continues. What exactly is required is a question for legal counsel; the team's job is to build so any language can be added."
+   ],
+   "gains": [
+    "People with limited skill in the main language can use services and find help",
+    "Vital notices meet the [[language-plan|language plan]] at launch",
+    "Adding a language later is a content task, not a rebuild",
+    "Community trust in new services grows"
+   ],
+   "costs": [
+    "Professional translation costs money and takes time each release",
+    "Machine translation is cheap but can be wrong on vital content"
+   ],
+   "before": "A new booking flow launches in English, and Vietnamese-speaking riders keep messaging support, which has no Vietnamese speaker on shift.",
+   "after": "The booking flow launches with Spanish and Vietnamese versions of the key steps and a [[tagline|tagline]] in every plan language pointing to free interpretation."
+  },
+  "who": {
+   "answer": "The design lead plans it, developers build the code to support it, legal counsel advises, translators produce the content, and customers use it.",
+   "personas": [
+    {
+     "role": "Designer and researcher",
+     "icon": "globe",
+     "interaction": "as design lead, plans which content goes into which languages at launch",
+     "cares": "That the plan is followed for every service.",
+     "frequency": "Every new service"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "builds [[i18n|internationalization]] so text lives in translation files",
+     "cares": "No hard-coded English that blocks a new language.",
+     "frequency": "Every feature"
+    },
+    {
+     "role": "Legal counsel",
+     "icon": "shield",
+     "interaction": "confirms what law and contracts require",
+     "cares": "That vital content and notices meet the plan and the law.",
+     "frequency": "Each launch"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "person",
+     "interaction": "a rider with limited English, using what it produces in their own language",
+     "cares": "Understanding what to do and where to get help.",
+     "frequency": "Whenever they use the service"
+    }
+   ]
+  },
+  "how": {
+   "answer": "During design, the team identifies vital content and the languages the plan calls for, developers keep all text in translation files, professional translators handle vital content, [[tagline|taglines]] point to interpreters, and each release updates every language.",
+   "zones": [
+    "Plan",
+    "Code",
+    "Release"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Read the plan",
+     "detail": "Languages and vital documents"
+    },
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "Mark vital content",
+     "detail": "Notices, rights, key steps",
+     "arrow": "for this service",
+     "person": "Legal counsel advises"
+    },
+    {
+     "zone": 1,
+     "icon": "code",
+     "title": "Move text to files",
+     "detail": "locales/es/common.json",
+     "arrow": "build"
+    },
+    {
+     "zone": 1,
+     "icon": "gear",
+     "title": "Sync strings",
+     "detail": "Translation platform pulls new text",
+     "arrow": "on merge"
+    },
+    {
+     "zone": 1,
+     "icon": "people",
+     "title": "Translate",
+     "detail": "Professional for vital content",
+     "arrow": "new strings"
+    },
+    {
+     "zone": 2,
+     "icon": "eye",
+     "title": "Community check",
+     "detail": "Native speaker reviews key flow",
+     "arrow": "translated"
+    },
+    {
+     "zone": 2,
+     "icon": "globe",
+     "title": "Launch with tagline",
+     "detail": "Interpreter help, all plan languages",
+     "arrow": "release"
+    }
+   ],
+   "walk": [
+    "The design lead reads the organization's [[language-plan|language plan]] for the languages it lists and the kinds of content it calls vital.",
+    "With legal counsel, the team marks this service's vital content, such as prices, cancellation terms, safety notices and the main task steps.",
+    "Developers keep every piece of interface text in translation files instead of the code. A library such as i18next looks up the right text for the user's language. They also leave room for longer words, format dates, numbers and plurals per language, and test early with a right-to-left language such as Arabic if the plan includes one.",
+    "When code is merged, a [[tms|translation management system]] such as Crowdin or Lokalise picks up new or changed text.",
+    "Professional translators handle vital content. Machine translation may draft low-risk text, but a person checks it.",
+    "A native speaker from a community partner reviews the main task in each launch language.",
+    "The service launches with its translated content and a [[tagline|tagline]] in all plan languages saying free interpretation is available, with a number to call."
+   ],
+   "edge_cases": [
+    "What if only part of the service is translated? Say so before people start, and make sure confirmations, follow-up messages and support work in that language too. The [[tagline|tagline]] still points to an interpreter, by phone or chat, for everything else.",
+    "What if a translation is wrong? Customers can report it through the feedback route, and vital fixes go out in the next release.",
+    "What about sign language? For many Deaf people a sign language is their first language, so key videos and appointments may need a sign language interpreter as well as captions."
+   ]
+  },
+  "when": {
+   "answer": "It applies to every customer-facing service and every piece of content a person needs in order to use it or understand their rights.",
+   "fit": [
+    "Customer forms, sign-ups and booking tools",
+    "Prices, terms, safety notices and complaints routes",
+    "Services used heavily by groups named in the plan",
+    "Emergency or service-disruption messages"
+   ],
+   "nofit": [
+    "Internal staff tools used only by staff who share one working language",
+    "Technical documentation for developers",
+    "Archived content no longer used to access a service"
+   ],
+   "alternative": "Where full translation is not yet funded, a service launches with [[tagline|taglines]] and interpreter access, and adds translated pages in priority order."
+  },
+  "example": {
+   "answer": "At Larkway, planning language access from the start let the scheduled ride booking flow launch in three languages, with a [[tagline|tagline]] for the rest, and cut support chats needing interpreters.",
+   "story": [
+    "Larkway is building scheduled rides for business. Its [[language-plan|language plan]] lists ten languages. App settings show that, after English, Spanish and Vietnamese are the most common languages among its riders and drivers, and support logs show many chats in both.",
+    "The design lead and legal counsel agree on the vital content: the upfront price, cancellation terms, the booking steps and the confirmation message riders receive. Developers set up translation files from the first sprint, so no English is hard-coded.",
+    "Professional translators handle the vital content in Spanish and Vietnamese. Two riders from each language community test the booking. One spots that the Vietnamese words chosen for \"pickup point\" read like a parcel collection point, which confused her. The translator fixes it.",
+    "At launch, the booking flow works in English, Spanish and Vietnamese, with a [[tagline|tagline]] in all ten plan languages pointing to free interpretation through support chat. Support chats needing an interpreter fall over the next months.",
+    "Had the team built in English first, adding languages would have meant digging text out of the code, and the launch would have left many of Larkway's riders behind."
+   ],
+   "timeline": [
+    {
+     "when": "Week 1",
+     "what": "Vital content agreed"
+    },
+    {
+     "when": "Week 2",
+     "what": "Translation files set up"
+    },
+    {
+     "when": "Week 7",
+     "what": "Professional translation done"
+    },
+    {
+     "when": "Week 8",
+     "what": "Community review fixes a word"
+    },
+    {
+     "when": "Week 9",
+     "what": "Launch in three languages"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "language-plan",
+    "term": "Language plan",
+    "def": "An organization's written list of the languages it supports, the content it treats as vital, and how people get interpretation. Public bodies in the US often call it an LEP plan, for limited English proficiency."
+   },
+   {
+    "slug": "i18n",
+    "term": "Internationalization",
+    "def": "Building software so its text, dates and layout can switch language without code changes, usually by keeping all text in separate files. Often shortened to i18n."
+   },
+   {
+    "slug": "tms",
+    "term": "Translation management system",
+    "def": "A tool that collects text from the code, sends it to translators, and returns the translations to the code.",
+    "example": "for example, Crowdin or Lokalise"
+   },
+   {
+    "slug": "tagline",
+    "term": "Tagline",
+    "def": "A short sentence in each of many languages saying free language help is available and how to get it."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Localization vs. Internationalization (W3C)",
+    "url": "https://www.w3.org/International/questions/qa-i18n"
+   },
+   {
+    "title": "Notice of rescission of LEP guidance (US Department of Justice, Federal Register, April 2025)",
+    "url": "https://public-inspection.federalregister.gov/2025-06366.pdf"
+   },
+   {
+    "title": "California Civil Code section 1632",
+    "url": "https://california.public.law/codes/civil_code_section_1632"
+   },
+   {
+    "title": "45 CFR 92.11, notice of language assistance services (Cornell Legal Information Institute)",
+    "url": "https://www.law.cornell.edu/cfr/text/45/92.11"
+   },
+   {
+    "title": "The Welsh Language Standards (No. 1) Regulations 2015 (legislation.gov.uk)",
+    "url": "https://www.legislation.gov.uk/wsi/2015/996/made"
+   }
+  ],
+  "source_note": "Drawn from the W3C Internationalization page, read 23 December 2026, and the Federal Register notice on language guidance, California Civil Code section 1632, 45 CFR 92.11 and the Welsh Language Standards regulations, read 24 December 2026; reset in a neutral example setting on 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Core text made neutral"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Designer and researcher",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Government",
+  "reach": "Any team",
+  "travels": "As code: reviewed text"
+ },
+ "roles": {
+  "does": "dr",
+  "works_with": [
+   "legal",
+   "dev"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": [
+   "public_sector",
+   "outside_users"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "Translating once and never updating",
+   "Machine translation with no review",
+   "Only the home page is translated"
+  ],
+  "key_questions": [
+   "Which languages do our users need, and for which tasks?",
+   "Who reviews translations?"
+  ],
+  "signs": [
+   "Key tasks are available in the agreed languages",
+   "Translations are reviewed and kept in step with changes"
+  ],
+  "measure": "Share of key tasks available in each agreed language",
+  "depends_on": [
+   "C023"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "Which content is vital, which languages it launches in, and who translates it. It follows the organization's language plan, and legal counsel advises."
+   },
+   {
+    "kind": "Setting",
+    "text": "All interface text is kept in translation files, never typed into the code."
+   },
+   {
+    "kind": "People",
+    "text": "Professional translators for vital content, and a native speaker who reviews the main task in each launch language. A person checks any machine draft."
+   },
+   {
+    "kind": "Tool",
+    "text": "A line in every plan language that offers free interpretation, with a number that reaches an interpreter."
+   },
+   {
+    "kind": "Routine",
+    "text": "Each release updates every language, including confirmations and follow-up messages."
+   }
+  ],
+  "status": {
+   "have": "Vital content is professionally translated into the agreed languages, reviewed by a native speaker and updated with each release. A person checks any machine draft. All text is in translation files, and a line in every plan language leads to a free interpreter.",
+   "partial": "There is a plan, some translation or an interpreter, but languages or vital content are missing, updates lag behind, translations go out unreviewed, text is fixed in the code, or no interpreter is offered.",
+   "missing": "The team has no language plan, translates nothing and offers no interpreter."
+  },
+  "proof": [
+   {
+    "look_at": "One main task",
+    "how": "A native speaker does it on a test copy in one launch language, through to the confirmation message. Note any text that is wrong, unclear or still untranslated.",
+    "when": "Every 3 months, a different language each time"
+   },
+   {
+    "look_at": "The interpreter line",
+    "how": "Call the number, say it is a test, and ask for a language in the plan. Note whether an interpreter joins and how long it takes.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "Five recent changes",
+    "how": "Pick five changes to vital content. Each one appears in every launch language.",
+    "when": "Every 3 months"
+   }
+  ],
+  "proof_example": "A native speaker finished a booking in Spanish and found one untranslated button, now fixed. An interpreter joined the test call in four minutes. All five recent changes were in every launch language."
+ },
+ "see_also": [
+  {
+   "framework": "GOV.UK Service Standard",
+   "item": "Make sure everyone can use the service",
+   "url": "https://www.gov.uk/service-manual/service-standard",
+   "match": "covered"
+  }
+ ]
+}

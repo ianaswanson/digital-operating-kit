@@ -1,0 +1,447 @@
+{
+ "id": "C021",
+ "number": "2.7",
+ "previous_numbers": [],
+ "area": "Design and research",
+ "name": "Research repository",
+ "what": "One place where findings live so they outlast the project",
+ "needed_by": "First 90 days",
+ "owner_role": "Designer and researcher",
+ "notes": "",
+ "risk": {
+  "level": "Low",
+  "text": "Research findings vanish with the project, so the team re-interviews the same people and repeats past mistakes."
+ },
+ "card": {
+  "story": "As a designer, I want one research repository so that findings from past projects are searchable and the next team does not repeat the same interviews.",
+  "description": "A shared, searchable home for research findings, tagged by topic and service, with raw notes containing personal data stored separately and protected. Insights outlast the project and the people.",
+  "common": [
+   "Dovetail",
+   "Condens",
+   "Tagged folder in a shared drive or wiki (Google Drive, SharePoint or Notion)",
+   "Atomic research method"
+  ],
+  "open_source": [
+   "Taguette (BSD 3-Clause) tagging and coding of notes",
+   "QualCoder (LGPL 3.0) qualitative analysis"
+  ],
+  "decision": "Choose between a tagged shared folder and a dedicated research platform. The usual default at first is a folder in the drive or wiki you already use, holding short findings tagged by service and topic, with raw notes kept separate, restricted and on a deletion date. A platform such as Dovetail or Condens fits once the number of studies makes searching slow. The tradeoff: a platform searches better, but adds a license and a security review."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "2.7",
+  "name": "Research repository",
+  "what": {
+   "answer": "A research repository is one shared, searchable place where the team keeps what it learned from customers and staff, so [[finding|findings]] outlast the project and the people who ran it.",
+   "category": "It is a practice backed by a tool: a research platform such as [[dovetail|Dovetail]] or [[condens|Condens]], or a [[tag|tagged]] folder in a shared drive or wiki such as Google Drive, SharePoint or Notion. It sits next to the team's research sessions on one side and its product decisions on the other.",
+   "analogy": "It is like a library catalog for what customers have told you: you look up a topic and find every study that touched it.",
+   "analogy_breaks": "A library holds finished books, while a repository also holds small [[finding|findings]], clips and raw notes, some of which must be locked away because they contain [[personal-data|personal data]]."
+  },
+  "context": {
+   "center": "Research repository",
+   "boxes": [
+    {
+     "label": "Interviews and tests",
+     "relation": "feed findings in",
+     "side": "left"
+    },
+    {
+     "label": "Researcher",
+     "relation": "tags and writes up",
+     "side": "left"
+    },
+    {
+     "label": "Protected raw notes",
+     "relation": "kept separately",
+     "side": "left"
+    },
+    {
+     "label": "Product decisions",
+     "relation": "cite the evidence",
+     "side": "right"
+    },
+    {
+     "label": "Next project team",
+     "relation": "searches first",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, [[finding|findings]] sit in one person's laptop folder, so the next project interviews the same customers about the same problem and repeats mistakes the team already learned from.",
+   "paragraphs": [
+    "[[user-research|User research]] is expensive. Recruiting participants, running sessions and making sense of the notes can take weeks. Most of what is learned applies beyond the project that paid for it. Riders who struggle to find their pickup spot at one airport will struggle at the next airport too.",
+    "When [[finding|findings]] live in slide decks and personal folders, they vanish when the project ends or the researcher leaves. A repository turns each study into searchable [[finding|findings]] [[tag|tagged]] by topic, service and audience. Before starting a new study, the team searches first and starts from what it already knows."
+   ],
+   "gains": [
+    "New projects start from earlier evidence instead of a blank page",
+    "Fewer repeat requests to the same customers and partner groups",
+    "Product decisions can point to the [[finding|finding]] that justified them",
+    "Knowledge survives staff turnover"
+   ],
+   "costs": [
+    "Someone must [[tag|tag]] and write up [[finding|findings]] after every study",
+    "Raw recordings and notes with [[personal-data|personal data]] need tighter access and a [[retention-period|retention rule]]",
+    "A paid platform adds a license and a security review"
+   ],
+   "before": "A designer runs six interviews about airport pickups, unaware the team ran eight on the same topic last year.",
+   "after": "The designer searches the [[tag|tag]] 'airport pickup', reads last year's [[finding|findings]], and runs two short tests to fill the gaps."
+  },
+  "who": {
+   "answer": "Researchers and designers put [[finding|findings]] in, the whole team reads them, and whoever handles records cares how the raw material is kept.",
+   "personas": [
+    {
+     "role": "Designer and researcher",
+     "icon": "search",
+     "interaction": "writes up and [[tag|tags]] every study",
+     "cares": "That [[finding|findings]] are found and used, not filed and forgotten.",
+     "frequency": "After every study"
+    },
+    {
+     "role": "Product lead",
+     "icon": "flag",
+     "interaction": "cites past findings to justify priorities",
+     "cares": "Evidence they can point to when a business owner asks why.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "reads [[finding|findings]] before building a feature",
+     "cares": "Knowing which problem the feature really solves.",
+     "frequency": "A few times a month"
+    },
+    {
+     "role": "Records and privacy",
+     "icon": "doc",
+     "interaction": "sets how long raw recordings are kept",
+     "cares": "That [[personal-data|personal data]] is protected and deleted on schedule.",
+     "frequency": "A few times a year"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "people",
+     "interaction": "never sees it but feels it when it fails",
+     "cares": "Not being asked the same questions twice.",
+     "frequency": "Only when recruited"
+    }
+   ]
+  },
+  "how": {
+   "answer": "After each study, the researcher stores raw material in a protected area, writes short [[finding|findings]] with [[tag|tags]], links each [[finding|finding]] to its evidence, and the team searches the repository before starting new work.",
+   "zones": [
+    "Research session",
+    "Repository",
+    "Team decisions"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "chat",
+     "title": "Run the session",
+     "detail": "Interview about airport pickups"
+    },
+    {
+     "zone": 1,
+     "icon": "lock",
+     "title": "Store raw notes",
+     "detail": "Restricted folder, 2-year rule",
+     "arrow": "upload"
+    },
+    {
+     "zone": 1,
+     "icon": "doc",
+     "title": "Write findings",
+     "detail": "One insight per card, plus quote",
+     "arrow": "synthesize",
+     "person": "Researcher"
+    },
+    {
+     "zone": 1,
+     "icon": "list",
+     "title": "Tag each finding",
+     "detail": "Service, topic, audience",
+     "arrow": "label"
+    },
+    {
+     "zone": 1,
+     "icon": "check",
+     "title": "Review and publish",
+     "detail": "Second researcher checks tags",
+     "arrow": "check"
+    },
+    {
+     "zone": 2,
+     "icon": "search",
+     "title": "Search first",
+     "detail": "Tag: airport-pickup, 12 hits",
+     "arrow": "new project"
+    },
+    {
+     "zone": 2,
+     "icon": "flag",
+     "title": "Cite in decisions",
+     "detail": "Link finding in the issue",
+     "arrow": "use"
+    }
+   ],
+   "walk": [
+    "A researcher interviews riders about how they find their pickup spot at an airport.",
+    "Recordings, transcripts and consent forms go into a restricted area with a set [[retention-period|retention period]]. Few people need the raw files, and they contain [[personal-data|personal data]].",
+    "The researcher writes short [[finding|findings]]: one insight each, with a supporting quote and the number of people who showed it. This style is often called [[atomic-research|atomic research]], and each [[finding|finding]] is a [[nugget|nugget]]. Names, companies and other details that could identify the person are taken out of the quote.",
+    "Each [[finding|finding]] gets a few broad [[tag|tags]], such as the service, the topic and the audience. A short [[tag|tag]] list is easier to keep consistent than a long one.",
+    "A second team member checks the write-up and [[tag|tags]] before it is published to the whole team.",
+    "When a new project starts, the team searches the repository before planning any new study.",
+    "Product decisions and issues in the tracker link to the [[finding|findings]] that support them, so anyone can trace why a choice was made."
+   ],
+   "edge_cases": [
+    "What if a participant asks to be removed from a study? The researcher deletes their raw material and any [[finding|finding]] that could identify them, and notes the removal.",
+    "What if nobody uses the repository? Teams usually add a 'search the repository' step to their project kickoff checklist.",
+    "What if a [[finding|finding]] is old? Each one shows its date, who took part and how strong the evidence is. If the service or its users have changed since, the team treats it as a question to retest, not as proof."
+   ]
+  },
+  "when": {
+   "answer": "It pays off as soon as the team has run more than a couple of studies and expects to keep working on related services.",
+   "fit": [
+    "Teams that research the same customers across many services",
+    "Long-running products with many projects over the years",
+    "Teams with staff turnover or contractors who leave",
+    "Work where decisions must be explained to leaders, a board or business owners"
+   ],
+   "nofit": [
+    "A single one-off survey with no follow-up planned",
+    "Research the team is not allowed to retain, such as some partner data",
+    "A team of one running one study a year, where a shared folder is enough"
+   ],
+   "alternative": "Small teams often start with a shared folder holding one-page study summaries and a simple [[tag|tag]] column, then move to a research platform when searching gets slow."
+  },
+  "example": {
+   "answer": "At Larkway, the scheduled rides project's airport pickup work started from twelve existing [[finding|findings]] instead of a fresh round of interviews, and launched three weeks sooner.",
+   "story": [
+    "The product lead is asked to improve how scheduled riders meet their driver at the airport. The designer and researcher's first instinct is to recruit ten riders for interviews.",
+    "Instead, the researcher searches the repository for 'airport pickup' and 'pickup point'. Twelve [[finding|findings]] come back from two earlier projects. Several show that riders give up when the app asks which terminal door they will leave from, which they do not know before landing.",
+    "The developer reads the same [[finding|findings]] and suggests asking for the airline instead and working out the terminal from it. The team runs two short [[usability-test|usability tests]] to confirm the idea, rather than a full interview round. The raw notes from those tests go into the restricted area, and four new [[finding|findings]] are [[tag|tagged]] and published.",
+    "The pickup change ships three weeks earlier than planned. When the Head of Larkway for Business asks why the door question disappeared, the product lead links the [[finding|findings]] in the issue.",
+    "Without the repository, the team would have rediscovered the door problem from scratch and asked the same riders the same questions again."
+   ],
+   "timeline": [
+    {
+     "when": "Day 1",
+     "what": "Airport pickup project starts"
+    },
+    {
+     "when": "Day 2",
+     "what": "Repository search returns 12 findings"
+    },
+    {
+     "when": "Week 2",
+     "what": "Two short tests confirm the fix"
+    },
+    {
+     "when": "Week 3",
+     "what": "Four new findings tagged and published"
+    },
+    {
+     "when": "Week 6",
+     "what": "Pickup change ships early"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "user-research",
+    "term": "User research",
+    "def": "Studying how real people use or try to use a service, through interviews, observation or tests, to learn what they need."
+   },
+   {
+    "slug": "finding",
+    "term": "Finding",
+    "def": "One thing the team learned from research, written as a short statement backed by evidence.",
+    "example": "for example, 'riders do not know their terminal door before landing'"
+   },
+   {
+    "slug": "atomic-research",
+    "term": "Atomic research",
+    "def": "A way of storing research as small, separate findings linked to their evidence, instead of only as long reports, so each one can be found and reused."
+   },
+   {
+    "slug": "nugget",
+    "term": "Nugget",
+    "def": "In atomic research, a single finding small enough to tag and reuse on its own."
+   },
+   {
+    "slug": "tag",
+    "term": "Tag",
+    "def": "A label attached to a finding, such as a service or topic name, so it can be searched and grouped later."
+   },
+   {
+    "slug": "retention-period",
+    "term": "Retention period",
+    "def": "How long a record is kept before it is deleted. Records rules may set a minimum, and privacy law usually asks that personal data is kept no longer than needed."
+   },
+   {
+    "slug": "personal-data",
+    "term": "Personal data",
+    "def": "Any information that identifies a person, such as a name, voice recording, email or address."
+   },
+   {
+    "slug": "dovetail",
+    "term": "Dovetail",
+    "def": "A paid platform for storing and analyzing research and customer feedback. It transcribes recordings, supports tagging and search, and offers AI summaries with permission controls."
+   },
+   {
+    "slug": "condens",
+    "term": "Condens",
+    "def": "A paid tool for storing, searching and analyzing user research, with transcription and AI features."
+   },
+   {
+    "slug": "usability-test",
+    "term": "Usability test",
+    "def": "A session where a person tries real tasks on a design while the team watches, to find where they get stuck."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Research Repositories for Tracking UX Research and Growing Your ResearchOps (Nielsen Norman Group)",
+    "url": "https://www.nngroup.com/articles/research-repositories/"
+   },
+   {
+    "title": "Dovetail",
+    "url": "https://dovetail.com/"
+   }
+  ],
+  "source_note": "Drawn from Nielsen Norman Group guidance on research repositories and the Dovetail product site, read 21 December 2026; reset in a neutral example setting on 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Designer and researcher",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Any team",
+  "travels": "Practice travels"
+ },
+ "roles": {
+  "does": "dr",
+  "works_with": [
+   "pl",
+   "rec"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": [
+   "many_teams",
+   "many_products"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "Research findings in personal folders",
+   "Repeating research already done",
+   "A repository nobody searches",
+   "Old findings quoted as proof without checking date or sample"
+  ],
+  "key_questions": [
+   "Where would someone find what we learned last year?",
+   "Is it tagged so it can be searched?"
+  ],
+  "signs": [
+   "New projects start by searching past research",
+   "Findings are tagged and linked to decisions"
+  ],
+  "measure": "Searches of the repository per project",
+  "depends_on": [
+   "C015"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Tool",
+    "text": "One searchable place for findings from every study: a tagged shared folder or a research platform."
+   },
+   {
+    "kind": "Written rule",
+    "text": "A short list of tags, such as service, topic and audience. Each finding shows its date, who took part in general terms, and how strong the evidence is."
+   },
+   {
+    "kind": "Setting",
+    "text": "Raw notes, recordings and consent forms sit apart, open to few people, with a deletion date. Names and other identifying details are taken out of published findings."
+   },
+   {
+    "kind": "Routine",
+    "text": "A second person checks each write-up before it is shared, and every new project searches past findings before planning a study."
+   },
+   {
+    "kind": "Written rule",
+    "text": "What to delete when a participant asks to be removed."
+   }
+  ],
+  "status": {
+   "have": "Findings from every study are in one searchable place, with tags and dates and nothing that identifies a participant. Raw notes are kept apart and restricted, with a deletion date. New projects search the findings first.",
+   "partial": "Findings are shared, but some are missing, untagged, undated or identify someone, raw notes are not restricted or have no deletion date, or new projects do not search first.",
+   "missing": "There is no shared place. Findings stay in slides, inboxes and personal folders."
+  },
+  "proof": [
+   {
+    "look_at": "A search",
+    "how": "Ask someone who did not do the research to find what is known about one topic. They find it, with its date and evidence, and nothing in it identifies a participant.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "The raw notes",
+    "how": "Try to open the folder from an account with no research role. It is refused. Then a researcher checks file dates, and nothing is past its deletion date.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Last three projects",
+    "how": "Each one notes what its search of past findings turned up.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "A new developer found four findings on refunds in five minutes, and none identified a participant. The raw notes folder refused an ordinary account, and nothing was past its date. Two of the last three projects had searched first.",
+  "small_team": "A lone researcher running one study a year needs only a shared folder of one-page summaries, each with a date and tags. Raw notes still sit apart, with a deletion date."
+ },
+ "see_also": []
+}

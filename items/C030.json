@@ -1,0 +1,452 @@
+{
+ "id": "C030",
+ "number": "2.16",
+ "previous_numbers": [],
+ "area": "Design and research",
+ "name": "Content style guide",
+ "what": "Voice, tone and word choices on top of the plain-language standard",
+ "needed_by": "First 90 days",
+ "owner_role": "Content designer",
+ "notes": "Review suggested combining into 2.9",
+ "risk": {
+  "level": "Medium",
+  "text": "Each service sounds different and uses different words for the same thing, which confuses customers and erodes trust."
+ },
+ "card": {
+  "story": "As a content designer, I want a style guide for voice, tone and word choice so that every service sounds like one organization, whoever wrote it.",
+  "description": "A guide that builds on plain language with decisions on tone, preferred terms, capitalization and how to name things. It keeps content consistent across writers and AI tools.",
+  "common": [
+   "GOV.UK style guide",
+   "Microsoft Writing Style Guide",
+   "Mailchimp Content Style Guide",
+   "Word list kept in the repo",
+   "Agent instructions file feeding the guide to AI tools"
+  ],
+  "open_source": [
+   "Vale (MIT) checks text against the word list"
+  ],
+  "decision": "Choose how much of your own style guide to write on top of a published one. The usual default is to adopt an existing guide and add only your decisions on voice and tone plus a word list, kept in the repo beside the plain-language guide (2.9) so they can feed style checks and AI instructions. If few people write, the published guide and a one-page word list are enough. The tradeoff: a short guide gets used but leaves more to judgment; a long one gets ignored by people and agents alike."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "2.16",
+  "name": "Content style guide",
+  "what": {
+   "answer": "A content [[style-guide|style guide]] records the team's decisions on voice, tone, preferred words, capitalization and how to name things, so every screen and message sounds like the same company whoever, or whatever, wrote it.",
+   "category": "It is a short written standard that sits on top of the [[plain-language|plain language]] guide (2.9). [[plain-language|Plain language]] sets the floor for clarity; the [[style-guide|style guide]] adds the company's own choices. It is often backed by a [[word-list|word list]] that an automated checker such as [[vale|Vale]] can enforce.",
+   "analogy": "It is like a newspaper's house [[style-guide|style book]]: reporters write their own stories, but the paper spells, capitalizes and names things one way.",
+   "analogy_breaks": "A newspaper's editors enforce the book by hand, while much of this guide can be checked automatically and read by [[ai-tools|AI tools]]."
+  },
+  "context": {
+   "center": "Content style guide",
+   "boxes": [
+    {
+     "label": "Plain language guide",
+     "relation": "sets the floor",
+     "side": "left"
+    },
+    {
+     "label": "Published base guide",
+     "relation": "supplies base rules",
+     "side": "left"
+    },
+    {
+     "label": "Brand and comms",
+     "relation": "sets voice",
+     "side": "left"
+    },
+    {
+     "label": "Writing checker",
+     "relation": "checks drafts",
+     "side": "right"
+    },
+    {
+     "label": "Writers and AI tools",
+     "relation": "follow it",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, each product sounds different and uses different words for the same thing, which confuses customers and makes one company look like several.",
+   "paragraphs": [
+    "[[plain-language|Plain language]] rules tell you to use common words. They do not tell you which common word the company uses. Is it a 'scheduled ride', a 'reservation' or an 'advance booking'? A 'driver' or a 'partner'? A 'trip' or a 'ride'? If the booking screen says 'scheduled ride' and the invoice says 'reservation', a business customer may think they are different products with different prices.",
+    "A [[style-guide|style guide]] settles these questions once. It also sets tone: how formal to be, how to say no, how to write an error message that does not blame the reader. With [[ai-tools|AI tools]] now drafting much of the text, a written guide is the only way to make their output sound like the rest of the product."
+   ],
+   "gains": [
+    "One name for each product, place and action across every app",
+    "Faster reviews, because word choice debates are already settled",
+    "AI-drafted text that matches human-written text",
+    "Easier translation, because terms are consistent"
+   ],
+   "costs": [
+    "Agreeing on terms takes time with teams that have their own habits",
+    "The guide needs an owner to keep it current",
+    "Too many rules make it hard to remember and easy to ignore"
+   ],
+   "before": "The booking screen says 'scheduled ride', the invoice says 'reservation' and the support page says 'pre-booked trip'.",
+   "after": "All three use the same name, defined once in the [[word-list|word list]]."
+  },
+  "who": {
+   "answer": "Content designers own and apply it, the brand lead agrees on the voice, developers wire its word rules into checks, and customers read the consistent result.",
+   "personas": [
+    {
+     "role": "Content designer",
+     "icon": "doc",
+     "interaction": "owns the guide and the [[word-list|word list]]",
+     "cares": "Rules short enough that people actually follow them.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Communications and web",
+     "icon": "building",
+     "interaction": "approves [[voice-and-tone|voice and tone]] decisions",
+     "cares": "That the apps sound like the rest of the brand.",
+     "frequency": "A few times a year"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "configures it as [[vale|Vale]] rules and agent instructions",
+     "cares": "Error messages and labels that follow the same rules.",
+     "frequency": "Every release"
+    },
+    {
+     "role": "Support lead",
+     "icon": "chat",
+     "interaction": "agrees on the names customers hear from support",
+     "cares": "That help articles and the app use the same words.",
+     "frequency": "When terms change"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "people",
+     "interaction": "never sees it but feels it when it fails",
+     "cares": "Recognizing the same product on every screen and invoice.",
+     "frequency": "Every visit"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The team starts from an existing guide, writes down its own decisions and [[word-list|word list]], turns the [[word-list|word list]] into automated checks, and feeds the guide to [[ai-tools|AI tools]] as instructions.",
+   "zones": [
+    "Guide",
+    "Repository",
+    "Writing"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Pick a base guide",
+     "detail": "GOV.UK A to Z for details"
+    },
+    {
+     "zone": 0,
+     "icon": "chat",
+     "title": "Set voice and tone",
+     "detail": "Warm, direct, never blaming",
+     "arrow": "add",
+     "person": "Communications agrees"
+    },
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "Build word list",
+     "detail": "Use 'scheduled ride' only",
+     "arrow": "decide"
+    },
+    {
+     "zone": 1,
+     "icon": "gear",
+     "title": "Encode the rules",
+     "detail": ".vale/styles/House/Terms.yml",
+     "arrow": "turn into"
+    },
+    {
+     "zone": 1,
+     "icon": "robot",
+     "title": "Brief the agents",
+     "detail": "Guide linked in instruction file",
+     "arrow": "share"
+    },
+    {
+     "zone": 2,
+     "icon": "check",
+     "title": "Check each draft",
+     "detail": "Vale runs on every pull request",
+     "arrow": "write"
+    },
+    {
+     "zone": 0,
+     "icon": "clock",
+     "title": "Review quarterly",
+     "detail": "Add terms, drop unused rules",
+     "arrow": "every 3 months"
+    }
+   ],
+   "walk": [
+    "The content designer adopts an existing guide for routine questions, such as how to write dates and numbers. The GOV.UK A to Z [[style-guide|style guide]] and the Microsoft Writing [[style-guide|Style Guide]] are common choices.",
+    "With the brand and communications lead, they write a short [[voice-and-tone|voice and tone]] section: how formal to be, how to handle bad news and errors, and how to write about people, such as disability, age and gender, in words those groups prefer.",
+    "They build a [[word-list|word list]] of preferred terms and terms to avoid, agreed with product, support and sales.",
+    "A developer turns the [[word-list|word list]] into rules for [[vale|Vale]], a free tool that checks writing the way a [[linter|linter]] checks code.",
+    "The guide is linked from the team's agent instruction files, such as [[claude-md|CLAUDE.md]], so [[ai-tools|AI coding tools]] follow it when they write labels and messages.",
+    "[[vale|Vale]] runs on every [[pull-request|pull request]] that changes content and flags words on the avoid list.",
+    "Every few months, the content designer adds new terms and removes rules nobody needs."
+   ],
+   "edge_cases": [
+    "What if a contract or legal document must use a different term? Use the plain term in the app and give the legal term once, where it matters.",
+    "What if [[vale|Vale]] flags a word that is correct in context? Writers can mark an exception in the file, and the content designer reviews exceptions.",
+    "What if the product is translated? Keep the agreed name in each language in the same [[word-list|word list]], so translators do not each choose their own."
+   ]
+  },
+  "when": {
+   "answer": "It becomes useful once more than one writer, or any AI tool, produces text for customers.",
+   "fit": [
+    "Several apps and screens written by different people",
+    "Products with many possible names, such as booking types",
+    "Teams using AI to draft content or interface text",
+    "Content that will be translated"
+   ],
+   "nofit": [
+    "A single small page with one author",
+    "Developer reference documentation, which follows its own conventions",
+    "Contract terms and other legal text"
+   ],
+   "alternative": "Very small teams often adopt a published guide as is and keep only a one-page [[word-list|word list]] of their own terms."
+  },
+  "example": {
+   "answer": "A shared [[word-list|word list]] and an automated check caught an AI-drafted help page that called the new product by three names, before customers saw it.",
+   "story": [
+    "Larkway is launching scheduled rides for business. A developer asks an [[ai-tools|AI coding tool]] to draft the help page and the booking error messages from the product notes.",
+    "The draft is clear but uses 'scheduled ride', 'reservation' and 'advance booking' for the same thing. It also tells customers their price was 'flagged' when the AI pricing model sends a high estimate to a person for review. The automated checker flags 'reservation', 'advance booking' and 'flagged' against the [[word-list|word list]] on the [[pull-request|pull request]].",
+    "The content designer adds the [[style-guide|style guide]] link to the repository's agent instruction file. The developer regenerates the draft. This time it says 'scheduled ride' throughout and explains, in the agreed tone, that some prices are checked by a person before they are confirmed.",
+    "The page goes live with one product name, matching the booking screen and the monthly invoice.",
+    "Without the guide, business customers would have read three names on one page, and some would have asked support whether a 'reservation' cost more than a 'scheduled ride'."
+   ],
+   "timeline": [
+    {
+     "when": "Monday",
+     "what": "AI drafts the help page"
+    },
+    {
+     "when": "Monday",
+     "what": "Checker flags three non-standard terms"
+    },
+    {
+     "when": "Tuesday",
+     "what": "Guide linked in agent instructions"
+    },
+    {
+     "when": "Tuesday",
+     "what": "Draft regenerated with agreed names"
+    },
+    {
+     "when": "Thursday",
+     "what": "Page goes live"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "style-guide",
+    "term": "Style guide",
+    "def": "A reference of writing rules and word choices, so all writers do things the same way."
+   },
+   {
+    "slug": "voice-and-tone",
+    "term": "Voice and tone",
+    "def": "Voice is the consistent personality of the writing. Tone is how that voice adjusts to the situation, such as gentler wording for bad news."
+   },
+   {
+    "slug": "word-list",
+    "term": "Word list",
+    "def": "A list of preferred terms and terms to avoid, with the reason for each.",
+    "example": "for example, use 'scheduled ride', not 'reservation'"
+   },
+   {
+    "slug": "plain-language",
+    "term": "Plain language",
+    "def": "Writing that the intended reader can find, understand and act on the first time they read it."
+   },
+   {
+    "slug": "vale",
+    "term": "Vale",
+    "def": "A free, open source tool that checks writing against style rules, the way a code linter checks code. It can run on every pull request."
+   },
+   {
+    "slug": "linter",
+    "term": "Linter",
+    "def": "A program that automatically checks files for problems against a set of rules."
+   },
+   {
+    "slug": "claude-md",
+    "term": "CLAUDE.md",
+    "def": "A file in a repository that Claude Code reads at the start of each session for standing instructions about the project."
+   },
+   {
+    "slug": "pull-request",
+    "term": "Pull request",
+    "def": "A request on a source host such as GitHub or GitLab to merge a set of changes into the main version of the files, reviewed by teammates first."
+   },
+   {
+    "slug": "ai-tools",
+    "term": "AI tools",
+    "def": "Software such as Claude Code, GitHub Copilot or Grok Build (formerly Cursor) that drafts text or code from instructions."
+   }
+  ],
+  "sources": [
+   {
+    "title": "A to Z style guide (GOV.UK)",
+    "url": "https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/style-guides/a-to-z-style-guide/"
+   },
+   {
+    "title": "Welcome, Microsoft Writing Style Guide (Microsoft Learn)",
+    "url": "https://learn.microsoft.com/en-us/style-guide/welcome/"
+   },
+   {
+    "title": "Vale",
+    "url": "https://vale.sh/"
+   }
+  ],
+  "source_note": "Drawn from the GOV.UK A to Z style guide, the Microsoft Writing Style Guide and the Vale project site, checked 24 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Core text made neutral"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Content designer now does this"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Content designer",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "General practice",
+  "reach": "Any team",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "cd",
+  "works_with": [
+   "dr",
+   "comms",
+   "dev",
+   "sup"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Different words for the same thing across screens",
+   "A guide nobody reads",
+   "AI tools writing in a different voice"
+  ],
+  "key_questions": [
+   "Do we call it the same thing everywhere?",
+   "Do our AI tools follow the guide?"
+  ],
+  "signs": [
+   "Terms are consistent across the product",
+   "Agent instructions include the guide"
+  ],
+  "measure": "Inconsistent terms found in a content audit",
+  "depends_on": [
+   "C023"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "A published style guide, plus the team's own decisions on voice and tone, including respectful words for writing about people."
+   },
+   {
+    "kind": "Record",
+    "text": "A word list of terms to use and avoid, agreed with product, support and sales. It holds the agreed name in each language the product uses."
+   },
+   {
+    "kind": "Setting",
+    "text": "An automated check that flags words on the avoid list whenever content changes."
+   },
+   {
+    "kind": "Setting",
+    "text": "The guide is linked from the instructions that AI tools read."
+   },
+   {
+    "kind": "Routine",
+    "text": "Every few months, the content designer adds new terms and drops rules nobody needs."
+   }
+  ],
+  "status": {
+   "have": "A published guide and a word list are agreed and up to date. Everyone who writes for customers uses them, and so do any AI tools that write.",
+   "partial": "Only the guide or only the word list exists, it is out of date, some writers ignore it, or AI tools are not told about it.",
+   "missing": "Nothing is written down, and each writer picks their own words and tone."
+  },
+  "proof": [
+   {
+    "look_at": "One product name",
+    "how": "Pick a product or feature. Check what it is called on screens, in emails, on help pages and on invoices. It has one name everywhere.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "An AI draft",
+    "how": "Ask the team's AI tool for a short help text. Compare its words and tone with the guide.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "A planted word",
+    "how": "In a test change, use a word from the avoid list. The check flags it. Then throw the change away.",
+    "when": "Every 12 months"
+   }
+  ],
+  "proof_example": "The product had one name on screens, in emails and on invoices, and an old name on one help page, now fixed. The AI draft followed the word list. The planted word was flagged.",
+  "small_team": "If only a few people write, a published guide and a one-page word list are enough. A second person can check the words by eye instead of a tool."
+ },
+ "see_also": []
+}

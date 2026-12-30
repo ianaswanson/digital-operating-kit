@@ -1,0 +1,410 @@
+{
+ "id": "C196",
+ "number": "14.7",
+ "previous_numbers": [],
+ "area": "Data engineering and platform",
+ "name": "Pipeline and data monitoring",
+ "what": "Checks that every important dataset arrived on time, complete and in the expected shape, with alerts to a named person",
+ "needed_by": "First 90 days",
+ "owner_role": "Data engineer",
+ "notes": "Added 22 Dec 2026. Applies when the team runs its own data platform or lake.",
+ "risk": {
+  "level": "Medium",
+  "text": "A feed stops or a column changes and dashboards show stale or wrong numbers for weeks before anyone notices."
+ },
+ "card": {
+  "story": "As a data lead, I want alerts when data is late, missing or changes shape so that we find problems before anyone reports a wrong number.",
+  "description": "Automated checks that each important dataset arrived: on time, with about the right number of rows, and with the columns it should have. Alerts go to a person. Sometimes called data observability. Whether the values themselves are right is a separate item (8.5).",
+  "common": [
+   "Monte Carlo",
+   "Soda Cloud",
+   "Elementary Cloud (owned by Boomi since October 2026)"
+  ],
+  "open_source": [
+   "GX Core, from Great Expectations (Apache 2.0)",
+   "Elementary OSS (Apache 2.0): anomaly detection tests and alerts for dbt projects",
+   "dbt OSS (Apache 2.0): source freshness checks"
+  ],
+  "decision": "Choose which datasets to monitor and how sensitive the alerts are. The usual default is freshness, row-count and column checks on every curated table, with alerts in the same channel as app alerts, and anomaly detection added only once noise is under control. Low-stakes tables need just a weekly look at the run history. The tradeoff: too many checks create noise people ignore; too few let silent gaps through."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "14.7",
+  "name": "Pipeline and data monitoring",
+  "what": {
+   "answer": "Pipeline and data monitoring is a set of automated checks that each important dataset arrived on time, complete and in the expected shape, with alerts that reach a person.",
+   "category": "It is the data platform's version of application monitoring, often called [[data-observability|data observability]]. It asks whether the data arrived. Data quality checks (8.5) ask whether the values are right. A dataset people rely on needs both, and the same tools often do both.",
+   "analogy": "It is like a smoke detector in every room: you don't watch for fire all day, but you hear about it fast when it starts.",
+   "analogy_breaks": "A smoke detector catches one obvious thing, but bad data can look normal, so checks must be designed for each dataset."
+  },
+  "context": {
+   "center": "Data monitoring",
+   "boxes": [
+    {
+     "label": "Pipelines",
+     "relation": "report job status",
+     "side": "left"
+    },
+    {
+     "label": "Curated tables",
+     "relation": "checked after loads",
+     "side": "left"
+    },
+    {
+     "label": "Alert channel",
+     "relation": "notified on failure",
+     "side": "right"
+    },
+    {
+     "label": "On-call responder",
+     "relation": "acts on alerts",
+     "side": "right"
+    },
+    {
+     "label": "Service levels",
+     "relation": "measured by it",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without monitoring, a feed stops or a column disappears, and dashboards show stale or partial numbers for weeks before anyone notices.",
+   "paragraphs": [
+    "Data failures are often silent. A pipeline can succeed while loading zero rows, or load only half of a file. A vendor can rename a column. Reports refresh without errors and show plausible but wrong numbers.",
+    "Monitoring catches those cases. A [[freshness-check|freshness check]] alerts when a table hasn't updated on schedule; dbt has one built in, and tools such as Great Expectations, Soda or Monte Carlo add more. Row counts catch empty or partial loads. Schema checks catch renamed or dropped columns. Alerts go to the same channel the team uses for app problems, so late data is handled with the same urgency."
+   ],
+   "gains": [
+    "Problems are found before other teams see them",
+    "Silent failures become visible",
+    "Service levels can be measured",
+    "Trust in published numbers grows"
+   ],
+   "costs": [
+    "Checks must be designed and maintained per dataset",
+    "Too many alerts get ignored",
+    "Anomaly detection tools add license cost"
+   ],
+   "before": "A feed loads zero rows for nine days and nobody notices.",
+   "after": "The row-count check alerts the first morning and the feed is fixed by noon."
+  },
+  "who": {
+   "answer": "Data engineers set up checks and respond to alerts, the data lead decides which datasets need them, and the people who read the reports benefit from knowing data is sound.",
+   "personas": [
+    {
+     "role": "Data engineer",
+     "icon": "eye",
+     "interaction": "writes checks and fixes what they catch",
+     "cares": "Alerts that point at the cause.",
+     "frequency": "Daily"
+    },
+    {
+     "role": "On-call responder",
+     "icon": "alert",
+     "interaction": "responds to data alerts out of hours if needed",
+     "cares": "Few false alarms.",
+     "frequency": "When alerted"
+    },
+    {
+     "role": "Data lead",
+     "icon": "person",
+     "interaction": "decides which datasets need which checks",
+     "cares": "Coverage on what matters most.",
+     "frequency": "Quarterly"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "sees a warning when data is late",
+     "cares": "Not presenting bad numbers to a customer.",
+     "frequency": "Weekly"
+    }
+   ]
+  },
+  "how": {
+   "answer": "After each load, and at the time a load was due, checks run on the affected tables; a failure sends an alert naming the table and check, and holds back publishing where needed.",
+   "zones": [
+    "Pipeline",
+    "Checks",
+    "People"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "pipeline",
+     "title": "Load is due",
+     "detail": "rides_daily, by 5am"
+    },
+    {
+     "zone": 1,
+     "icon": "clock",
+     "title": "Freshness",
+     "detail": "Updated in last 26 hours?",
+     "arrow": "check"
+    },
+    {
+     "zone": 1,
+     "icon": "list",
+     "title": "Row count",
+     "detail": "Within 30% of usual?",
+     "arrow": "check"
+    },
+    {
+     "zone": 1,
+     "icon": "search",
+     "title": "Match the source",
+     "detail": "9,120 rides sent, 9,120 loaded",
+     "arrow": "check"
+    },
+    {
+     "zone": 1,
+     "icon": "doc",
+     "title": "Schema",
+     "detail": "Columns match contract",
+     "arrow": "check"
+    },
+    {
+     "zone": 2,
+     "icon": "alert",
+     "title": "Alert",
+     "detail": "Table, check, last good run",
+     "arrow": "if any fail"
+    },
+    {
+     "zone": 2,
+     "icon": "person",
+     "title": "Respond",
+     "detail": "Fix, rerun, tell users",
+     "arrow": "act",
+     "person": "Engineer acts"
+    }
+   ],
+   "walk": [
+    "A load finishes, or its deadline passes. Checks must also run on a clock, because a load that never starts cannot report its own failure.",
+    "A [[freshness-check|freshness check]] confirms the table updated within its expected window.",
+    "A row-count check compares today's load with the usual range for that day of the week, overall and for key groups such as each city.",
+    "For data tied to money, the count and the total are also compared with the source system, because a partial load can still look normal.",
+    "A schema check confirms the columns still match the [[data-contract|data contract]].",
+    "If any check fails, an alert goes out naming the table, the check and the last good run. Where the pipeline tests new data in a holding area first, a serious failure also stops the curated table from being replaced. If the data arrived, the quality rules (8.5) run next.",
+    "The engineer investigates, fixes and reruns, and tells affected users if needed."
+   ],
+   "edge_cases": [
+    "What if a holiday means fewer rows? Allow known calendar patterns, or accept a manual dismiss with a note.",
+    "What if alerts become noise? Tune thresholds and remove checks nobody acts on.",
+    "What if bad data was already published? Treat it as a data incident (14.8)."
+   ]
+  },
+  "when": {
+   "answer": "Monitor every curated dataset someone relies on, starting with freshness and row counts.",
+   "fit": [
+    "Curated and certified datasets",
+    "Feeds from outside vendors and partners",
+    "Data used in invoices, board reports or customer reviews",
+    "Datasets with service levels"
+   ],
+   "nofit": [
+    "Sandbox and exploration tables",
+    "One-off loads",
+    "Wrong values in data that did arrive, which quality checks catch (8.5)"
+   ],
+   "alternative": "For low-stakes tables, a weekly review of pipeline run history is enough."
+  },
+  "example": {
+   "answer": "A row-count check caught a broken trip feed before the monthly business review went to customers.",
+   "story": [
+    "Early one Sunday, Larkway used a flag to switch on a new trip format for nearly all drivers in one test city. The driver app then sent trip details as different events. The nightly feed kept succeeding, but for that city it loaded only the trip start events, not the completed trips.",
+    "On Monday morning the row-count check on daily completed rides, which looks at each city separately, fired: one city was down 95 percent. The alert named the table, the city and the last good run.",
+    "The data engineer found the new format sent completion details as a second event. He updated the mapping and reloaded Sunday's rides.",
+    "The product lead preparing the monthly business review for customers saw the warning on the dataset and waited until noon, when the corrected data arrived.",
+    "Without the check, the review would have shown business rides in that city collapsing, and the Head of Larkway for Business would have had to explain a drop that never happened."
+   ],
+   "timeline": [
+    {
+     "when": "Sunday",
+     "what": "New trip format switched on"
+    },
+    {
+     "when": "Mon 7am",
+     "what": "Row-count check fires"
+    },
+    {
+     "when": "Mon 9am",
+     "what": "Mapping updated for new event"
+    },
+    {
+     "when": "Mon noon",
+     "what": "Sunday's rides reloaded"
+    },
+    {
+     "when": "Month end",
+     "what": "Correct review sent to customers"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "data-observability",
+    "term": "Data observability",
+    "def": "Automated monitoring of data itself, such as how fresh it is, how much arrived and whether its columns changed, rather than only whether jobs ran."
+   },
+   {
+    "slug": "freshness-check",
+    "term": "Freshness check",
+    "def": "A test that a table has been updated within an expected time, such as the last 26 hours."
+   },
+   {
+    "slug": "data-contract",
+    "term": "Data contract",
+    "def": "A written agreement on what a feed contains, its format and schedule, and who to contact when it changes."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Source freshness (dbt Developer Hub)",
+    "url": "https://docs.getdbt.com/docs/deploy/source-freshness"
+   },
+   {
+    "title": "Data tests (dbt docs)",
+    "url": "https://docs.getdbt.com/docs/build/data-tests"
+   }
+  ],
+  "source_note": "Drawn from the dbt docs on source freshness and data tests, read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-22",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Limited to whether data arrived on time, complete and in shape; missing and duplicate values moved to C113"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Story uses a flag for the sudden switch, so it agrees with slow app rollouts in 4.14"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Reviewed: independent review of this round's changes applied"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Data lead",
+  "last_reviewed": "2026-12-25",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "de",
+  "works_with": [
+   "oc",
+   "dl"
+  ]
+ },
+ "fit": {
+  "applies_if": {
+   "any": [
+    "own_data_platform"
+   ]
+  },
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Finding broken data from a user complaint",
+   "Monitoring jobs but not the data itself",
+   "Alerts nobody owns"
+  ],
+  "key_questions": [
+   "Would we know by morning if a dataset stopped updating or arrived half empty?",
+   "Who gets the alert?"
+  ],
+  "signs": [
+   "Freshness, volume and columns are monitored for key datasets",
+   "Alerts go to an owner"
+  ],
+  "measure": "Late or partial data found by users first",
+  "depends_on": [
+   "C113"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "A list of the datasets to watch, agreed with the data lead, with the person who gets each alert. Low-stakes tables get a weekly look at the run history instead."
+   },
+   {
+    "kind": "Setting",
+    "text": "Checks for freshness, row count and columns on every curated table people rely on. They run after each load and also on a clock, so a load that never starts is noticed."
+   },
+   {
+    "kind": "Setting",
+    "text": "For data tied to money, the count and total are compared with the source system."
+   },
+   {
+    "kind": "Setting",
+    "text": "Alerts arrive in the same channel as app alerts and name the table, the check and the last good run."
+   },
+   {
+    "kind": "Routine",
+    "text": "The team adjusts limits and removes checks that nobody acts on."
+   }
+  ],
+  "status": {
+   "have": "Every curated table people rely on is checked for freshness, row count and columns, even when a load never starts. Money data is compared with its source, and alerts reach a named person. Low-stakes tables get a weekly look.",
+   "partial": "Some checks or alerts exist, but a table people rely on lacks one, money data is not compared with its source, a load that never starts goes unnoticed, or nobody owns the alerts.",
+   "missing": "Nothing checks whether data arrived. The team hears about problems from the people reading the reports."
+  },
+  "proof": [
+   {
+    "look_at": "Three planned faults",
+    "how": "On a copy, skip one load, send another half empty and remove a column from a third. Each fault sends an alert to the named person.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "Who noticed first",
+    "how": "List every late or partial load since the last check. Count the ones a user found before the checks did.",
+    "when": "Every 3 months"
+   }
+  ],
+  "proof_example": "All three planned faults raised an alert within ten minutes. Of four late loads this quarter, the checks caught three. A user spotted the other, so that table now has a row-count check for each region."
+ },
+ "see_also": []
+}

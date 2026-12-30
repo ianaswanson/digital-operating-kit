@@ -1,0 +1,385 @@
+{
+ "id": "C207",
+ "number": "14.18",
+ "previous_numbers": [],
+ "area": "Data engineering and platform",
+ "name": "Reference and master data",
+ "what": "One maintained source for shared lists and core records, such as customers, products, locations and standard codes",
+ "needed_by": "First 90 days",
+ "owner_role": "Data engineer",
+ "notes": "Added 22 Dec 2026. Applies when the team runs its own data platform or lake.",
+ "risk": {
+  "level": "Medium",
+  "text": "Every system spells customer and place names differently, so joins fail and counts are wrong."
+ },
+ "card": {
+  "story": "As a data engineer, I want one maintained list of customers, locations and addresses so that joins across systems actually match.",
+  "description": "Shared reference lists that many datasets depend on, such as customers, locations, products and standard addresses, each with an owner, a source and a change process.",
+  "common": [
+   "Curated reference tables with owners",
+   "Master data products, for example Profisee, Reltio or Informatica, only at larger scale"
+  ],
+  "open_source": [
+   "libpostal (MIT): address parsing and normalization"
+  ],
+  "decision": "Choose between small shared tables you maintain and a master data management product. The usual default is small curated tables with stable IDs, each with a named owner and source, that every dataset joins to, for any list that three or more datasets use. Buy a product only when simple tables stop working. The tradeoff: manual upkeep is cheap but depends on owners actually updating the lists."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "14.18",
+  "name": "Reference and master data",
+  "what": {
+   "answer": "Reference data is the small set of shared lists many datasets depend on, such as cities served, airports and terminals, business customer accounts and standard addresses, kept in one maintained place with an owner and a change process.",
+   "category": "It is a data management practice that covers two kinds of shared list. Some are fixed codes, such as currencies or airport codes. Others are core records, such as customers, often called [[master-data|master data]]; these are harder, because records from different systems must be matched. Small, slow-changing lists are often kept as files in the transformation repository, such as dbt seeds. Both kinds sit alongside curated tables and are joined to almost everything.",
+   "analogy": "It is like a shared contacts list in an office: one person keeps it current, and everyone uses it instead of their own copies.",
+   "analogy_breaks": "A contacts list changes a little at a time, but a customer merger or a new airport terminal can change many records at once and needs a dated change."
+  },
+  "context": {
+   "center": "Reference data",
+   "boxes": [
+    {
+     "label": "Source of truth",
+     "relation": "CRM, billing, ops",
+     "side": "left"
+    },
+    {
+     "label": "Named owner",
+     "relation": "approves changes",
+     "side": "left"
+    },
+    {
+     "label": "Curated tables",
+     "relation": "join to it",
+     "side": "right"
+    },
+    {
+     "label": "Reports",
+     "relation": "group by it",
+     "side": "right"
+    },
+    {
+     "label": "Other systems",
+     "relation": "can reuse it",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, every system spells customers, cities and airports differently, so joins fail and counts are wrong.",
+   "paragraphs": [
+    "The sales tool says 'Halvorsen Logistics', billing says 'Halvorsen Logistics Inc.', the booking system says 'HLV'. One dataset uses airport codes, another airport names. Every analysis starts with someone building a lookup table by hand, and every lookup table is slightly different.",
+    "A maintained reference table fixes this once. Each list has an owner, a source and stable [[surrogate-key|IDs]] that don't change when a name does. Every curated dataset joins to it, so 'by customer' or 'by airport' means the same thing everywhere. Keeping small lists in the repository, as dbt does with seeds, also means changes are version controlled and reviewed."
+   ],
+   "gains": [
+    "Joins across systems actually match",
+    "Names can change without breaking history",
+    "Reports group things the same way",
+    "Less time spent on lookup tables"
+   ],
+   "costs": [
+    "Owners must keep lists current",
+    "Mapping each source's codes takes setup",
+    "Changes need a simple approval step"
+   ],
+   "before": "Revenue by business customer shows five rows for three companies.",
+   "after": "Every dataset joins to one customer table with stable IDs."
+  },
+  "who": {
+   "answer": "Each list has a business owner, data engineers maintain the tables and mappings, and everyone else joins to them.",
+   "personas": [
+    {
+     "role": "Service owner",
+     "icon": "person",
+     "interaction": "owns the business customer list and approves changes",
+     "cares": "That changes are dated and visible.",
+     "frequency": "When things change"
+    },
+    {
+     "role": "Data engineer",
+     "icon": "database",
+     "interaction": "maintains tables and source mappings",
+     "cares": "Stable IDs across systems.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "Data lead",
+     "icon": "chart",
+     "interaction": "joins every dataset to the lists",
+     "cares": "Not building lookup tables again.",
+     "frequency": "Daily"
+    },
+    {
+     "role": "Finance and budget",
+     "icon": "money",
+     "interaction": "uses the customer list for invoicing reports",
+     "cares": "One invoice line per customer, not three.",
+     "frequency": "Monthly"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Each shared list becomes a small curated table with stable IDs, a named owner and a mapping from each source system's codes, and every dataset joins to it.",
+   "zones": [
+    "Sources",
+    "Reference",
+    "Use"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "server",
+     "title": "Find the sources",
+     "detail": "CRM, billing, bookings"
+    },
+    {
+     "zone": 1,
+     "icon": "list",
+     "title": "Build one list",
+     "detail": "customer table, stable IDs",
+     "arrow": "combine"
+    },
+    {
+     "zone": 1,
+     "icon": "gear",
+     "title": "Map source codes",
+     "detail": "HLV, Halvorsen Inc. to C017",
+     "arrow": "map"
+    },
+    {
+     "zone": 1,
+     "icon": "person",
+     "title": "Name an owner",
+     "detail": "Approves changes",
+     "arrow": "own"
+    },
+    {
+     "zone": 1,
+     "icon": "check",
+     "title": "Mark as official",
+     "detail": "Master data badge",
+     "arrow": "mark"
+    },
+    {
+     "zone": 2,
+     "icon": "chart",
+     "title": "Join everywhere",
+     "detail": "Rides, revenue, invoices",
+     "arrow": "reuse"
+    }
+   ],
+   "walk": [
+    "The team finds every system that names business customers, cities or airports.",
+    "They build one small curated table per list, each row with a stable [[surrogate-key|ID]].",
+    "A mapping table translates each source system's codes and spellings to those IDs.",
+    "A business owner is named for each list and approves changes, which are dated.",
+    "The table is marked as [[master-data|master data]] so people know it's authoritative.",
+    "Every curated dataset joins to these tables instead of carrying its own names."
+   ],
+   "edge_cases": [
+    "What if a customer is renamed? Change the name, keep the ID, and history still joins.",
+    "What if two records only look like the same customer? Send uncertain matches to the owner instead of joining them automatically. A wrong match mixes two customers' figures. For a real merger, record an end date on one and map its history to the other.",
+    "What if the source systems still disagree? The mapping fixes reports, not the sources, so ask the owner to correct the source too. A code nobody recognizes is flagged for the owner, not guessed."
+   ]
+  },
+  "when": {
+   "answer": "Build reference tables for any list that three or more datasets use to group or join.",
+   "fit": [
+    "Business customer accounts",
+    "Cities, markets and service areas",
+    "Airports, terminals and pickup zones",
+    "Currencies, standardized addresses and cost centers"
+   ],
+   "nofit": [
+    "Lists used by only one dataset",
+    "Fast-changing operational data, such as driver locations"
+   ],
+   "alternative": "A list used by one dataset can stay inside that dataset's model."
+  },
+  "example": {
+   "answer": "A single business customer table fixed revenue reports that counted one customer three ways.",
+   "story": [
+    "Larkway's monthly revenue by business customer showed five companies where there were three. The sales tool, billing and the booking system each spelled one customer's name differently, so it appeared as three companies.",
+    "The data engineer built a customer table with stable IDs and a mapping from every spelling and code. The Head of Larkway for Business became its owner.",
+    "The table was marked as master data. Rides, revenue and invoice datasets were updated to join to it.",
+    "When one customer was acquired and renamed the next spring, the owner changed the name in one row. Every report showed the new name, and its history still lined up.",
+    "Without it, the rename would have split that customer's history into two rows in every report, and its account review would have shown a sudden drop in rides."
+   ],
+   "timeline": [
+    {
+     "when": "Before",
+     "what": "Five rows for three customers"
+    },
+    {
+     "when": "Week 1",
+     "what": "One table, stable IDs"
+    },
+    {
+     "when": "Week 1",
+     "what": "Source spellings mapped"
+    },
+    {
+     "when": "Week 2",
+     "what": "Marked as master data"
+    },
+    {
+     "when": "Spring",
+     "what": "Rename is one row change"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "master-data",
+    "term": "Master data",
+    "def": "Core shared data, such as customers or locations, that an organization treats as the single source of truth."
+   },
+   {
+    "slug": "surrogate-key",
+    "term": "Stable ID",
+    "def": "An internal identifier that never changes, even when a name or code does, so history keeps joining correctly. Also called a surrogate key."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Add Seeds to your DAG (dbt Developer Hub)",
+    "url": "https://docs.getdbt.com/docs/build/seeds"
+   },
+   {
+    "title": "Endorsement overview (Microsoft Learn)",
+    "url": "https://learn.microsoft.com/fabric/governance/endorsement-overview"
+   }
+  ],
+  "source_note": "Drawn from the dbt docs on seeds and the Power BI and Fabric endorsement docs on the master data badge, read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-22",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Data engineer",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "de",
+  "works_with": [
+   "dso",
+   "dl"
+  ]
+ },
+ "fit": {
+  "applies_if": {
+   "any": [
+    "own_data_platform"
+   ]
+  },
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "The same customer or place stored differently in each system",
+   "Reference lists copied and drifting",
+   "No owner for master records"
+  ],
+  "key_questions": [
+   "Where is the single list of customers, places or products?",
+   "Who corrects it?"
+  ],
+  "signs": [
+   "Reference data has one source and an owner",
+   "Other systems read from it"
+  ],
+  "measure": "Duplicate records in key reference lists",
+  "depends_on": [
+   "C111"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Record",
+    "text": "One table for each list that three or more datasets use, such as customers, places or products. Every row has an ID that never changes."
+   },
+   {
+    "kind": "Record",
+    "text": "A mapping from each system's codes and spellings to those IDs."
+   },
+   {
+    "kind": "People",
+    "text": "A named business owner for each list, who approves changes, dates them and settles uncertain matches."
+   },
+   {
+    "kind": "Setting",
+    "text": "Curated datasets join to these lists instead of keeping their own names. A code nobody recognizes is flagged for the owner, never guessed."
+   },
+   {
+    "kind": "Written rule",
+    "text": "How to handle a rename and a merger. A rename keeps the ID. A merger ends one record and maps its history to the other."
+   }
+  ],
+  "status": {
+   "have": "Each list that three or more datasets use has one maintained source, with IDs that never change, a named owner and a mapping from other systems' codes. Datasets join to it, and uncertain matches go to the owner.",
+   "partial": "Some shared lists have one source, but another list is still copied, has no owner or mapping, is ignored by datasets that keep their own names, or has uncertain matches settled by guessing.",
+   "missing": "No shared list has one agreed source. Each system and report keeps its own names and codes."
+  },
+  "proof": [
+   {
+    "look_at": "A test rename",
+    "how": "In development, rename one made-up customer in the list. Every report there shows the new name, and its history stays in one row.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Duplicates",
+    "how": "Search each key list for rows that look like the same company, place or product. The owner settles each pair. Record the count.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Codes with no match",
+    "how": "Count the source codes that map to nothing. Each one is waiting with the owner and has a date.",
+    "when": "Monthly"
+   }
+  ],
+  "proof_example": "The test rename showed up in all six reports, with history in one row. The product list had four duplicate pairs, and its owner merged three and kept one apart. Two unknown codes are with the owner."
+ },
+ "see_also": []
+}

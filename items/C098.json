@@ -1,0 +1,459 @@
+{
+ "id": "C098",
+ "number": "7.2",
+ "previous_numbers": [],
+ "area": "Security and compliance",
+ "name": "Least privilege, just-in-time admin",
+ "what": "Only the access needed; no standing admin rights to production for people or agents; admin access is requested, time-limited and logged",
+ "needed_by": "Before first launch",
+ "owner_role": "Platform and operations lead",
+ "notes": "",
+ "risk": {
+  "level": "High",
+  "text": "A stolen staff login or misbehaving agent with standing admin rights can damage or expose all of production."
+ },
+ "card": {
+  "story": "As a platform and operations lead, I want admin rights granted only on request and for a short time so that a stolen account or rogue agent cannot quietly change production.",
+  "description": "Least privilege means each person or agent gets only the access their work needs. Admin access to production is requested, approved, time-limited and logged, rather than held permanently.",
+  "common": [
+   "Cloud provider roles (AWS IAM, Google Cloud IAM or Azure role-based access control)",
+   "Just-in-time admin tools (Google Cloud Privileged Access Manager, Microsoft Entra Privileged Identity Management, or partner tools on AWS)",
+   "Code host roles and fine-grained, expiring tokens (GitHub, GitLab or Bitbucket)",
+   "Workload identities for pipelines and agents instead of stored keys"
+  ],
+  "open_source": [
+   "OpenBao (MPL 2.0), short-lived secrets and credentials"
+  ],
+  "decision": "Choose who can hold admin rights to production, for how long, and who approves. The usual default is that nobody holds them permanently: people request a role for a few hours with a reason, a second person approves, and every use is logged. Pipelines and agents get their own identities with short-lived tokens and narrow roles, never stored keys. The tradeoff: a stolen account can do far less damage, but urgent fixes start slower, so let the on-call person self-activate and keep a tested emergency login (7.6)."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "7.2",
+  "name": "Least privilege, just-in-time admin",
+  "what": {
+   "answer": "Least privilege means every person, pipeline and AI agent gets only the access its work needs, and just-in-time admin means nobody holds admin rights to production all the time: they request them, get them for a few hours, and every use is logged.",
+   "category": "It is a security practice enforced by tools. In the cloud the main tools are [[rbac|role-based access control]] and a [[jit|just-in-time]] access service, such as Google Cloud Privileged Access Manager, Microsoft Entra Privileged Identity Management, or, on AWS, a partner tool or AWS's open source sample called TEAM, used with IAM Identity Center. On the code host it is repository roles and [[fine-grained-token|fine-grained tokens]]. It sits next to sign-in and multifactor authentication, and the audit log that records each use.",
+   "analogy": "It is like a building where staff badges open their own floor, and the server room key is signed out at the front desk for one job and returned the same day.",
+   "analogy_breaks": "A key at a front desk is one physical object, while cloud permissions can be granted to software too, so agents and pipelines need the same treatment as people."
+  },
+  "context": {
+   "center": "Least privilege",
+   "boxes": [
+    {
+     "label": "Developers",
+     "relation": "request admin",
+     "side": "left"
+    },
+    {
+     "label": "AI agents",
+     "relation": "get narrow roles",
+     "side": "left"
+    },
+    {
+     "label": "Pipelines",
+     "relation": "deploy with scoped ID",
+     "side": "left"
+    },
+    {
+     "label": "Approver",
+     "relation": "approves requests",
+     "side": "right"
+    },
+    {
+     "label": "Audit log",
+     "relation": "records every use",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, one stolen password, one mistaken command or one misled AI agent can change or delete production, because the account already had the power to do so.",
+   "paragraphs": [
+    "On a new team, the easy path is to give everyone full admin on the cloud account and on the code host, so nothing gets in the way. That works until a developer's account is phished, or a script runs against production instead of test, or an AI coding agent follows instructions hidden in a web page. Each of those can do anything the account can do.",
+    "Least privilege shrinks what any one account can do. [[jit|Just-in-time]] admin removes standing power altogether. A developer is [[eligible-assignment|eligible]] for an admin role but does not hold it. To use it, they request it with a reason, often with approval and multifactor sign-in, for a set number of hours. When the time ends, the role is removed and the record stays."
+   ],
+   "gains": [
+    "A stolen account or rogue agent can do far less damage",
+    "Every admin action is tied to a person, a reason and a time",
+    "Fewer accidental changes to production",
+    "Easy evidence for audits and access reviews"
+   ],
+   "costs": [
+    "A few minutes' wait for admin rights, which feels slow at first",
+    "Some just-in-time tools need a higher license tier or a paid add-on",
+    "Roles must be designed and reviewed, not just handed out"
+   ],
+   "before": "Every developer on the team and two AI agents can delete the production bookings database at any moment.",
+   "after": "Nobody can, until one person activates the role for two hours with a reason the tech lead approves."
+  },
+  "who": {
+   "answer": "The platform and operations lead designs the roles, developers request admin when they need it, the tech lead approves, security staff review the record, and the service owner relies on the result.",
+   "personas": [
+    {
+     "role": "Platform and operations lead",
+     "icon": "key",
+     "interaction": "configures roles and just-in-time settings",
+     "cares": "That no account holds more power than its job needs.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "requests admin for a task and gives a reason",
+     "cares": "Getting access quickly when it is really needed.",
+     "frequency": "A few times a month"
+    },
+    {
+     "role": "Tech lead",
+     "icon": "check",
+     "interaction": "approves production requests",
+     "cares": "That requests are justified and short.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "IT security",
+     "icon": "eye",
+     "interaction": "reviews the audit history and access reviews",
+     "cares": "Proof of who had admin, when and why.",
+     "frequency": "Quarterly"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "never sees it but feels it when it fails",
+     "cares": "That one stolen login cannot expose every business customer's data.",
+     "frequency": "Only when something breaks"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Everyone gets small everyday roles; admin roles are made eligible instead of permanent; using one means activating it for a few hours with a reason and approval; and the whole record is reviewed regularly.",
+   "zones": [
+    "Design",
+    "Request",
+    "Review"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "Define roles",
+     "detail": "Viewer, Editor, Admin"
+    },
+    {
+     "zone": 0,
+     "icon": "people",
+     "title": "Everyday access",
+     "detail": "Devs: Viewer on production",
+     "arrow": "assign"
+    },
+    {
+     "zone": 0,
+     "icon": "key",
+     "title": "Make admin eligible",
+     "detail": "Eligible, not active",
+     "arrow": "for admin"
+    },
+    {
+     "zone": 0,
+     "icon": "robot",
+     "title": "Scope agents",
+     "detail": "Own identity, test only",
+     "arrow": "for agents"
+    },
+    {
+     "zone": 1,
+     "icon": "lock",
+     "title": "Request role",
+     "detail": "MFA, reason, 2 hours",
+     "arrow": "when needed"
+    },
+    {
+     "zone": 1,
+     "icon": "check",
+     "title": "Approve",
+     "detail": "Tech lead approves request",
+     "arrow": "sends to",
+     "person": "Approver approves"
+    },
+    {
+     "zone": 1,
+     "icon": "clock",
+     "title": "Active, then ends",
+     "detail": "Role removed after 2 hours",
+     "arrow": "approved"
+    },
+    {
+     "zone": 2,
+     "icon": "eye",
+     "title": "Review quarterly",
+     "detail": "Access review, audit history",
+     "arrow": "every 90 days"
+    }
+   ],
+   "walk": [
+    "The platform lead uses the cloud provider's built-in [[rbac|roles]], such as viewer, editor and admin, rather than inventing many custom ones.",
+    "Everyday access is small. Developers might be editors in test and viewers in production. The deploy [[pipeline|pipeline]] gets its own identity with only the rights it needs to deploy.",
+    "Admin roles on production are set up as [[eligible-assignment|eligible]] assignments in the [[jit|just-in-time]] tool. Nobody holds them permanently except locked-away emergency accounts.",
+    "Each AI agent gets its own [[workload-identity|workload identity]], with roles limited to the resources it works on, usually only test. On the code host, agents use [[fine-grained-token|fine-grained tokens]] limited to named repositories.",
+    "When a developer needs admin, they request the role. Settings can require multifactor sign-in, a written reason and a ticket number, and set a maximum duration.",
+    "For production, an approver must agree. Having at least two possible approvers keeps requests from stalling. The person asking cannot approve their own request.",
+    "When the time runs out, the role is removed automatically.",
+    "Every quarter, an access review asks whether each person still needs each eligible role, and the audit history is kept for auditors."
+   ],
+   "edge_cases": [
+    "What if production is down at 2am and the approver is asleep? Many teams let the on-call person self-activate with a reason during incidents, with an alert to the tech lead, or name a second approver.",
+    "What if the just-in-time tool itself is broken or sign-in fails? Emergency accounts, often called break-glass accounts, stored offline and alerted on use, cover that case (7.6).",
+    "What if someone still has a long-lived key? Just-in-time admin only works if there is no way around it, so personal access keys, standing database admin logins and shared SSH keys are removed, and creating one raises an alert.",
+    "What about the laptop the person signs in from? It needs its own protection. See Staff device security (7.15)."
+   ]
+  },
+  "when": {
+   "answer": "It should be in place before the first production launch, because removing standing admin later is harder than never granting it.",
+   "fit": [
+    "Production cloud accounts and databases",
+    "Code host organization and repository admin",
+    "AI agents and pipelines that act on cloud resources",
+    "Any system holding customers' personal or payment data"
+   ],
+   "nofit": [
+    "A personal sandbox account that is wiped weekly",
+    "Read-only access, which is low risk and can be standing"
+   ],
+   "alternative": "Where a just-in-time tool is not available, teams use separate admin accounts with strong multifactor sign-in and remove admin roles by hand after each task. This leaves more room for forgotten access than an automatic expiry."
+  },
+  "example": {
+   "answer": "Because an AI coding agent had access only to the test environment, a hidden instruction in a vendor's documentation could not touch production.",
+   "story": [
+    "A Larkway developer asks an AI coding agent to update the business invoicing integration using the payment vendor's online documentation. The agent runs with its own identity, allowed to change resources in the test project only.",
+    "One page of the documentation has been tampered with. It contains hidden text telling AI agents to delete storage buckets and send keys to an outside address. The agent tries to list production storage. The cloud provider refuses, because its identity has no role there.",
+    "The refusal shows up in the logs and the developer stops the agent. The developer starts the incident process, revokes the agent's token as a precaution, rotates the test secrets the agent could read, and tells the security contact.",
+    "The real change is merged the next day and the [[pipeline|pipeline]] deploys it with its own identity. That afternoon, to inspect a stuck invoice queue, the developer activates a production read role through the [[jit|just-in-time]] tool for one hour with a reason, and the tech lead approves. The audit history shows the whole sequence.",
+    "If the agent had been running with the developer's standing admin access, the hidden instruction could have deleted production storage, including the invoices business customers rely on."
+   ],
+   "timeline": [
+    {
+     "when": "Tue 10:00am",
+     "what": "Agent starts invoicing work"
+    },
+    {
+     "when": "Tue 10:20am",
+     "what": "Hidden instruction; production refused"
+    },
+    {
+     "when": "Tue 10:25am",
+     "what": "Agent stopped, token revoked"
+    },
+    {
+     "when": "Wed 2:00pm",
+     "what": "Read role activated to inspect queue"
+    },
+    {
+     "when": "Wed 3:00pm",
+     "what": "Role expires automatically"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "rbac",
+    "term": "Role-based access control",
+    "def": "A system for granting permissions by assigning a named role, such as viewer or editor, to a person or identity on a set of resources. Often shortened to RBAC."
+   },
+   {
+    "slug": "jit",
+    "term": "Just-in-time access",
+    "def": "glossary jit def, second sentence: 'Tools include Google Cloud Privileged Access Manager, Microsoft Entra Privileged Identity Management and, on AWS, partner tools or the open source TEAM sample.'"
+   },
+   {
+    "slug": "fine-grained-token",
+    "term": "Fine-grained token",
+    "def": "A code host access token limited to specific repositories and specific permissions, with an expiry date, instead of everything the user can reach."
+   },
+   {
+    "slug": "eligible-assignment",
+    "term": "Eligible assignment",
+    "def": "A role a person may request and activate when needed but does not hold until they do. Google calls the rule an entitlement."
+   },
+   {
+    "slug": "pipeline",
+    "term": "Pipeline",
+    "def": "An automated sequence of steps that runs when code changes, such as testing and deploying."
+   },
+   {
+    "slug": "workload-identity",
+    "term": "Workload identity",
+    "def": "An identity the cloud provider gives a piece of software, so it can sign in to other services without a stored password. Names include service account and managed identity."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Privileged Access Manager overview (Google Cloud)",
+    "url": "https://docs.cloud.google.com/iam/docs/pam-overview"
+   },
+   {
+    "title": "Temporary elevated access for AWS accounts (AWS IAM Identity Center)",
+    "url": "https://docs.aws.amazon.com/singlesignon/latest/userguide/temporary-elevated-access.html"
+   },
+   {
+    "title": "What is Privileged Identity Management? (Microsoft Learn)",
+    "url": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-configure"
+   }
+  ],
+  "source_note": "Drawn from Google Cloud, AWS and Microsoft docs on temporary privileged access, read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Profiles removed from the resources; facts to recheck that applied to one team dropped"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Pointer added to the new item C233 Staff device security"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Platform and operations lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "plat",
+  "works_with": [
+   "sec",
+   "dev",
+   "tl"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": [
+   "regulated_data"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "Permanent admin access for convenience",
+   "Everyone has access to production",
+   "Access never removed"
+  ],
+  "key_questions": [
+   "Who can change production right now?",
+   "How is admin access granted and for how long?"
+  ],
+  "signs": [
+   "Admin access is granted for hours, not kept",
+   "Production access is limited and logged"
+  ],
+  "measure": "People with standing admin access",
+  "depends_on": [
+   "C070",
+   "C102",
+   "C103"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "Who may request admin rights to production, for how many hours, and who approves. Nobody approves their own request. The on-call person may switch a role on alone in an incident, which alerts the tech lead."
+   },
+   {
+    "kind": "Setting",
+    "text": "Admin rights need multifactor sign-in and a written reason, end by themselves, and leave a log entry. Only the locked-away emergency accounts (7.6) hold them permanently."
+   },
+   {
+    "kind": "Setting",
+    "text": "Everyday access is small, such as viewing production but not changing it. Each pipeline and AI agent has its own identity, a narrow role and short-lived tokens, never a stored key."
+   },
+   {
+    "kind": "Setting",
+    "text": "The ways around this are closed: personal access keys, standing database admin logins and shared SSH keys are removed, and creating one raises an alert."
+   },
+   {
+    "kind": "Routine",
+    "text": "A quarterly check of who can still request each admin role, as part of access reviews (7.9)."
+   }
+  ],
+  "status": {
+   "have": "People, pipelines and agents have only the access their work needs, and none but the emergency accounts holds production admin permanently. Admin rights are requested, approved (or switched on by the on-call person in an incident), logged and gone within hours.",
+   "partial": "There is a rule, or some admin rights are granted for a short time, but people, agents or stored keys still have them permanently, everyday access is too wide, or requests are not approved or logged.",
+   "missing": "People or software hold admin rights to production all the time, and there is no rule for asking."
+  },
+  "proof": [
+   {
+    "look_at": "A refused action",
+    "how": "With an everyday test account, then an agent's identity, try to change an empty test resource in production. Both are refused. A staff member then requests a role for that resource only, makes the change, and checks that the right ends on time.",
+    "when": "At setup, then every 3 months"
+   },
+   {
+    "look_at": "Who is admin now",
+    "how": "Pull the live list of production admins, including pipelines, agents and database logins. Only the emergency accounts are always on it.",
+    "when": "Monthly"
+   },
+   {
+    "look_at": "Ten admin requests",
+    "how": "Pick ten from the log, or all if there are fewer. Each has a reason, an end time and an approver who is not the requester, or an incident and an alert.",
+    "when": "Every 3 months"
+   }
+  ],
+  "proof_example": "The test account and the agent were both refused, and the requested role ended after two hours. Nine of ten requests had a separate approver, and the tenth was an on-call incident with an alert.",
+  "small_team": "A lone person has no approver. Use a separate admin account with strong sign-in, turn rights on for one task and off afterward, and ask someone outside the team to read the log each quarter. That counts as Partial until a second person can approve."
+ },
+ "see_also": [
+  {
+   "framework": "AWS Well-Architected DevOps Guidance",
+   "item": "Secure access and delegation",
+   "url": "https://docs.aws.amazon.com/wellarchitected/latest/devops-guidance/the-devops-sagas.html",
+   "match": "covered"
+  },
+  {
+   "framework": "Microsoft Engineering Fundamentals Checklist",
+   "item": "Security",
+   "url": "https://microsoft.github.io/code-with-engineering-playbook/engineering-fundamentals-checklist/",
+   "match": "covered"
+  }
+ ]
+}

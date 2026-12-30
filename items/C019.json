@@ -1,0 +1,422 @@
+{
+ "id": "C019",
+ "number": "2.5",
+ "previous_numbers": [],
+ "area": "Design and research",
+ "name": "Help, feedback and other ways in",
+ "what": "Help pages, a way to report a problem, a link to the accessibility statement, and phone, text and in-person routes for people who can't go online",
+ "needed_by": "Before first launch",
+ "owner_role": "Designer and researcher",
+ "notes": "",
+ "risk": {
+  "level": "High",
+  "text": "People who hit a problem or cannot use the web have no way to get help, so they give up on the service."
+ },
+ "card": {
+  "story": "As a customer, I want help pages, a way to report problems and a phone, text or in-person option so that I can get through even if the website fails me.",
+  "description": "Every service includes help content, a simple feedback or problem form, a link to the accessibility statement and a non-digital route. Feedback goes to the team's backlog so fixes follow.",
+  "common": [
+   "Help center pages",
+   "Phone line routed to support staff"
+  ],
+  "open_source": [
+   "Zammad (AGPL 3.0) shared support inbox",
+   "osTicket (GPL 2.0) ticketing"
+  ],
+  "decision": "Choose which ways in to offer besides the screen, and where feedback goes. The usual default is help pages, a short problem form, a link to the accessibility statement, and phone and text routes, with in-person help for people who can use neither; urgent reports go to the person on call and a named owner sorts the rest weekly. A small pilot can use one email address. The tradeoff: a form into the team's tracker is cheap and enough at first, while a help desk tool scales but takes time to run."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "2.5",
+  "name": "Help, feedback and other ways in",
+  "what": {
+   "answer": "Every service comes with help pages, a simple way to report a problem, an [[accessibility-statement|accessibility statement]], and a phone or in-person route for people who cannot or will not go online, with feedback flowing into the team's [[backlog|backlog]].",
+   "category": "It is a service design requirement with a few small tools behind it. It sits around the digital service itself, connecting it to support staff, other routes and the team's work queue, and it is the customer-facing end of [[assisted-digital|assisted digital]] support.",
+   "analogy": "It is like a museum that has signs, a staffed information desk and a comment box, so visitors who get lost always have somewhere to turn.",
+   "analogy_breaks": "A museum desk only helps people who walk in, while a service's phone and in-person routes must reach people who never use the website at all."
+  },
+  "context": {
+   "center": "Help and other ways in",
+   "boxes": [
+    {
+     "label": "Help pages",
+     "relation": "answer common questions",
+     "side": "left"
+    },
+    {
+     "label": "Problem form",
+     "relation": "collects reports",
+     "side": "left"
+    },
+    {
+     "label": "Phone line",
+     "relation": "offers human help",
+     "side": "left"
+    },
+    {
+     "label": "Support staff",
+     "relation": "answer customers",
+     "side": "right"
+    },
+    {
+     "label": "Team backlog",
+     "relation": "receives fixes",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without help and other routes, customers who get stuck have nowhere to turn, people without a smartphone or digital skills are shut out, and the team never hears about problems it could fix.",
+   "paragraphs": [
+    "No service works for everyone first time. Some customers will not understand a step. Some will hit a bug. Some cannot use the app or website at all because they have no smartphone, low digital skills, or a disability the service does not support yet. A service has to work for all of them, not only the ones who succeed online.",
+    "Every route also produces information. A problem report, a call to the help line, or a comment saying a page is confusing tells the team where to look. If those reports go to a general inbox that nobody on the team reads, the same issue keeps causing calls for months. Linking them to the [[backlog|backlog]] closes the loop."
+   ],
+   "gains": [
+    "Customers have another way to finish their task when the website fails them",
+    "Problems are reported by users, not discovered in angry reviews",
+    "The [[accessibility-statement|accessibility statement]] tells disabled customers what works, what does not and who to contact",
+    "Support staff know how to help callers"
+   ],
+   "costs": [
+    "Phone and in-person routes need staff time",
+    "Someone must read and route feedback every week"
+   ],
+   "before": "An office manager is not sure her booking went through and finds no number to call, so she books a taxi as well and pays twice.",
+   "after": "The booking page and the welcome email both list a phone number, and a support agent confirms her booking in five minutes."
+  },
+  "who": {
+   "answer": "The design lead plans the routes, developers build the form and pages, support staff run the phone and in-person help, and customers use whichever route suits them.",
+   "personas": [
+    {
+     "role": "Designer and researcher",
+     "icon": "eye",
+     "interaction": "as design lead, plans the help content and routes for each service",
+     "cares": "That no customer hits a dead end.",
+     "frequency": "Every new service"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "builds the problem form and links it to the tracker",
+     "cares": "Reports that include the page and browser so bugs can be reproduced.",
+     "frequency": "Once per service, then fixes"
+    },
+    {
+     "role": "Support lead",
+     "icon": "phone",
+     "interaction": "runs the phone line, helps customers and logs problems",
+     "cares": "A script and a way to pass problems to the team.",
+     "frequency": "Daily"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "person",
+     "interaction": "a rider without a smartphone, using the phone or in-person route",
+     "cares": "Getting the same result as people who book in the app.",
+     "frequency": "When needed"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Each service links help pages, a short problem form and an [[accessibility-statement|accessibility statement]] from every page and lists phone, text and in-person routes. Urgent reports go straight to the person on call, and the rest are sorted weekly into the team's tracker.",
+   "zones": [
+    "Service",
+    "Support routes",
+    "Team"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Write help pages",
+     "detail": "Top 5 questions from research"
+    },
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "Add problem form",
+     "detail": "3 fields plus page and browser",
+     "arrow": "every page"
+    },
+    {
+     "zone": 0,
+     "icon": "eye",
+     "title": "Publish statement",
+     "detail": "Standard, limits, contact",
+     "arrow": "footer link"
+    },
+    {
+     "zone": 1,
+     "icon": "phone",
+     "title": "Offer phone route",
+     "detail": "Number on every page and email",
+     "arrow": "alongside"
+    },
+    {
+     "zone": 1,
+     "icon": "building",
+     "title": "Offer in-person",
+     "detail": "Help desk or staff visit",
+     "arrow": "alongside"
+    },
+    {
+     "zone": 2,
+     "icon": "search",
+     "title": "Weekly review",
+     "detail": "All reports, 20 minutes",
+     "arrow": "collect",
+     "person": "Product lead routes"
+    },
+    {
+     "zone": 2,
+     "icon": "check",
+     "title": "Fix and reply",
+     "detail": "Issue created, user told",
+     "arrow": "accepted"
+    }
+   ],
+   "walk": [
+    "The team writes short help pages for the five questions research shows people ask most, in plain language.",
+    "Every page links to a short problem form: what were you trying to do, what happened, and optional contact details. The form quietly adds the page address and browser, so developers can reproduce the problem.",
+    "A footer link leads to the [[accessibility-statement|accessibility statement]]. The service owner writes it. See Accessibility law: scope, statement and complaints (2.22).",
+    "A phone number appears on every page and in confirmation messages, with a text route such as chat or email beside it for people who cannot use a voice call. Support agents can complete the task for the person after checking who they are, and the system records that an agent did it.",
+    "An in-person route, such as a help desk or a staff visit, exists for people who cannot use either.",
+    "Support staff look at new reports every working day. Anything urgent, such as a safety problem, a privacy leak or a service that is down, goes straight to the person on call. Accessibility barriers go to the service owner the same day, because the accessibility statement promises a reply time. Each week, the product lead reads the rest and the call log and sorts them: bug, confusing content, feature idea or not for this team.",
+    "Accepted items become issues on the [[backlog|backlog]]. Where the customer left contact details, they are told when it is fixed."
+   ],
+   "edge_cases": [
+    "What if the problem form itself breaks? The phone number and an email address are listed beside it as backups.",
+    "What if a report includes personal data? The form warns against it, and reports with sensitive details are moved to restricted storage.",
+    "What if support agents are swamped after launch? The team reviews call logs daily for the first two weeks and fixes the biggest cause first."
+   ]
+  },
+  "when": {
+   "answer": "It applies to every customer-facing service from launch day, and to internal tools that many employees rely on.",
+   "fit": [
+    "Services that replace an email, paper or phone process",
+    "Services used by older people or those with low digital skills",
+    "Any service covered by the accessibility standard",
+    "Services with legal deadlines, where getting stuck has real cost"
+   ],
+   "nofit": [
+    "Developer tools used only by the team",
+    "Short pilots with a handful of known users who can contact the team directly",
+    "Emergency alerts, which use separate notification channels"
+   ],
+   "alternative": "For small pilots, teams give users a direct email address for the product lead instead of a full set of routes."
+  },
+  "example": {
+   "answer": "At Larkway, a phone route and a problem form kept scheduled rides for business working for everyone, and the first reports led to a fix that halved calls about confirmations.",
+   "story": [
+    "Larkway launches scheduled rides for business. Every page has a link to help, a short problem form, and the business support phone number. The welcome email to each client company prints the number and the web address, and the staffed Larkway desk at the main airport can book rides in person.",
+    "In the first week, support agents log many calls from office managers who reached the last step and did not know if their booking had worked. The problem form gets similar reports, each with the page and browser attached.",
+    "At the weekly review, the product lead groups the reports. The confirmation screen is too easy to miss on phones. The team makes it clearer and sends a text message confirmation as well. Call volume about confirmations drops by half the following week.",
+    "Meanwhile, an office manager books a ride by phone for a senior executive who has no smartphone, in five minutes. Another manager, who uses a screen reader, reports through the form that a drop-down is hard to use. That becomes an issue and is fixed in the next release.",
+    "Without these routes, riders without smartphones would have been shut out, and the confirmation problem would have kept filling the phone lines."
+   ],
+   "timeline": [
+    {
+     "when": "Launch day",
+     "what": "Help, form and phone route live"
+    },
+    {
+     "when": "Week 1",
+     "what": "Calls about confirmations logged"
+    },
+    {
+     "when": "Week 2",
+     "what": "Reports grouped at weekly review"
+    },
+    {
+     "when": "Week 3",
+     "what": "Clearer confirmation and text sent"
+    },
+    {
+     "when": "Week 4",
+     "what": "Confirmation calls down by half"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "accessibility-statement",
+    "term": "Accessibility statement",
+    "def": "A public page saying which accessibility standard a service meets, what known problems remain and how to get help. W3C offers a free generator for writing one."
+   },
+   {
+    "slug": "backlog",
+    "term": "Backlog",
+    "def": "The ordered list of work a team plans to do, with the most important items at the top."
+   },
+   {
+    "slug": "assisted-digital",
+    "term": "Assisted digital",
+    "def": "Help for people who cannot use an online service on their own, such as phone or in-person support that completes the task with or for them. The term comes from the GOV.UK Service Manual."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Developing an accessibility statement (W3C WAI)",
+    "url": "https://www.w3.org/WAI/planning/statements/"
+   },
+   {
+    "title": "Assisted digital support: an introduction (GOV.UK Service Manual)",
+    "url": "https://www.gov.uk/service-manual/helping-people-to-use-your-service/assisted-digital-support-introduction"
+   },
+   {
+    "title": "Syntax for issue forms (GitHub Docs)",
+    "url": "https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/syntax-for-issue-forms"
+   }
+  ],
+  "source_note": "Drawn from W3C WAI, the GOV.UK Service Manual and GitHub Docs, read 21 to 24 December 2026; reset in a neutral example setting on 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Content designer added as works-with"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Writing the accessibility statement now sits in C139 (2.22); this item links to it"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Designer and researcher",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "General practice",
+  "reach": "Any team",
+  "travels": "Practice travels"
+ },
+ "roles": {
+  "does": "dr",
+  "works_with": [
+   "sup",
+   "pl",
+   "dev"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Help pages written once and never updated",
+   "Feedback goes to an inbox nobody reads",
+   "No way in for people who cannot use the digital route",
+   "A voice call as the only other route, which shuts out many Deaf people"
+  ],
+  "key_questions": [
+   "Where does someone go when they are stuck?",
+   "What happens to feedback after it is sent?"
+  ],
+  "signs": [
+   "Feedback reaches the backlog within a week",
+   "Help pages are updated after each change"
+  ],
+  "measure": "Share of feedback items triaged within a week",
+  "depends_on": []
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Tool",
+    "text": "Help pages for the questions people ask most, updated after each change."
+   },
+   {
+    "kind": "Tool",
+    "text": "On every page, a short problem form, a link to the accessibility statement (2.22), and a phone number and email address in case the form breaks. The form warns people not to send personal data."
+   },
+   {
+    "kind": "People",
+    "text": "Support staff who check who the person is, then finish the task for them by phone or text, and an in-person route for people who can use neither."
+   },
+   {
+    "kind": "Routine",
+    "text": "Support staff read new reports every working day. Urgent ones go straight to the person on call, and accessibility barriers go to the service owner the same day. Reports with sensitive details move to restricted storage."
+   },
+   {
+    "kind": "Routine",
+    "text": "A named owner sorts the rest each week, sends accepted ones to the backlog, and makes sure customers are told when a problem is fixed."
+   }
+  ],
+  "status": {
+   "have": "Help pages, the problem form, the accessibility statement link, and phone, text and in-person routes are live. Urgent reports go to the person on call, and a named owner sorts the rest weekly. A small pilot needs only one email address with a named reader.",
+   "partial": "Some of this is live, but a route the service needs is missing, a voice call is the only other way in, help pages are out of date, urgent reports wait, or nobody sorts the rest.",
+   "missing": "There are no help pages, no way to report a problem and no other way in."
+  },
+  "proof": [
+   {
+    "look_at": "Two test reports",
+    "how": "Send one made-up problem through the form and one by text, both marked as tests. Each one reaches the tracker and gets a reply.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "A test call",
+    "how": "Ask support to do one main task for you, on a test account. The agent finishes it, and the system records that an agent did it.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "Last month's reports",
+    "how": "Count how many were sorted within a week, and check that each urgent one went straight to the person on call.",
+    "when": "Monthly"
+   }
+  ],
+  "proof_example": "Both test reports reached the tracker and got a reply the next day. The agent finished the test booking in six minutes. Last month 28 of 30 reports were sorted within a week, and the one urgent report went straight to the person on call.",
+  "small_team": "A small pilot with a few known users has this in place with one email address that a named person reads. Add the other routes before the service opens to everyone."
+ },
+ "see_also": [
+  {
+   "framework": "DORA capability catalog",
+   "item": "Customer feedback",
+   "url": "https://dora.dev/capabilities",
+   "match": "covered"
+  },
+  {
+   "framework": "GOV.UK Service Standard",
+   "item": "Provide a joined up experience across all channels",
+   "url": "https://www.gov.uk/service-manual/service-standard",
+   "match": "covered"
+  }
+ ]
+}

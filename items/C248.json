@@ -1,0 +1,428 @@
+{
+ "id": "C248",
+ "number": "4.15",
+ "previous_numbers": [],
+ "area": "Delivery pipeline",
+ "name": "Replacing an old system",
+ "what": "How data and people move from an old way of working to a new one: what moves, how long both run, when you switch, and how you go back",
+ "needed_by": "Before first launch",
+ "owner_role": "Tech lead",
+ "notes": "Does not apply to a brand-new product that replaces nothing. The launch plan (1.15) covers telling people, and service retirement (1.14) covers shutting the old system down afterward",
+ "risk": {
+  "level": "High",
+  "text": "Records go missing or people work in two places at once, each with a different version of the truth, and by the time anyone notices there is no way back."
+ },
+ "card": {
+  "story": "As a tech lead, I want a written plan for moving off the old system so that no record is lost, everyone knows which one to use on any day, and we can go back if it fails.",
+  "description": "Many projects replace something: a spreadsheet, a paper form, an old product. The plan says which data moves and which stays, how it is checked, which system holds the truth each day, the date of the switch, and the last day you can go back. It does not apply to a brand-new product.",
+  "common": [
+   "Moving one group of customers at a time",
+   "A practice run with a copy of the data",
+   "A one-page switch plan with times, owners and a go or no-go decision",
+   "Data moving services (for example AWS Database Migration Service or Google Database Migration Service)"
+  ],
+  "open_source": [
+   "OpenRefine (BSD 3-Clause), cleans up messy spreadsheets",
+   "csvkit (MIT), checks and converts spreadsheet files"
+  ],
+  "decision": "Choose whether to switch everyone on one day or move one group at a time, and how long both systems run. The usual default is group by group, with one system named as the truth for each record, a practice run with a copy of the data, and a fixed date when the old one closes. The tradeoff: running both longer gives you a way back, but it costs double the work, and records drift apart if people can change them in both."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "name": "Replacing an old system",
+  "what": {
+   "answer": "Replacing an old system is the planned move of data and people from the way things work today to a new one, with a date for the switch and a way back.",
+   "category": "It is a delivery practice. The old system can be software, a shared spreadsheet or a paper form. It sits between the launch plan (1.15), which tells people, and service retirement (1.14), which closes the old one. It does not apply to a brand-new product that replaces nothing.",
+   "analogy": "It is like moving a busy shop to a new address. You decide what to take, count the stock at both ends, and pick a closing day.",
+   "analogy_breaks": "A shop can only be in one place. Two systems can both stay open, which feels safe and is how records end up different in each."
+  },
+  "context": {
+   "center": "The switch",
+   "boxes": [
+    {
+     "label": "Old system",
+     "relation": "holds today's records",
+     "side": "left"
+    },
+    {
+     "label": "Staff who use it",
+     "relation": "know its hidden rules",
+     "side": "left"
+    },
+    {
+     "label": "Launch plan",
+     "relation": "tells people when",
+     "side": "right"
+    },
+    {
+     "label": "New system",
+     "relation": "becomes the truth",
+     "side": "right"
+    },
+    {
+     "label": "Service retirement",
+     "relation": "shuts the old one down",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without a plan, the new system opens with missing or wrong records, people keep using the old one just in case, and nobody can say which is right.",
+   "paragraphs": [
+    "Teams often leave the move to the last weekend. But old data has blanks, duplicates and notes in the wrong column, and the staff who use it know rules that are written down nowhere. Those surprises are cheap in a practice run.",
+    "The other trap is running both with no end date. Staff do everything twice, then only sometimes, and the records drift apart. A [[parallel-run|parallel run]] helps only when it has a purpose, a rule for which system wins, and a last day."
+   ],
+   "gains": [
+    "Records are counted and checked, not hoped for",
+    "Staff always know which system to use",
+    "A bad first day can be undone"
+   ],
+   "costs": [
+    "Practice runs and cleaning up take real time",
+    "Staff may do some work twice for a while",
+    "A plan for going back is work you hope to waste"
+   ],
+   "before": "Two months after launch, half the bookings are in the new system and half are in a spreadsheet.",
+   "after": "On Monday the new system is the truth, the spreadsheet is locked, and every record in it is accounted for."
+  },
+  "who": {
+   "answer": "The tech lead plans the move, the business owner makes the call to switch, and the staff who use the old system know what will go wrong.",
+   "personas": [
+    {
+     "role": "Tech lead",
+     "icon": "flag",
+     "interaction": "writes the plan and runs the switch",
+     "cares": "No lost records and a way back.",
+     "frequency": "Once per system"
+    },
+    {
+     "role": "Business owner",
+     "icon": "building",
+     "interaction": "picks the date and says go or no-go",
+     "cares": "Customers see no gap in service.",
+     "frequency": "Once per system"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "moves the data and checks the counts",
+     "cares": "Knowing every reason a row failed.",
+     "frequency": "Daily, near the switch"
+    },
+    {
+     "role": "Support lead",
+     "icon": "chat",
+     "interaction": "trains staff and collects their problems",
+     "cares": "One clear answer to \"where do I look?\"",
+     "frequency": "Daily, near the switch"
+    },
+    {
+     "role": "Records and privacy",
+     "icon": "shield",
+     "interaction": "says what may move and what must be kept",
+     "cares": "No personal data copied without a reason.",
+     "frequency": "Once per system"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The team decides what moves, practices with a copy, switches on a set date, checks the result, and closes the old one.",
+   "zones": [
+    "Plan",
+    "Practice",
+    "Switch"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "search",
+     "title": "Study the old way",
+     "detail": "Watch staff use it for a day"
+    },
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "Decide what moves",
+     "detail": "Open work yes, old history no",
+     "arrow": "then"
+    },
+    {
+     "zone": 0,
+     "icon": "flag",
+     "title": "Name the truth",
+     "detail": "One system per record, per day",
+     "arrow": "then",
+     "person": "Business owner agrees"
+    },
+    {
+     "zone": 1,
+     "icon": "database",
+     "title": "Practice the move",
+     "detail": "A copy, counted and timed",
+     "arrow": "rehearse"
+    },
+    {
+     "zone": 2,
+     "icon": "lock",
+     "title": "Freeze the old one",
+     "detail": "Read-only from 6pm",
+     "arrow": "on the day"
+    },
+    {
+     "zone": 2,
+     "icon": "check",
+     "title": "Move and compare",
+     "detail": "Rows in, rows out, reasons why",
+     "arrow": "then",
+     "person": "Go or no-go"
+    },
+    {
+     "zone": 2,
+     "icon": "clock",
+     "title": "Pass the last day",
+     "detail": "No going back after this",
+     "arrow": "two weeks"
+    },
+    {
+     "zone": 2,
+     "icon": "flag",
+     "title": "Close the old one",
+     "detail": "Hand over to retirement",
+     "arrow": "finally"
+    }
+   ],
+   "walk": [
+    "The team watches people use the old system and writes down what they really do, workarounds included. It asks what each part is for, so it does not rebuild steps nobody needs.",
+    "Open work usually moves. Old history can often stay where it is, read-only, until the retention rules (8.12) say it can go. Moving less means less to check.",
+    "On every day, each record has one [[source-of-truth|source of truth]]. Changes happen there and nowhere else.",
+    "The team does the whole move with a copy, times it, and compares both sides. This is a [[rehearsal|rehearsal]]. Real data needs the same protection here as in the live system, so keep it out of ordinary test environments (13.5) and delete the copy afterward.",
+    "On the day comes the [[freeze|freeze]]: the old system becomes read-only, so nothing changes while the data moves.",
+    "The data moves, and the team compares counts and checks a sample by hand. Each row that did not move has a reason. The business owner then says go or no-go.",
+    "The plan names the [[point-of-no-return|last day you can go back]]. Until then, the old system must be able to take over, with everything added since the switch.",
+    "After that day, the old system is closed to everyday use, and service retirement (1.14) deals with its records, accounts and costs."
+   ],
+   "edge_cases": [
+    "What if the old system is too big to replace in one go? Replace it piece by piece, with new parts taking over one job at a time.",
+    "What if other systems read from the old one? List them early. Each needs its own date.",
+    "What if some people will not switch? Find out why first. Email can stay open while staff enter those requests in the new system, so there is still one set of records."
+   ]
+  },
+  "when": {
+   "answer": "Write the plan as soon as you know the new product replaces something, because the old data and the old contract both shape the launch date.",
+   "fit": [
+    "A new service that replaces a spreadsheet, a form or an inbox",
+    "A move from one vendor's product to another",
+    "Two products becoming one after a merger"
+   ],
+   "nofit": [
+    "A brand-new product that replaces nothing",
+    "A new feature in a system that stays"
+   ],
+   "alternative": "If the old records finish quickly, there may be nothing to move: new work starts in the new system, and the old one is left to run out."
+  },
+  "example": {
+   "answer": "Larkway moved business bookings from an inbox and a spreadsheet to the new service over one Sunday evening, after a practice run found the rows that would have gone wrong.",
+   "story": [
+    "Until now, companies have booked airport rides by emailing Larkway's booking desk, which types each ride into a shared spreadsheet. About 600 emails arrive a month. The new service opens to every business customer on Monday 2 March at 9am.",
+    "The team decides that upcoming rides and company contacts will move. Past rides stay in the spreadsheet, read-only, under the retention rules. The three pilot companies switch first, on 26 February. For everyone else, the spreadsheet is the truth until Sunday evening, and the service after that.",
+    "On 19 February, a developer practices with a protected copy of the sheet. Of 160 upcoming rides, 11 fail. Most have a time like \"5:30\" with no morning or evening. The desk calls those companies and fixes the sheet, and from then on writes every time in full.",
+    "On Sunday 1 March, the sheet is locked at 6pm. Monday's rides already have drivers, so the desk finishes those from the sheet. The other 148 upcoming rides move, all 148 match, and the head of Larkway for Business says go. Every hour for two weeks, the service saves its upcoming rides in the old layout, in case the desk has to take over again. It never does, and the way back closes on 15 March.",
+    "Some assistants still email. The desk books for them in the new service, so there is one list. Without the practice run, the team would have found those rows on Sunday night, hours before launch, with nobody at the client companies to call."
+   ],
+   "timeline": [
+    {
+     "when": "19 February",
+     "what": "Practice run: 11 of 160 rides fail"
+    },
+    {
+     "when": "26 February",
+     "what": "Three pilot companies switch"
+    },
+    {
+     "when": "1 March, 6pm",
+     "what": "Sheet locked, 148 rides moved"
+    },
+    {
+     "when": "2 March, 9am",
+     "what": "Service opens to every company"
+    },
+    {
+     "when": "15 March",
+     "what": "Last day to go back"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "parallel-run",
+    "term": "Parallel run",
+    "def": "A period when the old and new systems both do the work, so the results can be compared."
+   },
+   {
+    "slug": "source-of-truth",
+    "term": "Source of truth",
+    "def": "The one place whose version of a record is treated as correct."
+   },
+   {
+    "slug": "rehearsal",
+    "term": "Rehearsal",
+    "def": "A full practice of the move with a copy of the data, before the real one."
+   },
+   {
+    "slug": "freeze",
+    "term": "Freeze",
+    "def": "A short time when nobody can change the old system, so nothing is missed while data moves."
+   },
+   {
+    "slug": "point-of-no-return",
+    "term": "Last day to go back",
+    "def": "The date after which returning to the old system would lose too much, so problems are fixed in the new one."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Moving away from legacy systems (GOV.UK Service Manual)",
+    "url": "https://www.gov.uk/service-manual/technology/moving-away-from-legacy-systems"
+   },
+   {
+    "title": "Strangler Fig (Martin Fowler)",
+    "url": "https://martinfowler.com/bliki/StranglerFigApplication.html"
+   },
+   {
+    "title": "Cutover stage (AWS Prescriptive Guidance)",
+    "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/best-practices-migration-cutover/cutover-stage.html"
+   },
+   {
+    "title": "Prepare for go-live with a cutover strategy (Microsoft Learn)",
+    "url": "https://learn.microsoft.com/en-us/dynamics365/guidance/implementation-guide/prepare-go-live-cutover-strategy"
+   }
+  ],
+  "source_note": "Drawn from the GOV.UK Service Manual, AWS and Microsoft guides to switching systems, and Martin Fowler on replacing systems piece by piece, read 25 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-25",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Written in full: what, card, explainer and practice"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Reviewed: independent review applied"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Tech lead",
+  "last_reviewed": "2026-12-25",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-25"
+ },
+ "lens": {
+  "comes_from": "General practice",
+  "reach": "Any team",
+  "travels": "Practice travels"
+ },
+ "roles": {
+  "does": "tl",
+  "works_with": [
+   "dev",
+   "dso",
+   "sup"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": [
+   "staff_users"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "Running both systems with no end date",
+   "Moving every old record because deciding is harder",
+   "The first full practice is the real switch",
+   "A plan for going back that forgets the records made since the switch"
+  ],
+  "key_questions": [
+   "On any given day, which system is right?",
+   "What will we leave behind, and who agreed?",
+   "How would we go back, and until when?"
+  ],
+  "signs": [
+   "Every record in the old system is counted as moved, left behind or failed, with a reason",
+   "The date the old system closes is written down and has an owner",
+   "The team has practiced the whole move at least once"
+  ],
+  "measure": "Records still being created in the old system after the switch date",
+  "depends_on": [
+   "C001",
+   "C138"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "What moves, what stays behind and who agreed. Records that stay are kept under the retention rules (8.12)."
+   },
+   {
+    "kind": "Written rule",
+    "text": "Which system is right for each record on each day. Changes are made there and nowhere else."
+   },
+   {
+    "kind": "Record",
+    "text": "A one-page switch plan: times, owners, the business owner's go or no-go, and the date the old system closes."
+   },
+   {
+    "kind": "Routine",
+    "text": "A practice of the whole move before the switch, on a copy protected like the live system. It is timed and counted, and the copy is deleted."
+   },
+   {
+    "kind": "Written rule",
+    "text": "How to go back, including records added since the switch, and the last day it is possible."
+   }
+  ],
+  "status": {
+   "have": "The business owner has agreed what moves, which system is right each day, when the old one closes and how to go back. The whole move is practiced first on a protected copy, and every old record is accounted for.",
+   "partial": "There is a plan, but it leaves out which system is right, a closing date or a way back, or the business owner has not agreed. Or the move goes unpracticed, the copy is unprotected, or records go uncounted.",
+   "missing": "A switch is coming or under way with no plan. Nobody can say which system is right, when the old one closes or how to go back."
+  },
+  "proof": [
+   {
+    "look_at": "The record count",
+    "how": "Records moved, left behind and failed add up to the old system's total. Each failure has a reason. Someone allowed to see the records checks a sample by hand.",
+    "when": "After each practice and the switch, or every 3 months"
+   },
+   {
+    "look_at": "Going back",
+    "how": "On the practice copy, add a made-up record to the new system, then return to the old one. The record is there.",
+    "when": "Before the switch"
+   },
+   {
+    "look_at": "Use after the switch",
+    "how": "Count the records created in the old system since the switch date. If you move group by group, count only groups that have switched. The number is zero. Look at the count, not the contents.",
+    "when": "Weekly until the old system closes"
+   }
+  ],
+  "proof_example": "In practice, 405 of 420 records moved, 12 stayed behind by agreement and 3 failed on bad dates, now fixed. The made-up record survived going back."
+ },
+ "see_also": []
+}

@@ -1,0 +1,458 @@
+{
+ "id": "C032",
+ "number": "2.18",
+ "previous_numbers": [],
+ "area": "Design and research",
+ "name": "Agent-readable design system",
+ "what": "The design system packaged so AI agents build on-brand screens that need little fixing",
+ "needed_by": "First 90 days",
+ "owner_role": "Developer",
+ "notes": "Review suggested combining into 2.13",
+ "risk": {
+  "level": "Low",
+  "text": "AI agents produce off-brand, inconsistent screens that people then have to fix by hand, eating the speed gains."
+ },
+ "card": {
+  "story": "As a developer, I want the design system packaged for AI agents so that screens they build are on-brand without me fixing spacing and colors afterwards.",
+  "description": "Design rules, tokens and component examples are kept as plain files and connectors that coding agents can read. Agents then reuse real components instead of inventing look-alikes.",
+  "common": [
+   "MCP servers for design tools, for example those from Figma or Penpot",
+   "Design rules in CLAUDE.md or AGENTS.md",
+   "Agent Skills for using the components",
+   "GitHub Copilot custom instructions"
+  ],
+  "open_source": [
+   "Storybook (MIT): component catalog agents can read",
+   "Style Dictionary (Apache 2.0): turns design tokens into code",
+   "shadcn/ui (MIT): copy-in components with a registry agents can pull from"
+  ],
+  "decision": "Choose what agents treat as the truth about your design system, and how they reach it. The usual default is the component library and token files in the repo, with a short rules file that points to real components and forbids look-alikes. Add connectors to the component catalog and design tool once agents build screens regularly. The tradeoff: connectors make lookups faster and more accurate, but need setup and a security review, and code must win when the design file disagrees."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "2.18",
+  "name": "Agent-readable design system",
+  "what": {
+   "answer": "An agent-readable [[design-system|design system]] is the team's design rules, [[design-token|tokens]] and [[component|component]] examples packaged as plain files and [[mcp-server|connectors]] that [[ai-coding-agent|AI coding agents]] can read, so the screens they build use the team's real [[component|components]] instead of look-alikes.",
+   "category": "It is a packaging practice on top of the existing [[design-system|design system]], not a new system. It uses instruction files such as [[claude-md|CLAUDE.md]] or [[agents-md|AGENTS.md]], reusable [[agent-skill|Agent Skills]], and [[mcp-server|MCP servers]] from a [[component|component]] catalog such as [[storybook|Storybook]] and a design tool such as [[figma|Figma]] that let [[ai-coding-agent|agents]] look up [[component|components]] and designs. It sits between the shared [[component|components]] and the [[ai-coding-agent|agents]] that write code.",
+   "analogy": "It is like giving a new contractor the site's standards binder and a parts catalog on day one, instead of letting them guess from photos.",
+   "analogy_breaks": "A contractor remembers the binder after reading it once, while an [[ai-coding-agent|agent]] reads the files fresh each session, so they must be short and always current."
+  },
+  "context": {
+   "center": "Agent-readable design",
+   "boxes": [
+    {
+     "label": "Shared components",
+     "relation": "are the real parts",
+     "side": "left"
+    },
+    {
+     "label": "Design tokens",
+     "relation": "give exact values",
+     "side": "left"
+    },
+    {
+     "label": "Component catalog",
+     "relation": "lists components",
+     "side": "left"
+    },
+    {
+     "label": "Design tool connector",
+     "relation": "shares the design",
+     "side": "right"
+    },
+    {
+     "label": "AI coding agent",
+     "relation": "reads and builds",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, AI [[ai-coding-agent|agents]] produce screens that look roughly right but use invented buttons, hard-coded colors and inaccessible fields, and people spend the time they saved fixing them.",
+   "paragraphs": [
+    "An [[ai-coding-agent|agent]] asked to 'build a form for adding staff riders' will do it. If it cannot see the team's [[component|components]], it will write its own: a button with a hard-coded teal, an email field without a proper label, spacing guessed from a screenshot. The result looks plausible in review and quietly breaks the [[design-system|design system]].",
+    "[[ai-coding-agent|Agents]] follow what they can read. Give them a short rules file, access to the [[component|component]] catalog and the exact design they are building, and they reuse real parts. The work is mostly writing down what the team already knows, in places and formats [[ai-coding-agent|agents]] look at."
+   ],
+   "gains": [
+    "Agent-built screens use real [[component|components]] and [[design-token|tokens]]",
+    "Less clean-up after an [[ai-coding-agent|agent]] finishes",
+    "Agent-built screens start from accessible [[component|components]], though the finished page still needs testing",
+    "The same rules guide people and [[ai-coding-agent|agents]]"
+   ],
+   "costs": [
+    "Rules files go stale unless someone owns them",
+    "[[mcp-server|Connectors]] need setup, sign-in and a security review",
+    "Some [[mcp-server|connector]] features need paid design-tool seats"
+   ],
+   "before": "A developer spends an hour replacing an [[ai-coding-agent|agent]]'s homemade buttons and colors with the shared ones.",
+   "after": "The [[ai-coding-agent|agent]] looks up the shared button, uses the primary [[design-token|token]], and the developer reviews a clean [[pull-request|pull request]]."
+  },
+  "who": {
+   "answer": "Developers set up the files and [[mcp-server|connectors]], the design lead keeps the rules current, and everyone who reviews [[ai-coding-agent|agent]] work benefits.",
+   "personas": [
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "configures the instruction files and [[mcp-server|connectors]]",
+     "cares": "[[ai-coding-agent|Agent]] output that needs little fixing.",
+     "frequency": "Daily"
+    },
+    {
+     "role": "Designer and researcher",
+     "icon": "person",
+     "interaction": "as design lead, writes and updates the design rules",
+     "cares": "That [[ai-coding-agent|agents]] follow the same rules as people.",
+     "frequency": "Every component release"
+    },
+    {
+     "role": "Tech lead",
+     "icon": "eye",
+     "interaction": "reviews [[ai-coding-agent|agent]] [[pull-request|pull requests]] against the rules",
+     "cares": "Clean reviews and rules that match what the team actually does.",
+     "frequency": "Every agent change"
+    },
+    {
+     "role": "IT security",
+     "icon": "shield",
+     "interaction": "approves which [[mcp-server|connectors]] [[ai-coding-agent|agents]] may use",
+     "cares": "That [[mcp-server|connectors]] only read what they need.",
+     "frequency": "When a connector is added"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "people",
+     "interaction": "never sees it but feels it when it fails",
+     "cares": "Screens that work the same as every other screen in the app.",
+     "frequency": "Every visit"
+    }
+   ]
+  },
+  "how": {
+   "answer": "A short rules file in the repository points [[ai-coding-agent|agents]] to the real [[component|components]], [[mcp-server|connectors]] let them look up documentation and designs, and review catches any drift.",
+   "zones": [
+    "Repository",
+    "Connectors",
+    "Agent session"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Write the rules",
+     "detail": "Rules file: use shared components"
+    },
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "Package a skill",
+     "detail": "skills/forms/SKILL.md",
+     "arrow": "add"
+    },
+    {
+     "zone": 1,
+     "icon": "gear",
+     "title": "Catalog MCP",
+     "detail": "Lists components and docs",
+     "arrow": "connect"
+    },
+    {
+     "zone": 1,
+     "icon": "eye",
+     "title": "Design tool MCP",
+     "detail": "Remote server, work sign-in",
+     "arrow": "connect",
+     "person": "Security approves"
+    },
+    {
+     "zone": 2,
+     "icon": "robot",
+     "title": "Agent looks up",
+     "detail": "Finds EmailField docs",
+     "arrow": "asks"
+    },
+    {
+     "zone": 2,
+     "icon": "code",
+     "title": "Agent builds",
+     "detail": "Uses tokens, no typed-in colors",
+     "arrow": "writes"
+    },
+    {
+     "zone": 0,
+     "icon": "check",
+     "title": "Review and check",
+     "detail": "Check flags hard-coded colors",
+     "arrow": "pull request"
+    }
+   ],
+   "walk": [
+    "The repository's [[claude-md|CLAUDE.md]] or [[agents-md|AGENTS.md]] file holds short rules: use the shared [[component|component]] package, never hard-code colors, follow the content style guide, and where to find [[component|component]] documentation.",
+    "Longer guidance, such as how to build a multi-step form, goes into an [[agent-skill|Agent Skill]]: a folder with instructions and examples that the [[ai-coding-agent|agent]] loads only when the task needs it.",
+    "The [[ai-coding-agent|agent]] needs a way to list [[component|components]], read their documentation and run their tests, including accessibility checks. A catalog tool such as [[storybook|Storybook]] can offer this through ready-made [[agent-skill|Agent Skills]] or an [[mcp-server|MCP server]].",
+    "A design tool [[mcp-server|MCP server]], such as [[figma|Figma]]'s, lets the [[ai-coding-agent|agent]] read the exact design it is building, including the variables and, where [[code-connect|Code Connect]] is set up, links to the real code. [[figma|Figma]] recommends its remote server, which uses ordinary sign-in.",
+    "During a session, the [[ai-coding-agent|agent]] asks these [[mcp-server|connectors]] which [[component|component]] fits and how it is used.",
+    "It builds the screen from real [[component|components]] and [[design-token|tokens]].",
+    "The [[pull-request|pull request]] runs the usual checks: a lint rule that flags hard-coded colors and an accessibility scan of the finished page. A person then reviews it, trying it with a keyboard and checking headings, labels and error messages, because good parts can still be put together badly."
+   ],
+   "edge_cases": [
+    "What if the [[ai-coding-agent|agent]] still invents a [[component|component]]? The reviewer asks it to swap in the shared one, and the design lead adds the case to the rules file.",
+    "What if a [[mcp-server|connector]] is unavailable? The rules file and the [[component|component]] package still work on their own; the [[mcp-server|connectors]] only make lookups faster and more accurate."
+   ]
+  },
+  "when": {
+   "answer": "It pays off as soon as [[ai-coding-agent|agents]] write interface code for the team on a regular basis.",
+   "fit": [
+    "Teams using Claude Code, Grok Build (formerly Cursor), GitHub Copilot or similar [[ai-coding-agent|agents]] for front-end work",
+    "[[design-system|Design systems]] with a published [[component|component]] package and documentation",
+    "Projects where designs live in a design tool and are built by [[ai-coding-agent|agents]]",
+    "Teams trying new [[ai-coding-agent|agents]] or tools often"
+   ],
+   "nofit": [
+    "Back-end or data work with no screens",
+    "Teams that do not yet have shared [[component|components]] to point [[ai-coding-agent|agents]] at",
+    "Throwaway prototypes where look does not matter"
+   ],
+   "alternative": "Teams without [[mcp-server|connectors]] start with a rules file and a few example screens in the repository, which [[ai-coding-agent|agents]] read like any other code."
+  },
+  "example": {
+   "answer": "With rules and [[mcp-server|connectors]] in place, an [[ai-coding-agent|AI coding agent]] built the staff riders page for business accounts from the design using only shared [[component|components]], and the review took minutes instead of an hour.",
+   "story": [
+    "For scheduled rides for business, a company's travel manager needs a page to add the staff who may book rides. A developer is asked to build it from a finished design. The first time the team tried this kind of work, the [[ai-coding-agent|agent]] wrote its own buttons and colors and the clean-up took an hour.",
+    "Since then, the design lead has added a short rules section to the repository's [[claude-md|CLAUDE.md]] and a forms [[agent-skill|skill]]. The developer has connected the catalog and design tool [[mcp-server|MCP servers]], and the tech lead and IT security approved both.",
+    "This time the [[ai-coding-agent|agent]] reads the design through the design tool's [[mcp-server|MCP server]], sees that each part maps to a shared [[component|component]] through a design-to-code link, looks up the email field's documentation in the [[component|component]] catalog, and builds the page from those parts. It runs the [[component|component]] tests, which include accessibility checks.",
+    "The [[pull-request|pull request]] contains no hard-coded colors and no new [[component|components]]. The tech lead reviews it in a few minutes and the designer confirms it matches the design.",
+    "Without the packaging, the [[ai-coding-agent|agent]] would have guessed again, and the team would have paid back much of the time it saved."
+   ],
+   "timeline": [
+    {
+     "when": "Earlier",
+     "what": "First agent form needs an hour of fixes"
+    },
+    {
+     "when": "Week 1",
+     "what": "Rules file and forms skill written"
+    },
+    {
+     "when": "Week 2",
+     "what": "Catalog and design connectors approved"
+    },
+    {
+     "when": "Week 3",
+     "what": "Agent builds staff riders page"
+    },
+    {
+     "when": "Week 3",
+     "what": "Review done in minutes"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "ai-coding-agent",
+    "term": "AI coding agent",
+    "def": "An AI tool, such as Claude Code, Grok Build (formerly Cursor) or GitHub Copilot, that can read a project and write or change code on a person's request."
+   },
+   {
+    "slug": "claude-md",
+    "term": "CLAUDE.md",
+    "def": "A file in a repository that Claude Code reads at the start of each session for standing instructions about the project."
+   },
+   {
+    "slug": "agents-md",
+    "term": "AGENTS.md",
+    "def": "An open format for a project instruction file that many AI coding tools read. It is now a project of the Agentic AI Foundation under the Linux Foundation."
+   },
+   {
+    "slug": "agent-skill",
+    "term": "Agent Skill",
+    "def": "An open format for packaging instructions, scripts and examples in a folder that an agent loads only when a task needs it. Anthropic contributed it to the Agentic AI Foundation in October 2026."
+   },
+   {
+    "slug": "mcp-server",
+    "term": "MCP server",
+    "def": "A connector that lets an AI agent read from or act on another tool, using the open Model Context Protocol."
+   },
+   {
+    "slug": "storybook",
+    "term": "Storybook",
+    "def": "A free, open source tool that shows each code component on its own, with its documentation and tests. Agents can query it through its official skills or its MCP add-on."
+   },
+   {
+    "slug": "figma",
+    "term": "Figma",
+    "def": "A widely used browser-based design tool. Its MCP server lets coding agents read designs, variables and component links."
+   },
+   {
+    "slug": "code-connect",
+    "term": "Code Connect",
+    "def": "A Figma feature that links a component in a design file to the matching component in code. Other design tools offer similar links."
+   },
+   {
+    "slug": "component",
+    "term": "Component",
+    "def": "One reusable piece of interface, such as a button or a date field, built once and used on many screens."
+   },
+   {
+    "slug": "design-token",
+    "term": "Design token",
+    "def": "A named value for a visual choice, such as a color or spacing step, stored once and used everywhere."
+   },
+   {
+    "slug": "design-system",
+    "term": "Design system",
+    "def": "A shared set of reusable screen parts, rules and code that a team uses so every service looks and works the same way."
+   },
+   {
+    "slug": "pull-request",
+    "term": "Pull request",
+    "def": "A request on a source host such as GitHub or GitLab to merge a set of changes into the main version of the files, reviewed by teammates first."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Using Storybook with AI (Storybook docs)",
+    "url": "https://storybook.js.org/docs/ai"
+   },
+   {
+    "title": "Get started with the Figma MCP server (Figma Help Center)",
+    "url": "https://help.figma.com/hc/en-us/articles/32132100833559-Get-started-with-the-Figma-MCP-server"
+   },
+   {
+    "title": "Agentic AI Foundation announces four new projects (Linux Foundation)",
+    "url": "https://www.linuxfoundation.org/press/agentic-ai-foundation-announces-four-new-projects-agent-skills-open-responses-openenv-and-opensandbox?hs_amp=true"
+   },
+   {
+    "title": "How Claude remembers your project (Claude Code docs)",
+    "url": "https://code.claude.com/docs/en/memory"
+   }
+  ],
+  "source_note": "Drawn from Storybook and Figma documentation, the Linux Foundation's 22 October 2026 announcement and the Claude Code docs, checked 24 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Designer and researcher",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "dev",
+  "works_with": [
+   "dr",
+   "tl",
+   "sec"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Agents invent components because they cannot read the system",
+   "Docs written only as pictures",
+   "Out-of-date examples that agents copy",
+   "Agent-built pages merged with no accessibility check of the whole page"
+  ],
+  "key_questions": [
+   "Can an agent build a correct screen from our docs alone?",
+   "Are examples current?"
+  ],
+  "signs": [
+   "Agent-built screens use real components",
+   "Docs include code examples and usage rules"
+  ],
+  "measure": "Agent-built screens needing component fixes at review",
+  "depends_on": [
+   "C027",
+   "C153"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "A short rules file in the repo: use the real components, never type in colors, and where to find the documentation."
+   },
+   {
+    "kind": "Tool",
+    "text": "Components and tokens that agents can read as text, with usage rules and current code examples, not only pictures."
+   },
+   {
+    "kind": "Setting",
+    "text": "Automatic checks on every change that flag typed-in colors and scan the finished page for accessibility problems."
+   },
+   {
+    "kind": "People",
+    "text": "A person who reviews each screen an agent builds, trying it by keyboard and checking headings, labels and error messages."
+   },
+   {
+    "kind": "Setting",
+    "text": "If connectors to the component catalog or design tool are used, security has approved them. The rules say code wins when the design file disagrees."
+   }
+  ],
+  "status": {
+   "have": "Agents work from current rules, components and tokens. Checks flag typed-in colors, a person reviews each finished screen for accessibility, and security has approved any connectors.",
+   "partial": "Agents have some design rules or reviews, but the examples are out of date, typed-in colors are not flagged, connectors were never approved, or finished screens skip the accessibility review.",
+   "missing": "Agents build screens with no design rules, and nobody checks the result against the design system."
+  },
+  "proof": [
+   {
+    "look_at": "A trial screen",
+    "how": "On a test branch, ask an agent to build a simple form from the documentation alone. Count the parts it invented and the colors it typed in.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Last five agent screens",
+    "how": "Count how many needed component fixes at review. Each one shows an accessibility scan and a person's review.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "The trial form used only real components, with one typed-in color that the check flagged. One of the last five screens needed a component fix, and all five had a scan and a review.",
+  "small_team": "Start with a rules file and a few example screens in the repo. Add connectors once agents build screens regularly."
+ },
+ "see_also": []
+}

@@ -1,0 +1,411 @@
+{
+ "id": "C206",
+ "number": "14.17",
+ "previous_numbers": [],
+ "area": "Data engineering and platform",
+ "name": "Geospatial data and GIS integration",
+ "what": "How the platform stores, joins and serves location data, and how it works with official map layers and existing map tools (GIS)",
+ "needed_by": "First year",
+ "owner_role": "Data engineer",
+ "notes": "Added 22 Dec 2026. Applies when the team runs its own data platform or lake.",
+ "risk": {
+  "level": "Medium",
+  "text": "Map data and business data live apart, so location questions take weeks and shared map layers get copied and drift."
+ },
+ "card": {
+  "story": "As a planner, I want map data and business data in the same platform so that I can answer where questions without copying map layers by hand.",
+  "description": "How the platform stores and joins geographic data, uses official boundary and map layers as the source, records when each was last refreshed, and works with existing map tools rather than duplicating them.",
+  "common": [
+   "Mapping platforms, for example Esri ArcGIS, or open source PostGIS with GeoServer",
+   "GeoParquet files in the lake"
+  ],
+  "open_source": [
+   "PostGIS (GPL 2.0 or later)",
+   "GeoParquet (Apache 2.0): file format for spatial data",
+   "GDAL (MIT)",
+   "QGIS (GPL 2.0 or later)"
+  ],
+  "decision": "Choose where map layers come from and where spatial work happens. The usual default is to load only the official layers you need, on their publishers' refresh schedule, do the joins in the data platform, and publish results to a map tool people already use. The tradeoff: copies go stale between refreshes, so record each layer's source, license and refresh date."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "14.17",
+  "name": "Geospatial data and GIS integration",
+  "what": {
+   "answer": "Geospatial integration is how the data platform stores, joins and serves location data, using official boundary and map layers as the source and working alongside existing GIS and mapping tools rather than replacing them.",
+   "category": "It connects the lake to [[gis|GIS]]. It brings in shared layers such as city boundaries, airport zones and [[geofence|geofences]], stores them with spatial SQL support such as PostGIS or a lakehouse's built-in spatial functions, and uses open formats such as [[geoparquet|GeoParquet]].",
+   "analogy": "It is like a shared map in an operations room: every team pins its information to the same base map instead of drawing their own.",
+   "analogy_breaks": "A wall map is one copy, but the lake usually holds a copy of each boundary layer, which goes stale unless refreshed when the source changes."
+  },
+  "context": {
+   "center": "Geospatial data",
+   "boxes": [
+    {
+     "label": "Official boundaries",
+     "relation": "regional source",
+     "side": "left"
+    },
+    {
+     "label": "Map data provider",
+     "relation": "streets and places",
+     "side": "left"
+    },
+    {
+     "label": "Lake tables",
+     "relation": "join by location",
+     "side": "right"
+    },
+    {
+     "label": "GIS or map tool",
+     "relation": "shows the results",
+     "side": "right"
+    },
+    {
+     "label": "Operations team",
+     "relation": "asks where questions",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without integration, map data and business data live apart, so location questions take weeks and boundary layers get copied by hand and drift.",
+   "paragraphs": [
+    "Many questions in a ride business are about place: where riders wait longest, which airport curbs are busiest, which city a trip started in for fees and reporting. Answering them means joining business data such as trips and pickup points to geography such as city limits, airport zones and service areas.",
+    "When the data platform and mapping tools don't talk, analysts export spreadsheets to whoever knows GIS and wait. Copies of boundary files end up on shared drives, months out of date. Integration means the lake holds current copies of the layers it needs, refreshed when their publishers update them, with spatial joins in SQL, and results published to a GIS or map tool such as QGIS, ArcGIS or a BI tool's map view."
+   ],
+   "gains": [
+    "Location questions answered in hours, not weeks",
+    "One source for boundaries and zones",
+    "Business data and map data join directly",
+    "People who know GIS focus on maps, not exports"
+   ],
+   "costs": [
+    "Spatial data is large and needs care",
+    "Copies need refreshing, and [[coordinate-system|coordinate systems]] must match before joins work",
+    "Precise points can reveal where people live, so they need access limits"
+   ],
+   "before": "A map of long airport waits takes three weeks of spreadsheet exports.",
+   "after": "A spatial join in the lake produces the wait-time table overnight."
+  },
+  "who": {
+   "answer": "Data engineers bring layers into the lake and check them, analysts do the spatial joins, and product and business owners use the results.",
+   "personas": [
+    {
+     "role": "Data engineer",
+     "icon": "database",
+     "interaction": "loads boundary layers into the lake",
+     "cares": "Refresh dates and coordinate systems.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "Data lead",
+     "icon": "globe",
+     "interaction": "runs spatial joins and builds maps",
+     "cares": "One authoritative copy of each layer.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Product lead",
+     "icon": "search",
+     "interaction": "asks where questions about the product",
+     "cares": "Fast, current answers.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "answers customers with the maps and results",
+     "cares": "Explaining long waits at a specific airport.",
+     "frequency": "Monthly"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The lake loads the boundary layers it needs when their sources update, stores them in a spatial format, joins them to business data with spatial SQL, and publishes results to a map tool.",
+   "zones": [
+    "Map sources",
+    "Lake",
+    "Users"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "globe",
+     "title": "Boundary layer",
+     "detail": "Cities, airport curb zones"
+    },
+    {
+     "zone": 1,
+     "icon": "pipeline",
+     "title": "Load on schedule",
+     "detail": "After each source update",
+     "arrow": "copy"
+    },
+    {
+     "zone": 1,
+     "icon": "database",
+     "title": "Store spatially",
+     "detail": "GeoParquet or spatial table",
+     "arrow": "store"
+    },
+    {
+     "zone": 1,
+     "icon": "check",
+     "title": "Check geometry",
+     "detail": "Same coordinate system",
+     "arrow": "test"
+    },
+    {
+     "zone": 1,
+     "icon": "gear",
+     "title": "Spatial join",
+     "detail": "Pickups to curb zones",
+     "arrow": "join"
+    },
+    {
+     "zone": 2,
+     "icon": "chart",
+     "title": "Publish map",
+     "detail": "To the map tool",
+     "arrow": "share"
+    },
+    {
+     "zone": 2,
+     "icon": "people",
+     "title": "Teams use it",
+     "detail": "Wait times by zone",
+     "arrow": "use"
+    }
+   ],
+   "walk": [
+    "Publishers such as city governments, airports and national mapping agencies maintain boundary layers; map providers such as OpenStreetMap supply streets and places. The team also draws its own [[geofence|geofences]], such as airport pickup areas.",
+    "The lake loads only the layers it needs, after each source update, and records the refresh date and license.",
+    "Layers are stored in a spatial format such as [[geoparquet|GeoParquet]] or a spatial database table.",
+    "Before any join, checks confirm the shapes are valid and all layers use the same [[coordinate-system|coordinate system]]. If they differ, one is converted, because a join across different systems gives wrong matches.",
+    "Spatial SQL then joins business data to geography, such as finding which curb zone each pickup point falls inside. The team counts points that match no zone or more than one.",
+    "Results go to a [[gis|GIS]] or map tool so others can see and share them.",
+    "Product and business teams use the joined tables and maps for location questions."
+   ],
+   "edge_cases": [
+    "What if a boundary changes? Record which version a result used, and rerun if needed.",
+    "What if a layer's license limits reuse? Follow the license and record it in the data sharing agreement (14.14).",
+    "What if a dataset only has addresses? Turn each one into map coordinates, which is called geocoding, and keep the results in a reference table (14.18). Check the geocoding service's terms first, because some restrict storing results."
+   ]
+  },
+  "when": {
+   "answer": "Integrate as soon as business data needs to be joined to place.",
+   "fit": [
+    "Questions about where things happen",
+    "Data joined to cities, zones or service areas",
+    "Fees, taxes or reports that depend on location",
+    "Maps built from business data"
+   ],
+   "nofit": [
+    "Pure cartography with no business data",
+    "Datasets with no location at all"
+   ],
+   "alternative": "For pure mapping work, a dedicated GIS tool is the right place; the lake isn't needed."
+  },
+  "example": {
+   "answer": "Joining scheduled airport pickups to curb zones showed where business riders waited longest.",
+   "story": [
+    "Larkway's Head of Larkway for Business heard from two business customers that their staff waited too long at one airport. She asked the data team where, exactly.",
+    "The data engineer loaded the airport's published curb zone layer and Larkway's own pickup [[geofence|geofences]] into the lake, and converted them to the same [[coordinate-system|coordinate system]].",
+    "The data lead checked that the layers lined up. The engineer then joined every scheduled airport pickup to its zone with spatial SQL and looked into pickups that matched no zone. They published wait times by zone to the team's map tool.",
+    "The map showed waits were fine at most curbs but twice as long at one terminal, where drivers queued in a lot far from the exit. The operations team moved scheduled pickups to a closer zone the airport allowed.",
+    "Without the integration, the analysis would have meant weeks of exports and a hand-drawn guess at the zones."
+   ],
+   "timeline": [
+    {
+     "when": "Week 1",
+     "what": "Curb zones and geofences loaded"
+    },
+    {
+     "when": "Week 1",
+     "what": "Coordinate systems matched"
+    },
+    {
+     "when": "Week 2",
+     "what": "Airport pickups joined to zones"
+    },
+    {
+     "when": "Week 2",
+     "what": "Wait-time map published"
+    },
+    {
+     "when": "Month 2",
+     "what": "Pickups moved to a closer zone"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "gis",
+    "term": "GIS",
+    "def": "Geographic information system: software and data for storing, analyzing and mapping things by location."
+   },
+   {
+    "slug": "geofence",
+    "term": "Geofence",
+    "def": "A boundary drawn on a map, such as an airport pickup area, that software uses to check whether a point is inside it."
+   },
+   {
+    "slug": "geoparquet",
+    "term": "GeoParquet",
+    "def": "An open file format for storing map data, such as points and boundaries, in Parquet files in a data lake. Version 2.0 came out in November 2026 and still awaits approval as a standard by the Open Geospatial Consortium, so check which versions your tools read."
+   },
+   {
+    "slug": "coordinate-system",
+    "term": "Coordinate system",
+    "def": "The rules that turn a position on Earth into numbers. Two layers in different coordinate systems will not line up until one is converted."
+   }
+  ],
+  "sources": [
+   {
+    "title": "GeoParquet",
+    "url": "https://geoparquet.org/"
+   },
+   {
+    "title": "PostGIS",
+    "url": "https://postgis.net/"
+   }
+  ],
+  "source_note": "Drawn from the GeoParquet and PostGIS project sites, read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-22",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Core text made neutral"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Data lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 3: first year",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "de",
+  "works_with": [
+   "dl"
+  ]
+ },
+ "fit": {
+  "applies_if": {
+   "any": [
+    "own_data_platform"
+   ]
+  },
+  "matters_more": [
+   "public_sector"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "Maps built from out-of-date boundaries",
+   "Location data with no owner",
+   "Different coordinate systems mixed"
+  ],
+  "key_questions": [
+   "Where do our boundaries and locations come from, and how current are they?",
+   "Who owns them?"
+  ],
+  "signs": [
+   "Geospatial data has owners and refresh dates",
+   "One coordinate standard is used"
+  ],
+  "measure": "Location datasets past their refresh date",
+  "depends_on": [
+   "C191"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Record",
+    "text": "An entry for each map layer: its publisher, owner, license, refresh schedule and last refresh date."
+   },
+   {
+    "kind": "Routine",
+    "text": "Only the layers the team needs are loaded, and each is reloaded when its publisher updates it."
+   },
+   {
+    "kind": "Written rule",
+    "text": "One coordinate system for all layers. Anything in another system is converted before it is joined."
+   },
+   {
+    "kind": "Setting",
+    "text": "Checks before and after each join: shapes are valid, coordinate systems match, and points that fall in no area or more than one are counted."
+   },
+   {
+    "kind": "Tool",
+    "text": "The map tool people already use, where results are published."
+   }
+  ],
+  "status": {
+   "have": "Every map layer in use has an owner, source, license and refresh date, and is current with its publisher. All layers use one coordinate system, joins are checked, and results reach the map tool people already use.",
+   "partial": "Some layers are loaded and joined to business data, but one has no owner, license or refresh date, is out of date, uses a different coordinate system, is joined without checks, or its results never reach a map tool people use.",
+   "missing": "Map data and business data live apart. Each location question means copying layers by hand."
+  },
+  "proof": [
+   {
+    "look_at": "Known places",
+    "how": "Pick five public places whose area you already know, including one near a boundary. Run them through the join. Each lands in the right area on the map.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Layer dates",
+    "how": "Compare each layer's last refresh with its publisher's latest release. Count the layers that are behind.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Points with no match",
+    "how": "For the latest join, look at the count of points that matched no area or several. Someone can explain the number.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "All five known places landed in the right area. Ten of 11 layers were current, and the city boundary layer was reloaded. Two in every thousand points matched no area, all of them over water."
+ },
+ "see_also": []
+}

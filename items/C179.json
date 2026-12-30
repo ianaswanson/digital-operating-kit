@@ -1,0 +1,436 @@
+{
+ "id": "C179",
+ "number": "13.3",
+ "previous_numbers": [],
+ "area": "Quality",
+ "name": "Definition of done",
+ "what": "The one short checklist every change must meet to count as finished, whatever the feature",
+ "needed_by": "Before first launch",
+ "owner_role": "Product lead",
+ "notes": "Review suggested combining with 13.4",
+ "risk": {
+  "level": "Medium",
+  "text": "Work is called finished without tests, docs or accessibility checks, and the gaps come back as rework."
+ },
+ "card": {
+  "story": "As a developer, I want a shared definition of done so that finished means tested, reviewed, accessible and documented every time.",
+  "description": "A definition of done is a short checklist every piece of work must meet before it counts as complete, such as tests passing, review done, accessibility checked and help text updated. One line on it is that the work's own acceptance criteria are met.",
+  "common": [
+   "Scrum Guide definition of done",
+   "Pull request template checklist",
+   "Issue templates in the work tracker, such as GitHub, GitLab or Jira",
+   "Team handbook page"
+  ],
+  "open_source": [],
+  "decision": "Choose what every change must meet to count as finished, and which items a tool checks instead of a person. The usual default is one short list in the repo and the pull request template: acceptance criteria met (13.4), tests added, reviewed, accessible, and docs and runbook updated. Items a tool can check become required checks and come off the list. The tradeoff: a longer list catches more hidden work, but each change takes longer and people start ticking boxes without reading."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "13.3",
+  "name": "Definition of done",
+  "what": {
+   "answer": "A definition of done is one short checklist, the same for every piece of work, that a change must meet before anyone calls it finished.",
+   "category": "It is a team agreement, made concrete as a [[pr-template|pull request template]] or an issue checklist. It sits next to [[acceptance-criteria|acceptance criteria]]: those say what this one feature must do, while the definition of done says what every change must have.",
+   "analogy": "It is like a restaurant's closing checklist: the menu changes every night, but the fryer is always off and the doors always locked before anyone goes home.",
+   "analogy_breaks": "A closing checklist rarely changes, while a definition of done should grow as the team learns what keeps going wrong."
+  },
+  "context": {
+   "center": "Definition of done",
+   "boxes": [
+    {
+     "label": "Acceptance criteria",
+     "relation": "set per feature",
+     "side": "left"
+    },
+    {
+     "label": "Testing standard",
+     "relation": "sets test rules",
+     "side": "left"
+    },
+    {
+     "label": "Pull request",
+     "relation": "shows the checklist",
+     "side": "right"
+    },
+    {
+     "label": "Reviewer",
+     "relation": "checks every box",
+     "side": "right"
+    },
+    {
+     "label": "Product lead",
+     "relation": "accepts the work",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, 'done' means 'the code works on my laptop', and the missing pieces, such as tests, accessibility, documentation and monitoring, pile up as hidden work.",
+   "paragraphs": [
+    "Ask six people whether a feature is done and you get six answers. The developer means it runs. The designer means users tested it. The data engineer means the numbers reconcile. Each 'done' leaves something out, and the gaps surface later as bugs, complaints or a rushed week before launch.",
+    "The Scrum Guide, the most widely used description of the Scrum method, says work that does not meet the definition of done cannot be released or even shown at the review. Teams that do not use Scrum borrow the idea anyway, because it turns a vague word into a list that anyone can check."
+   ],
+   "gains": [
+    "'Done' means the same thing to every person and every agent",
+    "Accessibility and documentation stop being left to the end",
+    "Reviewers have a list to check instead of a feeling",
+    "Estimates get more honest, because they include the whole job"
+   ],
+   "costs": [
+    "Each change takes longer, because the hidden work is now visible",
+    "A long list becomes a box-ticking exercise nobody reads",
+    "The team must agree, which takes a real conversation"
+   ],
+   "before": "The new booking option is 'done' on Friday, and the labels, help page and alert arrive two weeks later.",
+   "after": "The option is done the following Tuesday, with every item on the list already in place."
+  },
+  "who": {
+   "answer": "The whole team agrees on the list, the product lead keeps it current, and developers, agents and reviewers apply it to every change.",
+   "personas": [
+    {
+     "role": "Product lead",
+     "icon": "list",
+     "interaction": "keeps the list and accepts finished work against it",
+     "cares": "That 'done' includes what customers and the business need.",
+     "frequency": "Every piece of work"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "ticks each item on the [[pull-request|pull request]]",
+     "cares": "That the list is short and every item is worth it.",
+     "frequency": "Daily"
+    },
+    {
+     "role": "Designer and researcher",
+     "icon": "eye",
+     "interaction": "owns the accessibility and content items",
+     "cares": "That plain language and [[wcag|WCAG]] checks are not skipped.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Tech lead",
+     "icon": "robot",
+     "interaction": "links the list into the AI agents' instructions",
+     "cares": "Clear, checkable items an agent can verify itself.",
+     "frequency": "When the list changes"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "receives features that arrive complete",
+     "cares": "Not finding missing pieces after customers were told.",
+     "frequency": "Each feature they asked for"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The team writes the list once, the source host shows it on every [[pull-request|pull request]], and nobody merges or accepts work until each box is ticked or marked not applicable.",
+   "zones": [
+    "Team meeting",
+    "Source host",
+    "Review"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "people",
+     "title": "Agree on the list",
+     "detail": "8 to 12 items, one meeting"
+    },
+    {
+     "zone": 1,
+     "icon": "doc",
+     "title": "Save as template",
+     "detail": "pull_request_template.md",
+     "arrow": "written up"
+    },
+    {
+     "zone": 1,
+     "icon": "robot",
+     "title": "Share with agents",
+     "detail": "Linked from AGENTS.md",
+     "arrow": "linked"
+    },
+    {
+     "zone": 1,
+     "icon": "git",
+     "title": "Open a PR",
+     "detail": "Checklist appears in the body",
+     "arrow": "new change"
+    },
+    {
+     "zone": 1,
+     "icon": "check",
+     "title": "Tick each item",
+     "detail": "Or write N/A with a reason",
+     "arrow": "author fills"
+    },
+    {
+     "zone": 2,
+     "icon": "eye",
+     "title": "Reviewer verifies",
+     "detail": "Spot-checks 2 or 3 items",
+     "arrow": "ready",
+     "person": "Reviewer approves"
+    },
+    {
+     "zone": 2,
+     "icon": "flag",
+     "title": "Product accepts",
+     "detail": "Issue closed as done",
+     "arrow": "merged",
+     "person": "Product lead"
+    },
+    {
+     "zone": 0,
+     "icon": "clock",
+     "title": "Update the list",
+     "detail": "At each retrospective",
+     "arrow": "monthly"
+    }
+   ],
+   "walk": [
+    "In one meeting the team agrees on a short list. A typical one: [[acceptance-criteria|acceptance criteria]] met, tests added and passing, code reviewed, accessibility checked, help text updated, monitoring in place, nothing secret in the code.",
+    "The list goes into a [[pr-template|pull request template]] file. GitHub, GitLab and Bitbucket can all copy it into the description of every new [[pull-request|pull request]].",
+    "The agent instruction file links to it, so an AI agent asked to finish a task knows what finished means.",
+    "When anyone opens a [[pull-request|pull request]], the checklist is already there.",
+    "The author ticks each item. If one does not apply, such as monitoring on a text change, they write 'N/A' and why.",
+    "The reviewer does not trust the ticks blindly. They spot-check two or three, for example running the [[wcag|WCAG]] check or reading the help text.",
+    "The product lead tries the change in a preview or staging copy, then closes the issue as done. Work that misses an item stays open and is not released to customers. On teams that release every merge automatically, this check happens before merging.",
+    "At each [[retrospective|retrospective]], the team asks what slipped past the list and adds or removes an item."
+   ],
+   "edge_cases": [
+    "What if an item truly cannot be met before a deadline? The product lead can accept the gap, but it is written on the issue with an owner and a date.",
+    "What if the list keeps growing? Items that are now checked automatically, such as tests passing, move to a [[required-check|required check]] and come off the list.",
+    "How does this differ from a launch review? The definition of done applies to every change. The launch readiness review is a separate check before a new service or a major feature goes live."
+   ]
+  },
+  "when": {
+   "answer": "It is useful from the first week a team works together, before habits set.",
+   "fit": [
+    "Any team of more than one person shipping to the same service",
+    "Teams where agents do a large share of the coding",
+    "Work with legal duties, such as accessibility or privacy",
+    "Teams that keep finding 'finished' work that needs more work"
+   ],
+   "nofit": [
+    "A spike or experiment meant only to learn something",
+    "One-off data pulls answered by email and not kept",
+    "Changes made only in a vendor's admin screens"
+   ],
+   "alternative": "For experiments, teams use a lighter 'learned and written up' rule and rebuild the work properly if it is kept."
+  },
+  "example": {
+   "answer": "At Larkway, a definition of done made a new accessible vehicle option take three extra days, and it launched with labels, help content and an alert already in place.",
+   "story": [
+    "The head of Larkway for Business wants travel bookers to request a wheelchair-accessible vehicle when scheduling a ride. A developer pairs with an AI agent, and the feature works on Thursday.",
+    "On the [[pull-request|pull request]], three items are unticked: accessibility checked, help text updated, monitoring in place. The agent, which works from the same list, has marked them as not done and left them for a person. The designer runs the accessibility check and finds the new vehicle icons have no text for [[screen-reader|screen readers]].",
+    "The developer adds text labels, the designer updates the help page, and a small alert is added for when the accessible vehicle feed fails. The reviewer spot-checks the labels with a [[screen-reader|screen reader]]. The product lead closes the issue the following Tuesday.",
+    "Without the list, the feature would have gone live Thursday, and the first booker who depends on a [[screen-reader|screen reader]] would have found icons that say nothing, on the one option built for people with disabilities."
+   ],
+   "timeline": [
+    {
+     "when": "Thursday",
+     "what": "Feature works, three items unticked"
+    },
+    {
+     "when": "Friday",
+     "what": "Missing icon labels found"
+    },
+    {
+     "when": "Monday",
+     "what": "Labels, help text and alert added"
+    },
+    {
+     "when": "Tuesday",
+     "what": "Reviewer spot-checks, issue closed"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "pull-request",
+    "term": "Pull request",
+    "def": "A request to merge a set of changes into the main version of the code. Teammates review it before it is merged."
+   },
+   {
+    "slug": "pr-template",
+    "term": "Pull request template",
+    "def": "A file in a repository whose text the source host copies into every new pull request, often as a checklist."
+   },
+   {
+    "slug": "acceptance-criteria",
+    "term": "Acceptance criteria",
+    "def": "Short, testable statements, written before building, of what one particular piece of work must do."
+   },
+   {
+    "slug": "wcag",
+    "term": "WCAG",
+    "def": "The Web Content Accessibility Guidelines, the international standard for accessible web pages. Many accessibility rules point to it, such as the US rule for state and local governments."
+   },
+   {
+    "slug": "retrospective",
+    "term": "Retrospective",
+    "def": "A regular team meeting, often every two to four weeks, to discuss what went well, what did not and what to change."
+   },
+   {
+    "slug": "required-check",
+    "term": "Required check",
+    "def": "A source host rule that blocks a merge until a named automated job has passed."
+   },
+   {
+    "slug": "screen-reader",
+    "term": "Screen reader",
+    "def": "Software that reads a page aloud for people who are blind or have low vision. Users move through the page with the keyboard."
+   }
+  ],
+  "sources": [
+   {
+    "title": "The 2020 Scrum Guide (scrumguides.org)",
+    "url": "https://scrumguides.org/scrum-guide.html"
+   },
+   {
+    "title": "About protected branches (GitHub Docs)",
+    "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches"
+   }
+  ],
+  "source_note": "Drawn from the 2020 Scrum Guide and GitHub Docs, rewritten as a neutral page on 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Product lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Any team",
+  "travels": "Practice travels"
+ },
+ "roles": {
+  "does": "pl",
+  "works_with": [
+   "tl",
+   "dev",
+   "dr"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Done means 'code written'",
+   "Different definitions per person",
+   "Skipping parts of done under pressure"
+  ],
+  "key_questions": [
+   "What must be true before we call something done?",
+   "Did we skip anything this cycle?"
+  ],
+  "signs": [
+   "Done includes tests, review, accessibility and docs",
+   "Items are not counted until fully done"
+  ],
+  "measure": "Items reopened after being marked done",
+  "depends_on": [
+   "C177",
+   "C180"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "One short list for every change: acceptance criteria met (13.4), tests added, reviewed, accessible, docs and runbook updated."
+   },
+   {
+    "kind": "Setting",
+    "text": "The list appears in every pull request, and agents' instructions link to it. Anything a tool can check is a required check instead."
+   },
+   {
+    "kind": "Routine",
+    "text": "The author ticks each line or writes why it does not apply. The reviewer spot-checks two or three, and the product lead tries the change before closing it."
+   },
+   {
+    "kind": "Written rule",
+    "text": "Only the product lead can accept a gap. It is written on the issue with an owner and a date."
+   },
+   {
+    "kind": "Routine",
+    "text": "At each retrospective, the team asks what slipped past the list and changes it."
+   }
+  ],
+  "status": {
+   "have": "One list covers criteria, tests, review, accessibility and docs, and a reviewer spot-checks it. Work counts as finished only when it meets every line, or when an accepted gap has an owner and a date.",
+   "partial": "There is a list, but it leaves one of those out, people use different versions, lines are skipped under pressure, ticks go unchecked, or accepted gaps have no owner or date.",
+   "missing": "There is no shared list, so finished means whatever each person says it means."
+  },
+  "proof": [
+   {
+    "look_at": "Five finished changes",
+    "how": "Someone who did not build them picks two ticked lines on each and tries them, such as using the page with only a keyboard. The ticks are true.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Reopened work",
+    "how": "Count items reopened after being marked done. For each, ask which line should have caught it.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "Accepted gaps",
+    "how": "Each has an owner and a date that has not passed.",
+    "when": "Every 3 months"
+   }
+  ],
+  "proof_example": "Nine of the ten ticks we tried were true. One help page had not been updated, and it is now. Three items were reopened, two of them for the same missing check, so we added a line."
+ },
+ "see_also": [
+  {
+   "framework": "Open Practice Library",
+   "item": "Definition of done",
+   "url": "https://openpracticelibrary.com/",
+   "match": "covered"
+  }
+ ]
+}

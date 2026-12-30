@@ -1,0 +1,445 @@
+{
+ "id": "C103",
+ "number": "7.7",
+ "previous_numbers": [],
+ "area": "Security and compliance",
+ "name": "Audit trail",
+ "what": "Who viewed, changed, exported or deleted a record and every admin action, kept a year or more and shared with security",
+ "needed_by": "Before first launch",
+ "owner_role": "Platform and operations lead",
+ "notes": "Separate from debug logs (6.1). Can't be added later. Retention follows 8.12",
+ "risk": {
+  "level": "High",
+  "text": "After a leak or bad change, nobody can show who viewed or altered a record, so investigations stall and legal record-keeping duties are broken."
+ },
+ "card": {
+  "story": "As a support lead, I want a record of who viewed, changed or exported each record so that we can settle a customer dispute, answer a records request or investigate misuse with evidence.",
+  "description": "An audit trail logs sensitive actions on data and every admin action, kept for a year or more in tamper-resistant storage. It is separate from debugging logs and must be built in from the start. Where customers are organizations, their admins can see and export their own account's activity.",
+  "common": [
+   "Code host audit log streaming",
+   "Application audit events as an append-only stream",
+   "Platform activity logs",
+   "Tamper-proof storage for the retention period"
+  ],
+  "open_source": [
+   "Wazuh (GPL 2.0, with its analysis engine under AGPL 3.0), security event collection"
+  ],
+  "decision": "Choose which actions to record, how long to keep the records, and who can read them. The usual default is audit events written by each service (who, which record, what action, when), kept apart from debug logs and stored with platform and code host audit logs in tamper-proof storage for a year or more, readable by security. Low-risk services may need only the platform logs. The tradeoff: recording more, for longer, answers more questions, but storage costs grow and personal data in the records cannot be erased early."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "name": "Audit trail",
+  "what": {
+   "answer": "An audit trail is a protected record of who viewed, changed, exported or deleted a record, and of every admin action, kept long enough that it can be used as evidence.",
+   "category": "It is a feature built into each service plus a safe place to store the records. It sits next to ordinary [[logging|logging]] but has a different job: logs help fix bugs, the audit trail proves what people did.",
+   "analogy": "It is like the sign-out sheet and camera at a records room door, kept in a locked cabinet that even the room's manager cannot edit.",
+   "analogy_breaks": "A sign-out sheet only records who entered, but an audit trail records each action on each record, which is far more detail."
+  },
+  "context": {
+   "center": "Audit trail",
+   "boxes": [
+    {
+     "label": "Our service",
+     "relation": "writes audit events",
+     "side": "left"
+    },
+    {
+     "label": "Hosting and code host",
+     "relation": "record admin actions",
+     "side": "left"
+    },
+    {
+     "label": "Locked storage",
+     "relation": "keeps them unaltered",
+     "side": "right"
+    },
+    {
+     "label": "IT security",
+     "relation": "searches and alerts",
+     "side": "right"
+    },
+    {
+     "label": "Records or legal",
+     "relation": "sets how long",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, when data leaks or a record is wrongly changed, nobody can show who did it or when, so investigations stall and promises to customers or regulators are broken.",
+   "paragraphs": [
+    "Picture a message from a customer: their account details were changed and they did not do it. Who touched it? Debug logs might show the server handled a request, but not which staff member opened the record, what they changed, or whether they downloaded it. Debug logs are also deleted after a few days or weeks, and anyone with admin rights can clear them.",
+    "An audit trail answers those questions. It records the person, the action, the record and the time, and stores them where nobody, including admins, can quietly edit or delete them. It has to be designed in from the start. A service that never recorded who viewed a record cannot recover that history later."
+   ],
+   "gains": [
+    "Evidence for investigations, disputes, audits and records requests",
+    "Misuse can be spotted, such as one account exporting thousands of records",
+    "Admin changes to hosting and code settings are traceable to a person",
+    "Staff are protected too: the record shows what they did not do"
+   ],
+   "costs": [
+    "Storage costs grow with every action recorded",
+    "Developers must add audit events to each sensitive feature",
+    "Audit records can contain personal data and cannot be erased early, so events record IDs and field names rather than sensitive values where they can."
+   ],
+   "before": "A customer asks who changed their account, and the team can only guess.",
+   "after": "A search returns the name, the field changed and the exact minute."
+  },
+  "who": {
+   "answer": "The platform lead sets up storage and retention, developers add events to each service, and security, legal and support staff use the results.",
+   "personas": [
+    {
+     "role": "Platform and operations lead",
+     "icon": "shield",
+     "interaction": "builds the storage and retention setup",
+     "cares": "That records cannot be altered and are kept long enough.",
+     "frequency": "Set up once, checked quarterly"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "adds audit events to sensitive features",
+     "cares": "A simple, standard way to record an action.",
+     "frequency": "Each new feature"
+    },
+    {
+     "role": "IT security",
+     "icon": "eye",
+     "interaction": "searches and alerts on the records",
+     "cares": "Spotting unusual access early.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Records and privacy",
+     "icon": "doc",
+     "interaction": "approves how long records are kept",
+     "cares": "That retention meets contracts and the law.",
+     "frequency": "Once a year"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "person",
+     "interaction": "never sees it but feels it when a dispute is settled",
+     "cares": "A clear, fair answer.",
+     "frequency": "Rarely"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Each service writes a structured event for every sensitive action, the hosting platforms and code host record admin actions, and all of it is copied to storage that blocks edits and deletes until the retention period ends.",
+   "zones": [
+    "Service",
+    "Platforms",
+    "Protected storage"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "person",
+     "title": "Staff opens record",
+     "detail": "Customer 48213 viewed"
+    },
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Write audit event",
+     "detail": "who, action, record, time, IP",
+     "arrow": "on each action"
+    },
+    {
+     "zone": 1,
+     "icon": "gear",
+     "title": "Record admin acts",
+     "detail": "Hosting and code host logs",
+     "arrow": "alongside"
+    },
+    {
+     "zone": 1,
+     "icon": "pipeline",
+     "title": "Export the logs",
+     "detail": "Stream or scheduled copy",
+     "arrow": "forward"
+    },
+    {
+     "zone": 2,
+     "icon": "lock",
+     "title": "Store write-once",
+     "detail": "Locked policy: 3 years",
+     "arrow": "store"
+    },
+    {
+     "zone": 2,
+     "icon": "search",
+     "title": "Search and alert",
+     "detail": "Alert: over 500 exports in 1 hour",
+     "arrow": "watch",
+     "person": "Security reviews"
+    },
+    {
+     "zone": 2,
+     "icon": "clock",
+     "title": "Expire on schedule",
+     "detail": "Deleted after retention ends",
+     "arrow": "after retention"
+    }
+   ],
+   "walk": [
+    "A staff member opens a customer record in the team's service.",
+    "The service writes an audit event: the person's account, the action, the record ID, the time and where the request came from. Changes also record the old and new values of the fields that changed. The event is saved with the change itself, so a change cannot succeed without its record.",
+    "The hosting platforms and the code host keep their own [[platform-audit-log|audit logs]] of admin actions, such as someone changing database access or adding a member.",
+    "Platforms keep these logs for a limited time, and some only on higher-priced plans, so the team copies them out, by streaming or a scheduled export.",
+    "Everything lands in storage with an [[immutable-storage|immutable]] policy. Once the policy is locked, nobody, not even an admin, can edit or delete the records before the period ends. The copy lives in a separate account run by different admins (often security), in a mode no one can override, and switching off any audit log raises an alert.",
+    "The security lead can search the records, in a log search tool or a [[siem|SIEM]], and set alerts for unusual patterns.",
+    "When the retention period agreed with records or legal ends, the records are deleted, unless legal has told the team to keep them for a lawsuit or investigation, called a legal hold."
+   ],
+   "edge_cases": [
+    "What about read actions? Most platform audit logs record admin changes, not who read which row of data. The service itself must record who viewed sensitive records.",
+    "What if an AI agent makes the change? The agent runs under its own identity, so the event names the agent and the person who started it.",
+    "What if the platform's audit log is only on a higher plan? The service's own audit events still cover what users do. The team records the gap for admin actions and decides whether it is acceptable.",
+    "Who watches these records for an attack in progress? That is a separate job, covered in Security monitoring and detection (7.14)."
+   ]
+  },
+  "when": {
+   "answer": "It belongs in any service that holds personal or sensitive data, or that staff can use to change records that matter.",
+   "fit": [
+    "Customer accounts, case files, payments and anything with personal data",
+    "Admin actions on hosting, database and code platforms",
+    "Data exports and bulk downloads",
+    "Services an auditor, regulator or court might ask about",
+    "Business customers whose admins want to see and export their own account's activity"
+   ],
+   "nofit": [
+    "Public pages with no sign-in and no personal data",
+    "Short-lived test environments with fake data"
+   ],
+   "alternative": "For low-risk services, the platforms' built-in [[platform-audit-log|audit logs]], exported and kept for a year, are often enough without custom audit events."
+  },
+  "example": {
+   "answer": "A disputed change to a business customer's ride budget was settled in an hour because the audit trail showed who changed it, when and why.",
+   "story": [
+    "A business customer's travel manager complains that the company's monthly ride budget was cut and staff bookings were refused. Nobody at the company changed it. The head of Larkway for Business asks the team who did.",
+    "The tech lead searches the audit trail for the customer's account ID. It shows the budget changed from 15,000 to 2,000 at 4:12pm on 9 May, by a named Larkway support agent, with a note linking the customer's own email request.",
+    "The search also shows that nobody else changed the account and nobody exported its data. The platform team confirms the records sit in locked storage, so nobody could have edited them afterwards. The email had asked for 20,000; the agent typed one zero too few.",
+    "The head of Larkway for Business sets the budget to 20,000 and answers the complaint with dates and facts, and the customer accepts the explanation.",
+    "Without the audit trail, the team would have had only debug logs that were already deleted, and could not have shown what happened or who did it."
+   ],
+   "timeline": [
+    {
+     "when": "9 May 4:12pm",
+     "what": "Support agent cuts the budget"
+    },
+    {
+     "when": "20 May",
+     "what": "Customer complains"
+    },
+    {
+     "when": "20 May 2pm",
+     "what": "Tech lead searches audit trail"
+    },
+    {
+     "when": "20 May 3pm",
+     "what": "Facts sent to head of Business"
+    },
+    {
+     "when": "22 May",
+     "what": "Budget fixed, complaint closed"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "logging",
+    "term": "Logging",
+    "def": "Recording what a program does, such as errors and requests, mainly so developers can find and fix problems. Logs are usually kept for days or weeks, not years."
+   },
+   {
+    "slug": "platform-audit-log",
+    "term": "Platform audit log",
+    "def": "A hosting, database or code platform's own record of admin actions, such as changing access or settings, and who did them. How long it is kept, and on which plans it exists, differs by platform."
+   },
+   {
+    "slug": "immutable-storage",
+    "term": "Immutable storage",
+    "def": "Storage that blocks changes and deletion for a set period, even by an administrator, once its policy is locked.",
+    "example": "for example, S3 Object Lock in compliance mode or a locked time-based retention policy on Azure Blob Storage"
+   },
+   {
+    "slug": "siem",
+    "term": "SIEM",
+    "def": "Security information and event management: a tool that collects logs from many systems so security staff can search them and get alerts."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Locking objects with Object Lock (AWS S3)",
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html"
+   },
+   {
+    "title": "Overview of immutable storage for blob data (Microsoft Learn)",
+    "url": "https://learn.microsoft.com/en-us/azure/storage/blobs/immutable-storage-overview"
+   },
+   {
+    "title": "Streaming the audit log for your enterprise (GitHub Docs)",
+    "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/monitoring-activity-in-your-enterprise/reviewing-audit-logs-for-your-enterprise/streaming-the-audit-log-for-your-enterprise"
+   },
+   {
+    "title": "OWASP Logging Cheat Sheet",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"
+   }
+  ],
+  "source_note": "Drawn from AWS, Microsoft and GitHub docs on write-once storage and audit log streaming, and the OWASP Logging Cheat Sheet, read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Core text made neutral"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added customer-visible audit log (from EnterpriseReady)"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Pointer added to the new item C229 Security monitoring and detection"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Platform and operations lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "plat",
+  "works_with": [
+   "sec",
+   "rec",
+   "dev"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": [
+   "public_sector",
+   "charges",
+   "regulated_data"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "Audit records mixed with debug logs and deleted early",
+   "Admins can edit or delete the records",
+   "Not recording who viewed sensitive data"
+  ],
+  "key_questions": [
+   "Could we show who changed this record and when?",
+   "Can anyone alter the audit trail?"
+  ],
+  "signs": [
+   "Sensitive actions are recorded in tamper-proof storage",
+   "Records are kept for the agreed period"
+  ],
+  "measure": "Sensitive actions without an audit record",
+  "depends_on": [
+   "C081"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "Which actions are recorded, how long records are kept (a year or more, agreed with records or legal staff), who may read them, and how legal can pause deletion."
+   },
+   {
+    "kind": "Setting",
+    "text": "Each service with personal or sensitive data records who viewed, changed, exported or deleted a record, and when. An agent's action also names the person who started it."
+   },
+   {
+    "kind": "Setting",
+    "text": "Admin logs from the hosting platforms and code host are copied out before those platforms delete them."
+   },
+   {
+    "kind": "Setting",
+    "text": "Storage where nobody, admins included, can edit or delete a record early. It is kept apart from debug logs, and switching off any audit log raises an alert."
+   },
+   {
+    "kind": "People",
+    "text": "A security lead who can search the records. Where customers are organizations, their own admins can see and export their account's activity."
+   }
+  ],
+  "status": {
+   "have": "Services with sensitive data record every view, change, export and deletion. Those records and all admin actions are kept for the agreed period in storage nobody can alter. Low-risk services keep at least the platform logs.",
+   "partial": "There is a rule or some recording, but certain services or actions are left out, often views, or the records can be altered or are deleted too early.",
+   "missing": "Nobody has decided what to record. All you have is debug logs and whatever the platforms keep by default."
+  },
+  "proof": [
+   {
+    "look_at": "A traced test record",
+    "how": "With a test account, view, change, export and delete a made-up record. Someone else then finds all four actions, with who and when, using only the audit trail.",
+    "when": "Every 3 months, a different service each time"
+   },
+   {
+    "look_at": "A refused deletion",
+    "how": "Write a test entry to the protected storage, then try to edit and delete it as an admin. Both are refused.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "The oldest record",
+    "how": "Find the oldest admin action you can still read. It goes back the full agreed period, or to the day recording began.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "Three of four test actions were found within ten minutes. The view was missing, so the service now records it. The admin's attempts to edit and delete a test entry were both refused."
+ },
+ "see_also": [
+  {
+   "framework": "AWS Well-Architected DevOps Guidance",
+   "item": "Continuous auditing",
+   "url": "https://docs.aws.amazon.com/wellarchitected/latest/devops-guidance/the-devops-sagas.html",
+   "match": "covered"
+  },
+  {
+   "framework": "EnterpriseReady",
+   "item": "Audit Logs",
+   "url": "https://www.enterpriseready.io/",
+   "match": "covered"
+  }
+ ]
+}

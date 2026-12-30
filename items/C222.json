@@ -1,0 +1,430 @@
+{
+ "id": "C222",
+ "number": "3.22",
+ "previous_numbers": [
+  "5.18"
+ ],
+ "area": "Engineering",
+ "name": "Customer account administration",
+ "what": "Tools for a customer organization to run its own account: sign in with its own identity provider, add and remove its users automatically, and give them roles",
+ "needed_by": "First year",
+ "owner_role": "Tech lead",
+ "notes": "",
+ "risk": {
+  "level": "High",
+  "text": "Larger customers will not buy, former staff of a customer keep access because nobody removed them, and the support team spends its time adding and removing users by hand."
+ },
+ "card": {
+  "story": "As a customer's IT administrator, I want our staff to sign in with our own login and to lose access the day they leave, so that we stay in control of who can use the product.",
+  "description": "Customer organizations connect their own sign-in system, so their staff use the login they already have (single sign-on). Users are added and removed automatically, usually through a standard called SCIM, and get roles such as admin, member and viewer. Customer admins manage all this without contacting support.",
+  "common": [
+   "Single sign-on and SCIM through a service such as WorkOS, Auth0 or Okta",
+   "Built-in roles: owner, admin, member, viewer",
+   "An admin page to invite, remove and change users",
+   "Domain verification so only the customer's staff can join"
+  ],
+  "open_source": [
+   "Keycloak (Apache 2.0) identity and SSO",
+   "Ory (Apache 2.0) identity and permissions"
+  ],
+  "decision": "Choose whether to build customer SSO and user syncing yourself or use a service, and which plans include them. The usual default for a small team is to use a service for SSO and SCIM and to offer them on business plans. The tradeoff: a service costs per connection, while building it yourself takes months and is easy to get wrong."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "name": "Customer account administration",
+  "what": {
+   "answer": "Customer account administration lets a customer organization run its own account: its staff sign in through the customer's [[sso|single sign-on]], users are added and removed automatically through [[scim|SCIM]], and admins give people roles.",
+   "category": "It is a set of product features that customers use, built by the product team like any other feature, and it sits next to integrations and webhooks (3.20). It is separate from identity for staff and users (5.5), which is how the team's own staff and individual users sign in, and from keeping each customer's data apart (5.16).",
+   "analogy": "It is like giving a tenant company its own key cards to manage, instead of calling the building owner every time someone joins or leaves.",
+   "analogy_breaks": "Key cards are physical; here the customer's own login system decides, and access ends once that system reports the change and the product closes any open sessions."
+  },
+  "context": {
+   "center": "Customer account",
+   "boxes": [
+    {
+     "label": "Customer sign-in",
+     "relation": "signs staff in",
+     "side": "left"
+    },
+    {
+     "label": "Customer admin",
+     "relation": "manages users and roles",
+     "side": "left"
+    },
+    {
+     "label": "Our product",
+     "relation": "enforces roles",
+     "side": "right"
+    },
+    {
+     "label": "Audit trail",
+     "relation": "records changes",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, larger customers will not buy, former staff keep access, and support adds and removes users by hand.",
+   "paragraphs": [
+    "A company with 400 staff wants to roll out the product. Its IT team asks three questions: can our staff sign in with our own login, will leavers lose access automatically, and can we control who is an admin? A \"no\" to any of them often ends the deal.",
+    "Single sign-on means staff use the customer's own login, with its password rules and two-factor checks. SCIM means that when the customer removes someone from its directory, they are removed from the product too. Roles let the customer decide who can invite people, see billing or only view."
+   ],
+   "gains": [
+    "Larger customers can buy and roll out the product",
+    "Leavers lose access automatically",
+    "Customers manage users without support tickets"
+   ],
+   "costs": [
+    "SSO and SCIM are complex to build and test",
+    "Services that provide them charge per connection",
+    "Every feature has to respect roles"
+   ],
+   "before": "A customer's former employee can still see trip data months after leaving.",
+   "after": "The customer turns off the employee's account. New sign-ins stop at once and open sessions end the same day, without anyone filing a ticket."
+  },
+  "who": {
+   "answer": "The tech lead builds it, security reviews it, the support lead stops handling user changes, and the customer's IT admin runs it.",
+   "personas": [
+    {
+     "role": "Tech lead",
+     "icon": "code",
+     "interaction": "builds SSO, SCIM and roles",
+     "cares": "That sign-in and access removal work every time.",
+     "frequency": "At setup, then per change"
+    },
+    {
+     "role": "IT security",
+     "icon": "shield",
+     "interaction": "reviews it",
+     "cares": "No way around the customer's login.",
+     "frequency": "At design and yearly"
+    },
+    {
+     "role": "Support lead",
+     "icon": "chat",
+     "interaction": "stops adding and removing users by hand",
+     "cares": "Fewer access tickets.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Customer's IT admin",
+     "icon": "building",
+     "interaction": "connects SSO and manages roles",
+     "cares": "Control over who has access.",
+     "frequency": "At setup, then monthly"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The customer admin connects the customer's [[identity-provider|identity provider]], users sync automatically, and roles inside the account decide what each person can do.",
+   "zones": [
+    "Customer",
+    "Our product"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "key",
+     "title": "Connect SSO",
+     "detail": "Their own login, domain verified"
+    },
+    {
+     "zone": 0,
+     "icon": "people",
+     "title": "Sync users",
+     "detail": "SCIM adds and removes",
+     "arrow": "automatic"
+    },
+    {
+     "zone": 1,
+     "icon": "lock",
+     "title": "Assign roles",
+     "detail": "Owner, admin, member, viewer",
+     "arrow": "map groups"
+    },
+    {
+     "zone": 1,
+     "icon": "check",
+     "title": "Enforce roles",
+     "detail": "Every page and API call",
+     "arrow": "check"
+    },
+    {
+     "zone": 1,
+     "icon": "doc",
+     "title": "Record changes",
+     "detail": "Who changed whose access",
+     "arrow": "audit"
+    }
+   ],
+   "walk": [
+    "The customer's admin connects the customer's [[identity-provider|identity provider]] and proves they own the email domain, so nobody else can claim its users.",
+    "Users are created and removed automatically through [[scim|SCIM]] when they change in the customer's directory. When someone is removed, the product must also end their open sessions and turn off any API keys they created, because SCIM only reports the change.",
+    "Groups in the customer's directory map to roles in the product.",
+    "Every page and API call checks the user's role before acting.",
+    "Every change to users and roles goes in the [[audit-trail|audit trail]] (7.7), which the customer's admins can see."
+   ],
+   "edge_cases": [
+    "What if the customer's identity provider is down? Their staff cannot sign in; that is the customer's control, so document it. If you offer a fallback for the account owner, protect it with strong two-factor sign-in and log every use, because it goes around the customer's own login.",
+    "What about users from outside the customer, such as contractors? Allow guest users with limited roles, approved by an admin."
+   ]
+  },
+  "when": {
+   "answer": "Add it before selling to organizations with their own IT teams, usually in the first year of business sales.",
+   "fit": [
+    "Software sold to companies or public bodies",
+    "Customers with more than a few dozen users",
+    "Products holding customer data"
+   ],
+   "nofit": [
+    "Consumer products used by individuals",
+    "Internal tools, which use the organization's own sign-in (5.5)"
+   ],
+   "alternative": "For small business customers, email invitations with simple admin and member roles may be enough at first."
+  },
+  "example": {
+   "answer": "Customer SSO and user syncing closed a 400-person deal for Larkway and ended access tickets.",
+   "story": [
+    "Larkway for Business has been adding users by email invitation. A 400-person company tells the head of Larkway for Business that it needs single sign-on and automatic removal of leavers before it signs.",
+    "The tech lead adds SSO and SCIM through a service, with four roles mapped from the customer's directory groups. The security lead checks that nobody can sign in around them.",
+    "The customer's IT admin connects it in an afternoon. When staff leave, their access ends the same day, without anyone at Larkway doing anything.",
+    "Access tickets fall to near zero. Without single sign-on, the deal would have ended at the first security question, and support would still be adding and removing users by hand."
+   ],
+   "timeline": [
+    {
+     "when": "Month 1",
+     "what": "Customer asks for SSO"
+    },
+    {
+     "when": "Month 2",
+     "what": "SSO, SCIM and roles shipped"
+    },
+    {
+     "when": "Month 2",
+     "what": "Deal signed"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "sso",
+    "term": "Single sign-on",
+    "def": "Signing in to many services with one work account from the organization's own identity provider, such as Okta, Microsoft Entra ID or Google Workspace."
+   },
+   {
+    "slug": "scim",
+    "term": "SCIM",
+    "def": "A standard that lets an organization's directory create, update and remove user accounts in another service automatically."
+   },
+   {
+    "slug": "identity-provider",
+    "term": "Identity provider",
+    "def": "The directory and sign-in service an organization uses for its staff, such as Okta, Microsoft Entra ID or Google Workspace."
+   },
+   {
+    "slug": "audit-trail",
+    "term": "Audit trail",
+    "def": "A record of who did what and when, kept so it can be checked later. See 7.7."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Single Sign On (EnterpriseReady)",
+    "url": "https://www.enterpriseready.io/features/single-sign-on/"
+   },
+   {
+    "title": "Role Based Access Control (EnterpriseReady)",
+    "url": "https://www.enterpriseready.io/features/role-based-access-control/"
+   },
+   {
+    "title": "RFC 7643: SCIM core schema (IETF)",
+    "url": "https://datatracker.ietf.org/doc/html/rfc7643"
+   },
+   {
+    "title": "RFC 7644: SCIM protocol (IETF)",
+    "url": "https://datatracker.ietf.org/doc/html/rfc7644"
+   }
+  ],
+  "source_note": "Drawn from EnterpriseReady, read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-23",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Content written after the check against outside frameworks: EnterpriseReady single sign-on, role-based access control and team management"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Renumbered 5.18 to 3.22"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Moved from 5.18 to Engineering"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Text checked and pointed to its neighbors after the move to Engineering"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Reviewed: independent review of this round's changes applied"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Tech lead",
+  "last_reviewed": "2026-12-25",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 3: first year",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Software only",
+  "travels": "Stays in software"
+ },
+ "roles": {
+  "does": "tl",
+  "works_with": [
+   "sec",
+   "sup"
+  ]
+ },
+ "fit": {
+  "applies_if": {
+   "all": [
+    "outside_users"
+   ],
+   "any": [
+    "charges",
+    "software_is_product"
+   ]
+  },
+  "matters_more": [
+   "charges"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "Adding and removing customer users by hand",
+   "Roles that do not match what customers need",
+   "Ways to sign in that bypass the customer's own login"
+  ],
+  "key_questions": [
+   "When a customer's employee leaves, how fast is their access removed?",
+   "Can customer admins manage users without contacting us?"
+  ],
+  "signs": [
+   "Customers connect their own sign-in and sync users",
+   "Access tickets fall"
+  ],
+  "measure": "Support tickets about user access",
+  "depends_on": [
+   "C070",
+   "C103"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Tool",
+    "text": "Customers connect their own sign-in system, after proving they own their email domain. You build this or use a service for it."
+   },
+   {
+    "kind": "Setting",
+    "text": "Users are added and removed automatically from the customer's directory. Removal also ends open sessions and turns off any API keys the person created."
+   },
+   {
+    "kind": "Setting",
+    "text": "Roles such as admin, member and viewer, checked on every page and API call."
+   },
+   {
+    "kind": "Record",
+    "text": "A record of every change to users and roles, which the customer's admins can see."
+   },
+   {
+    "kind": "Written rule",
+    "text": "Which plans include this, and how any way around the customer's own login is protected and logged."
+   }
+  ],
+  "status": {
+   "have": "Customer admins prove they own their email domain, connect their own sign-in with no unprotected way around it, and set roles. Users sync automatically, and removed users lose sessions and keys. Roles are checked everywhere, and access changes are recorded.",
+   "partial": "Customers can do some of this, but sign-in or user syncing is missing, domains are not proven, there is an unprotected way around the login, removed users keep a session or key, roles are not checked everywhere, or changes are not recorded.",
+   "missing": "Customers have no way to manage their own users. The support team adds and removes people by hand."
+  },
+  "proof": [
+   {
+    "look_at": "A removed user",
+    "how": "In a test customer account, sign in as a made-up user and create an API key. Remove the user from the test directory. The session ends and the key stops working.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "A viewer tries more",
+    "how": "In the same test account, sign in as a viewer. Try an admin page, then the same action through the API. Both are refused, and access changes appear in the record.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "Access tickets",
+    "how": "Count the support tickets about adding, removing or changing users. The number falls as customers connect.",
+    "when": "Monthly"
+   }
+  ],
+  "proof_example": "The removed test user lost the session and the key within two minutes. The viewer was refused on the page and through the API, and the record showed both access changes. Access tickets fell from 31 to 4 a month.",
+  "small_team": "Use a service for sign-in and user syncing instead of building it. Email invitations with admin and member roles may be enough for small business customers at first, which counts as Partial."
+ },
+ "see_also": [
+  {
+   "framework": "EnterpriseReady",
+   "item": "Audit Logs",
+   "url": "https://www.enterpriseready.io/",
+   "match": "covered"
+  },
+  {
+   "framework": "EnterpriseReady",
+   "item": "Role Based Access Control",
+   "url": "https://www.enterpriseready.io/",
+   "match": "covered"
+  },
+  {
+   "framework": "EnterpriseReady",
+   "item": "Single sign-on",
+   "url": "https://www.enterpriseready.io/",
+   "match": "covered"
+  },
+  {
+   "framework": "EnterpriseReady",
+   "item": "Team Management",
+   "url": "https://www.enterpriseready.io/",
+   "match": "covered"
+  }
+ ]
+}

@@ -1,0 +1,423 @@
+{
+ "id": "C011",
+ "number": "1.11",
+ "previous_numbers": [],
+ "area": "Product",
+ "name": "Impact reporting",
+ "what": "A quarterly story of what shipped, who it helped and what it cost, for leadership and the board",
+ "needed_by": "First 90 days",
+ "owner_role": "Product lead",
+ "notes": "",
+ "risk": {
+  "level": "Medium",
+  "text": "Leadership and the board cannot see the team's value, so the team is an easy target when budgets tighten."
+ },
+ "card": {
+  "story": "As a product lead, I want a quarterly impact story so that leadership and the board see what shipped, who it helped and what it cost.",
+  "description": "A short report each quarter combining success measures, delivery numbers, costs and a few customer or staff stories. It justifies continued funding and shows where the team should go next.",
+  "common": [
+   "Quarterly business review",
+   "OKR review",
+   "Two-page written summary in a shared drive or wiki"
+  ],
+  "open_source": [
+   "Quarto (MIT) reproducible reports from data and text",
+   "Apache Superset (Apache 2.0) dashboards"
+  ],
+  "decision": "Choose how often to report impact and how much to put in. The usual default is a two-page report each quarter that takes measures and costs from existing dashboards, adds a few customer or staff stories used with permission, and goes to the sponsor before leadership. A team with no measures yet can list what shipped and tell one story. The tradeoff: a fixed template saves effort and makes quarters comparable, but it earns trust only if it also says what did not work."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "1.11",
+  "name": "Impact reporting",
+  "what": {
+   "answer": "Impact reporting is a short quarterly story for leadership and the board of what the team shipped, who it helped, what it cost, and what it plans next, backed by each service's numbers.",
+   "category": "It is a reporting practice, similar to a [[qbr|quarterly business review]] in a company. It sits on top of [[success-measures|success measures]] and [[running-cost|running cost per service]], which supply the numbers, and feeds the yearly budget discussion and the service portfolio review (1.23).",
+   "analogy": "It is like an annual report for a nonprofit: donors want both the numbers and a few real stories of people helped.",
+   "analogy_breaks": "A nonprofit report is mainly about winning more donations, while a team's internal report also has to show honestly where things did not work."
+  },
+  "context": {
+   "center": "Impact report",
+   "boxes": [
+    {
+     "label": "Success measures",
+     "relation": "supply outcomes",
+     "side": "left"
+    },
+    {
+     "label": "Cost reports",
+     "relation": "supply spending",
+     "side": "left"
+    },
+    {
+     "label": "Research notes",
+     "relation": "supply stories",
+     "side": "left"
+    },
+    {
+     "label": "Leadership",
+     "relation": "reads and decides",
+     "side": "right"
+    },
+    {
+     "label": "Board",
+     "relation": "sees the results",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without regular impact reports, leaders judge the team by rumor and by its loudest complaints, and when budget season comes there is no evidence that the money did any good.",
+   "paragraphs": [
+    "A new team's value is easy to forget. Fixes that work quietly go unnoticed, while the one bad launch gets talked about for months. When leaders decide next year's budget, they need something better than memory.",
+    "A short, regular report changes that. It shows results against the measures agreed before launch, the cost of running each service, and two or three real stories from customers or staff. It also says honestly what did not work. Doing it every quarter means the numbers are always ready when someone asks."
+   ],
+   "gains": [
+    "Leaders have evidence when budgets are set",
+    "The team sees which services pay off and which do not",
+    "Business owners see their wins recognized",
+    "Problems are reported by the team before others find them"
+   ],
+   "costs": [
+    "A day or two of work each quarter to gather and write",
+    "Stories need consent from the people in them"
+   ],
+   "before": "In budget season, the sponsor is asked what the team achieved and recalls two projects from memory.",
+   "after": "The sponsor hands over four quarterly reports showing results, costs and customer stories."
+  },
+  "who": {
+   "answer": "The product lead and data staff prepare it, the sponsor presents it, and leaders and the board read it.",
+   "personas": [
+    {
+     "role": "Product lead",
+     "icon": "list",
+     "interaction": "writes the narrative and picks the stories",
+     "cares": "An honest account that includes what went wrong.",
+     "frequency": "Quarterly"
+    },
+    {
+     "role": "Data lead",
+     "icon": "chart",
+     "interaction": "pulls the numbers and checks them",
+     "cares": "That every figure has a stated source and definition.",
+     "frequency": "Quarterly"
+    },
+    {
+     "role": "Executive sponsor",
+     "icon": "flag",
+     "interaction": "presents it to leadership",
+     "cares": "A clear case for the team's funding.",
+     "frequency": "Quarterly"
+    },
+    {
+     "role": "Finance and budget",
+     "icon": "building",
+     "interaction": "uses the results and costs when the yearly budget is set",
+     "cares": "Results they can set against cost and explain to the board.",
+     "frequency": "Yearly"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Each quarter, the team pulls each service's measures and costs from existing dashboards, writes a two-page summary with a few stories, has the sponsor review it, and publishes it to leadership.",
+   "zones": [
+    "Data",
+    "Writing",
+    "Leadership"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "chart",
+     "title": "Pull the measures",
+     "detail": "From each service dashboard"
+    },
+    {
+     "zone": 0,
+     "icon": "money",
+     "title": "Pull the costs",
+     "detail": "Monthly cost per service",
+     "arrow": "same week"
+    },
+    {
+     "zone": 1,
+     "icon": "chat",
+     "title": "Gather stories",
+     "detail": "2 to 3 with consent",
+     "arrow": "add context"
+    },
+    {
+     "zone": 1,
+     "icon": "doc",
+     "title": "Write two pages",
+     "detail": "Shipped, helped, cost, next",
+     "arrow": "draft"
+    },
+    {
+     "zone": 1,
+     "icon": "alert",
+     "title": "Note what missed",
+     "detail": "One section, honest",
+     "arrow": "include"
+    },
+    {
+     "zone": 2,
+     "icon": "eye",
+     "title": "Sponsor reviews",
+     "detail": "Edits for leadership audience",
+     "arrow": "send",
+     "person": "Sponsor approves"
+    },
+    {
+     "zone": 2,
+     "icon": "people",
+     "title": "Present it",
+     "detail": "15 min at leadership meeting",
+     "arrow": "approved"
+    }
+   ],
+   "walk": [
+    "In the first week after the quarter ends, the data lead exports each service's [[success-measures|success measures]] from its dashboard and sets each one beside its baseline, the number before the team's work.",
+    "They add each service's monthly running cost and an estimate of the team's own time, so readers can see results next to the full cost. Dividing cost by uses gives a [[unit-cost|unit cost]].",
+    "The designer and researcher picks two or three short stories from research sessions or feedback, with the person's permission.",
+    "The product lead writes two pages: what shipped, who it helped, what it cost and what comes next.",
+    "A short section lists what did not work and what the team is doing about it. Leaders trust reports that admit problems.",
+    "The sponsor reads the draft and adjusts it for the audience.",
+    "The sponsor presents it in 15 minutes at a leadership meeting, and the full report is filed where leaders can find all past reports."
+   ],
+   "edge_cases": [
+    "What if a service has no numbers yet? Report it as launched with measures to come, and say when.",
+    "What if a customer story would identify someone? Change details or leave it out; consent comes first.",
+    "What if results are bad? Say so, with the plan. Hiding a failure costs more trust when it surfaces later."
+   ]
+  },
+  "when": {
+   "answer": "It starts in the team's first full quarter and continues for as long as the team is funded.",
+   "fit": [
+    "A team whose funding is reviewed every year",
+    "Work that spans several teams or business areas",
+    "Leaders who must explain the team to a board, investors or the public",
+    "Any team with agreed [[success-measures|success measures]]"
+   ],
+   "nofit": [
+    "Weekly status, which belongs on the roadmap and in demos",
+    "Detailed technical reports, which go to IT governance",
+    "Single-project close-out reports, which have their own format"
+   ],
+   "alternative": "Teams too new to have measures often start with a short quarterly list of what shipped and one story, and add numbers later."
+  },
+  "example": {
+   "answer": "At Larkway, four quarterly reports gave the CTO the evidence to keep the business rides team funded, partly because they included an honest account of a failed pilot.",
+   "story": [
+    "At the end of its second quarter, the business rides team has three things live. The data lead pulls the numbers: the company sign-up page lifted finished sign-ups, the automatic sales report saves a sales lead a day each week, and a pilot that let drivers accept scheduled rides a week ahead was used by only four drivers.",
+    "The product lead writes two pages. The sign-up story quotes an office manager who set up her company's account in ten minutes, with her permission. The driver pilot section says plainly that drivers preferred to accept rides closer to the day, and that the team has paused the pilot.",
+    "The CTO, as sponsor, presents it at the leadership meeting. The head of driver operations asks why the pilot failed. The report already answers it.",
+    "By budget season, there are four reports. The finance lead uses the cost and results figures in the board pack. Leaders keep the team's budget and approve one more position.",
+    "Without the reports, the budget debate would have turned on whoever remembered the driver pilot, and the quieter successes would have counted for little."
+   ],
+   "timeline": [
+    {
+     "when": "Quarter 2",
+     "what": "First report: three services"
+    },
+    {
+     "when": "Quarter 2",
+     "what": "Driver pilot failure reported"
+    },
+    {
+     "when": "Quarter 3",
+     "what": "Second report with costs"
+    },
+    {
+     "when": "Quarter 4",
+     "what": "Third report adds unit costs"
+    },
+    {
+     "when": "Budget time",
+     "what": "Fourth report in; funding kept, one hire"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "qbr",
+    "term": "Quarterly business review",
+    "def": "A regular meeting in companies where a team reports results, costs and plans to its leaders every three months."
+   },
+   {
+    "slug": "success-measures",
+    "term": "Success measures",
+    "def": "The two or three numbers agreed before launch that show whether a service is working for its users."
+   },
+   {
+    "slug": "running-cost",
+    "term": "Running cost per service",
+    "def": "What one service costs each month to keep live, including hosting, licenses and AI usage."
+   },
+   {
+    "slug": "unit-cost",
+    "term": "Unit cost",
+    "def": "Total cost divided by the number of uses, such as cost per application or per booking.",
+    "example": "for example, 400 dollars a month across 2,000 bookings is 20 cents per booking"
+   }
+  ],
+  "sources": [
+   {
+    "title": "Measuring cost per transaction (GOV.UK Service Manual)",
+    "url": "https://www.gov.uk/service-manual/measuring-success/measuring-cost-per-transaction"
+   },
+   {
+    "title": "Using performance data to improve your service: an introduction (GOV.UK Service Manual)",
+    "url": "https://www.gov.uk/service-manual/measuring-success/using-data-to-improve-your-service-an-introduction"
+   },
+   {
+    "title": "Invoicing and Chargeback capability (FinOps Foundation)",
+    "url": "https://www.finops.org/framework/capabilities/invoicing-chargeback/"
+   }
+  ],
+  "source_note": "Drawn from the GOV.UK Service Manual on cost per transaction and performance data, read 24 December 2026, and the FinOps Foundation's Invoicing and Chargeback capability page on reporting costs to the groups that own them, read 23 December 2026; reset in a neutral example setting on 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Points to Service portfolio review (1.23)"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Product lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "General practice",
+  "reach": "Any team",
+  "travels": "Human work"
+ },
+ "roles": {
+  "does": "pl",
+  "works_with": [
+   "dl",
+   "sp"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": [
+   "public_sector",
+   "parent_org"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "Reporting activity, such as tickets closed, as impact",
+   "Impact claims with no baseline",
+   "Reports produced but never read",
+   "Claiming credit for a change that had other causes"
+  ],
+  "key_questions": [
+   "What changed for users or the organization because of our work?",
+   "What was the number before we started?"
+  ],
+  "signs": [
+   "Impact reports compare against a baseline",
+   "Leaders reuse the numbers in their own reports"
+  ],
+  "measure": "Share of reported outcomes with a baseline",
+  "depends_on": [
+   "C008",
+   "C013"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Routine",
+    "text": "A report every quarter, read by the sponsor first and then presented to leadership."
+   },
+   {
+    "kind": "Written rule",
+    "text": "A fixed two-page outline: what shipped, who it helped, what it cost, what did not work and what comes next."
+   },
+   {
+    "kind": "Record",
+    "text": "Each result beside its baseline, the number before the team's work. Each cost includes the monthly running cost and the team's own time."
+   },
+   {
+    "kind": "Written rule",
+    "text": "A story is used only with the person's permission. Anything that would identify someone is changed or left out."
+   },
+   {
+    "kind": "Record",
+    "text": "All past reports in one place that leaders can find."
+   }
+  ],
+  "status": {
+   "have": "Leadership gets a report every quarter with results against a baseline, the full cost and what did not work. Stories have permission. A team with no measures yet reports what shipped, one story and when numbers will come.",
+   "partial": "Reports come now and then, list activity instead of results, leave out costs, baselines or failures, or use stories without clear permission.",
+   "missing": "Leadership gets no report on what the team's work has achieved."
+  },
+  "proof": [
+   {
+    "look_at": "Two reported numbers",
+    "how": "Pick two from the latest report. Trace each one, and its baseline, back to a dashboard or a bill.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "A leader's use",
+    "how": "Ask one leader what they remember from the last report and where they used it.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Story permissions",
+    "how": "The person who gathered the stories confirms that each one in the last two reports has permission on record. They share the count, not the names.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "Both numbers traced back to the dashboard. The finance lead used our cost figures in the board pack. All four stories in the last two reports had permission."
+ },
+ "see_also": [
+  {
+   "framework": "GOV.UK Service Standard",
+   "item": "Define what success looks like and publish performance data",
+   "url": "https://www.gov.uk/service-manual/service-standard",
+   "match": "partial"
+  }
+ ]
+}

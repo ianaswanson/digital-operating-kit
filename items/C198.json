@@ -1,0 +1,392 @@
+{
+ "id": "C198",
+ "number": "14.9",
+ "previous_numbers": [],
+ "area": "Data engineering and platform",
+ "name": "Dataset service levels",
+ "what": "An agreed freshness and availability target for each key dataset, and who depends on it",
+ "needed_by": "First 90 days",
+ "owner_role": "Data lead",
+ "notes": "Added 22 Dec 2026. Applies when the team runs its own data platform or lake.",
+ "risk": {
+  "level": "Medium",
+  "text": "People assume data is current when it is days old, and decisions are made on stale numbers."
+ },
+ "card": {
+  "story": "As a business analyst, I want to know how fresh each dataset should be so that I know whether today's numbers are complete.",
+  "description": "An agreed target for each key dataset, such as 'updated by 7am every weekday, 99 percent of days', with the owner and the people who depend on it written down.",
+  "common": [
+   "Freshness and availability targets recorded in the catalog",
+   "Data contracts with schedules",
+   "Monthly reporting against targets"
+  ],
+  "open_source": [
+   "Open Data Contract Standard (Apache 2.0): format for recording service levels"
+  ],
+  "decision": "Choose which datasets get a formal target, and how fresh each one must be. The usual default is a target only for curated datasets someone relies on, set by when users need the data, recorded in the catalog, with an alert before it is missed. Daily is enough for most; real-time fits only when a decision depends on it. The tradeoff: tighter targets cost more compute and on-call effort, so match them to real decisions."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "14.9",
+  "name": "Dataset service levels",
+  "what": {
+   "answer": "A dataset service level is an agreed target for how fresh and available a key dataset will be, such as 'updated by 7am every weekday on 99 percent of days', with its owner and users written down.",
+   "category": "It is the data version of a [[slo|service level objective]]. It is usually recorded in the catalog or a [[data-contract|data contract]] and measured by data monitoring.",
+   "analogy": "It is like a bus timetable: riders plan around it, and the operator measures how often buses are on time.",
+   "analogy_breaks": "A late bus is obvious, but late data can look current, which is why the target and a visible 'last updated' time both matter."
+  },
+  "context": {
+   "center": "Service level",
+   "boxes": [
+    {
+     "label": "Dataset owner",
+     "relation": "agrees on the target",
+     "side": "left"
+    },
+    {
+     "label": "Business users",
+     "relation": "rely on it",
+     "side": "left"
+    },
+    {
+     "label": "Monitoring",
+     "relation": "measures it",
+     "side": "right"
+    },
+    {
+     "label": "Data catalog",
+     "relation": "publishes it",
+     "side": "right"
+    },
+    {
+     "label": "On-call",
+     "relation": "acts when missed",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without agreed targets, users assume data is current when it is days old, and decisions are made on stale numbers.",
+   "paragraphs": [
+    "Users rarely know how often a dataset updates. A manager might pull 'latest' business bookings for a pricing meeting, not realizing the feed is weekly. Or the team might be paged at 3am to fix a dataset nobody looks at until Monday.",
+    "Writing down a target fixes both problems. Users know what to expect and can see when it was last met. The team knows which datasets deserve fast response and which can wait. Monitoring measures the target, so the team can report honestly on how reliable each dataset is. Google's Site Reliability Engineering book also suggests an [[error-budget|error budget]]: since no target is met 100 percent of the time, the team agrees how many misses are acceptable."
+   ],
+   "gains": [
+    "Users know how current data is meant to be",
+    "The team spends effort where it matters",
+    "Reliability can be measured and reported",
+    "Out-of-hours response is justified, or avoided"
+   ],
+   "costs": [
+    "Targets must be agreed with users",
+    "Monitoring must measure them",
+    "Tight targets cost compute and on-call time"
+   ],
+   "before": "A price change is planned on booking data that turns out to be eight days old.",
+   "after": "The catalog shows 'weekly, Mondays by 9am' and the last update time."
+  },
+  "who": {
+   "answer": "The data lead and dataset owners agree targets with key users, engineers meet them, and users see them in the catalog.",
+   "personas": [
+    {
+     "role": "Data lead",
+     "icon": "person",
+     "interaction": "agrees targets and reviews results",
+     "cares": "Targets the team can actually meet.",
+     "frequency": "Quarterly"
+    },
+    {
+     "role": "Data engineer",
+     "icon": "database",
+     "interaction": "owns a dataset and commits to its target",
+     "cares": "A realistic schedule for its sources.",
+     "frequency": "Quarterly"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "plans around the published target",
+     "cares": "Knowing whether today's data is complete.",
+     "frequency": "Daily"
+    },
+    {
+     "role": "On-call responder",
+     "icon": "alert",
+     "interaction": "responds when a target is at risk",
+     "cares": "Paging only for datasets that need it.",
+     "frequency": "When alerted"
+    }
+   ]
+  },
+  "how": {
+   "answer": "For each key dataset the owner and users agree on a freshness and availability target, it is published in the catalog, monitoring measures it, and results are reviewed monthly.",
+   "zones": [
+    "Agree",
+    "Run",
+    "Review"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "people",
+     "title": "Ask users",
+     "detail": "When do you need it by?"
+    },
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Set the target",
+     "detail": "Weekdays by 7am, 99%",
+     "arrow": "agree"
+    },
+    {
+     "zone": 1,
+     "icon": "search",
+     "title": "Publish it",
+     "detail": "Catalog entry and contract",
+     "arrow": "record"
+    },
+    {
+     "zone": 1,
+     "icon": "clock",
+     "title": "Measure daily",
+     "detail": "Freshness check",
+     "arrow": "monitor"
+    },
+    {
+     "zone": 1,
+     "icon": "alert",
+     "title": "Alert if at risk",
+     "detail": "6am still not loaded",
+     "arrow": "if late"
+    },
+    {
+     "zone": 2,
+     "icon": "chart",
+     "title": "Monthly report",
+     "detail": "On time 22 of 22 weekdays",
+     "arrow": "summarize"
+    }
+   ],
+   "walk": [
+    "The owner asks the main users when they actually need the data, and how bad a late day is.",
+    "They agree on a target, such as weekdays by 7am on 99 percent of days, and who to call.",
+    "The target goes in the data catalog and the dataset's [[data-contract|data contract]].",
+    "A freshness check, such as dbt's source freshness, measures it every day. A day counts as met only if the data also passed its completeness checks, because a half-loaded table can look fresh.",
+    "If the data isn't loaded by a warning time, the on-call responder is alerted before the target is missed.",
+    "Each month the team reports how often each target was met. It compares misses over the past year with the [[error-budget|error budget]], since one late day in a month already falls below 99 percent, and adjusts targets or pipelines."
+   ],
+   "edge_cases": [
+    "What if a source system is late? The target should say what happens, such as 'data from the vendor by 7am when the vendor delivers by 5am'.",
+    "What if a user asks for real-time? Ask what decision it supports; most need daily.",
+    "What if a target keeps being missed? Change the pipeline or the target, openly."
+   ]
+  },
+  "when": {
+   "answer": "Set targets for curated datasets that a team relies on; leave the rest without one.",
+   "fit": [
+    "Datasets behind daily operational reports",
+    "Data shown to customers in dashboards or reviews",
+    "Feeds for other systems, such as the pricing model",
+    "Datasets with out-of-hours users"
+   ],
+   "nofit": [
+    "Exploratory or sandbox tables",
+    "Annual or one-off datasets"
+   ],
+   "alternative": "For lower-stakes datasets, show 'last updated' clearly instead of a formal target."
+  },
+  "example": {
+   "answer": "A clear service level stopped late-night pages for a dataset nobody needed before 7:30am.",
+   "story": [
+    "The data team was paging an engineer at 2am whenever the scheduled rides load failed. The data engineer asked the business team when they actually used the data.",
+    "The answer was 7:30am, when the operations staff working with the Head of Larkway for Business check the day's booked airport rides and plan driver incentives to cover them. They agreed on a target: updated by 7am on 99 percent of weekdays.",
+    "Paging moved to 6am, giving an hour to fix problems before the target. Overnight failures now retry and only page if still failing at 6.",
+    "The catalog shows the target and the last load time. In the first quarter the data was on time on 63 of 64 weekdays. That is 98.4 percent, just under the target, but one late day fits the [[error-budget|error budget]] of two or three a year. The monthly report explained the miss.",
+    "Without the agreement, engineers would have kept losing sleep over failures that didn't affect anyone."
+   ],
+   "timeline": [
+    {
+     "when": "Before",
+     "what": "2am pages on any load failure"
+    },
+    {
+     "when": "Week 1",
+     "what": "Business team says needed by 7:30"
+    },
+    {
+     "when": "Week 2",
+     "what": "Target set: weekdays by 7am"
+    },
+    {
+     "when": "Week 3",
+     "what": "Paging moves to 6am"
+    },
+    {
+     "when": "Quarter",
+     "what": "Met 63 of 64 weekdays"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "slo",
+    "term": "Service level objective",
+    "def": "An agreed reliability target, such as availability or freshness, measured over a period."
+   },
+   {
+    "slug": "data-contract",
+    "term": "Data contract",
+    "def": "A written agreement on what a dataset contains, its format and schedule, and who to contact when it changes."
+   },
+   {
+    "slug": "error-budget",
+    "term": "Error budget",
+    "def": "The number of misses a target allows over a period. A 99 percent weekday target allows about two or three late days a year."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Service Level Objectives (Google SRE book)",
+    "url": "https://sre.google/sre-book/service-level-objectives/"
+   },
+   {
+    "title": "Source freshness (dbt Developer Hub)",
+    "url": "https://docs.getdbt.com/docs/deploy/source-freshness"
+   }
+  ],
+  "source_note": "Drawn from the Google SRE book chapter on service level objectives and the dbt docs on source freshness, read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-22",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Data lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "dl",
+  "works_with": [
+   "dso",
+   "de",
+   "oc"
+  ]
+ },
+ "fit": {
+  "applies_if": {
+   "any": [
+    "own_data_platform"
+   ]
+  },
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "No promise about how fresh data is",
+   "Promises nobody measures",
+   "Every dataset treated as critical"
+  ],
+  "key_questions": [
+   "How fresh must this dataset be, and who relies on it?",
+   "Do we meet that?"
+  ],
+  "signs": [
+   "Key datasets have written service levels",
+   "Service levels are measured"
+  ],
+  "measure": "Share of time key datasets meet their freshness promise",
+  "depends_on": [
+   "C196"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "Which datasets get a formal target: curated ones that a team relies on. The rest clearly show when they were last updated."
+   },
+   {
+    "kind": "Record",
+    "text": "A catalog entry for each target: how fresh, by when, how often it must be met, the owner, who depends on it, and what happens if the source is late."
+   },
+   {
+    "kind": "Setting",
+    "text": "A daily measurement. A day counts only if the data was on time and passed its completeness checks."
+   },
+   {
+    "kind": "Setting",
+    "text": "An alert to the person on call at a warning time, before the target is missed."
+   },
+   {
+    "kind": "Routine",
+    "text": "A monthly look at how often each target was met. If one keeps being missed, the team openly changes the pipeline or the target."
+   }
+  ],
+  "status": {
+   "have": "Every curated dataset a team relies on has an owner and a target agreed with its users. It is measured daily, with an alert before a miss and a monthly review. Other datasets show when they were last updated.",
+   "partial": "Some targets or measurements exist, but a key dataset has none, users were never asked what they need, the daily measurement, early alert or monthly review is missing, or other datasets do not show their last update.",
+   "missing": "No dataset has an agreed target, and nobody measures whether data is there when people need it."
+  },
+  "proof": [
+   {
+    "look_at": "Promised against met",
+    "how": "For each target, count the days met over the past year, or since it began, and compare the share with the promise.",
+    "when": "Monthly"
+   },
+   {
+    "look_at": "The early alert",
+    "how": "On a copy, hold back a load past its warning time. The person on call is alerted before the target time.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "What users need",
+    "how": "Ask the main users of each key dataset when they need it and what they would do with it late. Compare the answers with the target.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "Daily orders promised 99 percent and met 250 of 252 weekdays. The test alert came an hour before the target. Finance now needs its data only weekly, so we relaxed that target."
+ },
+ "see_also": []
+}

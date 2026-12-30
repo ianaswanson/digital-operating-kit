@@ -1,0 +1,410 @@
+{
+ "id": "C212",
+ "number": "1.17",
+ "previous_numbers": [],
+ "area": "Product",
+ "name": "Pricing and plans",
+ "what": "A written decision on what you charge, for which plans, with what limits, how trials and discounts work, and who can change prices",
+ "needed_by": "Before first launch",
+ "owner_role": "Product lead",
+ "notes": "",
+ "risk": {
+  "level": "Medium",
+  "text": "Prices are set by whoever builds the checkout page, plans multiply through one-off deals, and nobody can say which customers pay what or why."
+ },
+ "card": {
+  "story": "As the person who owns the product, I want one written page that says what each plan costs and includes, so that sales, support and the code all tell customers the same thing.",
+  "description": "A short pricing page for staff: the plans, what each includes, usage limits, trial length, discount rules and who approves exceptions. The plans and limits in the code match it, and changes go through the same review as other product decisions.",
+  "common": [
+   "A pricing page on the website that matches the internal one",
+   "Plans and prices defined once in the billing tool",
+   "A spreadsheet model of revenue per plan",
+   "Feature limits checked in code from one plan definition"
+  ],
+  "open_source": [
+   "Lago (AGPL v3) usage-based pricing and billing",
+   "Kill Bill (Apache 2.0) subscription billing platform"
+  ],
+  "decision": "Choose how many plans to offer and what to charge by, and write it down before building the checkout. The usual default for a new product is two or three plans plus a trial, priced per seat, per organization or, where each use costs you money, by use, with one person who can approve exceptions. The tradeoff: fewer plans leave some money on the table, but keep billing, support and the code simple enough to change later."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "name": "Pricing and plans",
+  "what": {
+   "answer": "Pricing and plans is the written decision on what you charge, what each [[plan|plan]] includes, and the rules for trials, discounts and exceptions.",
+   "category": "It is a product decision, not a tool. It sits between the product owner, finance and the [[billing-tool|billing tool]]: the decision is made by people, then copied into the billing tool and the code.",
+   "analogy": "It is like a restaurant menu with prices, agreed before the kitchen opens, so every waiter quotes the same price.",
+   "analogy_breaks": "A menu rarely has exceptions, but software deals often do, which is why the rules for exceptions matter as much as the prices."
+  },
+  "context": {
+   "center": "Pricing and plans",
+   "boxes": [
+    {
+     "label": "Product owner",
+     "relation": "decides",
+     "side": "left"
+    },
+    {
+     "label": "Finance",
+     "relation": "models revenue",
+     "side": "left"
+    },
+    {
+     "label": "Billing tool",
+     "relation": "charges customers",
+     "side": "right"
+    },
+    {
+     "label": "The product code",
+     "relation": "enforces limits",
+     "side": "right"
+    },
+    {
+     "label": "Public pricing page",
+     "relation": "tells customers",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without a written decision, prices drift deal by deal, the code and the website disagree, and nobody can say which customers pay what or why.",
+   "paragraphs": [
+    "A small team often sets its first price on the day it builds the checkout page. Then a large customer asks for a discount, a friend gets a free year, and a second plan appears for one deal. A year later there are seven price points, the website shows two, and support cannot tell a customer what they are entitled to.",
+    "Writing the decision down first fixes this. The team picks a few [[plan|plans]], says what each includes and what its [[usage-limit|usage limits]] are, sets trial and discount rules, and names who can approve an exception. The billing tool and the code then copy that one source."
+   ],
+   "gains": [
+    "Sales, support, the website and the code quote the same thing",
+    "Exceptions are rare, approved and recorded",
+    "Revenue can be modeled and forecast",
+    "Prices can change on purpose, not by accident"
+   ],
+   "costs": [
+    "Fewer plans may not fit every customer",
+    "Someone has to say no to one-off deals",
+    "Changing prices later needs notice to existing customers"
+   ],
+   "before": "A customer asks why a colleague pays half as much, and nobody knows.",
+   "after": "Support checks the plan page, sees a recorded nonprofit discount, and answers in a minute."
+  },
+  "who": {
+   "answer": "The product owner decides, finance models the money, developers make the code match, and customers see the result.",
+   "personas": [
+    {
+     "role": "Product lead",
+     "icon": "person",
+     "interaction": "writes and owns the pricing decision",
+     "cares": "That prices fit the value and stay simple.",
+     "frequency": "At launch, then a few times a year"
+    },
+    {
+     "role": "Finance and budget",
+     "icon": "money",
+     "interaction": "models revenue and checks that prices cover costs",
+     "cares": "That revenue is predictable.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "makes the code enforce each plan",
+     "cares": "One plan definition, not scattered rules.",
+     "frequency": "When plans change"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "people",
+     "interaction": "reads the price page and picks a [[plan|plan]]",
+     "cares": "Knowing what they pay and what they get.",
+     "frequency": "When buying or renewing"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The product owner writes the plans and rules, finance checks the numbers, the plans are created once in the billing tool, and the code reads limits from the same [[plan|plan]] definition.",
+   "zones": [
+    "Product",
+    "Billing tool",
+    "Product code"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Write the plans",
+     "detail": "Business plan plus booking fee"
+    },
+    {
+     "zone": 0,
+     "icon": "money",
+     "title": "Check the numbers",
+     "detail": "Revenue model per plan",
+     "arrow": "review",
+     "person": "Finance agrees"
+    },
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "Set the rules",
+     "detail": "30-day trial, max 15% discount",
+     "arrow": "add"
+    },
+    {
+     "zone": 1,
+     "icon": "gear",
+     "title": "Create the prices",
+     "detail": "One price ID per plan",
+     "arrow": "copy"
+    },
+    {
+     "zone": 2,
+     "icon": "code",
+     "title": "Enforce limits",
+     "detail": "One plan file: 7 days ahead",
+     "arrow": "read by"
+    },
+    {
+     "zone": 0,
+     "icon": "globe",
+     "title": "Publish the page",
+     "detail": "Public pricing page",
+     "arrow": "show"
+    }
+   ],
+   "walk": [
+    "The product owner asks likely customers what they use today and what solving the problem is worth to them, and picks what to charge by, such as per person, per location or per use. A short page then names each [[plan|plan]], its price and what it includes.",
+    "Finance checks that the prices cover costs and make sense together.",
+    "The page sets the rules: trial length, the largest discount allowed, and who approves anything beyond it.",
+    "The plans are created once in the [[billing-tool|billing tool]], each with its own price.",
+    "The product code reads [[usage-limit|usage limits]] from one plan definition, so changing a plan changes it everywhere.",
+    "The public pricing page is written from the same internal page."
+   ],
+   "edge_cases": [
+    "What if a big customer wants a custom deal? It goes to the named approver, gets recorded, and uses a standard plan with a recorded discount where possible.",
+    "What if prices go up? Contracts, and consumer law in many places, set how much notice customers must get and what they must agree to before a free trial turns into a paid plan. Within those rules, the team decides whether existing customers keep the old price for a time.",
+    "What if there is a required fee on top of the price? Show it from the first screen, not the last (2.23)."
+   ]
+  },
+  "when": {
+   "answer": "It is settled before the first paying customer, and revisited when plans or costs change.",
+   "fit": [
+    "Any product or service you charge for",
+    "Before building a checkout or invoice flow",
+    "When one-off deals start to multiply",
+    "When usage costs, such as AI calls, rise with use"
+   ],
+   "nofit": [
+    "Free services with no charge at all",
+    "Internal tools paid for by a budget, not by users",
+    "Government fees set by law or an elected body, which follow a public process"
+   ],
+   "alternative": "For services funded by a budget, the related decisions are the funding model and the running cost of each service."
+  },
+  "example": {
+   "answer": "A pricing page written before the checkout kept Larkway from inventing prices deal by deal.",
+   "story": [
+    "Larkway is about to sell scheduled rides to companies. The first travel manager asks for a discount before the checkout exists.",
+    "Priya, the product lead, writes one page with finance and Nadia, who runs Larkway for Business. It sets a Business [[plan|plan]] per company, with scheduled rides at the upfront price plus a small booking fee, and a 30-day trial with no fee. Sales may take up to 15 percent off the fee, and anything above that needs Nadia.",
+    "Jess, the developer, creates the plan in the [[billing-tool|billing tool]] and puts its limits, such as booking up to seven days ahead, in one plan file. The website pricing page is written from the same page.",
+    "Six months later, a company with five offices asks for 20 percent off. That is above the limit, so it goes to Nadia. She approves it in return for a one-year contract and records the reason, and support can see it in the billing tool.",
+    "Without the page, the first discount would have set a precedent nobody wrote down."
+   ],
+   "timeline": [
+    {
+     "when": "Week 3",
+     "what": "Pricing page written"
+    },
+    {
+     "when": "Week 6",
+     "what": "Plan created in billing tool"
+    },
+    {
+     "when": "Launch",
+     "what": "Public pricing page live"
+    },
+    {
+     "when": "Month 6",
+     "what": "Nadia approves a 20% discount"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "plan",
+    "term": "Plan",
+    "def": "A named package with a price and a set of features or limits, such as a Team plan or a Business plan."
+   },
+   {
+    "slug": "billing-tool",
+    "term": "Billing tool",
+    "def": "A service that stores prices and charges customers on schedule, such as Stripe Billing, Paddle or Chargebee."
+   },
+   {
+    "slug": "usage-limit",
+    "term": "Usage limit",
+    "def": "A cap a plan sets on how much a customer can use, such as seats, projects or API calls per month."
+   }
+  ],
+  "sources": [
+   {
+    "title": "How subscriptions work (Stripe Docs)",
+    "url": "https://docs.stripe.com/billing/subscriptions/overview"
+   },
+   {
+    "title": "Recurring pricing models (Stripe Docs)",
+    "url": "https://docs.stripe.com/products-prices/pricing-models"
+   }
+  ],
+  "source_note": "Drawn from Stripe documentation on subscriptions, read 23 December 2026, and on recurring pricing models, read 24 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-23",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Content written: card, risk, explainer, fit"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Now builds on the new item C234 Product vision and strategy"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Pointed to 2.23 for showing required fees"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Product lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "General practice",
+  "reach": "Any team",
+  "travels": "Human work"
+ },
+ "roles": {
+  "does": "pl",
+  "works_with": [
+   "fin",
+   "dev"
+  ]
+ },
+ "fit": {
+  "applies_if": {
+   "any": [
+    "charges"
+   ]
+  },
+  "matters_more": [
+   "software_is_product",
+   "many_products",
+   "ai_in_product"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "Prices set by whoever builds the checkout",
+   "A new plan for every big deal",
+   "Discounts given with no record"
+  ],
+  "key_questions": [
+   "Can sales, support and the website all state the same price?",
+   "Who can approve an exception, and is it written down?",
+   "What do customers pay to solve this today, and what have they told us it is worth?"
+  ],
+  "signs": [
+   "There are a few plans, and every exception is recorded",
+   "The code, billing tool and website agree"
+  ],
+  "measure": "Number of distinct price points in use",
+  "depends_on": [
+   "C234"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "One internal page, checked by finance: the plans, their prices, what each includes, usage limits, trial length and the largest discount allowed."
+   },
+   {
+    "kind": "People",
+    "text": "One named person who can approve anything beyond the discount rules."
+   },
+   {
+    "kind": "Record",
+    "text": "Every exception, with who approved it and why."
+   },
+   {
+    "kind": "Setting",
+    "text": "Each plan is created once in the billing tool, and the code reads its limits from one plan definition. The public pricing page is written from the internal one."
+   },
+   {
+    "kind": "Written rule",
+    "text": "How prices change: the notice customers get and what they must agree to before a trial turns into a paid plan. Required fees show from the first screen (2.23)."
+   }
+  ],
+  "status": {
+   "have": "One page sets the plans, limits, trial and discount rules, and names who approves exceptions. The website, billing tool and code match it. Exceptions are recorded, and customers see fees and price changes before they pay.",
+   "partial": "Prices are decided, but they are not all written down, the website, billing tool and code disagree, some deals are not recorded, nobody is named to approve exceptions, or customers meet surprise fees or changes.",
+   "missing": "Nobody has decided the prices. Whoever builds the checkout or closes the deal sets them."
+  },
+  "proof": [
+   {
+    "look_at": "Prices side by side",
+    "how": "For each plan, compare the price on the internal page, the public page, the billing tool and a test checkout. Then use a test account to check that the product applies the plan's limits.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Price points",
+    "how": "Count the different prices in the billing tool. Each one is a standard plan or a recorded exception with an approver.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "A trial ending",
+    "how": "Run a test account to the end of a trial. It shows the price and asks for agreement before any charge. If you offer no trial, check that a test checkout shows every required fee from the first screen.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "All three prices matched in all four places, and the test accounts stopped at their limits. There are seven prices in use: three plans and four recorded exceptions. The test trial asked before charging."
+ },
+ "see_also": [
+  {
+   "framework": "EnterpriseReady",
+   "item": "Product Assortment",
+   "url": "https://www.enterpriseready.io/",
+   "match": "covered"
+  }
+ ]
+}

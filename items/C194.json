@@ -1,0 +1,394 @@
+{
+ "id": "C194",
+ "number": "14.5",
+ "previous_numbers": [],
+ "area": "Data engineering and platform",
+ "name": "Data environments and deployment",
+ "what": "Separate dev and production workspaces for data, with changes promoted by a pipeline, not by hand",
+ "needed_by": "Before first launch",
+ "owner_role": "Platform and operations lead",
+ "notes": "Added 22 Dec 2026. Applies when the team runs its own data platform or lake.",
+ "risk": {
+  "level": "Medium",
+  "text": "Analysts test changes against production tables and break the dashboards people rely on."
+ },
+ "card": {
+  "story": "As an analyst, I want a dev workspace separate from production so that my experiments never break a dashboard people rely on.",
+  "description": "Separate development, test and production workspaces for data, with changes promoted by a deployment pipeline. Development uses sample or masked data where it can.",
+  "common": [
+   "Separate schemas, projects or workspaces per environment",
+   "Table clones for cheap test copies (Snowflake, Databricks and BigQuery each have a version)",
+   "A CI tool such as GitHub Actions or GitLab CI for promotion"
+  ],
+  "open_source": [
+   "dbt OSS (Apache 2.0): targets per environment",
+   "SQLMesh (Apache 2.0): virtual environments"
+  ],
+  "decision": "Choose how many separate environments the data platform needs and what data each one holds. The usual default, once any team relies on a report, is at least development and production, with masked or sampled data in development, changes promoted after review, and only the pipeline able to write to production. A pilot nobody depends on can stay in one. The tradeoff: each extra environment costs capacity, and masked data can hide bugs that only real values show."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "14.5",
+  "name": "Data environments and deployment",
+  "what": {
+   "answer": "Data environments are separate development, test and production areas for the data platform, with changes promoted between them by a deployment pipeline rather than edited by hand in production.",
+   "category": "It is the data version of the dev, staging and production separation app teams use. It is built from separate schemas, workspaces or projects, a Git repository, and a [[deployment-pipeline|deployment pipeline]] that moves reviewed changes forward.",
+   "analogy": "It is like a theater's rehearsal room and main stage: changes are tried in rehearsal, and only a finished scene moves to the stage.",
+   "analogy_breaks": "A rehearsal uses the real actors, but a data development area often uses sample or masked data, so some problems only show up with real values."
+  },
+  "context": {
+   "center": "Data environments",
+   "boxes": [
+    {
+     "label": "Dev environment",
+     "relation": "where changes start",
+     "side": "left"
+    },
+    {
+     "label": "Git repository",
+     "relation": "versions every item",
+     "side": "left"
+    },
+    {
+     "label": "Test environment",
+     "relation": "checked at real volume",
+     "side": "right"
+    },
+    {
+     "label": "Production",
+     "relation": "only the pipeline writes",
+     "side": "right"
+    },
+    {
+     "label": "Business teams",
+     "relation": "use production only",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without separate environments, analysts test changes on production tables and break dashboards other teams rely on.",
+   "paragraphs": [
+    "When there is only one environment, every experiment is live. An analyst renames a column to try something and three reports fail at the next refresh, often in the middle of a working day.",
+    "Separate environments make production boring. People build and try changes in development, often with masked or sampled data. A [[deployment-pipeline|deployment pipeline]] copies the reviewed version to test, where it runs at real volume, then to production. Only the pipeline can write to production, so nobody changes it by accident. Tools such as dbt build this in as development and production targets, and most lakehouse platforms offer [[git-integration|Git integration]] for the same purpose."
+   ],
+   "gains": [
+    "Experiments can't break live dashboards",
+    "Every production change is reviewed and recorded",
+    "Changes can be tested at full volume before release",
+    "The previous code version is always there to redeploy"
+   ],
+   "costs": [
+    "Extra environments use extra compute and storage",
+    "Masked development data can hide bugs",
+    "Settings that differ between environments need managing"
+   ],
+   "before": "A column rename in the only environment breaks three reports at 10am.",
+   "after": "The rename is tried in development, caught in test and fixed before production."
+  },
+  "who": {
+   "answer": "The platform lead sets up the environments, engineers and analysts work in development, the data lead approves releases, and only the pipeline touches production.",
+   "personas": [
+    {
+     "role": "Platform and operations lead",
+     "icon": "cloud",
+     "interaction": "creates the environments and the pipeline",
+     "cares": "Settings that are the same everywhere that matters.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "Data engineer",
+     "icon": "code",
+     "interaction": "builds and tests changes in development",
+     "cares": "A development area that behaves like production.",
+     "frequency": "Daily"
+    },
+    {
+     "role": "Data lead",
+     "icon": "person",
+     "interaction": "approves promotions to production",
+     "cares": "No surprise changes for other teams.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Finance and budget",
+     "icon": "money",
+     "interaction": "never sees it but stops seeing broken reports",
+     "cares": "Reports that work on the morning of the monthly close.",
+     "frequency": "Monthly"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Changes start in a Git-connected development area, are reviewed by pull request, deployed to test for checks, then deployed to production by the pipeline.",
+   "zones": [
+    "Dev",
+    "Test",
+    "Production"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "code",
+     "title": "Change in dev",
+     "detail": "Masked sample data"
+    },
+    {
+     "zone": 0,
+     "icon": "git",
+     "title": "Commit to Git",
+     "detail": "Pull request reviewed",
+     "arrow": "commit"
+    },
+    {
+     "zone": 1,
+     "icon": "pipeline",
+     "title": "Deploy to test",
+     "detail": "Deployment pipeline",
+     "arrow": "promote"
+    },
+    {
+     "zone": 1,
+     "icon": "check",
+     "title": "Test at volume",
+     "detail": "Full data, report checks",
+     "arrow": "verify"
+    },
+    {
+     "zone": 2,
+     "icon": "flag",
+     "title": "Deploy to prod",
+     "detail": "After approval",
+     "arrow": "approve",
+     "person": "Data lead approves"
+    },
+    {
+     "zone": 2,
+     "icon": "eye",
+     "title": "Watch first run",
+     "detail": "Monitoring and alerts",
+     "arrow": "observe"
+    }
+   ],
+   "walk": [
+    "An engineer makes a change in the development area, which uses masked or sampled data.",
+    "The change is committed to Git, through the platform's [[git-integration|Git integration]] or directly, and reviewed as a pull request.",
+    "The [[deployment-pipeline|deployment pipeline]], in a CI tool such as GitHub Actions or GitLab CI or in the platform's own deployment feature, promotes the reviewed version to test.",
+    "In test, the change runs against full-volume data and the main reports are checked. If that data is real, test needs the same access limits, masking and deletion rules as production. Otherwise use a full-size copy with personal fields removed (13.5).",
+    "The data lead approves, and the pipeline deploys the same version to production.",
+    "The team watches the first production run through monitoring and alerts."
+   ],
+   "edge_cases": [
+    "What if production needs an urgent fix? It still goes through the pipeline, with a fast review.",
+    "What if test data isn't realistic? Use a recent masked copy, refreshed on a schedule.",
+    "What if a deployment breaks production? Redeploy the previous version from Git, then repair the data: restore the affected tables to their last good version, or rebuild them from raw. Old code alone does not fix rows already changed."
+   ]
+  },
+  "when": {
+   "answer": "Use separate environments once any team relies on a production report or dataset.",
+   "fit": [
+    "Datasets and reports other teams use daily",
+    "More than one person changing the platform",
+    "Changes to definitions or table structure",
+    "Data that feeds invoices or customer-facing numbers"
+   ],
+   "nofit": [
+    "A personal sandbox for exploration",
+    "A pilot nobody depends on yet"
+   ],
+   "alternative": "For a pilot, one environment is fine until the first team depends on it; then split."
+  },
+  "example": {
+   "answer": "Separate environments caught a change that would have broken the monthly business invoice report.",
+   "story": [
+    "A Larkway data engineer restructured the trips table to split scheduled rides from on-demand rides, so the business team could report on the new product. In the old single environment, this would have gone live at once.",
+    "He made the change in development and opened a pull request. CI passed, and the deployment pipeline promoted it to test.",
+    "In test, the report finance uses to build business customers' monthly invoices failed: it expected the old column name. The engineer updated the report's [[semantic-model|semantic model]] in the same change.",
+    "The data lead approved the combined change on Thursday, and it went to production that evening. Friday's invoice run worked first time.",
+    "Without separate environments, finance would have opened a broken report on the morning invoices were due, and business customers would have waited."
+   ],
+   "timeline": [
+    {
+     "when": "Monday",
+     "what": "Table change made in development"
+    },
+    {
+     "when": "Tuesday",
+     "what": "Pull request passes CI"
+    },
+    {
+     "when": "Wednesday",
+     "what": "Test shows invoice report would break"
+    },
+    {
+     "when": "Thursday",
+     "what": "Fixed and approved for production"
+    },
+    {
+     "when": "Friday",
+     "what": "Invoice run works"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "git-integration",
+    "term": "Git integration",
+    "def": "Connecting a data platform's workspace or project to a Git repository so every item's definition is versioned and changes can be reviewed."
+   },
+   {
+    "slug": "deployment-pipeline",
+    "term": "Deployment pipeline",
+    "def": "An automated process that promotes reviewed changes from development to test to production.",
+    "example": "a GitHub Actions workflow, or a platform feature such as Fabric deployment pipelines or Databricks' Declarative Automation Bundles"
+   },
+   {
+    "slug": "semantic-model",
+    "term": "Semantic model",
+    "def": "A shared model in a BI tool that defines tables, relationships and measures so reports reuse the same calculations."
+   }
+  ],
+  "sources": [
+   {
+    "title": "About environments (dbt Developer Hub)",
+    "url": "https://docs.getdbt.com/docs/environments-in-dbt"
+   },
+   {
+    "title": "Fabric CI/CD concepts and best practices (Microsoft Learn)",
+    "url": "https://learn.microsoft.com/fabric/fundamentals/understand-best-practices-fabric-cicd"
+   }
+  ],
+  "source_note": "Drawn from the dbt docs on environments and one platform vendor's CI/CD guidance, read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-22",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Platform and operations lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "plat",
+  "works_with": [
+   "de",
+   "dl"
+  ]
+ },
+ "fit": {
+  "applies_if": {
+   "any": [
+    "own_data_platform"
+   ]
+  },
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Changing production data pipelines directly",
+   "No development copy of the data",
+   "Releases with no rollback"
+  ],
+  "key_questions": [
+   "Where do we test a data change before production?",
+   "Can we roll it back?"
+  ],
+  "signs": [
+   "Data changes go through development and test before production",
+   "Releases can be rolled back"
+  ],
+  "measure": "Data incidents caused by untested changes",
+  "depends_on": [
+   "C193"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Setting",
+    "text": "At least two separate areas, development and production. Where there is a test area, changes run there on full-size data first."
+   },
+   {
+    "kind": "Setting",
+    "text": "Only the deployment pipeline can write to production. Urgent fixes use it too, with a fast review."
+   },
+   {
+    "kind": "Setting",
+    "text": "Development holds masked or sampled data. If test holds real data, it has the same access limits, masking and deletion rules as production."
+   },
+   {
+    "kind": "People",
+    "text": "A person, usually the data lead, who approves each move to production."
+   },
+   {
+    "kind": "Written rule",
+    "text": "How to undo a release: redeploy the previous version, then restore the affected tables or rebuild them from raw."
+   }
+  ],
+  "status": {
+   "have": "Development and production are separate, and only the pipeline writes to production, after approval. Personal data outside production is masked or equally protected, and there is a way to undo a release. A pilot nobody relies on can use one area.",
+   "partial": "There is a development area or a pipeline, but people can still change production by hand, moves need no approval, real personal data sits unprotected elsewhere, or there is no way to undo a release.",
+   "missing": "People rely on the reports, and changes are made straight in production with nowhere else to try them."
+  },
+  "proof": [
+   {
+    "look_at": "A refused edit",
+    "how": "With an engineer's everyday account, try to create an empty table in production. It is refused.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "An undone release",
+    "how": "In development or test, deploy a version that damages a made-up table. Go back to the previous version and repair the table. Write down how long it took.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "The last five releases",
+    "how": "Each one shows a review, an approval, and that the version released is the one that was reviewed.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "The direct edit was refused. Undoing the test release and repairing the table took 25 minutes. All five recent releases had a review and an approval, and matched the reviewed version."
+ },
+ "see_also": []
+}

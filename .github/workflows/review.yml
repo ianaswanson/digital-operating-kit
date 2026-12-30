@@ -1,0 +1,26 @@
+# First Monday of each quarter: open one issue listing every item due for review
+# (older than its review period, or carrying facts flagged to recheck). Nobody has to remember.
+name: Quarterly review
+on:
+  schedule:
+    - cron: "17 15 1-7 1,4,7,10 1"
+  workflow_dispatch:
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    permissions: {issues: write}
+    steps:
+      # Cron runs on days 1 to 7 AND on every Monday of those months, so stop unless it is the first Monday.
+      - id: day
+        run: |
+          if [ "${{ github.event_name }}" = workflow_dispatch ] || { [ "$(date +%u)" = 1 ] && [ "$(date +%-d)" -le 7 ]; }; then echo "go=yes" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@v4
+        if: steps.day.outputs.go == 'yes'
+      - uses: actions/setup-python@v5
+        if: steps.day.outputs.go == 'yes'
+        with: {python-version: "3.12"}
+      - run: python scripts/check_items.py --due --md > review.md || true
+        if: steps.day.outputs.go == 'yes'
+      - if: steps.day.outputs.go == 'yes'
+        run: gh label create review --force && gh issue create --title "Capability map review $(date +%B\ %Y)" --body-file review.md --label review
+        env: {GH_TOKEN: "${{ github.token }}"}

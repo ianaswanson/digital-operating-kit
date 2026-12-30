@@ -1,0 +1,478 @@
+{
+ "id": "C037",
+ "number": "3.3",
+ "previous_numbers": [],
+ "area": "Engineering",
+ "name": "AI coding tool rules",
+ "what": "Who may use AI coding tools, where they run, what they may touch, how their work is reviewed, and when they may reuse public code",
+ "needed_by": "Before first launch",
+ "owner_role": "Tech lead",
+ "notes": "",
+ "risk": {
+  "level": "High",
+  "text": "AI tools touch production data or secrets without limits, and unreviewed agent code, some of it copied from someone else, ships to the public."
+ },
+ "card": {
+  "story": "As a developer, I want clear rules for AI coding tools so that I know what they may touch, where they run and how their work gets reviewed.",
+  "description": "A written policy on who can use AI coding tools, which repos and data they may access, which settings are locked centrally, how changes are reviewed, and whether a tool may suggest code that matches public code.",
+  "common": [
+   "Settings an administrator controls in the coding tool, for example in Claude Code or GitHub Copilot",
+   "Permission rules and hooks that limit what the tool may run, for example in Claude Code or Grok Build (formerly Cursor)",
+   "Written team AI use policy",
+   "A filter or notice for suggestions that match public code, for example in GitHub Copilot"
+  ],
+  "open_source": [],
+  "decision": "Choose which rules for AI coding tools are locked centrally and which each project may set. The usual default is to lock the important ones: approved tools and account types, off-limits files and secrets, no direct pushes, the same review as human code, and a rule for code that matches public code. If a tool has no central settings, use a shared settings file in each repo. The tradeoff: tight limits lower the risk but slow experiments, so keep a sandbox with looser rules."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "3.3",
+  "name": "AI coding tool rules",
+  "what": {
+   "answer": "AI coding tool rules are the team's written policy on who may use tools such as [[claude-code|Claude Code]], Grok Build (formerly Cursor) or GitHub Copilot, what those tools may touch, how their work is reviewed, and when they may reuse public code.",
+   "category": "It is a policy backed by technical controls. The policy is a short document. The controls are each tool's central settings, such as [[claude-code|Claude Code]] [[managed-settings|managed settings]] or GitHub [[copilot-policies|Copilot policies]], plus the team's branch and review rules.",
+   "analogy": "It is like the rules for a new contractor on a job site: which rooms they can enter, which tools they may use, and who inspects their work.",
+   "analogy_breaks": "An [[ai-coding-agent|agent]] can change hundreds of files in minutes, so the limits must be enforced by settings, not just by trust."
+  },
+  "context": {
+   "center": "AI coding tool rules",
+   "boxes": [
+    {
+     "label": "Written AI use policy",
+     "relation": "sets the rules",
+     "side": "left"
+    },
+    {
+     "label": "Managed settings",
+     "relation": "lock them in",
+     "side": "left"
+    },
+    {
+     "label": "AI coding agent",
+     "relation": "works within them",
+     "side": "left"
+    },
+    {
+     "label": "Repositories",
+     "relation": "allowed scope",
+     "side": "right"
+    },
+    {
+     "label": "Secrets and data",
+     "relation": "kept out of reach",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without rules, AI tools can read secrets or production data, run commands nobody approved, and ship unreviewed code to the public.",
+   "paragraphs": [
+    "[[ai-coding-agent|AI coding agents]] read files, run commands and write code. That power is the risk. Asked to fix an export, one might read a [[env-file|.env file]] with database passwords, run a script on real rider data, or push a large change nobody has read.",
+    "Good rules say who may use the tool, where it runs, what it may touch and how its work is reviewed, then enforce that with settings a user cannot override.",
+    "They also cover copying. These tools learned from public code and sometimes produce code that matches it. That code may carry a [[code-license|license]] with conditions, such as crediting the author, and the team can ship it without knowing."
+   ],
+   "gains": [
+    "[[ai-coding-agent|Agents]] work freely inside safe limits",
+    "Secrets and rider data are much harder for an [[ai-coding-agent|agent]] to reach",
+    "Every [[ai-coding-agent|agent]] change is reviewed like any other",
+    "A clear answer when a customer asks how you use AI"
+   ],
+   "costs": [
+    "Locked settings sometimes block a legitimate task",
+    "Someone must maintain the settings and policy",
+    "Reviewing agent output takes time"
+   ],
+   "before": "An [[ai-coding-agent|agent]] reads a database password from a local file and includes it in a debug log.",
+   "after": "A [[deny-rule|deny rule]] stops the [[ai-coding-agent|agent]] from opening [[env-file|.env files]], and the only password on the machine is for a test database."
+  },
+  "who": {
+   "answer": "The tech lead writes the rules and deploys the settings, and everyone who uses the tools works within them.",
+   "personas": [
+    {
+     "role": "Tech lead",
+     "icon": "shield",
+     "interaction": "writes the policy and deploys [[managed-settings|managed settings]]",
+     "cares": "Real speed from [[ai-coding-agent|agents]] without new risks.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "uses [[claude-code|Claude Code]] or another approved agent within the rules",
+     "cares": "Rules that block danger but not normal work.",
+     "frequency": "Daily"
+    },
+    {
+     "role": "Data engineer",
+     "icon": "chart",
+     "interaction": "uses [[ai-coding-agent|agents]] on queries and pipelines",
+     "cares": "Knowing which data an agent may see.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "IT security",
+     "icon": "lock",
+     "interaction": "approves the policy and checks the settings",
+     "cares": "That secrets and customer data never leak.",
+     "frequency": "A few times a year"
+    },
+    {
+     "role": "Executive sponsor",
+     "icon": "flag",
+     "interaction": "approves the policy and who gets access",
+     "cares": "Clear accountability for AI use in the product.",
+     "frequency": "A few times a year"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The team writes a one-page policy, locks the important parts in each tool's settings, runs [[ai-coding-agent|agents]] only in approved places, and reviews every change they make.",
+   "zones": [
+    "Policy",
+    "Managed settings",
+    "Agent session",
+    "Source host"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Write the policy",
+     "detail": "Who, where, what, review"
+    },
+    {
+     "zone": 0,
+     "icon": "check",
+     "title": "Approve it",
+     "detail": "IT security signs off",
+     "arrow": "review",
+     "person": "Security approves"
+    },
+    {
+     "zone": 1,
+     "icon": "gear",
+     "title": "Deploy settings",
+     "detail": "Admin console or file on laptops",
+     "arrow": "encode"
+    },
+    {
+     "zone": 1,
+     "icon": "lock",
+     "title": "Deny risky reads",
+     "detail": "deny: Read(**/.env)",
+     "arrow": "lock"
+    },
+    {
+     "zone": 2,
+     "icon": "robot",
+     "title": "Agent works",
+     "detail": "Approved repos only",
+     "arrow": "session"
+    },
+    {
+     "zone": 2,
+     "icon": "alert",
+     "title": "Ask before acting",
+     "detail": "Prompt before any deploy",
+     "arrow": "risky step"
+    },
+    {
+     "zone": 3,
+     "icon": "eye",
+     "title": "Human review",
+     "detail": "Pull request, 1 approval",
+     "arrow": "push",
+     "person": "Teammate approves"
+    }
+   ],
+   "walk": [
+    "The tech lead writes a one-page policy: who may use [[ai-coding-agent|AI coding tools]], where, on which repositories and data, and how changes are reviewed. It also says to use business accounts. Their terms usually give the output to the company and bar training on its code (12.7). A personal account is a deal between the vendor and one person.",
+    "IT security and the CTO approve it.",
+    "The parts that must not be overridden are deployed centrally. In [[claude-code|Claude Code]] that means [[managed-settings|managed settings]], which take precedence over anything a user sets. Other tools have their own admin policies. A rule on public code goes here too: GitHub Copilot, for example, can block suggestions that match public code on GitHub, or show the match and its [[code-license|license]].",
+    "[[permission-rules|Permission rules]] list what the [[ai-coding-agent|agent]] may do without asking, what it must ask about, and what it may not do, such as opening [[env-file|.env files]]. Lock the setting that lets users turn these prompts off. A [[deny-rule|deny rule]] covers the [[ai-coding-agent|agent]]'s own file tools and common commands, but a script it runs can still read the file. So teams also turn on the tool's sandbox and keep real secrets out of the folder.",
+    "[[ai-coding-agent|Agents]] run only in approved places, such as [[container|managed containers]], against approved repositories, and never with [[production-credentials|production credentials]].",
+    "Risky actions, such as deploying, wait for a person to decide.",
+    "Every change an [[ai-coding-agent|agent]] makes goes through a [[pull-request|pull request]] that a person approves. If code came from a public source, the pull request links to it and its [[code-license|license]] is checked against the team's list (3.13)."
+   ],
+   "edge_cases": [
+    "What if the tool has no check for public code? Even in Copilot, some features cannot block a match. Tell agents not to copy from outside projects, and have reviewers ask where long blocks came from.",
+    "Who owns code an agent wrote? The vendor's terms usually give you whatever rights the vendor has, but copyright law may not protect code that no person shaped. So you may use it, but may not be able to stop others from using it. Ask legal counsel if the code is what you sell (12.7).",
+    "What if someone wants an unapproved tool? It needs a security review first, including where it sends code and data.",
+    "What if a page the [[ai-coding-agent|agent]] reads contains hidden instructions? It may follow them, so limit what it can reach (11.5)."
+   ]
+  },
+  "when": {
+   "answer": "Write it before anyone uses an AI coding tool on the company's code, and revisit it when a new tool arrives.",
+   "fit": [
+    "Any team using [[claude-code|Claude Code]], Copilot, Grok Build (formerly Cursor) or similar [[ai-coding-agent|agents]]",
+    "Repositories near customer data or payment systems",
+    "Teams where only some people have [[ai-coding-agent|agent]] access",
+    "Companies whose customers ask how they use AI"
+   ],
+   "nofit": [
+    "Chat assistants used only for writing emails",
+    "Throwaway code with no company data, on a personal machine",
+    "Vendor products whose AI features the team cannot change"
+   ],
+   "alternative": "Where no central settings can be deployed, teams commit a shared settings file in each repository, such as .claude/settings.json. It is weaker, because users can edit the file."
+  },
+  "example": {
+   "answer": "A [[deny-rule|deny rule]] and a required review stopped an [[ai-coding-agent|agent]] from reading a stray password and from breaking the monthly invoice export.",
+   "story": [
+    "The export that builds business customers' monthly invoices has broken. A developer asks [[claude-code|Claude Code]] to fix it. The folder also holds a [[env-file|.env file]] with a test database password, left there by mistake.",
+    "Partway through, the [[ai-coding-agent|agent]] tries to read the [[env-file|.env file]] to find connection details. The managed [[deny-rule|deny rule]] blocks it. The [[ai-coding-agent|agent]] reports the block, and the developer points it to the documented test settings.",
+    "The [[ai-coding-agent|agent]] finishes the fix and opens a [[pull-request|pull request]]. A teammate spots that it also changed the export's date format, which customers' finance systems import, and asks for that part to be reverted.",
+    "The corrected change merges the next morning, and the developer removes the stray [[env-file|.env file]].",
+    "Without the rules, the date format change could have broken invoice imports at every business customer."
+   ],
+   "timeline": [
+    {
+     "when": "2pm",
+     "what": "Agent starts on the export fix"
+    },
+    {
+     "when": "2:10pm",
+     "what": "Deny rule blocks reading .env"
+    },
+    {
+     "when": "3pm",
+     "what": "Pull request opened"
+    },
+    {
+     "when": "4pm",
+     "what": "Reviewer flags date format change"
+    },
+    {
+     "when": "Next day",
+     "what": "Corrected change merged"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "ai-coding-agent",
+    "term": "AI coding agent",
+    "def": "An AI tool, such as Claude Code, Grok Build (formerly Cursor) or GitHub Copilot, that can read a project, run commands and write or change code on a person's request."
+   },
+   {
+    "slug": "claude-code",
+    "term": "Claude Code",
+    "def": "Anthropic's AI coding agent, which works in a terminal, editor or desktop app and acts on a project's files."
+   },
+   {
+    "slug": "managed-settings",
+    "term": "Managed settings",
+    "def": "Claude Code settings an organization deploys centrally. They take precedence over user and project settings, so users cannot override them."
+   },
+   {
+    "slug": "permission-rules",
+    "term": "Permission rules",
+    "def": "Claude Code rules that list which actions the agent may take without asking (allow), must ask about (ask), or may never take (deny)."
+   },
+   {
+    "slug": "deny-rule",
+    "term": "Deny rule",
+    "def": "A permission rule that stops the tool from taking an action, such as opening a file that holds secrets. It does not close every other route to that file."
+   },
+   {
+    "slug": "env-file",
+    "term": ".env file",
+    "def": "A local file that holds settings such as passwords and keys for a program. It should never be committed or read by tools that do not need it."
+   },
+   {
+    "slug": "code-license",
+    "term": "License",
+    "def": "The terms the author of published code sets for anyone who reuses it. Some ask only for credit. Others require you to publish your own code too."
+   },
+   {
+    "slug": "copilot-policies",
+    "term": "Copilot policies",
+    "def": "Settings in GitHub that control which Copilot features and models an organization's members may use."
+   },
+   {
+    "slug": "pull-request",
+    "term": "Pull request",
+    "def": "A request on a source host such as GitHub or GitLab to merge a set of changes into the main version of the files, reviewed by teammates first."
+   },
+   {
+    "slug": "production-credentials",
+    "term": "Production credentials",
+    "def": "Passwords, keys or tokens that give access to live systems and real data."
+   },
+   {
+    "slug": "container",
+    "term": "Container",
+    "def": "A sealed, repeatable software environment that runs on a server, often used to keep a tool apart from the rest of a computer."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Settings files and precedence (Claude Code docs)",
+    "url": "https://code.claude.com/docs/en/settings"
+   },
+   {
+    "title": "Deploy managed settings (Claude Code docs)",
+    "url": "https://code.claude.com/docs/en/managed-settings"
+   },
+   {
+    "title": "Managing policies for Copilot in your organization (GitHub Docs)",
+    "url": "https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-organization/manage-policies"
+   },
+   {
+    "title": "Managing Copilot policies as an individual subscriber: suggestions matching public code (GitHub Docs)",
+    "url": "https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies"
+   },
+   {
+    "title": "References to matching public code (GitHub Docs)",
+    "url": "https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-in-ides"
+   },
+   {
+    "title": "Copyright Office Releases Part 2 of Artificial Intelligence Report (US Copyright Office)",
+    "url": "https://www.copyright.gov/newsnet/2025/1060.html"
+   }
+  ],
+  "source_note": "Drawn from the Claude Code settings documentation, GitHub Docs on Copilot policies and public code, and a US Copyright Office report notice, read 25 December 2026. Not legal advice."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Added whether tools may reuse public code and who owns the output"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Reviewed: independent review of this round's changes applied"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Tech lead",
+  "last_reviewed": "2026-12-25",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: reviewed text"
+ },
+ "roles": {
+  "does": "tl",
+  "works_with": [
+   "dev",
+   "sec",
+   "sp"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "No rules, so each person uses AI tools differently",
+   "Banning AI tools, so people use them in secret",
+   "Pasting secrets or personal data into AI tools",
+   "Code copied from a public project with no one checking its license"
+  ],
+  "key_questions": [
+   "Which AI coding tools may we use, and on what code?",
+   "What must never be pasted into them?",
+   "May our tools suggest code that matches public code, and who checks the license?"
+  ],
+  "signs": [
+   "Everyone knows the approved tools and limits",
+   "No secrets or personal data reach AI tools"
+  ],
+  "measure": "Share of AI coding tool users whose machines have the central settings",
+  "depends_on": [
+   "C100"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "A one-page policy, approved by security and a senior leader. It names the approved tools, who may use them, on which code and data, how work is reviewed, and what to do about code that matches public code."
+   },
+   {
+    "kind": "Setting",
+    "text": "The important limits are locked centrally: business accounts only, secrets and other off-limits files blocked, no direct pushes. Where a tool has no central settings, each repository holds a shared settings file."
+   },
+   {
+    "kind": "Setting",
+    "text": "Agents run in approved places with the tool's sandbox on, and never with production credentials."
+   },
+   {
+    "kind": "Routine",
+    "text": "A person approves every change an agent makes, and decides on risky steps such as deploying."
+   }
+  ],
+  "status": {
+   "have": "The policy is approved and its limits are set in every approved tool, on every machine that runs one. Agents cannot reach production credentials, and a person approves every change they make.",
+   "partial": "Some rules or limits exist, but the policy is incomplete or unapproved, some tools or machines lack the settings, agents can reach production credentials, or agent changes skip review.",
+   "missing": "There is no policy and no limits are set. Each person uses AI coding tools as they like."
+  },
+  "proof": [
+   {
+    "look_at": "A blocked read",
+    "how": "In a test repository, plant a secrets file with a made-up password. Ask each approved tool to open it. Keep the refusal.",
+    "when": "At setup, then every 3 months"
+   },
+   {
+    "look_at": "Machines with the settings",
+    "how": "Count the people who use AI coding tools and the machines that have the central or shared settings. Follow up on any gap.",
+    "when": "Monthly"
+   },
+   {
+    "look_at": "Ten agent changes",
+    "how": "Pick ten merged changes an agent worked on. Each has an approval from a person, and any code from a public source has a link and a license check.",
+    "when": "Every 3 months"
+   }
+  ],
+  "proof_example": "Both approved tools refused to open the planted file. Nine of nine machines have the settings. Ten of ten agent changes had a person's approval, and one linked its public source.",
+  "small_team": "A lone developer keeps the one-page policy and the locked limits, and reads every agent change before merging it. Someone outside the team reviews the riskiest changes."
+ },
+ "see_also": [
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "Code Generation",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "covered"
+  }
+ ]
+}

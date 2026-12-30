@@ -1,0 +1,485 @@
+{
+ "id": "C150",
+ "number": "11.3",
+ "previous_numbers": [],
+ "area": "AI-native building",
+ "name": "Review by risk for agent work",
+ "what": "Nobody merges an agent change they cannot explain; risky areas get a second reviewer; agents never merge their own work",
+ "needed_by": "Before first launch",
+ "owner_role": "Tech lead",
+ "notes": "Review is now the bottleneck, not writing code",
+ "risk": {
+  "level": "High",
+  "text": "Huge agent changes get rubber-stamped. Bugs and security holes reach production unseen, in code nobody understands well enough to fix quickly."
+ },
+ "card": {
+  "story": "As a developer, I want every agent change reviewed by someone who can explain it, with a second reviewer for risky areas, so that nothing merges unchecked.",
+  "description": "Agents write code faster than people can review it, so review becomes the bottleneck. The reviewer says in their own words what a change does and what could break. Branch rules add a second reviewer for risky areas and stop agents merging their own work.",
+  "common": [
+   "Branch rules on the code host, for example GitHub rulesets or GitLab protected branches",
+   "CODEOWNERS, a file that names who must review risky areas",
+   "A pull request template that reminds the reviewer to explain the change",
+   "Short walkthroughs of bigger changes",
+   "AI code review as a first pass only, for example GitHub Copilot or CodeRabbit"
+  ],
+  "open_source": [
+   "Danger JS (MIT), automated pull request rule checks"
+  ],
+  "decision": "Choose how much human review each kind of change gets, and how a reviewer shows they understood it. The usual default is one human approval on every pull request, from someone other than the person who asked the agent, and two on risky areas such as sign-in, data, infrastructure and payments, one of them from that area's owners. Each reviewer says in their own words what changed, why, and what could break. Agents never approve, and never merge their own work. AI review never counts as the human approval. The tradeoff: every review takes a few minutes longer and risky changes wait for a specialist, so changes are kept small. A team too small for two reviewers uses an outside one for risky areas."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "11.3",
+  "name": "Review by risk for agent work",
+  "what": {
+   "answer": "Every change an AI agent writes is reviewed by a person who can explain it. Risky areas get a second reviewer who knows them, and no agent can merge its own work.",
+   "category": "It is a review policy, enforced partly by the code host's branch rules, such as GitHub [[ruleset|rulesets]] or GitLab approval rules, and partly by habit. It sits at the [[pull-request|pull request]], between the agent that writes the code and the pipeline that ships it.",
+   "analogy": "It is like a hospital's medication checks: routine doses get one nurse's check, high-risk drugs need two people to sign, and each reads the order back in their own words.",
+   "analogy_breaks": "A hospital already has a list of high-risk drugs. A team has to map its own risky code and keep that map current."
+  },
+  "context": {
+   "center": "Review by risk",
+   "boxes": [
+    {
+     "label": "Coding agent",
+     "relation": "opens the change",
+     "side": "left"
+    },
+    {
+     "label": "Developer",
+     "relation": "reviews and explains",
+     "side": "left"
+    },
+    {
+     "label": "Area owner",
+     "relation": "checks risky changes",
+     "side": "left"
+    },
+    {
+     "label": "Branch rules",
+     "relation": "enforce approvals",
+     "side": "right"
+    },
+    {
+     "label": "Pipeline",
+     "relation": "ships after merge",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, approvals become a rubber stamp, and the team ends up running code that nobody read closely or understands.",
+   "paragraphs": [
+    "Writing code is now fast and cheap. Reading it carefully is not. If dozens of agent [[pull-request|pull requests]] a day each get the same quick glance, review exists on paper only. The Thoughtworks Technology Radar, a regular published review of software practices, named this [[hitl-theater|human in the loop theater]] in November 2026 and rated it Caution. The same issue rated matching human oversight to risk as Trial, meaning worth trying. Its version lets agents merge low-risk changes once tests pass. Here that is a written exception, not the default (see 3.2).",
+    "The second danger is slower. Tests pass and the code looks clean, but nobody knows how it works, so the first serious bug takes days instead of minutes. This is called [[comprehension-debt|comprehension debt]]. Explaining a change in your own words is a small habit against it. If the reviewer cannot, the change is not ready, however green the tests are."
+   ],
+   "gains": [
+    "Attention goes to the changes that could do harm",
+    "At least one person understands every change that ships",
+    "Side effects are found by explaining, not by outages",
+    "Agents cannot approve or merge their own work"
+   ],
+   "costs": [
+    "Each review takes a few minutes longer",
+    "Mapping risky areas takes time and needs updating",
+    "Area owners can become a bottleneck",
+    "Large agent changes have to be split up"
+   ],
+   "before": "An agent's change to the payment code is approved in thirty seconds by someone who never opened the file.",
+   "after": "The payments owner has to approve it too, and sees that a security check is missing."
+  },
+  "who": {
+   "answer": "The tech lead sets the rules, developers review and explain every agent change, area owners review risky ones, and agents only propose.",
+   "personas": [
+    {
+     "role": "Tech lead",
+     "icon": "list",
+     "interaction": "maps risky areas and spot-checks explanations",
+     "cares": "That review effort matches real risk.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "reviews agent changes and explains them",
+     "cares": "Changes small enough to read properly.",
+     "frequency": "Daily"
+    },
+    {
+     "role": "IT security",
+     "icon": "shield",
+     "interaction": "gives the second review on sign-in and secrets",
+     "cares": "Being asked only where their judgment matters.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Platform and operations lead",
+     "icon": "robot",
+     "interaction": "sets up the agent accounts and branch rules",
+     "cares": "That no agent can merge its own work.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "On-call responder",
+     "icon": "alert",
+     "interaction": "reads the explanation when something breaks",
+     "cares": "Finding out quickly what the code was meant to do.",
+     "frequency": "During incidents"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The code host sees which files a change touches and asks for the right reviewers. Each one explains the change before approving, and the merge stays blocked until they have.",
+   "zones": [
+    "Agent",
+    "Pull request",
+    "Merge"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "robot",
+     "title": "Agent opens PR",
+     "detail": "With its own summary"
+    },
+    {
+     "zone": 1,
+     "icon": "search",
+     "title": "Risk is set",
+     "detail": "src/payments/** is high risk",
+     "arrow": "touches"
+    },
+    {
+     "zone": 1,
+     "icon": "pipeline",
+     "title": "Checks run",
+     "detail": "Tests and scans",
+     "arrow": "automatic"
+    },
+    {
+     "zone": 1,
+     "icon": "chat",
+     "title": "Explain it back",
+     "detail": "What, why, what could break",
+     "arrow": "passing",
+     "person": "Developer approves"
+    },
+    {
+     "zone": 1,
+     "icon": "shield",
+     "title": "Second review",
+     "detail": "CODEOWNERS: @payments-owners",
+     "arrow": "if high risk",
+     "person": "Owner approves"
+    },
+    {
+     "zone": 2,
+     "icon": "lock",
+     "title": "Rules hold merge",
+     "detail": "No agent merges its own work",
+     "arrow": "approvals"
+    },
+    {
+     "zone": 2,
+     "icon": "check",
+     "title": "Person merges",
+     "detail": "Explanations stay on the PR",
+     "arrow": "allowed"
+    }
+   ],
+   "walk": [
+    "An agent works on a branch and opens a [[pull-request|pull request]] with its own summary. The summary is useful, but it does not prove that a person understands the change.",
+    "The code host matches the changed files against the team's map of risky areas, written in a [[codeowners|CODEOWNERS]] file.",
+    "Automated tests and scans run first, so reviewers do not spend time on broken code.",
+    "A developer reads the code itself, not just the summary. This is not the person who asked the agent for it. GitHub enforces that for its own Copilot agent; for other agents, the team has to. In their approval comment they write two or three sentences in their own words: what it does, why this way, and one thing that could go wrong. If they cannot, they ask questions, ask for a smaller change, or reject it.",
+    "If the change touches a risky area, one of its owners must review and explain it too. On some code hosts one owner's approval can count as both, so the rule for risky files should itself ask for two. Test it.",
+    "The [[ruleset|branch rules]] block the merge until the approvals are in, because on some code hosts an account that can push a branch can also merge. No agent may bypass them. Turn on the setting that cancels approvals when new changes arrive, or an agent could add code after the review.",
+    "A person merges. The explanations stay with the change, for whoever has to fix it later."
+   ],
+   "edge_cases": [
+    "What if the reviewer pastes the agent's summary, or asks an AI to write one? The rules can require an approval, not understanding. So the tech lead spot-checks by asking one question aloud, such as what happens if this input is empty.",
+    "What about a typo fix? One reader and a one-line explanation are enough.",
+    "Can an AI review tool approve? Some can. GitHub added this for Copilot as a preview in September 2026, off by default. Keep it off, or make sure a person's approval is still required.",
+    "What if the area owner is away? The rules name a backup group, never an exception.",
+    "What if the team is one or two people? The one who did not ask reviews, and risky areas get an outside reviewer. Someone alone keeps the checks, explains the change in writing, and does the same for risky areas (3.2)."
+   ]
+  },
+  "when": {
+   "answer": "It is needed before the first agent change reaches production, and matters more as agents write more.",
+   "fit": [
+    "Teams using coding or background agents",
+    "Code for sign-in, payments, personal data or deletion",
+    "Queries that feed reports, invoices or models",
+    "Infrastructure and pipeline files, the owners file and agent instructions, which can change every later check"
+   ],
+   "nofit": [
+    "Throwaway prototypes that will be rebuilt",
+    "Generated files such as lock files: tools check them, and people review the change that produced them"
+   ],
+   "alternative": "For prototypes, teams keep agent work on throwaway branches and rebuild it through normal review if it becomes real."
+  },
+  "example": {
+   "answer": "At Larkway, a second reviewer caught an agent change that would have accepted forged payment confirmations.",
+   "story": [
+    "Wen, the data lead, asked an agent to fix a bug: some business customers' monthly invoices showed as unpaid after they had paid. It found the code that handles the payment provider's confirmation message, and simplified it.",
+    "Jess, a developer, reviewed it. She read the change and wrote that it matched payments to invoices by invoice number, and that a mistyped number could go unmatched. That was true, and the tests passed, so she approved it. But the file is on the payments list, so the [[ruleset|branch rules]] also required Omar, who owns that area.",
+    "Omar started his own explanation: \"This marks an invoice paid when the provider tells us so.\" Then he looked for the line that proves the message came from the provider. The agent had removed it. Anyone could have marked an invoice paid by sending a fake message.",
+    "He asked the agent to restore the check and fix the bug another way. Both of them reviewed the new version, and it merged that afternoon.",
+    "With one quick review, it would have shipped, and nobody would have noticed until finance found invoices marked paid with no money behind them."
+   ],
+   "timeline": [
+    {
+     "when": "9:15",
+     "what": "Agent opens the change"
+    },
+    {
+     "when": "9:40",
+     "what": "Jess explains and approves"
+    },
+    {
+     "when": "9:41",
+     "what": "Merge still blocked: needs an owner"
+    },
+    {
+     "when": "10:30",
+     "what": "Omar finds the missing check"
+    },
+    {
+     "when": "14:00",
+     "what": "Corrected version merged"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "pull-request",
+    "term": "Pull request",
+    "def": "A request on a code host such as GitHub, GitLab or Bitbucket to merge a set of changes, often shortened to PR. Reviewers read it and approve before it is merged."
+   },
+   {
+    "slug": "ruleset",
+    "term": "Ruleset",
+    "def": "A set of rules on a code host for branches, such as how many approvals are needed and who may merge. GitHub calls these rulesets; GitLab and Bitbucket have similar approval rules."
+   },
+   {
+    "slug": "codeowners",
+    "term": "CODEOWNERS",
+    "def": "A file in a repository that names who owns which files. The code host asks those owners to review, and a branch rule can require their approval."
+   },
+   {
+    "slug": "hitl-theater",
+    "term": "Human in the loop theater",
+    "def": "A Thoughtworks term for keeping a person in an AI workflow as an empty approval step, approving work they cannot realistically judge."
+   },
+   {
+    "slug": "comprehension-debt",
+    "term": "Comprehension debt",
+    "def": "The gap between how much code a system has and how much of it any person on the team truly understands. The engineer Addy Osmani wrote about it in March 2026."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Human in the loop theater (Thoughtworks Technology Radar)",
+    "url": "https://www.thoughtworks.com/radar/techniques/human-in-the-loop-theater"
+   },
+   {
+    "title": "Review output from Copilot (GitHub Docs)",
+    "url": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/review-copilot-output"
+   },
+   {
+    "title": "Copilot code review can now approve pull requests (GitHub changelog, 1 September 2026)",
+    "url": "https://blog.github.com/changelog/2026-09-01-copilot-code-review-can-now-approve-pull-requests/"
+   },
+   {
+    "title": "Comprehension debt (Addy Osmani, March 2026)",
+    "url": "https://addyosmani.com/blog/comprehension-debt/"
+   },
+   {
+    "title": "Risk-tiered human oversight (Thoughtworks Technology Radar)",
+    "url": "https://www.thoughtworks.com/radar/techniques/risk-tiered-human-oversight"
+   },
+   {
+    "title": "About code owners (GitHub Docs)",
+    "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners"
+   }
+  ],
+  "source_note": "Drawn from the Thoughtworks Technology Radar of November 2026, GitHub Docs, the GitHub changelog and Addy Osmani's essay on comprehension debt, read 23 and 24 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Absorbed C151 (11.4 Comprehension check)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Rewritten to cover both items; explaining the change in your own words is now a named step"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: independent review of the merged page, ten findings applied"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Tech lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "tl",
+  "works_with": [
+   "dev",
+   "sec",
+   "plat"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Approving agent code the reviewer cannot explain",
+   "Every agent change reviewed the same way, so risky ones get too little",
+   "Skipping review for \"small\" agent changes to sensitive code",
+   "Copying the agent's summary, or asking an AI for the explanation",
+   "Trusting tests the agent also wrote"
+  ],
+  "key_questions": [
+   "Which agent changes need a second reviewer, and who decides?",
+   "Could the reviewer explain this change in their own words?",
+   "What would break if this were wrong?"
+  ],
+  "signs": [
+   "Review depth follows written risk levels",
+   "Risky areas always get two reviewers",
+   "Spot checks find that reviewers can explain what they approved",
+   "Changes that are hard to explain are split or rewritten"
+  ],
+  "measure": "Agent changes merged without the review their risk level requires",
+  "depends_on": [
+   "C036"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Record",
+    "text": "A map of the risky areas, such as sign-in, data, infrastructure and payments, with an owner group and a backup for each."
+   },
+   {
+    "kind": "Setting",
+    "text": "Branch rules require one human approval on every change and two on risky areas, one of them from that area's owners. New changes cancel earlier approvals."
+   },
+   {
+    "kind": "Setting",
+    "text": "Agents cannot approve, merge their own work or bypass the rules. An AI review never counts as the human approval."
+   },
+   {
+    "kind": "Written rule",
+    "text": "The reviewer is not the person who asked the agent. They write in their own words what changed, why, and what could break."
+   },
+   {
+    "kind": "Routine",
+    "text": "The tech lead spot-checks by asking a reviewer one question aloud about a change they approved."
+   }
+  ],
+  "status": {
+   "have": "Each agent change is approved by a person who did not ask for it and who explains it. Risky areas need two people, one an owner. Agents cannot approve, or merge their own work.",
+   "partial": "People review agent changes, but some approve without explaining, risky areas get only one reviewer, the person who asked can approve, or an agent can still approve or merge its own work.",
+   "missing": "No review rule covers agent changes, and they can be merged without a person reading them."
+  },
+  "proof": [
+   {
+    "look_at": "Ten merged changes",
+    "how": "Pick ten agent changes, some in risky areas. Each has the approvals its risk needs, none from the person who asked, and an explanation that is not the agent's summary.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "A refused merge",
+    "how": "In a test repository with the same rules, an agent account tries to merge its own harmless change to a risky file, first with no approval, then with only one owner's. Both are refused.",
+    "when": "At setup, then every 3 months"
+   },
+   {
+    "look_at": "Spot-check answers",
+    "how": "Count how many spot-checked reviewers could say what the change does and what could break. Share the count, never the names.",
+    "when": "Every 3 months"
+   }
+  ],
+  "proof_example": "Nine of ten changes had the right approvals and an explanation, and the tenth was reviewed again. Both test merges were refused. Five of five spot-checked reviewers could explain the change.",
+  "small_team": "With two people, the one who did not ask reviews, and an outside reviewer covers risky areas. Someone working alone keeps the automated checks, explains every change in writing and finds an outside reviewer for risky ones (3.2)."
+ },
+ "see_also": [
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "Rule: approval gate after each stage",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "covered"
+  },
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "Rule: reviewer agents check documents and design",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "partial"
+  },
+  {
+   "framework": "AWS Well-Architected DevOps Guidance",
+   "item": "Code review",
+   "url": "https://docs.aws.amazon.com/wellarchitected/latest/devops-guidance/the-devops-sagas.html",
+   "match": "covered"
+  },
+  {
+   "framework": "DORA capability catalog",
+   "item": "Streamlining change approval",
+   "url": "https://dora.dev/capabilities",
+   "match": "covered"
+  },
+  {
+   "framework": "Microsoft Engineering Fundamentals Checklist",
+   "item": "Code reviews",
+   "url": "https://microsoft.github.io/code-with-engineering-playbook/engineering-fundamentals-checklist/",
+   "match": "covered"
+  }
+ ]
+}

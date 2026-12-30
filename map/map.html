@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Digital Operating Kit</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>/*%CSS%*/</style></head><body>
+<header class="intro"><h1>What a digital team has to decide</h1>
+<p>A planning guide for teams that build or run digital products. It lists what a team needs in place, and the decision to make about each one.</p></header>
+<div class="tools" role="search"><div class="in">
+<label class="find"><span class="sr">Search capabilities</span><input id="q" type="search" placeholder="Search" autocomplete="off"></label>
+<button type="button" class="tb" id="bgroup" aria-haspopup="dialog"><span class="k">Team type:</span> <span id="gname">Any</span></button>
+<button type="button" class="tb" id="bfilter" aria-haspopup="dialog">Filters<span id="fn" hidden></span></button>
+</div></div>
+<main>
+<p class="key only-print">%N% capabilities in %A% areas. <span class="hr"></span> High risk if missing. Mark each box: &#10003; have it, &#189; partial, &#10007; missing, ? not sure, ask the owner.</p>
+<div class="state"><p id="count" role="status"></p><p class="dot no-print"><span class="hr"></span> High risk if missing</p><div id="chips"></div></div>
+<div class="grid" id="grid">%AREAS%</div>
+<div class="none" id="none" hidden><h2>Nothing matches</h2><p>Try a different word, or clear what is switched on.</p><button type="button" class="pri" id="clear2">Clear everything</button></div>
+</main>
+<dialog id="dgroup" class="sheet" aria-labelledby="hg"><form method="dialog"><div class="sh"><h2 id="hg">What type of team is it?</h2><button class="x" aria-label="Close">&#215;</button></div>
+<div class="sb"><p>Hides what that team does not need and marks what matters more.</p>
+<fieldset><legend>Pick the closest type</legend><label class="opt"><input type="radio" name="preset" value="" checked><span><b>Any team</b><small>Show all %N%.</small></span></label>%PRESETS%</fieldset>
+<details id="traits"><summary>Or answer 12 questions</summary><fieldset><legend>Tick what is true</legend>%TRAITS%</fieldset></details></div>
+<div class="sf"><button type="button" class="txt" id="gclear">Clear</button><button class="pri" data-show></button></div></form></dialog>
+<dialog id="dfilter" class="sheet" aria-labelledby="hf"><form method="dialog"><div class="sh"><h2 id="hf">Filters</h2><button class="x" aria-label="Close">&#215;</button></div>
+<div class="sb"><fieldset><legend>Risk</legend><label class="opt"><input type="checkbox" id="frisk"><span><b>High risk if missing</b><small>The ones that hurt most when nobody has decided.</small></span></label></fieldset>
+<fieldset><legend>Role</legend><select id="frole" aria-label="Role"><option value="">Any role</option>%ROLES%</select>
+<label class="opt"><input type="checkbox" id="fhelp"><span>Include work this role only helps with</span></label></fieldset>
+<details id="lens"><summary>Use beyond software</summary><p class="hint">First-draft labels, for teams borrowing these practices for other work.</p>%LENS%</details></div>
+<div class="sf"><button type="button" class="txt" id="fclear">Clear</button><button class="pri" data-show></button></div></form></dialog>
+<aside id="panel" aria-labelledby="pt" hidden><div class="sh"><p id="pa"></p><button type="button" class="step" id="prev" aria-label="Previous capability">&#8593;</button><button type="button" class="step" id="next" aria-label="Next capability">&#8595;</button><button type="button" class="x" id="pclose" aria-label="Close">&#215;</button></div>
+<div class="sb" id="pb"></div><div class="sf"><a class="pri" id="pmore">Read the full page</a></div></aside>
+<script>const K=%DATA%;
+/*%JS%*/</script></body></html>

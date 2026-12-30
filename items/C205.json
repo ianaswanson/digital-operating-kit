@@ -1,0 +1,384 @@
+{
+ "id": "C205",
+ "number": "14.16",
+ "previous_numbers": [],
+ "area": "Data engineering and platform",
+ "name": "Certified datasets and report governance",
+ "what": "Marking which datasets and reports are trusted, plus rules that keep report copies from sprawling",
+ "needed_by": "First year",
+ "owner_role": "Data lead",
+ "notes": "Added 22 Dec 2026. Applies when the team runs its own data platform or lake.",
+ "risk": {
+  "level": "Medium",
+  "text": "Dozens of near-duplicate reports appear, and people cannot tell the official number from an experiment."
+ },
+ "card": {
+  "story": "As someone who uses reports, I want to see which datasets and reports are official so that I don't build on an experiment.",
+  "description": "Endorsing trusted datasets and reports, marking others as in progress, and rules for workspaces so copies don't multiply. Unused reports are archived.",
+  "common": [
+   "Workspace naming and ownership rules",
+   "Usage metrics to retire unused reports"
+  ],
+  "open_source": [
+   "Apache Superset (Apache 2.0): certified datasets in an open-source BI tool"
+  ],
+  "decision": "Choose which datasets and reports earn an official mark, and who can grant it. The usual default is a few named reviewers who certify only curated items with an owner, a definition and monitoring, plus a quarterly usage review that archives what nobody opens. With only a handful of reports, clear names and one owner list may be enough. The tradeoff: certification takes the team's time, but without it the official number is lost among copies."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "14.16",
+  "name": "Certified datasets and report governance",
+  "what": {
+   "answer": "Certification marks which datasets and reports are official and trusted, while report governance keeps copies and experiments from crowding them out.",
+   "category": "It is a governance practice using BI and catalog features such as Tableau's certified data sources or Power BI's [[endorsement|endorsement]] badges, plus rules on where reports live and a periodic clean-up.",
+   "analogy": "It is like an official seal on a form: anyone can make a lookalike, but the seal tells you which one counts.",
+   "analogy_breaks": "A seal is hard to fake, but certification badges only mean something if the team certifies carefully and few people can grant them."
+  },
+  "context": {
+   "center": "Certification",
+   "boxes": [
+    {
+     "label": "Curated datasets",
+     "relation": "candidates",
+     "side": "left"
+    },
+    {
+     "label": "Certification checklist",
+     "relation": "must be met",
+     "side": "left"
+    },
+    {
+     "label": "Certified badge",
+     "relation": "shown in catalog",
+     "side": "right"
+    },
+    {
+     "label": "Report users",
+     "relation": "pick certified first",
+     "side": "right"
+    },
+    {
+     "label": "Usage review",
+     "relation": "retires unused",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, dozens of near-duplicate reports appear, and people can't tell the official number from someone's experiment.",
+   "paragraphs": [
+    "Self-service tools make it easy to build a report, and copy one. Within a year a platform can have five 'business revenue' reports, three of them abandoned, with no sign of which is right.",
+    "Certification gives people a quick signal. A certified dataset has an owner, agreed definitions, quality checks and monitoring. [[promoted|Promoted]] items are good enough to share but not formally reviewed. Only a few named reviewers can certify. In Tableau, for example, certified sources rank higher in search and carry a green badge with the certifier's note. A quarterly look at usage retires reports nobody opens, so the trusted ones stay easy to find."
+   ],
+   "gains": [
+    "People find the official dataset fast",
+    "Self-service can grow without chaos",
+    "Certified items carry clear expectations",
+    "Unused reports don't pile up"
+   ],
+   "costs": [
+    "Reviewers' time to certify",
+    "Owners must maintain certified items",
+    "Retiring reports can annoy their creators"
+   ],
+   "before": "A search for 'revenue' returns eleven reports, four of them broken.",
+   "after": "One certified revenue dataset appears first, with its owner and definitions."
+  },
+  "who": {
+   "answer": "Named reviewers certify, dataset owners maintain certified items, and every report builder and reader sees the badges.",
+   "personas": [
+    {
+     "role": "Data lead",
+     "icon": "check",
+     "interaction": "reviews and certifies items",
+     "cares": "A clear checklist to apply.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "Data engineer",
+     "icon": "database",
+     "interaction": "keeps certified items to standard as their owner",
+     "cares": "Knowing what certification commits them to.",
+     "frequency": "Ongoing"
+    },
+    {
+     "role": "Product lead",
+     "icon": "chart",
+     "interaction": "builds reports on certified datasets",
+     "cares": "Finding the right source quickly.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "looks for the badge before trusting a number",
+     "cares": "Knowing which report is official.",
+     "frequency": "Weekly"
+    }
+   ]
+  },
+  "how": {
+   "answer": "An owner requests certification, a reviewer checks it against a short checklist, the badge is applied, and usage is reviewed quarterly to retire what isn't used.",
+   "zones": [
+    "Request",
+    "Review",
+    "Maintain"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "database",
+     "title": "Owner requests",
+     "detail": "Monthly revenue dataset"
+    },
+    {
+     "zone": 1,
+     "icon": "list",
+     "title": "Checklist",
+     "detail": "Owner, definitions, monitoring",
+     "arrow": "submit"
+    },
+    {
+     "zone": 1,
+     "icon": "check",
+     "title": "Certify",
+     "detail": "Certified badge applied",
+     "arrow": "approve",
+     "person": "Reviewer certifies"
+    },
+    {
+     "zone": 2,
+     "icon": "search",
+     "title": "Shown first",
+     "detail": "Catalog and data source list",
+     "arrow": "publish"
+    },
+    {
+     "zone": 2,
+     "icon": "chart",
+     "title": "Usage review",
+     "detail": "Quarterly, by views",
+     "arrow": "every quarter"
+    },
+    {
+     "zone": 2,
+     "icon": "flag",
+     "title": "Retire unused",
+     "detail": "Archive after notice",
+     "arrow": "clean up"
+    }
+   ],
+   "walk": [
+    "A dataset owner requests certification for a curated dataset or report.",
+    "A reviewer checks a short list: named owner, agreed definitions, quality checks, monitoring and documentation.",
+    "If it passes, an authorized reviewer applies the certified badge, often with a short note on intended use.",
+    "Certified items appear first in the catalog and when report builders pick a data source.",
+    "Each quarter the team reviews usage across the BI tool. It also rechecks certified items against the same short list, and removes the badge where the owner has left or the checks have lapsed.",
+    "Reports nobody has opened in months are archived after a notice to their owners."
+   ],
+   "edge_cases": [
+    "What if a certified dataset breaks? Treat it as an incident; repeated failures remove the badge.",
+    "What if a team wants its own version? It can be [[promoted|promoted]], not certified, and labeled clearly.",
+    "What if a report is used only once a year, such as for an audit? Let owners mark it as seasonal, and archive in a way that can be undone rather than deleting."
+   ]
+  },
+  "when": {
+   "answer": "Certify the few datasets and reports that many people rely on, once self-service starts to spread.",
+   "fit": [
+    "Datasets behind board, investor or customer reporting",
+    "Shared models many reports build on",
+    "Platforms with many self-service builders",
+    "Data used in pricing or budget decisions"
+   ],
+   "nofit": [
+    "Personal and exploratory reports",
+    "Small platforms with a handful of reports"
+   ],
+   "alternative": "With only a few reports, a clear naming convention and one owner list may be enough."
+  },
+  "example": {
+   "answer": "Certification cut the clutter when Larkway teams started building their own reports.",
+   "story": [
+    "A year after self-service started, Larkway's BI tool had over 120 reports for a company of about 40 people. Staff kept asking the data team which revenue or bookings report was right.",
+    "The data lead named three reviewers and published a five-point checklist. Owners of the main datasets requested certification; six datasets passed in the first month, including business bookings and monthly revenue.",
+    "Certified datasets now appear first when anyone builds a report. The quarterly usage review found 50 reports nobody had opened in six months; after notice, they were archived.",
+    "Questions to the data team about 'which report' dropped sharply the following quarter, and the Head of Larkway for Business now opens only reports with the badge before customer meetings.",
+    "Without certification, the official numbers would have been buried among copies, and people would keep picking the wrong one."
+   ],
+   "timeline": [
+    {
+     "when": "Year 1",
+     "what": "120 reports, no clear official ones"
+    },
+    {
+     "when": "Month 1",
+     "what": "Checklist and three reviewers"
+    },
+    {
+     "when": "Month 1",
+     "what": "Six core datasets certified"
+    },
+    {
+     "when": "Quarter",
+     "what": "50 unused reports archived"
+    },
+    {
+     "when": "Next quarter",
+     "what": "'Which report' questions drop"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "endorsement",
+    "term": "Endorsement",
+    "def": "Power BI and Fabric's name for trust badges on items: promoted, certified or master data."
+   },
+   {
+    "slug": "promoted",
+    "term": "Promoted",
+    "def": "A lighter badge an owner can apply to say an item is ready to share, without formal review."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Use Certification to Help Users Find Trusted Data (Tableau)",
+    "url": "https://help.tableau.com/current/server/en-us/datasource_certified.htm"
+   },
+   {
+    "title": "Endorsement overview (Microsoft Learn)",
+    "url": "https://learn.microsoft.com/fabric/governance/endorsement-overview"
+   }
+  ],
+  "source_note": "Drawn from Tableau's help on certified data sources and the Power BI and Fabric endorsement docs, read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-22",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Data lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 3: first year",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "dl",
+  "works_with": [
+   "dso",
+   "de"
+  ]
+ },
+ "fit": {
+  "applies_if": {
+   "any": [
+    "own_data_platform"
+   ]
+  },
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Reports built on personal copies of data",
+   "No way to tell trusted datasets from experiments",
+   "Certified datasets nobody maintains"
+  ],
+  "key_questions": [
+   "Which datasets can a report rely on?",
+   "Who keeps each one certified?"
+  ],
+  "signs": [
+   "Official reports use certified datasets",
+   "Certified datasets have owners and checks"
+  ],
+  "measure": "Official reports not built on certified data",
+  "depends_on": [
+   "C198",
+   "C204"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "People",
+    "text": "A few named reviewers. Nobody else can grant the official mark."
+   },
+   {
+    "kind": "Written rule",
+    "text": "A short checklist for the mark: a named owner, agreed definitions, quality checks, monitoring and documentation."
+   },
+   {
+    "kind": "Setting",
+    "text": "Certified items carry a visible mark and come first in the catalog and when someone picks a data source. A team's own version is labeled as not certified."
+   },
+   {
+    "kind": "Routine",
+    "text": "A review each quarter. It removes the mark where the owner has left or checks have lapsed, and archives reports nobody opens, after notice and in a way that can be undone."
+   }
+  ],
+  "status": {
+   "have": "Named reviewers certify curated datasets and reports against a checklist, and the mark is easy to see. A quarterly review removes lapsed marks and archives unused reports. With a handful of reports, clear names and one owner list are enough.",
+   "partial": "Some items are marked official or old reports are sometimes cleared, but anyone can grant the mark, there is no checklist, certified items have no owner or checks, or the quarterly review does not happen.",
+   "missing": "Nothing shows which datasets or reports are official, and copies are never cleared out."
+  },
+  "proof": [
+   {
+    "look_at": "Finding the official number",
+    "how": "Ask two people outside the data team to find the official figure for a common question. Both open the certified report, or the one on the owner list.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Five certified items",
+    "how": "Check each one against the checklist today: the owner is still here, and the quality checks and monitoring are running.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "Behind official reports",
+    "how": "List the datasets that each official report uses. Count the reports built on anything not certified.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "Both people found the certified revenue report. Four of five certified items still passed, and the fifth lost its mark until it has a new owner. One of nine official reports used an uncertified table.",
+  "small_team": "With a handful of reports, skip the mark. Give each report a clear name and keep one list that says who owns it."
+ },
+ "see_also": []
+}

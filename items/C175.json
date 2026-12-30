@@ -1,0 +1,413 @@
+{
+ "id": "C175",
+ "number": "12.11",
+ "previous_numbers": [],
+ "area": "AI in the product",
+ "name": "Cost per AI interaction",
+ "what": "What one AI answer or task costs, the most it may cost, and what happens when a service reaches its AI budget",
+ "needed_by": "First 90 days",
+ "owner_role": "Product lead",
+ "notes": "Running cost per service (1.13) counts everything a service costs. This one sets the limit for AI answers and applies only with AI in the product",
+ "risk": {
+  "level": "Medium",
+  "text": "A popular AI feature's costs grow unchecked and blow through the service budget mid-year."
+ },
+ "card": {
+  "story": "As a product lead, I want to know what one customer question costs with a budget per service so that AI features stay affordable as use grows.",
+  "description": "Cost per interaction divides model and hosting spend by the number of answers. Each service gets a budget and a rule for what happens at the limit, and changes that raise the cost are caught early.",
+  "common": [
+   "Token counts from an AI gateway, such as LiteLLM or Kong, or a tracing tool",
+   "Cloud cost reports split by service tag",
+   "FinOps Foundation unit economics practice"
+  ],
+  "open_source": [
+   "Langfuse (MIT core) token and cost tracking per AI call",
+   "LiteLLM (MIT core) gateway with spend limits per key, team and user"
+  ],
+  "decision": "Choose what one AI answer may cost, who watches it, and what happens at the limit. The usual default is to log tokens and model for each request, check the estimate against the real bill each month, and give each service a budget with alerts and a limit per user. The tradeoff: tighter limits and cheaper models protect the budget but can make answers worse, so track cost per good answer. The total goes into the service's running cost (1.13)."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "12.11",
+  "name": "Cost per AI interaction",
+  "what": {
+   "answer": "Cost per AI interaction is what one customer question or one AI task costs on average, counting model charges and the cloud services around them, tracked against a budget for that service, with a rule for what happens when the budget runs out.",
+   "category": "It is a [[unit-economics|unit economics]] measure from the [[finops|FinOps]] practice. It uses cloud cost data split by [[resource-tag|tags]], counts of tokens (the short pieces of words that AI models bill by) from an [[ai-gateway|AI gateway]] or tracing tool, and request counts from the app. The total is one line in the service's running cost (1.13), which counts everything else. Token budgets (11.11) cover the AI tools the team builds with.",
+   "analogy": "It is like a delivery company knowing its cost per parcel on each route, not just the total fuel bill: it shows which routes are getting more expensive to run and why.",
+   "analogy_breaks": "A van costs about the same whether it carries ten parcels or forty, but every AI question has its own charge, so a popular feature's cost grows almost one for one with use."
+  },
+  "context": {
+   "center": "Cost per interaction",
+   "boxes": [
+    {
+     "label": "Cloud cost tool",
+     "relation": "gives total spend",
+     "side": "left"
+    },
+    {
+     "label": "Resource tags",
+     "relation": "split it by service",
+     "side": "left"
+    },
+    {
+     "label": "AI gateway",
+     "relation": "counts tokens per app",
+     "side": "left"
+    },
+    {
+     "label": "App analytics",
+     "relation": "counts interactions",
+     "side": "right"
+    },
+    {
+     "label": "Product lead",
+     "relation": "owns the budget",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, a popular AI feature's costs grow unnoticed until they blow through the service's budget partway through the year.",
+   "paragraphs": [
+    "A total monthly AI bill hides the useful information. If the bill goes up, is that because more customers used the service, which may be good news, or because each question got more expensive, which is a design problem? Only the cost per interaction tells the two apart.",
+    "The number also makes changes visible: a longer prompt, a bigger model, or fetching more documents for each answer can each raise the cost of every question. The FinOps Foundation's advice for AI is to measure the use case, not the token, and to report costs as ranges, because AI costs vary from run to run. A per-service budget turns that number into a decision: is this feature still worth running at this price?"
+   ],
+   "gains": [
+    "Growth in use and growth in unit cost are told apart",
+    "A change that doubles the cost per question is caught early",
+    "Each service's AI spend can be planned for next year",
+    "Leaders can compare cost per question with the cost of a support chat with a person"
+   ],
+   "costs": [
+    "Every AI resource must be tagged consistently",
+    "Shared resources, such as one gateway, need a rule for splitting cost",
+    "Some costs, like staff time, are left out and must be noted"
+   ],
+   "before": "The booking assistant's monthly bill triples and nobody can say whether that is good or bad.",
+   "after": "The dashboard shows questions doubled and cost per question rose 50 percent after a prompt change, which is then fixed."
+  },
+  "who": {
+   "answer": "The product lead owns each service's budget, the platform lead sets up the data, developers check changes, and finance uses the numbers for planning.",
+   "personas": [
+    {
+     "role": "Product lead",
+     "icon": "money",
+     "interaction": "owns the per-service budget and target cost",
+     "cares": "That the feature stays affordable as use grows.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "Platform and operations lead",
+     "icon": "gear",
+     "interaction": "sets tags and token metrics",
+     "cares": "Clean data that splits costs correctly.",
+     "frequency": "Set up once, checked monthly"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "checks the cost effect of prompt and model changes",
+     "cares": "Seeing the cost of a change before it ships.",
+     "frequency": "Each AI change"
+    },
+    {
+     "role": "Finance and budget",
+     "icon": "chart",
+     "interaction": "plans the budget from the numbers",
+     "cares": "A defensible forecast for next year.",
+     "frequency": "Quarterly"
+    }
+   ]
+  },
+  "how": {
+   "answer": "AI resources are tagged by service, token use is recorded per app, the month's tagged cost is divided by the month's interactions, and the result is compared with the service's budget.",
+   "zones": [
+    "Cloud account",
+    "Data",
+    "Review"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "flag",
+     "title": "Tag resources",
+     "detail": "service=booking-assistant"
+    },
+    {
+     "zone": 0,
+     "icon": "server",
+     "title": "Count tokens",
+     "detail": "Gateway logs tokens per app",
+     "arrow": "per call"
+    },
+    {
+     "zone": 1,
+     "icon": "chart",
+     "title": "Count interactions",
+     "detail": "Questions answered this month",
+     "arrow": "from app"
+    },
+    {
+     "zone": 1,
+     "icon": "money",
+     "title": "Add up cost",
+     "detail": "Tagged cost incl. search, hosting",
+     "arrow": "monthly"
+    },
+    {
+     "zone": 1,
+     "icon": "list",
+     "title": "Divide",
+     "detail": "e.g. $1,800 / 60,000 = 3 cents",
+     "arrow": "compute"
+    },
+    {
+     "zone": 2,
+     "icon": "search",
+     "title": "Compare",
+     "detail": "Budget and last month's figure",
+     "arrow": "review",
+     "person": "Product lead"
+    },
+    {
+     "zone": 2,
+     "icon": "code",
+     "title": "Check new changes",
+     "detail": "Eval run reports cost per case",
+     "arrow": "before release"
+    }
+   ],
+   "walk": [
+    "Every cloud resource an AI service uses gets a [[resource-tag|tag]] naming the service, so the bill can be split by service.",
+    "The [[ai-gateway|AI gateway]], such as LiteLLM or a cloud API management service, records token counts per app or key. That splits shared model accounts, which tags cannot do.",
+    "The app counts its interactions: questions answered, bookings priced, or whatever unit fits the service.",
+    "Each month, the tagged cost is added up, including the search index and hosting around the model, not only the model charges.",
+    "Dividing gives the cost per interaction. In this made-up example, $1,800 for 60,000 questions is 3 cents each. One question can trigger several model calls, such as retries, tool steps and safety checks, and all of them count. The team also looks at the range, because some questions cost far more than others.",
+    "The product lead compares it with last month and with the service's budget. A rise in total cost with a flat unit cost just means more use.",
+    "Before release, eval runs report the cost per test case, so a change that makes each answer dearer is seen before it ships."
+   ],
+   "edge_cases": [
+    "What happens when the budget runs out? Decide before launch, not on the day. The service can warn someone, switch to a cheaper model, or pause the AI and use its fallback (12.4).",
+    "What if a cheaper answer is worse? Track cost per successful answer, not per answer, so quality cuts do not look like savings.",
+    "What if one person or a bot sends thousands of requests? Set a limit per user, a maximum answer length and a daily spending cap from launch day. An average would only show the damage at the end of the month."
+   ]
+  },
+  "when": {
+   "answer": "It matters for any AI feature with real traffic, and most for customer-facing features whose use can grow quickly.",
+   "fit": [
+    "Customer assistants and lookups",
+    "AI steps that run on every booking or order",
+    "Services with a fixed yearly budget",
+    "Comparing an AI service with a human support alternative"
+   ],
+   "nofit": [
+    "Prototypes with a handful of users",
+    "Developers' coding tools, which token budgets cover instead (11.11)"
+   ],
+   "alternative": "For coding tools, teams track spend per person per month and review it against delivery (11.17)."
+  },
+  "example": {
+   "answer": "At Larkway, tracking cost per question showed a prompt change had made each booking assistant answer 50 percent more expensive, and a fix brought it back down.",
+   "story": [
+    "In April, the business booking assistant's AI bill is three times March's. The CTO asks whether the budget will last the year.",
+    "The product lead's dashboard splits the rise. Questions doubled because two large business customers went live, which was expected. But cost per question rose from 3 cents to 4.5 cents.",
+    "The developer checks recent changes. In late March, the assistant was changed to fetch eight help documents per question instead of three, to improve answers on rare cases such as oversized luggage. That made every question larger.",
+    "The team changes it to fetch eight only when the first three do not contain the answer. Cost per question drops to 3.2 cents with the same eval scores. Finance updates the forecast, and the budget holds.",
+    "Without the unit cost, the April bill would have been put down to the new customers, and the hidden 50 percent rise would have run all summer."
+   ],
+   "timeline": [
+    {
+     "when": "Late March",
+     "what": "Fetch 8 documents instead of 3"
+    },
+    {
+     "when": "April",
+     "what": "Bill triples; unit cost up 50%"
+    },
+    {
+     "when": "Early May",
+     "what": "Fetch more only when needed"
+    },
+    {
+     "when": "End of May",
+     "what": "3.2 cents per question; budget holds"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "unit-economics",
+    "term": "Unit economics",
+    "def": "Looking at cost per unit of work, such as per question or per booking, instead of only at total spend."
+   },
+   {
+    "slug": "finops",
+    "term": "FinOps",
+    "def": "A practice, promoted by the FinOps Foundation, of making cloud spending visible to the teams who cause it so they can manage it alongside finance."
+   },
+   {
+    "slug": "resource-tag",
+    "term": "Resource tag",
+    "def": "A label, such as service=booking-assistant, attached to a cloud resource so its costs can be grouped and reported. AWS, Google Cloud and Azure all support them."
+   },
+   {
+    "slug": "ai-gateway",
+    "term": "AI gateway",
+    "def": "A service in front of AI models that applies rules to calls and records how many tokens each app, key or team uses. Examples include LiteLLM, Kong and cloud API management services."
+   }
+  ],
+  "sources": [
+   {
+    "title": "FinOps for AI overview (FinOps Foundation)",
+    "url": "https://www.finops.org/wg/finops-for-ai-overview/"
+   },
+   {
+    "title": "Spend tracking (LiteLLM docs)",
+    "url": "https://docs.litellm.ai/docs/proxy/cost_tracking"
+   }
+  ],
+  "source_note": "Drawn from FinOps Foundation guidance and LiteLLM's spend tracking documentation, read 25 December 2026. All dollar figures in the example are invented."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Meaning now covers the limit and what happens at it, with a clear line to 1.13"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Reviewed: independent review of this round's changes applied"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Product lead",
+  "last_reviewed": "2026-12-25",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "pl",
+  "works_with": [
+   "plat",
+   "fin",
+   "dev"
+  ]
+ },
+ "fit": {
+  "applies_if": {
+   "any": [
+    "ai_in_product"
+   ]
+  },
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Not knowing what each AI interaction costs",
+   "Costs rising with use and nobody noticing",
+   "Pricing that ignores AI cost"
+  ],
+  "key_questions": [
+   "What does each AI interaction cost us?",
+   "How does that change at ten times the users?",
+   "What happens when the budget runs out?"
+  ],
+  "signs": [
+   "Cost per interaction is tracked",
+   "It feeds pricing and capacity plans"
+  ],
+  "measure": "Cost per AI interaction",
+  "depends_on": [
+   "C013",
+   "C173"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "The most one answer may cost, a budget for each AI service, and what happens at the limit: warn someone, use a cheaper model, or pause the AI and use the fallback (12.4)."
+   },
+   {
+    "kind": "Setting",
+    "text": "Each request logs its tokens and model, and costs are tagged by service."
+   },
+   {
+    "kind": "Setting",
+    "text": "Budget alerts, a limit per user, a maximum answer length and a daily spending cap, on from launch day."
+   },
+   {
+    "kind": "Routine",
+    "text": "Each month, the product lead works out cost per good answer, search and hosting included. They compare it with last month, the budget and the real bill."
+   },
+   {
+    "kind": "Routine",
+    "text": "Test runs report the cost per case before a change ships. The total feeds running cost (1.13), pricing and capacity plans."
+   }
+  ],
+  "status": {
+   "have": "Each AI service tracks its cost per good answer and checks it monthly against the real bill. It has a highest acceptable cost, a budget with alerts, a limit per user and an agreed action at the limit.",
+   "partial": "The team sees total AI spending but not cost per answer, or tracks cost but never checks it against the bill, or has no budget, alerts, user limit or agreed action when the money runs out.",
+   "missing": "Nobody knows what an AI answer costs, and there is no budget, so the bill is the first sign of a problem."
+  },
+  "proof": [
+   {
+    "look_at": "Estimate against bill",
+    "how": "Compare last month's cost from the logs with the provider's bill. Explain any gap, and check that cost per good answer is within its limit.",
+    "when": "Monthly"
+   },
+   {
+    "look_at": "The limits",
+    "how": "On a test copy with very low limits, send requests until the user limit and then the budget are reached. The alert arrives and the agreed action happens.",
+    "when": "At setup, then every 6 months"
+   },
+   {
+    "look_at": "Ten times the users",
+    "how": "Multiply today's cost per answer by ten times the use. Compare it with the budget and the capacity plan.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "The March estimate was $1,760 against a bill of $1,800, and the gap was retried calls. On the test copy the user limit held, but the budget alert went to someone who had left, so it was changed."
+ },
+ "see_also": []
+}

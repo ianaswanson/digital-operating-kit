@@ -1,0 +1,470 @@
+{
+ "id": "C020",
+ "number": "2.6",
+ "previous_numbers": [],
+ "area": "Design and research",
+ "name": "Design system starting point",
+ "what": "Decide whether to build on the organization's brand, a public design system, or both",
+ "needed_by": "Before first launch",
+ "owner_role": "Designer and researcher",
+ "notes": "Review suggested combining into 2.8",
+ "risk": {
+  "level": "Low",
+  "text": "Designers and developers start in different directions, then redo screens once someone decides which foundation to use."
+ },
+ "card": {
+  "story": "As a designer, I want a decided design system starting point so that I stop debating foundations and start designing screens.",
+  "description": "An early choice between building on the organization's brand guidelines, a public design system such as Google's Material Design, IBM's Carbon or the US Web Design System, or a blend. The decision sets colors, type and components for every later project.",
+  "common": [
+   "Google's Material Design",
+   "IBM's Carbon",
+   "U.S. Web Design System (USWDS, public domain, not an OSI license)",
+   "GOV.UK Design System",
+   "The organization's own brand guidelines"
+  ],
+  "open_source": [
+   "Carbon by IBM (Apache 2.0) components and guidance",
+   "Material UI (MIT) React components based on Material Design",
+   "GOV.UK Frontend (MIT) form components for public services"
+  ],
+  "decision": "Decide early and record it as a decision record in the repo. The usual default for a public-facing team is a public design system with tested accessible components, such as Material Design, Carbon or the GOV.UK Design System, themed with the brand, rather than building from brand guidelines alone. Building your own fits only when you need a very custom look and can maintain it. The tradeoff: a public system brings tested components and patterns but looks generic unless themed carefully."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "2.6",
+  "name": "Design system starting point",
+  "what": {
+   "answer": "The [[design-system|design system]] starting point is the team's early, written choice of what its screens are built on: the organization's own [[brand-guidelines|brand guidelines]], a [[public-design-system|public design system]], or a blend of the two.",
+   "category": "It is a decision, made once and written down, not a tool. It comes before the [[design-system|design system]] itself (2.8) and before design tokens, shared [[component|components]] and the design library, which all depend on it. Tested ways to handle whole tasks, such as asking for an address, are a separate item (2.15).",
+   "analogy": "It is like choosing the building code and the kit of standard parts before an architect draws the first room.",
+   "analogy_breaks": "A building code is imposed from outside, while this choice is the team's own and can be revisited if research shows it was wrong."
+  },
+  "context": {
+   "center": "Starting point decision",
+   "boxes": [
+    {
+     "label": "Brand guidelines",
+     "relation": "supplies look and voice",
+     "side": "left"
+    },
+    {
+     "label": "Public design system",
+     "relation": "supplies tested parts",
+     "side": "left"
+    },
+    {
+     "label": "Communications team",
+     "relation": "guards the brand",
+     "side": "left"
+    },
+    {
+     "label": "Design system (2.8)",
+     "relation": "is built on it",
+     "side": "right"
+    },
+    {
+     "label": "Designers and developers",
+     "relation": "start from it",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, designers start from the [[brand-guidelines|brand book]] and developers start from a code library, and the team redoes screens once someone finally decides which foundation wins.",
+   "paragraphs": [
+    "A [[brand-guidelines|brand book]] and a [[design-system|design system]] answer different questions. The [[brand-guidelines|brand guidelines]] say which colors, logo and typefaces represent the organization. A [[public-design-system|public design system]] says how a date field, an error message or a navigation menu should look and behave, and it ships working code for each one. A new team needs both answers, and it needs to know which one wins when they disagree.",
+    "If nobody decides, each person fills the gap with their own habit. One designer draws custom buttons in the brand color, a developer pulls in a different [[component|component]] library, and an [[ai-coding-agent|AI coding agent]] invents a third style. The first launch then becomes an argument about foundations instead of a review of the service."
+   ],
+   "gains": [
+    "Designers and developers start from the same parts on day one",
+    "Accessible [[component|components]] come ready made instead of being built from scratch",
+    "The brand team knows exactly where the organization's identity will show up",
+    "Later choices, such as tokens and the design library, have something fixed to build on"
+   ],
+   "costs": [
+    "A week or two of comparison work before the first screen is designed",
+    "Some brand elements may not fit the chosen system without custom work",
+    "Accessible parts do not guarantee an accessible page, so each screen still needs testing"
+   ],
+   "before": "Two [[prototype|prototypes]] for the same booking form use different buttons, fonts and error styles.",
+   "after": "Every new screen starts from the [[public-design-system|public design system]]'s parts dressed in the brand's colors, and nobody asks which to use."
+  },
+  "who": {
+   "answer": "The design lead runs the comparison, developers and the communications office weigh in, and an approver signs the written decision.",
+   "personas": [
+    {
+     "role": "Designer and researcher",
+     "icon": "person",
+     "interaction": "as design lead, runs the comparison and writes the decision",
+     "cares": "A foundation that is accessible, tested and quick to design with.",
+     "frequency": "Once, then reviewed yearly"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "tests each option in code",
+     "cares": "That the [[component|components]] install cleanly and work with the team's framework.",
+     "frequency": "During the comparison"
+    },
+    {
+     "role": "Communications and web",
+     "icon": "building",
+     "interaction": "approves how the brand is applied",
+     "cares": "That customer services still look and sound like the company.",
+     "frequency": "At the decision, then for brand changes"
+    },
+    {
+     "role": "Executive sponsor",
+     "icon": "flag",
+     "interaction": "signs off on the written decision",
+     "cares": "That the choice is written down and will not be relitigated each project.",
+     "frequency": "Once"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "people",
+     "interaction": "never sees it but feels it when it fails",
+     "cares": "That every screen in the service works the same familiar way.",
+     "frequency": "Every visit"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The design lead lists the options, scores each against agreed criteria, builds one sample screen in the strongest options, collects sign-off, and records the choice in the team's [[repository|repository]].",
+   "zones": [
+    "Shared notes",
+    "Sandbox code",
+    "Review meeting",
+    "Source host"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "List the options",
+     "detail": "Brand, public system, or blend"
+    },
+    {
+     "zone": 0,
+     "icon": "check",
+     "title": "Agree criteria",
+     "detail": "Accessibility, effort, brand fit",
+     "arrow": "then"
+    },
+    {
+     "zone": 1,
+     "icon": "code",
+     "title": "Build test screens",
+     "detail": "One booking form in each option",
+     "arrow": "try it"
+    },
+    {
+     "zone": 1,
+     "icon": "eye",
+     "title": "Test accessibility",
+     "detail": "Keyboard and screen reader pass",
+     "arrow": "test"
+    },
+    {
+     "zone": 2,
+     "icon": "people",
+     "title": "Review together",
+     "detail": "Design, dev and communications",
+     "arrow": "present"
+    },
+    {
+     "zone": 2,
+     "icon": "flag",
+     "title": "Decide",
+     "detail": "Blend: public parts, brand look",
+     "arrow": "agree",
+     "person": "Approver signs off"
+    },
+    {
+     "zone": 3,
+     "icon": "doc",
+     "title": "Record the choice",
+     "detail": "decision record 0001",
+     "arrow": "write down"
+    }
+   ],
+   "walk": [
+    "The design lead writes down the realistic options. They are usually the [[brand-guidelines|brand guidelines]] alone, a [[public-design-system|public design system]] alone, or the public system's [[component|components]] styled with the brand's look. Government teams often look at a government system such as the US Web Design System or the GOV.UK Design System.",
+    "The team agrees on what matters before comparing: accessibility against [[wcag|WCAG]], custom work needed, brand fit, whether it works with the team's framework and covers phone apps, who keeps it up to date, and what the license allows. Some public systems share their code but not their logo or fonts.",
+    "A developer builds the same small screen, such as a booking form, in each serious option. A real screen exposes gaps that a feature list hides.",
+    "The team checks each test screen with a keyboard and a [[screen-reader|screen reader]], because an option that fails here creates legal and rework risk.",
+    "Design, development and the communications team look at the screens side by side and talk through the scores.",
+    "An approver, often the team's leader, signs off on one option. The communications team confirms how the brand's colors, logo and fonts will be applied.",
+    "The design lead writes a short [[decision-record|decision record]] in the team's [[repository|repository]]. It states the choice, the reasons and what would make the team revisit it."
+   ],
+   "edge_cases": [
+    "What if the [[brand-guidelines|brand guidelines]] and the [[public-design-system|public design system]] disagree, for example on a font? The [[decision-record|decision record]] says which wins and where the exception lives.",
+    "What if a project has a strong reason to differ, such as a one-off marketing site? It asks for an exception through the [[design-system|design system]] owner (2.19) instead of quietly diverging."
+   ]
+  },
+  "when": {
+   "answer": "It belongs before the first customer screen is designed, and it is revisited only when the brand or the chosen system changes in a big way.",
+   "fit": [
+    "A new team building its first customer-facing service",
+    "An organization with a [[brand-guidelines|brand book]] but no [[component|component]] library",
+    "Teams that use [[ai-coding-agent|AI coding agents]], which need one source of truth to copy",
+    "Moments when the brand is refreshed or the chosen system releases a major version"
+   ],
+   "nofit": [
+    "A single internal spreadsheet tool used by three staff",
+    "Software bought from a vendor that cannot be restyled",
+    "A one-week throwaway [[prototype|prototype]] for a workshop"
+   ],
+   "alternative": "For bought software or tiny internal tools, teams simply apply the logo and colors the product allows and skip the formal comparison."
+  },
+  "example": {
+   "answer": "At Larkway, the team compared three foundations using one booking form, chose a [[public-design-system|public design system]] styled with Larkway's look, and rebuilt two diverging [[prototype|prototypes]] in a day instead of redoing finished screens later.",
+   "story": [
+    "In its first year, Larkway plans its first online booking form. The design lead notices that one designer is sketching in Larkway's brand colors with custom fields while a developer has already installed a [[public-design-system|public design system]]. They are about to build two different things.",
+    "The design lead calls a two-week comparison. The developer builds the booking form three ways: brand styles only, the plain public system, and the public system dressed in Larkway's colors and fonts. All three are tested with a keyboard and a [[screen-reader|screen reader]].",
+    "The brand-only version needs custom date pickers and error messages that fail several accessibility checks against [[wcag|WCAG]]. The plain public system passes but looks like someone else's app. The blend passes and looks like Larkway. The communications lead approves how the logo and colors are applied, and the CTO signs the decision.",
+    "The [[decision-record|decision record]] goes into the team's [[repository|repository]]. The next week, both [[prototype|prototypes]] are rebuilt from the same foundation in a day. Later work on tokens and the shared design library starts from that record, and so does scheduled rides for business when its turn comes.",
+    "Without the decision, the booking form would likely have launched with custom fields that failed accessibility checks, and the next service would have started the same argument again."
+   ],
+   "timeline": [
+    {
+     "when": "Week 1",
+     "what": "Two prototypes found going different ways"
+    },
+    {
+     "when": "Week 2",
+     "what": "Booking form built in three options"
+    },
+    {
+     "when": "Week 3",
+     "what": "Accessibility checks and side-by-side review"
+    },
+    {
+     "when": "Week 3",
+     "what": "Blend chosen and decision record merged"
+    },
+    {
+     "when": "Week 4",
+     "what": "Both prototypes rebuilt on one foundation"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "design-system",
+    "term": "Design system",
+    "def": "A shared set of reusable screen parts, rules and code that a team uses so every service looks and works the same way."
+   },
+   {
+    "slug": "public-design-system",
+    "term": "Public design system",
+    "def": "A design system that a company or government publishes for anyone to use, with ready-made components, guidance and code.",
+    "example": "for example, Google's Material Design, IBM's Carbon or the US Web Design System"
+   },
+   {
+    "slug": "brand-guidelines",
+    "term": "Brand guidelines",
+    "def": "An organization's rules for its logo, colors, typefaces and tone. They say how the organization should look, but not how a form field should behave."
+   },
+   {
+    "slug": "component",
+    "term": "Component",
+    "def": "One reusable piece of interface, such as a button, a text field or an alert, built once and used on many screens."
+   },
+   {
+    "slug": "wcag",
+    "term": "WCAG",
+    "def": "The Web Content Accessibility Guidelines, the international standard for making websites usable by people with disabilities. Level AA is the usual legal target."
+   },
+   {
+    "slug": "screen-reader",
+    "term": "Screen reader",
+    "def": "Software that reads a screen aloud for people who are blind or have low vision. Testing with one shows whether a page makes sense without seeing it."
+   },
+   {
+    "slug": "decision-record",
+    "term": "Decision record",
+    "def": "A short document kept with the code that states a decision, the options considered, the reasons and when to revisit it."
+   },
+   {
+    "slug": "repository",
+    "term": "Repository",
+    "def": "A folder of files tracked by Git, kept in a source host such as GitHub or GitLab, that keeps every past version and who changed it."
+   },
+   {
+    "slug": "prototype",
+    "term": "Prototype",
+    "def": "An early, clickable model of a screen or service, made to test ideas before building the real thing."
+   },
+   {
+    "slug": "ai-coding-agent",
+    "term": "AI coding agent",
+    "def": "An AI tool, such as Claude Code, GitHub Copilot or Grok Build (formerly Cursor), that can read a project and write or change code on a person's request."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Material Design (Google)",
+    "url": "https://m3.material.io/"
+   },
+   {
+    "title": "Carbon Design System (IBM)",
+    "url": "https://carbondesignsystem.com/"
+   },
+   {
+    "title": "Getting started for designers (US Web Design System)",
+    "url": "https://designsystem.digital.gov/documentation/getting-started-for-designers/"
+   }
+  ],
+  "source_note": "Drawn from the US Web Design System documentation, read 21 December 2026, and the Material Design and Carbon Design System home pages, read 23 December 2026; reset in a neutral example setting on 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Core text made neutral"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Pointer added to patterns for common tasks (2.15)"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Added when building your own system fits (moved from C022)"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Reviewed: independent review of this round's changes applied"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Designer and researcher",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "Practice travels"
+ },
+ "roles": {
+  "does": "dr",
+  "works_with": [
+   "comms",
+   "dev",
+   "sp"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": [
+   "many_products",
+   "many_teams"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "Designing from a blank page each time",
+   "Copying another organization's system without checking fit",
+   "Each designer invents their own patterns"
+  ],
+  "key_questions": [
+   "Which existing design system do we start from?",
+   "What do we need that it does not have?"
+  ],
+  "signs": [
+   "New screens use existing components by default",
+   "Gaps are recorded, not improvised"
+  ],
+  "measure": "Share of screens built from standard components",
+  "depends_on": []
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Record",
+    "text": "A decision record in the repo. It says what screens are built on, why, and what would make the team look again."
+   },
+   {
+    "kind": "Record",
+    "text": "The comparison behind it: the options scored on agreed criteria, and one sample screen built in each serious option and tested with a keyboard and a screen reader."
+   },
+   {
+    "kind": "People",
+    "text": "An approver who signed off, and a communications team that confirmed how the brand's colors, logo and fonts are used."
+   },
+   {
+    "kind": "Written rule",
+    "text": "Which one wins when the brand and the public system disagree, and how a project asks for an exception (2.19)."
+   }
+  ],
+  "status": {
+   "have": "One starting point is chosen, tested for accessibility, signed off and written down, and new screens are built on it or have an agreed exception.",
+   "partial": "The team has a preferred starting point, but it is not tested, signed off or written down, or some new screens are built on something else with no exception.",
+   "missing": "Nothing is chosen, and each designer or developer starts from a different place."
+  },
+  "proof": [
+   {
+    "look_at": "Five newest screens",
+    "how": "Look at what each is built from. It uses the chosen starting point, or it has a recorded exception.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Asking two people",
+    "how": "Ask a designer and a developer, separately, what a new screen starts from and where that is written. They give the same answer.",
+    "when": "Every 12 months"
+   }
+  ],
+  "proof_example": "Four of the five newest screens use the chosen system, and the fifth has a recorded exception. The designer and the developer both pointed to the same decision record."
+ },
+ "see_also": [
+  {
+   "framework": "GOV.UK Service Standard",
+   "item": "Use and contribute to open standards, common components and patterns",
+   "url": "https://www.gov.uk/service-manual/service-standard",
+   "match": "covered"
+  },
+  {
+   "framework": "US Digital Services Playbook",
+   "item": "Make it simple and intuitive",
+   "url": "https://playbook.usds.gov/",
+   "match": "covered"
+  }
+ ]
+}

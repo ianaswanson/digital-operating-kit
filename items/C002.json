@@ -1,0 +1,428 @@
+{
+ "id": "C002",
+ "number": "1.2",
+ "previous_numbers": [],
+ "area": "Product",
+ "name": "Executive sponsor and steering group",
+ "what": "A named sponsor and a small group that clears blockers and settles priority fights",
+ "needed_by": "Before first launch",
+ "owner_role": "Executive sponsor",
+ "notes": "Governance decision for leadership",
+ "risk": {
+  "level": "Medium",
+  "text": "Priority fights and blockers stall work for weeks because no senior person can settle them or clear the path."
+ },
+ "card": {
+  "story": "As a product lead, I want an executive sponsor and small steering group so that blockers and priority fights get settled in days, not months.",
+  "description": "A senior leader backs the team and chairs a small group that meets monthly. They clear obstacles the team cannot, such as staffing or policy conflicts, and break ties when business areas compete for the same time.",
+  "common": [
+   "Steering group charter",
+   "Monthly sponsor review",
+   "DACI decision framework",
+   "Decision log in the team wiki, shared drive or code repo"
+  ],
+  "open_source": [],
+  "decision": "Choose whether hard calls go to one leader or to a steering group, and which calls reach them. The usual default for a team serving several business areas is a sponsor plus a few senior leaders, meeting monthly for under an hour, only on decisions the team cannot make, each written up with options. A team with one business area goes straight to its leader. The tradeoff: a small group decides quickly but leaves some areas out, so publish the decision log."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "1.2",
+  "name": "Executive sponsor and steering group",
+  "what": {
+   "answer": "An executive sponsor is a senior leader who backs the team, and the steering group is a small set of leaders who meet monthly with them to clear blockers and settle priority fights the team cannot settle itself.",
+   "category": "It is a governance structure, written down in a short [[charter|charter]]. It sits above the [[product-owner|product owner]] and the prioritization rules: those handle daily choices, and the steering group handles the few that need senior authority.",
+   "analogy": "It is like a board for a small company: it does not run the work, but it decides the questions that only owners can decide.",
+   "analogy_breaks": "A board can hire and fire the leadership, while a steering group mostly unblocks and arbitrates and leaves people decisions to the normal management chain."
+  },
+  "context": {
+   "center": "Sponsor and steering",
+   "boxes": [
+    {
+     "label": "Product lead",
+     "relation": "brings escalations",
+     "side": "left"
+    },
+    {
+     "label": "Business unit heads",
+     "relation": "sit on the group",
+     "side": "left"
+    },
+    {
+     "label": "Technology leadership",
+     "relation": "aligns with IT plans",
+     "side": "right"
+    },
+    {
+     "label": "Roadmap",
+     "relation": "gets endorsed",
+     "side": "right"
+    },
+    {
+     "label": "Budget process",
+     "relation": "funds the team",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without a sponsor and steering group, blockers that need senior authority sit for months, and when two parts of the organization want the team at the same time, the loudest one wins.",
+   "paragraphs": [
+    "A small team inside a larger organization hits problems it cannot solve alone. Another group will not release data. A purchase needs a senior signature. Two business units both believe their project is next. The team can explain and plead, but it cannot decide. Those questions need someone with authority across the organization.",
+    "A sponsor gives the team that authority on loan. A small steering group makes the calls visible and shared, so a decision against one unit is not one person's favor to another. Written [[escalation|escalation]] rules keep the group from becoming a second layer that approves everything."
+   ],
+   "gains": [
+    "Blockers that cross team lines are cleared in days or weeks, not months",
+    "Priority ties are settled openly, with a record",
+    "The team has a senior voice when budgets are set",
+    "Every part of the organization sees that the rules apply to everyone"
+   ],
+   "costs": [
+    "Senior leaders' time is scarce, so meetings must be short and well prepared",
+    "A group that approves every detail slows the team down"
+   ],
+   "before": "A data-sharing request between two teams waits four months for someone to decide who owns it.",
+   "after": "The product lead brings it to the monthly meeting with two options, and the group decides in fifteen minutes."
+  },
+  "who": {
+   "answer": "The sponsor chairs, business unit heads sit on the group, the product lead prepares the decisions, and the team lives with the results.",
+   "personas": [
+    {
+     "role": "Executive sponsor",
+     "icon": "flag",
+     "interaction": "chairs the group and backs the team in public",
+     "cares": "That the team delivers visible value and that fights do not land on their desk unprepared.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "as head of a business unit, sits on the group and agrees shared priorities",
+     "cares": "That their unit gets a fair hearing.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "Product lead",
+     "icon": "list",
+     "interaction": "writes the agenda and the decision papers",
+     "cares": "Getting clear decisions with options and a reason recorded.",
+     "frequency": "Monthly, plus urgent items"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "never attends but feels it when a blocker stays stuck",
+     "cares": "That access, data or approvals arrive when promised.",
+     "frequency": "Rarely"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The team brings only decisions it cannot make to a short monthly meeting, each written up with options, and the group decides, records the result in a [[decision-log|decision log]] and the team acts on it.",
+   "zones": [
+    "Team",
+    "Steering meeting",
+    "Afterward"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Write the charter",
+     "detail": "Members, scope, monthly 45 min"
+    },
+    {
+     "zone": 0,
+     "icon": "alert",
+     "title": "Spot a blocker",
+     "detail": "Stuck over 2 weeks, needs a leader",
+     "arrow": "work hits wall"
+    },
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "Prepare a paper",
+     "detail": "One page: problem, 2 options",
+     "arrow": "escalate"
+    },
+    {
+     "zone": 1,
+     "icon": "people",
+     "title": "Group discusses",
+     "detail": "Papers sent 3 days ahead",
+     "arrow": "on the agenda"
+    },
+    {
+     "zone": 1,
+     "icon": "flag",
+     "title": "Sponsor decides",
+     "detail": "Group agrees or sponsor calls it",
+     "arrow": "options weighed",
+     "person": "Sponsor decides"
+    },
+    {
+     "zone": 2,
+     "icon": "doc",
+     "title": "Log the decision",
+     "detail": "decisions.md: date, owner, why",
+     "arrow": "recorded"
+    },
+    {
+     "zone": 2,
+     "icon": "check",
+     "title": "Team acts",
+     "detail": "Roadmap and backlog updated",
+     "arrow": "unblocked"
+    }
+   ],
+   "walk": [
+    "The sponsor and product lead write a one-page [[charter|charter]]: who sits on the group, what it decides, what it leaves to the team, and how often it meets.",
+    "During work, the team notices a blocker that has lasted two weeks and needs a senior leader's authority to clear.",
+    "The product lead writes a one-page paper: the problem, two or three options, the cost of each, and the team's suggestion.",
+    "The paper goes out three days before the meeting so members arrive ready. The meeting covers only papers and a short look at the [[roadmap|roadmap]].",
+    "The group discusses. If members agree, that is the decision. If not, the sponsor makes the call.",
+    "The product lead writes the decision, the date and the reason into the [[decision-log|decision log]], which anyone in the organization can read.",
+    "The team updates its [[roadmap|roadmap]] and work queue and gets moving again."
+   ],
+   "edge_cases": [
+    "What if a blocker cannot wait a month? The [[charter|charter]] allows the sponsor to decide by email, and the decision is logged and reported at the next meeting.",
+    "What if a member misses the meeting? Their delegate can attend, and decisions still stand.",
+    "What if the group starts reviewing screen designs? The sponsor points back to the [[charter|charter]]; design choices belong to the [[product-owner|product owner]]."
+   ]
+  },
+  "when": {
+   "answer": "It is worth setting up as soon as the team serves more than one business unit or needs things from outside its own reporting line.",
+   "fit": [
+    "A shared team serving several business units",
+    "Work that depends on data or people from other teams",
+    "Early months, when trust and budget are still being won",
+    "Any year when demand is far larger than capacity"
+   ],
+   "nofit": [
+    "A team inside one business unit with one leader",
+    "Decisions that the [[product-owner|product owner]] can already make",
+    "Routine status reporting, which belongs in written updates"
+   ],
+   "alternative": "A team serving one business unit usually escalates straight to that unit's leader, and a small company to its founder or chief executive, with no separate group."
+  },
+  "example": {
+   "answer": "Larkway's steering group settled a clash between two product teams over one shared data engineer, and recorded why, so the team that waited accepted it.",
+   "story": [
+    "In the spring, the driver team wants the shared data engineer to build a new driver earnings report before the summer peak. At the same time, the Head of Larkway for Business wants the same engineer to build an automatic invoice feed into customers' finance systems, before the first large customer that needs one starts in September. Both leaders believe they were promised the engineer's next few months.",
+    "The product lead cannot pick between two senior leaders. She writes a one-page paper: doing earnings first meets the summer peak and pushes the invoice feed to October; doing the feed first leaves drivers with the old report through summer. She adds a third option: send that customer's first quarter of invoice files from an off-the-shelf billing tool, then build the real thing.",
+    "At the monthly meeting, chaired by the CTO as sponsor, the group reads the paper. The Head of Larkway for Business agrees the billing tool covers that customer. The CTO confirms earnings goes first. The decision goes into the log with the reason: the summer peak is fixed, and the invoice feed has a cheaper fallback.",
+    "In July, a sales lead asks why the invoice feed was delayed. The answer is one link to the log entry.",
+    "Without the group, the team would have chosen alone and been blamed by whichever leader lost, or tried to do both and finished neither on time."
+   ],
+   "timeline": [
+    {
+     "when": "March",
+     "what": "Two teams claim the same engineer"
+    },
+    {
+     "when": "Early April",
+     "what": "Paper with three options sent out"
+    },
+    {
+     "when": "Mid April",
+     "what": "Group decides earnings report first"
+    },
+    {
+     "when": "June",
+     "what": "Driver earnings report launches"
+    },
+    {
+     "when": "July",
+     "what": "Log entry answers a question"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "charter",
+    "term": "Charter",
+    "def": "A short written agreement that says who is in a group, what it decides, what it does not decide and how often it meets."
+   },
+   {
+    "slug": "product-owner",
+    "term": "Product owner",
+    "def": "The team member with the final say on what gets built and in what order for one service."
+   },
+   {
+    "slug": "escalation",
+    "term": "Escalation",
+    "def": "Passing a problem to someone with more authority because the people working on it cannot resolve it themselves."
+   },
+   {
+    "slug": "decision-log",
+    "term": "Decision log",
+    "def": "A dated list of decisions with who made each one and why, kept where others can read it.",
+    "example": "for example, a decisions.md file in the team's code repository"
+   },
+   {
+    "slug": "roadmap",
+    "term": "Roadmap",
+    "def": "A simple view of what the team is working on now, what comes next and what is planned for later."
+   }
+  ],
+  "sources": [
+   {
+    "title": "DACI decision-making framework (Atlassian Team Playbook)",
+    "url": "https://www.atlassian.com/team-playbook/plays/daci"
+   },
+   {
+    "title": "What each role does in a service team (GOV.UK Service Manual)",
+    "url": "https://www.gov.uk/service-manual/the-team/what-each-role-does-in-service-team"
+   },
+   {
+    "title": "Governance principles for agile service delivery (GOV.UK Service Manual)",
+    "url": "https://www.gov.uk/service-manual/agile-delivery/governance-principles-for-agile-service-delivery"
+   }
+  ],
+  "source_note": "Drawn from the Atlassian Team Playbook and the GOV.UK Service Manual, read 21 December 2026, and the GOV.UK governance principles, read 24 December 2026; reset in a neutral example setting on 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Executive sponsor",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "General practice",
+  "reach": "Any team",
+  "travels": "Human work"
+ },
+ "roles": {
+  "does": "sp",
+  "works_with": [
+   "pl",
+   "dso"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": [
+   "parent_org",
+   "public_sector",
+   "many_teams"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "A sponsor in name only, never in the room",
+   "The steering group approves every small change",
+   "Bad news reaches the sponsor only at the end"
+  ],
+  "key_questions": [
+   "Who clears blockers we cannot clear ourselves?",
+   "When did the sponsor last hear an honest status from us?"
+  ],
+  "signs": [
+   "The sponsor decides on a raised blocker within two weeks, between meetings if needed",
+   "The steering group meets on a fixed rhythm with short papers"
+  ],
+  "measure": "Days a raised blocker stays open",
+  "depends_on": [
+   "C001"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "A one-page charter. It says who makes the hard calls, which calls reach them, what stays with the team and how often they meet."
+   },
+   {
+    "kind": "People",
+    "text": "A senior sponsor with the authority to clear blockers. A team serving several business areas adds a few senior leaders. A team with one business area can go straight to its leader."
+   },
+   {
+    "kind": "Routine",
+    "text": "A steering group meets monthly for under an hour, only on decisions the team cannot make. Each has a one-page paper with options, sent three days before."
+   },
+   {
+    "kind": "Written rule",
+    "text": "A blocker that cannot wait goes to the sponsor, who can decide between meetings."
+   },
+   {
+    "kind": "Record",
+    "text": "A decision log with the date and the reason, which anyone in the organization can read."
+   }
+  ],
+  "status": {
+   "have": "A sponsor, alone or with a steering group that meets regularly, settles the calls the team cannot make within two weeks. The charter says which calls those are, urgent ones do not wait for meetings, and everyone can read the decisions.",
+   "partial": "There is a sponsor or a group, but it is unclear which calls reach them, meetings are often skipped, blockers wait longer than two weeks, or decisions are not logged where everyone can read them.",
+   "missing": "No senior person has agreed to back the team, so blockers and priority fights have nowhere to go."
+  },
+  "proof": [
+   {
+    "look_at": "Blockers raised",
+    "how": "List those from the past six months and the days each stayed open. Each was decided within two weeks. If there were none, walk the sponsor through a made-up one.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Two logged decisions",
+    "how": "Pick two from the log. Check that the roadmap or the work changed to match.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "Three blockers were raised in six months and decided in 4, 9 and 13 days. Both decisions we picked from the log show up in the roadmap."
+ },
+ "see_also": [
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "Approval & Handoff",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "covered"
+  },
+  {
+   "framework": "AWS Well-Architected DevOps Guidance",
+   "item": "Leader sponsorship",
+   "url": "https://docs.aws.amazon.com/wellarchitected/latest/devops-guidance/the-devops-sagas.html",
+   "match": "covered"
+  },
+  {
+   "framework": "DORA capability catalog",
+   "item": "Transformational leadership",
+   "url": "https://dora.dev/capabilities",
+   "match": "partial"
+  }
+ ]
+}

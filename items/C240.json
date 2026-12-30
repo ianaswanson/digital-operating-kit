@@ -1,0 +1,402 @@
+{
+ "id": "C240",
+ "number": "1.22",
+ "previous_numbers": [],
+ "area": "Product",
+ "name": "Build, buy or reuse",
+ "what": "A short comparison, before design starts, of reusing what you have, buying a product or building your own, including the cost over a few years and how you would leave",
+ "needed_by": "Before first launch",
+ "owner_role": "Product lead",
+ "notes": "Discovery (1.6) says whether to go ahead. This item picks the route. Vendor review (7.3) then checks the product you chose, and procurement (10.9) buys it",
+ "risk": {
+  "level": "Medium",
+  "text": "The team spends months building something it could have rented, or signs for a product that does not fit and is costly to leave."
+ },
+ "card": {
+  "story": "As a product lead, I want to compare building, buying and reusing before design starts so that the team builds only what it has to.",
+  "description": "One page compares three or four options on the same needs: how well each fits, what it costs over about three years, who looks after it, and how the team would leave. It takes about an hour once the prices are in, and the reason goes in the decision log.",
+  "common": [
+   "A one-page comparison table in a shared document or spreadsheet",
+   "A short trial that tests the hardest need, not a sales demo",
+   "The organization's own tool register, checked first for something to reuse",
+   "Public guidance, for example the UK government's on choosing to build or buy"
+  ],
+  "open_source": [
+   "OpenSSF Scorecard (Apache 2.0): checks how well an open source project is looked after before you rely on it"
+  ],
+  "decision": "Choose whether to reuse, buy or build, and how much proof you need first. The usual default is to check what you already have, then buy what many organizations need in the same way, and build only what makes your product different or what nobody sells. Compare the cost over about three years and write down how you would leave. The tradeoff: buying is quicker to start but ties you to someone else's prices and plans, while building fits exactly but is yours to fix for years."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "1.22",
+  "name": "Build, buy or reuse",
+  "what": {
+   "answer": "Before design starts, the team compares three routes to the same result: use something it already has, buy a product, or build its own.",
+   "category": "It is a decision, written on one page. It sits between discovery (1.6), which says the problem is worth solving, and the design review (3.18), which checks how a new service will be built. If the answer is to buy, vendor review (7.3) and the procurement path (10.9) come next.",
+   "analogy": "It is like needing a van for work: borrow the one in the yard, lease one, or fit one out yourself.",
+   "analogy_breaks": "A van's upkeep is easy to look up. The upkeep of software you build is easy to forget, because no one sends a bill for it."
+  },
+  "context": {
+   "center": "Build, buy or reuse",
+   "boxes": [
+    {
+     "label": "Discovery",
+     "relation": "says what is needed",
+     "side": "left"
+    },
+    {
+     "label": "Tools already owned",
+     "relation": "may already do it",
+     "side": "left"
+    },
+    {
+     "label": "Vendor review",
+     "relation": "checks the product",
+     "side": "right"
+    },
+    {
+     "label": "Design review",
+     "relation": "checks what is built",
+     "side": "right"
+    },
+    {
+     "label": "Decision log",
+     "relation": "keeps the reason",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, the route is picked by habit: engineers build, managers buy, and nobody adds up the later years.",
+   "paragraphs": [
+    "The price of the first month hides most of the story. A product has fees that rise with use, work to connect it, and people who learn it. Something you build has fixes, updates and support for as long as it runs. Adding these up over a few years is called [[tco|total cost of ownership]], and it can turn the order of the options around.",
+    "The other thing people forget is the way out. Products close, prices change and needs grow. If your data is stuck in a format only one vendor reads, leaving can cost more than joining. This is [[lock-in|lock-in]]. Some of it may be worth accepting, as long as someone decided to accept it."
+   ],
+   "gains": [
+    "Time goes to the parts only you can build",
+    "Running costs are known before the commitment",
+    "Leaving is planned while you can still negotiate",
+    "The reason is on file when someone asks why"
+   ],
+   "costs": [
+    "An hour of comparison, plus a few days to collect prices",
+    "A real trial of a product can take a week or two",
+    "The favorite option may lose"
+   ]
+  },
+  "who": {
+   "answer": "The product lead runs the comparison and proposes a route, and whoever holds the budget agrees to it.",
+   "personas": [
+    {
+     "role": "Product lead",
+     "icon": "person",
+     "interaction": "writes the needs and the one-page comparison",
+     "cares": "Users getting what they need soon.",
+     "frequency": "Each new need"
+    },
+    {
+     "role": "Tech lead",
+     "icon": "code",
+     "interaction": "estimates the building and upkeep work",
+     "cares": "Not looking after things others do better.",
+     "frequency": "Each new need"
+    },
+    {
+     "role": "Procurement",
+     "icon": "doc",
+     "interaction": "gives contract routes and lead times",
+     "cares": "No surprise signatures.",
+     "frequency": "When buying is likely"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "says which needs are firm, and agrees to the cost",
+     "cares": "A fit with how the work is really done.",
+     "frequency": "Each new need"
+    },
+    {
+     "role": "Finance and budget",
+     "icon": "money",
+     "interaction": "checks the cost over several years",
+     "cares": "Costs that do not jump in year two.",
+     "frequency": "Bigger choices"
+    }
+   ]
+  },
+  "how": {
+   "answer": "List the must-haves, name one option for each route, compare them on the same few lines, try the hardest need, then decide and write down the way out.",
+   "zones": [
+    "Gather",
+    "Compare",
+    "Decide"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "List must-haves",
+     "detail": "5 to 8 needs, from discovery"
+    },
+    {
+     "zone": 0,
+     "icon": "search",
+     "title": "Look for options",
+     "detail": "Tool register first, then market",
+     "arrow": "needs"
+    },
+    {
+     "zone": 1,
+     "icon": "money",
+     "title": "Add up 3 years",
+     "detail": "Fees, setup, people, upkeep",
+     "arrow": "options"
+    },
+    {
+     "zone": 1,
+     "icon": "key",
+     "title": "Plan the way out",
+     "detail": "Export format, notice, cost",
+     "arrow": "costs"
+    },
+    {
+     "zone": 1,
+     "icon": "check",
+     "title": "Try the hard part",
+     "detail": "One real task, real conditions",
+     "arrow": "shortlist"
+    },
+    {
+     "zone": 2,
+     "icon": "flag",
+     "title": "Pick and record",
+     "detail": "Reason, and when to look again",
+     "arrow": "result",
+     "person": "Budget holder agrees"
+    }
+   ],
+   "walk": [
+    "The team writes five to eight must-haves, taken from discovery. Nice-to-haves go on a separate list so they do not decide it.",
+    "It checks what the organization already runs, starting with the tool register (9.11). Then it looks at products and at [[open-source|open source]] software. The options can mix, such as buying the common part and building a small piece on top.",
+    "For each option, the tech lead and product lead estimate about three years of cost: fees at the size you expect to reach, setup, staff time, hosting and upkeep. Rough numbers are fine if each option gets the same lines.",
+    "For each option they write how they would leave: how to export the data, how much notice the contract asks for, and what a move might cost. For something you build, ask who could take it over.",
+    "If a product leads, someone tries the hardest need with it. A sales demo shows what works well, so choose the task yourself. Use made-up data until vendor review is done.",
+    "The budget holder agrees, and the reason goes in the decision log (9.3) with a trigger to look again, such as doubled fees or a new country."
+   ],
+   "edge_cases": [
+    "What if a product meets most needs but not all? Ask whether the missing part is truly a must-have. Changing how you work, or using the product's settings, usually costs less than changing its code.",
+    "What about open source? The software may be free to use, but hosting it, updating it and fixing it are not. Check that people still look after the project.",
+    "What if AI makes building quick? It mainly shortens the first version. Security fixes, support and changes still come every month."
+   ]
+  },
+  "when": {
+   "answer": "Do it whenever a need could plausibly be met in more than one way, before anyone designs or signs anything.",
+   "fit": [
+    "A new service or a large new part of one",
+    "A need many organizations share, such as payments, sign-in or support",
+    "A product whose price or terms have changed a lot",
+    "A system that is due to be replaced"
+   ],
+   "nofit": [
+    "A small change to something you already run",
+    "A need where the law or a parent organization fixes the tool",
+    "A throwaway prototype"
+   ],
+   "alternative": "For a small, low-cost need, a three-line note is enough: what we looked at, what we picked, and how we would undo it."
+  },
+  "example": {
+   "answer": "At Larkway, an hour's comparison of three ways to produce monthly invoices led to a mix: rent the payment part, build a small part, and keep the finance tool as the fallback.",
+   "story": [
+    "In mid-December, the team building Scheduled rides for business needs one monthly invoice for each company. Rides must be grouped by cost center, with waiting fees on their own line. The product lead books an hour with the tech lead and the finance lead, who bring prices.",
+    "They compare three options at 200 companies a month, over three years. Reusing the finance tool costs no new fees, but takes 15 minutes of hand work per invoice. At $40 an hour, that is about $72,000 of staff time. A billing product comes to about $42,000. In a trial it cannot group by cost center, so finance would correct a third of the invoices by hand, 10 minutes each, which adds about $16,000.",
+    "The third option is a small service that groups the rides and passes the totals to the payment provider Larkway already uses. Building it costs about $36,000 and running it about $7,000 a year. That makes $57,000, close to the product's $58,000. So price does not settle it. Fit does, and so does leaving: the ride records stay in Larkway's own database.",
+    "The CTO agrees. The payment part is rented and the grouping is built. If it is not ready by launch, finance can send the first invoices from its own tool. The note says to look again if Larkway starts to invoice in a second country, where tax rules would add work.",
+    "Without the hour, the team would probably have picked the product on its monthly price and found the cost center gap after signing."
+   ],
+   "timeline": [
+    {
+     "when": "Mid-December",
+     "what": "One-hour comparison of three options"
+    },
+    {
+     "when": "Same week",
+     "what": "Trial shows the cost center gap"
+    },
+    {
+     "when": "Same week",
+     "what": "CTO agrees to rent part, build part"
+    },
+    {
+     "when": "3 February",
+     "what": "Contract developer starts on invoicing"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "tco",
+    "term": "Total cost of ownership",
+    "def": "Everything something costs over the years you use it: buying or building it, setting it up, running it, supporting it and leaving it."
+   },
+   {
+    "slug": "lock-in",
+    "term": "Lock-in",
+    "def": "When moving away from a product or provider would cost so much time or money that you feel you cannot leave."
+   },
+   {
+    "slug": "open-source",
+    "term": "Open source",
+    "def": "Software whose code anyone may read, use and change under a published license."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Define your purchasing strategy (GOV.UK, Technology Code of Practice)",
+    "url": "https://www.gov.uk/guidance/define-your-purchasing-strategy"
+   },
+   {
+    "title": "Share, reuse and collaborate (GOV.UK, Technology Code of Practice)",
+    "url": "https://www.gov.uk/guidance/share-and-reuse-technology"
+   },
+   {
+    "title": "Choose the right tools and technology (GOV.UK Service Standard, point 11)",
+    "url": "https://www.gov.uk/service-manual/service-standard/point-11-choose-the-right-tools-and-technology"
+   },
+   {
+    "title": "Managing technical lock-in in the cloud (GOV.UK)",
+    "url": "https://www.gov.uk/guidance/managing-technical-lock-in-in-the-cloud"
+   }
+  ],
+  "source_note": "Drawn from UK government guidance on building, buying, reusing and leaving technology, read 25 December 2026. The Larkway costs are made up to show the method."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-25",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Written in full: card, explainer and practice notes"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Reviewed: independent review applied"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Product lead",
+  "last_reviewed": "2026-12-25",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-25"
+ },
+ "lens": {
+  "comes_from": "General practice",
+  "reach": "Any team",
+  "travels": "Practice travels"
+ },
+ "roles": {
+  "does": "pl",
+  "works_with": [
+   "tl",
+   "proc",
+   "dso"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Comparing the first month's price instead of several years",
+   "Writing the needs to match a product someone already likes",
+   "Buying a product and then changing its code until it cannot be updated",
+   "Treating software you build as free after launch"
+  ],
+  "key_questions": [
+   "Do we already have something that does this?",
+   "What will each option cost over three years, at the size we expect?",
+   "How would we leave, and what would that cost?"
+  ],
+  "signs": [
+   "Each big choice has a one-page comparison with at least two real options",
+   "The team can say what it chose not to build, and why",
+   "Every option has a written way out"
+  ],
+  "measure": "Share of new services and products with a written comparison made before design or signing",
+  "depends_on": [
+   "C006"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Routine",
+    "text": "Before design starts or a contract is signed, a short comparison of reusing, buying and building. A small, low-cost need gets a three-line note."
+   },
+   {
+    "kind": "Record",
+    "text": "One page with the must-haves and at least two real options. Each shows how well it fits, its cost over about three years, who looks after it and how you would leave."
+   },
+   {
+    "kind": "People",
+    "text": "The product lead and tech lead estimate the costs, including staff time and upkeep, and the budget holder agrees to the choice."
+   },
+   {
+    "kind": "Written rule",
+    "text": "Before buying, someone tries the hardest need with the product. They use made-up data until the vendor review (7.3) is done."
+   },
+   {
+    "kind": "Record",
+    "text": "The reason goes in the decision log (9.3), with what would make the team look again."
+   }
+  ],
+  "status": {
+   "have": "Every new service or large new part has a written comparison before design or signing. It shows real options, their cost over about three years and a way out of each. The budget holder agrees, and the reason is logged.",
+   "partial": "Options are compared for some choices only, after the choice is made, on the first price alone, or without a way out, the budget holder's agreement or a logged reason.",
+   "missing": "Teams build or buy the first idea, and nobody compares it with anything else."
+  },
+  "proof": [
+   {
+    "look_at": "Comparison dates",
+    "how": "For each new service or product in the past six months, compare the date of the page with the date design began or the contract was signed. If there were none, use the latest one.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Real cost",
+    "how": "Take one choice made about a year ago, or the oldest one you have. Compare what it has cost, including staff time, with the estimate.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "The way out",
+    "how": "Export made-up data from a test account in one product you bought, and open the file elsewhere. If you built everything, ask who could take one service over.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "All three choices had a page before signing or design. The support tool has cost 12 percent more than its estimate. Its test export opened cleanly in a spreadsheet."
+ },
+ "see_also": [
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "Market Research",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "partial"
+  }
+ ]
+}

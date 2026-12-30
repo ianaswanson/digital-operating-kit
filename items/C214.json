@@ -1,0 +1,390 @@
+{
+ "id": "C214",
+ "number": "5.16",
+ "previous_numbers": [],
+ "area": "Cloud platform",
+ "name": "Customer data separation",
+ "what": "Each customer organization sees only its own data, enforced by the database or the architecture rather than by remembering to filter in every query, and tested",
+ "needed_by": "Before first launch",
+ "owner_role": "Tech lead",
+ "notes": "",
+ "risk": {
+  "level": "High",
+  "text": "One missing filter shows one customer another customer's records, which is a breach, a lost customer and possibly a legal notice."
+ },
+ "card": {
+  "story": "As a customer organization, I want to be sure no other customer can ever see our data, so that I can trust the product with it.",
+  "description": "Every row of customer data carries the customer's ID, and the database itself refuses to return rows for any other customer, through row-level security or a separate schema or database per customer. Automated tests try to read across customers and must fail.",
+  "common": [
+   "Row-level security in Postgres, keyed on an organization ID",
+   "A separate schema or database per customer for large or regulated customers",
+   "Tests that sign in as one customer and try to read another's data",
+   "Customer ID in every log line and export"
+  ],
+  "open_source": [
+   "PostgreSQL row-level security (PostgreSQL license)",
+   "pgTAP (PostgreSQL license) database tests"
+  ],
+  "decision": "Choose how far apart customers' data is kept: shared tables with row-level security, a schema per customer, or a database per customer. The usual default for a new product is shared tables with row-level security and tests. The tradeoff: shared tables are cheap and simple to run, but one bad policy affects everyone; separate databases isolate customers fully but cost more and make every change slower."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "name": "Customer data separation",
+  "what": {
+   "answer": "Customer data separation means each customer organization sees only its own data, enforced by the database or the design, not by every developer remembering to add a filter.",
+   "category": "It is a design decision plus a database feature. It sits next to identity (5.5), which says who someone is, and least privilege (7.2), which limits what staff can do.",
+   "analogy": "It is like a storage building where each tenant's key only opens their own unit, rather than one shared key and a sign asking people to stay out.",
+   "analogy_breaks": "A storage unit is a physical wall, while shared tables keep everyone's data side by side, so the wall is only a rule in the database, and administrators and the owner of the tables can walk past it."
+  },
+  "context": {
+   "center": "Data separation",
+   "boxes": [
+    {
+     "label": "Signed-in user",
+     "relation": "belongs to one org",
+     "side": "left"
+    },
+    {
+     "label": "Our product",
+     "relation": "asks for data",
+     "side": "left"
+    },
+    {
+     "label": "Database policies",
+     "relation": "filter every query",
+     "side": "right"
+    },
+    {
+     "label": "Tests",
+     "relation": "try to break it",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, one missing filter in one query shows a customer another customer's records, which is a breach and often the end of the relationship.",
+   "paragraphs": [
+    "Most software sold to organizations is [[multi-tenant|multi-tenant]]: every customer's data sits in the same tables, told apart by a customer ID. If every query has to remember to say \"only this customer\", one rushed change or one AI-written query that forgets will leak data across customers.",
+    "Moving the rule into the database fixes this. With [[row-level-security|row-level security]], the database adds the customer filter by itself, based on who is signed in. A query that forgets still gets only the right rows, as long as the product connects as an ordinary database user and not as the owner of the tables. Tests then sign in as one customer and try to read another's data, and the build fails if they succeed."
+   ],
+   "gains": [
+    "A forgotten filter no longer leaks data",
+    "Separation can be tested automatically on every change",
+    "Customers and auditors get a clear answer about isolation",
+    "Safer use of AI coding agents on data code"
+   ],
+   "costs": [
+    "Policies must be written and reviewed for every table",
+    "Badly written policies can slow queries",
+    "Admin tools and reports need a deliberate way to see across customers"
+   ],
+   "before": "A new report forgets the customer filter, and one company sees another company's trips.",
+   "after": "The same report returns only the signed-in company's rows, because the database applies the rule."
+  },
+  "who": {
+   "answer": "The tech lead designs it, developers write policies for each table, security reviews it, and customers rely on it without seeing it.",
+   "personas": [
+    {
+     "role": "Tech lead",
+     "icon": "shield",
+     "interaction": "chooses the separation design and reviews policies",
+     "cares": "That no query can cross customers.",
+     "frequency": "At design, then each new table"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "writes a policy and a test for each new table",
+     "cares": "A clear pattern to copy.",
+     "frequency": "Each data change"
+    },
+    {
+     "role": "IT security",
+     "icon": "eye",
+     "interaction": "reviews and tests it",
+     "cares": "Evidence for customer security questions.",
+     "frequency": "Quarterly"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "building",
+     "interaction": "never sees it but feels it if it fails",
+     "cares": "That their data stays theirs.",
+     "frequency": "Never, if it works"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Every customer table carries an organization ID, the database has a [[row-level-security|row-level security]] policy on each table that matches it to the signed-in user, the product connects as an ordinary database user that must obey the policy, and tests prove one customer cannot read another's rows.",
+   "zones": [
+    "Product",
+    "Database",
+    "Pipeline"
+   ],
+   "steps": [
+    {
+     "zone": 1,
+     "icon": "database",
+     "title": "Add org ID",
+     "detail": "org_id on every table"
+    },
+    {
+     "zone": 1,
+     "icon": "lock",
+     "title": "Turn on row checks",
+     "detail": "enable row level security",
+     "arrow": "then"
+    },
+    {
+     "zone": 1,
+     "icon": "shield",
+     "title": "Write a policy",
+     "detail": "org_id = user's org",
+     "arrow": "per table"
+    },
+    {
+     "zone": 0,
+     "icon": "person",
+     "title": "User signs in",
+     "detail": "Token carries their org",
+     "arrow": "query"
+    },
+    {
+     "zone": 1,
+     "icon": "check",
+     "title": "Rows filtered",
+     "detail": "Only that org's rows",
+     "arrow": "applies"
+    },
+    {
+     "zone": 2,
+     "icon": "bug",
+     "title": "Cross-org test",
+     "detail": "Org A reads B: must fail",
+     "arrow": "every change"
+    }
+   ],
+   "walk": [
+    "Every table that holds customer data gets an organization ID column.",
+    "[[row-level-security|Row-level security]] is turned on for each of those tables, so an ordinary database user sees nothing until a policy allows it. The user that owns the tables skips the policies by default, so the product connects as a separate, limited user, and the team can also force the policies on the owner.",
+    "A policy on each table says a user can see a row only if its organization ID matches theirs.",
+    "When a user signs in, their sign-in token carries which organization they belong to.",
+    "Every query the product runs is filtered by the database, even if the code forgot to filter, as long as the product connects as an ordinary database user. The user that owns the tables, and administrators, skip the policies unless the team changes that.",
+    "Automated tests in the [[pipeline|pipeline]] sign in as one organization, using the same database user as the live product, and try to read another's rows. If they can, the build fails. A test that connects as a different user proves nothing about the live product."
+   ],
+   "edge_cases": [
+    "What about staff who support many customers, and background jobs? Staff use a separate admin role with its own policies and an audit trail (7.7), never the customer role. Jobs run with a limited identity, or set the organization explicitly each time.",
+    "What about a customer who needs full isolation? Large or regulated customers can get their own database, or their own schema (a separate set of tables inside the same database), at extra cost.",
+    "What about data outside the database? Uploaded files, caches, search indexes, AI prompts and exports do not follow database policies. Each needs its own separation, such as the customer ID in every file path and cache key, and its own test."
+   ]
+  },
+  "when": {
+   "answer": "It is needed before the second customer's data goes in, and checked whenever a table is added.",
+   "fit": [
+    "Software sold to many organizations from one system",
+    "Products where customers hold their own clients' data",
+    "Teams using AI agents to write data code",
+    "Customers who ask security questions before buying"
+   ],
+   "nofit": [
+    "Products used by one organization only",
+    "Data that is public by design"
+   ],
+   "alternative": "A product used by a single organization relies on ordinary access control by role (7.2) instead."
+  },
+  "example": {
+   "answer": "Row-level security stopped a new report from showing one company another company's trips.",
+   "story": [
+    "Many companies book staff rides through Larkway for Business. Their trips sit in shared tables, and every row carries the company's organization ID, with [[row-level-security|row-level security]] on each table.",
+    "Jess, a developer, asks an AI agent to build a new report of upcoming trips for travel managers. The query the agent writes has no organization filter.",
+    "The cross-organization test in the [[pipeline|pipeline]] signs in as one company and runs the report. It returns only that company's trips, because the database applied the policy. The test passes for the right reason.",
+    "At review, Omar, the tech lead, notices the missing filter and has it added anyway, because a query that asks only for the rows it needs runs faster.",
+    "Without database policies, the report would have shown every company's rider names and trip addresses to every other company on its first day."
+   ],
+   "timeline": [
+    {
+     "when": "Monday",
+     "what": "Agent writes report without filter"
+    },
+    {
+     "when": "Monday",
+     "what": "Cross-org test runs"
+    },
+    {
+     "when": "Monday",
+     "what": "Database returns only own rows"
+    },
+    {
+     "when": "Tuesday",
+     "what": "Filter added at review, shipped"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "multi-tenant",
+    "term": "Multi-tenant",
+    "def": "One system serving many customer organizations, with their data stored side by side and told apart by an ID."
+   },
+   {
+    "slug": "row-level-security",
+    "term": "Row-level security",
+    "def": "A database feature, built into Postgres, where policies decide which rows each user can see or change, applied automatically to ordinary database users. Administrators and, by default, the user that owns the table are not limited by it."
+   },
+   {
+    "slug": "pipeline",
+    "term": "Pipeline",
+    "def": "An automated sequence of steps, such as testing code and then deploying it, run on every change."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Row Level Security (Supabase Docs)",
+    "url": "https://supabase.com/docs/guides/database/postgres/row-level-security"
+   },
+   {
+    "title": "Row Security Policies (PostgreSQL documentation)",
+    "url": "https://www.postgresql.org/docs/current/ddl-rowsecurity.html"
+   }
+  ],
+  "source_note": "Drawn from the PostgreSQL and Supabase documentation on row-level security, read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-23",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Content written: card, risk, explainer, fit"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Tech lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Software only",
+  "travels": "Stays in software"
+ },
+ "roles": {
+  "does": "tl",
+  "works_with": [
+   "dev",
+   "sec"
+  ]
+ },
+ "fit": {
+  "applies_if": {
+   "all": [
+    "outside_users"
+   ],
+   "any": [
+    "charges",
+    "software_is_product"
+   ]
+  },
+  "matters_more": [
+   "charges"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "Relying on every query to remember a customer filter",
+   "No test that tries to read another customer's data",
+   "Admin tools that see everything without logging",
+   "The product connects as the database owner or an admin role, which skips row-level security"
+  ],
+  "key_questions": [
+   "Could a query that forgets the filter leak data?",
+   "Do tests try to read across customers?"
+  ],
+  "signs": [
+   "The database enforces separation",
+   "Cross-customer tests run on every change"
+  ],
+  "measure": "Cross-customer read attempts that succeed in tests",
+  "depends_on": [
+   "C070"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "The choice of how far apart customers are kept: shared tables with row-level security, a separate schema each, or a separate database each."
+   },
+   {
+    "kind": "Setting",
+    "text": "The database or the design refuses to return another customer's data, even if a query forgets to filter. In shared tables, every row carries a customer ID and every table has a policy."
+   },
+   {
+    "kind": "Setting",
+    "text": "The product connects as a limited database user, never as the owner or an admin. Staff use a separate role, and what they open is logged (7.7)."
+   },
+   {
+    "kind": "Setting",
+    "text": "Uploaded files, caches, search indexes, AI prompts, exports and background jobs each keep customers apart too."
+   },
+   {
+    "kind": "Routine",
+    "text": "On every change, automated tests sign in as one customer, using the same database user as the live product, and try to read another's data. If they can, the build fails."
+   }
+  ],
+  "status": {
+   "have": "The database or the design keeps customers apart, including in files, caches and exports. The product cannot skip the rules, staff access is separate and logged, and tests on every change try to cross over.",
+   "partial": "Customers are kept apart in some places, but a table, file store or export is not covered, the product connects as an admin, staff access is not logged, or tests do not run on every change.",
+   "missing": "Separation depends on every query remembering to filter, and nothing tests it."
+  },
+  "proof": [
+   {
+    "look_at": "Trying to cross over",
+    "how": "In staging, with two made-up customers, sign in as one and try to open the other's records, files and exports, for example by changing an ID in the address. Every try fails.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "A planted gap",
+    "how": "In a test copy, remove the separation from one table. The automated test fails the build. Put it back.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "Places not covered",
+    "how": "List every table, file store, cache and export that holds customer data. Each has its own separation and a test.",
+    "when": "Every 3 months, and when one is added"
+   }
+  ],
+  "proof_example": "All 12 tries to cross over failed. The planted gap stopped the build. Of 26 places that hold customer data, one export had no test, and it was added that week."
+ },
+ "see_also": []
+}

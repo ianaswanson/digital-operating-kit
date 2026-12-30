@@ -1,0 +1,460 @@
+{
+ "id": "C140",
+ "number": "10.4",
+ "previous_numbers": [],
+ "area": "Government obligations",
+ "name": "Fit with central IT governance",
+ "what": "A yearly agreement between the team's leaders and central IT: which designs, security checks and releases central IT reviews, and which kinds of release it approves in advance",
+ "needed_by": "Before first launch",
+ "owner_role": "IT executive",
+ "notes": "Review suggested combining with 10.5",
+ "risk": {
+  "level": "Medium",
+  "text": "Launches get blocked late by architecture or security review, forcing rework and delay."
+ },
+ "card": {
+  "story": "As an IT executive, I want one yearly agreement with central IT on what it reviews and what it approves in advance so that launches are not held up by surprises.",
+  "description": "This is the standing agreement between the team's leaders and central IT. It says which new designs, security controls and spending central IT reviews, and which low-risk, tested releases it approves in advance. The guide developers use for each change is a separate item (10.5).",
+  "common": [
+   "ITIL standard change model, for releases approved in advance",
+   "A signed agreement of one or two pages, renewed each year",
+   "Protected deployment environments on the code host (GitHub, GitLab)"
+  ],
+  "open_source": [
+   "Open Policy Agent and Conftest (Apache 2.0), policy checks on infrastructure code in the pipeline"
+  ],
+  "decision": "Choose what central IT reviews every time, what it approves in advance, and who signs. The usual default is a short agreement, renewed each year, that sends new designs and shared systems to review and approves tested pipeline releases in advance, starting with a narrow set. A team of three can use one page. The tradeoff: writing and proving the agreement takes weeks, and the team must keep its checks strong or lose it."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "10.4",
+  "name": "Fit with central IT governance",
+  "what": {
+   "answer": "Fit with central IT governance is a yearly agreement between the team's leaders and central IT on what central IT reviews, and which kinds of release it approves in advance as [[standard-change|standard changes]].",
+   "category": "It is an operating agreement between two groups, signed by leaders and renewed each year. It covers architecture, security, spending and change reviews. The guide developers use for each change, including emergencies and freezes, is a separate item (10.5) that puts this agreement to work.",
+   "analogy": "It is like a trusted traveler program at an airport: you are vetted once in depth, so routine trips use the fast lane.",
+   "analogy_breaks": "A traveler is vetted as a person, but here it is the process that is vetted, so if the pipeline's checks are weakened the fast lane no longer applies."
+  },
+  "context": {
+   "center": "Central IT agreement",
+   "boxes": [
+    {
+     "label": "Architecture review",
+     "relation": "checks the design",
+     "side": "left"
+    },
+    {
+     "label": "Central IT security",
+     "relation": "checks the risks",
+     "side": "left"
+    },
+    {
+     "label": "Change board",
+     "relation": "approves changes",
+     "side": "left"
+    },
+    {
+     "label": "Team pipeline",
+     "relation": "proves each release",
+     "side": "right"
+    },
+    {
+     "label": "IT executive",
+     "relation": "signs the agreement",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, a fast-moving team either waits a week for every small release or ships around central IT's reviews, which delays fixes or breaks central IT's trust.",
+   "paragraphs": [
+    "Central IT offices in cities, universities and large companies exist to protect shared systems. They review new designs, check security and approve changes, often through a weekly [[cab|change advisory board]]. Those reviews were built for large, infrequent changes. A product team that releases several times a week does not fit that rhythm. They also approve new projects and spending above set amounts, and give security sign-off before a system goes live.",
+    "Research from the [[dora|DORA]] program found that heavy external approval slows delivery and does not lower the rate of failed changes. It found that peer review recorded on the code host, plus automated tests, works better. The agreement is where leaders show central IT that the team's [[pipeline|pipeline]] already does that, and both sides sign off on which releases skip the board."
+   ],
+   "gains": [
+    "Routine releases go out the same day instead of waiting for a board",
+    "Central IT sees the team's controls and trusts them",
+    "Designs that touch shared systems get reviewed early, when change is cheap",
+    "Auditors find one written agreement instead of scattered emails"
+   ],
+   "costs": [
+    "Writing the agreement and walking reviewers through the [[pipeline|pipeline]] takes weeks",
+    "The team must keep its checks strong, or the agreement can be withdrawn",
+    "Some work will still wait for the board, by design"
+   ],
+   "before": "A one-line wording fix on a permit fee page waits nine days for a board meeting.",
+   "after": "The same fix ships in an hour, with its review and test results recorded on the code host."
+  },
+  "who": {
+   "answer": "The IT executive signs the agreement with central IT, the product lead prepares the case, central IT reviewers approve it, the platform lead supplies the evidence, and the service owner feels it in how fast fixes reach the public.",
+   "personas": [
+    {
+     "role": "IT executive",
+     "icon": "building",
+     "interaction": "negotiates and signs the agreement with central IT",
+     "cares": "That speed never costs the trust of central IT.",
+     "frequency": "Yearly, and when something changes"
+    },
+    {
+     "role": "IT architecture and governance",
+     "icon": "doc",
+     "interaction": "reviews new designs and co-signs for central IT",
+     "cares": "That new services fit shared identity, network and data standards.",
+     "frequency": "Each new service"
+    },
+    {
+     "role": "IT security",
+     "icon": "shield",
+     "interaction": "reviews pipeline controls",
+     "cares": "That scans and reviews run on every release, without exceptions.",
+     "frequency": "Yearly, and each new service"
+    },
+    {
+     "role": "Platform and operations lead",
+     "icon": "pipeline",
+     "interaction": "builds the evidence the agreement relies on",
+     "cares": "That proof is automatic, not a monthly report.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Service owner",
+     "icon": "person",
+     "interaction": "never sees it but feels it when it fails",
+     "cares": "That a wrong fee notice is fixed today, not next week.",
+     "frequency": "Every release"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The team documents its process, central IT reviews it once in depth, leaders on both sides sign what is approved in advance and what is not, and they renew it each year.",
+   "zones": [
+    "Team",
+    "Central IT",
+    "Each year"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Describe process",
+     "detail": "Review, tests, scans, rollback"
+    },
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "Record decisions",
+     "detail": "ADR-0004: managed web hosting",
+     "arrow": "add"
+    },
+    {
+     "zone": 1,
+     "icon": "money",
+     "title": "Investment gate",
+     "detail": "Business case above set amount",
+     "arrow": "if large"
+    },
+    {
+     "zone": 1,
+     "icon": "search",
+     "title": "Design review",
+     "detail": "New service design, once",
+     "arrow": "submit",
+     "person": "Architect approves"
+    },
+    {
+     "zone": 1,
+     "icon": "shield",
+     "title": "Security review",
+     "detail": "Pipeline controls walked through",
+     "arrow": "then"
+    },
+    {
+     "zone": 1,
+     "icon": "check",
+     "title": "Sign the agreement",
+     "detail": "Tested releases approved ahead",
+     "arrow": "agreed",
+     "person": "Leaders sign"
+    },
+    {
+     "zone": 2,
+     "icon": "chart",
+     "title": "Collect the proof",
+     "detail": "Releases, failures, exceptions",
+     "arrow": "all year"
+    },
+    {
+     "zone": 2,
+     "icon": "clock",
+     "title": "Renew each year",
+     "detail": "Keep, widen or narrow the list",
+     "arrow": "yearly",
+     "person": "Leaders renew"
+    }
+   ],
+   "walk": [
+    "The team writes down how a change reaches production: who reviews it, which tests and scans run, and how it is rolled back.",
+    "Big choices, such as where a service is hosted, go in short [[adr|architecture decision records]] that central IT can read.",
+    "Projects above a set cost or risk need central approval of a business case first, often from an IT steering group or portfolio review.",
+    "Central IT's architects review each new service's design once, before it is built, against shared standards for identity, network and data.",
+    "Central IT security walks through the [[pipeline|pipeline]] controls and confirms they run on every release.",
+    "Leaders on both sides sign. The agreement describes one kind of [[standard-change|standard change]]: any release that passed the pipeline's checks and touches only the team's own services. Those releases need no further board approval. It also names a contact on each side.",
+    "Every deploy writes a change record automatically. The records show how many releases went out, how many failed and what was done outside the rules.",
+    "Once a year the leaders read that evidence and renew the agreement, adding kinds of change that proved safe and removing any that did not. A bad failure or a new kind of system brings them together sooner."
+   ],
+   "edge_cases": [
+    "What if a release fails badly? Leaders do not wait for the renewal. The list of approved changes may be narrowed until the cause is fixed.",
+    "What if a developer is unsure whether a change is covered? The change guide (10.5) answers that. The agreement only sets the limits the guide works within.",
+    "What if central IT has no way to approve changes in advance? The team can propose one, using the [[itil|ITIL]] wording central IT may already use."
+   ]
+  },
+  "when": {
+   "answer": "Sign it before the first production launch, renew it each year, and reopen it whenever the team adds a new kind of system.",
+   "fit": [
+    "A team releasing more often than the board meets",
+    "Services that use shared identity, network or data platforms",
+    "Organizations with an existing change board and architecture review",
+    "Work that auditors or security will ask about later",
+    "Projects above the spending or risk level that needs a central business case"
+   ],
+   "nofit": [
+    "A one-off prototype that never touches production",
+    "Subscription software the team only configures in its settings screen, where the vendor runs the releases",
+    "A team with no automated tests yet, which has nothing to pre-approve"
+   ],
+   "alternative": "Until the agreement exists, central IT assesses each production release on its own. Teams often batch small fixes to limit the wait, at the cost of larger, riskier releases."
+  },
+  "example": {
+   "answer": "The City of Alder Falls digital services team turned a nine-day board wait into same-day releases for its permit application service, by showing central IT its pipeline once.",
+   "story": [
+    "The team's first service lets residents and businesses apply for permits online. In its first month, every release went to central IT's weekly change board. A typo fix in the fee notice waited nine days, and Carlos, the permits manager, fielded the calls.",
+    "Maya, the product lead, asked Dev, a developer, to document the [[pipeline|pipeline]]: required reviews, automated tests, a security scan and a tested [[rollback|rollback]]. A central IT security analyst sat with Dev for an hour and watched a release go through.",
+    "The head of the digital team and the head of central IT then signed a two-page agreement for the year. New designs and anything shared still go to review. A release that passes the pipeline, touches only the team's own services and posts a change record needs no board meeting.",
+    "In May the two leaders took an early look: forty releases and one failed change, rolled back in four minutes. They kept the agreement as it was until its renewal the next February.",
+    "Without the agreement, the team would have either kept waiting, or started bundling changes into large, risky releases, which [[dora|DORA]]'s research links to more failures."
+   ],
+   "timeline": [
+    {
+     "when": "January",
+     "what": "Each release waits for the weekly board"
+    },
+    {
+     "when": "3 Feb",
+     "what": "Pipeline documented for central IT"
+    },
+    {
+     "when": "10 Feb",
+     "what": "Security walk-through of a live release"
+    },
+    {
+     "when": "17 Feb",
+     "what": "Agreement signed for one year"
+    },
+    {
+     "when": "May",
+     "what": "Early look: 40 releases, 1 rollback"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "standard-change",
+    "term": "Standard change",
+    "def": "A low-risk, repeatable change that is approved in advance as a type, so each instance needs no separate approval. The term comes from ITIL.",
+    "example": "for example, a release that passed every pipeline check"
+   },
+   {
+    "slug": "cab",
+    "term": "Change advisory board",
+    "def": "A group, often meeting weekly, that reviews and approves changes to shared IT systems. Often shortened to CAB."
+   },
+   {
+    "slug": "pipeline",
+    "term": "Pipeline",
+    "def": "An automated sequence of checks and deploy steps that runs every time code changes, for example in GitHub Actions, GitLab CI or Jenkins."
+   },
+   {
+    "slug": "dora",
+    "term": "DORA",
+    "def": "DevOps Research and Assessment, a long-running research program, now at Google, that studies what makes software teams fast and reliable."
+   },
+   {
+    "slug": "adr",
+    "term": "Architecture decision record",
+    "def": "A short document recording one technical decision, the options considered and why one was chosen. Often shortened to ADR."
+   },
+   {
+    "slug": "rollback",
+    "term": "Rollback",
+    "def": "Putting the previous working version back into production when a new release causes a problem."
+   },
+   {
+    "slug": "itil",
+    "term": "ITIL",
+    "def": "A widely used framework of IT service practices. Many central IT offices use its terms for change, incident and request."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Capabilities: Streamlining change approval (DORA)",
+    "url": "https://dora.dev/capabilities/streamlining-change-approval/"
+   },
+   {
+    "title": "Change types (ServiceNow documentation)",
+    "url": "https://www.servicenow.com/docs/r/it-service-management/change-management/change-types.html"
+   },
+   {
+    "title": "IT change management types (Atlassian)",
+    "url": "https://www.atlassian.com/itsm/change-management/types"
+   }
+  ],
+  "source_note": "Drawn from DORA's change approval research and ServiceNow and Atlassian change type definitions, read 23 December 2026; narrowed to the yearly agreement on 25 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Core text made neutral"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Narrowed to the yearly agreement between leaders; the rule for each change stays in C141"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Reviewed: independent review of this round's changes applied"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "IT executive",
+  "last_reviewed": "2026-12-25",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "General practice",
+  "reach": "Any team",
+  "travels": "Human work"
+ },
+ "roles": {
+  "does": "dcio",
+  "works_with": [
+   "arch",
+   "sec",
+   "plat",
+   "pl"
+  ]
+ },
+ "fit": {
+  "applies_if": {
+   "any": [
+    "parent_org"
+   ]
+  },
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Building first, asking central IT later",
+   "Duplicating systems central IT already runs",
+   "No shared view of who approves what"
+  ],
+  "key_questions": [
+   "What does central IT review, and what does it approve in advance?",
+   "Who signs the agreement on each side, and when is it renewed?"
+  ],
+  "signs": [
+   "A signed agreement is less than a year old",
+   "Approvals arrive before they block launch"
+  ],
+  "measure": "Launches delayed by late central IT approvals",
+  "depends_on": [
+   "C052",
+   "C057"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "A short agreement signed by leaders on both sides. It says which designs, security controls, shared systems and spending central IT reviews, and which tested releases it approves in advance."
+   },
+   {
+    "kind": "People",
+    "text": "A named contact on each side."
+   },
+   {
+    "kind": "Setting",
+    "text": "The agreed checks run on every release, and each release writes a change record."
+   },
+   {
+    "kind": "Routine",
+    "text": "Central IT reviews each new service's design before it is built, with the big choices written down."
+   },
+   {
+    "kind": "Routine",
+    "text": "Leaders renew the agreement yearly from the release records. A bad failure or a new kind of system brings them together sooner."
+   }
+  ],
+  "status": {
+   "have": "Both sides have signed an agreement less than a year old. It says what is reviewed and what is approved in advance, and designs and releases follow it.",
+   "partial": "There is an agreement, but it is unsigned, more than a year old, silent on reviews or on advance approval, or not followed.",
+   "missing": "There is no agreement, and central IT decides on each launch or release as it comes up."
+  },
+  "proof": [
+   {
+    "look_at": "Ten recent releases",
+    "how": "Compare each with the agreement. It passed the checks, has a change record, and was either a kind approved in advance or approved by central IT.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "The same question twice",
+    "how": "Describe three made-up changes to the contact on each side, separately. Ask which ones need a review. The answers match.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Days lost waiting",
+    "how": "For launches in the past six months, count the days lost to a late approval. If there were none, check that the next launch has its review booked.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "All ten releases followed the agreement. The contacts agreed on two of three made-up changes, so we reworded one line, and no launch waited.",
+  "small_team": "One page is enough, as long as both sides sign it and renew it each year."
+ },
+ "see_also": []
+}

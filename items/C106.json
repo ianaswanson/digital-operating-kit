@@ -1,0 +1,471 @@
+{
+ "id": "C106",
+ "number": "7.10",
+ "previous_numbers": [],
+ "area": "Security and compliance",
+ "name": "Vulnerability response and reporting",
+ "what": "How fast critical and high findings are fixed, and a public page where outsiders can report a flaw",
+ "needed_by": "First 90 days",
+ "owner_role": "Tech lead",
+ "notes": "",
+ "risk": {
+  "level": "High",
+  "text": "Critical flaws sit unpatched for weeks, and an outsider who spots one has no safe way to report it."
+ },
+ "card": {
+  "story": "As a developer, I want clear fix deadlines for serious vulnerabilities and a way for outsiders to report flaws so that problems are handled fast and in private.",
+  "description": "This sets how quickly critical and high findings must be fixed and publishes a page explaining how to report a security issue. It may link to an existing organization disclosure page.",
+  "common": [
+   "Dependency alerts on the code host (GitHub Dependabot or GitLab dependency scanning)",
+   "Private security reports on the code host (GitHub private vulnerability reporting or GitLab confidential issues)",
+   "security.txt (RFC 9116)",
+   "CISA vulnerability disclosure policy template"
+  ],
+  "open_source": [
+   "Renovate (AGPL 3.0), dependency update pull requests",
+   "OSV-Scanner (Apache 2.0), dependency vulnerability scan",
+   "Trivy (Apache 2.0), container image scanning"
+  ],
+  "decision": "Choose how fast each severity must be fixed, and how outsiders can report a flaw. The usual default is a deadline per severity, for example 7 days for critical and 30 for high, counted from the alert, with dependency alerts on in every repository and a security.txt file pointing to a private reporting route. Link to the organization's disclosure page if one exists. The tradeoff: short deadlines cut the time attackers have but interrupt planned work, so reserve time for fixes in each cycle (9.8)."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "7.10",
+  "name": "Vulnerability response and reporting",
+  "what": {
+   "answer": "Vulnerability response and reporting sets how fast the team must fix security flaws by severity, and gives people outside the company a safe, published way to report a flaw they find.",
+   "category": "It is a policy with two halves: fix deadlines for flaws the team's own tools find, and a public [[vdp|vulnerability disclosure policy]] for flaws others find. It sits next to dependency scanning on the code host and the [[incident-process|incident process]].",
+   "analogy": "It is like a building's repair rules: a promise of how fast each kind of fault gets fixed, plus a number anyone can call to report one.",
+   "analogy_breaks": "A broken light can be reported in public, but a security flaw report must stay private until it is fixed, or attackers use it first."
+  },
+  "context": {
+   "center": "Vulnerability response",
+   "boxes": [
+    {
+     "label": "Dependency scanner",
+     "relation": "finds known flaws",
+     "side": "left"
+    },
+    {
+     "label": "Code scanning",
+     "relation": "finds code flaws",
+     "side": "left"
+    },
+    {
+     "label": "Outside reporter",
+     "relation": "reports privately",
+     "side": "left"
+    },
+    {
+     "label": "Developers",
+     "relation": "fix by deadline",
+     "side": "right"
+    },
+    {
+     "label": "Security lead",
+     "relation": "tracks overdue items",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, critical flaws sit unpatched for weeks, and an outsider who spots one has no safe way to tell the team.",
+   "paragraphs": [
+    "Every service depends on hundreds of open source packages, and new flaws in them are published every day. A [[dependency-scanner|dependency scanner]] can flag them automatically, but alerts alone change nothing. Without an agreed deadline, a critical alert competes with feature work and loses. Weeks later it is still open, and some flaws are attacked within days of being announced.",
+    "Some flaws are found by outsiders: a student, a customer who is also a security researcher, a vendor. If there is no published way to report, they may email a general inbox that nobody reads, give up, or post it publicly. A short policy tells them where to write, what to include, and that the company will not take legal action against good-faith reports."
+   ],
+   "gains": [
+    "Every finding has a deadline based on how dangerous it is",
+    "Outsiders know exactly where to send a report",
+    "Reports stay private until a fix is ready",
+    "Overdue fixes are visible, not quietly forgotten"
+   ],
+   "costs": [
+    "Urgent fixes interrupt planned work",
+    "Someone must watch the reporting inbox and reply on time",
+    "Some reports will be noise and still need a polite answer"
+   ],
+   "before": "A critical alert in the booking service sits unread for six weeks.",
+   "after": "The same alert gets an owner the same day and is fixed within the week."
+  },
+  "who": {
+   "answer": "The tech lead owns the deadlines, developers fix the findings, a named person answers outside reports, and whoever leads security watches the overall picture.",
+   "personas": [
+    {
+     "role": "Tech lead",
+     "icon": "shield",
+     "interaction": "sets deadlines and triages findings",
+     "cares": "That nothing critical sits open.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "fixes and merges the updates",
+     "cares": "Clear priority so security work is not squeezed out.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "person",
+     "interaction": "an outside researcher uses the reporting page",
+     "cares": "A quick reply and no legal threat.",
+     "frequency": "Rarely"
+    },
+    {
+     "role": "IT security",
+     "icon": "eye",
+     "interaction": "reviews overdue findings",
+     "cares": "One view of open risk across teams.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "approves any accepted delay",
+     "cares": "Knowing when a risk is being carried and why.",
+     "frequency": "Rarely"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Scanners and outside reports feed one queue, each finding gets a severity and a deadline, a developer fixes it, and anything late is escalated.",
+   "zones": [
+    "Finding",
+    "Code host",
+    "Follow-up"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "bug",
+     "title": "Scanner alert",
+     "detail": "Critical flaw in a package"
+    },
+    {
+     "zone": 0,
+     "icon": "mail",
+     "title": "Outside report",
+     "detail": "Via /.well-known/security.txt",
+     "arrow": "or"
+    },
+    {
+     "zone": 1,
+     "icon": "search",
+     "title": "Triage severity",
+     "detail": "Critical, high, medium, low",
+     "arrow": "same day",
+     "person": "Tech lead triages"
+    },
+    {
+     "zone": 1,
+     "icon": "clock",
+     "title": "Set the deadline",
+     "detail": "Example: critical 7 days",
+     "arrow": "assign"
+    },
+    {
+     "zone": 1,
+     "icon": "git",
+     "title": "Fix and merge",
+     "detail": "Scanner opens the update PR",
+     "arrow": "fix"
+    },
+    {
+     "zone": 2,
+     "icon": "chat",
+     "title": "Reply to reporter",
+     "detail": "Acknowledge in 3 business days",
+     "arrow": "if external"
+    },
+    {
+     "zone": 2,
+     "icon": "alert",
+     "title": "Escalate if late",
+     "detail": "Overdue list reviewed monthly",
+     "arrow": "past deadline"
+    }
+   ],
+   "walk": [
+    "A [[dependency-scanner|dependency scanner]] compares the packages a [[repository|repository]] uses with a database of published advisories and raises an alert when one has a known flaw. Code scanning tools look for flaws in the team's own code.",
+    "An outsider finds the reporting route through a [[security-txt|security.txt]] file on the website, or through the code host's private route on a public repository, such as GitHub private vulnerability reporting or a GitLab confidential issue. If the company already has a disclosure page, the team links to it.",
+    "The tech lead sets a severity, often starting from the [[cvss|CVSS]] score and adjusting for whether the flaw is reachable in this service and whether it is being exploited, for example if it is on the [[kev|Known Exploited Vulnerabilities]] list or has a high [[epss|EPSS]] score.",
+    "Each severity has a deadline the team agreed in advance. As an example, a team might choose 7 days for critical, 30 for high and 90 for medium.",
+    "A developer fixes it, often by merging the update [[pull-request|pull request]] the scanner opens, then deploys.",
+    "For outside reports, someone replies within the promised time. A template from CISA, the US government's cybersecurity agency, written for federal agencies, uses three business days. The same person keeps the reporter updated and thanks them once it is fixed.",
+    "Anything past its deadline goes on an overdue list. A delay needs the service owner to accept the risk in writing."
+   ],
+   "edge_cases": [
+    "What if there is no fix yet? The team reduces the risk another way, such as turning off the affected feature, and records it.",
+    "What if a reporter found personal data? They are asked to stop and not keep it, and the breach reporting steps under privacy law start.",
+    "What if the flaw is in a vendor's product? The team reports it to the vendor and tracks the vendor's fix like its own.",
+    "What if customers or the public install our software? Some laws, such as the EU Cyber Resilience Act, require reporting actively exploited flaws to authorities within 24 hours, and customers expect a published advisory once a fix ships."
+   ]
+  },
+  "when": {
+   "answer": "Fix deadlines apply from the first repository with dependencies, and the public reporting page is needed before the first public service launches.",
+   "fit": [
+    "Every repository with third-party packages",
+    "Public websites, apps and APIs",
+    "Open source code the team publishes",
+    "Services built by vendors on the team's behalf"
+   ],
+   "nofit": [
+    "Prototypes that never leave a sandbox",
+    "Systems run entirely by another team, which follow that team's process"
+   ],
+   "alternative": "Where the company or a parent organization already has a central disclosure page and fix standard, the team adopts those and only adds its own owner and tracking."
+  },
+  "example": {
+   "answer": "A researcher reported an exposed debug page on Larkway's business booking site, and the team acknowledged, fixed and thanked them within a week.",
+   "story": [
+    "A university student on a security internship books an airport ride through their employer's account on Larkway's new business booking site. They notice a debug page that shows server settings. They find the [[security-txt|security.txt]] file, which points to a reporting form and a short policy promising no legal action for good-faith reports.",
+    "The report arrives on a Monday. The tech lead replies the same day, confirms the page is real, and rates it medium: it reveals internal hostnames and server settings, but no secrets and no rider or business customer data.",
+    "The team's deadline for medium is 90 days, but the fix is small. A developer removes the debug page and adds a test that fails if it ever returns. It ships on Wednesday.",
+    "That same week a [[dependency-scanner|dependency scanner]] alert for a critical flaw in an image library used by the booking service is fixed in two days.",
+    "Without a published route, the student would likely have posted about it online, and the alert would have waited behind the launch work."
+   ],
+   "timeline": [
+    {
+     "when": "Monday 9am",
+     "what": "Outside report arrives"
+    },
+    {
+     "when": "Monday 2pm",
+     "what": "Acknowledged and rated medium"
+    },
+    {
+     "when": "Wednesday",
+     "what": "Debug page removed, test added"
+    },
+    {
+     "when": "Friday",
+     "what": "Reporter thanked, report closed"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "vdp",
+    "term": "Vulnerability disclosure policy",
+    "def": "A public page that tells outsiders how to report a security flaw, what is in scope, what to avoid, and that good-faith reporters will not face legal action."
+   },
+   {
+    "slug": "incident-process",
+    "term": "Incident process",
+    "def": "The team's standard steps for handling anything that breaks or goes wrong in a live service."
+   },
+   {
+    "slug": "dependency-scanner",
+    "term": "Dependency scanner",
+    "def": "A tool that alerts you when a package your code uses has a known security flaw, and can open a pull request that updates it.",
+    "example": "for example Dependabot, Renovate or Snyk"
+   },
+   {
+    "slug": "repository",
+    "term": "Repository",
+    "def": "A folder of files tracked by Git that keeps every version and who changed it."
+   },
+   {
+    "slug": "security-txt",
+    "term": "security.txt",
+    "def": "A small text file at /.well-known/security.txt on a website that says where to report security issues. It is defined in RFC 9116 and must include a contact and an expiry date."
+   },
+   {
+    "slug": "cvss",
+    "term": "CVSS",
+    "def": "The Common Vulnerability Scoring System, a standard 0 to 10 score for how severe a security flaw is. Version 4.0 is the current one."
+   },
+   {
+    "slug": "pull-request",
+    "term": "Pull request",
+    "def": "A request to merge a set of changes into shared code. Teammates read it and approve it before it is merged."
+   },
+   {
+    "slug": "kev",
+    "term": "Known Exploited Vulnerabilities list",
+    "def": "A list kept by CISA, the US government's cybersecurity agency, of flaws known to be used in real attacks."
+   },
+   {
+    "slug": "epss",
+    "term": "EPSS",
+    "def": "Exploit Prediction Scoring System, a daily score from FIRST that estimates how likely a flaw is to be exploited soon."
+   }
+  ],
+  "sources": [
+   {
+    "title": "About Dependabot alerts (GitHub Docs)",
+    "url": "https://docs.github.com/en/code-security/concepts/supply-chain-security/dependabot-alerts"
+   },
+   {
+    "title": "Configuring private vulnerability reporting (GitHub Docs)",
+    "url": "https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/configure-for-a-repository"
+   },
+   {
+    "title": "RFC 9116: A File Format to Aid in Security Vulnerability Disclosure",
+    "url": "https://www.rfc-editor.org/info/rfc9116/"
+   },
+   {
+    "title": "Vulnerability Disclosure Policy Template (CISA)",
+    "url": "https://www.cisa.gov/resources-tools/resources/vulnerability-disclosure-policy-template"
+   },
+   {
+    "title": "CVSS v4.0 (FIRST)",
+    "url": "https://www.first.org/cvss/v4.0/"
+   }
+  ],
+  "source_note": "Drawn from GitHub Docs, RFC 9116, the CISA policy template and FIRST, read 23 December 2026. Fix deadlines shown are examples, not a standard."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Core text made neutral"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Tech lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "Practice travels"
+ },
+ "roles": {
+  "does": "tl",
+  "works_with": [
+   "sec",
+   "dev",
+   "legal",
+   "dso"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "No way for outsiders to report a flaw",
+   "Fix deadlines that are never met",
+   "Vulnerabilities tracked in a private spreadsheet"
+  ],
+  "key_questions": [
+   "How does someone outside report a security problem?",
+   "How fast do we fix a critical one?"
+  ],
+  "signs": [
+   "A public reporting route exists and is answered",
+   "Critical fixes meet the deadline"
+  ],
+  "measure": "Days to fix critical vulnerabilities",
+  "depends_on": [
+   "C060"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "A fix deadline for each severity, for example 7 days for critical and 30 for high, counted from the alert. If customers install your software, it also says which authorities must be told about flaws under attack."
+   },
+   {
+    "kind": "Setting",
+    "text": "Dependency alerts switched on in every repository, feeding one queue."
+   },
+   {
+    "kind": "Tool",
+    "text": "A security.txt file on your website that points to a private way to report a flaw, or to your organization's disclosure page."
+   },
+   {
+    "kind": "People",
+    "text": "Someone who sets the severity, and someone who answers outside reporters within the promised time and keeps them updated."
+   },
+   {
+    "kind": "Record",
+    "text": "An overdue list. Each late fix has the service owner's written acceptance."
+   }
+  ],
+  "status": {
+   "have": "Alerts are on in every repository, and each severity has a deadline that is met or that the service owner has agreed in writing to miss. Outsiders can find a private way to report a flaw, and someone answers within the promised time.",
+   "partial": "Only part of this works: some repositories have no alerts, fixes run late without anyone accepting it, or outsiders have no route or get no answer.",
+   "missing": "There are no fix deadlines, nobody follows up on alerts, and an outsider has nowhere to report a flaw."
+  },
+  "proof": [
+   {
+    "look_at": "A test report",
+    "how": "From an outside email address, find the reporting route on your website and send a report clearly marked as a test. A person replies within the promised time, and the report stays private.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "Fix times",
+    "how": "For every critical and high finding closed since the last look, count the days from alert to live fix and compare with the deadline. If there were none, confirm alerts are on in every repository.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "The overdue list",
+    "how": "Each late fix has a reason, a new date and the service owner's name.",
+    "when": "Monthly"
+   }
+  ],
+  "proof_example": "The test report got a reply the next morning. Both critical findings were fixed within 7 days, and eight of nine high ones within 30. The service owner accepted the late one in writing."
+ },
+ "see_also": [
+  {
+   "framework": "EnterpriseReady",
+   "item": "Product Security",
+   "url": "https://www.enterpriseready.io/",
+   "match": "covered"
+  },
+  {
+   "framework": "OWASP SAMM v2",
+   "item": "Defect Management",
+   "url": "https://owaspsamm.org/model/",
+   "match": "covered"
+  },
+  {
+   "framework": "US Digital Services Playbook",
+   "item": "Manage security and privacy through reusable processes",
+   "url": "https://playbook.usds.gov/",
+   "match": "covered"
+  }
+ ]
+}

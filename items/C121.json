@@ -1,0 +1,430 @@
+{
+ "id": "C121",
+ "number": "9.3",
+ "previous_numbers": [],
+ "area": "Running the team",
+ "name": "Decision log",
+ "what": "Product and organization decisions written down with who made them and why",
+ "needed_by": "Before first launch",
+ "owner_role": "Product lead",
+ "notes": "ADRs (3.8) cover technical decisions only. Review suggested combining into 3.8",
+ "risk": {
+  "level": "Low",
+  "text": "Months later nobody remembers why a choice was made, so it gets reargued or quietly reversed."
+ },
+ "card": {
+  "story": "As a product lead, I want product and organization decisions written down with who decided and why so that we don't relitigate settled questions every month.",
+  "description": "A decision log records important non-technical decisions: what was decided, the options, who decided and why. Technical decisions are kept separately in architecture decision records.",
+  "common": [
+   "Decision log in the repo or wiki",
+   "MADR template adapted for product decisions",
+   "DACI decision framework",
+   "Discussion threads for open decisions, for example GitHub Discussions or GitLab issues"
+  ],
+  "open_source": [
+   "MADR (MIT or CC0), decision record template"
+  ],
+  "decision": "Choose where product and organization decisions live: a log of their own, or one folder shared with technical decision records (3.8). The usual default is a separate log in the same short format, linked to the technical records, with entries superseded, never edited. The tradeoff: two places to look, but each stays short and near the people who use it. Log only decisions likely to be questioned later."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "9.3",
+  "name": "Decision log",
+  "what": {
+   "answer": "A decision log is a running list of the team's important product and organization decisions, each written as a short entry saying what was decided, what else was considered, who decided and why.",
+   "category": "It is a practice, kept as a folder of short files or one page in the team's [[repository|repository]] or wiki. It sits beside [[adr|architecture decision records]], which hold technical decisions, and uses the same idea for everything else: scope, priorities, policies and who owns what.",
+   "analogy": "It is like the minutes of a board meeting, cut down to only the motions that passed and the reasons given.",
+   "analogy_breaks": "Board minutes record every meeting in order, while a decision log keeps one entry per decision, however many meetings it took."
+  },
+  "context": {
+   "center": "Decision log",
+   "boxes": [
+    {
+     "label": "Product lead",
+     "relation": "writes entries",
+     "side": "left"
+    },
+    {
+     "label": "Business owner",
+     "relation": "approves decisions",
+     "side": "left"
+    },
+    {
+     "label": "Work tracking board",
+     "relation": "links the work",
+     "side": "right"
+    },
+    {
+     "label": "Architecture records",
+     "relation": "hold tech choices",
+     "side": "right"
+    },
+    {
+     "label": "Legal and audit",
+     "relation": "may ask for it",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, settled questions are argued again every few months, because nobody can find who decided, what the options were or why one won.",
+   "paragraphs": [
+    "Small teams decide things all the time in meetings and chat threads. Should the first release support group bookings? Who answers customers' emails about invoices? A month later, a new person asks the same question, the people who decided are on leave, and the chat thread is buried. The team either argues it again or guesses.",
+    "A decision log makes each decision a findable object. The entry names the decision, the options, the person with final say and the reasons. When conditions change, the team writes a new entry that replaces the old one instead of quietly editing history."
+   ],
+   "gains": [
+    "Settled questions stay settled unless something real changes",
+    "New staff learn why things are the way they are in an hour",
+    "It is clear who had the final say on each choice",
+    "Leaders, auditors and legal staff can find decisions quickly"
+   ],
+   "costs": [
+    "Someone must write each entry soon after the decision, which takes ten to twenty minutes",
+    "The team must agree on which decisions are big enough to log",
+    "Entries may be read in an audit or a dispute, so they need careful, factual wording"
+   ],
+   "before": "The team spends a third meeting arguing whether group bookings were ever in scope.",
+   "after": "Someone links entry 014, which shows the business owner cut group bookings in January and why."
+  },
+  "who": {
+   "answer": "The product lead usually drives and records decisions, a named approver makes each call, and everyone reads the log.",
+   "personas": [
+    {
+     "role": "Product lead",
+     "icon": "list",
+     "interaction": "drives decisions and writes the entries",
+     "cares": "That each decision has one named approver.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "checks it for clear scope before building",
+     "cares": "Not building something that was already cut.",
+     "frequency": "When a question comes up"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "approves decisions as the business owner",
+     "cares": "That their call and their reasons are written as they meant them.",
+     "frequency": "A few times a month"
+    },
+    {
+     "role": "Designer and researcher",
+     "icon": "person",
+     "interaction": "reads it to learn the history when new",
+     "cares": "Understanding why things are the way they are.",
+     "frequency": "First weeks"
+    },
+    {
+     "role": "Legal counsel",
+     "icon": "doc",
+     "interaction": "may need it in an audit or dispute",
+     "cares": "That entries can be found and exported.",
+     "frequency": "A few times a year"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Each decision gets a numbered entry with a fixed set of headings, a named approver signs off, and later changes add a new entry that marks the old one replaced.",
+   "zones": [
+    "Meeting or thread",
+    "Repository",
+    "Team"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "chat",
+     "title": "Question raised",
+     "detail": "Group bookings in release 1?"
+    },
+    {
+     "zone": 0,
+     "icon": "person",
+     "title": "Name the roles",
+     "detail": "Driver, Approver, Contributors",
+     "arrow": "big enough?"
+    },
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "Lay out options",
+     "detail": "3 options with cost and risk",
+     "arrow": "gather input"
+    },
+    {
+     "zone": 0,
+     "icon": "flag",
+     "title": "Approver decides",
+     "detail": "One person makes the call",
+     "arrow": "options ready",
+     "person": "Approver decides"
+    },
+    {
+     "zone": 1,
+     "icon": "doc",
+     "title": "Write the entry",
+     "detail": "decisions/014-group-bookings.md",
+     "arrow": "within 2 days"
+    },
+    {
+     "zone": 1,
+     "icon": "git",
+     "title": "Review and merge",
+     "detail": "Approver checks the wording",
+     "arrow": "pull request"
+    },
+    {
+     "zone": 2,
+     "icon": "mail",
+     "title": "Tell those affected",
+     "detail": "Link posted in team channel",
+     "arrow": "merged"
+    },
+    {
+     "zone": 1,
+     "icon": "clock",
+     "title": "Supersede if needed",
+     "detail": "015 replaces 014, both kept",
+     "arrow": "months later"
+    }
+   ],
+   "walk": [
+    "A question comes up that affects scope, people or policy. The product lead checks whether it is big enough to log: hard to undo, affects people outside the team, or likely to be asked again.",
+    "The team names the roles using [[daci|DACI]]. The driver runs the process. The approver makes the final call. Contributors give advice. Informed people hear the result.",
+    "The driver writes up two or three real options with their costs and risks, and collects advice from contributors.",
+    "The approver decides. There is one approver per decision, so there is no doubt later about who had the final say.",
+    "Within two days, the driver writes a numbered entry with fixed headings: decision, date, approver, options considered, reasons, and what would make the team revisit it.",
+    "The entry goes through a [[pull-request|pull request]] so the approver can confirm it says what they meant. Merging records the date and the reviewer.",
+    "The driver posts a link where informed people will see it, such as the team channel or a weekly update.",
+    "If the decision changes later, the team writes a new entry and marks the old one [[superseded|superseded]] with a link forward. The old entry is never edited or deleted."
+   ],
+   "edge_cases": [
+    "What if a decision was made in a hallway? The driver still writes the entry and asks the approver to confirm it in review.",
+    "What if the decision is confidential, such as a staffing matter, legal advice or an unfixed security hole? Keep it in a restricted place, with only a neutral line in the open log.",
+    "What if someone disagrees after the fact? They can raise new facts, and if those change the picture the team writes a new entry. Disagreement alone does not reopen it."
+   ]
+  },
+  "when": {
+   "answer": "Log decisions that are hard to undo, affect people outside the team, or are likely to be questioned later.",
+   "fit": [
+    "Cutting or adding scope for a release",
+    "Choosing who owns or supports a service",
+    "Policy choices, such as what data a form collects",
+    "Choices a customer, investor or auditor may ask about later"
+   ],
+   "nofit": [
+    "Day-to-day choices such as which ticket to pick up next",
+    "Technical design choices, which belong in [[adr|architecture decision records]]",
+    "Decisions already written in a contract or company policy"
+   ],
+   "alternative": "For small, reversible choices, a comment on the ticket in the work tracking board is enough."
+  },
+  "example": {
+   "answer": "A decision log entry stopped a third argument about group bookings at Larkway and made a later change of mind clean and traceable.",
+   "story": [
+    "The team was building scheduled rides for business. In January, the head of Larkway for Business had to choose whether release 1 would include group bookings, where one booking sends a van for six or more travelers. The product lead drove the decision using [[daci|DACI]].",
+    "The options were: build group bookings now and slip launch by six weeks; launch without them and let companies book several cars; or launch with a simple group request form handled by staff. The head of Larkway for Business, as approver, chose the request form. The product lead wrote entry 014 with the reasons: launch by 2 March and low demand seen in early interviews.",
+    "In February, a developer new to the team asked why group bookings were missing. Instead of a meeting, the product lead linked entry 014. They read it in five minutes and moved on.",
+    "In September, request forms showed far more group demand than expected. The team wrote entry 029, which [[superseded|supersedes]] 014 and adds group bookings to the next cycle. Both entries stay, so anyone can see what was decided when and why it changed.",
+    "Without the log, the January reasoning would have lived only in a chat thread, and the September change could have looked to business customers like the team ignoring an earlier promise."
+   ],
+   "timeline": [
+    {
+     "when": "5 January",
+     "what": "Approver picks the request form option"
+    },
+    {
+     "when": "6 January",
+     "what": "Entry 014 merged"
+    },
+    {
+     "when": "10 February",
+     "what": "New developer reads 014, no meeting"
+    },
+    {
+     "when": "2 March",
+     "what": "Business booking launches"
+    },
+    {
+     "when": "12 Sept",
+     "what": "Entry 029 supersedes 014"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "repository",
+    "term": "Repository",
+    "def": "A folder of files tracked by Git that keeps every past version and who changed it."
+   },
+   {
+    "slug": "adr",
+    "term": "Architecture decision record (ADR)",
+    "def": "A short document recording one technical decision, its context and its consequences. The format was popularized by Michael Nygard in 2011."
+   },
+   {
+    "slug": "daci",
+    "term": "DACI",
+    "def": "A way to assign roles for a decision: Driver, who runs the process; Approver, the one person who decides; Contributors, who advise; and Informed, who are told the outcome.",
+    "example": "for example, product lead as driver and the business owner as approver"
+   },
+   {
+    "slug": "pull-request",
+    "term": "Pull request",
+    "def": "A request to merge a set of changes into the main version of the files. Teammates read it, comment and approve before it is merged."
+   },
+   {
+    "slug": "superseded",
+    "term": "Superseded",
+    "def": "Replaced by a newer decision. The old entry stays in the log, marked as replaced, with a link to the entry that replaced it."
+   }
+  ],
+  "sources": [
+   {
+    "title": "DACI Decision-Making Framework (Atlassian Team Playbook)",
+    "url": "https://www.atlassian.com/team-playbook/plays/daci"
+   },
+   {
+    "title": "Architecture Decision Record (Martin Fowler)",
+    "url": "https://www.martinfowler.com/bliki/ArchitectureDecisionRecord.html"
+   }
+  ],
+  "source_note": "Drawn from Atlassian's DACI play and Martin Fowler's article on decision records. Page dated 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Product lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "General practice",
+  "reach": "Any team",
+  "travels": "As code: reviewed text"
+ },
+ "roles": {
+  "does": "pl",
+  "works_with": [
+   "dso"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Decisions made in meetings and forgotten",
+   "The same question decided twice",
+   "A log nobody can find"
+  ],
+  "key_questions": [
+   "Where would we look up why we decided this?",
+   "Who can make which decisions?"
+  ],
+  "signs": [
+   "Team decisions are logged with date and reason",
+   "Old decisions are easy to find"
+  ],
+  "measure": "Decisions revisited because nobody recorded them",
+  "depends_on": []
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Record",
+    "text": "One log for product and organization decisions, in a place the whole team can open."
+   },
+   {
+    "kind": "Written rule",
+    "text": "A short format: the decision, the date, who approved it, the options, the reasons, and what would make the team look again."
+   },
+   {
+    "kind": "Written rule",
+    "text": "A test for what goes in: hard to undo, affects people outside the team, or likely to be asked again."
+   },
+   {
+    "kind": "People",
+    "text": "One approver for each decision, and one person who writes the entry within two days."
+   },
+   {
+    "kind": "Written rule",
+    "text": "When a decision changes, add a new entry and mark the old one replaced. Never edit or delete the old one."
+   }
+  ],
+  "status": {
+   "have": "The log exists, the team knows what belongs in it, and recent big decisions are there.",
+   "partial": "The log exists but recent big decisions are missing, or entries leave out who decided or why.",
+   "missing": "Decisions live in meetings, chat and memory."
+  },
+  "proof": [
+   {
+    "look_at": "The last three big calls",
+    "how": "Name the three biggest decisions of the past quarter from memory. Each has an entry with a name, a date and reasons.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "A search test",
+    "how": "Ask someone who was not there to find why one of them was made. They find it in a few minutes.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "All three of last quarter's big decisions are in the log. A new teammate found the reason for one in two minutes.",
+  "small_team": "One shared page with a dated paragraph for each decision is enough."
+ },
+ "see_also": [
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "Approval & Handoff",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "covered"
+  },
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "Rule: audit trail and saved state for each piece of work",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "partial"
+  }
+ ]
+}

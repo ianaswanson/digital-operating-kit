@@ -1,0 +1,432 @@
+{
+ "id": "C080",
+ "number": "5.15",
+ "previous_numbers": [],
+ "area": "Cloud platform",
+ "name": "Disaster recovery plan",
+ "what": "What happens if a region or service fails, and how long recovery takes",
+ "needed_by": "First 90 days",
+ "owner_role": "Platform and operations lead",
+ "notes": "",
+ "risk": {
+  "level": "High",
+  "text": "A regional cloud outage takes services down with no plan, so recovery is improvised and takes days."
+ },
+ "card": {
+  "story": "As a product lead, I want a written plan for a region or service outage so that we know how long recovery takes and customers get an honest answer.",
+  "description": "A disaster recovery plan sets how much data the team can afford to lose and how fast each service must return. It then names the steps, such as restoring to another region, and is tested.",
+  "common": [
+   "Recovery time and recovery point objectives (RTO and RPO) per service",
+   "Backups and storage copied to a second region",
+   "Written recovery steps with a named decision-maker",
+   "Timed recovery drills"
+  ],
+  "open_source": [],
+  "decision": "Choose how long each service may be down and how much data it may lose, then the cheapest setup that meets both. The usual default is to redeploy from code and restore from backups in a second region, agreed with the service owner and proven in a drill. The tradeoff: a second copy running all the time recovers fastest but roughly doubles the cost."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "5.15",
+  "name": "Disaster recovery plan",
+  "what": {
+   "answer": "A disaster recovery plan is a short written document, per service, that says how much data the team can afford to lose, how quickly the service must come back after a major failure such as a whole cloud region going down, and the exact steps to get it back, tested on a schedule.",
+   "category": "It is a plan and a practice, built on two targets, [[rto|RTO]] and [[rpo|RPO]], and on cloud features such as [[geo-redundant|geo-redundant]] storage and backups and a second [[region|region]]. AWS, Google Cloud and Azure all offer these. It goes beyond everyday backups (5.10) and is proven by restore and incident drills (6.13).",
+   "analogy": "It is like a city's emergency operations plan for an earthquake: it names who decides, which building becomes the backup office, and how long each service may be down, and it is rehearsed before anything happens.",
+   "analogy_breaks": "An emergency plan assumes damage you can see, but a cloud region can fail partly, so the plan must say who decides when to switch and what 'down' means."
+  },
+  "context": {
+   "center": "Disaster recovery",
+   "boxes": [
+    {
+     "label": "Product lead",
+     "relation": "sets the targets",
+     "side": "left"
+    },
+    {
+     "label": "Service owner",
+     "relation": "agrees on the downtime",
+     "side": "left"
+    },
+    {
+     "label": "Primary region",
+     "relation": "normally runs it",
+     "side": "right"
+    },
+    {
+     "label": "Secondary region",
+     "relation": "takes over",
+     "side": "right"
+    },
+    {
+     "label": "Status page",
+     "relation": "tells customers",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, a large outage turns into hours of improvised decisions under pressure, nobody knows what customers were promised, and the recovery may lose more data than anyone expected.",
+   "paragraphs": [
+    "Everyday problems, like a bad deploy or a deleted file, are handled by rollbacks and backups. A disaster is bigger: a whole cloud [[region|region]] has trouble, a key outside service is down for a day, or ransomware locks a database. In those moments people need to know, in advance, whether to wait or to move, who decides, and what to tell customers.",
+    "The plan starts with two numbers agreed with the business owner. [[rto|RTO]] is how long the service may be down. [[rpo|RPO]] is how much recent data it may lose, measured in time. A booking service might accept four hours down and one hour of lost data. A help page might accept a day. Those numbers decide how much to spend, from simply restoring backups in another region to running a second copy all the time."
+   ],
+   "gains": [
+    "Recovery follows written steps instead of guesswork",
+    "Business owners know honestly how long an outage might last",
+    "Spending on resilience matches how critical each service is",
+    "Drills reveal gaps before a real disaster does"
+   ],
+   "costs": [
+    "Writing and drilling the plan takes time each year",
+    "Lower targets mean higher cost, sometimes double for a standing second copy",
+    "Some settings, such as cross-region database backup, are easiest to choose when the resource is created"
+   ],
+   "before": "A region outage hits, and three people argue for two hours about whether to rebuild elsewhere.",
+   "after": "The on-call lead opens the plan, sees the four-hour target, and starts the documented restore in the second region."
+  },
+  "who": {
+   "answer": "The product lead and service owner set the targets, the platform lead designs and drills the recovery, the on-call responder follows it, and customers feel the result.",
+   "personas": [
+    {
+     "role": "Product lead",
+     "icon": "person",
+     "interaction": "agrees recovery targets with the business owner",
+     "cares": "That promises to customers are honest.",
+     "frequency": "Yearly per service"
+    },
+    {
+     "role": "Platform and operations lead",
+     "icon": "cloud",
+     "interaction": "designs recovery steps and runs the drills",
+     "cares": "That the steps actually meet the targets.",
+     "frequency": "Twice a year"
+    },
+    {
+     "role": "On-call responder",
+     "icon": "alert",
+     "interaction": "follows the plan during a real disaster",
+     "cares": "Clear steps and a clear decision-maker.",
+     "frequency": "Rarely, under pressure"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "agrees how long business bookings may be down",
+     "cares": "That no company's booked airport ride is lost.",
+     "frequency": "Yearly"
+    },
+    {
+     "role": "Communications and web",
+     "icon": "chat",
+     "interaction": "uses the plan's message templates in an outage",
+     "cares": "Telling customers something accurate, quickly.",
+     "frequency": "Each major outage"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The team sets [[rto|RTO]] and [[rpo|RPO]] per service, picks a recovery pattern that meets them, writes the steps and the decision rules, and proves it with a timed drill.",
+   "zones": [
+    "Plan",
+    "Cloud account",
+    "Drill"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "people",
+     "title": "Agree targets",
+     "detail": "RTO 4 hours, RPO 1 hour",
+     "person": "Service owner agrees"
+    },
+    {
+     "zone": 0,
+     "icon": "gear",
+     "title": "Pick a pattern",
+     "detail": "Cold standby in second region",
+     "arrow": "then"
+    },
+    {
+     "zone": 1,
+     "icon": "database",
+     "title": "Copy data away",
+     "detail": "Cross-region backup on",
+     "arrow": "configure"
+    },
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Write the steps",
+     "detail": "Who decides, what to run, order",
+     "arrow": "document"
+    },
+    {
+     "zone": 0,
+     "icon": "flag",
+     "title": "Set the trigger",
+     "detail": "Declare after 30 min down",
+     "arrow": "and"
+    },
+    {
+     "zone": 2,
+     "icon": "clock",
+     "title": "Timed drill",
+     "detail": "Restored in 3 h 10 min",
+     "arrow": "twice a year"
+    },
+    {
+     "zone": 0,
+     "icon": "check",
+     "title": "Update the plan",
+     "detail": "Fix the slow step found",
+     "arrow": "lessons"
+    }
+   ],
+   "walk": [
+    "The product lead agrees on an [[rto|RTO]] and [[rpo|RPO]] with the service owner, for example four hours and one hour for business ride bookings.",
+    "The platform lead picks a pattern that meets them. A [[cold-standby|cold standby]], where the second [[region|region]] is built only when needed, costs least and suits targets measured in hours.",
+    "Data is copied out of the main region, for example with [[geo-redundant|geo-redundant]] database backups. These copies can run up to an hour behind, so a tighter [[rpo|RPO]] needs a live copy of the database in the second [[region|region]].",
+    "The steps are written down: who declares a disaster, which [[pipeline|pipeline]] rebuilds the service in the second [[region|region]], how DNS, the internet's address book, is changed to point at the new copy, and in what order.",
+    "The plan sets the trigger, such as declaring a disaster if the main region has been down for half an hour with no estimate from the cloud provider. The wait counts toward the [[rto|RTO]].",
+    "Twice a year the team runs a timed drill in a non-production copy and compares the result with the targets.",
+    "Anything slow or confusing is fixed in the plan, which is reviewed at least every six months."
+   ],
+   "edge_cases": [
+    "What if the plan itself is stored in the failed region, or [[infrastructure-as-code|infrastructure as code]] is missing? Keep copies of the plan, scripts and contact list outside the region. Rebuilding by hand rarely meets an [[rto|RTO]] of hours, which is one reason 5.11 matters.",
+    "What about rented services we depend on, such as a payments or maps provider? The plan records each vendor's own recovery commitment and what the team does while waiting.",
+    "What if only one data center in the [[region|region]] fails? That is more common than losing the whole region. Running copies of the app and database in two or more availability zones, which are separate sites within one region, usually handles it without a recovery plan."
+   ]
+  },
+  "when": {
+   "answer": "Every production service needs at least a short plan, with more investment for services customers depend on at urgent or time-bound moments.",
+   "fit": [
+    "Services with deadlines, such as a booked airport ride",
+    "Services holding data that cannot be recreated",
+    "Anything with a written commitment to customers",
+    "Services that ransomware could target"
+   ],
+   "nofit": [
+    "Prototypes and internal experiments",
+    "Static pages that can be rebuilt from code in minutes, which need only a line saying so",
+    "Small everyday failures, which are handled by rollback (4.5) and backups (5.10)"
+   ],
+   "alternative": "For low-priority services, the plan can simply be 'restore from backups when the region returns', written down and agreed with the service owner."
+  },
+  "example": {
+   "answer": "A timed drill showed the business booking recovery would miss its four-hour target, and the team fixed the slow steps before a real outage found them.",
+   "story": [
+    "The head of Larkway for Business agrees that scheduled business bookings may be down for at most four hours and may lose at most one hour of new bookings. The product lead records this as the service's [[rto|RTO]] and [[rpo|RPO]].",
+    "The platform lead chooses a [[cold-standby|cold standby]] in a second [[region|region]], turns on [[geo-redundant|geo-redundant]] database backup and writes the recovery steps.",
+    "In the first drill, the team rebuilds a copy of the service in the second region. It takes five hours and forty minutes, and the restored data is 35 minutes old, inside the one-hour limit. Most of the time goes on waiting for the one person with access to the DNS host, and on finding a pricing service key that existed only in the main region's secrets store.",
+    "The team gives a second owner DNS access and copies the needed secrets to the second region. The next drill takes three hours and ten minutes. The communications lead also adds a message template for the status page and for business customers' travel managers.",
+    "Without the drill, the team would have discovered that recovery took nearly six hours during a real outage, on a morning full of booked airport rides."
+   ],
+   "timeline": [
+    {
+     "when": "February",
+     "what": "Targets agreed: 4 hours, 1 hour"
+    },
+    {
+     "when": "March",
+     "what": "Cross-region backup on, steps written"
+    },
+    {
+     "when": "April drill",
+     "what": "Recovery takes 5 h 40 min"
+    },
+    {
+     "when": "May",
+     "what": "DNS and secret gaps fixed"
+    },
+    {
+     "when": "June drill",
+     "what": "Recovery takes 3 h 10 min"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "rto",
+    "term": "RTO",
+    "def": "Recovery time objective: the longest a service may be down after a disaster before the harm is unacceptable."
+   },
+   {
+    "slug": "rpo",
+    "term": "RPO",
+    "def": "Recovery point objective: the most recent data a service may lose in a disaster, measured in time.",
+    "example": "for example, an RPO of one hour means losing at most the last hour of bookings"
+   },
+   {
+    "slug": "region",
+    "term": "Region",
+    "def": "A cloud provider's group of data centers in one geographic area. A service usually runs in one region and can be rebuilt in another."
+   },
+   {
+    "slug": "geo-redundant",
+    "term": "Geo-redundant",
+    "def": "Storage or backups that are automatically copied to a second region far from the first, so a regional failure does not destroy them."
+   },
+   {
+    "slug": "cold-standby",
+    "term": "Cold standby",
+    "def": "A recovery pattern where little or nothing runs in the second region until a disaster, then the service is built there. It is cheapest but slowest. AWS calls it backup and restore."
+   },
+   {
+    "slug": "pipeline",
+    "term": "Pipeline",
+    "def": "An automated sequence of steps that builds and deploys a service. In disaster recovery, it rebuilds the service in a new region."
+   },
+   {
+    "slug": "infrastructure-as-code",
+    "term": "Infrastructure as code",
+    "def": "Describing cloud resources in text files kept in Git, so a whole environment can be rebuilt in another region from the same files. See 5.11."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Disaster recovery options in the cloud (AWS whitepaper)",
+    "url": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"
+   },
+   {
+    "title": "Architecture strategies for disaster recovery (Microsoft Learn)",
+    "url": "https://learn.microsoft.com/azure/well-architected/reliability/disaster-recovery"
+   }
+  ],
+  "source_note": "Drawn from the AWS disaster recovery whitepaper and the Well-Architected Framework guidance on disaster recovery, read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Platform and operations lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: reviewed text"
+ },
+ "roles": {
+  "does": "plat",
+  "works_with": [
+   "dso",
+   "pl",
+   "oc"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": [
+   "charges",
+   "public_sector"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "A recovery plan that has never been tested",
+   "Recovery depends on one person",
+   "No agreed recovery time",
+   "Planning only for a lost region, not for a locked, deleted or taken-over cloud account"
+  ],
+  "key_questions": [
+   "How long can this service be down, and how much data can we lose?",
+   "When did we last practice recovery?"
+  ],
+  "signs": [
+   "Recovery targets are agreed and tested",
+   "The plan is practiced twice a year"
+  ],
+  "measure": "Time to recover in the last drill",
+  "depends_on": [
+   "C075",
+   "C076"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "For each service, how long it may be down and how much data it may lose, agreed with its owner. A low-priority service may simply wait for the region to return, if the owner agrees in writing."
+   },
+   {
+    "kind": "Written rule",
+    "text": "Recovery steps in order: who declares a disaster and when, what is rebuilt, and how traffic moves. They cover a lost region and a locked, deleted or taken-over account."
+   },
+   {
+    "kind": "Setting",
+    "text": "Backups, needed secrets, the plan and the contact list are copied outside the main region."
+   },
+   {
+    "kind": "People",
+    "text": "At least two people who can carry out every step."
+   },
+   {
+    "kind": "Routine",
+    "text": "A timed drill twice a year, in a non-production copy."
+   }
+  ],
+  "status": {
+   "have": "Every production service has agreed limits and a written plan for losing a region or an account. What the plan needs is kept outside the main region, more than one person can run it, and it is practiced twice a year.",
+   "partial": "Some limits or steps are written, but a service has none, its owner has not agreed, the plan rests on one person or ignores a lost account, copies it needs sit only in the main region, or drills are not twice a year.",
+   "missing": "No limits are agreed and no plan is written, so recovery would be worked out during the outage."
+  },
+  "proof": [
+   {
+    "look_at": "A timed drill",
+    "how": "Rebuild a test copy in the second region from the written steps, led by someone who did not write them. Compare the time taken and the age of the restored data with the limits.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Without the main region",
+    "how": "Pretend the main region is gone. The second person opens the plan, scripts, contacts and backups, and signs in where DNS is managed, changing nothing.",
+    "when": "Every 3 months"
+   }
+  ],
+  "proof_example": "The drill took 3 hours 20 minutes against a limit of four hours, with data 30 minutes old against a limit of one hour. The second person could open everything except the contact list, which has been copied."
+ },
+ "see_also": [
+  {
+   "framework": "US Digital Services Playbook",
+   "item": "Deploy in a flexible hosting environment",
+   "url": "https://playbook.usds.gov/",
+   "match": "covered"
+  }
+ ]
+}

@@ -1,0 +1,434 @@
+{
+ "id": "C213",
+ "number": "1.18",
+ "previous_numbers": [],
+ "area": "Product",
+ "name": "Billing and payments",
+ "what": "Taking payments, running subscriptions, sending invoices and receipts, handling refunds, cancellations, failed cards and sales tax or VAT, through a payment provider so card details never touch your servers",
+ "needed_by": "Before first launch",
+ "owner_role": "Tech lead",
+ "notes": "",
+ "risk": {
+  "level": "High",
+  "text": "Card data handled directly brings hundreds of security controls, sales tax goes uncollected, failed payments go unnoticed, and customers are charged twice or not at all."
+ },
+ "card": {
+  "story": "As a customer, I want to pay securely, get a receipt and fix a failed card myself, so that I keep my service without emailing anyone.",
+  "description": "A payment provider holds card details and runs the subscriptions. The product listens for its events to turn access on and off. Receipts, invoices, refunds, failed-payment retries and sales tax are handled by the provider or a merchant of record.",
+  "common": [
+   "Stripe Billing with Stripe Tax (you are the seller)",
+   "Paddle as merchant of record (Paddle is the seller)",
+   "Stripe Managed Payments, Stripe's merchant of record product",
+   "Chargebee or Recurly on top of a payment provider"
+  ],
+  "open_source": [
+   "Lago (AGPL v3) billing and invoicing",
+   "Kill Bill (Apache 2.0) subscription billing"
+  ],
+  "decision": "Choose between being the seller yourself, with a payment provider plus a tax tool, or using a merchant of record that is the seller for you. The usual default for a small team selling software in many places is a merchant of record; for a team selling mostly in one country, or selling physical goods or in-person services, it is a payment provider with a tax tool, because merchants of record such as Paddle and Stripe Managed Payments accept only digital products. The tradeoff: a merchant of record costs more per sale and controls the checkout, but takes on sales tax filing and much of the compliance."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "name": "Billing and payments",
+  "what": {
+   "answer": "Billing and payments is how the product takes money: payments, subscriptions, invoices, refunds, failed cards and sales tax, run through a [[payment-provider|payment provider]] so card details never touch your servers.",
+   "category": "It is a service you rent plus the code that connects to it. It sits next to pricing and plans, which decides the prices, and to sign-in and accounts, which says who the paying customer is.",
+   "analogy": "It is like using a bank's card machine rather than keeping customers' card numbers in a drawer.",
+   "analogy_breaks": "A card machine handles one sale, but subscriptions keep charging every month, so the product also has to react when a charge fails."
+  },
+  "context": {
+   "center": "Billing and payments",
+   "boxes": [
+    {
+     "label": "Customer",
+     "relation": "pays",
+     "side": "left"
+    },
+    {
+     "label": "Hosted checkout",
+     "relation": "takes card details",
+     "side": "left"
+    },
+    {
+     "label": "Payment provider",
+     "relation": "charges and retries",
+     "side": "right"
+    },
+    {
+     "label": "Our product",
+     "relation": "turns access on",
+     "side": "right"
+    },
+    {
+     "label": "Finance",
+     "relation": "reconciles",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it set up properly, card data lands on your servers, sales tax goes uncollected, failed payments go unnoticed, and customers are charged twice or keep access they stopped paying for.",
+   "paragraphs": [
+    "Taking money looks simple until it goes wrong. A team that builds its own card form takes on the [[pci-dss|card security standard]], which can mean hundreds of security controls and an annual review. A card expires and nobody notices for three months. A customer in another state or country should have been charged sales tax and was not.",
+    "A [[payment-provider|payment provider]] with a [[hosted-checkout|hosted checkout]] keeps card details off your servers. That shrinks your card security duties, often to a short yearly questionnaire, but does not end them (8.15). It charges subscriptions on schedule, retries failed cards and emails receipts. The product only has to listen for its [[webhook|webhooks]] and turn access on or off. A [[merchant-of-record|merchant of record]] goes further and becomes the seller, filing sales tax for you."
+   ],
+   "gains": [
+    "Card details never touch your servers",
+    "Subscriptions, receipts and retries run without staff effort",
+    "Sales tax is calculated, and filed if you use a merchant of record",
+    "Finance can match every payment to a customer"
+   ],
+   "costs": [
+    "Per-sale fees, higher for a merchant of record",
+    "The checkout looks and works the provider's way",
+    "Moving providers later means moving every subscription"
+   ],
+   "before": "A customer's card fails in March and they keep using the product until June.",
+   "after": "The provider retries the card, emails the customer, and the product limits access after the last failed try."
+  },
+  "who": {
+   "answer": "The tech lead builds the connection, finance reconciles the money (checks that every payment matches a customer), legal and finance settle tax, and customers pay and fix their own cards.",
+   "personas": [
+    {
+     "role": "Tech lead",
+     "icon": "code",
+     "interaction": "builds the connection to the payment provider",
+     "cares": "That access always matches what was paid.",
+     "frequency": "At setup, then per change"
+    },
+    {
+     "role": "Finance and budget",
+     "icon": "money",
+     "interaction": "reconciles payments, refunds and payouts",
+     "cares": "That every dollar is accounted for.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "Legal counsel",
+     "icon": "doc",
+     "interaction": "works out with finance who the legal seller is and where tax is due",
+     "cares": "That the company is not breaking tax rules.",
+     "frequency": "At setup, then yearly"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "person",
+     "interaction": "pays, gets receipts, updates their card",
+     "cares": "Paying once, safely, with no surprises.",
+     "frequency": "Every billing cycle"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Customers pay on the provider's [[hosted-checkout|hosted checkout]], the provider runs the subscription and sends [[webhook|webhooks]] when something changes, and the product turns access on or off from those events.",
+   "zones": [
+    "Customer",
+    "Payment provider",
+    "Our product"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "person",
+     "title": "Choose a plan",
+     "detail": "Business plan, monthly"
+    },
+    {
+     "zone": 1,
+     "icon": "lock",
+     "title": "Hosted checkout",
+     "detail": "Card entered on provider page",
+     "arrow": "redirect"
+    },
+    {
+     "zone": 1,
+     "icon": "money",
+     "title": "Charge and tax",
+     "detail": "Tax added by address",
+     "arrow": "charge"
+    },
+    {
+     "zone": 2,
+     "icon": "pipeline",
+     "title": "Webhook received",
+     "detail": "subscription created",
+     "arrow": "event"
+    },
+    {
+     "zone": 2,
+     "icon": "check",
+     "title": "Access on",
+     "detail": "Plan saved on the account",
+     "arrow": "update"
+    },
+    {
+     "zone": 1,
+     "icon": "alert",
+     "title": "Card fails later",
+     "detail": "Retry, then email customer",
+     "arrow": "next month"
+    },
+    {
+     "zone": 2,
+     "icon": "flag",
+     "title": "Access limited",
+     "detail": "After the last retry fails",
+     "arrow": "event"
+    }
+   ],
+   "walk": [
+    "The customer picks a plan in the product.",
+    "They are sent to the provider's [[hosted-checkout|hosted checkout]], so card details go straight to the provider.",
+    "The provider charges the card and adds sales tax based on the customer's address, if tax is set up.",
+    "The provider sends a [[webhook|webhook]] to the product saying a subscription started. The product checks the webhook's signature so nobody can fake one.",
+    "The product saves the plan on the customer's account and turns on access.",
+    "When a card fails in a later month, the provider retries it on a schedule and emails the customer a link to update it.",
+    "If the last retry fails, another webhook arrives and the product limits access, as the pricing rules say."
+   ],
+   "edge_cases": [
+    "What if a [[webhook|webhook]] is missed or arrives twice? Providers resend events, so the product records each event's ID and ignores repeats. It can also check the subscription state on sign-in.",
+    "What if a customer disputes a charge? The provider opens a dispute; someone must answer it with evidence before its deadline.",
+    "What if a customer wants to cancel? Letting them do it online themselves avoids disputes, and some places, such as California, require an easy way to cancel. The rules depend on where the customers are. Leaving should be as easy as joining (2.23)."
+   ]
+  },
+  "when": {
+   "answer": "It is needed before the first paying customer, and checked whenever prices, countries or the provider change.",
+   "fit": [
+    "Subscriptions or one-off payments online",
+    "Selling to customers in more than one state or country",
+    "Products where access depends on payment",
+    "Any time card details would otherwise reach your servers"
+   ],
+   "nofit": [
+    "Free services",
+    "Internal charges between departments, handled by finance",
+    "Large contracts paid only by invoice, which may need just an invoicing tool"
+   ],
+   "alternative": "For a few large customers paying by invoice, an accounting tool's invoicing is often enough, without a subscription system."
+  },
+  "example": {
+   "answer": "Using a [[hosted-checkout|hosted checkout]] and listening for [[webhook|webhooks]] meant a failed card was handled without anyone at Larkway chasing it.",
+   "story": [
+    "Larkway is about to sell its Business plan, which lets companies book scheduled airport rides and pay once a month. The tech lead connects the [[payment-provider|payment provider]]'s [[hosted-checkout|hosted checkout]], so Larkway never sees a card number.",
+    "Finance and the tax adviser decide that Larkway is the seller and uses the provider's tax tool. A [[merchant-of-record|merchant of record]] is not an option, because the ones they looked at accept only digital products and Larkway sells rides.",
+    "In the third month, one company's card expires. The provider retries it three times over two weeks and emails that company's travel manager, who updates the card after the second email. Nobody at Larkway has to do anything.",
+    "At year end, finance matches every payment and refund to a company from the provider's reports.",
+    "Had the team built its own card form, it would have taken on the card security duties itself, and the expired card would have needed someone to notice."
+   ],
+   "timeline": [
+    {
+     "when": "Pre-launch",
+     "what": "Hosted checkout connected"
+    },
+    {
+     "when": "Pre-launch",
+     "what": "Seller and tax decision made"
+    },
+    {
+     "when": "Month 3",
+     "what": "Card expires, retries begin"
+    },
+    {
+     "when": "Month 3",
+     "what": "Customer updates card"
+    },
+    {
+     "when": "Year end",
+     "what": "Payments reconciled"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "payment-provider",
+    "term": "Payment provider",
+    "def": "A company that takes card and bank payments for you and pays the money out to your account, such as Stripe or Adyen."
+   },
+   {
+    "slug": "hosted-checkout",
+    "term": "Hosted checkout",
+    "def": "A payment page run by the payment provider, so card details go to the provider and not to your servers."
+   },
+   {
+    "slug": "pci-dss",
+    "term": "PCI DSS",
+    "def": "The card industry's security standard for anyone who stores, processes or sends card data. Using a hosted checkout greatly reduces what it asks of you."
+   },
+   {
+    "slug": "webhook",
+    "term": "Webhook",
+    "def": "A message one service sends to another's web address when something happens, such as a payment succeeding."
+   },
+   {
+    "slug": "merchant-of-record",
+    "term": "Merchant of record",
+    "def": "A company that legally sells your product to the customer on your behalf, so it collects and files sales tax and handles many disputes. Paddle and Stripe Managed Payments work this way. Both accept only digital products, such as software."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Integration security guide (Stripe Docs)",
+    "url": "https://docs.stripe.com/security/guide"
+   },
+   {
+    "title": "How subscriptions work (Stripe Docs)",
+    "url": "https://docs.stripe.com/billing/subscriptions/overview"
+   },
+   {
+    "title": "What is a Merchant of Record (Paddle)",
+    "url": "https://www.paddle.com/blog/what-is-merchant-of-record"
+   },
+   {
+    "title": "Managed Payments eligibility (Stripe Docs)",
+    "url": "https://docs.stripe.com/payments/managed-payments/eligibility"
+   }
+  ],
+  "source_note": "Drawn from Stripe's security and subscription docs and Paddle's merchant of record guide, read 23 December 2026; example set at Larkway on 24 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-23",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Content written: card, risk, explainer, fit"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Example moved to Larkway; the old one resembled a real company"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Pointed to 8.15 for card rules and 2.23 for cancellation"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Tech lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": [
+   "Lemon Squeezy stops processing payments on 31 March 2027, confirmed on its own site on 26 December 2026. It points sellers to Stripe Managed Payments, which does not accept every country or product"
+  ]
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "General practice",
+  "reach": "Technical teams",
+  "travels": "Practice travels"
+ },
+ "roles": {
+  "does": "tl",
+  "works_with": [
+   "fin",
+   "legal",
+   "sec"
+  ]
+ },
+ "fit": {
+  "applies_if": {
+   "any": [
+    "charges"
+   ]
+  },
+  "matters_more": [
+   "outside_users",
+   "software_is_product"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "Card details passing through your own servers",
+   "Failed payments that nobody notices",
+   "Access that does not match what was paid",
+   "Easy to sign up, hard to cancel"
+  ],
+  "key_questions": [
+   "What happens when a card fails next month?",
+   "Who decides where sales tax is due?"
+  ],
+  "signs": [
+   "Failed payments are retried and customers emailed automatically",
+   "Every payment matches a customer in finance's records"
+  ],
+  "measure": "Share of failed payments recovered",
+  "depends_on": [
+   "C212"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "Who the seller is: you, with a payment provider and a tax tool, or a merchant of record. Finance and a tax adviser agree on it, and on where sales tax is due."
+   },
+   {
+    "kind": "Tool",
+    "text": "A checkout run by the provider, so card details never touch your servers. Customers get a receipt or invoice for each payment."
+   },
+   {
+    "kind": "Setting",
+    "text": "The product accepts only genuine messages from the provider, ignores repeats, and turns access on or off to match what was paid. Failed cards are retried and the customer is emailed."
+   },
+   {
+    "kind": "Written rule",
+    "text": "How refunds work and how customers cancel. Leaving is as easy as joining (2.23)."
+   },
+   {
+    "kind": "People",
+    "text": "Someone who answers disputed charges before the deadline, and someone in finance who matches payments and refunds to customers."
+   }
+  ],
+  "status": {
+   "have": "Card details go straight to the provider. Access follows payment, failed cards are retried, and sales tax is handled. Customers can cancel as easily as they joined, disputes have an owner, and finance matches payments to customers.",
+   "partial": "Card details stay off your servers, but another part is missing, such as sales tax, retries for failed cards, easy canceling, an owner for disputes, or access and finance records that match payments.",
+   "missing": "No payment provider is set up, or card details pass through your own servers."
+  },
+  "proof": [
+   {
+    "look_at": "Test purchases",
+    "how": "In the provider's test mode, buy a plan, let a card fail, send the same message twice, and cancel. Check that access is right each time.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "Payments matched",
+    "how": "Finance matches one month of payments and refunds to customers and to their access. Count any that do not match.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "Failed payments",
+    "how": "Count last quarter's failed payments and how many were recovered. Use totals only.",
+    "when": "Every 3 months"
+   }
+  ],
+  "proof_example": "All four test cases left the right access. Finance matched 212 of 212 payments last month. Nine of eleven failed payments were recovered."
+ },
+ "see_also": []
+}

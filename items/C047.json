@@ -1,0 +1,489 @@
+{
+ "id": "C047",
+ "number": "3.13",
+ "previous_numbers": [],
+ "area": "Engineering",
+ "name": "Open source policy",
+ "what": "When we publish code, and how we use other people's",
+ "needed_by": "Before first launch",
+ "owner_role": "Tech lead",
+ "notes": "",
+ "risk": {
+  "level": "High",
+  "text": "Staff publish code containing sensitive details, or pull in libraries with licenses the organization cannot legally use."
+ },
+ "card": {
+  "story": "As a developer, I want an open source policy so that I know when we can publish our code and which outside libraries we may use.",
+  "description": "Rules for using open source in the team's work, sending fixes back to outside projects, and releasing the team's own code publicly, including allowed licenses, security checks and who approves publication.",
+  "common": [
+   "Dependency and license checks on pull requests, for example GitHub dependency review or GitLab license approval policies",
+   "License scanning services, for example FOSSA or Snyk",
+   "SPDX license list",
+   "TODO Group open source program guides"
+  ],
+  "open_source": [
+   "OpenSSF Scorecard (Apache 2.0): health score for outside projects",
+   "ScanCode Toolkit (Apache 2.0): detects licenses in code",
+   "OSS Review Toolkit (Apache 2.0): checks dependencies against a license policy"
+  ],
+  "decision": "The choice is which licenses to allow and what to publish. The usual default allows permissive licenses such as MIT, Apache 2.0 and BSD, reviews copyleft ones, and checks each pull request. Companies tend to publish case by case; many governments publish by default. The tradeoff: publishing builds trust but needs secrets, privacy and rights checks first."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "3.13",
+  "name": "Open source policy",
+  "what": {
+   "answer": "An open source policy is a short set of rules for which outside open source code the team may use, and when and how the company may publish its own.",
+   "category": "It is a policy, carried out partly by tools. It sits between the team's [[dependency|dependencies]], its [[repository|repositories]], the company's legal and privacy staff, and the public. Larger organizations run this through an [[ospo|open source program office]]; a small company usually names one owner.",
+   "analogy": "It is like a library's rules for borrowing and donating books: what you may take out and on what terms, and what you may give away and who checks it first.",
+   "analogy_breaks": "A borrowed book goes back, but code you include stays in your product, so its [[license|license]] terms travel with everything you ship."
+  },
+  "context": {
+   "center": "Open source policy",
+   "boxes": [
+    {
+     "label": "Outside libraries",
+     "relation": "come with licenses",
+     "side": "left"
+    },
+    {
+     "label": "Dependency review",
+     "relation": "checks each new one",
+     "side": "left"
+    },
+    {
+     "label": "Legal counsel",
+     "relation": "approves the rules",
+     "side": "left"
+    },
+    {
+     "label": "Public source host",
+     "relation": "hosts published code",
+     "side": "right"
+    },
+    {
+     "label": "Outside developers",
+     "relation": "reuse what we share",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without a policy, the team may ship code under [[license|license]] terms it cannot meet, rely on abandoned or risky projects, and either never publish useful code or publish something it should not have.",
+   "paragraphs": [
+    "Almost every service is mostly other people's code: hundreds of open source packages, each with a [[license|license]]. Most are [[permissive-license|permissive]], such as MIT or Apache 2.0, and ask little. Some are [[copyleft|copyleft]], such as the GPL or AGPL, and can require you to share your own code under the same terms. Some popular tools have left open source entirely. Nobody reads hundreds of [[license|licenses]] by hand, so without rules and a check, the team finds out late.",
+    "Publishing is the other half. A small library the team wrote, such as a tool for drawing airport pickup zones, may help other developers and earn outside fixes. Publishing also has risks: a password in old history, a customer's address in test data, a contractor's code the company had no right to share. A policy says who checks what before anything goes public."
+   ],
+   "gains": [
+    "[[license|License]] problems are caught at the [[pull-request|pull request]], not at an audit",
+    "Fewer dependencies on abandoned or poorly secured projects",
+    "A clear, safe route for sharing code outside the company",
+    "Legal and records staff get one agreed answer instead of case-by-case questions"
+   ],
+   "costs": [
+    "Legal review of the rules takes time up front",
+    "A few useful libraries will be ruled out by their [[license|license]]",
+    "Published code needs someone to answer issues or mark it unmaintained"
+   ],
+   "before": "A week before launch, a reviewer notices an AGPL library in the booking service and nobody knows what that means.",
+   "after": "The [[dependency-review|dependency review]] check flags the library the day an AI agent adds it, and the developer picks a permissive alternative."
+  },
+  "who": {
+   "answer": "The tech lead drafts and runs the policy, legal counsel approves it, developers and agents live by it, and outside developers benefit from what is shared.",
+   "personas": [
+    {
+     "role": "Tech lead",
+     "icon": "doc",
+     "interaction": "drafts the policy and owns the allowed list",
+     "cares": "Rules simple enough to check automatically.",
+     "frequency": "A few times a year"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "adds libraries within the rules and proposes code to publish",
+     "cares": "Knowing quickly whether a library is allowed.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Legal counsel",
+     "icon": "building",
+     "interaction": "approves the [[license|license]] list and publication terms",
+     "cares": "That the company meets every [[license|license]] it relies on.",
+     "frequency": "When the policy changes"
+    },
+    {
+     "role": "Records and privacy",
+     "icon": "list",
+     "interaction": "checks that published code holds no personal data or confidential details",
+     "cares": "That no rider, driver or customer data goes public.",
+     "frequency": "Each publication"
+    },
+    {
+     "role": "Developer",
+     "icon": "globe",
+     "interaction": "outside the company, uses what it produces by reusing published code",
+     "cares": "A clear [[license|license]] and an honest note on maintenance.",
+     "frequency": "Occasionally"
+    }
+   ]
+  },
+  "how": {
+   "answer": "A [[license|license]] allow list and a health check run automatically on every new [[dependency|dependency]], and a short checklist with named approvers governs anything the team publishes.",
+   "zones": [
+    "Using others' code",
+    "Publishing ours",
+    "Approvers"
+   ],
+   "steps": [
+    {
+     "zone": 2,
+     "icon": "list",
+     "title": "Agree on the lists",
+     "detail": "Allow MIT, Apache-2.0, BSD",
+     "person": "Legal approves"
+    },
+    {
+     "zone": 0,
+     "icon": "code",
+     "title": "Add a library",
+     "detail": "package.json: new dependency"
+    },
+    {
+     "zone": 0,
+     "icon": "search",
+     "title": "Check license",
+     "detail": "dependency-review-action",
+     "arrow": "pull request"
+    },
+    {
+     "zone": 0,
+     "icon": "eye",
+     "title": "Check health",
+     "detail": "OpenSSF Scorecard: 7.8 of 10",
+     "arrow": "and"
+    },
+    {
+     "zone": 1,
+     "icon": "flag",
+     "title": "Propose to publish",
+     "detail": "Issue: publish pickup-zones",
+     "arrow": "later"
+    },
+    {
+     "zone": 1,
+     "icon": "shield",
+     "title": "Pre-publish checks",
+     "detail": "Secrets, personal data, rights",
+     "arrow": "checklist"
+    },
+    {
+     "zone": 2,
+     "icon": "check",
+     "title": "Approve release",
+     "detail": "Tech lead plus privacy lead",
+     "arrow": "review",
+     "person": "Two approvers"
+    },
+    {
+     "zone": 1,
+     "icon": "globe",
+     "title": "Publish",
+     "detail": "LICENSE, README, SECURITY.md",
+     "arrow": "go public"
+    }
+   ],
+   "walk": [
+    "The tech lead and legal counsel agree on three lists: [[license|licenses]] allowed without asking, those that need review, and those not allowed. Each is written as an [[spdx|SPDX]] identifier so tools can read it.",
+    "A developer, or an AI agent, adds a new library to the project.",
+    "On the [[pull-request|pull request]], a [[dependency-review|dependency review]] check reads the new library's [[license|license]] and fails if it is not on the allowed list.",
+    "The developer also checks the project's [[openssf-scorecard|OpenSSF Scorecard]] result, which rates signs of health such as recent maintenance and code review. They also check the package's name, source link and download history to confirm it is the real one. AI tools sometimes suggest names that do not exist, and attackers publish harmful packages under such names.",
+    "Separately, when the team thinks a tool would help others, someone opens an issue proposing to publish it.",
+    "Before anything goes public, the checklist is worked through: scan the full history for secrets, remove real people's data, confirm the company owns all the code, and pick a [[license|license]]. Any secret found is canceled and replaced, not just deleted from the files. Some teams publish a fresh copy without the old history.",
+    "Named approvers sign off, typically the tech lead and whoever looks after privacy. The policy can require legal review for the first few releases.",
+    "The [[repository|repository]] goes public with a LICENSE file, a README that says how well it is maintained, and a SECURITY.md that says how to report problems."
+   ],
+   "edge_cases": [
+    "What if a needed library has a [[license|license]] on the review list? Legal reviews that one case, and the answer is recorded in a [[decision-record|decision record]] so it is not asked again.",
+    "What if a tool changes its [[license|license]]? Liquibase, for example, moved in version 5 to a [[license|license]] that lets people read the code but limits how they may use it. The check flags it at the next upgrade.",
+    "What if published code is later abandoned? The README says so and the [[repository|repository]] is archived."
+   ]
+  },
+  "when": {
+   "answer": "The using half is needed before the first service ships; the publishing half before the first time anyone wants to share code.",
+   "fit": [
+    "Every service built on open source packages, which is nearly all",
+    "Teams where AI agents add libraries without asking",
+    "Small tools other developers could reuse, such as a map helper",
+    "Code a partner or customer contract says must be shared or kept private"
+   ],
+   "nofit": [
+    "Software bought from a vendor under its own contract",
+    "AI models and data sets, which come with their own [[license|licenses]] and need their own check"
+   ],
+   "alternative": "For vendor software, the vendor and SaaS review handles terms instead of this policy."
+  },
+  "example": {
+   "answer": "The [[license|license]] check caught an AGPL library added by an agent, and later the team published its pickup zone library after a two-person check.",
+   "story": [
+    "While building the airport pickup point lookup, an AI agent adds a small address-matching library. The [[pull-request|pull request]] fails: the library uses the AGPL, which is on the review list. The developer swaps in a permissive library that does the same job.",
+    "Months later, the team wants to publish the small library it wrote for drawing pickup zones at airport terminals, which other developers have asked about. The developer opens an issue to publish it.",
+    "The checklist turns up one problem. A test file holds a list of real business customers' office addresses copied from an old export. The developer replaces it with made-up addresses, and the history scan confirms no secrets were ever committed.",
+    "The tech lead and the privacy lead approve. The [[repository|repository]] goes public under the MIT [[license|license]], with a README saying Larkway maintains it on a best-effort basis.",
+    "Without the policy, the AGPL question would have surfaced at launch, and real addresses might have gone public."
+   ],
+   "timeline": [
+    {
+     "when": "January",
+     "what": "Agent adds an AGPL library"
+    },
+    {
+     "when": "January",
+     "what": "License check fails; library swapped"
+    },
+    {
+     "when": "September",
+     "what": "Team proposes publishing pickup zones"
+    },
+    {
+     "when": "September",
+     "what": "Checklist finds real addresses in tests"
+    },
+    {
+     "when": "October",
+     "what": "Published under MIT"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "license",
+    "term": "License",
+    "def": "The legal terms that say how others may use, change and share a piece of software. Open source licenses are approved by the Open Source Initiative."
+   },
+   {
+    "slug": "dependency",
+    "term": "Dependency",
+    "def": "Someone else's code package that your software uses, usually installed by a package manager such as npm or pip."
+   },
+   {
+    "slug": "repository",
+    "term": "Repository",
+    "def": "A folder of files tracked by Git, on a source host such as GitHub or GitLab, that keeps every past version and who changed it."
+   },
+   {
+    "slug": "ospo",
+    "term": "Open source program office",
+    "def": "A team or role that sets an organization's open source rules and helps staff use and publish open source. Often shortened to OSPO. The TODO Group publishes free guides on running one."
+   },
+   {
+    "slug": "permissive-license",
+    "term": "Permissive license",
+    "def": "An open source license, such as MIT, BSD or Apache 2.0, that lets you use the code in almost any way as long as you keep the copyright notice."
+   },
+   {
+    "slug": "copyleft",
+    "term": "Copyleft",
+    "def": "A kind of open source license, such as the GPL or AGPL, with a sharing condition. If you give others a version you changed or built on, you must offer its source under the same license. The AGPL also applies when people use your changed version over a network."
+   },
+   {
+    "slug": "pull-request",
+    "term": "Pull request",
+    "def": "A request on a source host such as GitHub or GitLab to merge a set of changes. Teammates read it, comment and approve before it is merged."
+   },
+   {
+    "slug": "dependency-review",
+    "term": "Dependency review",
+    "def": "A check that shows what a pull request adds to a project's dependencies and can fail on known vulnerabilities or licenses outside an allow list. GitHub includes it for public repositories and charges for it on private ones; GitLab and tools such as Snyk offer similar checks."
+   },
+   {
+    "slug": "spdx",
+    "term": "SPDX",
+    "def": "A standard list of short license identifiers, such as MIT or Apache-2.0, that tools use to name licenses exactly."
+   },
+   {
+    "slug": "openssf-scorecard",
+    "term": "OpenSSF Scorecard",
+    "def": "A free tool from the Open Source Security Foundation that rates open source projects from 0 to 10 on 18 checks, such as whether they are maintained and review their code."
+   },
+   {
+    "slug": "decision-record",
+    "term": "Decision record",
+    "def": "A one-page note in the repository explaining one significant choice and why it was made."
+   }
+  ],
+  "sources": [
+   {
+    "title": "About dependency review (GitHub Docs)",
+    "url": "https://docs.github.com/en/code-security/concepts/supply-chain-security/dependency-review"
+   },
+   {
+    "title": "OpenSSF Scorecard",
+    "url": "https://scorecard.dev/"
+   },
+   {
+    "title": "TODO Group guides",
+    "url": "https://todogroup.org/resources/guides/"
+   },
+   {
+    "title": "Liquibase Community for the future: FSL",
+    "url": "https://www.liquibase.com/blog/liquibase-community-for-the-future-fsl"
+   }
+  ],
+  "source_note": "Drawn from GitHub Docs, OpenSSF, the TODO Group and Liquibase's license announcement, as used in the earlier page, dated 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Core text made neutral"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Tech lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "tl",
+  "works_with": [
+   "legal",
+   "dev",
+   "rec"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": [
+   "public_sector"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "Publishing code with secrets or personal data",
+   "Using open source with incompatible licenses",
+   "No rule, so nothing is shared"
+  ],
+  "key_questions": [
+   "What may we publish, and who checks it?",
+   "Which licenses may we use?"
+  ],
+  "signs": [
+   "Published code passes a secrets and license check",
+   "Licenses are checked on every dependency"
+  ],
+  "measure": "Dependencies with unapproved licenses",
+  "depends_on": [
+   "C059"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "Three license lists agreed with legal counsel: allowed, needs review and not allowed."
+   },
+   {
+    "kind": "Setting",
+    "text": "A check on every pull request that adds or upgrades a library. It fails if the license is not on the allowed list."
+   },
+   {
+    "kind": "Routine",
+    "text": "Before adding a library, the developer confirms it is the real one and still maintained. AI tools sometimes suggest names that do not exist."
+   },
+   {
+    "kind": "Written rule",
+    "text": "A checklist before publishing any code: no secrets anywhere in the history, no personal data, the organization owns it all, and a license is chosen. Any secret found is canceled and replaced."
+   },
+   {
+    "kind": "People",
+    "text": "Named approvers for publishing, usually the tech lead and whoever looks after privacy."
+   }
+  ],
+  "status": {
+   "have": "The license lists are agreed with legal counsel and checked on every new or upgraded library. Nothing is published without the checklist and the named approvers.",
+   "partial": "There are some rules, but the lists have not been to legal counsel, licenses are not checked on every change, or code can be published without the checks and approvals.",
+   "missing": "No rules exist. People add any library and publish code as they see fit."
+  },
+  "proof": [
+   {
+    "look_at": "A blocked license",
+    "how": "In a test repository, propose a library whose license is not on the allowed list. The check fails. Close it without merging.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Libraries in use",
+    "how": "List the licenses of every library in your live services. Each is on the allowed list or has a recorded review.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "Code you published",
+    "how": "For each repository made public in the past six months, find the completed checklist and both approvals. If there were none, confirm that no repository is public by accident.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "The test library was blocked. Of 312 libraries in use, 310 are on the allowed list and two have a recorded review. We published one repository, with its checklist and both approvals on file.",
+  "small_team": "One to three people can use a ready-made list of permissive licenses and pay for an hour of legal advice on the rest. Ask someone outside the team to be the second approver."
+ },
+ "see_also": [
+  {
+   "framework": "GOV.UK Service Standard",
+   "item": "Make new source code open",
+   "url": "https://www.gov.uk/service-manual/service-standard",
+   "match": "covered"
+  },
+  {
+   "framework": "Microsoft Engineering Fundamentals Checklist",
+   "item": "Source control",
+   "url": "https://microsoft.github.io/code-with-engineering-playbook/engineering-fundamentals-checklist/",
+   "match": "covered"
+  },
+  {
+   "framework": "US Digital Services Playbook",
+   "item": "Default to open",
+   "url": "https://playbook.usds.gov/",
+   "match": "covered"
+  }
+ ]
+}

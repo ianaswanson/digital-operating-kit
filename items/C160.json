@@ -1,0 +1,392 @@
+{
+ "id": "C160",
+ "number": "11.13",
+ "previous_numbers": [],
+ "area": "AI-native building",
+ "name": "Model selection rules",
+ "what": "Which model to use for which job, so routine work doesn't use the most expensive one",
+ "needed_by": "First 90 days",
+ "owner_role": "Tech lead",
+ "notes": "",
+ "risk": {
+  "level": "Low",
+  "text": "Routine work runs on the most expensive model, inflating the AI bill for no gain."
+ },
+ "card": {
+  "story": "As a developer, I want clear rules on which model to use for which job so that routine tasks run on cheaper models and hard ones get the best.",
+  "description": "Model selection rules match tasks to models by difficulty, cost and data sensitivity. For example, small fast models for formatting and summaries, top models for design and tricky debugging.",
+  "common": [
+   "Written model routing guide in the repo",
+   "Model settings in the coding tool, for example Claude Code or GitHub Copilot"
+  ],
+  "open_source": [
+   "LiteLLM (MIT core) as a self-hosted model proxy and router"
+  ],
+  "decision": "The choice: which model is the default for each kind of task, and how firmly to enforce it. The usual default is a short written guide, set in shared agent settings: a small model for summaries and simple lookups, the strongest for design and hard debugging. A central gateway can enforce spend and data rules. The tradeoff: it adds control, but also another service to run."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "11.13",
+  "name": "Model selection rules",
+  "what": {
+   "answer": "Model selection rules are a short written guide that says which AI model to use for which kind of job, so routine work runs on cheaper, faster models and hard work gets the strongest one.",
+   "category": "It is a team guideline, backed by settings in the tools. It sits next to [[token|token]] budgets and the team's AI use policy, and it can be enforced by tool settings or by a [[model-router|model router]].",
+   "analogy": "It is like a shop deciding which jobs go to the senior engineer and which to the apprentice: both are capable, but the senior's hour costs more and should go to the hard problems.",
+   "analogy_breaks": "People learn and get faster, but a model's strengths change only when a new version comes out, so the guide needs a review whenever models change."
+  },
+  "context": {
+   "center": "Model selection rules",
+   "boxes": [
+    {
+     "label": "Developer",
+     "relation": "picks per task",
+     "side": "left"
+    },
+    {
+     "label": "Agent tool settings",
+     "relation": "set default models",
+     "side": "left"
+    },
+    {
+     "label": "Subagents",
+     "relation": "run on small models",
+     "side": "left"
+    },
+    {
+     "label": "Model router",
+     "relation": "chooses per request",
+     "side": "right"
+    },
+    {
+     "label": "AI use policy",
+     "relation": "limits by data type",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without rules, people leave the most expensive model on for everything, and the AI bill grows for work a smaller model would have done as well.",
+   "paragraphs": [
+    "AI providers sell families of models. The largest are best at long reasoning, tricky debugging and design. The smallest are much cheaper per [[token|token]] and much faster, and they handle formatting, short summaries and simple lookups well. Most tools let you pick, and most people never change the default.",
+    "A one-page guide fixes that. It names the default model for daily coding, the cheaper model for routine and background jobs, and when to switch up. It also covers data: which models are approved for which kinds of information, because the cheapest option may be hosted somewhere the team's policy does not allow for customer data."
+   ],
+   "gains": [
+    "Routine and background jobs cost a fraction of what they would on the top model",
+    "Small models answer faster, so simple tasks feel quicker",
+    "Everyone knows which models may see which data",
+    "Cost reviews have a clear rule to compare against"
+   ],
+   "costs": [
+    "The guide goes stale whenever providers release new models",
+    "A cheap model on a hard task can waste time with weak answers",
+    "Automatic routers can add their own small fee"
+   ],
+   "before": "Every overnight data check runs on the most expensive model because that was the default.",
+   "after": "Overnight checks run on a small model, and the top model is kept for design and hard bugs."
+  },
+  "who": {
+   "answer": "The tech lead writes the guide, developers and data staff follow it daily, privacy approves the data rules, and the CTO sees the effect in the bill.",
+   "personas": [
+    {
+     "role": "Tech lead",
+     "icon": "doc",
+     "interaction": "writes and updates the guide",
+     "cares": "Good results at a sensible cost.",
+     "frequency": "Each quarter or new model"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "switches models per task",
+     "cares": "Not losing time to a model too weak for the job.",
+     "frequency": "Daily"
+    },
+    {
+     "role": "Data engineer",
+     "icon": "database",
+     "interaction": "configures background jobs to use small models",
+     "cares": "Cheap, reliable runs for repeated checks.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Records and privacy",
+     "icon": "shield",
+     "interaction": "approves which models may see which data",
+     "cares": "That customer data only reaches approved hosting.",
+     "frequency": "When a model is added"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The guide sorts tasks into tiers, tool settings make the right tier the default, and a router or gateway can choose per request for apps.",
+   "zones": [
+    "Guide",
+    "Agent tools",
+    "Product apps"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "Sort tasks",
+     "detail": "Routine / everyday / hardest"
+    },
+    {
+     "zone": 0,
+     "icon": "shield",
+     "title": "Add data rules",
+     "detail": "Customer data: approved hosts only",
+     "arrow": "then",
+     "person": "Privacy approves"
+    },
+    {
+     "zone": 1,
+     "icon": "gear",
+     "title": "Set the default",
+     "detail": "Model setting in the agent tool",
+     "arrow": "apply"
+    },
+    {
+     "zone": 1,
+     "icon": "robot",
+     "title": "Small subagents",
+     "detail": "Subagent file names a small model",
+     "arrow": "apply"
+    },
+    {
+     "zone": 2,
+     "icon": "cloud",
+     "title": "Route app calls",
+     "detail": "Router mode: balanced",
+     "arrow": "for apps"
+    },
+    {
+     "zone": 2,
+     "icon": "chart",
+     "title": "Check the mix",
+     "detail": "Spend report by model",
+     "arrow": "monthly"
+    },
+    {
+     "zone": 0,
+     "icon": "clock",
+     "title": "Review the guide",
+     "detail": "On each new model release",
+     "arrow": "update"
+    }
+   ],
+   "walk": [
+    "The tech lead lists common tasks and puts each in a tier: routine (short summaries, sorting, simple lookups), everyday coding, and the hardest work (design, tricky bugs, security review). Jobs an ordinary tool does exactly, such as formatting, need no model at all.",
+    "The privacy owner adds which models are approved for which data, for example that customer records only go to models reached through the company's own approved provider account.",
+    "The agent tool's shared settings name the default model and effort level, so everyone starts from the guide's choice. Effort controls how long a model reasons before it answers, and more effort costs more. Anthropic's guidance for Claude Code, for example, is to use a strong model for most coding and complex work, and a cheaper one for lighter, well-defined tasks.",
+    "[[subagent|Subagents]] that do simple, repeated jobs get a small model written into their settings file.",
+    "For customer-facing apps, a [[model-router|model router]] can pick a model for each request. Some routers have a balanced mode that looks for the cheapest model within a small quality margin of the best.",
+    "Each month the spend report is grouped by model, so the team can see whether the mix matches the guide.",
+    "When a provider releases a new model, the tech lead runs the team's saved test tasks on it several times, because results vary between runs. They compare quality, total cost and how much a person had to fix, then update the tiers."
+   ],
+   "edge_cases": [
+    "What if a small model gives a poor answer? The developer switches up for that task. The guide sets the default, not a ban.",
+    "What if a router picks a model the data rules do not allow? Some routers choose from every model the provider offers unless told otherwise. The team must limit the router to its approved list before any real data goes through it."
+   ]
+  },
+  "when": {
+   "answer": "It pays off as soon as the team uses more than one model or runs any background agent jobs.",
+   "fit": [
+    "Background and scheduled agents that run the same task often",
+    "Mixed work: some routine, some very hard",
+    "Customer-facing features with high request volume",
+    "Data with different sensitivity levels"
+   ],
+   "nofit": [
+    "Flat-rate tools where the model choice does not change cost",
+    "One-off hard problems where only the top model will do"
+   ],
+   "alternative": "Where model choice does not affect cost, teams simply use the strongest approved model and keep only the data rules."
+  },
+  "example": {
+   "answer": "At Larkway, moving a nightly business account check to a small model cut its cost sharply with no loss in quality.",
+   "story": [
+    "Larkway's data team runs a nightly agent that reads new business customer sign-ups and checks that each has a billing contact, a company address and agreed payment terms. It ran on the team's default model, the most capable and most expensive one.",
+    "At the monthly review, the spend report grouped by model shows this one job is a large share of the data team's AI spend. The tech lead points to the guide: completeness checks are a routine task.",
+    "The data engineer changes the agent's settings to a small model and runs it for a week alongside the old version. Both catch the same missing billing contacts. The small model finishes faster.",
+    "The privacy owner confirms the small model is reached through the same approved provider account, so the data rule is unchanged. The team switches over for good.",
+    "Without the guide, the job would have kept running on the top model because nobody had a reason to question the default."
+   ],
+   "timeline": [
+    {
+     "when": "Review day",
+     "what": "Nightly check flagged as costly"
+    },
+    {
+     "when": "Next week",
+     "what": "Old and new models run side by side"
+    },
+    {
+     "when": "Week after",
+     "what": "Same results; switch confirmed"
+    },
+    {
+     "when": "Next review",
+     "what": "Data team AI spend visibly lower"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "token",
+    "term": "Token",
+    "def": "The unit AI models count and bill by: a short piece of a word. Bigger models charge more per token."
+   },
+   {
+    "slug": "model-router",
+    "term": "Model router",
+    "def": "A service that reads each request and sends it to one of several models, picking a cheap model for easy requests and a strong one for hard ones.",
+    "example": "for example, Microsoft Foundry's model router, OpenRouter's auto routing or a LiteLLM routing rule"
+   },
+   {
+    "slug": "subagent",
+    "term": "Subagent",
+    "def": "A helper agent that a main AI agent starts for one focused job, such as running tests or searching files. It can run on a different, cheaper model than the main agent."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Manage costs effectively: choose the right model (Claude Code docs)",
+    "url": "https://code.claude.com/docs/en/costs"
+   },
+   {
+    "title": "Model router for Microsoft Foundry (Microsoft Learn)",
+    "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-router"
+   }
+  ],
+  "source_note": "Drawn from Claude Code documentation and Microsoft Learn's description of one model router, rewritten as a neutral page on 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Tech lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "tl",
+  "works_with": [
+   "dcio",
+   "dev",
+   "rec"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Using the most expensive model for everything",
+   "Switching models with no evaluation",
+   "No rule, so each person picks"
+  ],
+  "key_questions": [
+   "Which model do we use for which kind of task?",
+   "What triggers a change of model?"
+  ],
+  "signs": [
+   "Model choice follows written rules",
+   "Changes are tested before adoption"
+  ],
+  "measure": "Share of AI spend by model, compared with the mix the guide expects",
+  "depends_on": [
+   "C158"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "A short guide that sorts tasks into routine, everyday and hardest, and names the default model for each."
+   },
+   {
+    "kind": "Written rule",
+    "text": "Which models may be used with which data, approved by the privacy owner."
+   },
+   {
+    "kind": "Setting",
+    "text": "Shared agent settings start everyone on the guide's default, and simple repeated jobs name a small model. Any router picks only from the approved list."
+   },
+   {
+    "kind": "Routine",
+    "text": "A monthly look at spend by model, compared with what the guide expects."
+   },
+   {
+    "kind": "Routine",
+    "text": "A new model runs the team's saved test tasks several times before the guide changes."
+   }
+  ],
+  "status": {
+   "have": "A written guide names the default model for each kind of task and the data each may see. Shared settings apply it, and new models are tested first. Where price is flat, one default and the data rules are enough.",
+   "partial": "Some of this exists, but the data rules or the shared default are missing, the default does not match the guide, there is no guide although prices vary, or models change without a test.",
+   "missing": "There is no guide, no shared default and no data rule, so each person picks a model."
+  },
+  "proof": [
+   {
+    "look_at": "Spend by model",
+    "how": "Group the month's AI spend by model and compare it with the mix the guide expects. Look into the biggest difference.",
+    "when": "Monthly"
+   },
+   {
+    "look_at": "A new setup",
+    "how": "Open the agent tool on a freshly set up test account. It starts on the guide's default model.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "The last model change",
+    "how": "Find the test results saved before it. They compare quality, total cost and how much a person had to fix.",
+    "when": "After each change, or every 12 months"
+   }
+  ],
+  "proof_example": "The spend report showed one nightly job on the strongest model, and it now uses a small one. A new test account started on the right default. The last model change has saved results from three test runs."
+ },
+ "see_also": []
+}

@@ -1,0 +1,432 @@
+{
+ "id": "C145",
+ "number": "10.9",
+ "previous_numbers": [],
+ "area": "Government obligations",
+ "name": "Procurement path for tools",
+ "what": "The approved route to buy software and services, and how long it takes",
+ "needed_by": "First 90 days",
+ "owner_role": "IT executive",
+ "notes": "",
+ "risk": {
+  "level": "Medium",
+  "text": "Needed tools take months to buy, or get bought outside the rules and later have to be unwound."
+ },
+ "card": {
+  "story": "As a platform lead, I want a known route and timeline for buying software so that we plan purchases before a project needs them.",
+  "description": "The procurement path is the approved way to buy tools and services, such as existing contracts, cooperative agreements or a formal solicitation. Knowing the lead time prevents projects stalling on purchasing.",
+  "common": [
+   "Cooperative and framework contracts (for example NASPO ValuePoint or Sourcewell in the US, Crown Commercial Service frameworks such as G-Cloud in the UK, central purchasing bodies in the EU)",
+   "Existing enterprise agreements",
+   "Security, privacy and accessibility vendor review"
+  ],
+  "open_source": [],
+  "decision": "The choice is which purchasing route to use for each kind of tool. The usual default is to check existing enterprise agreements and cooperative contracts first, because they are fastest, and to publish lead times by purchase size so projects plan ahead; free and open source tools still get security and support review. The tradeoff: existing contracts are quick but narrow the choice of vendor."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "10.9",
+  "name": "Procurement path for tools",
+  "what": {
+   "answer": "The procurement path is the approved route a public team, or a team inside a larger organization, uses to buy software and services, with the steps, approvals and typical lead time for each size and type of purchase.",
+   "category": "It is a process governed by public contracting law, or a parent organization's purchasing policy, run with the purchasing office. It starts once the team has decided to buy, not build or reuse (1.22). It sits before any new tool reaches the team, next to the security review and the budget.",
+   "analogy": "It is like a company's expense rules: a small amount goes on a card, a bigger one needs a few quotes, and the largest needs a formal tender, each with its own wait.",
+   "analogy_breaks": "Expense rules are internal policy, while public purchasing follows law, and a public body can sometimes skip steps by buying through a contract another government already ran."
+  },
+  "context": {
+   "center": "Procurement path",
+   "boxes": [
+    {
+     "label": "Platform lead",
+     "relation": "requests the tool",
+     "side": "left"
+    },
+    {
+     "label": "Purchasing office",
+     "relation": "picks the method",
+     "side": "left"
+    },
+    {
+     "label": "Security review",
+     "relation": "checks the vendor",
+     "side": "left"
+    },
+    {
+     "label": "Legal counsel",
+     "relation": "reviews the terms",
+     "side": "right"
+    },
+    {
+     "label": "Vendor",
+     "relation": "signs the contract",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without a known path, a project discovers in week six that its key tool needs a three-month solicitation, and the work stalls.",
+   "paragraphs": [
+    "In a startup, a developer puts a new tool on a company card the same day. In government, spending public money follows law, and large organizations have purchasing policies that work much the same way. The rules usually set tiers by contract size: a simple method for small purchases, a few informal quotes in the middle, and a formal [[solicitation|solicitation]] above a set amount. The amounts differ by state, city and organization, so the team learns its own thresholds from purchasing.",
+    "Two shortcuts often help. A [[cooperative-contract|cooperative contract]] lets the organization buy from a contract another public body already put out to competitive bidding; programs such as NASPO ValuePoint offer these to states, local governments and other public entities. Outside the US the same idea usually goes by framework agreement, run by a central purchasing body such as Crown Commercial Service in the UK. And an existing [[enterprise-agreement|enterprise agreement]] with a large vendor may already cover the tool. Knowing these routes in advance is most of the value."
+   ],
+   "gains": [
+    "Projects plan purchases weeks or months ahead instead of stalling",
+    "The team uses existing contracts before starting new ones",
+    "Security and legal review happen once per vendor, in a known order",
+    "Spending stays inside the law and easy to explain to auditors"
+   ],
+   "costs": [
+    "Even small purchases take paperwork and days of waiting",
+    "Free trials and click-through terms may be off limits until reviewed",
+    "Switching tools later can mean repeating the whole path"
+   ],
+   "before": "A developer signs up for a paid monitoring tool on a personal card, and the team later has to unwind it.",
+   "after": "The tool is bought through an existing cooperative contract in two weeks, with security review done in parallel."
+  },
+  "who": {
+   "answer": "The platform lead requests and plans purchases, purchasing and legal run the process, security checks the vendor, and finance approves spending.",
+   "personas": [
+    {
+     "role": "Platform and operations lead",
+     "icon": "pipeline",
+     "interaction": "requests tools and keeps the purchase plan",
+     "cares": "Knowing the lead time before a project depends on the tool.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "Procurement",
+     "icon": "list",
+     "interaction": "picks the purchasing method",
+     "cares": "That the method fits the law and the contract size.",
+     "frequency": "Each purchase"
+    },
+    {
+     "role": "IT security",
+     "icon": "shield",
+     "interaction": "reviews the vendor's security and data handling",
+     "cares": "Where resident data is stored and who can reach it.",
+     "frequency": "Each new vendor"
+    },
+    {
+     "role": "Finance and budget",
+     "icon": "money",
+     "interaction": "approves the budget line for the purchase",
+     "cares": "That tools are shared across teams, not bought twice.",
+     "frequency": "Quarterly"
+    },
+    {
+     "role": "IT executive",
+     "icon": "building",
+     "interaction": "owns the path and publishes lead times",
+     "cares": "That teams plan purchases before projects need them.",
+     "frequency": "Quarterly"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The team checks whether an existing contract covers the need, then follows the method its size requires, with security and legal review in parallel.",
+   "zones": [
+    "Team",
+    "Purchasing",
+    "Contract"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "State the need",
+     "detail": "Problem, users, budget, by when"
+    },
+    {
+     "zone": 0,
+     "icon": "search",
+     "title": "Check what exists",
+     "detail": "Existing licenses and contracts",
+     "arrow": "first"
+    },
+    {
+     "zone": 1,
+     "icon": "money",
+     "title": "Pick the method",
+     "detail": "Small, quotes, co-op or formal",
+     "arrow": "request",
+     "person": "Purchasing decides"
+    },
+    {
+     "zone": 1,
+     "icon": "shield",
+     "title": "Security review",
+     "detail": "Data location, sign-in, audits",
+     "arrow": "in parallel"
+    },
+    {
+     "zone": 1,
+     "icon": "doc",
+     "title": "Terms review",
+     "detail": "Renewal, data, liability clauses",
+     "arrow": "in parallel"
+    },
+    {
+     "zone": 2,
+     "icon": "check",
+     "title": "Contract signed",
+     "detail": "Owner and renewal date recorded",
+     "arrow": "approved"
+    },
+    {
+     "zone": 2,
+     "icon": "clock",
+     "title": "Renewal reminder",
+     "detail": "90 days before the end date",
+     "arrow": "yearly"
+    }
+   ],
+   "walk": [
+    "The platform lead writes a short request: the problem, who will use the tool, the expected cost and when it is needed.",
+    "They check whether the organization already owns a license or has an [[enterprise-agreement|enterprise agreement]] that covers it.",
+    "Purchasing picks the method by size and type: a simple purchase, informal quotes, a [[cooperative-contract|cooperative contract]], or a formal [[solicitation|solicitation]]. If grant or federal money pays, the funder's purchasing rules apply too, and large contracts may need approval from the governing board or council, which adds weeks.",
+    "Security reviews the vendor at the same time, including where data is stored and whether it has an independent audit such as a [[soc-2|SOC 2]] report or an [[iso-27001|ISO/IEC 27001]] certificate, or a government cloud authorization where required. It also asks for the vendor's accessibility conformance report.",
+    "Legal reviews the terms, especially automatic renewal, data ownership, liability, and confidentiality clauses that conflict with public records law.",
+    "Once signed, the contract's owner and renewal date go into the team's records.",
+    "A reminder fires well before renewal, so the team can decide to keep, change or drop the tool."
+   ],
+   "edge_cases": [
+    "What if a tool is free? Free tools can still collect data and carry terms, so security and legal review still apply.",
+    "What if the vendor only offers click-through terms? Purchasing and legal decide whether they can be accepted or need an amendment.",
+    "What if it is truly urgent? Public contracting law allows emergency purchases, but only for real emergencies, and they are documented."
+   ]
+  },
+  "when": {
+   "answer": "It is needed in the team's first 90 days and used every time a new tool, service or contractor is considered.",
+   "fit": [
+    "Paid software, cloud services and subscriptions",
+    "Contractors and consultants",
+    "AI tools and agent platforms that will touch the organization's data",
+    "Free tools that store staff or resident data"
+   ],
+   "nofit": [
+    "Open source libraries used inside the team's code, which follow the team's [[dependency|dependency]] rules",
+    "Tools central IT already provides to every staff member",
+    "Personal learning resources paid for by the individual"
+   ],
+   "alternative": "For tools central IT already provides, the route is a request to central IT rather than a purchase."
+  },
+  "example": {
+   "answer": "Planning ahead turned a likely three-month wait for an error monitoring tool into a two-week purchase through a cooperative contract.",
+   "story": [
+    "Before building a permit status tracker, Dev, a developer on the City of Alder Falls digital services team, listed the tools it would need. Error monitoring was missing, and the expected cost put it above the city's informal quote limit.",
+    "The city's purchasing office checked and found the vendor was on a [[cooperative-contract|cooperative contract]] that another public body had already put out to competitive bidding. That meant no new formal [[solicitation|solicitation]].",
+    "While the paperwork moved, central IT security reviewed the vendor's [[soc-2|SOC 2]] report and confirmed data could be kept in US regions. The city attorney's office struck an automatic three-year renewal from the terms.",
+    "The contract was signed in two weeks, before the permit work started. Maya, the product lead, put the renewal date into the team's calendar.",
+    "Without the plan, the gap would have surfaced mid-build, and the team would have shipped without error monitoring or paused for a formal solicitation."
+   ],
+   "timeline": [
+    {
+     "when": "Week 0",
+     "what": "Tool list shows monitoring is missing"
+    },
+    {
+     "when": "Week 1",
+     "what": "Cooperative contract found"
+    },
+    {
+     "when": "Week 1",
+     "what": "Security and legal review in parallel"
+    },
+    {
+     "when": "Week 2",
+     "what": "Contract signed, renewal date recorded"
+    },
+    {
+     "when": "Week 3",
+     "what": "Permit tracker build begins"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "solicitation",
+    "term": "Solicitation",
+    "def": "A formal, public request for bids or proposals from vendors, with set rules for how they are scored. It can take months."
+   },
+   {
+    "slug": "cooperative-contract",
+    "term": "Cooperative contract",
+    "def": "A contract that one public body put out to competitive bidding and that other public bodies may buy from without running their own competition.",
+    "example": "for example, contracts offered through NASPO ValuePoint or Sourcewell"
+   },
+   {
+    "slug": "enterprise-agreement",
+    "term": "Enterprise agreement",
+    "def": "A large, multi-year agreement between an organization and a vendor that covers many products or users at set prices.",
+    "example": "for example, an agreement covering office software or code host licenses"
+   },
+   {
+    "slug": "soc-2",
+    "term": "SOC 2",
+    "def": "An independent audit report, defined by the American Institute of Certified Public Accountants (AICPA), on a service provider's controls for protecting customer data. Buyers read it instead of auditing the vendor themselves."
+   },
+   {
+    "slug": "dependency",
+    "term": "Dependency",
+    "def": "Code written by someone else that the team's software relies on, such as an open source library."
+   },
+   {
+    "slug": "iso-27001",
+    "term": "ISO/IEC 27001",
+    "def": "An international standard for managing information security. An outside auditor certifies that an organization meets it."
+   }
+  ],
+  "sources": [
+   {
+    "title": "NASPO ValuePoint cooperative purchasing (NASPO ValuePoint)",
+    "url": "https://www.naspovaluepoint.org/"
+   },
+   {
+    "title": "System and Organization Controls: SOC Suite of Services (AICPA and CIMA)",
+    "url": "https://www.aicpa-cima.com/resources/landing/system-and-organization-controls-soc-suite-of-services"
+   }
+  ],
+  "source_note": "Drawn from NASPO ValuePoint's description of cooperative purchasing and the AICPA's SOC 2 materials, read 23 December 2026. Purchase thresholds and methods differ by jurisdiction and organization, so confirm with purchasing."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Points to Build, buy or reuse (1.22)"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "IT executive",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Government",
+  "reach": "Any team",
+  "travels": "Human work"
+ },
+ "roles": {
+  "does": "dcio",
+  "works_with": [
+   "proc",
+   "legal",
+   "plat",
+   "sec",
+   "fin"
+  ]
+ },
+ "fit": {
+  "applies_if": {
+   "any": [
+    "public_sector",
+    "parent_org"
+   ]
+  },
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Buying tools on personal or purchasing cards to avoid review the purchase needs",
+   "Starting procurement when the tool is already needed",
+   "Not knowing which route applies",
+   "Splitting one purchase into small ones to stay under a threshold"
+  ],
+  "key_questions": [
+   "Which purchasing route applies to this tool and amount?",
+   "How long will it take?"
+  ],
+  "signs": [
+   "The team knows the route and lead time for common purchases",
+   "Tools are bought through the right route"
+  ],
+  "measure": "Weeks from request to purchase",
+  "depends_on": [
+   "C129"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "The routes for buying tools and services by type and size, with the usual lead time for each. Purchasing and legal staff confirm the limits, and the first step is to check contracts the organization already has."
+   },
+   {
+    "kind": "People",
+    "text": "A purchasing contact who confirms the route, including any extra rules from whoever funds the purchase."
+   },
+   {
+    "kind": "Routine",
+    "text": "Security, privacy, accessibility and legal reviews run alongside the purchase. Free tools go through review too."
+   },
+   {
+    "kind": "Record",
+    "text": "The owner and renewal date of every contract, with a reminder well before renewal."
+   },
+   {
+    "kind": "Written rule",
+    "text": "No splitting a purchase to stay under a limit and no paying by card to avoid review. Emergency purchases are written up."
+   }
+  ],
+  "status": {
+   "have": "The routes and lead times are published. Every tool, free ones included, takes the right route and is reviewed before use, and every contract has an owner and a renewal date.",
+   "partial": "There is a route, but lead times are not written down, some tools skip it or its reviews, or contracts have no owner or renewal date.",
+   "missing": "Nobody on the team knows the route, and people buy or sign up for tools however they can."
+  },
+  "proof": [
+   {
+    "look_at": "Five recent tools",
+    "how": "For each, find the route, the date of each review and the date of first use. Compare the weeks it took with the published lead time.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Choosing a route",
+    "how": "Give a team member a made-up tool and price. Using only the published page, they name the route and how long it takes.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Tools against contracts",
+    "how": "Compare the tools in use with the purchase and review records. Look for free sign-ups, card payments and renewals with no reminder.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "Four of five tools were reviewed before use, and the fifth, a free one, is under review now. A new team member named the right route in five minutes, and two renewals had no reminder until we added them."
+ },
+ "see_also": []
+}

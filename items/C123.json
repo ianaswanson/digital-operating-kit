@@ -1,0 +1,442 @@
+{
+ "id": "C123",
+ "number": "9.5",
+ "previous_numbers": [],
+ "area": "Running the team",
+ "name": "Skills map",
+ "what": "A table of the skills the team needs and who has each one today, used to spot gaps and skills only one person has",
+ "needed_by": "First 90 days",
+ "owner_role": "Team manager",
+ "notes": "Workshop pre-work can start this. Review suggested combining with 9.2",
+ "risk": {
+  "level": "Low",
+  "text": "Missing skills show up only when a project suddenly needs them, causing delays."
+ },
+ "card": {
+  "story": "As a team lead, I want a map of who knows what and where the gaps are so that training and hiring go where they matter most.",
+  "description": "A skills map lists the skills the team needs and shows each person's current level. It shows gaps and skills only one person has. Closing them is the job of the training plan (9.2) and the hiring plan (9.18).",
+  "common": [
+   "Skills matrix spreadsheet",
+   "SFIA (Skills Framework for the Information Age)",
+   "UK Government Digital and Data Profession Capability Framework",
+   "Self-assessment followed by a team talk"
+  ],
+  "open_source": [],
+  "decision": "Choose how detailed the map is and who sees the ratings. The usual default is about 25 skills on a short scale, self-ratings evened out in a team talk, a refresh every quarter, and gaps fed into the training plan (9.2), all kept apart from performance reviews. The tradeoff: self-ratings are rough but good enough to show gaps, while formal assessments are more accurate but cost time and can feel like a test."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "9.5",
+  "name": "Skills map",
+  "what": {
+   "answer": "A skills map is a table of the skills the team needs, with each person's current level in each one, used to spot gaps and skills that only one person has.",
+   "category": "It is a planning tool, usually a shared spreadsheet called a [[skills-matrix|skills matrix]]. It feeds the [[training-plan|training plan]], which says how each person will learn, and the [[hiring-plan|hiring plan]], which covers gaps training cannot close.",
+   "analogy": "It is like a hospital ward's staffing grid that shows which nurses are certified for which equipment, so every shift has someone who can run each machine.",
+   "analogy_breaks": "Nurse certifications are formal and checked by others, while most team skill ratings start as self-assessments and need a conversation to calibrate."
+  },
+  "context": {
+   "center": "Skills map",
+   "boxes": [
+    {
+     "label": "Team members",
+     "relation": "rate themselves",
+     "side": "left"
+    },
+    {
+     "label": "Team manager",
+     "relation": "keeps the grid",
+     "side": "left"
+    },
+    {
+     "label": "Skill framework",
+     "relation": "defines the levels",
+     "side": "left"
+    },
+    {
+     "label": "Training plan",
+     "relation": "closes small gaps",
+     "side": "right"
+    },
+    {
+     "label": "Hiring plan",
+     "relation": "closes big gaps",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without a skills map, the team guesses where it is weak, trains people in what they already know, and finds the real gap during an outage.",
+   "paragraphs": [
+    "A small product team covers product, design, development, data and operations. Nobody is expert in all of it, and the gaps are not obvious. A team may feel strong on coding and never notice that nobody can restore a database from backup, or that only one person understands the data warehouse.",
+    "A skills map makes the gaps visible in one view. Empty rows are skills nobody has. Rows with one strong name are [[key-person-risk|key-person risks]]. Each person's column shows where they could grow next. The same grid then guides training money, pairing and hiring."
+   ],
+   "gains": [
+    "Gaps and single points of failure show up before they cause trouble",
+    "Training and hiring decisions rest on evidence, not hunches",
+    "People see a clear next step for their own growth",
+    "Repeating it shows whether the team is actually improving"
+   ],
+   "costs": [
+    "Self-ratings are uneven: some people rate too high, others too low",
+    "The list of skills needs care, or it grows to 80 rows nobody reads",
+    "Some people find being rated stressful, so it must not feed performance reviews"
+   ],
+   "before": "The team learns during a Saturday outage that nobody but the developer on vacation can restore the database.",
+   "after": "The grid shows 'database restore' with one name, so a second person practices it in the next cycle."
+  },
+  "who": {
+   "answer": "Every team member rates themselves, and the team manager runs the process, reads the results and uses the totals for budget decisions.",
+   "personas": [
+    {
+     "role": "Team manager",
+     "icon": "people",
+     "interaction": "builds and runs it",
+     "cares": "That the riskiest gaps are visible and owned.",
+     "frequency": "Every cycle"
+    },
+    {
+     "role": "Designer and researcher",
+     "icon": "eye",
+     "interaction": "rates themselves and picks a growth area",
+     "cares": "That ratings help them grow and are not used against them.",
+     "frequency": "Every few months"
+    },
+    {
+     "role": "Data engineer",
+     "icon": "database",
+     "interaction": "uses it to find who to pair with",
+     "cares": "Finding someone who already knows cloud networking.",
+     "frequency": "When stuck"
+    },
+    {
+     "role": "Executive sponsor",
+     "icon": "money",
+     "interaction": "reads the gap summary",
+     "cares": "Whether to fund training, a contractor or a new position.",
+     "frequency": "Twice a year"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "never sees it but feels it when it fails",
+     "cares": "That their service has more than one person who can fix it.",
+     "frequency": "Only when something breaks"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The team lists the skills it needs, each person rates themselves on a short shared scale, a [[calibration|calibration]] talk evens out the ratings, and the gaps go to the training plan or the hiring plan.",
+   "zones": [
+    "Spreadsheet",
+    "Team talk",
+    "Plans"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "List the skills",
+     "detail": "About 25 rows, grouped by area"
+    },
+    {
+     "zone": 0,
+     "icon": "gear",
+     "title": "Pick a scale",
+     "detail": "4 levels, awareness to expert",
+     "arrow": "define levels"
+    },
+    {
+     "zone": 0,
+     "icon": "person",
+     "title": "Self-rate",
+     "detail": "Each person fills their column",
+     "arrow": "share sheet"
+    },
+    {
+     "zone": 1,
+     "icon": "chat",
+     "title": "Calibrate",
+     "detail": "Talk through outliers, 1 hour",
+     "arrow": "compare"
+    },
+    {
+     "zone": 0,
+     "icon": "alert",
+     "title": "Mark the risks",
+     "detail": "Empty or one-name skills in red",
+     "arrow": "highlight"
+    },
+    {
+     "zone": 2,
+     "icon": "flag",
+     "title": "Pass on small gaps",
+     "detail": "To the training plan",
+     "arrow": "small gaps",
+     "person": "Each member picks"
+    },
+    {
+     "zone": 2,
+     "icon": "money",
+     "title": "Flag big gaps",
+     "detail": "Hire, contract or accept",
+     "arrow": "big gaps",
+     "person": "Manager decides"
+    },
+    {
+     "zone": 0,
+     "icon": "clock",
+     "title": "Repeat",
+     "detail": "Re-rate every 3 months",
+     "arrow": "next quarter"
+    }
+   ],
+   "walk": [
+    "The team manager, with the tech lead, drafts a list of about 25 skills the team needs, such as cloud networking, accessibility testing, SQL, user interviews and incident response. A public framework such as [[sfia|SFIA]] helps name them consistently. Include AI skills, listed by role: a designer who builds prototypes with an agent needs different ones from a developer who reviews its code.",
+    "The team agrees on one short rating scale. The UK government's digital and data framework uses four levels: awareness, working, practitioner and expert. Each level gets a one-line meaning.",
+    "Each person rates themselves in their own column. Self-ratings come first, because people know their own experience best.",
+    "In a one-hour talk, the team looks only at ratings that seem out of line and adjusts them together. This [[calibration|calibration]] matters more than the scores.",
+    "The team manager highlights skills that nobody has, and skills that only one person has at working level or above. These are the team's [[key-person-risk|key-person risks]].",
+    "Small gaps go to the [[training-plan|training plan]] (9.2), where each person picks one or two as learning goals.",
+    "Gaps too large to close by training in time do not go into the training plan. The team manager marks each as hire, contract or accept and adds it to the [[hiring-plan|hiring plan]] (9.18).",
+    "Every three months, people re-rate. The change over time shows whether training is working."
+   ],
+   "edge_cases": [
+    "What if someone rates themselves expert at everything? [[calibration|Calibration]] asks for a recent example for each high rating, which usually settles it.",
+    "Who sees the ratings, and can a performance review use them? Agree on both in writing first. Most teams show leaders totals only and keep ratings out of reviews. Check with human resources, because privacy rules or a works council may apply.",
+    "What if a needed skill is new to everyone, like evaluating AI model output? Add the row anyway. An empty row is the point."
+   ]
+  },
+  "when": {
+   "answer": "Build it in the team's first 90 days, then refresh it every quarter and whenever someone joins or leaves.",
+   "fit": [
+    "A new team with mixed backgrounds",
+    "Before deciding how to spend a training budget",
+    "Before writing a job description for a new hire",
+    "When a service depends on one person"
+   ],
+   "nofit": [
+    "Judging individual performance or pay",
+    "A team of two, where people already know each other's skills",
+    "Measuring deep expertise in one narrow field, which needs a specialist assessment"
+   ],
+   "alternative": "Very small or short-lived teams often skip the grid and simply list, per service, who can run it and who is learning."
+  },
+  "example": {
+   "answer": "Larkway's first skills map showed that nobody on the business team could run an accessibility audit, which changed both the [[training-plan|training plan]] and the next contract.",
+   "story": [
+    "In its second month, the team building scheduled rides for business filled in a 24-row skills map. The developers rated high on code and pipelines. The designer and researcher rated high on interviews and usability tests. One row was empty: running a full accessibility audit against [[wcag|WCAG]].",
+    "The team was about to open the business booking site to large companies, some of whose travel bookers use screen readers. Accessibility laws can apply, such as the Americans with Disabilities Act in the United States, and large customers may ask for proof of accessibility before they sign. In the [[calibration|calibration]] talk, the designer said they knew the guidelines but had never run a full audit. The developers had used automated checkers only.",
+    "The team manager marked the row red. The designer took it as their learning goal, with a course and time on the board. Because the launch could not wait for them to finish, the CTO also approved a short outside review for the first release, with the designer shadowing the reviewer.",
+    "Three months later, the designer rated themselves at working level and ran the next audit with light help. The map showed the gap closing.",
+    "Without the map, the team would have assumed someone knew how, and the gap would have shown up in a complaint from a business customer."
+   ],
+   "timeline": [
+    {
+     "when": "Month 2",
+     "what": "First skills map, 24 rows"
+    },
+    {
+     "when": "Month 2",
+     "what": "Accessibility audit row is empty"
+    },
+    {
+     "when": "Month 3",
+     "what": "Course starts; outside review booked"
+    },
+    {
+     "when": "Month 4",
+     "what": "Designer shadows the outside review"
+    },
+    {
+     "when": "Month 5",
+     "what": "Re-rating: designer at working level"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "skills-matrix",
+    "term": "Skills matrix",
+    "def": "Another name for a skills map: a grid of skills by people, with a level in each cell."
+   },
+   {
+    "slug": "training-plan",
+    "term": "Training plan",
+    "def": "The written schedule of what each person will learn next, how, and with how much work time set aside."
+   },
+   {
+    "slug": "hiring-plan",
+    "term": "Hiring plan",
+    "def": "A plan for which skill gaps the team will fill by hiring or contracting rather than by training current staff."
+   },
+   {
+    "slug": "key-person-risk",
+    "term": "Key-person risk",
+    "def": "The risk that a task or service stops when one particular person is away or leaves, because nobody else can do it."
+   },
+   {
+    "slug": "sfia",
+    "term": "SFIA",
+    "def": "Skills Framework for the Information Age, a widely used global catalog of digital skills with seven levels of responsibility. Version 9, published in October 2024, is the current one."
+   },
+   {
+    "slug": "calibration",
+    "term": "Calibration",
+    "def": "A short group discussion that compares ratings and adjusts the ones that look out of line, so the same level means the same thing for everyone."
+   },
+   {
+    "slug": "wcag",
+    "term": "WCAG",
+    "def": "Web Content Accessibility Guidelines, the international standard for making websites usable by people with disabilities. Level AA is the usual target, and version 2.2 is the latest."
+   }
+  ],
+  "sources": [
+   {
+    "title": "SFIA 9 home",
+    "url": "https://sfia-online.org/en/sfia-9"
+   },
+   {
+    "title": "Software developer role (Government Digital and Data Profession Capability Framework)",
+    "url": "https://understand-digital-data-roles-skills.service.gov.uk/role/software-developer/"
+   }
+  ],
+  "source_note": "Drawn from the SFIA 9 site and the UK Government Digital and Data Profession Capability Framework, read 23 December 2026; matched to its new name on 25 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Renamed from \"Skills map and training plan\" to \"Skills map\""
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Text matched to the new name: shows who has which skill; learning goals stay in C120"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Reviewed: independent review of this round's changes applied"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Team manager",
+  "last_reviewed": "2026-12-25",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "General practice",
+  "reach": "Any team",
+  "travels": "Human work"
+ },
+ "roles": {
+  "does": "tm",
+  "works_with": [
+   "tl"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Skills assumed, never checked",
+   "A map made once at hiring",
+   "Gaps known but not planned for"
+  ],
+  "key_questions": [
+   "Which skills does only one person have?",
+   "Which skills do we need next year that we lack?"
+  ],
+  "signs": [
+   "The skills map is reviewed every quarter and when someone joins or leaves",
+   "Single-person skills have a plan"
+  ],
+  "measure": "Skills held by only one person",
+  "depends_on": [
+   "C119"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Record",
+    "text": "A table with about 25 skills down the side and a column for each person."
+   },
+   {
+    "kind": "Written rule",
+    "text": "One short rating scale with a line on what each level means."
+   },
+   {
+    "kind": "Written rule",
+    "text": "Who can see the ratings, and a promise that they are not used in performance reviews."
+   },
+   {
+    "kind": "Routine",
+    "text": "A refresh every quarter, and when someone joins or leaves. Gaps go to the training plan (9.2) or the hiring plan (9.18)."
+   }
+  ],
+  "status": {
+   "have": "The table covers everyone, the team has talked the ratings through, and the next refresh has a date.",
+   "partial": "Some people or key skills are missing, the ratings were never talked through, or it was made once and never refreshed.",
+   "missing": "Nobody has written down who can do what."
+  },
+  "proof": [
+   {
+    "look_at": "The last refresh",
+    "how": "The table shows a date within the past quarter and has a column for everyone now on the team.",
+    "when": "Every quarter"
+   },
+   {
+    "look_at": "Skills with one name",
+    "how": "Count the skills only one person has. Each has a plan: train, hire, contract or accept.",
+    "when": "Every quarter"
+   }
+  ],
+  "proof_example": "Refreshed in October. Four skills rest on one person, down from seven, and each has a plan.",
+  "small_team": "Three people can list ten skills and mark who could cover each one alone."
+ },
+ "see_also": [
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "Team Formation",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "covered"
+  }
+ ]
+}

@@ -1,0 +1,449 @@
+{
+ "id": "C025",
+ "number": "2.11",
+ "previous_numbers": [],
+ "area": "Design and research",
+ "name": "Prototyping tool",
+ "what": "An agreed tool for mockups and click-throughs",
+ "needed_by": "First 90 days",
+ "owner_role": "Designer and researcher",
+ "notes": "Review suggested combining into 2.13",
+ "risk": {
+  "level": "Low",
+  "text": "Mockups are scattered across personal tools and formats, slowing reviews and making past designs hard to find."
+ },
+ "card": {
+  "story": "As a designer, I want one agreed prototyping tool so that mockups are shareable, reviewable and handed off the same way every time.",
+  "description": "A single tool for mockups and clickable prototypes that the whole team can open and comment on. Agreeing on one avoids file-format churn and makes design handoff to developers predictable.",
+  "common": [
+   "Figma",
+   "Sketch",
+   "Coded prototypes built from the team's own components or a public design system"
+  ],
+  "open_source": [
+   "Penpot (MPL 2.0) design and prototyping, self-hostable"
+  ],
+  "decision": "Choose one design tool for the whole team and record why. The usual default is a hosted tool, such as Figma, Sketch or Penpot, in a workspace the organization owns, with coded prototypes for anything that needs real data or accessibility testing. The tradeoff: a paid tool with many plugins costs money per seat and needs a vendor review, while an open source tool such as Penpot can be self-hosted but gives the team a service to run."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "2.11",
+  "name": "Prototyping tool",
+  "what": {
+   "answer": "A prototyping tool is the one design application the whole team agrees to use for [[mockup|mockups]] and clickable models, so every design can be opened, commented on and handed to developers the same way.",
+   "category": "It is a tool choice plus a few house rules for using it. Common options are the browser-based [[figma|Figma]], the Mac app Sketch, the open source [[penpot|Penpot]], or coded [[prototype|prototypes]] built from the team's own [[component|components]]. It sits between research, which tells designers what to draw, and the developers who build from the result.",
+   "analogy": "It is like an office agreeing on one shared document editor instead of everyone mailing files in their own format.",
+   "analogy_breaks": "Documents are read in order, while [[prototype|prototypes]] are clicked through, so the tool must also record which screen leads to which."
+  },
+  "context": {
+   "center": "Prototyping tool",
+   "boxes": [
+    {
+     "label": "Designers",
+     "relation": "draw and link screens",
+     "side": "left"
+    },
+    {
+     "label": "Design library",
+     "relation": "supplies the parts",
+     "side": "left"
+    },
+    {
+     "label": "Usability tests",
+     "relation": "use the prototypes",
+     "side": "right"
+    },
+    {
+     "label": "Developers",
+     "relation": "inspect and build",
+     "side": "right"
+    },
+    {
+     "label": "Business owner",
+     "relation": "comments and approves",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without one agreed tool, [[mockup|mockups]] are scattered across personal accounts and file formats, so reviews are slow, [[handoff|handoffs]] are guesswork and past designs are hard to find.",
+   "paragraphs": [
+    "Designers tend to arrive with their own favorite tool. One works in a hosted design tool on a personal account, another sketches in slides, a third builds quick pages in code. Each choice is reasonable alone. Together they mean the developer cannot inspect spacing, the business owner cannot leave a comment, and the design for last year's sign-up flow sits in an account nobody can open.",
+    "Agreeing on one tool, in a workspace the company owns, fixes this. Everyone opens the same link. Comments sit next to the screen they are about. Developers inspect measurements and copy names directly. When a designer leaves, their work stays with the team."
+   ],
+   "gains": [
+    "One link to share a design with anyone who needs to review it",
+    "Comments and decisions kept next to the screens they are about",
+    "Predictable [[handoff|handoff]] to developers",
+    "Designs owned by the company, not by a person's account"
+   ],
+   "costs": [
+    "A paid tool adds licenses and a security and accessibility review",
+    "Some designers must learn a tool they did not choose",
+    "Moving years of files later is painful, so the first choice matters"
+   ],
+   "before": "The business owner gets three [[mockup|mockups]] as a PDF, a slide deck and a link that asks them to sign up.",
+   "after": "The business owner opens one link, clicks through the flow and leaves comments on the screens."
+  },
+  "who": {
+   "answer": "Designers work in it daily, developers and the business owner visit it to inspect and comment, and the team manager looks after the licenses.",
+   "personas": [
+    {
+     "role": "Designer and researcher",
+     "icon": "eye",
+     "interaction": "draws and links screens every day",
+     "cares": "Speed, shared parts and easy sharing.",
+     "frequency": "Daily"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "inspects measurements and [[component|component]] names",
+     "cares": "Knowing exactly what to build and which parts already exist.",
+     "frequency": "Every handoff"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "comments on and approves designs",
+     "cares": "Seeing the real flow without installing anything.",
+     "frequency": "A few times a month"
+    },
+    {
+     "role": "Team manager",
+     "icon": "money",
+     "interaction": "manages seats and workspace ownership",
+     "cares": "That files belong to the company and licenses are not wasted.",
+     "frequency": "A few times a year"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The team picks one tool against a short list of criteria, sets up a company-owned workspace with the [[design-library|shared design library]], and follows simple rules for naming, sharing, commenting and [[handoff|handoff]].",
+   "zones": [
+    "Setup",
+    "Design work",
+    "Review and handoff"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "Compare tools",
+     "detail": "Hosted, open source or coded"
+    },
+    {
+     "zone": 0,
+     "icon": "flag",
+     "title": "Choose one",
+     "detail": "Recorded in a decision record",
+     "arrow": "decide",
+     "person": "Team agrees"
+    },
+    {
+     "zone": 0,
+     "icon": "building",
+     "title": "Team workspace",
+     "detail": "Company-owned, work sign-in",
+     "arrow": "set up"
+    },
+    {
+     "zone": 1,
+     "icon": "eye",
+     "title": "Design screens",
+     "detail": "Using the shared library",
+     "arrow": "work"
+    },
+    {
+     "zone": 1,
+     "icon": "pipeline",
+     "title": "Link the flow",
+     "detail": "Click Book to open Payment",
+     "arrow": "connect"
+    },
+    {
+     "zone": 2,
+     "icon": "chat",
+     "title": "Share and comment",
+     "detail": "One link, comments on screens",
+     "arrow": "share"
+    },
+    {
+     "zone": 2,
+     "icon": "code",
+     "title": "Hand off",
+     "detail": "Developer inspects, builds",
+     "arrow": "approved"
+    }
+   ],
+   "walk": [
+    "The team compares a few realistic options against what it needs: shared [[component|component]] libraries, comments, [[handoff|handoff]] to developers, [[single-sign-on|single sign-on]], accessibility of the tool itself, and cost.",
+    "It picks one and writes down why in a [[decision-record|decision record]], so the choice is not reopened every few months.",
+    "The workspace is created under a company account with [[single-sign-on|work sign-in]], so files belong to the team rather than to a designer's personal login.",
+    "Designers build screens from the [[design-library|shared design library]] instead of drawing parts from scratch.",
+    "They link screens together into a clickable flow that people can try, which is what [[usability-test|usability tests]] use.",
+    "Reviewers get one link. Comments are pinned to the exact screen and resolved when addressed.",
+    "When a design is approved, developers open it to inspect sizes, colors and [[component|component]] names, then build it. The design also shows what a click-through hides: error, empty and loading screens, small-screen layout, headings, focus order and text for screen readers."
+   ],
+   "edge_cases": [
+    "What if a partner sends designs in another tool? Import or rebuild the screens that matter in the team's tool, and keep the originals as reference.",
+    "What if the paid tool's price rises sharply? Open source [[penpot|Penpot]] can be hosted by the team itself, which is one reason teams keep an export of key files.",
+    "Can disabled people test a design-tool [[prototype|prototype]]? Only roughly. Support for screen readers in these tools is limited and may not work on phones, so teams use a [[prototype|prototype]] built in code for that test."
+   ]
+  },
+  "when": {
+   "answer": "It fits any team where more than one person designs, or where designs are reviewed by people outside the design role.",
+   "fit": [
+    "Several designers working on the same product",
+    "Designs reviewed by business owners who will not install software",
+    "Flows that will be usability tested as clickable models",
+    "Teams pairing a [[design-library|design library]] with code [[component|components]]"
+   ],
+   "nofit": [
+    "A paper sketch for a single brainstorm",
+    "Changes simple enough to build directly in code",
+    "Highly interactive features, such as a live map of drivers, that only a coded [[prototype|prototype]] can show"
+   ],
+   "alternative": "For simple changes or rich interactions, teams build coded [[prototype|prototypes]] from their own [[component|components]] or a public design system, keeping the shared parts for the real build and throwing the rest away."
+  },
+  "example": {
+   "answer": "One shared workspace let the business owner review the new business booking flow from a single link, and the developer built it without a clarifying meeting.",
+   "story": [
+    "Larkway is building scheduled rides for business: companies book airport rides for staff up to seven days ahead and get one monthly invoice. In earlier projects, the business owner received designs as attachments and replied by email with notes like 'the second one'.",
+    "This time, the designer builds the booking flow in the team's agreed tool, using the [[design-library|shared design library]]. Screens are linked so the business owner can click through the whole journey, from picking a date to seeing the upfront price.",
+    "The business owner opens the link on a Tuesday and pins six comments to specific screens, including one the designer had missed: business customers need a cost center field on every booking so the monthly invoice can be split. The designer fixes the screens and resolves each comment.",
+    "The developer inspects the approved screens, sees that every part already exists as a [[component|component]], and builds the flow in four days.",
+    "Without the shared tool, the comments would have arrived in an email thread, the cost center field might have been lost until the first invoice went out, and the developer would have measured spacing from screenshots."
+   ],
+   "timeline": [
+    {
+     "when": "Monday",
+     "what": "Flow built from the shared library"
+    },
+    {
+     "when": "Tuesday",
+     "what": "Business owner pins six comments"
+    },
+    {
+     "when": "Wednesday",
+     "what": "Comments fixed and resolved"
+    },
+    {
+     "when": "Thursday",
+     "what": "Developer starts from approved screens"
+    },
+    {
+     "when": "Next Tuesday",
+     "what": "Flow built and in testing"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "prototype",
+    "term": "Prototype",
+    "def": "An early, clickable model of a screen or service, made to test and review ideas before building the real thing."
+   },
+   {
+    "slug": "mockup",
+    "term": "Mockup",
+    "def": "A static picture of what a screen will look like, without working clicks."
+   },
+   {
+    "slug": "figma",
+    "term": "Figma",
+    "def": "A widely used, browser-based design and prototyping tool with shared libraries, comments and a developer inspection mode. It has a limited free plan; team features are paid per seat."
+   },
+   {
+    "slug": "penpot",
+    "term": "Penpot",
+    "def": "A free, open source design and prototyping tool. It can be used as a hosted service or run on an organization's own servers."
+   },
+   {
+    "slug": "design-library",
+    "term": "Design library",
+    "def": "A collection of reusable parts inside the design tool, such as buttons and form fields, that match the parts in code."
+   },
+   {
+    "slug": "handoff",
+    "term": "Handoff",
+    "def": "The point where an approved design passes from designers to developers to be built."
+   },
+   {
+    "slug": "single-sign-on",
+    "term": "Single sign-on",
+    "def": "Signing in to many tools with one work account, so access is controlled centrally and removed when someone leaves."
+   },
+   {
+    "slug": "decision-record",
+    "term": "Decision record",
+    "def": "A short document that states a decision, the options considered and the reasons, kept where the team can find it."
+   },
+   {
+    "slug": "usability-test",
+    "term": "Usability test",
+    "def": "A session where a person tries real tasks on a design while the team watches, to find where they get stuck."
+   },
+   {
+    "slug": "component",
+    "term": "Component",
+    "def": "One reusable piece of interface, such as a button or a text field, built once and used on many screens."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Penpot (GitHub)",
+    "url": "https://github.com/penpot/penpot"
+   },
+   {
+    "title": "Penpot release notes",
+    "url": "https://penpot.app/release-notes"
+   },
+   {
+    "title": "Code Connect (Figma Help Center)",
+    "url": "https://help.figma.com/hc/en-us/articles/23920389749655-Code-Connect"
+   }
+  ],
+  "source_note": "Drawn from the Penpot repository and release notes and Figma's help center, checked 24 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Designer and researcher",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "Practice travels"
+ },
+ "roles": {
+  "does": "dr",
+  "works_with": [
+   "dev",
+   "dso",
+   "tm"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Polished prototypes that take weeks",
+   "Prototypes mistaken for the finished design",
+   "No shared tool, so work cannot be reused",
+   "Prototype code put live as the real product"
+  ],
+  "key_questions": [
+   "What is the fastest prototype that answers our question?",
+   "Can others open and comment on it?"
+  ],
+  "signs": [
+   "Prototypes are ready for testing within days",
+   "Everyone can view and comment"
+  ],
+  "measure": "Days from idea to a testable prototype",
+  "depends_on": []
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Record",
+    "text": "A decision record that names the one tool and says why. A paid tool has also had a vendor review (7.3)."
+   },
+   {
+    "kind": "Setting",
+    "text": "A workspace the organization owns, opened with a work sign-in. No design lives in a personal account."
+   },
+   {
+    "kind": "Written rule",
+    "text": "How to name files, share one link, comment on the screen and hand off to developers. Handoff includes error, empty and loading screens, small screens, and text for screen readers."
+   },
+   {
+    "kind": "Written rule",
+    "text": "When to build a prototype in code, such as for real data or accessibility testing. Prototype code does not go live as the real product."
+   },
+   {
+    "kind": "Routine",
+    "text": "Key files are exported now and then, in case the team has to leave the tool."
+   }
+  ],
+  "status": {
+   "have": "The whole team designs in one agreed tool, in a workspace the organization owns. Reviewers can open and comment on any design, and accessibility is tested on prototypes built in code.",
+   "partial": "The team mostly uses one tool, but it was never formally chosen, some designers use another, some files are in personal accounts, reviewers cannot comment, or accessibility is tested only on click-through designs.",
+   "missing": "No tool is agreed, and designs arrive as attachments in different formats."
+  },
+  "proof": [
+   {
+    "look_at": "One shared link",
+    "how": "Send a current prototype to a reviewer who is not a designer. They open it, click through it and leave a comment without help or new software.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "File owners",
+    "how": "List the design files from the last five projects. All of them are in the organization's workspace.",
+    "when": "Every 12 months"
+   },
+   {
+    "look_at": "An export",
+    "how": "Open the latest export of one key file, outside the usual workspace. The screens are all there.",
+    "when": "Every 12 months"
+   }
+  ],
+  "proof_example": "The finance reviewer opened the link and left three comments without help. Files from four of five projects were in the workspace, and we moved the fifth. The export opened with every screen."
+ },
+ "see_also": [
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "Refined Mockups",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "covered"
+  },
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "Rough Mockups",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "covered"
+  }
+ ]
+}

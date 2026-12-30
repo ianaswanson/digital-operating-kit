@@ -1,0 +1,422 @@
+{
+ "id": "C129",
+ "number": "9.11",
+ "previous_numbers": [],
+ "area": "Running the team",
+ "name": "Tool register",
+ "what": "Every tool has an owner, a cost, renewal and notice dates, what data it holds, and a usage check before renewal",
+ "needed_by": "Before first launch",
+ "owner_role": "IT executive",
+ "notes": "7.3 stays the entry check",
+ "risk": {
+  "level": "Medium",
+  "text": "Tools renew unnoticed, costs creep up, and nobody knows which tools hold personal data."
+ },
+ "card": {
+  "story": "As a product lead, I want every tool listed with owner, cost, renewal date and data held so that nothing renews silently or leaks data unnoticed.",
+  "description": "A tool register is a single list of every app and service the team pays for or uses. Before each renewal the owner checks real usage and decides whether to keep, cut or replace it.",
+  "common": [
+   "A shared list or spreadsheet with renewal reminders",
+   "Usage reports from the sign-in directory",
+   "SaaS management products, for example Zylo or Zluri",
+   "Software asset management systems, for example ServiceNow or Flexera, for large organizations"
+  ],
+  "open_source": [
+   "Snipe-IT (AGPL 3.0), asset and license tracking"
+  ],
+  "decision": "Choose between a simple list and a software-management product. The usual default for a small team is one list with a row per tool (owner, cost, renewal date, last day to give notice, data held) and a usage check before the notice date. The tradeoff: a list is cheap but relies on people updating it, while a product finds tools automatically but costs money and setup. Many teams reconsider at around 50 tools."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "9.11",
+  "name": "Tool register",
+  "what": {
+   "answer": "A tool register is one list of every app and service the team uses or pays for, recording for each its owner, cost, renewal date, what data it holds and whether people actually use it.",
+   "category": "It is a simple management record, usually a shared list or spreadsheet with one row per tool. It sits after the [[tool-approval|tool approval check]], which decides whether a new tool may be used at all, and feeds budget planning, security reviews and legal or privacy questions.",
+   "analogy": "It is like a household list of subscriptions taped inside a cupboard: what you pay for, when it renews, and whether anyone still watches it.",
+   "analogy_breaks": "A household list is about money, while this register also tracks what data each tool holds, which matters for privacy requests and breaches."
+  },
+  "context": {
+   "center": "Tool register",
+   "boxes": [
+    {
+     "label": "Tool approval check",
+     "relation": "adds new rows",
+     "side": "left"
+    },
+    {
+     "label": "Tool owner",
+     "relation": "keeps a row current",
+     "side": "left"
+    },
+    {
+     "label": "Sign-in reports",
+     "relation": "show real usage",
+     "side": "left"
+    },
+    {
+     "label": "Budget and renewals",
+     "relation": "uses the dates",
+     "side": "right"
+    },
+    {
+     "label": "Privacy and security",
+     "relation": "use the data column",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without a register, tools renew silently, nobody knows who owns them, and when a privacy request, a legal dispute or a breach comes, the team cannot say which tools hold the data.",
+   "paragraphs": [
+    "Small teams pick up tools quickly: a diagram app, a survey tool, an AI assistant, a test service. Each starts as a trial or a small charge. A year later the team pays for seats nobody uses, a tool renews at a higher price because nobody saw the notice, and a former employee is still the only admin.",
+    "Data is the bigger risk. If a customer asks under privacy law for every record the company holds about them, or legal counsel needs every message about a dispute, the team must know which tools might hold one. If a vendor has a breach, the team must know at once whether customer data was in it. A register answers both from a single list."
+   ],
+   "gains": [
+    "No surprise renewals; each has a date and an owner",
+    "Unused tools are cut before they renew",
+    "Privacy, legal and breach questions can be answered quickly",
+    "Every tool has a named admin, even after people leave"
+   ],
+   "costs": [
+    "Owners must update their rows, which is easy to forget",
+    "Checking usage before renewal takes some time",
+    "Free tools are easy to miss, but they still hold data"
+   ],
+   "before": "A survey tool renews for another year at a higher price, and its only admin left the company months ago.",
+   "after": "The register flags the renewal 60 days out, usage shows two active users, and the team moves to an approved tool."
+  },
+  "who": {
+   "answer": "A senior leader owns the register, each tool has a named owner who keeps its row current, and privacy, security and finance staff read it.",
+   "personas": [
+    {
+     "role": "IT executive",
+     "icon": "money",
+     "interaction": "owns the register and approves renewals",
+     "cares": "That spend matches real use.",
+     "frequency": "Quarterly"
+    },
+    {
+     "role": "Product lead",
+     "icon": "person",
+     "interaction": "as a tool owner, keeps their row current and checks usage",
+     "cares": "Knowing a renewal is coming before it charges.",
+     "frequency": "Before each renewal"
+    },
+    {
+     "role": "Platform and operations lead",
+     "icon": "shield",
+     "interaction": "uses it during security reviews and incidents",
+     "cares": "Which tools hold sensitive data and who can sign in.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "Records and privacy",
+     "icon": "doc",
+     "interaction": "uses it to find where personal data lives",
+     "cares": "Knowing which tools to search for a request.",
+     "frequency": "Each privacy request"
+    },
+    {
+     "role": "Finance and budget",
+     "icon": "chart",
+     "interaction": "uses the costs for budget planning",
+     "cares": "No unplanned charges in the year.",
+     "frequency": "Each budget cycle"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Each approved tool gets a row with fixed columns; reminders fire before renewal dates, the owner checks real usage, and the team keeps, cuts or replaces it.",
+   "zones": [
+    "Register",
+    "Usage check",
+    "Decision"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "check",
+     "title": "Tool approved",
+     "detail": "Passes the entry check"
+    },
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "Add a row",
+     "detail": "Owner, cost, renewal, data held",
+     "arrow": "register"
+    },
+    {
+     "zone": 0,
+     "icon": "person",
+     "title": "Name two admins",
+     "detail": "Primary and backup admin",
+     "arrow": "assign"
+    },
+    {
+     "zone": 0,
+     "icon": "clock",
+     "title": "Renewal reminder",
+     "detail": "Alert 60 days before date",
+     "arrow": "auto alert"
+    },
+    {
+     "zone": 1,
+     "icon": "chart",
+     "title": "Check usage",
+     "detail": "Directory sign-ins, last 30 days",
+     "arrow": "owner looks"
+    },
+    {
+     "zone": 2,
+     "icon": "flag",
+     "title": "Keep, cut, replace",
+     "detail": "Decision noted on the row",
+     "arrow": "decide",
+     "person": "Leader approves"
+    },
+    {
+     "zone": 2,
+     "icon": "database",
+     "title": "Exit cleanly",
+     "detail": "Export data before canceling",
+     "arrow": "if cut"
+    },
+    {
+     "zone": 0,
+     "icon": "eye",
+     "title": "Quarterly sweep",
+     "detail": "Find tools missing from the list",
+     "arrow": "each quarter"
+    }
+   ],
+   "walk": [
+    "A new tool passes the [[tool-approval|tool approval check]], which covers security, accessibility, privacy and contract terms.",
+    "The requester adds a row with fixed columns: tool name, owner, cost, renewal date, last day to give notice, contract or purchase reference, what data it holds, and where that data is stored.",
+    "Each tool gets a primary and a backup admin, so access does not vanish when one person leaves.",
+    "A reminder goes to the owner about 30 days before the last day to give notice, which some contracts set 30, 60 or 90 days before renewal. With no such date, it goes 60 days before renewal. Most list and spreadsheet tools can send it.",
+    "The owner checks real usage. For tools that sign in through the company's [[sign-in-directory|sign-in directory]], the [[sso|single sign-on]] usage report shows how many people signed in and when. Directories keep these logs for a limited time, for example 30 days on paid Microsoft Entra ID plans (seven on the free one) and 90 days in Okta.",
+    "The owner proposes keep, cut or replace, with the usage numbers. The leader who owns the register approves, and the decision goes on the row.",
+    "If the tool is cut, the team first exports any records the [[retention-schedule|retention policy]] says to keep. It then removes the tool's sign-in, API keys and access to other systems, and asks the vendor to confirm in writing that the data is deleted.",
+    "Every quarter, the platform lead compares sign-in reports and card statements with the list to catch tools nobody registered."
+   ],
+   "edge_cases": [
+    "What if a tool is free? It still goes in the register. Free tools hold data just like paid ones.",
+    "What if central IT owns the contract? The row still exists, with central IT as owner and the team's usage noted.",
+    "What if a tool cannot export its data? That is recorded as a risk, and it weighs heavily at renewal."
+   ]
+  },
+  "when": {
+   "answer": "Start it with the first tool the team adopts, and keep every tool on it for as long as it is used.",
+   "fit": [
+    "Paid subscriptions and per-seat licenses",
+    "Free tools that hold work content or customer data",
+    "AI assistants and agent tools",
+    "Tools bought on a card or through a contract"
+   ],
+   "nofit": [
+    "Open source code libraries inside the team's software, which a [[sbom|software bill of materials]] tracks",
+    "Company-wide systems the team only uses, such as email, unless the team holds admin rights",
+    "One-time purchases with no data and no renewal"
+   ],
+   "alternative": "Larger companies track tools in a software asset or SaaS management system such as ServiceNow or Zylo, and a small team can feed that rather than keep its own list."
+  },
+  "example": {
+   "answer": "A renewal reminder and a quick usage check saved Larkway a year's subscription and closed a forgotten admin account.",
+   "story": [
+    "The team building scheduled rides for business had adopted an online whiteboard tool during its first planning sessions. It went in the register with the product lead as owner and a renewal date in October.",
+    "In August, the reminder arrived. The product lead checked the [[sso|single sign-on]] report: two people had signed in during the last 30 days. The team had moved its planning to its work tracking board and a whiteboard built into its chat tool months earlier.",
+    "The register also showed that the tool's backup admin was a contractor whose work had ended. The platform lead removed that account the same day.",
+    "The product lead proposed cutting the tool. The CTO approved. Before canceling, the team exported its boards, because some held research notes from interviews with business travel bookers that the company's [[retention-schedule|retention policy]] says to keep for two years.",
+    "Without the register, the tool would have renewed automatically, the old admin account would have stayed open, and the research notes would have been lost when the account closed."
+   ],
+   "timeline": [
+    {
+     "when": "February",
+     "what": "Whiteboard tool added to register"
+    },
+    {
+     "when": "August 1",
+     "what": "60-day renewal reminder"
+    },
+    {
+     "when": "August 3",
+     "what": "Usage check: 2 users in 30 days"
+    },
+    {
+     "when": "August 3",
+     "what": "Old contractor admin removed"
+    },
+    {
+     "when": "August 20",
+     "what": "Boards exported; tool canceled"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "tool-approval",
+    "term": "Tool approval check",
+    "def": "The review a new tool goes through before the team may use it, covering security, accessibility, privacy and contract terms."
+   },
+   {
+    "slug": "sign-in-directory",
+    "term": "Sign-in directory",
+    "def": "The system that holds the company's staff accounts and lets them sign in to other services.",
+    "example": "for example Microsoft Entra ID, Okta or Google Workspace"
+   },
+   {
+    "slug": "sso",
+    "term": "Single sign-on (SSO)",
+    "def": "Signing in once with a work account to reach many apps. Because sign-ins go through one place, it can also report who used each app and when."
+   },
+   {
+    "slug": "retention-schedule",
+    "term": "Retention policy",
+    "def": "The company's list of how long each type of record must be kept before it can be deleted. In government this is often called a retention schedule."
+   },
+   {
+    "slug": "sbom",
+    "term": "Software bill of materials (SBOM)",
+    "def": "A list of every open source and third-party component inside a piece of software, with versions."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Application Usage report (Okta Help)",
+    "url": "https://help.okta.com/en-us/content/topics/reports/app-usage-report.htm"
+   },
+   {
+    "title": "Usage and insights report in Microsoft Entra ID (Microsoft Learn)",
+    "url": "https://learn.microsoft.com/entra/identity/monitoring-health/concept-usage-insights-report"
+   },
+   {
+    "title": "Microsoft Entra data retention (Microsoft Learn)",
+    "url": "https://learn.microsoft.com/en-us/entra/identity/monitoring-health/reference-reports-data-retention"
+   }
+  ],
+  "source_note": "Drawn from Okta Help on its Application Usage report and Microsoft Learn on Entra ID usage reports and data retention, as two examples of sign-in directories, read 24 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "IT executive",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "General practice",
+  "reach": "Any team",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "dcio",
+  "works_with": [
+   "fin",
+   "sec",
+   "rec",
+   "pl",
+   "plat"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Tools signed up for and forgotten",
+   "Renewals that surprise finance",
+   "No owner when a tool breaks"
+  ],
+  "key_questions": [
+   "What tools do we pay for, who owns each, and when do they renew?",
+   "Which ones could we drop?"
+  ],
+  "signs": [
+   "Every tool is in the register with an owner and renewal date",
+   "Unused tools are canceled"
+  ],
+  "measure": "Tools in use but not in the register",
+  "depends_on": [
+   "C099"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Record",
+    "text": "One list with a row for each tool: owner, backup admin, cost, renewal date, last day to give notice, and what data it holds."
+   },
+   {
+    "kind": "Setting",
+    "text": "A reminder that reaches the owner about 30 days before the last day to give notice, or 60 days before renewal if there is no such day."
+   },
+   {
+    "kind": "People",
+    "text": "A named leader who approves keep, cut or replace."
+   },
+   {
+    "kind": "Routine",
+    "text": "A quarterly comparison of the list with sign-in reports and card statements."
+   }
+  ],
+  "status": {
+   "have": "Every known tool has a complete row, and renewal reminders are switched on.",
+   "partial": "The list exists but has missing tools, owners or dates, or nobody is reminded before a renewal.",
+   "missing": "Nobody can say what tools the team pays for."
+  },
+  "proof": [
+   {
+    "look_at": "Tools not on the list",
+    "how": "Compare the list with card statements and sign-in reports. Count what is missing, then add it or cancel it.",
+    "when": "Every quarter"
+   },
+   {
+    "look_at": "The last three renewals",
+    "how": "Each one shows a usage check and a decision made before the last day to give notice.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "Two unlisted tools found this quarter: one added, one canceled. All three recent renewals were decided before the notice date."
+ },
+ "see_also": []
+}

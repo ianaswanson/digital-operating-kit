@@ -1,0 +1,428 @@
+{
+ "id": "C077",
+ "number": "5.12",
+ "previous_numbers": [],
+ "area": "Cloud platform",
+ "name": "Naming and tagging",
+ "what": "Consistent names and tags so every resource has an owner and cost center",
+ "needed_by": "Before first launch",
+ "owner_role": "Platform and operations lead",
+ "notes": "",
+ "risk": {
+  "level": "Low",
+  "text": "Nobody can tell who owns a resource or which budget pays for it, so costs and orphaned resources pile up."
+ },
+ "card": {
+  "story": "As a platform lead, I want consistent names and owner tags on every resource so that I can tell at a glance who owns something and which budget pays for it.",
+  "description": "A naming pattern makes resources readable, and tags record owner, service, environment and cost center. Policies can require the tags so untagged resources are blocked or flagged.",
+  "common": [
+   "A naming pattern: type, service, environment, region, number",
+   "Required tags: owner, service, environment, cost center",
+   "Names and tags set by infrastructure code modules",
+   "Automated checks that flag missing tags"
+  ],
+  "open_source": [],
+  "decision": "Choose one naming pattern and how many tags to require. The usual default is type, service, environment, region and number for names, with four required tags: owner, service, environment and cost center, all set by infrastructure code and checked automatically. The tradeoff: more tags give better reports, but people stop filling in a long list."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "5.12",
+  "name": "Naming and tagging",
+  "what": {
+   "answer": "Every cloud resource gets a name that follows one agreed pattern, such as rg-bizbooking-prod-uswest-001, and a set of [[tag|tags]] that record its owner, service, environment and [[cost-center|cost center]], so anyone can tell what it is and who pays for it.",
+   "category": "It is a convention, written down once and enforced with tools: published guidance such as AWS's tagging best practices or Microsoft's [[caf|Cloud Adoption Framework]] abbreviation list, [[azure-policy|policy rules]] that require tags, and a [[resource-graph|resource search]] service for finding things. It feeds cost reports (5.9), incident response and guardrails (5.13).",
+   "analogy": "It is like the labels on boxes in a warehouse: a standard code format on the side, plus a colored sticker for the team that owns it and a date for when it can be cleared out.",
+   "analogy_breaks": "A box can be relabeled any time, but many cloud resource names cannot be changed after creation, so the name pattern must be right from the start."
+  },
+  "context": {
+   "center": "Names and tags",
+   "boxes": [
+    {
+     "label": "Infrastructure files",
+     "relation": "apply them",
+     "side": "left"
+    },
+    {
+     "label": "Policy rules",
+     "relation": "require the tags",
+     "side": "left"
+    },
+    {
+     "label": "Cost reports",
+     "relation": "group by tag",
+     "side": "right"
+    },
+    {
+     "label": "Incident responders",
+     "relation": "find the owner",
+     "side": "right"
+    },
+    {
+     "label": "Resource search",
+     "relation": "searches everything",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, the cloud fills with resources named test1 and newdb-final, nobody can tell who owns them or whether they are still needed, and the bill cannot be split by service.",
+   "paragraphs": [
+    "A small team creates hundreds of resources within a year: databases, storage, apps, networks, identities. If each person names things their own way, the list becomes unreadable. During an incident, a responder sees an alert on a resource called sql2 and has to ask around to learn what it is. At budget time, finance cannot tell how much the rider app costs compared with the business booking service.",
+    "A naming pattern makes each name readable at a glance: type, service, environment, region and number. Tags hold the facts that change or do not fit in a name, such as owner and [[cost-center|cost center]]. [[azure-policy|Policy rules]] can require the key tags, so resources without them are blocked or flagged, and cost reports can be grouped by tag."
+   ],
+   "gains": [
+    "Anyone can tell what a resource is from its name",
+    "Every resource has a named owner to contact",
+    "Costs can be reported per service and per cost center",
+    "Orphaned resources are easy to find and remove"
+   ],
+   "costs": [
+    "The pattern has to be agreed, across all teams, before building",
+    "Some resource types have short or strict name limits that break the pattern",
+    "Tags must be kept current when owners change"
+   ],
+   "before": "An alert fires on a storage bucket called stg2, and it takes an hour to find out it holds business ride receipts.",
+   "after": "The alert names st-bizreceipts-prod-uswest-001, tagged owner=platform-lead, and the responder knows where to look in seconds."
+  },
+  "who": {
+   "answer": "The platform lead writes the convention, infrastructure files apply it, and responders and finance staff depend on it.",
+   "personas": [
+    {
+     "role": "Platform and operations lead",
+     "icon": "list",
+     "interaction": "writes the convention and the policy that enforces tags",
+     "cares": "That every resource has an owner and a cost center.",
+     "frequency": "Once, then yearly review"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "uses the pattern in infrastructure files",
+     "cares": "That naming is automatic, not a chore.",
+     "frequency": "Per new resource"
+    },
+    {
+     "role": "On-call responder",
+     "icon": "alert",
+     "interaction": "uses names and tags to find what broke and who owns it",
+     "cares": "Knowing what a resource is during an incident.",
+     "frequency": "Each incident"
+    },
+    {
+     "role": "Finance and budget",
+     "icon": "money",
+     "interaction": "groups the bill by cost center tag",
+     "cares": "That costs land on the right budget line.",
+     "frequency": "Monthly"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The team writes one pattern for names and a short list of required [[tag|tags]], builds both into its infrastructure files, and uses [[azure-policy|policy rules]] to block or flag resources that break the rules.",
+   "zones": [
+    "Convention",
+    "Infrastructure files",
+    "Cloud account"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Write the pattern",
+     "detail": "type-service-env-region-###"
+    },
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "Pick required tags",
+     "detail": "owner, service, env, costCenter",
+     "arrow": "and"
+    },
+    {
+     "zone": 1,
+     "icon": "code",
+     "title": "Build into modules",
+     "detail": "Module makes name from inputs",
+     "arrow": "apply"
+    },
+    {
+     "zone": 2,
+     "icon": "shield",
+     "title": "Require the tags",
+     "detail": "Policy: deny if owner tag missing",
+     "arrow": "enforce"
+    },
+    {
+     "zone": 2,
+     "icon": "gear",
+     "title": "Copy tags down",
+     "detail": "Rule copies costCenter down",
+     "arrow": "also"
+    },
+    {
+     "zone": 2,
+     "icon": "search",
+     "title": "Search and report",
+     "detail": "Search: no owner tag?",
+     "arrow": "weekly"
+    },
+    {
+     "zone": 2,
+     "icon": "chart",
+     "title": "Costs by tag",
+     "detail": "Cost analysis grouped by service",
+     "arrow": "monthly"
+    }
+   ],
+   "walk": [
+    "The team writes a name pattern based on published guidance such as the [[caf|Cloud Adoption Framework]]: a type abbreviation such as rg or st, then service, environment, region and a number.",
+    "It picks a short list of required [[tag|tags]]: owner, service, environment and [[cost-center|cost center]]. Personal or sensitive details never go in names or tags.",
+    "The infrastructure [[module|modules]] build names and tags from a few inputs, so developers do not type them by hand.",
+    "A [[azure-policy|policy rule]] refuses to create a resource without an owner tag. How well this works varies by cloud, so many teams also check for missing tags in the pipeline.",
+    "Tags set on a [[resource-group|resource group]] or account are not always copied to resources inside it, so a rule copies the cost center tag down.",
+    "Each week the platform lead runs a [[resource-graph|resource search]] for resources missing tags or with owners who have left.",
+    "Monthly cost reports are grouped by the service and [[cost-center|cost center]] tags."
+   ],
+   "edge_cases": [
+    "What if a resource type does not allow hyphens or long names? Some storage services, for example, allow only lowercase letters and numbers, so the pattern drops the hyphens for that type.",
+    "What if a name turns out to be wrong? Many cloud names cannot be changed, so the resource is recreated with a correct name, which is easier with [[iac|infrastructure as code]].",
+    "What if a parent company or another team already has a convention? The team adopts it and adds only what it needs, so all resources stay consistent."
+   ]
+  },
+  "when": {
+   "answer": "It fits from the very first resource, because many names cannot be changed later.",
+   "fit": [
+    "Every resource in every cloud account",
+    "Shared resources used by several services",
+    "Anything paid from a specific product or customer budget",
+    "Resources an on-call person may need to find quickly"
+   ],
+   "nofit": [
+    "Short-lived sandbox experiments deleted the same day, though an owner tag still helps",
+    "Rented software outside the team's cloud",
+    "Storing personal or confidential details, which never belong in names or tags"
+   ],
+   "alternative": "In a sandbox, teams often require just an owner tag and an expiry date, and skip the full naming pattern."
+  },
+  "example": {
+   "answer": "Required tags let finance split a shared cloud bill by product line and helped Larkway delete 14 forgotten resources.",
+   "story": [
+    "At the end of the first quarter, Larkway's finance lead needs to split cloud costs between the rider app, Larkway for Business and the data platform that runs the AI price model. The team's resources are spread across nine [[subscription|cloud accounts]].",
+    "Because every resource carries a [[cost-center|cost center]] tag, required by [[azure-policy|policy]] since the first week, finance groups the bill by that tag and has the split in twenty minutes. Nadia, who runs Larkway for Business, sees for the first time what scheduled rides cost to run.",
+    "The platform lead's weekly [[resource-graph|resource search]] also finds 14 resources tagged with the owner of a contractor who left in February. Their names show they were test databases for an old prototype. After checking with Priya, the product lead, they are deleted, saving about 180 dollars a month.",
+    "During an incident in April, an alert names st-bizreceipts-prod-uswest-001. The on-call responder knows at once it is the production storage for business ride receipts and who to call.",
+    "Without the convention, the bill split would have taken days of guessing, and the test databases would have run until someone noticed them by chance."
+   ],
+   "timeline": [
+    {
+     "when": "Day 1",
+     "what": "Pattern and required tags agreed"
+    },
+    {
+     "when": "Day 3",
+     "what": "Tag policy switched on"
+    },
+    {
+     "when": "End of Q1",
+     "what": "Bill split by cost center in 20 min"
+    },
+    {
+     "when": "End of Q1",
+     "what": "14 orphaned resources removed"
+    },
+    {
+     "when": "April",
+     "what": "Responder finds owner from the name"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "tag",
+    "term": "Tag",
+    "def": "A name and value pair attached to a cloud resource, such as owner=platform-lead, used for searching, reporting and cost splitting. Google Cloud calls these labels."
+   },
+   {
+    "slug": "cost-center",
+    "term": "Cost center",
+    "def": "The budget line or team code that pays for a resource."
+   },
+   {
+    "slug": "caf",
+    "term": "Cloud Adoption Framework",
+    "def": "Microsoft's free, published guidance for running a cloud in an organization, including a naming pattern and a list of standard abbreviations. AWS and Google publish similar guides."
+   },
+   {
+    "slug": "azure-policy",
+    "term": "Policy rules",
+    "def": "A cloud's rule engine that can deny, flag or fix resources that break rules, such as a missing tag. Examples are Azure Policy and Google Cloud organization policies. On AWS, tag policies check tag values, and a service control policy is what blocks a resource with no tag."
+   },
+   {
+    "slug": "resource-graph",
+    "term": "Resource search",
+    "def": "A service that searches every resource you can see across accounts, such as AWS Resource Explorer, Google Cloud Asset Inventory or Azure Resource Graph."
+   },
+   {
+    "slug": "module",
+    "term": "Module",
+    "def": "A reusable block of infrastructure code. A naming module turns a few inputs into a correct name and tags."
+   },
+   {
+    "slug": "resource-group",
+    "term": "Resource group",
+    "def": "A folder inside a cloud account that holds related resources."
+   },
+   {
+    "slug": "subscription",
+    "term": "Cloud account",
+    "def": "The top-level container for resources and billing on a cloud platform. Each has its own owners and bill."
+   },
+   {
+    "slug": "iac",
+    "term": "Infrastructure as code",
+    "def": "Describing cloud resources in text files kept in Git, so they can be recreated the same way at any time. See 5.11."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Best Practices for Tagging AWS Resources (AWS whitepaper)",
+    "url": "https://docs.aws.amazon.com/whitepapers/latest/tagging-best-practices/tagging-best-practices.html"
+   },
+   {
+    "title": "Define your naming convention (Microsoft Learn)",
+    "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-best-practices/resource-naming"
+   }
+  ],
+  "source_note": "Drawn from AWS's tagging best practices whitepaper and Microsoft's naming convention guidance, read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Platform and operations lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "plat",
+  "works_with": [
+   "fin",
+   "dev"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": [
+   "many_products",
+   "many_teams"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "Resources named at random",
+   "No tags, so costs cannot be split",
+   "Tags that differ between teams"
+  ],
+  "key_questions": [
+   "Can we tell which service and team owns any resource?",
+   "Can we split costs by service?"
+  ],
+  "signs": [
+   "Every resource follows the naming and tagging rules",
+   "Costs can be reported by service"
+  ],
+  "measure": "Untagged resources",
+  "depends_on": [
+   "C076"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "One name pattern: type, service, environment, region and number. Four required tags: owner, service, environment and cost center. Personal or sensitive details never go in either."
+   },
+   {
+    "kind": "Setting",
+    "text": "Shared infrastructure files fill in names and tags, so nobody types them by hand."
+   },
+   {
+    "kind": "Setting",
+    "text": "An automatic check blocks or flags anything with a missing tag."
+   },
+   {
+    "kind": "Routine",
+    "text": "A weekly search for resources with missing tags or an owner who has left."
+   },
+   {
+    "kind": "Record",
+    "text": "A monthly cost report grouped by service and cost center."
+   }
+  ],
+  "status": {
+   "have": "Resources follow one name pattern and carry the four tags, with nothing personal in them. An automatic check catches gaps, owners who leave are replaced, and costs can be reported by service.",
+   "partial": "A pattern is agreed or partly used, but some resources ignore it, tags differ between teams or name people who have left, personal details appear, or nothing checks for gaps.",
+   "missing": "There is no agreed pattern or tag list, so a resource does not show who owns it or which budget pays for it."
+  },
+  "proof": [
+   {
+    "look_at": "Ten resources",
+    "how": "Pick ten at random. Someone from outside the team reads only the name and tags, then says what each is for and who to call. The owner confirms.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "A resource without tags",
+    "how": "In a test account, create something with no owner tag. It is blocked or flagged. Delete it.",
+    "when": "Every 12 months"
+   },
+   {
+    "look_at": "Untagged resources",
+    "how": "Count them, and check the share of last month's cost that has no service tag.",
+    "when": "Monthly"
+   }
+  ],
+  "proof_example": "Nine of ten resources were identified correctly, and the tenth had an old owner, now fixed. The untagged test was blocked. Three resources have a missing tag, about 1 percent of the bill."
+ },
+ "see_also": []
+}

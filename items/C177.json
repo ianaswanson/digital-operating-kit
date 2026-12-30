@@ -1,0 +1,532 @@
+{
+ "id": "C177",
+ "number": "13.1",
+ "previous_numbers": [],
+ "area": "Quality",
+ "name": "Testing standard",
+ "what": "Which tests a change must pass before it merges, including checks on data, a test with every fixed bug so it cannot quietly return, and quick repair of tests that fail at random",
+ "needed_by": "Before first launch",
+ "owner_role": "Tech lead",
+ "notes": null,
+ "risk": {
+  "level": "High",
+  "text": "Changes merge with little or no testing. Bugs reach customers, and bugs that were already fixed quietly come back."
+ },
+ "card": {
+  "story": "As a developer, I want a clear standard for what must be tested before merge so that every change is checked the same way and fixed bugs stay fixed.",
+  "description": "A testing standard sets the minimum tests a change needs. Every bug fix brings a test that fails before the fix and passes after it. Tests that pass and fail at random are fixed or removed quickly.",
+  "common": [
+   "Test pyramid (unit, integration, end-to-end)",
+   "Required checks on the code host (GitHub, GitLab or Bitbucket)",
+   "A pull request template with a line for bug fixes: test added",
+   "Coverage reports as a signal, not a gate"
+  ],
+  "open_source": [
+   "pytest (MIT), Jest or Vitest (MIT), xUnit (Apache 2.0)",
+   "Testcontainers (MIT for Java, Go and Node.js, Apache 2.0 for Python) for real databases in integration tests",
+   "Great Expectations (Apache 2.0) for data rules"
+  ],
+  "decision": "Choose which tests every change must pass, and which results block a merge. The usual default is one written standard: unit tests for logic, some integration tests, a few end-to-end journeys and data checks on pipelines, all as required checks. Every bug fix also brings a test that fails before the fix and passes after it. An urgent fix may add it within days, typos need none, and a bug no test can reproduce gets a written exception. Flaky tests leave the required set and are fixed or deleted within a set time, and coverage is reported, not targeted. The tradeoff: stricter rules catch more but slow each change and invite tests written only to pass."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "13.1",
+  "name": "Testing standard",
+  "what": {
+   "answer": "A testing standard is a short written rule. It says which automated tests every change must pass before it can merge, that every fixed bug gets its own test, and what happens when a test misbehaves.",
+   "category": "It is a team policy, enforced by tools. It lives in the team handbook or the repository, and the code host enforces the parts it can through [[required-check|required checks]] on each [[pull-request|pull request]]. Testing on phones, browsers and screen readers is covered in 2.3.",
+   "analogy": "It is like a building code for software: it does not design the house, but it says what every house must have, and each serious failure adds a rule.",
+   "analogy_breaks": "A building code is written by outsiders and changes slowly, while a team writes its own standard and should revise it every few months."
+  },
+  "context": {
+   "center": "Testing standard",
+   "boxes": [
+    {
+     "label": "Developer or agent",
+     "relation": "writes the tests",
+     "side": "left"
+    },
+    {
+     "label": "Bug report",
+     "relation": "adds a new test",
+     "side": "left"
+    },
+    {
+     "label": "Team handbook",
+     "relation": "holds the rule",
+     "side": "left"
+    },
+    {
+     "label": "CI pipeline",
+     "relation": "runs every test",
+     "side": "right"
+    },
+    {
+     "label": "Branch rules",
+     "relation": "block failing merges",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, each person and each agent decides alone how much testing is enough, and bugs that were fixed once come back.",
+   "paragraphs": [
+    "One developer tests everything. Another clicks around. An AI agent writes whatever tests the prompt asks for, or none. So a green check mark means different things on different days. A standard turns \"enough testing\" into a rule anyone can check.",
+    "Fixed bugs need their own rule, because the code around them keeps changing. A tidy-up, a library update or an agent can undo a fix that nobody remembers. Without a test, the only alarm is a customer. A [[regression-test|regression test]] raises the alarm first. Seeing it fail before the fix also proves the team has reproduced the bug.",
+    "The tests themselves need care. Google reported in 2016 that almost 16 percent of its tests showed some flakiness. A team that ignores [[flaky-test|flaky tests]] soon learns to ignore every red result."
+   ],
+   "gains": [
+    "A passing check means the same thing for every change",
+    "A fixed bug stays fixed",
+    "Agents and new staff get a written rule, not a guess",
+    "Flaky tests get fixed before people stop trusting the rest"
+   ],
+   "costs": [
+    "Writing tests adds time, and can double the time for a small fix",
+    "A rule that is too strict invites tests written only to pass",
+    "The set of tests grows, so slow ones must be kept in check"
+   ],
+   "before": "A clock-change bug is fixed in March. A tidy-up in October quietly brings it back.",
+   "after": "The test from March fails on the October change, before anyone is picked up at the wrong time."
+  },
+  "who": {
+   "answer": "The tech lead writes the standard, developers and agents follow it on every change, and reviewers check that the tests mean something. A tester, if there is one, helps choose what to test; otherwise developers cover it.",
+   "personas": [
+    {
+     "role": "Tech lead",
+     "icon": "shield",
+     "interaction": "writes the standard and sets the required checks",
+     "cares": "A rule short enough that people follow it.",
+     "frequency": "A few times a year"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "writes tests with every change and every fix",
+     "cares": "Tests that run fast and catch real problems.",
+     "frequency": "Daily"
+    },
+    {
+     "role": "Data engineer",
+     "icon": "database",
+     "interaction": "writes [[data-test|data tests]] for pipelines and reports",
+     "cares": "Catching bad rows before a dashboard does.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Support lead",
+     "icon": "phone",
+     "interaction": "reports bugs with steps to reproduce them",
+     "cares": "Not handling the same complaint twice.",
+     "frequency": "Each reported bug"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "never sees it but feels it when it fails",
+     "cares": "That rides arrive at the time customers booked.",
+     "frequency": "Only when something breaks"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The team writes the rule once, the code host blocks changes that fail it, every bug fix adds a test, and the team looks after the tests and the rule.",
+   "zones": [
+    "Handbook",
+    "Each change",
+    "Upkeep"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Write the rule",
+     "detail": "docs/testing-standard.md, one page"
+    },
+    {
+     "zone": 0,
+     "icon": "robot",
+     "title": "Tell the agents",
+     "detail": "Rule linked in AGENTS.md",
+     "arrow": "points to"
+    },
+    {
+     "zone": 1,
+     "icon": "bug",
+     "title": "Bug? Test first",
+     "detail": "Expected 6am, got 7am",
+     "arrow": "change"
+    },
+    {
+     "zone": 1,
+     "icon": "pipeline",
+     "title": "Run every test",
+     "detail": "On each pull request",
+     "arrow": "push"
+    },
+    {
+     "zone": 1,
+     "icon": "lock",
+     "title": "Block on failure",
+     "detail": "Required checks on main",
+     "arrow": "results"
+    },
+    {
+     "zone": 1,
+     "icon": "eye",
+     "title": "Review the tests",
+     "detail": "Would it fail on the old code?",
+     "arrow": "green",
+     "person": "Reviewer approves"
+    },
+    {
+     "zone": 2,
+     "icon": "alert",
+     "title": "Pull flaky tests",
+     "detail": "Fix or delete within 1 week",
+     "arrow": "flaky found"
+    },
+    {
+     "zone": 2,
+     "icon": "clock",
+     "title": "Revisit the rule",
+     "detail": "Every quarter, 30 minutes",
+     "arrow": "quarterly"
+    }
+   ],
+   "walk": [
+    "The tech lead writes one page. It names the tests expected: many fast [[unit-test|unit tests]], some [[integration-test|integration tests]] and a few end-to-end tests, a shape called the [[test-pyramid|test pyramid]]. It asks for more where mistakes cost more, such as dates, prices, payments and personal data. Data work adds [[data-test|data tests]], such as \"no ride has an empty pickup address\".",
+    "The agents' instruction file links to the page, so agents get the same rules as people.",
+    "For a bug, the developer writes the smallest test that shows it, before touching the fix. A fast unit test is best, even if the bug showed up in a slow end-to-end test. It must fail in the way the customer saw. Then they fix the code, and the test passes.",
+    "Every pull request runs all the tests, with tools such as pytest for Python or Jest for JavaScript.",
+    "The test job is a [[required-check|required check]], so a failure blocks the merge.",
+    "A reviewer reads the tests before the code, and sends back tests that check nothing important. For a bug fix, they check that the test fails on the old code, by reading it or running it there. This matters most for agent code, whose tests should come from someone else (13.13).",
+    "A flaky test leaves the required set, is logged as a bug with an owner, and is fixed or deleted within a set time. Until then, a person checks that part.",
+    "Once a quarter, the team asks what slipped through, which bugs came back, which tests are slow, and whether [[code-coverage|coverage]] numbers are hiding gaps."
+   ],
+   "edge_cases": [
+    "What if a test cannot reproduce the bug, such as a rare timing problem? Write down why on the bug report, and add an alert that would show if it happens again.",
+    "What if an urgent fix cannot wait for its test? The test can follow within a few days, and is run against the old code to see it fail. The existing tests must still pass.",
+    "What if the bug is in data, not code? Add a data test for the bad pattern, such as rides that end before they start.",
+    "What if an outside service caused it? Add a scheduled check that its messages still have the format you expect, called a contract test, and an alert if they change.",
+    "What if the team chases a coverage number? Coverage shows which lines ran, not whether the answer was right, so most standards treat it as a hint."
+   ]
+  },
+  "when": {
+   "answer": "It is needed from the first shared repository, and matters more as more people and agents change the code.",
+   "fit": [
+    "Any code that will run in production",
+    "Data pipelines that feed reports or dashboards",
+    "Teams where AI agents write much of the code",
+    "Bugs in dates, money, prices or business rules"
+   ],
+   "nofit": [
+    "A throwaway prototype shown once and deleted",
+    "An analysis run once and never again",
+    "Typos, and settings changed only in a vendor's screens"
+   ],
+   "alternative": "Prototypes are rebuilt with tests before anyone relies on them. For older code with few tests, teams add tests to each part as they change it."
+  },
+  "example": {
+   "answer": "At Larkway, the standard caught one clock-change bug before launch, and a test from a second one stopped it coming back.",
+   "story": [
+    "In December, an AI agent builds the code for booking rides days ahead. The standard asks for clock-change tests on anything with dates. The first draft of the tests covers only ordinary weeks, so the reviewer sends it back. One new test fails: a 6am ride shows as 7am after the clocks change. It is fixed before anyone uses it.",
+    "In January, a test starts failing about one run in ten, with no code change. The tech lead takes it out of the required checks and logs a bug. A map sometimes loads slowly. Someone checks the map by hand until the test is fixed, three days later.",
+    "On 9 March, the morning after the clocks go forward, two drivers arrive at 7am instead of 6am. The booking page was right, but the times sent to drivers had never been tested. A developer writes a test that fails the same way, then fixes the code.",
+    "In October, an agent simplifies the scheduling code, and all of its own tests pass. The March test fails: \"expected 6am, got 7am\". The developer tells the agent to keep the time zone handling, and the November clock change passes without a wrong pickup. Without that test, drivers would have come an hour early."
+   ],
+   "timeline": [
+    {
+     "when": "16 December",
+     "what": "New test finds a booking bug"
+    },
+    {
+     "when": "12 January",
+     "what": "Flaky test pulled and logged"
+    },
+    {
+     "when": "9 March",
+     "what": "Driver bug fixed, with a test"
+    },
+    {
+     "when": "October",
+     "what": "That test stops a bad change"
+    },
+    {
+     "when": "November",
+     "what": "Clocks change, no wrong pickups"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "pull-request",
+    "term": "Pull request",
+    "def": "A request to merge a set of changes into the main version of the code. Teammates review it before it is merged. GitLab calls it a merge request."
+   },
+   {
+    "slug": "regression-test",
+    "term": "Regression test",
+    "def": "A test that guards against something that used to work breaking again, such as a fixed bug coming back."
+   },
+   {
+    "slug": "required-check",
+    "term": "Required check",
+    "def": "A branch rule on the code host that blocks a pull request from merging until a named automated job has passed."
+   },
+   {
+    "slug": "unit-test",
+    "term": "Unit test",
+    "def": "A small, fast automated test of one piece of code on its own, such as one function.",
+    "example": "for example, checking that a 6am ride stays at 6am across a clock change"
+   },
+   {
+    "slug": "integration-test",
+    "term": "Integration test",
+    "def": "A test that checks two or more parts working together, such as the code and a real database."
+   },
+   {
+    "slug": "test-pyramid",
+    "term": "Test pyramid",
+    "def": "A common picture of a healthy test suite: many fast unit tests at the bottom, fewer integration tests in the middle, and a handful of slow end-to-end tests at the top."
+   },
+   {
+    "slug": "data-test",
+    "term": "Data test",
+    "def": "An automated check on the data itself rather than the code, such as no missing IDs or no dates in the past."
+   },
+   {
+    "slug": "flaky-test",
+    "term": "Flaky test",
+    "def": "A test that sometimes passes and sometimes fails on exactly the same code, usually because of timing, shared data or a slow network."
+   },
+   {
+    "slug": "code-coverage",
+    "term": "Code coverage",
+    "def": "The share of code lines that ran during the tests. High coverage shows code was run, not that its results were checked."
+   }
+  ],
+  "sources": [
+   {
+    "title": "The Practical Test Pyramid (martinfowler.com)",
+    "url": "https://martinfowler.com/articles/practical-test-pyramid.html"
+   },
+   {
+    "title": "Flaky Tests at Google and How We Mitigate Them (Google Testing Blog)",
+    "url": "https://testing.googleblog.com/2016/05/flaky-tests-at-google-and-how-we.html"
+   },
+   {
+    "title": "About protected branches (GitHub Docs)",
+    "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches"
+   },
+   {
+    "title": "Best practices for Claude Code (Claude Code Docs)",
+    "url": "https://code.claude.com/docs/en/best-practices"
+   }
+  ],
+  "source_note": "Drawn from Martin Fowler's site, the Google Testing Blog, GitHub Docs and the Claude Code docs, read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Points to 2.3 for accessibility and device testing, after C183 merged there"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Absorbed C188 (13.12 Regression test per fixed bug)"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Rewritten to cover both items; the test with every bug fix is now a named step"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Reviewed: independent review of the merged page, ten findings applied"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Tester or quality engineer added as a helper"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Added the tester or quality engineer role to the text"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Reviewed: independent review of this round's changes applied"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Tech lead",
+  "last_reviewed": "2026-12-25",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "tl",
+  "works_with": [
+   "dev",
+   "de",
+   "qa"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "No agreement on what to test",
+   "Fixing a bug without a test, so it comes back",
+   "Coverage targets met with meaningless tests",
+   "Testing left to the end",
+   "Tests added but never run"
+  ],
+  "key_questions": [
+   "What must always be tested, and how?",
+   "Which changes need more testing because a mistake costs more?",
+   "Does every fixed bug have a test that would catch it again?",
+   "What do we do with a flaky test, and by when?"
+  ],
+  "signs": [
+   "A written testing standard is followed",
+   "Tests run on every change, and a failure blocks the merge",
+   "Each fix comes with a test that failed first",
+   "Bugs rarely come back"
+  ],
+  "measure": "Bugs that came back, and bugs that tests should have caught",
+  "depends_on": []
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "One page on the tests each change needs, and where to test more: dates, prices, payments and personal data. It covers checks on data, and agents' instructions link to it."
+   },
+   {
+    "kind": "Setting",
+    "text": "The tests run on every pull request, and a failure blocks the merge."
+   },
+   {
+    "kind": "Written rule",
+    "text": "Each bug fix brings a test that fails without the fix. An urgent fix may add it within days. A bug no test can reproduce gets a written exception."
+   },
+   {
+    "kind": "Routine",
+    "text": "A test that fails at random leaves the required set and gets an owner and a deadline. Until it is fixed or deleted, a person checks that part."
+   },
+   {
+    "kind": "Routine",
+    "text": "Each quarter, the team looks at what slipped through and which bugs came back."
+   }
+  ],
+  "status": {
+   "have": "The team follows a written standard. Its tests, data checks included, run on every change, and a failure blocks the merge. Bug fixes bring a test or a written exception, and random failures are dealt with on time.",
+   "partial": "Only part of this holds: a standard no tool enforces, tests with no agreed standard, data work with no checks, bug fixes with no test, or random failures rerun until they pass.",
+   "missing": "Nobody has agreed what to test, and a change can merge with no tests at all."
+  },
+  "proof": [
+   {
+    "look_at": "Ten fixed bugs",
+    "how": "Take the last ten, or all if there are fewer. Each has a test or a written exception. Run two of the tests on the code from before the fix. They fail.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Bugs that got through",
+    "how": "Count the bugs that came back, and those a test should have caught. Each one led to a new test.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "Tests failing at random",
+    "how": "Each has an owner and a deadline that has not passed.",
+    "when": "Monthly"
+   }
+  ],
+  "proof_example": "Eight of ten fixes had a test, one had an exception, and we wrote the missing one. Both tests we ran on the old code failed, as they should. One bug came back this quarter."
+ },
+ "see_also": [
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "Build and Test",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "covered"
+  },
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "Practices Discovery",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "covered"
+  },
+  {
+   "framework": "AWS Well-Architected DevOps Guidance",
+   "item": "Functional testing",
+   "url": "https://docs.aws.amazon.com/wellarchitected/latest/devops-guidance/the-devops-sagas.html",
+   "match": "covered"
+  },
+  {
+   "framework": "DORA capability catalog",
+   "item": "Test automation",
+   "url": "https://dora.dev/capabilities",
+   "match": "covered"
+  },
+  {
+   "framework": "Microsoft Engineering Fundamentals Checklist",
+   "item": "Testing",
+   "url": "https://microsoft.github.io/code-with-engineering-playbook/engineering-fundamentals-checklist/",
+   "match": "covered"
+  },
+  {
+   "framework": "OWASP SAMM v2",
+   "item": "Requirements-driven Testing",
+   "url": "https://owaspsamm.org/model/",
+   "match": "partial"
+  },
+  {
+   "framework": "US Digital Services Playbook",
+   "item": "Automate testing and deployments",
+   "url": "https://playbook.usds.gov/",
+   "match": "covered"
+  }
+ ]
+}

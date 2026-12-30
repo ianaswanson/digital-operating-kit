@@ -1,0 +1,469 @@
+{
+ "id": "C164",
+ "number": "11.17",
+ "previous_numbers": [],
+ "area": "AI-native building",
+ "name": "AI impact and spend review",
+ "what": "A monthly look at whether AI helps and what it costs: use, rework and review wait, then delivery and user outcomes, with spend by repo beside what shipped. It ends with one finding and one change",
+ "needed_by": "First 90 days",
+ "owner_role": "Platform and operations lead",
+ "notes": "Pairs with the DORA measures (9.10). Budgets and limits are in 11.11, and the cost of AI inside the product is in 12.11. Code volume and tokens are never targets",
+ "risk": {
+  "level": "Medium",
+  "text": "AI spend keeps growing and nobody can tell whether it improves delivery or outcomes, so funding decisions rest on anecdote."
+ },
+ "card": {
+  "story": "As a platform lead, I want one monthly look at what AI costs and what it changed so that we judge it by results, not by lines of code or tokens.",
+  "description": "Leads read a few measures in order: how much AI is used, how much of its work is redone, how long changes wait for review, then delivery and user outcomes. Spend by repo sits beside merged work, releases and reverts. Spend rising faster than output is a sign to look closer.",
+  "common": [
+   "DORA delivery measures and AI Capabilities Model",
+   "DX AI Measurement Framework (utilization, impact, cost)",
+   "Usage and spend reports, for example from Claude Code or GitHub Copilot",
+   "Merged change, release and revert data from the source host, for example GitHub or GitLab"
+  ],
+  "open_source": [
+   "LiteLLM proxy (MIT core), records model spend by key, team and label",
+   "Langfuse (MIT core), usage and cost tracking for apps that call models"
+  ],
+  "decision": "Choose which few numbers show whether AI helps, and how closely to tie spend to them. The usual default is one monthly review by the leads: use, rework, review wait, delivery and one user outcome, with spend by repo beside merged pull requests, releases and reverts. It ends with one finding and one change. The tradeoff: outcomes matter most but move slowly, and matching spend to output is rough and takes setup. A team of three can read the bill beside a list of what shipped."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "11.17",
+  "name": "AI impact and spend review",
+  "what": {
+   "answer": "An AI impact and spend review is a short monthly meeting where the leads ask two questions together: is AI helping, and is it worth what it costs?",
+   "category": "It is a management routine built on a small set of numbers. It adds AI use, [[rework|rework]] and spend to the delivery measures the team already tracks (9.10). It covers the AI used to build software. Limits on that spend are set in token budgets (11.11), and the cost of AI that customers use is tracked per answer (12.11).",
+   "analogy": "It is like reading the grocery bill next to the meals actually eaten. A higher bill is fine if more people were fed, and a warning if food was thrown away.",
+   "analogy_breaks": "Meals are easy to count, but software changes vary in size and AI's effect is mixed with everything else, so the review reads trends over months."
+  },
+  "context": {
+   "center": "AI impact and spend",
+   "boxes": [
+    {
+     "label": "AI usage and billing",
+     "relation": "show use and spend",
+     "side": "left"
+    },
+    {
+     "label": "Source host",
+     "relation": "shows merges, reverts",
+     "side": "left"
+    },
+    {
+     "label": "Delivery measures",
+     "relation": "show speed, failures",
+     "side": "left"
+    },
+    {
+     "label": "Product data",
+     "relation": "shows user outcomes",
+     "side": "right"
+    },
+    {
+     "label": "Leads",
+     "relation": "pick one change",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, AI spend can grow every month while nobody knows whether it bought better delivery or just more [[rework|rework]].",
+   "paragraphs": [
+    "The easiest AI numbers to collect are the worst ones to manage by. Lines of code and [[token|tokens]] both go up when AI is used badly: a confused agent writes more code and uses more tokens. Make them targets, and people will hit them while delivery gets worse. Google's DORA research found that AI amplifies a team's existing strengths and weaknesses, so results matter more than activity.",
+    "Spend alone says little too. Some growth is healthy. Some is waste, such as vague requests that produce code nobody merges. You can only tell them apart by looking at spend and output together. If [[merged-pull-request|merged pull requests]] rise with spend, that is a good sign but not proof, because agents can produce many small changes nobody needed."
+   ],
+   "gains": [
+    "Leaders get evidence, not anecdotes",
+    "Waste shows up as a gap between spend and output",
+    "Review bottlenecks show up before they slow everything",
+    "The team learns which kinds of agent work pay off"
+   ],
+   "costs": [
+    "About an hour a month of the leads' time",
+    "Joining billing and source host data takes setup",
+    "Counts are rough, and can be misread as targets or personal scores"
+   ],
+   "before": "AI spend rises 40 percent over a quarter, and nobody can say what it bought.",
+   "after": "The leads see spend up 40 percent, merged work up 35 percent, and one repo where agent changes keep being reverted."
+  },
+  "who": {
+   "answer": "The platform lead brings the numbers, the leads read them and choose one change, and the sponsor gets a short summary.",
+   "personas": [
+    {
+     "role": "Platform and operations lead",
+     "icon": "chart",
+     "interaction": "keeps the report and runs the review",
+     "cares": "Numbers that are hard to game.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "Tech lead",
+     "icon": "eye",
+     "interaction": "explains rework, review wait and odd repos",
+     "cares": "Spotting waste early without blaming people.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "Product lead",
+     "icon": "flag",
+     "interaction": "says what shipped and names the outcome to watch",
+     "cares": "That finished features count, not code volume.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "Data lead",
+     "icon": "database",
+     "interaction": "joins spend and output by month and repo",
+     "cares": "That the sources line up.",
+     "frequency": "Set up once, checked monthly"
+    },
+    {
+     "role": "Executive sponsor",
+     "icon": "money",
+     "interaction": "reads a one-paragraph summary",
+     "cares": "A clear answer on whether AI spend is worth it.",
+     "frequency": "Monthly or quarterly"
+    }
+   ]
+  },
+  "how": {
+   "answer": "One report shows use, [[rework|rework]], review wait, delivery and one outcome, with spend beside them, and the leads turn it into one written finding and one change.",
+   "zones": [
+    "Sources",
+    "Report",
+    "Review"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "people",
+     "title": "Count use",
+     "detail": "Active users per week, by role"
+    },
+    {
+     "zone": 0,
+     "icon": "money",
+     "title": "Export spend",
+     "detail": "By month and by repo",
+     "arrow": "add"
+    },
+    {
+     "zone": 0,
+     "icon": "git",
+     "title": "Pull output",
+     "detail": "Merged PRs, releases, reverts",
+     "arrow": "same month"
+    },
+    {
+     "zone": 0,
+     "icon": "globe",
+     "title": "Add results",
+     "detail": "Delivery and one user outcome",
+     "arrow": "add"
+    },
+    {
+     "zone": 1,
+     "icon": "chart",
+     "title": "Join in a report",
+     "detail": "Spend beside merged work",
+     "arrow": "load"
+    },
+    {
+     "zone": 2,
+     "icon": "search",
+     "title": "Read the trends",
+     "detail": "Spend +20%, output +5%?",
+     "arrow": "monthly",
+     "person": "Leads"
+    },
+    {
+     "zone": 2,
+     "icon": "doc",
+     "title": "Write one finding",
+     "detail": "One paragraph in the wiki",
+     "arrow": "record"
+    },
+    {
+     "zone": 2,
+     "icon": "flag",
+     "title": "Pick one change",
+     "detail": "An owner, checked next month",
+     "arrow": "decide"
+    }
+   ],
+   "walk": [
+    "Use comes from the AI tools' own reports. It explains the other numbers and is not a goal.",
+    "Spend comes from each billing console. Many tools split it by person or model, not by repo. A split by repo needs a separate key or label for each one, so set that up first.",
+    "The source host, such as GitHub or GitLab, gives [[merged-pull-request|merged pull requests]], releases and reverts for the same month. It also shows [[rework|rework]], the share of agent-assisted changes soon reverted or rewritten, and review wait, how long changes sit before someone looks. Agent-assisted changes need a label, or nobody can tell them apart.",
+    "Delivery uses the measures in 9.10. Each service also names one user outcome it is trying to move. Save some numbers from before agents, or there is nothing to compare with.",
+    "A [[bi-tool|reporting tool]] or a spreadsheet puts it all on one page, month by month.",
+    "The leads read in order: use, rework and review wait, delivery, outcome, then spend beside output. They ask about anything odd, such as a repo with high spend and few merges. They never rank people.",
+    "They write one finding, in a paragraph anyone can read.",
+    "They agree on one change with an owner, and check next month whether it helped."
+   ],
+   "edge_cases": [
+    "What if few people use the tools? That is a finding, not a failure. Ask why.",
+    "What if the team spent the month on research? Note it. The review judges trends, not single months.",
+    "What if delivery and rework both rise? The team may be shipping fast and fixing later, so look closer.",
+    "What if people pad their pull request counts? Look at finished features and reverts too."
+   ]
+  },
+  "when": {
+   "answer": "It fits once agents are part of normal work, AI is a real budget line, and there are two or three months to compare.",
+   "fit": [
+    "AI spend that changes month to month",
+    "Several repos sharing one AI budget",
+    "A sponsor or board asking whether AI pays off",
+    "After a change of tools, models or rules"
+   ],
+   "nofit": [
+    "The first weeks, before habits settle",
+    "Judging how well one person works",
+    "Spend on a flat fee, though the impact half still applies"
+   ],
+   "alternative": "Before that, teams read the monthly bill against the budget and ask people where AI helped or got in the way. Guesses of time saved are not proof. In a study of early 2025 tools, experienced developers felt faster while they were slower. The same researchers think newer tools do help, but say their data cannot show how much."
+  },
+  "example": {
+   "answer": "At Larkway, one review showed a service where AI spend had doubled while merged work fell, and two small changes to how the team worked fixed it.",
+   "story": [
+    "In early April, the leads look at March. Spend on coding agents is up 30 percent, and the CTO asks whether that is good news.",
+    "Output is up in most repos. The exception is the monthly invoicing service. Agent spend there doubled, [[merged-pull-request|merged pull requests]] fell and two changes were reverted. Review wait has doubled too: changes sit for three days.",
+    "The tech lead asks the people involved. Agents were given one-line requests such as \"fix invoices\" and produced large changes that reviewers sent back. Billing changes also need two reviewers. The contract developer who built most of the service left on 31 March, so only the tech lead now knows it well.",
+    "The finding goes in the wiki in one paragraph. The change is that agent tasks there start from a short written spec (11.14), and a second person learns to review them. The tech lead owns it.",
+    "At the May review, spend on that repo is down by a third, merges have recovered and the wait is under a day. By the June invoices, disputed lines, the outcome this service tracks, are down by a fifth. Clearer terms on the booking site helped too (2.9), so the leads do not credit the change alone.",
+    "Without the review, the rise would have looked like normal growth."
+   ],
+   "timeline": [
+    {
+     "when": "Early April",
+     "what": "March spend up 30 percent"
+    },
+    {
+     "when": "Same meeting",
+     "what": "One repo: spend doubled, merges fell"
+    },
+    {
+     "when": "April",
+     "what": "Short specs and a second reviewer"
+    },
+    {
+     "when": "Early May",
+     "what": "Repo spend down a third, wait falls"
+    },
+    {
+     "when": "June",
+     "what": "Disputed invoice lines down a fifth"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "rework",
+    "term": "Rework",
+    "def": "Work that has to be redone because the first version was wrong or rejected, such as a change that is reverted or rewritten soon after it merges. It is not the same as the deployment rework rate in the delivery measures, which counts unplanned fixes to the live service."
+   },
+   {
+    "slug": "merged-pull-request",
+    "term": "Merged pull request",
+    "def": "A set of code changes (a pull request, or PR) that a teammate reviewed and that was accepted into the main version of the code. It is a rough count of finished work."
+   },
+   {
+    "slug": "token",
+    "term": "Token",
+    "def": "The unit AI models count and bill by: a short piece of a word. Both what you send and what the model writes back are counted."
+   },
+   {
+    "slug": "bi-tool",
+    "term": "Reporting tool",
+    "def": "Software for building charts and dashboards from data sources such as spreadsheets, databases and exported billing files.",
+    "example": "for example Power BI, Data Studio (formerly Looker Studio) or Metabase"
+   }
+  ],
+  "sources": [
+   {
+    "title": "State of AI-assisted Software Development 2025 (DORA)",
+    "url": "https://dora.dev/research/2025/dora-report/"
+   },
+   {
+    "title": "Measuring AI code assistants and agents (DX)",
+    "url": "https://getdx.com/research/measuring-ai-code-assistants-and-agents/"
+   },
+   {
+    "title": "FinOps for AI overview (FinOps Foundation)",
+    "url": "https://www.finops.org/wg/finops-for-ai-overview/"
+   },
+   {
+    "title": "Manage costs effectively (Claude Code docs)",
+    "url": "https://code.claude.com/docs/en/costs"
+   },
+   {
+    "title": "GitHub Copilot usage metrics (GitHub Docs)",
+    "url": "https://docs.github.com/en/copilot/concepts/billing-and-usage/copilot-usage-metrics/copilot-metrics"
+   },
+   {
+    "title": "Early-2025 AI and experienced open-source developers (METR)",
+    "url": "https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/"
+   },
+   {
+    "title": "Update on the developer productivity study, February 2026 (METR)",
+    "url": "https://metr.org/blog/2026-02-24-uplift-update/"
+   }
+  ],
+  "source_note": "Drawn from DORA, DX, FinOps Foundation and METR research, and the Claude Code and GitHub Copilot docs, read 25 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Core text made neutral"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Absorbed C159 (11.12 Spend-to-output review)"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Renamed from \"AI impact measures\" to \"AI impact and spend review\""
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Rewritten to cover both impact and spend after absorbing 11.12"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Reviewed: independent review of this round's changes applied"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Platform and operations lead",
+  "last_reviewed": "2026-12-25",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Any team",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "plat",
+  "works_with": [
+   "pl",
+   "tl",
+   "sp"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Claiming AI helps, or that it is too expensive, without measuring",
+   "Judging value by lines of code, tokens or pull request counts",
+   "Watching the bill without asking what it bought",
+   "Ranking people by their AI numbers"
+  ],
+  "key_questions": [
+   "Has delivery got faster or better since we added agents?",
+   "What did we get for this month's AI spend, and how much was redone?",
+   "Which uses, tools or models are not worth the cost?"
+  ],
+  "signs": [
+   "Delivery and rework are compared with the months before agents",
+   "Spend by repo is read beside merged work, releases and reverts every month",
+   "Each review leaves one written finding and one change with an owner",
+   "Low-value uses are stopped"
+  ],
+  "measure": "Trend in AI spend against merged changes that were kept",
+  "depends_on": [
+   "C128",
+   "C158"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Routine",
+    "text": "A monthly review where the leads read the numbers in order: use, rework and review wait, delivery, one user outcome, then spend."
+   },
+   {
+    "kind": "Record",
+    "text": "One page, month by month, that puts spend by repo beside merged work, releases and reverts. It includes numbers from before agents, to compare with."
+   },
+   {
+    "kind": "Setting",
+    "text": "A separate key or label for each repo, so spend can be split, and a label on agent-assisted changes, so rework can be counted."
+   },
+   {
+    "kind": "Written rule",
+    "text": "The numbers are never used to rank people, and use is not a goal."
+   },
+   {
+    "kind": "Record",
+    "text": "One written finding and one change with an owner from each review, checked the next month."
+   }
+  ],
+  "status": {
+   "have": "Every month the leads read use, rework, review wait, delivery and one user outcome, with spend beside what shipped. Each review leaves one finding and one change with an owner. Nobody is ranked.",
+   "partial": "Someone looks at AI spend or results, but not together, not monthly, with some of the measures missing, or without a finding and an owned change. Or the numbers are used to rank people.",
+   "missing": "Nobody looks at what AI costs or what it changes, so views on its value rest on anecdote."
+  },
+  "proof": [
+   {
+    "look_at": "The last three reviews",
+    "how": "Each left one finding and one change with an owner. For the two older ones, the next review says whether the change helped.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "One repo, recounted",
+    "how": "Someone who did not make the page pulls one repo's spend, merged work and reverts from the source tools. The numbers match.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Spend and kept work",
+    "how": "Look at the trend in spend beside merged changes that were not reverted. If spend rises faster, the next finding says why.",
+    "when": "Every 3 months"
+   }
+  ],
+  "proof_example": "The last three reviews each led to a change, and one of the two older changes helped. The recount of one repo matched the page. Spend rose 10 percent over the quarter and kept changes rose 14 percent.",
+  "small_team": "A team of three can read the bill beside a list of what shipped instead of all the measures. That counts as Have it if it happens every month and leaves one finding and one change with an owner."
+ },
+ "see_also": []
+}

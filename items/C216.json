@@ -1,0 +1,430 @@
+{
+ "id": "C216",
+ "number": "7.13",
+ "previous_numbers": [],
+ "area": "Security and compliance",
+ "name": "Security certifications for customers",
+ "what": "Being able to show customers independent evidence of the organization's security, such as a SOC 2 report or ISO 27001 certificate, plus ready answers to security questionnaires",
+ "needed_by": "First year",
+ "owner_role": "Platform and operations lead",
+ "notes": "",
+ "risk": {
+  "level": "Medium",
+  "text": "Larger customers stall or refuse to buy because the team cannot show independent evidence of its security, and every security questionnaire takes days."
+ },
+ "card": {
+  "story": "As a buyer at a larger organization, I want independent evidence that this supplier is secure, so that I can approve them without a months-long review.",
+  "description": "A plan for which assurance customers will ask for, a ready security pack (policies, answers to common questionnaires, a trust page), and when the time comes an independent audit such as SOC 2 Type 2 or ISO 27001. Most of the evidence comes from items elsewhere on this list.",
+  "common": [
+   "SOC 2 Type 1, then Type 2, by a licensed CPA firm",
+   "ISO/IEC 27001 certification, common outside the US",
+   "Compliance automation tools such as Vanta, Drata or Secureframe",
+   "A public trust page and a standard security questionnaire answer set"
+  ],
+  "open_source": [
+   "OSCAL Compass compliance-trestle (Apache 2.0), compliance documents as code in NIST OSCAL format",
+   "Comp AI (AGPL 3.0) and Probo (MIT), open source compliance platforms"
+  ],
+  "decision": "Choose whether and when to get independent assurance, and which kind. The usual default for a small software company is a security pack first, a SOC 2 Type 1 when the first large customer asks, then Type 2. The tradeoff: an audit costs money and staff time every year, but without one, larger customers may not buy or may take months to approve you."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "name": "Security certifications for customers",
+  "what": {
+   "answer": "Security certifications for customers means being able to show buyers independent evidence of the team's security, such as a [[soc2|SOC 2]] report or an [[iso27001|ISO 27001]] certificate, plus ready answers to their [[security-questionnaire|security questionnaires]].",
+   "category": "It is an assurance practice, not a tool. It draws on items elsewhere on this list, such as access reviews (7.9), the audit trail (7.7) and backups (5.10), and packages them as evidence an outsider has checked.",
+   "analogy": "It is like a restaurant's health inspection certificate on the wall: diners trust it because someone independent looked.",
+   "analogy_breaks": "A health inspection is a single visit, while a SOC 2 Type 2 report tests whether controls worked over several months."
+  },
+  "context": {
+   "center": "Security assurance",
+   "boxes": [
+    {
+     "label": "Our security practices",
+     "relation": "produce evidence",
+     "side": "left"
+    },
+    {
+     "label": "Compliance tool",
+     "relation": "collects it",
+     "side": "left"
+    },
+    {
+     "label": "Auditor",
+     "relation": "tests and reports",
+     "side": "right"
+    },
+    {
+     "label": "Buyer's security team",
+     "relation": "reads the report",
+     "side": "right"
+    },
+    {
+     "label": "Trust page",
+     "relation": "shares it",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without independent evidence, larger customers stall or refuse to buy, and every security questionnaire eats days of the team's time.",
+   "paragraphs": [
+    "A small software company wins interest from a large customer. Then the customer's security team sends a questionnaire with 300 questions and asks for a SOC 2 report. Without one, the deal waits weeks while the founder answers questions one by one, and some buyers simply cannot proceed.",
+    "A common path has three stages. First, a security pack: policies, a set of answers to common questionnaires and a public [[trust-page|trust page]]. Next, when a customer first asks for a report, a [[soc2|SOC 2]] Type 1, which describes the controls on one date. Later, a Type 2, which tests that they worked over a period. A SOC 2 is an auditor's report, not a certificate; an [[iso27001|ISO 27001]] audit does end in a certificate."
+   ],
+   "gains": [
+    "Shorter security reviews and faster deals",
+    "Questionnaires answered in hours, not days",
+    "An outside check that the team's practices really work",
+    "A yearly reason to keep security habits up"
+   ],
+   "costs": [
+    "Audit fees and tool costs every year",
+    "Staff time to collect evidence and fix gaps",
+    "Controls promised in the report must keep running"
+   ],
+   "before": "A large customer's review takes four months and ends with \"come back when you have a SOC 2\".",
+   "after": "The team sends its report and security pack the same day, and the review takes two weeks."
+  },
+  "who": {
+   "answer": "The platform lead runs it, security and legal help shape it, finance pays for it, and buyers rely on its output.",
+   "personas": [
+    {
+     "role": "Platform and operations lead",
+     "icon": "shield",
+     "interaction": "runs the evidence and the audit",
+     "cares": "That evidence is collected as work happens, not at the last minute.",
+     "frequency": "Monthly, more at audit time"
+    },
+    {
+     "role": "IT executive",
+     "icon": "building",
+     "interaction": "decides whether and when to audit",
+     "cares": "That deals are not blocked.",
+     "frequency": "Yearly"
+    },
+    {
+     "role": "Finance and budget",
+     "icon": "money",
+     "interaction": "pays for the audit and tools",
+     "cares": "That the cost is planned.",
+     "frequency": "Yearly"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "eye",
+     "interaction": "reads the report before buying",
+     "cares": "Independent evidence, not promises.",
+     "frequency": "Before buying, then yearly"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The team writes its policies, collects evidence from its normal work, fixes gaps, and has an independent auditor test its controls and issue a report it can share with buyers.",
+   "zones": [
+    "Team",
+    "Auditor",
+    "Buyers"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Write policies",
+     "detail": "Access, change, incident"
+    },
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "Answer set",
+     "detail": "Common questionnaire answers",
+     "arrow": "then"
+    },
+    {
+     "zone": 0,
+     "icon": "search",
+     "title": "Find gaps",
+     "detail": "Readiness check",
+     "arrow": "review"
+    },
+    {
+     "zone": 0,
+     "icon": "gear",
+     "title": "Collect evidence",
+     "detail": "Access reviews, backups",
+     "arrow": "ongoing"
+    },
+    {
+     "zone": 1,
+     "icon": "check",
+     "title": "Audit",
+     "detail": "SOC 2 Type 2, 6 months",
+     "arrow": "test",
+     "person": "Auditor tests"
+    },
+    {
+     "zone": 2,
+     "icon": "globe",
+     "title": "Share report",
+     "detail": "Trust page, under NDA",
+     "arrow": "share"
+    }
+   ],
+   "walk": [
+    "The team writes short policies for access, change, incidents and vendors, mostly describing what it already does.",
+    "It keeps a set of answers to common [[security-questionnaire|security questionnaires]], so most questions are answered by copying.",
+    "A readiness check, by the team or an adviser, finds gaps against the standard.",
+    "Evidence is collected from normal work, such as access reviews and backup tests, often by a compliance tool connected to the team's systems.",
+    "An independent auditor tests the controls. For a [[soc2|SOC 2]] Type 2, the test covers a period, often 3 to 12 months. The team picks which criteria the audit covers; security is required, and availability, confidentiality, processing integrity and privacy are optional.",
+    "The report is shared with buyers through a [[trust-page|trust page]], usually after they sign a confidentiality agreement. A short summary meant to be public, called a SOC 3, can go on the trust page, and a letter from the company, called a bridge letter, covers the gap between report periods."
+   ],
+   "edge_cases": [
+    "What if no customer has asked yet? Many teams keep the security pack and answer set ready and hold the audit until a real deal needs it.",
+    "What if customers are mostly outside the US? [[iso27001|ISO 27001]] is often asked for instead of, or as well as, SOC 2.",
+    "What if a control fails during the audit period? The report shows an exception, and the team explains it and the fix in the report.",
+    "What if customers are governments? US federal agencies ask for FedRAMP, and many states and cities for GovRAMP (formerly StateRAMP). Card payments bring PCI DSS (8.15), and some buyers ask for ISO 27701 (privacy) or ISO/IEC 42001 (AI)."
+   ]
+  },
+  "when": {
+   "answer": "Teams usually build the security pack in the first year and start an audit when larger customers begin to ask.",
+   "fit": [
+    "Software sold to businesses or public bodies",
+    "Customers whose security teams review suppliers",
+    "Products holding customers' sensitive data",
+    "Deals stalled on security reviews"
+   ],
+   "nofit": [
+    "Free or consumer products with no supplier review",
+    "Internal teams, which go through their own organization's review instead"
+   ],
+   "alternative": "Teams inside a larger organization usually rely on that organization's security review (7.1) and vendor review of others (7.3) instead."
+  },
+  "example": {
+   "answer": "A ready answer set and a plan to extend Larkway's SOC 2 report let a large new business customer sign within weeks instead of months.",
+   "story": [
+    "Larkway for Business is close to signing a large new customer, a national retailer that wants scheduled airport rides for its staff. The retailer's security team sends a 250-question [[security-questionnaire|security questionnaire]] and asks for a [[soc2|SOC 2]] report.",
+    "The platform team already keeps an answer set built from Larkway's practices: access reviews, backups, the audit trail, the incident process. The tech lead adds the answers specific to scheduled rides, and the questionnaire is done in a day.",
+    "Larkway's SOC 2 Type 2 report covers its business accounts and invoicing, but not the new scheduled booking service. The CTO agrees to add scheduled rides to the next audit period, the head of Larkway for Business shares that plan, and the retailer signs on that basis.",
+    "Six months later the updated report includes scheduled rides, and the next two large companies close their security reviews in under three weeks.",
+    "Without the pack, the first questionnaire alone would have taken two weeks of the tech lead's time, and the retailer might have chosen a car service that already had a report."
+   ],
+   "timeline": [
+    {
+     "when": "Month 1",
+     "what": "Questionnaire arrives"
+    },
+    {
+     "when": "Month 1",
+     "what": "Answered from the answer set"
+    },
+    {
+     "when": "Month 2",
+     "what": "Retailer signs on the audit plan"
+    },
+    {
+     "when": "Month 8",
+     "what": "Report covers scheduled rides"
+    },
+    {
+     "when": "Month 10",
+     "what": "Two more reviews close fast"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "soc2",
+    "term": "SOC 2",
+    "def": "A report by an independent licensed accounting firm (a CPA firm in the US) on a company's security controls, following rules set by the AICPA, the US accountants' professional body. Type 1 covers design on one date; Type 2 also tests that controls worked over a period."
+   },
+   {
+    "slug": "iso27001",
+    "term": "ISO 27001",
+    "def": "An international standard for how an organization manages security: its risks, policies and controls, and how it checks and improves them. An accredited body audits the company and issues a certificate. It is common outside the US. The current edition is ISO/IEC 27001:2022."
+   },
+   {
+    "slug": "security-questionnaire",
+    "term": "Security questionnaire",
+    "def": "A list of questions a customer sends a supplier about its security, often hundreds long."
+   },
+   {
+    "slug": "trust-page",
+    "term": "Trust page",
+    "def": "A public web page where a company describes its security and lets buyers request reports and documents."
+   }
+  ],
+  "sources": [
+   {
+    "title": "SOC 2 Type 1 vs Type 2 (Drata)",
+    "url": "https://drata.com/learn/soc-2/type-1-vs-type-2"
+   },
+   {
+    "title": "What should the scope period be for my SOC 2 Type 2 report? (Cloud Security Alliance)",
+    "url": "https://cloudsecurityalliance.org/blog/2024/03/25/what-should-the-scope-period-be-for-my-soc-2-type-2-report"
+   },
+   {
+    "title": "ISO/IEC 27001 Information security management systems (ISO)",
+    "url": "https://www.iso.org/standard/27001"
+   }
+  ],
+  "source_note": "Drawn from Drata and Cloud Security Alliance guides on SOC 2 report types and the ISO 27001 standard page, read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-23",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Content written: card, risk, explainer, fit"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Pointed to 8.15 for card rules"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Platform and operations lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": [
+   "Comp AI (AGPL 3.0) and Probo (MIT): names and licenses confirmed on 29 December 2026. Look again December 2027"
+  ]
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 3: first year",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "General practice",
+  "reach": "Any team",
+  "travels": "As code: reviewed text"
+ },
+ "roles": {
+  "does": "plat",
+  "works_with": [
+   "sec",
+   "legal",
+   "tl",
+   "fin",
+   "dcio"
+  ]
+ },
+ "fit": {
+  "applies_if": {
+   "any": [
+    "charges"
+   ]
+  },
+  "matters_more": [
+   "software_is_product",
+   "many_products"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "Starting an audit with no evidence collected",
+   "Promising controls in a report that the team does not run",
+   "Answering each questionnaire from scratch"
+  ],
+  "key_questions": [
+   "What do our customers' security teams ask for first?",
+   "Is evidence collected as work happens?"
+  ],
+  "signs": [
+   "A security pack answers most questionnaires",
+   "Evidence is collected continuously"
+  ],
+  "measure": "Days to answer a security questionnaire",
+  "depends_on": [
+   "C097",
+   "C105"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "Which kind of evidence your customers ask for, and what would make you start an audit, such as the first large customer asking. An executive decides, and finance plans the cost."
+   },
+   {
+    "kind": "Record",
+    "text": "A security pack: short policies for access, change, incidents and vendors, answers to common questionnaires, and a trust page."
+   },
+   {
+    "kind": "Routine",
+    "text": "Evidence is saved as normal work happens, such as access reviews (7.9) and backup tests, not gathered at the last minute."
+   },
+   {
+    "kind": "People",
+    "text": "A platform lead who keeps the pack current and runs any audit, with help from security and legal."
+   },
+   {
+    "kind": "Written rule",
+    "text": "Who may receive the full report, usually only after signing a confidentiality agreement."
+   }
+  ],
+  "status": {
+   "have": "A current pack describes what you really do and answers most questionnaires, and evidence is saved as work happens. The audit choice is written down: not yet, with what would change that, or a report that is current or under way.",
+   "partial": "Some answers or policies exist, but they are out of date or promise things you do not do, evidence is gathered only when asked for, or customers want a report and nobody has decided what to do.",
+   "missing": "Every questionnaire is answered from scratch, and nobody has decided whether an audit is needed."
+  },
+  "proof": [
+   {
+    "look_at": "The last questionnaire",
+    "how": "Count the days it took and how many answers came straight from the pack. If none arrived, time yourselves on a common published one.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Five of your answers",
+    "how": "Pick five answers that you give customers and check each against the real setting or record. What you say is what you do.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Evidence dates",
+    "how": "Pick three practices the pack describes. The newest evidence for each is as recent as the pack promises.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "The last questionnaire took two days, and 210 of 250 answers came from the pack. Four of five sampled answers matched our settings. The fifth described an old backup schedule and was corrected.",
+  "small_team": "Write a short pack and stop there until a real customer asks for a report. An audit takes staff time every year that a team this size will feel."
+ },
+ "see_also": [
+  {
+   "framework": "EnterpriseReady",
+   "item": "Product Security",
+   "url": "https://www.enterpriseready.io/",
+   "match": "covered"
+  },
+  {
+   "framework": "OWASP SAMM v2",
+   "item": "Policy & Compliance",
+   "url": "https://owaspsamm.org/model/",
+   "match": "covered"
+  }
+ ]
+}

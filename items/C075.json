@@ -1,0 +1,438 @@
+{
+ "id": "C075",
+ "number": "5.10",
+ "previous_numbers": [],
+ "area": "Cloud platform",
+ "name": "Backups",
+ "what": "Automatic backups for every data store",
+ "needed_by": "Before first launch",
+ "owner_role": "Platform and operations lead",
+ "notes": "",
+ "risk": {
+  "level": "High",
+  "text": "A deletion, bug or ransomware attack wipes customer or business data with no way to get it back."
+ },
+ "card": {
+  "story": "As a data engineer, I want automatic backups of every data store so that a bad import or accidental delete can be undone in hours, not lost for good.",
+  "description": "Every database, storage account and file share is backed up on a schedule, with copies kept for a set time. Backups only count if someone has tested restoring them (see 6.13).",
+  "common": [
+   "Built-in database backups with point-in-time restore",
+   "Versioning and soft delete on file storage",
+   "A backup service for protected copies (for example AWS Backup or Azure Backup)",
+   "Copies nobody can delete early (immutable backups)"
+  ],
+  "open_source": [
+   "pgBackRest (MIT, PostgreSQL backups if self-managed)",
+   "restic (BSD-2, file backups)"
+  ],
+  "decision": "Choose how long each data store's backups are kept, and which data also needs a separate, tamper-proof copy. The usual default is the managed service's built-in backups, with retention set by records rules and how long problems take to notice, plus a locked copy in another account for data that must survive an attack or a deleted project. Check what your plan includes, and test a restore (6.13). The tradeoff: longer retention and locked copies protect more, but they cost more and a lock cannot be undone."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "5.10",
+  "name": "Backups",
+  "what": {
+   "answer": "Every database, storage bucket and file share the team runs is copied automatically on a schedule and kept for a set time, so data lost to a bad import, an accidental delete or an attack can be put back.",
+   "category": "It is a practice carried out with built-in features such as [[pitr|point-in-time restore]] in managed databases (Amazon RDS, Google Cloud SQL, Azure Database for PostgreSQL), [[blob-soft-delete|soft delete and versioning]] for file storage, and a [[azure-backup|backup service]] such as AWS Backup or Azure Backup for longer-term, protected copies. It sits under every service that holds data. Backups only count once a restore has been tested, which is covered in 6.13, and recovering from a whole region failing is covered in the disaster recovery plan (5.15). Which database you use, and the standby that takes over if it fails, is databases and data services (5.21).",
+   "analogy": "It is like an accounting office keeping dated copies of every ledger: when a page is damaged or entered wrongly, staff pull the copy from a specific day.",
+   "analogy_breaks": "Paper copies age slowly, but backups expire on a set schedule, so a problem noticed after the retention period cannot be undone."
+  },
+  "context": {
+   "center": "Backups",
+   "boxes": [
+    {
+     "label": "Databases",
+     "relation": "copied continuously",
+     "side": "left"
+    },
+    {
+     "label": "File storage",
+     "relation": "keep old versions",
+     "side": "left"
+    },
+    {
+     "label": "Data engineer",
+     "relation": "asks for a restore",
+     "side": "left"
+    },
+    {
+     "label": "Backup vault",
+     "relation": "holds protected copies",
+     "side": "right"
+    },
+    {
+     "label": "Restore drill",
+     "relation": "proves it works",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, one bad script, one mistaken delete or one ransomware attack can destroy data that customers and the business rely on, with no way back.",
+   "paragraphs": [
+    "Most data loss is ordinary. An import overwrites good records with bad ones. A cleanup script runs against the wrong table. Someone deletes a folder of uploaded receipts thinking they were test files. Less often, an attacker who gets in encrypts or deletes data on purpose, and tries to delete the backups too.",
+    "Backups give each of these a way back. Managed databases keep continuous copies so the team can restore to any minute within the retention window. File storage can keep earlier versions of files and hold deleted files for a set number of days. For data that must survive an attack, a [[azure-backup|backup service]] stores copies in a [[backup-vault|vault]] in a separate account that can be made [[immutability|immutable]]. In the strictest mode, not even an administrator can delete them early. Weaker modes can be switched off by someone with enough rights."
+   ],
+   "gains": [
+    "A bad import or delete can be undone to a chosen minute",
+    "Deleted files can be recovered for a set number of days",
+    "Copies in a separate account, locked in the strictest mode, survive even an attacker with admin access",
+    "Retention settings support records rules (8.12)"
+   ],
+   "costs": [
+    "Longer retention and protected copies add storage cost",
+    "Restores create a new copy, so apps must be pointed at it",
+    "[[immutability|Locked immutability]] cannot be undone, so retention must be chosen carefully"
+   ],
+   "before": "A bad import overwrites two years of ride history used by the price model, and the only copy is an export from last spring.",
+   "after": "The data engineer asks for a restore to 9:55am, just before the 10am import, and the data is back by early afternoon."
+  },
+  "who": {
+   "answer": "The platform lead sets backup rules, data staff are the ones who usually need restores, and records staff set how long copies must be kept.",
+   "personas": [
+    {
+     "role": "Platform and operations lead",
+     "icon": "database",
+     "interaction": "sets backup and retention for every data store",
+     "cares": "That nothing holding data is left without backups.",
+     "frequency": "Per new data store"
+    },
+    {
+     "role": "Data engineer",
+     "icon": "database",
+     "interaction": "asks for restores after bad imports",
+     "cares": "Getting data back to a known good minute.",
+     "frequency": "A few times a year"
+    },
+    {
+     "role": "IT security",
+     "icon": "shield",
+     "interaction": "checks that backup copies are protected from deletion",
+     "cares": "That an attacker cannot erase the backups too.",
+     "frequency": "Quarterly"
+    },
+    {
+     "role": "Records and privacy",
+     "icon": "doc",
+     "interaction": "sets how long copies must be kept, and when they must go",
+     "cares": "That copies are kept long enough, and deleted when privacy law and contracts say they must go.",
+     "frequency": "Yearly review"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Each data store gets automatic copies on a schedule with a retention period, important ones also get protected copies in a separate [[backup-vault|vault]], and a restore creates a new copy from a chosen point in time.",
+   "zones": [
+    "Data stores",
+    "Backup copies",
+    "Restore"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "database",
+     "title": "Database backups",
+     "detail": "PostgreSQL: 35-day retention"
+    },
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "File versions",
+     "detail": "Object versioning, soft delete 14d",
+     "arrow": "also"
+    },
+    {
+     "zone": 1,
+     "icon": "lock",
+     "title": "Protected copies",
+     "detail": "Backup vault, immutable",
+     "arrow": "important data"
+    },
+    {
+     "zone": 1,
+     "icon": "people",
+     "title": "Second approver",
+     "detail": "Separate admin to remove lock",
+     "arrow": "guarded"
+    },
+    {
+     "zone": 2,
+     "icon": "alert",
+     "title": "Bad import found",
+     "detail": "Ride history wrong since 10am",
+     "arrow": "problem"
+    },
+    {
+     "zone": 2,
+     "icon": "clock",
+     "title": "Restore to a time",
+     "detail": "New server at 9:55am",
+     "arrow": "request",
+     "person": "Platform lead restores"
+    },
+    {
+     "zone": 2,
+     "icon": "check",
+     "title": "Check and switch",
+     "detail": "Engineer checks, app repointed",
+     "arrow": "verify"
+    }
+   ],
+   "walk": [
+    "The managed database keeps backups automatically. Azure Database for PostgreSQL, for example, defaults to 7 days and allows up to 35, and the team raises it for important data.",
+    "File storage turns on [[blob-soft-delete|versioning and soft delete]], so overwritten or deleted files can be recovered for a set number of days.",
+    "For data that must survive an attack or be kept longer, a [[azure-backup|backup service]] copies it to a [[backup-vault|vault]] in a separate cloud account with [[immutability|immutability]] turned on, such as AWS Backup Vault Lock in compliance mode.",
+    "Destructive changes to the vault, such as removing a lock, are limited to a separate admin role, and some services require a [[mua|second approver]], so one stolen account cannot do it.",
+    "The data engineer notices that an import at 10am overwrote good ride history with bad rows.",
+    "The platform lead uses [[pitr|point-in-time restore]] to create a new database as it was at 9:55am. The original is left untouched.",
+    "The data engineer checks the restored data, then the good rows are copied back or the app is pointed at the new database."
+   ],
+   "edge_cases": [
+    "What if the problem is noticed after the retention window? The data cannot be restored from those backups, which is why retention is set from how long problems typically take to notice.",
+    "What if the whole region is down? Standard backups often stay in the region unless cross-region copies are turned on, which is part of the disaster recovery plan (5.15).",
+    "What about data in rented software, such as the code host or the support desk? The vendor guards against its own failures but may not undo a customer's mistaken delete. For data the team cannot lose, it schedules its own export."
+   ]
+  },
+  "when": {
+   "answer": "Backups fit every data store that holds something the team cannot recreate from code.",
+   "fit": [
+    "Databases with customer, booking or payment data",
+    "Storage with uploaded files, such as receipts or documents",
+    "Data sets the data team has cleaned and enriched",
+    "Anything covered by a retention rule in law or a customer contract"
+   ],
+   "nofit": [
+    "Resources that can be rebuilt from [[iac|infrastructure as code]] and hold no data",
+    "Caches and temporary files",
+    "Rented software, where the vendor's backups and contract terms apply"
+   ],
+   "alternative": "For resources with no data, teams rely on [[iac|infrastructure as code]] to rebuild them, and for rented software on the vendor's backup terms and an export."
+  },
+  "example": {
+   "answer": "Point-in-time restore undid a bad import of Larkway's ride history within three hours of someone noticing, with no data lost.",
+   "story": [
+    "Leo, the data engineer, runs the monthly import of completed airport rides at 10am. The AI price model that estimates upfront prices for scheduled business rides learns from this history. By 11am, Wen, the data lead, reports that several airports show zero rides for the past two years. A column in the source file had shifted, and the import overwrote good history.",
+    "Leo tells the platform lead the last good time was 9:55am. The platform lead starts a [[pitr|point-in-time restore]] to that minute. The cloud creates a new database server with the data as it was then, while the damaged one stays as it is.",
+    "Forty minutes later the restored server is ready. Leo checks a sample of airports, confirms the history is right, and copies the good rows back into the live database. By 1:30pm the dashboards and the price model's training data are correct again.",
+    "The team adds a check to the import that stops if more than 5 percent of rows would change, and notes the restore time for the next drill (6.13).",
+    "Without backups, two years of ride history would have been rebuilt by hand from old exports, some months would have been lost for good, and the price model would have been trained on bad data."
+   ],
+   "timeline": [
+    {
+     "when": "10:00am",
+     "what": "Monthly import overwrites history"
+    },
+    {
+     "when": "11:00am",
+     "what": "Data lead reports zero rides"
+    },
+    {
+     "when": "11:10am",
+     "what": "Restore to 9:55am started"
+    },
+    {
+     "when": "11:50am",
+     "what": "Restored data checked"
+    },
+    {
+     "when": "1:30pm",
+     "what": "Dashboards correct again"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "pitr",
+    "term": "Point-in-time restore",
+    "def": "Rebuilding a database as it was at a chosen minute within its retention window. Most managed databases create a new server for the restored copy."
+   },
+   {
+    "slug": "blob-soft-delete",
+    "term": "Soft delete and versioning",
+    "def": "File storage settings that keep earlier versions of changed files and hold deleted files for a set number of days so they can be recovered. Amazon S3, Google Cloud Storage and Azure Blob Storage all offer them."
+   },
+   {
+    "slug": "azure-backup",
+    "term": "Backup service",
+    "def": "A managed service that copies data from many sources into protected vaults on a schedule, such as AWS Backup or Azure Backup."
+   },
+   {
+    "slug": "backup-vault",
+    "term": "Backup vault",
+    "def": "A container in a backup service that holds backup copies and the rules for them, including how long they are kept and who can delete them."
+   },
+   {
+    "slug": "immutability",
+    "term": "Immutability",
+    "def": "A vault setting that stops backup copies being deleted before their retention ends. In its strictest mode, once locked, nobody can turn it off. Weaker modes can be removed by people with special rights, and closing the whole cloud account can still remove the copies."
+   },
+   {
+    "slug": "mua",
+    "term": "Second approver",
+    "def": "A rule that risky actions on backups, such as removing protection, need approval from a second person with separate access. Azure Backup calls this multi-user authorization."
+   },
+   {
+    "slug": "iac",
+    "term": "Infrastructure as code",
+    "def": "Describing cloud resources in text files kept in Git, so they can be rebuilt the same way at any time. See 5.11."
+   }
+  ],
+  "sources": [
+   {
+    "title": "AWS Backup Vault Lock (AWS Backup documentation)",
+    "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/vault-lock.html"
+   },
+   {
+    "title": "Introduction to backups (Amazon RDS documentation)",
+    "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.html"
+   },
+   {
+    "title": "Backup and restore in Azure Database for PostgreSQL flexible server (Microsoft Learn)",
+    "url": "https://learn.microsoft.com/azure/postgresql/backup-restore/concepts-backup-restore"
+   },
+   {
+    "title": "Multiuser authorization using Resource Guard (Microsoft Learn)",
+    "url": "https://learn.microsoft.com/azure/backup/multi-user-authorization-concept"
+   }
+  ],
+  "source_note": "Drawn from AWS documentation on Backup Vault Lock and RDS backups, and Microsoft Learn on PostgreSQL backups and multi-user authorization, read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Points to Databases and data services (5.21) for the choice of database and its standby"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Platform and operations lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "plat",
+  "works_with": [
+   "rec",
+   "sec",
+   "de"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Backups never restored",
+   "Backups in the same account as the data",
+   "No backup of configuration or secrets"
+  ],
+  "key_questions": [
+   "When did we last restore from a backup?",
+   "Would a deleted account take the backups with it?"
+  ],
+  "signs": [
+   "Restores are tested on schedule",
+   "Backups are kept separately",
+   "Every data store appears in a list with its backup setting, and a failed backup raises an alert"
+  ],
+  "measure": "Days since the last tested restore",
+  "depends_on": []
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Record",
+    "text": "A list of every data store, plus configuration and secrets, with its backup setting and how long copies are kept."
+   },
+   {
+    "kind": "Written rule",
+    "text": "How long to keep copies, based on records rules (8.12) and how long problems take to notice, and which data needs a tamper-proof copy."
+   },
+   {
+    "kind": "Setting",
+    "text": "Automatic backups on every data store, and deleted or overwritten files that can be recovered."
+   },
+   {
+    "kind": "Setting",
+    "text": "For data that must survive an attack or a deleted project, a locked copy in another account that everyday admins cannot remove."
+   },
+   {
+    "kind": "Routine",
+    "text": "Restores are tested on a schedule (6.13), and a failed backup raises an alert."
+   }
+  ],
+  "status": {
+   "have": "Every data store, plus configuration and secrets, is listed and backed up automatically for a length of time the team chose. Data that must survive an attack has a locked copy in another account. Failures raise an alert, and restores are tested on schedule.",
+   "partial": "Backups run, but a data store, configuration or secrets are missing from them or the list, nobody chose how long copies are kept, vital data has no separate locked copy, failures go unnoticed, or restores are not tested.",
+   "missing": "No backups are set up, or nobody knows whether they are."
+  },
+  "proof": [
+   {
+    "look_at": "A test restore",
+    "how": "Restore one data store to a new copy from a chosen time, and close it off like the original. Leave the original alone. Compare record counts, note the time taken, then delete the copy.",
+    "when": "Every 3 months, a different store each time"
+   },
+   {
+    "look_at": "The list",
+    "how": "Search the cloud accounts for data stores and compare them with the list. Each has a backup from the expected day, and data that must survive an attack has its locked copy.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "Failed backups",
+    "how": "Look at last month's backup results. Each failure raised an alert and was fixed.",
+    "when": "Monthly"
+   }
+  ],
+  "proof_example": "The bookings database came back in 40 minutes with matching record counts. All eight data stores are on the list with a backup from last night, and the two that must survive an attack have locked copies. One backup failed last month, and it was rerun the same morning."
+ },
+ "see_also": [
+  {
+   "framework": "CNCF Platforms white paper and Platform Engineering Maturity Model",
+   "item": "Data services",
+   "url": "https://tag-app-delivery.cncf.io/whitepapers/platforms/",
+   "match": "covered"
+  }
+ ]
+}

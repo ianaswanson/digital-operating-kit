@@ -1,0 +1,31 @@
+# Every pull request and every merge to main: check the items and build the whole site.
+# A failure blocks the merge. Publishing is manual (Actions tab, Run workflow), because a
+# GitHub Pages site can be public even when the repo is private.
+name: Build capability map
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install openpyxl playwright && python -m playwright install --with-deps chromium
+      - run: python scripts/build_all.py --layout
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name == 'workflow_dispatch'
+        with: {path: site}
+  publish:
+    # Publishes to GitHub Pages. If the team publishes somewhere else (Azure Static Web Apps,
+    # an internal web server), replace this job.
+    needs: build
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions: {pages: write, id-token: write}
+    environment: {name: github-pages}
+    steps:
+      - uses: actions/deploy-pages@v4

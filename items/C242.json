@@ -1,0 +1,436 @@
+{
+ "id": "C242",
+ "number": "12.14",
+ "previous_numbers": [],
+ "area": "AI in the product",
+ "name": "Source content for AI answers",
+ "what": "Who owns the pages an AI feature answers from, when each is reviewed, how an old page is taken out, and how a wrong answer is traced to its page",
+ "needed_by": "Before first launch",
+ "owner_role": "Content designer",
+ "notes": "Does not apply when the AI feature does not answer from documents, such as a model that only estimates a price. What the team's own agents read is a separate item (11.16)",
+ "risk": {
+  "level": "High",
+  "text": "The AI repeats an old or wrong page to customers with full confidence, and nobody knows which page it came from or who should fix it."
+ },
+ "card": {
+  "story": "As a content designer, I want an owner and a review date on every page our AI answers from so that customers do not get last year's rules.",
+  "description": "Many AI features look up documents and write an answer from them. If a page is old, the answer is old too. This item sets which pages the AI may read, who keeps each one right, how a page is taken out, and how a wrong answer leads back to the page that caused it.",
+  "common": [
+   "A list of approved pages, each with an owner and a review date",
+   "Review reminders, built into some knowledge tools, such as Guru or Zendesk (on its Enterprise plans), or kept in a calendar",
+   "Managed search services that load the pages, such as Amazon Bedrock Knowledge Bases or Foundry IQ (Azure AI Search)"
+  ],
+  "open_source": [
+   "Haystack (Apache 2.0), builds features that look up pages before they answer",
+   "LlamaIndex (MIT), loads and searches documents for an AI model",
+   "OpenSearch (Apache 2.0), search engine that can hold the pages"
+  ],
+  "decision": "Choose which pages the AI may answer from, and who keeps each one right. The usual default is a short approved list, one named owner per page, a review every three to six months and at every rule change, and a record of the pages behind each answer. The tradeoff: a short list is easier to keep right, but the AI must say \"I don't know\" more often."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "name": "Source content for AI answers",
+  "what": {
+   "answer": "[[source-content|Source content]] is the set of pages an AI feature looks up to write its answers, and this item decides who keeps those pages right.",
+   "category": "It is a content practice: a list, some owners and a routine. It applies only when the feature answers from documents, such as help pages or policies. It does not apply to an AI that only estimates a price or sorts photos. The files the team's own agents read are covered separately (11.16).",
+   "analogy": "It is like the binder at a hotel front desk: a new clerk reads out what is in it, so somebody has to take out last season's page.",
+   "analogy_breaks": "A clerk may notice that a page looks old and ask. The AI usually will not."
+  },
+  "context": {
+   "center": "Source content",
+   "boxes": [
+    {
+     "label": "Rule and price owners",
+     "relation": "say what changed",
+     "side": "left"
+    },
+    {
+     "label": "Help pages",
+     "relation": "are the main source",
+     "side": "left"
+    },
+    {
+     "label": "AI feature",
+     "relation": "answers from it",
+     "side": "right"
+    },
+    {
+     "label": "Answer records",
+     "relation": "show the page used",
+     "side": "right"
+    },
+    {
+     "label": "Evals",
+     "relation": "catch a page gone wrong",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, an AI feature repeats an old page to customers, sounds sure, and leaves nobody able to say where the mistake came from.",
+   "paragraphs": [
+    "A person reading an old help page may see the date and doubt it. An AI strips that away. It takes two sentences from the page and gives them as a clear, polite answer.",
+    "The usual quality checks can miss this. An automatic check often asks whether the answer matches the page. When the page is wrong, the answer matches it perfectly. So the fix is rarely a better model. It is a page with an owner, a date and a quick way out."
+   ],
+   "gains": [
+    "Wrong answers are fixed at the source, once",
+    "Rule changes reach the AI on the day they start",
+    "People reading the same pages get better help too"
+   ],
+   "costs": [
+    "Someone must review pages on a schedule",
+    "The AI answers fewer questions while the list is short"
+   ],
+   "before": "The AI quotes a fee that ended in spring, and three people guess why.",
+   "after": "The record names the page, the page names its owner, and it is fixed that morning."
+  },
+  "who": {
+   "answer": "A content designer keeps the list, the people who own the rules check the facts, a developer connects the pages, and customers get the answers.",
+   "personas": [
+    {
+     "role": "Content designer",
+     "icon": "doc",
+     "interaction": "keeps the list and edits the pages",
+     "cares": "One right page for each topic.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "confirms the rules a page states",
+     "cares": "That customers hear the current rule.",
+     "frequency": "Each rule change"
+    },
+    {
+     "role": "Support lead",
+     "icon": "chat",
+     "interaction": "reports wrong answers and missing topics",
+     "cares": "Fewer customers who were told the wrong thing.",
+     "frequency": "Daily"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "loads the pages and records which were used",
+     "cares": "Being able to trace any answer.",
+     "frequency": "When sources change"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "people",
+     "interaction": "never see the list, but feel it when a page is old",
+     "cares": "An answer they can act on.",
+     "frequency": "Every question"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The team approves a list of pages, loads them into a [[search-index|search index]], records which page each answer used, and fixes or removes the page when an answer is wrong.",
+   "zones": [
+    "Content",
+    "AI feature",
+    "Follow-up"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "List the pages",
+     "detail": "Owner and review date for each"
+    },
+    {
+     "zone": 0,
+     "icon": "check",
+     "title": "Clean them up",
+     "detail": "One page per topic",
+     "arrow": "then",
+     "person": "Owners confirm"
+    },
+    {
+     "zone": 1,
+     "icon": "search",
+     "title": "Load the index",
+     "detail": "Approved pages only",
+     "arrow": "load"
+    },
+    {
+     "zone": 1,
+     "icon": "robot",
+     "title": "Answer",
+     "detail": "With a link to the page",
+     "arrow": "asks"
+    },
+    {
+     "zone": 1,
+     "icon": "doc",
+     "title": "Record the source",
+     "detail": "Page, version and date",
+     "arrow": "save"
+    },
+    {
+     "zone": 2,
+     "icon": "alert",
+     "title": "Trace a mistake",
+     "detail": "Wrong answer to its page",
+     "arrow": "report"
+    },
+    {
+     "zone": 0,
+     "icon": "gear",
+     "title": "Fix or remove",
+     "detail": "Page first, then the index",
+     "arrow": "repair",
+     "person": "Page owner"
+    },
+    {
+     "zone": 2,
+     "icon": "clock",
+     "title": "Review on schedule",
+     "detail": "Every 3 to 6 months",
+     "arrow": "repeat"
+    }
+   ],
+   "walk": [
+    "The content designer lists every page the AI may read. Each line has one owner, the date it was last checked and the next review date. A page nobody will own stays off the list.",
+    "Before loading, the owners confirm the facts. Duplicates are merged and old copies come out, because two pages that disagree give answers that change from day to day.",
+    "A developer loads the approved pages, and only those, into a [[search-index|search index]]. Only the person who keeps the list can add a page to it. It holds a copy of each page, cut into short [[passage|passages]].",
+    "When a customer asks something, the feature finds the closest passages and writes an answer from them. This is called [[rag|retrieval-augmented generation]]. If nothing fits, it says so and offers a person. Showing a link to the page lets the customer check.",
+    "The record of each answer (12.9) keeps the page, its version and the time.",
+    "When someone reports a wrong answer, the team opens the record. If the page is wrong, it goes to the page owner. If the page is right and the AI misread it, it goes to the developer.",
+    "The owner corrects the page or takes it out. Then the index is updated, and the team asks the same question again. The question joins the [[eval|evals]] (12.1).",
+    "Pages with prices, rules or safety advice are checked most often. Any rule change also triggers a search for every page that mentions it, whatever the schedule says."
+   ],
+   "edge_cases": [
+    "What if a page is deleted but the AI still quotes it? The copy in the index may still be there. Some services remove it at the next sync, and others need deletion tracking set up before the first load. Test it once before launch.",
+    "What if the facts belong to someone else, such as an airport or a supplier? Note where each fact comes from, check it more often, and link to the official page.",
+    "What if a page is only for staff? Keep it out of an index that customers' questions can reach."
+   ]
+  },
+  "when": {
+   "answer": "Set it up before an AI feature that answers from documents first goes live, and keep it going for as long as the feature runs.",
+   "fit": [
+    "Chat assistants that answer from help pages or policies",
+    "Search that writes a summary of what it found",
+    "Staff tools that answer from handbooks"
+   ],
+   "nofit": [
+    "AI that does not answer from documents, such as a price estimate",
+    "Live facts, such as a balance or a booking, which should come from the real system"
+   ],
+   "alternative": "A very small team can start with one shared list of ten or twenty pages and a reminder in the calendar."
+  },
+  "example": {
+   "answer": "Larkway's booking assistant quoted an old cancellation rule from a forgotten guide, and the record behind the answer led straight to it.",
+   "story": [
+    "Larkway's booking assistant answers travel bookers' questions from the help pages. Before launch, the content designer listed 40 pages, gave each an owner and left out six old or repeated ones.",
+    "Later, the Head of Larkway for Business changes the rule on canceling: free up to two hours before pickup, instead of 24. The content designer searches the list, finds three pages that mention it, and updates them, and the [[search-index|search index]], on Thursday, the day the change goes live.",
+    "The next Wednesday, a travel booker asks about canceling a ride five hours ahead. The assistant says there will be a fee. The booker knows better and taps \"This is wrong.\"",
+    "The support lead opens the record. The answer came from a welcome guide for new companies, a PDF that somebody had added to the folder the assistant reads. It was never on the list. The content designer removes it, the developer updates the [[search-index|search index]], and the same question now gets the right answer. From then on, only listed pages are loaded.",
+    "Without the record, the team would have reread the three pages it had just fixed and found nothing wrong."
+   ],
+   "timeline": [
+    {
+     "when": "Before launch",
+     "what": "40 pages listed, each with an owner"
+    },
+    {
+     "when": "Thursday",
+     "what": "New rule live, three pages updated"
+    },
+    {
+     "when": "Wednesday",
+     "what": "Assistant quotes the old rule"
+    },
+    {
+     "when": "An hour later",
+     "what": "Record points to a forgotten guide"
+    },
+    {
+     "when": "Same day",
+     "what": "Guide removed, question asked again"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "source-content",
+    "term": "Source content",
+    "def": "The pages and documents an AI feature is allowed to look up when it writes an answer."
+   },
+   {
+    "slug": "search-index",
+    "term": "Search index",
+    "def": "A copy of the pages, arranged so that a computer can quickly find the parts that match a question."
+   },
+   {
+    "slug": "passage",
+    "term": "Passage",
+    "def": "A short piece of a page, often a few paragraphs, that is stored and found on its own. Many tools call it a chunk."
+   },
+   {
+    "slug": "rag",
+    "term": "Retrieval-augmented generation",
+    "def": "A way to build AI answers: first find the matching passages, then have the model write an answer from them. Often shortened to RAG."
+   },
+   {
+    "slug": "eval",
+    "term": "Eval",
+    "def": "A repeatable test that gives an AI feature known questions and scores its answers."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Sync your data with your Amazon Bedrock knowledge base (AWS)",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-ingest.html"
+   },
+   {
+    "title": "Change and delete detection for Azure Storage (Microsoft Learn)",
+    "url": "https://learn.microsoft.com/en-us/azure/search/search-how-to-index-azure-blob-changed-deleted"
+   },
+   {
+    "title": "About article verification (Zendesk help)",
+    "url": "https://support.zendesk.com/hc/en-us/articles/5588297664666-About-article-verification-and-how-it-works"
+   },
+   {
+    "title": "Manage existing GOV.UK content (GOV.UK content and publishing guidance)",
+    "url": "https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/plan-manage-content/manage-existing-govuk-content"
+   },
+   {
+    "title": "Retire outdated content (GOV.UK content and publishing guidance)",
+    "url": "https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/plan-manage-content/retire-content"
+   }
+  ],
+  "source_note": "Drawn from AWS, Microsoft and Zendesk documentation and GOV.UK publishing guidance, read 25 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-25",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Content written"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Reviewed: independent review applied"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Content designer",
+  "last_reviewed": "2026-12-25",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-25"
+ },
+ "lens": {
+  "comes_from": "General practice",
+  "reach": "Any team",
+  "travels": "As code: reviewed text"
+ },
+ "roles": {
+  "does": "cd",
+  "works_with": [
+   "sup",
+   "dso",
+   "tl"
+  ]
+ },
+ "fit": {
+  "applies_if": {
+   "any": [
+    "ai_in_product"
+   ]
+  },
+  "matters_more": [
+   "outside_users"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "Loading a whole shared drive because more pages seem better",
+   "Deleting an old page but leaving its copy in the search index",
+   "Rewording the prompt when the page itself is wrong",
+   "A review date with no person's name beside it"
+  ],
+  "key_questions": [
+   "Which pages can the AI answer from, and who owns each one?",
+   "When a rule changes, how do we find every page that mentions it?",
+   "How long after we remove a page does the AI stop using it?"
+  ],
+  "signs": [
+   "Anyone can open the list and see the owner and the last review date of each page",
+   "A wrong answer is traced to its page in minutes",
+   "A rule change and its pages go out on the same day"
+  ],
+  "measure": "Share of source pages with an owner and a review that is not overdue",
+  "depends_on": [
+   "C019",
+   "C173"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Record",
+    "text": "A short approved list of the pages the AI may answer from. Each line has one named owner, the date last checked and the next review date."
+   },
+   {
+    "kind": "Setting",
+    "text": "Only listed pages are loaded, and only the person who keeps the list can add one. Staff-only pages stay out of anything customers' questions can reach."
+   },
+   {
+    "kind": "Setting",
+    "text": "The record of each answer (12.9) keeps the page, its version and the time. If no page fits, the AI says so and offers a person."
+   },
+   {
+    "kind": "Routine",
+    "text": "Owners review each page every three to six months. When a rule changes, every page that mentions it is found and updated the same day."
+   },
+   {
+    "kind": "Written rule",
+    "text": "How a page is taken out: the page first, then its copy in the search index, then the same question asked again."
+   }
+  ],
+  "status": {
+   "have": "The AI answers only from listed pages, each with a named owner and no overdue review. Rule changes reach every page that mentions them the same day, answers can be traced to their page, and removed pages leave the search index.",
+   "partial": "There is a list, but some pages have no owner or an overdue review, unlisted pages are loaded, rule changes miss some pages, answers cannot be traced to a page, or removed pages can still be quoted.",
+   "missing": "The AI reads whatever is in a folder or on a site, and there is no approved list of pages."
+  },
+  "proof": [
+   {
+    "look_at": "Loaded against listed",
+    "how": "Compare the pages in the search index with the approved list. They match. Then count the pages with no owner or an overdue review.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "Five test questions",
+    "how": "Ask five made-up questions, one of which no page covers. For four, open the record, find the page used and check the answer against it. For the fifth, the AI says it does not know.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "A removed page",
+    "how": "On a test copy, load a made-up page, ask about it, then take it out. Time how long the AI keeps using it.",
+    "when": "Before launch, then every 6 months"
+   }
+  ],
+  "proof_example": "The index held one page that was not on the list, now removed, and no reviews were overdue. All four covered questions led to the right page, the fifth got \"I don't know,\" and the made-up page was gone within an hour.",
+  "small_team": "Start with one shared list of ten or twenty pages and a calendar reminder. One person can own them all, as long as each page still has a review date."
+ },
+ "see_also": []
+}

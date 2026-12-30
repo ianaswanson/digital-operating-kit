@@ -1,0 +1,422 @@
+{
+ "id": "C105",
+ "number": "7.9",
+ "previous_numbers": [],
+ "area": "Security and compliance",
+ "name": "Access reviews",
+ "what": "Quarterly check of who can reach code, cloud and data",
+ "needed_by": "First 90 days",
+ "owner_role": "Platform and operations lead",
+ "notes": "",
+ "risk": {
+  "level": "High",
+  "text": "People who changed roles or left keep access to code, cloud and data for months without anyone noticing."
+ },
+ "card": {
+  "story": "As a platform lead, I want a quarterly review of who can reach code, cloud and data so that old access and forgotten agent tokens get removed.",
+  "description": "Each quarter, owners confirm that every person, group and agent still needs the access they have. Anything unconfirmed is removed, and the review is recorded.",
+  "common": [
+   "Code host (GitHub, GitLab or Bitbucket) member, outside collaborator and token lists",
+   "Quarterly review checklist kept in the repo"
+  ],
+  "open_source": [],
+  "decision": "Choose how often access is reviewed, who confirms it, and what happens when nobody answers. The usual default is a quarterly review of production, admin and sensitive data, where each system's owner confirms every person, group, app and agent token, and unanswered access for people is removed. Low-risk tools can wait six or twelve months. The tradeoff: a review tool sends reminders and keeps the record but often needs a higher license tier, while a script and a checklist cost less and take more effort each time."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "7.9",
+  "name": "Access reviews",
+  "what": {
+   "answer": "An access review is a scheduled check, usually every quarter, where the owner of each system confirms that every person, group and AI agent with access still needs it, and anything not confirmed is removed.",
+   "category": "It is a recurring process, often run with a tool that sends the review to owners and records their answers, such as the access review features in Microsoft Entra ID Governance or Okta Identity Governance, or a script and a checklist. It sits next to [[least-privilege|least privilege]], which decides what access to grant, and offboarding, which removes access when someone leaves.",
+   "analogy": "It is like a landlord checking each quarter who still holds a key to the building and collecting the ones nobody can explain.",
+   "analogy_breaks": "Keys are physical and few, but digital access piles up silently across dozens of systems, and agents can hold keys too."
+  },
+  "context": {
+   "center": "Access reviews",
+   "boxes": [
+    {
+     "label": "Identity provider",
+     "relation": "lists who has access",
+     "side": "left"
+    },
+    {
+     "label": "Code host org",
+     "relation": "lists members, tokens",
+     "side": "left"
+    },
+    {
+     "label": "Cloud roles",
+     "relation": "lists role holders",
+     "side": "left"
+    },
+    {
+     "label": "System owners",
+     "relation": "confirm or remove",
+     "side": "right"
+    },
+    {
+     "label": "Review record",
+     "relation": "proves it was done",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, people who changed roles or left, and tokens nobody remembers, keep access to code, cloud and data for months.",
+   "paragraphs": [
+    "Access grows on its own. A data engineer gets temporary admin on a database to fix an import and keeps it. A contractor's code host account stays in the organization after the project ends. An AI agent is given a [[personal-access-token|personal access token]] for a demo and the token never expires. Nobody decided to leave these open. Nobody went back to check.",
+    "Each of those is a door an attacker can use, and some count against the company in an audit or an enterprise customer's security review. A regular review forces the question for every account: does this still need to be here? Owners answer, and whatever they cannot justify is removed. Granting access through groups rather than to individuals keeps the lists short enough to review."
+   ],
+   "gains": [
+    "Stale accounts, roles and tokens are removed on a schedule",
+    "Owners stay aware of who can reach their systems",
+    "A dated record of each review satisfies auditors",
+    "Agent and service accounts get the same scrutiny as people"
+   ],
+   "costs": [
+    "Owners spend time each quarter answering reviews",
+    "Automated review tools often need a higher identity license tier",
+    "Removing access by mistake can block someone until it is restored"
+   ],
+   "before": "A contractor who left in spring still has write access to the pricing repository in autumn.",
+   "after": "The quarterly review flags the account, the owner says remove, and it is gone that day."
+  },
+  "who": {
+   "answer": "The platform lead runs the review, each system owner answers for their system, security staff and auditors read the record, and everyone else feels it only if their own access is questioned.",
+   "personas": [
+    {
+     "role": "Platform and operations lead",
+     "icon": "shield",
+     "interaction": "configures and runs the review",
+     "cares": "That every system is covered and nothing is skipped.",
+     "frequency": "Quarterly"
+    },
+    {
+     "role": "Service owner",
+     "icon": "check",
+     "interaction": "keeps or removes access",
+     "cares": "That the review is quick and the list is clear.",
+     "frequency": "Quarterly"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "confirms their own access when asked",
+     "cares": "Not losing access they still need.",
+     "frequency": "Quarterly"
+    },
+    {
+     "role": "IT security",
+     "icon": "eye",
+     "interaction": "reads the review record",
+     "cares": "Evidence that reviews happen and findings are acted on.",
+     "frequency": "Once or twice a year"
+    },
+    {
+     "role": "Finance and budget",
+     "icon": "doc",
+     "interaction": "uses the record for audits and license renewals",
+     "cares": "A dated record, and not paying for seats nobody uses.",
+     "frequency": "Yearly"
+    }
+   ]
+  },
+  "how": {
+   "answer": "A scheduled job pulls the current access lists, sends each owner a list to confirm, removes what was denied or left unanswered, and saves the decisions.",
+   "zones": [
+    "Sources",
+    "Review",
+    "Record"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "Pull access lists",
+     "detail": "Groups, cloud roles, code host"
+    },
+    {
+     "zone": 0,
+     "icon": "robot",
+     "title": "Include agents",
+     "detail": "Workload IDs and tokens",
+     "arrow": "add"
+    },
+    {
+     "zone": 1,
+     "icon": "mail",
+     "title": "Send to owners",
+     "detail": "14 days to answer",
+     "arrow": "1st of quarter"
+    },
+    {
+     "zone": 1,
+     "icon": "eye",
+     "title": "Owners decide",
+     "detail": "Approve or deny each entry",
+     "arrow": "review",
+     "person": "Owner answers"
+    },
+    {
+     "zone": 1,
+     "icon": "lock",
+     "title": "Remove access",
+     "detail": "Denied or unanswered: removed",
+     "arrow": "apply"
+    },
+    {
+     "zone": 2,
+     "icon": "doc",
+     "title": "Save the record",
+     "detail": "Decisions, names, dates",
+     "arrow": "record"
+    },
+    {
+     "zone": 2,
+     "icon": "chart",
+     "title": "Track trends",
+     "detail": "12 removed this quarter",
+     "arrow": "report"
+    }
+   ],
+   "walk": [
+    "At the start of the quarter, the platform lead pulls the access lists: members of each group in the [[identity-provider|identity provider]], holders of cloud roles, and code host organization members and their permissions. It also pulls local accounts in tools outside single sign-on, access keys, connected-app grants and shared logins, and checks every name against the current staff and contractor list.",
+    "The list includes non-human access: [[workload-identity|workload identities]] and tokens used by AI agents and pipelines, each with a named human owner.",
+    "Each system owner gets a list of who has access to their system. An identity governance tool can send this automatically; for other systems the lists are pulled by script.",
+    "Owners approve or deny each entry, using hints such as when the account last signed in.",
+    "For people, silence means removal. For workload identities and pipeline tokens, an unanswered entry goes to the tech lead, who checks what uses it before it is disabled.",
+    "The decisions, who made them and the date are saved, either in the tool's own history or as a short file or issue in the [[repository|repository]].",
+    "The platform lead notes how much was removed. A high count suggests access is granted too freely in the first place."
+   ],
+   "edge_cases": [
+    "What if an owner is on leave? Each system has a backup owner who can answer.",
+    "What if access is removed by mistake? The person requests it again through the normal route, which takes minutes.",
+    "What about admin rights? With just-in-time admin (7.2), almost nobody holds standing admin access, so that part of the review is short."
+   ]
+  },
+  "when": {
+   "answer": "It fits once more than a handful of people, agents or vendors have access to the team's systems, which is within the first few months. Production, admin and sensitive data are reviewed quarterly; low-risk tools can be reviewed every six or twelve months.",
+   "fit": [
+    "Code host organizations and repositories",
+    "Cloud accounts and production databases",
+    "Datasets with confidential or personal data",
+    "Tokens and accounts used by AI agents and pipelines"
+   ],
+   "nofit": [
+    "Public data with no access control",
+    "Throwaway sandboxes that are wiped on a schedule"
+   ],
+   "alternative": "Where review tooling is not licensed, teams run the same review from an exported spreadsheet and record the decisions by hand."
+  },
+  "example": {
+   "answer": "The second quarterly review removed a forgotten agent token and two contractor accounts, one of which still had write access to production data.",
+   "story": [
+    "On 1 April the lead of Larkway's platform team starts the second quarterly review. The lists cover the code host organization, the cloud accounts and the analytics database that holds ride history.",
+    "The developer who owns the pricing service sees a token named demo-agent with write access to its repository. It was created for an AI agent demo in January and never expired. They deny it.",
+    "The data lead sees two contractor accounts from a finished pricing model project on the analytics database. One still has write rights. Both are denied. A third entry, for a staff member on leave, is approved by the backup owner.",
+    "By 15 April all entries are answered, the three are removed, and the record is saved. The platform team adds a 90-day expiry rule for new agent tokens.",
+    "Without the review, a working token and two outside accounts would have stayed open with nobody aware of them, next to every rider's trip history."
+   ],
+   "timeline": [
+    {
+     "when": "1 April",
+     "what": "Review lists sent to owners"
+    },
+    {
+     "when": "3 April",
+     "what": "Forgotten demo agent token denied"
+    },
+    {
+     "when": "8 April",
+     "what": "Two contractor accounts denied"
+    },
+    {
+     "when": "15 April",
+     "what": "Access removed and record saved"
+    },
+    {
+     "when": "16 April",
+     "what": "90-day expiry set for agent tokens"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "least-privilege",
+    "term": "Least privilege",
+    "def": "Giving each person or program only the access it needs for its job, and no more."
+   },
+   {
+    "slug": "personal-access-token",
+    "term": "Personal access token",
+    "def": "A long string that works like a password for a code host, used by scripts and tools. Fine-grained tokens can be limited to certain repositories and given an expiry date."
+   },
+   {
+    "slug": "identity-provider",
+    "term": "Identity provider",
+    "def": "The service that holds staff accounts and groups and handles sign-in to other tools, for example Okta, Google Workspace or Microsoft Entra ID."
+   },
+   {
+    "slug": "workload-identity",
+    "term": "Workload identity",
+    "def": "An identity for a program rather than a person, used when an app, pipeline or agent needs to sign in to cloud services. Names include service account and service principal."
+   },
+   {
+    "slug": "repository",
+    "term": "Repository",
+    "def": "A folder of files tracked by Git that keeps every version and who changed it."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Roles in an organization (GitHub Docs)",
+    "url": "https://docs.github.com/en/organizations/managing-peoples-access-to-your-organization-with-roles/roles-in-an-organization"
+   },
+   {
+    "title": "What are access reviews? (Microsoft Learn)",
+    "url": "https://learn.microsoft.com/en-us/entra/id-governance/access-reviews-overview"
+   }
+  ],
+  "source_note": "Drawn from GitHub Docs on organization roles and Microsoft Learn on access reviews as one example of review tooling, read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Profiles removed from the resources; facts to recheck that applied to one team dropped"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Platform and operations lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "plat",
+  "works_with": [
+   "sec",
+   "dso"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Reviews that approve everything",
+   "Reviewing access once a year or never",
+   "No action on what the review finds"
+  ],
+  "key_questions": [
+   "Who has access they no longer need?",
+   "When did we last remove access after a review?"
+  ],
+  "signs": [
+   "Access is reviewed each quarter",
+   "Unneeded access is removed promptly"
+  ],
+  "measure": "Access removed at the last review",
+  "depends_on": [
+   "C098"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "Production, admin and sensitive data are reviewed every quarter, and low-risk tools every six or twelve months. If nobody answers for a person, that access is removed. Unanswered tokens go to the tech lead, who checks what uses them first."
+   },
+   {
+    "kind": "People",
+    "text": "An owner and a backup owner for each system."
+   },
+   {
+    "kind": "Record",
+    "text": "Full access lists: people, groups, connected apps, agent and pipeline tokens, shared logins, and accounts outside single sign-on. They are checked against current staff and contractors."
+   },
+   {
+    "kind": "Routine",
+    "text": "Each owner approves or denies every entry, and denied access is removed promptly."
+   },
+   {
+    "kind": "Record",
+    "text": "Who decided what, the date, and how much access was removed."
+   }
+  ],
+  "status": {
+   "have": "Owners confirm every person, group, app and token on production, admin and sensitive systems each quarter, and on low-risk tools at their agreed pace. Whatever is denied or left unanswered is dealt with, and decisions are saved.",
+   "partial": "Reviews happen, but late, for only some systems, or without tokens and connected apps. Or the review finds old access and nobody removes it.",
+   "missing": "Access is given out, and nobody goes back to check who still needs it."
+  },
+  "proof": [
+   {
+    "look_at": "Access that was denied",
+    "how": "Take every entry denied at the last review and look for it in the live access lists. None is still there.",
+    "when": "Every 3 months, after the review"
+   },
+   {
+    "look_at": "A planted account",
+    "how": "Before a review, the platform lead adds a test account that nobody needs and that can reach only made-up data. The owner should deny it. Remove it afterward either way.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Names against staff list",
+    "how": "Compare the live access lists with the current staff and contractor list. Every account belongs to someone on it or has a named human owner.",
+    "when": "Every 3 months"
+   }
+  ],
+  "proof_example": "All seven entries denied in April are gone from the live lists. One owner approved the planted test account, so that system was reviewed again.",
+  "small_team": "Two people do this in one sitting from exported lists. Check each other's access, and spend most of the time on tokens, connected apps and past contractors."
+ },
+ "see_also": [
+  {
+   "framework": "AWS Well-Architected DevOps Guidance",
+   "item": "Continuous auditing",
+   "url": "https://docs.aws.amazon.com/wellarchitected/latest/devops-guidance/the-devops-sagas.html",
+   "match": "covered"
+  }
+ ]
+}

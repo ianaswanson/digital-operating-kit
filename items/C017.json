@@ -1,0 +1,468 @@
+{
+ "id": "C017",
+ "number": "2.3",
+ "previous_numbers": [],
+ "area": "Design and research",
+ "name": "Accessibility and device testing",
+ "what": "A short written list of the browsers, phones and assistive technology customers use, checked by tools on every change and by a person before each big release",
+ "needed_by": "Before first launch",
+ "owner_role": "Designer and researcher",
+ "notes": "The level the product must meet is a separate choice: 2.2",
+ "risk": {
+  "level": "High",
+  "text": "The product works on the team's laptops but fails for customers who use older phones, large text or a screen reader, and they are the ones who find out."
+ },
+ "card": {
+  "story": "As a customer who uses a screen reader, I want the product tested the way I use it so that I can finish what I came to do.",
+  "description": "The team writes a short list of what to test on. Tools check every change in the main browsers and scan for common accessibility failures. Before each big release, a person does the main tasks on real phones, by keyboard, with large text and with screen readers.",
+  "common": [
+   "Screen readers, for example JAWS on Windows, VoiceOver on Apple devices and TalkBack on Android",
+   "Rented real phones and browsers, for example BrowserStack or Sauce Labs",
+   "Browser extensions that scan a page, for example Accessibility Insights, axe DevTools or WAVE",
+   "Usage data, to pick browsers and phones"
+  ],
+  "open_source": [
+   "axe-core (MPL 2.0): accessibility scans in the build",
+   "Playwright (Apache 2.0): tests across browsers",
+   "NVDA (GPL 2.0 or later): Windows screen reader",
+   "Pa11y CI (LGPL 3.0): page scans"
+  ],
+  "decision": "Choose what is on your test list, and how much of it a person checks by hand. The usual default is six to eight combinations: browsers and phones picked from usage data, with assistive technology always included, because usage data cannot show who relies on it. Tools check every change and block failures. A person does the main tasks on the whole list before each big release, and tries smaller visible changes by keyboard and with one screen reader. The tradeoff: testing by hand takes hours and some skill, but tools alone miss many of the problems that stop people."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "2.3",
+  "name": "Accessibility and device testing",
+  "what": {
+   "answer": "Accessibility and device testing means checking a product on the browsers, phones and [[assistive-technology|assistive technology]] customers use, with tools on every change and by hand before a big release.",
+   "category": "It is a testing practice built around a short written [[test-matrix|test list]]. It shows whether the product meets the accessibility standard the team chose (2.2). Laws, the public statement and complaints are covered in 2.22.",
+   "analogy": "It is like a sound engineer playing a mix on studio speakers, cheap earbuds and a car stereo, because listeners will hear it on all three.",
+   "analogy_breaks": "A muddy mix is still listenable. A form that a screen reader cannot read is simply unusable for that person."
+  },
+  "context": {
+   "center": "Testing",
+   "boxes": [
+    {
+     "label": "Usage data",
+     "relation": "shows what to test",
+     "side": "left"
+    },
+    {
+     "label": "Accessibility standard",
+     "relation": "says what to meet",
+     "side": "left"
+    },
+    {
+     "label": "Automated scans",
+     "relation": "check every change",
+     "side": "left"
+    },
+    {
+     "label": "A person",
+     "relation": "checks by hand",
+     "side": "right"
+    },
+    {
+     "label": "Customers",
+     "relation": "use what passes",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, a product is tested on the team's own laptops, and customers with older phones or a [[screen-reader|screen reader]] find the failures.",
+   "paragraphs": [
+    "Teams build on large screens, with fast connections and a mouse. Many customers use a phone that is years old, or text at twice the normal size. Some use a [[screen-reader|screen reader]], a screen magnifier or their voice. A button that works with a mouse may be impossible to reach by keyboard. A layout that fits a laptop may hide the last button on a small phone.",
+    "Tools help, but they cannot judge everything. Deque, which makes the widely used [[axe-core|axe-core]] scanner, found that automated checks caught about 57 percent of accessibility issues by count, but in only 16 of the 50 [[wcag|WCAG]] 2.1 AA rules. A tool can tell that a picture has a description. It cannot tell whether the description makes sense, or whether someone can finish the task."
+   ],
+   "gains": [
+    "Failures are found before customers meet them",
+    "People who use a screen reader can finish the task",
+    "A written list makes the testing repeatable",
+    "There is a record if a customer or regulator asks"
+   ],
+   "costs": [
+    "Hours of testing by hand for each big release",
+    "Someone has to learn to use a screen reader well enough to test fairly",
+    "Phones to buy, or a paid service to rent them"
+   ],
+   "before": "A booking page works on every laptop in the office and cannot be used with an iPhone's screen reader.",
+   "after": "The iPhone and its screen reader are on the list, so the team finds the problem a week before launch."
+  },
+  "who": {
+   "answer": "The designer owns the list and the checks by hand, developers own the automated part, a tester helps with both where the team has one, and customers who depend on it gain the most.",
+   "personas": [
+    {
+     "role": "Designer and researcher",
+     "icon": "eye",
+     "interaction": "owns the list and tests by hand",
+     "cares": "That real tasks can be finished, not just that rules pass.",
+     "frequency": "Each big release"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "runs the scans and fixes what they find",
+     "cares": "Finding problems before review, not after launch.",
+     "frequency": "Every change"
+    },
+    {
+     "role": "Data lead",
+     "icon": "chart",
+     "interaction": "pulls browser and phone numbers",
+     "cares": "That the list is based on evidence.",
+     "frequency": "Twice a year"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "phone",
+     "interaction": "some test it, and all rely on it",
+     "cares": "Booking a ride without asking for help.",
+     "frequency": "Each visit"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The team writes a short list from evidence, tools check every change, a person works through the list before a big release, and the results are kept.",
+   "zones": [
+    "The list",
+    "Every change",
+    "Before release"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "chart",
+     "title": "Check usage data",
+     "detail": "Top browsers, phones and sizes"
+    },
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "Write the list",
+     "detail": "Six to eight combinations",
+     "arrow": "choose"
+    },
+    {
+     "zone": 1,
+     "icon": "pipeline",
+     "title": "Test browsers",
+     "detail": "Main tasks, three engines",
+     "arrow": "each change"
+    },
+    {
+     "zone": 1,
+     "icon": "search",
+     "title": "Scan the pages",
+     "detail": "Failures block the change",
+     "arrow": "same run"
+    },
+    {
+     "zone": 2,
+     "icon": "phone",
+     "title": "Use real phones",
+     "detail": "New and old, with large text",
+     "arrow": "big release"
+    },
+    {
+     "zone": 2,
+     "icon": "person",
+     "title": "Use it differently",
+     "detail": "Keyboard, screen reader, voice",
+     "arrow": "then",
+     "person": "Designer"
+    },
+    {
+     "zone": 2,
+     "icon": "doc",
+     "title": "Keep the results",
+     "detail": "Pass or a bug for each line",
+     "arrow": "record"
+    }
+   ],
+   "walk": [
+    "The data lead pulls the most used browsers, phones and screen sizes. Usage data cannot show who uses [[assistive-technology|assistive technology]], so those lines come from published surveys and from talking to disabled customers.",
+    "The designer writes the [[test-matrix|test list]]. GOV.UK's is a common starting point: JAWS and NVDA on Windows, VoiceOver on an iPhone with Safari, TalkBack on Android with Chrome, a screen magnifier and voice control. The browsers and phones from the data go on too.",
+    "On every [[pull-request|pull request]], a tool such as Playwright runs the main tasks in three browser engines, the software that draws each page. They stand in for Chrome and Edge, Firefox and Safari.",
+    "The same run scans each page against the chosen level of [[wcag|WCAG]]. It opens menus and triggers errors first, because a scan sees only what is on screen. A failure blocks the change until someone fixes it.",
+    "Before a big release, a person does the main tasks on real phones, owned or rented through a [[device-cloud|device cloud]]. They turn the text size up and check that nothing is cut off.",
+    "They do the same tasks by keyboard alone, checking that they can always see where they are and never get stuck. They repeat them with the page enlarged to 400 percent, with a magnifier, by voice and with each [[screen-reader|screen reader]] on the list. For the biggest releases, people who use these tools every day test too, because they notice what a team member misses.",
+    "Each line on the list gets a pass or a linked bug, kept with the release."
+   ],
+   "edge_cases": [
+    "What if the scan passes but a person cannot finish the task? Treat it as a failure. First check that the tool was used correctly and that it is not a known fault in the screen reader or browser. Then log the bug.",
+    "What if a scan flags something that is not a problem? The developer writes down why and switches off that one rule for that one part, with a reviewer's approval.",
+    "What if a vendor's widget fails? Log it, ask the vendor for a fix date, and offer another way to do the task until then.",
+    "What about a phone app? Browser tests and page scans do not work on it. Teams use the phone makers' own tools, such as Accessibility Scanner on Android and Accessibility Inspector for Apple devices, and test more by hand.",
+    "Can an AI agent test by hand? It can run and fix the automated checks. Judging whether a task makes sense through a screen reader needs a person."
+   ]
+  },
+  "when": {
+   "answer": "Scan every change. Try each visible change by keyboard and with one screen reader. Work through the whole list before a big release.",
+   "fit": [
+    "Forms, payments and bookings",
+    "Pages with maps, charts or tables",
+    "Mobile apps, which run directly on many phones",
+    "Staff tools, because staff use assistive technology too"
+   ],
+   "nofit": [
+    "Changes with no effect on any page",
+    "Data jobs with no screen",
+    "Documents, which need their own checks"
+   ],
+   "alternative": "For documents, teams use the accessibility checker in their word processor or PDF tool, then listen to the file with a screen reader."
+  },
+  "example": {
+   "answer": "At Larkway, every automated check passed on the airport booking page, and a test with an iPhone's screen reader showed that nobody relying on it could tell one pickup point from another.",
+   "story": [
+    "Travel bookers will use a new page to schedule airport rides. By Friday, 20 February, it passes the scan and the main tasks in three browser engines.",
+    "Usage data shows many bookers arrive on iPhones, so an iPhone with VoiceOver, its built-in screen reader, is on the list. On Monday, Sam, the designer, tries it. On every pin on the pickup map, VoiceOver says the same thing: \"map pin, button\". It never says which place.",
+    "The scan had passed because every pin did have a label. The label was just \"map pin\". Jess, a developer, gives each pin its place name and adds a plain list of pickup points beside the map.",
+    "Sam also tries an older Android phone with large text, and the time picker runs off the screen. Jess fixes the layout. By Wednesday, the booking page passes every line, including VoiceOver and NVDA on a laptop. The PDF invoice is still a known gap (2.22).",
+    "Without the list, blind travel bookers would have been the ones to find it, in the pilot that opened that Thursday or on launch day."
+   ],
+   "timeline": [
+    {
+     "when": "20 February",
+     "what": "All automated checks pass"
+    },
+    {
+     "when": "23 February",
+     "what": "Screen reader finds unnamed pins"
+    },
+    {
+     "when": "25 February",
+     "what": "Booking page passes every line"
+    },
+    {
+     "when": "2 March",
+     "what": "Launch"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "assistive-technology",
+    "term": "Assistive technology",
+    "def": "Software or hardware that helps disabled people use a computer, such as screen readers, screen magnifiers and voice control."
+   },
+   {
+    "slug": "screen-reader",
+    "term": "Screen reader",
+    "def": "Software that reads a screen aloud or sends it to a braille display, used mostly by blind and low-vision people. JAWS and NVDA are common on Windows, VoiceOver on Apple devices and TalkBack on Android."
+   },
+   {
+    "slug": "test-matrix",
+    "term": "Test list",
+    "def": "A short table of the browser, phone and assistive technology combinations the team checks before release. Testers often call it a test matrix."
+   },
+   {
+    "slug": "wcag",
+    "term": "WCAG",
+    "def": "Web Content Accessibility Guidelines, the international accessibility standard from the W3C. Version 2.1 Level AA is the level that accessibility law and contracts most often point to."
+   },
+   {
+    "slug": "axe-core",
+    "term": "axe-core",
+    "def": "A free, open source accessibility testing engine from Deque. Some tools, such as Accessibility Insights, have it built in; others, such as Playwright, use it through an add-on package."
+   },
+   {
+    "slug": "pull-request",
+    "term": "Pull request",
+    "def": "A request in a code host to merge a set of changes into the main code. Automated checks run on it and teammates review it. GitLab calls it a merge request."
+   },
+   {
+    "slug": "device-cloud",
+    "term": "Device cloud",
+    "def": "A paid service that lets testers use real phones and browsers remotely over the internet.",
+    "example": "for example, BrowserStack"
+   }
+  ],
+  "sources": [
+   {
+    "title": "Accessibility testing (Playwright docs)",
+    "url": "https://playwright.dev/docs/accessibility-testing"
+   },
+   {
+    "title": "Automated accessibility coverage report (Deque)",
+    "url": "https://www.deque.com/automated-accessibility-coverage-report/"
+   },
+   {
+    "title": "Screen Reader User Survey 11 results (WebAIM)",
+    "url": "https://webaim.org/projects/screenreadersurvey11/"
+   },
+   {
+    "title": "Testing with assistive technologies (GOV.UK Service Manual)",
+    "url": "https://www.gov.uk/service-manual/technology/testing-with-assistive-technologies"
+   }
+  ],
+  "source_note": "Drawn from Playwright documentation, Deque's coverage report, WebAIM's 2026 survey and the GOV.UK Service Manual, read 21 to 24 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Absorbed C183 (13.7 Browser, device and screen-reader testing)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Rewritten to cover both items around one test list"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: independent review of the merged page, ten findings applied"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Tester or quality engineer added as a helper"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Added the tester or quality engineer role to the text"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Reviewed: independent review of this round's changes applied"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Designer and researcher",
+  "last_reviewed": "2026-12-25",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "dr",
+  "works_with": [
+   "dev",
+   "res",
+   "dl",
+   "qa"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": [
+   "public_sector",
+   "outside_users"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "Testing only on new phones and fast laptops",
+   "Treating a passed scan as proof the product is accessible",
+   "Testing once, and never again after changes",
+   "A test list copied from another team and never updated"
+  ],
+  "key_questions": [
+   "Which browsers, phones and assistive technology are on our list, and how did we choose them?",
+   "Who checks by hand, and before which releases?",
+   "When did someone who uses a screen reader every day last test it?"
+  ],
+  "signs": [
+   "Each release has a result for every line on the list",
+   "The list is updated from usage data at least twice a year",
+   "Problems found are fixed before release"
+  ],
+  "measure": "Accessibility, browser and phone problems that customers find first",
+  "depends_on": [
+   "C016",
+   "C054"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Record",
+    "text": "A test list of six to eight combinations. Browsers and phones come from usage data, and assistive technology is always included."
+   },
+   {
+    "kind": "Setting",
+    "text": "On every change, tools run the main tasks in the main browsers and scan the pages. A failure blocks the change."
+   },
+   {
+    "kind": "Routine",
+    "text": "Before each big release, a person does the main tasks on the whole list: real phones, large text, keyboard and screen readers. Smaller visible changes are tried by keyboard and with one screen reader."
+   },
+   {
+    "kind": "People",
+    "text": "A named person who updates the list from usage data at least twice a year, and people who use assistive technology every day to test the biggest releases."
+   },
+   {
+    "kind": "Record",
+    "text": "A pass or a linked bug for each line on the list, kept with the release."
+   }
+  ],
+  "status": {
+   "have": "The list is current and includes assistive technology. Tools check every change and block failures. A person tests the whole list before each big release, and tries smaller visible changes by hand. Problems are fixed before release or signed for (2.2).",
+   "partial": "There is a list or some testing, but the list is old or missing, assistive technology is left out, only tools or only people test, failures do not block a change, some releases skip it, or problems ship with nobody signing for them.",
+   "missing": "There is no list and no regular testing on other browsers, phones or assistive technology."
+  },
+  "proof": [
+   {
+    "look_at": "A blocked change",
+    "how": "On a test branch, remove the label from one form field. The scan fails and the change cannot be merged. Then throw the branch away.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "The latest big release",
+    "how": "Every line on the list has a pass or a linked bug. Repeat two of the passed lines on a test copy and compare the results.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "Problems customers found",
+    "how": "Count the accessibility, browser and phone problems that customers reported first. For each, note which line on the list should have caught it.",
+    "when": "Every 3 months"
+   }
+  ],
+  "proof_example": "The scan blocked the unlabeled field. All seven lines had a result, and the two we repeated matched. Customers found one problem first, on an older phone we have now added to the list."
+ },
+ "see_also": [
+  {
+   "framework": "AWS Well-Architected DevOps Guidance",
+   "item": "Non-functional testing",
+   "url": "https://docs.aws.amazon.com/wellarchitected/latest/devops-guidance/the-devops-sagas.html",
+   "match": "covered"
+  }
+ ]
+}

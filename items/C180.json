@@ -1,0 +1,457 @@
+{
+ "id": "C180",
+ "number": "13.4",
+ "previous_numbers": [],
+ "area": "Quality",
+ "name": "Acceptance criteria",
+ "what": "Each piece of work says how we'll know it works, before building starts",
+ "needed_by": "Before first launch",
+ "owner_role": "Product lead",
+ "notes": "Review suggested combining into 13.3",
+ "risk": {
+  "level": "Medium",
+  "text": "The team and the business disagree on whether something works, leading to rework and frustration."
+ },
+ "card": {
+  "story": "As a product lead, I want each piece of work to say how we will know it works before building starts so that developers and agents aim at the same target.",
+  "description": "Acceptance criteria are short, testable statements of what must be true when a feature is done. They are often written in Given, When, Then form and can become automated tests. They include non-functional requirements where they matter, such as how fast a page must load or how many users it must handle.",
+  "common": [
+   "Given, When, Then (Gherkin) format",
+   "Issue templates with an acceptance criteria field, in a tracker such as Jira, Linear or GitHub Issues",
+   "Behavior-driven development",
+   "Specs in the repo for agents"
+  ],
+  "open_source": [
+   "Cucumber (MIT) or pytest-bdd (MIT) to run criteria as tests, optional"
+  ],
+  "decision": "Choose how formal the criteria are. The usual default is three to six plain, testable statements on each issue, agreed by product and developer before work starts, given to agents with the task and turned into tests before or while the code is written. The tradeoff: tools that run the plain text directly as tests keep the two in step, but need upkeep, so many teams skip them."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "13.4",
+  "name": "Acceptance criteria",
+  "what": {
+   "answer": "Acceptance criteria are a few short, testable statements, written on a piece of work before anyone builds it, that say exactly how the team will know it works.",
+   "category": "It is a practice for writing work items. The criteria sit on an issue or [[user-story|user story]] in a tracker such as Jira, Linear or GitHub Issues, feed the tests, and are one of the items in the team's definition of done.",
+   "analogy": "They are like the marking scheme handed out with an exam question: everyone knows before they start what a full answer has to include.",
+   "analogy_breaks": "A marking scheme is fixed, while acceptance criteria can be renegotiated if building the feature reveals something nobody knew."
+  },
+  "context": {
+   "center": "Acceptance criteria",
+   "boxes": [
+    {
+     "label": "Business owner",
+     "relation": "explains the need",
+     "side": "left"
+    },
+    {
+     "label": "Product lead",
+     "relation": "writes them down",
+     "side": "left"
+    },
+    {
+     "label": "Issue tracker",
+     "relation": "holds them",
+     "side": "left"
+    },
+    {
+     "label": "AI coding agent",
+     "relation": "builds to them",
+     "side": "right"
+    },
+    {
+     "label": "Automated tests",
+     "relation": "check them",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without them, the developer, the agent and the business each picture a different finished feature, and the difference shows up only after it is built.",
+   "paragraphs": [
+    "A request like 'let business customers change a scheduled ride online' hides many questions. Can they change it an hour before? Is there a fee? What about rides their account manager booked by phone? A developer will answer each question by guessing. An AI agent will guess faster and more confidently. If the guesses differ from what the business meant, the work is redone.",
+    "Writing three to six criteria before building moves those questions to the cheapest moment, when changing the answer costs a sentence instead of a week. It also gives the agent a target. Anthropic's guidance for Claude Code gives the same advice: give the agent a check it can run that comes back pass or fail, so it can find and fix its own mistakes."
+   ],
+   "gains": [
+    "Questions get answered before code is written",
+    "Agents and people build toward the same target",
+    "Each criterion can become an automated test",
+    "Sign-off is quick, because 'works' is already defined"
+   ],
+   "costs": [
+    "Writing good criteria takes 15 to 30 minutes per item",
+    "The business must be available to answer questions early",
+    "Over-detailed criteria turn into a design document nobody updates"
+   ],
+   "before": "The change button ships, and the business learns it lets customers move a ride ten minutes before pickup for free.",
+   "after": "The criteria said 'within two hours counts as a cancellation', and a test proves it."
+  },
+  "who": {
+   "answer": "The product lead writes them with the business owner, developers and agents build to them, and the quality owner, the person approving that week's releases, checks against them.",
+   "personas": [
+    {
+     "role": "Product lead",
+     "icon": "list",
+     "interaction": "writes the criteria with the business owner",
+     "cares": "That each line is testable, not a wish.",
+     "frequency": "Every piece of work"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "agrees on the criteria before building starts",
+     "cares": "That the rules match the business booking policy.",
+     "frequency": "Each feature they request"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "turns criteria into tests, then hands them to an agent",
+     "cares": "No surprises at review.",
+     "frequency": "Daily"
+    },
+    {
+     "role": "Designer and researcher",
+     "icon": "check",
+     "interaction": "checks the release against each line as quality owner",
+     "cares": "A list short enough to try by hand.",
+     "frequency": "Every release on their week"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The criteria are written on the issue in a fixed form, agreed with the business owner, turned into tests, and used again at sign-off.",
+   "zones": [
+    "Planning",
+    "Issue tracker",
+    "Code and tests"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "chat",
+     "title": "Talk it through",
+     "detail": "20 minutes with the business"
+    },
+    {
+     "zone": 1,
+     "icon": "doc",
+     "title": "Write criteria",
+     "detail": "3 to 6 Given, When, Then lines",
+     "arrow": "notes"
+    },
+    {
+     "zone": 0,
+     "icon": "check",
+     "title": "Owner agrees",
+     "detail": "Comment 'agreed' on the issue",
+     "arrow": "shared",
+     "person": "Owner agrees"
+    },
+    {
+     "zone": 2,
+     "icon": "code",
+     "title": "Turn into tests",
+     "detail": "At least one test per criterion",
+     "arrow": "ready to build"
+    },
+    {
+     "zone": 2,
+     "icon": "robot",
+     "title": "Build to pass",
+     "detail": "Agent gets issue link as task",
+     "arrow": "tests fail first"
+    },
+    {
+     "zone": 1,
+     "icon": "eye",
+     "title": "Review",
+     "detail": "PR links back to each criterion",
+     "arrow": "tests pass"
+    },
+    {
+     "zone": 1,
+     "icon": "flag",
+     "title": "Sign off",
+     "detail": "Quality owner checks each line",
+     "arrow": "merged",
+     "person": "Quality owner"
+    }
+   ],
+   "walk": [
+    "The product lead and the business owner spend a short conversation on examples. 'What happens if someone changes the pickup time an hour before?' is more useful than 'how should changes work?'",
+    "The product lead writes three to six criteria on the issue, often in [[given-when-then|Given, When, Then]] form. For example: Given a ride scheduled for Friday 6am, When the booker changes it on Wednesday, Then the new time is saved with no fee. At least one covers what happens when something goes wrong. Where it matters, one covers speed, accessibility or heavy use.",
+    "The business owner reads them and agrees in a comment. Disagreement here costs minutes.",
+    "A developer, or an agent supervised by one, writes at least one automated test per criterion. A rule with a limit, such as two hours, gets tests just before, at and just after it. The tests fail, because the feature does not exist yet.",
+    "The agent is given the issue as its task, with the criteria as the target. Its job is to make those tests pass without changing them.",
+    "The [[pull-request|pull request]] links each criterion to its test, so the reviewer can see every line is covered.",
+    "Before release, the quality owner tries each criterion by hand in [[staging|staging]]. When all pass, the work meets this part of the definition of done."
+   ],
+   "edge_cases": [
+    "What if building reveals a criterion is wrong? The developer raises it, the business owner agrees on a new line on the issue, and the test changes with it. The record shows why.",
+    "What if the work is a data report, not a feature? Criteria still work: Given last month's rides, Then the invoice total matches the payments ledger to the cent.",
+    "Do criteria need special tools? No. [[gherkin|Gherkin]] and [[bdd|behavior-driven development]] tools can run them directly as tests, but plain sentences on an issue work too."
+   ]
+  },
+  "when": {
+   "answer": "They fit nearly every piece of work that changes what a user sees or what a number says.",
+   "fit": [
+    "New features with business rules, such as fees, deadlines or eligibility",
+    "Work handed to an AI agent",
+    "Reports where a number must match an official figure",
+    "Anything a business owner will sign off"
+   ],
+   "nofit": [
+    "Exploratory spikes where the goal is to learn what is possible",
+    "Routine dependency updates covered by existing tests",
+    "Pure visual polish judged by eye"
+   ],
+   "alternative": "For spikes, teams write a question to answer and a time limit instead of acceptance criteria."
+  },
+  "example": {
+   "answer": "At Larkway, written criteria for changing scheduled rides caught a fee rule mismatch before any code existed, and gave the agent a precise target.",
+   "story": [
+    "The head of Larkway for Business wants travel bookers to change the time of a scheduled ride online. The product lead drafts five criteria and shares them on the issue.",
+    "The business owner reads them and spots a problem. The draft says free changes up to one hour before pickup. The policy is two hours, because a driver may already be on the way; inside two hours a change counts as a cancellation with a fee on the monthly invoice. She corrects two lines. That correction takes five minutes.",
+    "A developer turns the five lines into tests and hands the issue to an AI agent. The agent's first attempt passes four. The fifth, a ride the account manager booked by phone, fails because it has no online booker. The developer and agent add a lookup by booking number.",
+    "At sign-off the quality owner tries each line in [[staging|staging]] and approves. Without the criteria, the agent would have built a one-hour rule, the tests would have agreed with it, and the error would have shown up as drivers turned around mid-trip and disputed invoices."
+   ],
+   "timeline": [
+    {
+     "when": "Monday",
+     "what": "Five criteria drafted on the issue"
+    },
+    {
+     "when": "Monday",
+     "what": "Owner corrects the change window"
+    },
+    {
+     "when": "Tuesday",
+     "what": "Five tests written, all failing"
+    },
+    {
+     "when": "Wednesday",
+     "what": "Agent passes four; phone bookings fail"
+    },
+    {
+     "when": "Friday",
+     "what": "All five pass, quality owner signs off"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "user-story",
+    "term": "User story",
+    "def": "A short description of a need from the user's point of view, often written 'As a ..., I want ..., so that ...'."
+   },
+   {
+    "slug": "given-when-then",
+    "term": "Given, When, Then",
+    "def": "A fixed way to write a criterion: Given sets the starting situation, When is the action, Then is the result you can observe."
+   },
+   {
+    "slug": "pull-request",
+    "term": "Pull request",
+    "def": "A request to merge a set of changes into the main version of the code. Teammates review it before it is merged."
+   },
+   {
+    "slug": "staging",
+    "term": "Staging",
+    "def": "A copy of the live service, set up the same way, where a release is tried before it reaches customers."
+   },
+   {
+    "slug": "gherkin",
+    "term": "Gherkin",
+    "def": "The plain-text format that uses Given, When, Then keywords in .feature files. Tools such as Cucumber run each group of lines, called a scenario, as one test, once a developer has written the code behind each line."
+   },
+   {
+    "slug": "bdd",
+    "term": "Behavior-driven development",
+    "def": "A way of working where teams agree examples of behavior in plain language first, then automate them as tests. Often shortened to BDD."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Gherkin reference (Cucumber)",
+    "url": "https://cucumber.io/docs/gherkin/reference/"
+   },
+   {
+    "title": "Best practices for Claude Code (Claude Code Docs)",
+    "url": "https://code.claude.com/docs/en/best-practices"
+   },
+   {
+    "title": "The 2020 Scrum Guide (scrumguides.org)",
+    "url": "https://scrumguides.org/scrum-guide.html"
+   }
+  ],
+  "source_note": "Drawn from the Cucumber Gherkin reference, Anthropic's Claude Code guidance and the Scrum Guide, rewritten as a neutral page on 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added non-functional requirements (from the Microsoft checklist)"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Product lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Any team",
+  "travels": "Practice travels"
+ },
+ "roles": {
+  "does": "pl",
+  "works_with": [
+   "dr",
+   "dev",
+   "dso"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Criteria written after the code",
+   "Vague criteria nobody can test",
+   "Ignoring speed, load or accessibility needs"
+  ],
+  "key_questions": [
+   "How will we know this story is finished?",
+   "Are non-functional needs written down?"
+  ],
+  "signs": [
+   "Every story has testable criteria",
+   "Criteria become automated tests where possible"
+  ],
+  "measure": "Stories without acceptance criteria",
+  "depends_on": []
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "Work that changes what a user sees or what a number says needs three to six plain, testable statements before building starts. Experiments get a question and a time limit instead."
+   },
+   {
+    "kind": "Tool",
+    "text": "A place for the criteria on every issue in the work tracker. An agent gets them with its task."
+   },
+   {
+    "kind": "Routine",
+    "text": "The product lead, the developer and the business owner agree on the criteria before work starts, and the agreement is written on the issue."
+   },
+   {
+    "kind": "Written rule",
+    "text": "At least one statement covers what happens when something goes wrong. Where it matters, one covers speed, heavy use or accessibility."
+   },
+   {
+    "kind": "Routine",
+    "text": "Criteria become automated tests where possible, and someone tries each one before release."
+   }
+  ],
+  "status": {
+   "have": "Work that needs criteria has testable ones, agreed before building starts. They cover what can go wrong, plus speed, heavy use or accessibility where those matter, and they are used to check the result.",
+   "partial": "Only some work has criteria, or they come after the code, are too vague to test, were never agreed, leave out what can go wrong, or are never checked.",
+   "missing": "Work starts from a title or a conversation, and nobody writes down how they will know it works."
+  },
+  "proof": [
+   {
+    "look_at": "Ten recent issues",
+    "how": "Count those with criteria. Compare the date they were agreed with the date of the first code. Agreement comes first.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "A fresh reader",
+    "how": "Give the criteria from three issues to someone who did not work on them. They can say how to test each line without asking questions.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Criteria and checks",
+    "how": "For two finished issues, match every line to a test or a note that someone tried it.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "Nine of ten issues had criteria, and in eight of them agreement came before the code. Our fresh reader could test all but one line, which said \"loads quickly\". It now gives a time."
+ },
+ "see_also": [
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "Functional Design",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "covered"
+  },
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "NFR Requirements",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "covered"
+  },
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "Requirements Analysis",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "covered"
+  },
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "Rule: traceability from requirement to test",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "covered"
+  },
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "User Stories",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "covered"
+  },
+  {
+   "framework": "Microsoft Engineering Fundamentals Checklist",
+   "item": "Design reviews",
+   "url": "https://microsoft.github.io/code-with-engineering-playbook/engineering-fundamentals-checklist/",
+   "match": "covered"
+  }
+ ]
+}

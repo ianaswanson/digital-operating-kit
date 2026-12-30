@@ -1,0 +1,469 @@
+{
+ "id": "C058",
+ "number": "4.5",
+ "previous_numbers": [],
+ "area": "Delivery pipeline",
+ "name": "Rollback and safe database changes",
+ "what": "A tested one-step way back; database changes are numbered scripts run by the pipeline, in small steps that old and new code can both work with",
+ "needed_by": "Before first launch",
+ "owner_role": "Developer",
+ "notes": "",
+ "risk": {
+  "level": "High",
+  "text": "A bad release or database change cannot be undone quickly, so users see errors for hours and data may be lost."
+ },
+ "card": {
+  "story": "As a developer, I want a tested one-step rollback and versioned database migrations so that a bad release can be undone in minutes without data loss.",
+  "description": "Every release can be reversed with one action. Database changes are numbered scripts the pipeline runs in small, backward-compatible steps, so old and new code can both work during a switch.",
+  "common": [
+   "Expand and contract migration pattern",
+   "Migration tools, for example Liquibase (source-available since v5) or Flyway"
+  ],
+  "open_source": [
+   "Prisma Migrate (Apache 2.0): TypeScript; undoing a finished change is a new forward migration",
+   "Entity Framework Core migrations (MIT): .NET",
+   "Alembic (MIT): Python, with optional downgrade scripts",
+   "Flyway open source edition (Apache 2.0): language-neutral numbered SQL scripts; Redgate's Flyway Community edition is free but not open source"
+  ],
+  "decision": "Choose how a bad release is undone: move traffic back to the old version, run undo scripts, or restore the database. The usual default is to move traffic back and correct data with a new forward migration, with each database change split into steps that old and new code can both use. Keep restores for lost or damaged data. The tradeoff: a rename takes two or three releases instead of one, but undo scripts are rarely trusted and a restore loses recent data."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "4.5",
+  "name": "Rollback and safe database changes",
+  "what": {
+   "answer": "This means every release can be undone with one tested action, and database changes are numbered [[migration|migration]] scripts that the [[pipeline|pipeline]] runs in small steps that old and new code can both live with.",
+   "category": "It is a pair of practices. Rollback is a feature of the hosting service, such as [[revision|revisions]] on Google Cloud Run or Azure Container Apps, or, on other platforms, a switch back to the old copy, which is kept running beside the new one. Safe database changes use a [[migration|migration]] tool, such as Flyway, Liquibase (source-available since version 5), Prisma Migrate, Alembic or Entity Framework Core [[migration|migrations]], and a pattern called [[expand-contract|expand and contract]]. Both sit inside the release [[pipeline|pipeline]].",
+   "analogy": "It is like widening a road while traffic keeps moving: open the new lanes first, move the cars over, and only then close the old lanes.",
+   "analogy_breaks": "Road crews can see every car, but a database change affects every running copy of the app at once, so each step must work for both old and new code."
+  },
+  "context": {
+   "center": "Rollback and migrations",
+   "boxes": [
+    {
+     "label": "Migration scripts",
+     "relation": "describe each change",
+     "side": "left"
+    },
+    {
+     "label": "Release pipeline",
+     "relation": "runs them in order",
+     "side": "left"
+    },
+    {
+     "label": "Database",
+     "relation": "records what ran",
+     "side": "right"
+    },
+    {
+     "label": "Previous version",
+     "relation": "stays ready",
+     "side": "right"
+    },
+    {
+     "label": "On-call responder",
+     "relation": "rolls back in one step",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without them, a bad release cannot be undone quickly, and a database change made by hand can break the running app or lose data with no clean way back.",
+   "paragraphs": [
+    "Code is easy to put back: deploy the old version. Data is not. If a release renames a column, the old code no longer finds it, so rolling back the code breaks the app again. If someone runs a change by hand in production, nobody knows exactly what ran, and test and production drift apart. Teams in this position stop rolling back and rush out more changes under pressure.",
+    "The fix has two parts. First, rollback is one tested action, such as moving traffic to the previous [[revision|revision]], and the team practices it. Second, every database change is a numbered script in the [[repository|repository]], reviewed like code and run only by the [[pipeline|pipeline]]. Breaking changes are split into steps: add the new thing, move to it, remove the old thing later. At every step, the previous code version still works, so rolling back is always safe."
+   ],
+   "gains": [
+    "A bad release is reversed in minutes, not hours",
+    "Test and production databases have the same changes in the same order",
+    "No one needs production database admin rights to release",
+    "Undoing a release does not mean restoring the database and losing recent data"
+   ],
+   "costs": [
+    "A rename or split takes two or three releases instead of one",
+    "Old columns linger for a while before they are removed",
+    "The rollback path must be tested, which takes time each quarter"
+   ],
+   "before": "A column rename goes out on Friday, the app breaks, and rolling back the code breaks it again.",
+   "after": "The new column is added first, both versions work, and the old one is dropped two weeks later with nothing broken."
+  },
+  "who": {
+   "answer": "Developers write the [[migration|migrations]], the platform lead builds the rollback path, the data team relies on stable tables, and riders never notice either.",
+   "personas": [
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "writes [[migration|migration]] scripts in small steps",
+     "cares": "That a [[migration|migration]] never blocks a rollback.",
+     "frequency": "Each data change"
+    },
+    {
+     "role": "Platform and operations lead",
+     "icon": "pipeline",
+     "interaction": "builds the one-step rollback and runs the drills",
+     "cares": "That rollback works the first time it is needed.",
+     "frequency": "Quarterly drill"
+    },
+    {
+     "role": "Data engineer",
+     "icon": "database",
+     "interaction": "reviews [[migration|migrations]] that touch reporting tables",
+     "cares": "That reports do not break when a column changes.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "On-call responder",
+     "icon": "alert",
+     "interaction": "triggers the rollback during an incident",
+     "cares": "One clear button, not a list of manual steps.",
+     "frequency": "Rarely"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "person",
+     "interaction": "never sees it but feels it when it fails",
+     "cares": "That a booking or a ride receipt is never lost.",
+     "frequency": "Only when something breaks"
+    }
+   ]
+  },
+  "how": {
+   "answer": "A [[migration|migration]] tool runs numbered scripts in order and records each one in the database, breaking changes are split into [[expand-contract|expand and contract]] steps, and rollback moves traffic back to the previous version.",
+   "zones": [
+    "Repository",
+    "Pipeline",
+    "Cloud platform"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "code",
+     "title": "Write migration",
+     "detail": "V12__add_airport_code.sql"
+    },
+    {
+     "zone": 0,
+     "icon": "eye",
+     "title": "Review the SQL",
+     "detail": "Adds column; drops nothing",
+     "arrow": "pull request",
+     "person": "Reviewer approves"
+    },
+    {
+     "zone": 1,
+     "icon": "database",
+     "title": "Run in staging",
+     "detail": "flyway migrate",
+     "arrow": "merge"
+    },
+    {
+     "zone": 1,
+     "icon": "check",
+     "title": "Old code still works",
+     "detail": "Previous version tested",
+     "arrow": "verify"
+    },
+    {
+     "zone": 2,
+     "icon": "database",
+     "title": "Run in production",
+     "detail": "History table: V12 applied",
+     "arrow": "promote"
+    },
+    {
+     "zone": 2,
+     "icon": "cloud",
+     "title": "Deploy new code",
+     "detail": "Writes both, then reads new column",
+     "arrow": "then"
+    },
+    {
+     "zone": 2,
+     "icon": "alert",
+     "title": "One-step rollback",
+     "detail": "Traffic to previous revision",
+     "arrow": "if needed"
+    },
+    {
+     "zone": 0,
+     "icon": "clock",
+     "title": "Contract later",
+     "detail": "V15__drop_airport.sql",
+     "arrow": "weeks later"
+    }
+   ],
+   "walk": [
+    "A developer writes the database change as a new numbered script, such as V12, in the [[repository|repository]]. Scripts are never edited after they run.",
+    "A reviewer reads the SQL in the [[pull-request|pull request]]. An expand step only adds; it never drops or renames. The reviewer also asks whether it will lock a large, busy table, because even adding an index can block bookings. Big fills of old rows run in small batches.",
+    "On merge, the [[pipeline|pipeline]] runs the [[migration|migration]] tool against staging. The tool checks which scripts have already run and applies only the new ones.",
+    "Tests confirm the previous version of the app still works against the changed database. This is what keeps rollback safe.",
+    "The same script runs in production. The tool records it in a [[history-table|history table]], so anyone can see exactly what ran and when.",
+    "The new code is deployed. It writes to both the old and new columns, a job fills in older rows, and only then does the code read from the new column. Writing both is what lets the old version pick up again after a rollback.",
+    "If the new code misbehaves, the on-call responder moves traffic back to the previous [[revision|revision]] in one step. The database needs no change, because the old code still works with it.",
+    "Weeks later, a release stops using the old column. Once no version the team might roll back to needs it, a contract script removes it. This step cannot be undone without a [[backup|backup]]."
+   ],
+   "edge_cases": [
+    "What about undo scripts? Some tools support them, such as Flyway's paid editions, but many teams prefer to never need one by keeping every step backward compatible.",
+    "What if a [[migration|migration]] fails halfway in production? The [[pipeline|pipeline]] stops, the app keeps running on the old version, and the [[history-table|history table]] shows where it stopped. Taking a [[backup|backup]] or restore point just before is standard.",
+    "What if the app could update its own database when it starts? Many tools allow it, but Entity Framework Core's documentation, for example, advises having the [[pipeline|pipeline]] run a script a person has reviewed."
+   ]
+  },
+  "when": {
+   "answer": "Every service with a database it owns needs both practices before its first release to customers.",
+   "fit": [
+    "Services with their own relational database, such as PostgreSQL, MySQL or SQL Server",
+    "Services that release often and must roll back quickly",
+    "Tables the data team reads for reporting",
+    "Any data that cannot be recreated if lost"
+   ],
+   "nofit": [
+    "Read-only data loaded fresh from another source each night",
+    "Vendor databases the vendor upgrades",
+    "Throwaway prototype databases"
+   ],
+   "alternative": "For data reloaded each night, teams rebuild the table from source instead of migrating it."
+  },
+  "example": {
+   "answer": "A three-step change to how Larkway's scheduled rides store airports went out with a rollback in the middle and no lost data.",
+   "story": [
+    "Larkway's scheduled rides for business store each booking's airport as free text in a column called airport, so the same airport appears as three different spellings. Leo, the data engineer, wants a column named airport_code holding standard three-letter codes, so the AI price model and the monthly invoices group trips correctly.",
+    "Jess, a developer, splits the change into steps. V12 adds an empty airport_code column. A release then writes both columns for every new booking. Only then does a job fill in older bookings from the text. A later release reads from the new column but keeps writing both. Once nothing needs the old column, V15 will drop it.",
+    "The release that reads the new column goes out and the [[smoke-test|smoke test]] passes, but an hour later an alert shows some bookings missing from the travel manager's list. The on-call responder moves traffic back to the previous [[revision|revision]]. Because the old column still exists and is still being written, the old version works at once.",
+    "The cause is a few airports the fill step had matched wrongly. A small V13 fixes them, the release goes out again, and two weeks later V15 removes the old column. Leo's reports, warned in advance, switch on the same day.",
+    "Done as one rename, the rollback would have pointed old code at a column that no longer existed, and bookings would have stayed hidden while the team rebuilt the data by hand."
+   ],
+   "timeline": [
+    {
+     "when": "16 March",
+     "what": "V12 adds airport_code; app writes both"
+    },
+    {
+     "when": "23 March",
+     "what": "New code reads airport_code"
+    },
+    {
+     "when": "23 March +1h",
+     "what": "Bookings missing; rollback in one step"
+    },
+    {
+     "when": "24 March",
+     "what": "V13 fixes mismatched airports"
+    },
+    {
+     "when": "7 April",
+     "what": "V15 drops the old airport column"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "migration",
+    "term": "Migration",
+    "def": "A script that changes a database's structure or data, numbered so that tools run each one once, in order, everywhere."
+   },
+   {
+    "slug": "pipeline",
+    "term": "Pipeline",
+    "def": "An automated sequence of steps that takes a code change from commit to production."
+   },
+   {
+    "slug": "revision",
+    "term": "Revision",
+    "def": "A fixed version of an app on a hosting platform. Traffic can be moved back to an earlier revision in seconds. Google Cloud Run and Azure Container Apps both use this name."
+   },
+   {
+    "slug": "expand-contract",
+    "term": "Expand and contract",
+    "def": "A way to make breaking changes safely: first add the new form alongside the old, then move everything to it, then remove the old. Martin Fowler calls it parallel change."
+   },
+   {
+    "slug": "repository",
+    "term": "Repository",
+    "def": "A folder of files tracked by Git, kept on a source host such as GitHub, GitLab or Bitbucket, that keeps every past version and who changed it."
+   },
+   {
+    "slug": "pull-request",
+    "term": "Pull request",
+    "def": "A request to merge a set of changes into the main code. Teammates read it, comment and approve before it is merged. GitLab calls it a merge request."
+   },
+   {
+    "slug": "history-table",
+    "term": "History table",
+    "def": "A table the migration tool keeps in the database, listing every script it has run and when."
+   },
+   {
+    "slug": "backup",
+    "term": "Backup",
+    "def": "A saved copy of data that can be restored if the original is damaged. Most managed cloud databases offer automatic backups and restore to a point in time."
+   },
+   {
+    "slug": "smoke-test",
+    "term": "Smoke test",
+    "def": "A short automated check, run right after a deploy, that the most important pages and functions respond correctly."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Parallel Change (Martin Fowler)",
+    "url": "https://martinfowler.com/bliki/ParallelChange.html"
+   },
+   {
+    "title": "Applying migrations (Entity Framework Core documentation)",
+    "url": "https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations/applying"
+   },
+   {
+    "title": "Migrations (Redgate Flyway documentation)",
+    "url": "https://documentation.red-gate.com/fd/migrations-271585107.html"
+   },
+   {
+    "title": "Liquibase Community for the future: FSL",
+    "url": "https://www.liquibase.com/blog/liquibase-community-for-the-future-fsl"
+   }
+  ],
+  "source_note": "Drawn from Martin Fowler's parallel change article, the Entity Framework Core docs, Redgate's Flyway docs and Liquibase's license notice (Liquibase 5 and later use the source-available FSL license), read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Platform and operations lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Software only",
+  "travels": "Stays in software"
+ },
+ "roles": {
+  "does": "dev",
+  "works_with": [
+   "plat",
+   "de",
+   "oc"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Rollback never tested until it is needed",
+   "A database change that breaks the version already running",
+   "Schema and code changed in one step, so code cannot go back",
+   "Changes typed by hand into the production database",
+   "Large changes that lock a busy table"
+  ],
+  "key_questions": [
+   "How fast can we undo a bad release, and when did we last try?",
+   "Does the previous version still work after each database change?",
+   "Could this change lock a busy table?"
+  ],
+  "signs": [
+   "Rollback is tested regularly",
+   "Database changes are backward-compatible"
+  ],
+  "measure": "Minutes to roll back a release",
+  "depends_on": [
+   "C057"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Setting",
+    "text": "One action moves customers back to the previous version. That version stays ready after each release, and whoever is on call can use it."
+   },
+   {
+    "kind": "Tool",
+    "text": "A migration tool. The pipeline runs each database change as a numbered script and records it. Nobody types changes into the production database."
+   },
+   {
+    "kind": "Written rule",
+    "text": "Each database change leaves the previous version working: add the new part, move over to it, and remove the old part only when no version needs it."
+   },
+   {
+    "kind": "Routine",
+    "text": "A reviewer reads every script and asks what it removes and whether it could lock a busy table."
+   },
+   {
+    "kind": "Setting",
+    "text": "A backup or restore point is taken just before each production database change. Restores are kept for lost or damaged data."
+   }
+  ],
+  "status": {
+   "have": "One step returns customers to the previous version. The pipeline runs every database change as a numbered, reviewed script, split so that the previous version still works.",
+   "partial": "Only part is in place: going back takes several steps, or just one half exists, the way back or the scripts. Or both exist, but some database changes are typed by hand, go unreviewed or break the previous version.",
+   "missing": "There is no agreed way to undo a release, and database changes are typed straight into production."
+  },
+  "proof": [
+   {
+    "look_at": "A rollback drill",
+    "how": "In staging, release a new version, then go back in one step. Time it, and check that the main pages work.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "Old version, new database",
+    "how": "In staging, run the previous version's tests after the latest database change. They pass.",
+    "when": "After each database change, and at least every 3 months"
+   },
+   {
+    "look_at": "Hand-made changes",
+    "how": "Compare the table layout in production with one built fresh from the scripts. Look at the layout only, never the records. Any difference was made by hand.",
+    "when": "Every 3 months"
+   }
+  ],
+  "proof_example": "The staging rollback took three minutes and every main page worked. The previous version passed its tests on the new database. One index had been added by hand, and it now has a script."
+ },
+ "see_also": [
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "Deployment Pipeline",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "covered"
+  },
+  {
+   "framework": "DORA capability catalog",
+   "item": "Database change management",
+   "url": "https://dora.dev/capabilities",
+   "match": "covered"
+  }
+ ]
+}

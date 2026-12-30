@@ -1,0 +1,452 @@
+{
+ "id": "C143",
+ "number": "8.13",
+ "previous_numbers": [
+  "10.7"
+ ],
+ "area": "Data",
+ "name": "Privacy notice and terms of use",
+ "what": "Two public pages: one says what data you collect, why and who sees it, and the other sets the rules for using the service",
+ "needed_by": "Before first launch",
+ "owner_role": "Product lead",
+ "notes": "When you must ask first, and how people change their mind, is in 8.14. Which analytics tool to use is in 8.7",
+ "risk": {
+  "level": "High",
+  "text": "A service collects data, including analytics, without telling its users, inviting complaints, regulator action and loss of trust."
+ },
+ "card": {
+  "story": "As a customer, I want the service to say plainly what data it collects, why and who sees it so that I can decide what to share.",
+  "description": "A privacy notice explains what personal data a site collects, why, and who sees it. Terms of use set the rules for using the service. Both are written with legal counsel.",
+  "common": [
+   "Plain-language privacy notice",
+   "A short note beside each form, linked to the full notice",
+   "A list of the cookies and analytics tools in use",
+   "Terms of use, written or approved by legal counsel"
+  ],
+  "open_source": [],
+  "decision": "Choose one notice for the whole organization or one for each service, and how it stays true as the service changes. The usual default is one plain-language notice with a short note beside each form, separate terms of use, both approved by legal counsel, and an update in the same change as any new data or tool. The tradeoff: one notice is easier to keep current, but it can become too general to tell people what this service does."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "8.13",
+  "name": "Privacy notice and terms of use",
+  "what": {
+   "answer": "A privacy notice tells customers in plain words what a service collects about them, why, who sees it and how long it is kept; terms of use set the rules for using the service.",
+   "category": "They are two public documents, written with legal review. They sit at the edge of every public service, linked from the footer and from any form, and they must match what the code and [[analytics|analytics]] actually do.",
+   "analogy": "It is like the label on a food package: it must list what is really inside, and a label that leaves something out is worse than no label.",
+   "analogy_breaks": "A food label is printed once, but a site's data collection changes whenever someone adds a form field or a tracking script, so the notice needs updating alongside the code."
+  },
+  "context": {
+   "center": "Privacy notice",
+   "boxes": [
+    {
+     "label": "Product lead",
+     "relation": "drafts it",
+     "side": "left"
+    },
+    {
+     "label": "Legal counsel",
+     "relation": "approves the wording",
+     "side": "left"
+    },
+    {
+     "label": "Developers",
+     "relation": "keep code matching",
+     "side": "left"
+    },
+    {
+     "label": "Analytics tool",
+     "relation": "collects usage data",
+     "side": "right"
+    },
+    {
+     "label": "Users and customers",
+     "relation": "read and decide",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, customers cannot tell what they are sharing, the organization may break privacy law, and a service that quietly tracks people loses trust quickly.",
+   "paragraphs": [
+    "For most businesses, [[privacy-law|privacy law]] such as the EU's GDPR or a US state privacy law requires a notice. UK guidance on GDPR, for example, says people must be told the purposes for using their data, how long it is kept and who it is shared with, in concise, clear and plain language. Rules for public bodies differ. In the EU and UK, GDPR applies to them in full. US federal agencies must post privacy policies on their websites and give a Privacy Act statement on forms that collect personal data for their records. Most US state consumer privacy laws exempt governments, though some states have separate rules for agency websites. Even where no law requires one, public bodies publish a notice for trust and because what people type may become a public record.",
+    "The most common gap is [[analytics|analytics]]. A team adds a tracking script to see which pages are used, and the script sets [[cookie|cookies]] and sends visitor data to an advertising company. The notice says nothing about it. A complete notice names the tool and says what it collects, which pushes the team toward tools it is willing to describe."
+   ],
+   "gains": [
+    "Customers can decide what to share before they share it",
+    "The team must list what it collects, which often shows data it does not need",
+    "Clear terms make it easier to remove abusive posts or block misuse (6.17)",
+    "Questions from reporters or regulators have a written answer"
+   ],
+   "costs": [
+    "Legal review adds time before launch",
+    "The notice must be updated whenever data collection changes"
+   ],
+   "before": "A rider asks why the app shares her visit with an ad network, and nobody can answer.",
+   "after": "The notice names a cookie-free analytics tool, and the team can show it stores no IP addresses."
+  },
+  "who": {
+   "answer": "The product lead drafts it, legal counsel approves it, developers keep the service matching it, and customers rely on it.",
+   "personas": [
+    {
+     "role": "Product lead",
+     "icon": "list",
+     "interaction": "drafts the notice and keeps it current",
+     "cares": "That the words match what the site actually does.",
+     "frequency": "Every new form or tool"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "lists every field and script the site uses",
+     "cares": "Knowing when a code change means a notice change.",
+     "frequency": "Every release"
+    },
+    {
+     "role": "Legal counsel",
+     "icon": "building",
+     "interaction": "reviews the wording",
+     "cares": "That the notice meets the privacy laws that apply and promises nothing the service does not do.",
+     "frequency": "Each new service"
+    },
+    {
+     "role": "Records and privacy",
+     "icon": "doc",
+     "interaction": "advises on retention and disclosure",
+     "cares": "That retention periods match the retention schedule.",
+     "frequency": "A few times a year"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "person",
+     "interaction": "reads it before signing up",
+     "cares": "Knowing who can see their trips, pickup addresses and payment details.",
+     "frequency": "When they choose to"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The team lists every piece of data the service collects, writes it up in plain language, gets legal approval, and adds a check so code changes that add data also update the notice.",
+   "zones": [
+    "Team",
+    "Legal",
+    "Live site"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "Data inventory",
+     "detail": "Fields, cookies, scripts, logs"
+    },
+    {
+     "zone": 0,
+     "icon": "search",
+     "title": "Drop unneeded data",
+     "detail": "Unused trip reason field dropped",
+     "arrow": "review"
+    },
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Draft it plainly",
+     "detail": "What, why, who sees, how long",
+     "arrow": "write"
+    },
+    {
+     "zone": 1,
+     "icon": "check",
+     "title": "Legal review",
+     "detail": "Privacy law wording checked",
+     "arrow": "submit",
+     "person": "Legal approves"
+    },
+    {
+     "zone": 2,
+     "icon": "globe",
+     "title": "Publish and link",
+     "detail": "Footer plus a link on every form",
+     "arrow": "launch"
+    },
+    {
+     "zone": 2,
+     "icon": "eye",
+     "title": "Change check",
+     "detail": "Pull request asks: new data?",
+     "arrow": "every change"
+    }
+   ],
+   "walk": [
+    "The team lists every form field, [[cookie|cookie]], third-party script and server log the service creates. This list is called a [[data-inventory|data inventory]].",
+    "They remove anything they do not need. Data never collected cannot leak or be requested.",
+    "The product lead writes the notice in plain language: what is collected, why, who sees it, how long it is kept, and how people can use their rights under [[privacy-law|privacy law]].",
+    "Legal counsel reviews the wording, especially any promise about who can see the data. Alongside it, legal counsel drafts or approves the terms of use: what users may and may not do, what the service promises, and how an account is closed. In the US, a government's rules for public posts must not depend on the poster's views, which legal counsel checks.",
+    "The notice goes live in the site footer, and every form links to it near the submit button.",
+    "The [[pull-request|pull request]] template asks whether a change collects new data, so the notice and [[data-inventory|data inventory]] are updated together with the code."
+   ],
+   "edge_cases": [
+    "What if a customer asks what data is held about them? The notice says how to ask. Many privacy laws give people a right to see, correct or delete their data within a set time.",
+    "What if a vendor tool sets its own cookies? Those go in the notice too, or the tool is replaced.",
+    "Does the notice count as permission? No. It tells people what you do. Some uses, such as tracking and marketing, may also need a clear yes or a way to say no (8.14)."
+   ]
+  },
+  "when": {
+   "answer": "It is needed before any public launch, and updated whenever a service starts collecting something new.",
+   "fit": [
+    "Any public site with a form, account or upload",
+    "Sites using analytics, maps, chat or embedded video from other companies",
+    "Services where customers share contact details or addresses",
+    "Apps that use location"
+   ],
+   "nofit": [
+    "Internal staff tools, which follow the organization's staff privacy notice instead",
+    "A static page with no forms, scripts or analytics, which needs only a short notice"
+   ],
+   "alternative": "Static pages and staff tools usually link to the organization's general privacy notice instead of a service-specific one."
+  },
+  "example": {
+   "answer": "Writing the notice for Larkway's business booking pages showed the team it was sending visitor data to an advertising company, and it switched tools.",
+   "story": [
+    "Larkway's team built web pages where business customers book scheduled airport rides for their staff. Jess, a developer, had added a popular free [[analytics|analytics]] script early on, out of habit.",
+    "When Priya, the product lead, drafted the notice, the [[data-inventory|data inventory]] showed the script set [[cookie|cookies]] and shared visitor data with an advertising company. The notice would have had to say so plainly, and in some markets Larkway would have had to ask first (8.14).",
+    "The team replaced it with a cookie-free tool that does not store IP addresses and counts visitors with a daily identifier that cannot follow them across days. They also dropped an optional trip reason field for passengers that nobody used.",
+    "Legal counsel approved a notice that explained how pickup addresses and flight times are used to price rides and plan drivers, who in the customer's company can see each trip, and how long trip records are kept. It also approved terms of use setting how business accounts may book, change and cancel rides.",
+    "Without the notice step, nobody would have looked closely at the script, and the first person to notice might have been a business customer's own privacy team."
+   ],
+   "timeline": [
+    {
+     "when": "Week 1",
+     "what": "Data inventory lists the ad-linked script"
+    },
+    {
+     "when": "Week 1",
+     "what": "Script replaced with cookie-free analytics"
+    },
+    {
+     "when": "Week 2",
+     "what": "Unused trip reason field removed"
+    },
+    {
+     "when": "Week 3",
+     "what": "Legal counsel approves the notice"
+    },
+    {
+     "when": "Launch",
+     "what": "Notice linked from every form"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "analytics",
+    "term": "Analytics",
+    "def": "Software that counts how people use a website, such as which pages they visit and where they leave.",
+    "example": "for example, Plausible or Matomo, which can run without cookies"
+   },
+   {
+    "slug": "cookie",
+    "term": "Cookie",
+    "def": "A small file a website stores in the visitor's browser so it can recognize them again, on the same site or across sites."
+   },
+   {
+    "slug": "privacy-law",
+    "term": "Privacy law",
+    "def": "A law that sets rules for how organizations collect and use personal data and what they must tell people, such as the EU's General Data Protection Regulation (GDPR) or a US state privacy law."
+   },
+   {
+    "slug": "data-inventory",
+    "term": "Data inventory",
+    "def": "A list of every piece of data a service collects or creates, where it is stored, who can see it and how long it is kept."
+   },
+   {
+    "slug": "pull-request",
+    "term": "Pull request",
+    "def": "A request on a code host such as GitHub, GitLab or Bitbucket to merge a set of changes. Teammates and automated checks review it before it is merged."
+   }
+  ],
+  "sources": [
+   {
+    "title": "The right to be informed (UK Information Commissioner's Office)",
+    "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/the-right-to-be-informed/"
+   },
+   {
+    "title": "Data policy (Plausible Analytics)",
+    "url": "https://plausible.io/data-policy"
+   },
+   {
+    "title": "Required web content and links, including privacy policies (Digital.gov)",
+    "url": "https://digital.gov/resources/required-web-content-and-links/"
+   }
+  ],
+  "source_note": "Drawn from UK ICO guidance on the right to be informed and Plausible's data policy, read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Core text made neutral"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Renumbered 10.7 to 8.13"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Moved from 10.7 to Data"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Origin tag changed from Government to General practice, since companies need it too"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Consent and the choice of analytics moved to 8.14 and 8.7; the key decision is now about the notice and terms"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Reviewed: independent review applied"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Product lead",
+  "last_reviewed": "2026-12-25",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "General practice",
+  "reach": "Any team",
+  "travels": "As code: reviewed text"
+ },
+ "roles": {
+  "does": "pl",
+  "works_with": [
+   "legal",
+   "rec",
+   "dev"
+  ]
+ },
+ "fit": {
+  "applies_if": {
+   "any": [
+    "outside_users"
+   ]
+  },
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Terms copied from another service",
+   "Privacy notice that does not match what the service collects",
+   "Notices written in legal language only"
+  ],
+  "key_questions": [
+   "Does the notice describe what we actually collect and why?",
+   "Could a user understand it?"
+  ],
+  "signs": [
+   "The notice matches the data actually collected",
+   "It is updated when the service changes"
+  ],
+  "measure": "Months since the notice was checked against the service",
+  "depends_on": [
+   "C110"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Tool",
+    "text": "A public privacy notice in plain language: what is collected, why, who sees it, how long it is kept and how people use their rights. Each form has a short note and a link to it."
+   },
+   {
+    "kind": "Tool",
+    "text": "Separate terms of use: what users may and may not do, what the service promises, and how an account is closed."
+   },
+   {
+    "kind": "People",
+    "text": "Legal counsel approves both, and confirms what the laws in each place served require."
+   },
+   {
+    "kind": "Record",
+    "text": "A list of every form field, cookie, outside script and log that collects data."
+   },
+   {
+    "kind": "Routine",
+    "text": "Every change is checked for new data or tools. If there are any, the list and the notice are updated in the same change."
+   }
+  ],
+  "status": {
+   "have": "Both pages are public, in plain language and approved by legal counsel, every form links to the notice, and the notice matches what the service collects today.",
+   "partial": "Only one of the pages exists, or they are copied from elsewhere, hard to understand, not approved, not linked from the forms, or behind what the service now collects.",
+   "missing": "Neither page exists, and people are not told what is collected or what the rules are."
+  },
+  "proof": [
+   {
+    "look_at": "Notice against service",
+    "how": "Go through the service with a test account. List the form fields, cookies and outside scripts you meet, and find each in the notice.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "A reader's answers",
+    "how": "Give the notice to two people outside the team. Ask what is collected, who sees it and how to ask for a copy.",
+    "when": "Every 12 months"
+   },
+   {
+    "look_at": "Recent changes",
+    "how": "Find the changes in the past three months that added data or a tool. Each one updated the notice at the same time.",
+    "when": "Every 3 months"
+   }
+  ],
+  "proof_example": "The test visit found one map script the notice left out, and it was added that week. Both readers answered all three questions, and two changes that added data had updated the notice."
+ },
+ "see_also": [
+  {
+   "framework": "EnterpriseReady",
+   "item": "GDPR",
+   "url": "https://www.enterpriseready.io/",
+   "match": "covered"
+  },
+  {
+   "framework": "US Digital Services Playbook",
+   "item": "Manage security and privacy through reusable processes",
+   "url": "https://playbook.usds.gov/",
+   "match": "covered"
+  }
+ ]
+}

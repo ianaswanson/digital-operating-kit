@@ -1,0 +1,399 @@
+{
+ "id": "C200",
+ "number": "14.11",
+ "previous_numbers": [],
+ "area": "Data engineering and platform",
+ "name": "Data platform cost control",
+ "what": "Budgets, capacity sizing and alerts for storage and compute, reviewed monthly",
+ "needed_by": "Before first launch",
+ "owner_role": "Platform and operations lead",
+ "notes": "Added 22 Dec 2026. Applies when the team runs its own data platform or lake.",
+ "risk": {
+  "level": "Medium",
+  "text": "A query that scans a whole table every few minutes, or a forgotten job, runs all month and uses up the platform budget."
+ },
+ "card": {
+  "story": "As a platform and operations lead, I want budgets, limits and alerts on data platform spend so that a forgotten job can't use up the year's budget.",
+  "description": "Sizing the platform's compute capacity, setting budgets and alerts, pausing what isn't used, and reviewing the biggest jobs and queries monthly.",
+  "common": [
+   "Auto-suspend for idle compute",
+   "Spend limits and alerts, such as Snowflake resource monitors (warehouses only) and budgets, or BigQuery custom quotas",
+   "Tagging compute and workspaces by team"
+  ],
+  "open_source": [],
+  "decision": "Choose between paying for each use and reserving capacity, and what happens when spending nears the limit. The usual default is to measure a month of real use, size for the peak plus some headroom, alert at 80 percent, set hard limits on idle compute and development work, and review the ten biggest consumers monthly. Tag spend by team if costs will be shared. The tradeoff: reserved capacity is cheaper per unit but wasted if use is spiky."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "14.11",
+  "name": "Data platform cost control",
+  "what": {
+   "answer": "Data platform cost control is sizing the platform's compute, setting budgets and alerts, pausing what isn't used and reviewing the biggest jobs each month.",
+   "category": "It is a finance and operations practice for the data platform, part of the wider practice called [[finops|FinOps]]. Platforms bill in different ways: a fixed [[capacity|capacity]] size in Microsoft Fabric, credits used by warehouses in Snowflake, data scanned per query in Google BigQuery.",
+   "analogy": "It is like a building's electricity plan: you choose a service size, watch the meter, and turn off lights in empty rooms.",
+   "analogy_breaks": "Electricity costs rise smoothly with use, but platform capacity is often bought in steps, so running out can slow everyone down rather than just costing more."
+  },
+  "context": {
+   "center": "Platform cost",
+   "boxes": [
+    {
+     "label": "Capacity or credits",
+     "relation": "sets the budget",
+     "side": "left"
+    },
+    {
+     "label": "Pipelines and queries",
+     "relation": "consume it",
+     "side": "left"
+    },
+    {
+     "label": "Usage reports",
+     "relation": "show who used what",
+     "side": "right"
+    },
+    {
+     "label": "Budget alerts",
+     "relation": "warn early",
+     "side": "right"
+    },
+    {
+     "label": "Finance",
+     "relation": "reviews monthly",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without cost control, an unoptimized query or forgotten job runs all month and either exhausts the budget or slows the platform for everyone.",
+   "paragraphs": [
+    "Data platforms charge for compute. A badly written report that scans a large table every few minutes, or a test pipeline left on a schedule, can quietly use a large share of the budget. On capacity-based platforms, using more than the capacity allows leads to [[throttling|throttling]], which delays or rejects other people's work. On pay-per-use platforms, it simply shows up on the bill.",
+    "Cost control keeps this visible. The team sizes compute from measured use, watches the usage reports, schedules heavy jobs at quiet times and pauses what isn't needed. Snowflake's resource monitors, for example, can notify at a share of a credit quota and suspend warehouses at a limit. They cover warehouses only, so serverless and AI features need a separate Snowflake budget. A monthly review of the top consumers usually finds one or two jobs that can be fixed cheaply."
+   ],
+   "gains": [
+    "No surprise bills or slowdowns",
+    "Compute sized to real use",
+    "Heavy jobs scheduled at quiet times",
+    "Costs can be shared by team if needed"
+   ],
+   "costs": [
+    "Monthly review time",
+    "Pausing compute makes its content unavailable",
+    "Tagging spend by team takes setup"
+   ],
+   "before": "A test pipeline left running uses 30 percent of capacity and dashboards slow down every afternoon.",
+   "after": "The monthly review spots it in the top consumers list and it is switched off."
+  },
+  "who": {
+   "answer": "The platform lead watches usage, engineers fix expensive jobs, and finance and the CTO review spend.",
+   "personas": [
+    {
+     "role": "Platform and operations lead",
+     "icon": "cloud",
+     "interaction": "sizes compute and watches usage",
+     "cares": "No throttling during working hours.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Data engineer",
+     "icon": "gear",
+     "interaction": "tunes the jobs that cost most",
+     "cares": "Knowing which jobs are expensive.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "Finance and budget",
+     "icon": "money",
+     "interaction": "reviews monthly spend",
+     "cares": "Predictable costs and clear value.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "Service owner",
+     "icon": "people",
+     "interaction": "feels it when the platform is slow",
+     "cares": "Dashboards that open quickly.",
+     "frequency": "Daily"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Compute is sized from measured use, alerts warn near limits, heavy jobs run off-peak, idle compute is paused, and the biggest consumers are reviewed monthly.",
+   "zones": [
+    "Plan",
+    "Watch",
+    "Act"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "chart",
+     "title": "Measure a month",
+     "detail": "Platform usage report"
+    },
+    {
+     "zone": 0,
+     "icon": "money",
+     "title": "Size compute",
+     "detail": "Peak plus headroom",
+     "arrow": "decide"
+    },
+    {
+     "zone": 1,
+     "icon": "alert",
+     "title": "Set alerts",
+     "detail": "Warn at 80% use",
+     "arrow": "configure"
+    },
+    {
+     "zone": 1,
+     "icon": "clock",
+     "title": "Schedule heavy jobs",
+     "detail": "Overnight, off-peak",
+     "arrow": "shift"
+    },
+    {
+     "zone": 2,
+     "icon": "search",
+     "title": "Monthly top ten",
+     "detail": "Biggest jobs and queries",
+     "arrow": "review"
+    },
+    {
+     "zone": 2,
+     "icon": "gear",
+     "title": "Fix or pause",
+     "detail": "Tune, reschedule, switch off",
+     "arrow": "act",
+     "person": "Platform lead"
+    }
+   ],
+   "walk": [
+    "The platform lead measures a month of real use in the platform's own usage reports.",
+    "Compute is sized for peak use plus some headroom, not the theoretical maximum.",
+    "Alerts warn the team when use reaches 80 percent of the budget or [[capacity|capacity]], before [[throttling|throttling]] or overspend starts. Alerts do not stop spending, so the team also sets limits that do: compute that switches off when idle, a maximum time or data size per query, and a hard cap on development work.",
+    "Heavy jobs such as full rebuilds and backfills are scheduled overnight.",
+    "Each month the team reviews the ten biggest consumers.",
+    "They tune expensive jobs, reschedule them, or switch off what nobody uses; development compute can be paused outside working hours."
+   ],
+   "edge_cases": [
+    "What if [[throttling|throttling]] hits during the day? Pausing or resizing can end it, but may make content unavailable briefly, so warn users first. In Microsoft Fabric, pausing also bills the overuse still owed.",
+    "What if one team uses most of the [[capacity|capacity]]? Consider separate compute for that team, or a [[chargeback|chargeback]].",
+    "What if use grows steadily? Plan the next size up before [[throttling|throttling]] becomes routine."
+   ]
+  },
+  "when": {
+   "answer": "Start on day one of any paid data platform, with a light monthly review.",
+   "fit": [
+    "Any capacity-, credit- or usage-based platform",
+    "Shared platforms used by several teams",
+    "Teams running large backfills or AI model training",
+    "Tight fixed budgets"
+   ],
+   "nofit": [
+    "Free tiers with hard limits and no overage",
+    "A small fixed-price plan with only light use"
+   ],
+   "alternative": "On a small fixed plan, a quarterly check of usage is enough."
+  },
+  "example": {
+   "answer": "A look at the usage report found one dashboard using a fifth of the platform's [[capacity|capacity]].",
+   "story": [
+    "Larkway staff complained that dashboards were slow every weekday after 2pm. The platform lead opened the platform's usage report.",
+    "The top consumer, at a fifth of all [[capacity|capacity]], was a single dashboard of business bookings. It refreshed every 15 minutes from the full trips table, even though the business team only looked at it each morning. In the afternoon, when most staff ran their own reports, the extra load pushed the platform past its limit.",
+    "The data engineer changed it to refresh once after the nightly load and pointed it at a smaller curated table. Its use dropped by over 90 percent.",
+    "The afternoon slowdowns stopped, and the CTO postponed a planned move to a larger capacity size.",
+    "Without the usage report, Larkway would have paid for bigger compute to run a dashboard that didn't need it."
+   ],
+   "timeline": [
+    {
+     "when": "Weekdays",
+     "what": "Dashboards slow after 2pm"
+    },
+    {
+     "when": "Day 1",
+     "what": "Usage report shows top consumer"
+    },
+    {
+     "when": "Day 2",
+     "what": "Refresh changed to nightly"
+    },
+    {
+     "when": "Week 2",
+     "what": "Afternoon slowdowns stop"
+    },
+    {
+     "when": "Quarter",
+     "what": "Capacity upgrade postponed"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "finops",
+    "term": "FinOps",
+    "def": "A practice in which engineering, finance and business teams share responsibility for cloud spending, so it is visible and tied to value."
+   },
+   {
+    "slug": "capacity",
+    "term": "Capacity",
+    "def": "The amount of compute an organization buys for its data platform, shared by all the work that runs on it."
+   },
+   {
+    "slug": "throttling",
+    "term": "Throttling",
+    "def": "When a platform delays or rejects new work because use has gone over the capacity allowed."
+   },
+   {
+    "slug": "chargeback",
+    "term": "Chargeback",
+    "def": "Billing each team for its share of a shared platform's cost, based on measured use."
+   }
+  ],
+  "sources": [
+   {
+    "title": "What is FinOps? (FinOps Foundation)",
+    "url": "https://www.finops.org/introduction/what-is-finops/"
+   },
+   {
+    "title": "Working with resource monitors (Snowflake Documentation)",
+    "url": "https://docs.snowflake.com/en/user-guide/resource-monitors"
+   },
+   {
+    "title": "Understand the Fabric capacity throttling policy (Microsoft Learn)",
+    "url": "https://learn.microsoft.com/fabric/enterprise/throttling"
+   }
+  ],
+  "source_note": "Drawn from the FinOps Foundation, Snowflake's resource monitor docs and one vendor's capacity throttling docs, read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-22",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Platform and operations lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "plat",
+  "works_with": [
+   "fin",
+   "de"
+  ]
+ },
+ "fit": {
+  "applies_if": {
+   "any": [
+    "own_data_platform"
+   ]
+  },
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Data platform bills nobody watches",
+   "Queries that scan everything every time",
+   "Old data kept in expensive storage"
+  ],
+  "key_questions": [
+   "What does the data platform cost each month, and what drives it?",
+   "Which queries cost most?"
+  ],
+  "signs": [
+   "Costs are tracked with budgets and alerts",
+   "Expensive queries are tuned"
+  ],
+  "measure": "Data platform cost per month",
+  "depends_on": [
+   "C074"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "A budget sized from a month of real use plus headroom, whether the team pays for each use or reserves capacity, and what happens when spending nears the limit."
+   },
+   {
+    "kind": "Setting",
+    "text": "An alert when use reaches 80 percent of the budget or capacity."
+   },
+   {
+    "kind": "Setting",
+    "text": "Limits that stop spending: compute that switches off when idle, a maximum time or size for each query, and a hard cap on development work."
+   },
+   {
+    "kind": "Routine",
+    "text": "A monthly review of the ten biggest jobs and queries. Each is tuned, moved to a quiet hour, switched off or accepted."
+   },
+   {
+    "kind": "People",
+    "text": "A platform lead who watches use, and someone from finance who sees the spend each month."
+   }
+  ],
+  "status": {
+   "have": "The budget, the alert at 80 percent, the hard limits and the monthly review of the biggest jobs are all in place. On a small fixed-price plan, a quarterly check of usage is enough.",
+   "partial": "At least one of the budget, the alert, the hard limits or the monthly review is in place, but not all of them.",
+   "missing": "None of these is in place, so the first warning is the bill or a slow platform."
+  },
+  "proof": [
+   {
+    "look_at": "A stopped query",
+    "how": "In development, run a query on made-up data that is bigger than the limit allows. The platform stops it.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "A test alert",
+    "how": "Set a trial alert just below today's use. It reaches the platform lead, and then the trial alert is removed.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Two top-ten lists",
+    "how": "Compare this month's ten biggest jobs with last month's. The ones the team chose to fix use less or are gone.",
+    "when": "Monthly"
+   }
+  ],
+  "proof_example": "The oversized query was stopped after two minutes, and the trial alert arrived. Three of last month's ten biggest jobs were tuned, and the bill fell by an eighth."
+ },
+ "see_also": []
+}

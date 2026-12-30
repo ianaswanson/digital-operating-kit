@@ -1,0 +1,491 @@
+{
+ "id": "C016",
+ "number": "2.2",
+ "previous_numbers": [],
+ "area": "Design and research",
+ "name": "Accessibility standard (WCAG)",
+ "what": "Everything we ship, including pages, apps, documents, videos and emails, meets the agreed level of WCAG, usually 2.1 AA or 2.2 AA, checked before launch",
+ "needed_by": "Before first launch",
+ "owner_role": "Designer and researcher",
+ "notes": "",
+ "risk": {
+  "level": "High",
+  "text": "Services launch that disabled people cannot use, excluding them and exposing the organization to complaints under accessibility law."
+ },
+ "card": {
+  "story": "As a customer who uses a screen reader, I want every page, document and email to meet WCAG AA, and every video to have captions and a transcript, so that I can use services without help.",
+  "description": "WCAG level AA is the technical standard most accessibility laws point to. Many laws name version 2.1, some newer rules use 2.2, and meeting 2.2 also meets 2.1. It covers documents, video and email as well as pages and apps. Each one is checked before it goes out.",
+  "common": [
+   "WCAG 2.1 or 2.2, level AA",
+   "Laws and rules that use it, such as the US ADA Title II web rule and the EU standard EN 301 549",
+   "Accessibility Conformance Report (VPAT)",
+   "Published test methods, such as the US Section 508 ICT Testing Baseline"
+  ],
+  "open_source": [
+   "axe-core (MPL 2.0) automated rules engine",
+   "Pa11y (LGPL 3.0) command line and CI checks",
+   "Lighthouse (Apache 2.0) accessibility audits"
+  ],
+  "decision": "Choose which WCAG version and level everything you ship must meet, documents, videos and emails included. The usual default is level AA in every market, at version 2.1, which most laws name, written into the definition of done, checked by tools and by hand before launch, and backed by a conformance report from each vendor. Choose 2.2 when a law or contract asks for it, or for new work. The tradeoff: 2.2 also meets 2.1 and may save a later upgrade, but it adds a few rules to design, build and test for."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "2.2",
+  "name": "Accessibility standard (WCAG)",
+  "what": {
+   "answer": "The accessibility standard is the team's rule that every page, app, document, video and email it ships meets [[wcag|WCAG]] 2.1 Level AA, the technical standard that accessibility law and customer contracts most often point to, checked before launch.",
+   "category": "It is a legal and contract requirement turned into a team policy. It sits above accessibility testing, which checks the work, and next to the design system, which builds accessible parts in from the start.",
+   "analogy": "It is like a building code for ramps, door widths and handrails: the law says buildings must be usable, and the code says exactly how.",
+   "analogy_breaks": "A building is inspected once when finished, while a website changes every week, so every release has to meet the standard again."
+  },
+  "context": {
+   "center": "WCAG 2.1 AA standard",
+   "boxes": [
+    {
+     "label": "Accessibility law",
+     "relation": "points to it",
+     "side": "left"
+    },
+    {
+     "label": "Legal counsel",
+     "relation": "confirms the duty",
+     "side": "left"
+    },
+    {
+     "label": "Designers",
+     "relation": "design to it",
+     "side": "right"
+    },
+    {
+     "label": "Developers",
+     "relation": "build and test to it",
+     "side": "right"
+    },
+    {
+     "label": "Vendors",
+     "relation": "must show conformance",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without a written standard checked before launch, the team ships pages that blind, deaf, motor-impaired or cognitively disabled people cannot use, and the organization carries the legal and contract risk.",
+   "paragraphs": [
+    "Accessibility law increasingly names a technical standard, and that standard is usually [[wcag|WCAG]]. In the US, a 2024 Justice Department rule under [[ada-title-ii|ADA Title II]] requires state and local governments to meet [[wcag|WCAG]] 2.1 Level AA by April 2027 or April 2028, depending on size. No such rule names a standard for private businesses, but [[wcag|WCAG]] is a common yardstick there too. In the EU, the [[eaa|European Accessibility Act]] has applied since 28 June 2025. It covers private services such as online shops, consumer banking and parts of long-distance air, rail, bus and ship travel. The European standard behind it, [[en-301-549|EN 301 549]], was built on [[wcag|WCAG]] 2.1 AA, and a version published in September 2026 moves to 2.2. Large customers often write a level into their contracts.",
+    "Legal counsel decides which laws apply in which markets, so many teams pick one level for every market. Version 2.1 AA is the one most laws name. Version 2.2 adds a few rules, such as larger touch targets and simpler sign-in, and the W3C recommends aiming for it. A person who cannot use a form must phone or email, which costs them time and support staff effort. Building to [[wcag|WCAG]] from the start is much cheaper than fixing a live service later."
+   ],
+   "gains": [
+    "Disabled customers can use services without help",
+    "The organization can show evidence to regulators and customers",
+    "Fixes are cheap because problems are caught in design",
+    "Pages also work better on phones and for older users"
+   ],
+   "costs": [
+    "Designers, writers and developers need training on the criteria",
+    "Captions, transcripts and tagged documents take time to make",
+    "Some third-party tools do not meet the standard and must be replaced or fixed"
+   ],
+   "before": "A company account form is a scanned PDF that a screen reader cannot read at all.",
+   "after": "The account setup is an accessible web form, checked against the criteria before it goes live."
+  },
+  "who": {
+   "answer": "The design lead owns the standard, designers, writers and developers work to it, legal counsel confirms the obligation, and disabled customers depend on it.",
+   "personas": [
+    {
+     "role": "Designer and researcher",
+     "icon": "eye",
+     "interaction": "as design lead, owns the standard and the pre-launch check",
+     "cares": "That nothing ships without a pass against the criteria.",
+     "frequency": "Every launch"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "builds to it and fixes failures",
+     "cares": "Clear criteria rather than vague advice.",
+     "frequency": "Daily"
+    },
+    {
+     "role": "Content designer",
+     "icon": "doc",
+     "interaction": "makes text, documents, captions and emails accessible",
+     "cares": "Words that work read aloud as well as on screen.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Legal counsel",
+     "icon": "shield",
+     "interaction": "confirms which laws and contracts apply",
+     "cares": "Evidence that the organization meets its duties.",
+     "frequency": "A few times a year"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "person",
+     "interaction": "a customer who uses a screen reader and relies on every page meeting the standard",
+     "cares": "Finishing a task alone, without calling for help.",
+     "frequency": "Daily"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The team writes [[wcag|WCAG]] 2.1 AA into its [[definition-of-done|definition of done]], designs, writes and builds with accessible patterns, tests every release, requires an [[acr|Accessibility Conformance Report]] from vendors, and signs off before launch.",
+   "zones": [
+    "Design",
+    "Build",
+    "Launch"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Adopt the standard",
+     "detail": "WCAG 2.1 AA in definition of done"
+    },
+    {
+     "zone": 0,
+     "icon": "eye",
+     "title": "Design to it",
+     "detail": "Contrast 4.5 to 1, focus states",
+     "arrow": "every design"
+    },
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Write to it",
+     "detail": "Captions, transcripts, clear links",
+     "arrow": "every text"
+    },
+    {
+     "zone": 1,
+     "icon": "code",
+     "title": "Build to it",
+     "detail": "Labels, headings, alt text",
+     "arrow": "build"
+    },
+    {
+     "zone": 1,
+     "icon": "check",
+     "title": "Test each release",
+     "detail": "Automated plus manual checks",
+     "arrow": "every PR"
+    },
+    {
+     "zone": 1,
+     "icon": "search",
+     "title": "Check vendors",
+     "detail": "Ask for a VPAT-based ACR",
+     "arrow": "before buying"
+    },
+    {
+     "zone": 2,
+     "icon": "flag",
+     "title": "Launch sign-off",
+     "detail": "No open level A or AA failures",
+     "arrow": "launch review",
+     "person": "Design lead signs off"
+    },
+    {
+     "zone": 2,
+     "icon": "globe",
+     "title": "Publish statement",
+     "detail": "Standard, limits, contact",
+     "arrow": "live"
+    }
+   ],
+   "walk": [
+    "The team writes [[wcag|WCAG]] 2.1 Level AA into its [[definition-of-done|definition of done]], so no work counts as finished until it meets the standard.",
+    "Designers check color contrast, text size and visible focus outlines while designing, not after.",
+    "The content designer writes clear headings and link text, tags documents so a screen reader can follow them, and gives every video captions, a transcript and, where the sound alone does not explain what is on screen, a spoken description. Emails need real text, headings and image descriptions too.",
+    "Developers use proper labels, headings and text descriptions of images, so assistive technology can read the page.",
+    "Every release is tested with automated checks and manual checks with a keyboard and a screen reader.",
+    "Before buying software, the team asks the vendor for an [[acr|Accessibility Conformance Report]] and tests the product itself. Vendor tools put in front of customers count too.",
+    "In the launch review, the design lead confirms there are no known failures at level A or AA. A failure that stops someone finishing a task blocks the launch. If a small one is accepted, a named person signs for the risk, sets a fix date and lists it in the accessibility statement.",
+    "The known gaps go to the service owner, who lists them in the public accessibility statement. See Accessibility law: scope, statement and complaints (2.22)."
+   ],
+   "edge_cases": [
+    "What about old PDFs already online, or reviews posted by customers? Rules differ by law, but archived documents kept only for reference and posts by the public are often treated differently. Documents people still need are not.",
+    "Does an exception end the duty to help? No. Customers can still ask for an accessible version or other help.",
+    "What about tools only staff use? Staff have disabilities too, and employment law often requires accessible tools, so many teams apply the same standard to them."
+   ]
+  },
+  "when": {
+   "answer": "It applies to every customer-facing page, app, document, video and email the organization provides, from now on.",
+   "fit": [
+    "New customer-facing services, pages and forms",
+    "Documents customers need to sign up for or use a service",
+    "Videos, and emails such as confirmations and announcements",
+    "Vendor products put in front of customers"
+   ],
+   "nofit": [
+    "Archived content kept only for reference and unchanged",
+    "Content posted by members of the public",
+    "Physical spaces and in-person counters, which other parts of accessibility law cover"
+   ],
+   "alternative": "Where content cannot be made accessible in time, the organization gives people an accessible version quickly and records a dated fix, but only as a stopgap: some laws, such as the US rule under [[ada-title-ii|ADA Title II]], accept a separate version only in very limited cases."
+  },
+  "example": {
+   "answer": "At Larkway, building to the standard from the start let the new company account setup pass its pre-launch check, while the old PDF version would have failed outright.",
+   "story": [
+    "Larkway has always set up company accounts with a fillable PDF. A travel coordinator at a client company who uses a screen reader tells the business team she cannot fill it in, and the client's contract requires [[wcag|WCAG]] 2.1 AA. The team is asked to build an online version before scheduled rides for business launches.",
+    "The design lead adds [[wcag|WCAG]] 2.1 AA to the project's [[definition-of-done|definition of done]]. The designer checks contrast and visible focus outlines in every mock-up. The developer gives each field a proper label and groups related questions.",
+    "Automated tests catch two missing labels during development. A manual test with a screen reader finds that error messages are not announced. The developer fixes it before the launch review, where the design lead signs off.",
+    "The content designer writes captions and a transcript for the short how-to-book video, and the launch email is checked with a screen reader before it goes to 4,000 companies. At launch, the coordinator who raised the problem sets up her company's account on her own.",
+    "Without the standard, the team might have copied the PDF's problems into a new format and found out from a complaint after launch."
+   ],
+   "timeline": [
+    {
+     "when": "November",
+     "what": "Client reports PDF barrier"
+    },
+    {
+     "when": "December",
+     "what": "Standard added to done criteria"
+    },
+    {
+     "when": "January",
+     "what": "Tests catch labels and errors"
+    },
+    {
+     "when": "February",
+     "what": "Video and email checked; sign-off"
+    },
+    {
+     "when": "March",
+     "what": "Coordinator sets up account unaided"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "wcag",
+    "term": "WCAG",
+    "def": "Web Content Accessibility Guidelines, the international standard from the W3C. Level AA is a set of testable criteria such as text contrast, keyboard use and labeled form fields. Many laws name version 2.1. Version 2.2, from October 2023, adds a few more criteria, and a page that meets 2.2 also meets 2.1."
+   },
+   {
+    "slug": "ada-title-ii",
+    "term": "ADA Title II",
+    "def": "The part of the Americans with Disabilities Act that covers state and local governments. A 2024 Department of Justice rule sets WCAG 2.1 AA for their web content and mobile apps. The dates, extended in 2026, are 26 April 2027 for governments serving 50,000 people or more, and 26 April 2028 for smaller ones and special districts."
+   },
+   {
+    "slug": "acr",
+    "term": "Accessibility Conformance Report",
+    "def": "A vendor's document saying how well its product meets each accessibility criterion. It is usually written on the VPAT template, so people often call it a VPAT."
+   },
+   {
+    "slug": "definition-of-done",
+    "term": "Definition of done",
+    "def": "The team's shared checklist that any piece of work must meet before it counts as finished."
+   },
+   {
+    "slug": "eaa",
+    "term": "European Accessibility Act",
+    "def": "An EU law that has applied since 28 June 2025. It sets accessibility requirements for many products and services sold to consumers in the EU, including e-commerce, banking and parts of air, bus, rail and ship passenger transport."
+   },
+   {
+    "slug": "en-301-549",
+    "term": "EN 301 549",
+    "def": "The European standard for making digital products and services accessible. Its rules for web pages come from WCAG."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Fact sheet: rule on web content and mobile apps of state and local governments (ADA.gov)",
+    "url": "https://www.ada.gov/resources/2024-03-08-web-rule/"
+   },
+   {
+    "title": "Web Content Accessibility Guidelines (WCAG) 2.2 (W3C)",
+    "url": "https://www.w3.org/TR/WCAG22/"
+   },
+   {
+    "title": "European Accessibility Act (European Commission)",
+    "url": "https://commission.europa.eu/strategy-and-policy/policies/justice-and-fundamental-rights/disability/european-accessibility-act-eaa_en"
+   },
+   {
+    "title": "Updated EN 301 549 standard (National Disability Authority, Ireland)",
+    "url": "https://nda.ie/news/en301549-published"
+   },
+   {
+    "title": "European Union accessibility policies (W3C Web Accessibility Initiative)",
+    "url": "https://www.w3.org/WAI/policies/european-union/"
+   },
+   {
+    "title": "Making Audio and Video Media Accessible (W3C Web Accessibility Initiative)",
+    "url": "https://www.w3.org/WAI/media/av/"
+   },
+   {
+    "title": "Create Accessible Digital Products (Section508.gov)",
+    "url": "https://www.section508.gov/create/"
+   },
+   {
+    "title": "Create Accessible Email Messages (Section508.gov)",
+    "url": "https://www.section508.gov/create/email-messages/"
+   }
+  ],
+  "source_note": "Drawn from ADA.gov, read 21 and 24 December 2026, the European Commission's European Accessibility Act page and the W3C WAI European Union policy page, read 23 December 2026, and Ireland's National Disability Authority on EN 301 549, read 24 December 2026, and the W3C WAI and US Section 508 pages on video, documents and email, read 25 December 2026; reset in a neutral example setting on 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Core text made neutral"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Profiles removed from the resources; facts to recheck that applied to one team dropped"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "The statement and the question of which laws apply now sit in C139 (2.22)"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Names documents, video and email in the standard, and the content designer's part"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Reviewed: independent review of this round's changes applied"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Designer and researcher",
+  "last_reviewed": "2026-12-25",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Government",
+  "reach": "Any team",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "dr",
+  "works_with": [
+   "dev",
+   "legal",
+   "cd"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": [
+   "public_sector",
+   "outside_users"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "Accessibility checked once, just before launch",
+   "Relying on an automated checker alone",
+   "Treating accessibility as the designer's job only",
+   "Checking the pages but not the PDFs, videos and emails"
+  ],
+  "key_questions": [
+   "Which accessibility level do we design and test to?",
+   "Who checks it, and when in the work?"
+  ],
+  "signs": [
+   "Every new screen, document and email is made to the standard from the start",
+   "Every video has captions, a transcript and, where needed, a spoken description",
+   "Automated and manual checks run on every release"
+  ],
+  "measure": "Open accessibility issues by severity",
+  "depends_on": []
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "The chosen WCAG version and level, written into the definition of done. It covers pages, apps, documents, videos and emails."
+   },
+   {
+    "kind": "Routine",
+    "text": "Tools and a person check every release, by keyboard and with a screen reader. Documents, videos and emails are checked before they go out."
+   },
+   {
+    "kind": "Routine",
+    "text": "Before buying software, the team asks the vendor for an accessibility conformance report and tests the product itself."
+   },
+   {
+    "kind": "People",
+    "text": "A design lead who signs off each launch. A failure that stops someone finishing a task blocks it."
+   },
+   {
+    "kind": "Record",
+    "text": "Each small failure that was accepted, with who signed for it and a fix date. It also goes in the accessibility statement (2.22)."
+   }
+  ],
+  "status": {
+   "have": "The level covers everything the team ships. Tools and a person check every release, and vendor products are checked before buying. A failure that stops someone finishing a task blocks the launch. Smaller ones need a named signer and a fix date.",
+   "partial": "A level is chosen or some checks happen, but not both, or the checks use tools alone, skip documents, videos, emails or vendor products, cannot stop a launch, or let small failures through unsigned.",
+   "missing": "No level is chosen, and nobody checks accessibility before launch."
+  },
+  "proof": [
+   {
+    "look_at": "One main task",
+    "how": "Someone who did not build it finishes the task on a test copy, first by keyboard alone, then with a screen reader. Note anything that stops them.",
+    "when": "Every 3 months, a different task each time"
+   },
+   {
+    "look_at": "Four recent items",
+    "how": "Pick a page, a document, a video and an email. Check each against the level, including headings, link text, image descriptions and captions.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "Open issues",
+    "how": "Count them by severity. None that stops a task is live, and each accepted one has a name and a fix date.",
+    "when": "Monthly"
+   }
+  ],
+  "proof_example": "Sign-up was finished by keyboard and with a screen reader on the test copy. Three of four recent items passed, and the email got a missing image description. Two small issues are open, both with fix dates."
+ },
+ "see_also": [
+  {
+   "framework": "GOV.UK Service Standard",
+   "item": "Make sure everyone can use the service",
+   "url": "https://www.gov.uk/service-manual/service-standard",
+   "match": "covered"
+  },
+  {
+   "framework": "US Digital Services Playbook",
+   "item": "Make it simple and intuitive",
+   "url": "https://playbook.usds.gov/",
+   "match": "covered"
+  }
+ ]
+}

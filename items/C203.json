@@ -1,0 +1,391 @@
+{
+ "id": "C203",
+ "number": "14.14",
+ "previous_numbers": [],
+ "area": "Data engineering and platform",
+ "name": "Data sharing agreements",
+ "what": "Written terms for data the organization shares with or receives from partners, public bodies and vendors",
+ "needed_by": "First 90 days",
+ "owner_role": "Data lead",
+ "notes": "Added 22 Dec 2026. Applies to any group that exchanges data with outside partners.",
+ "risk": {
+  "level": "High",
+  "text": "Data is shared on a handshake, and nobody knows what the partner may do with it or how to stop it."
+ },
+ "card": {
+  "story": "As a data lead, I want written terms for every data exchange with partners so that we know what each side may do with the data.",
+  "description": "Written terms, such as a data sharing agreement, a data processing agreement or a data license, that state what data is shared, for what purpose, how it is protected, how long it is kept and how sharing ends.",
+  "common": [
+   "A standard data sharing agreement template",
+   "Data processing terms in vendor contracts",
+   "Revocable sharing through platform features, such as Delta Sharing or Snowflake data sharing",
+   "Agreements between governments, for public bodies"
+  ],
+  "open_source": [],
+  "decision": "Choose which exchanges need a signed agreement, and whether partners get revocable access or a file. The usual default for any recurring or sensitive exchange outside the organization is a standard template reviewed by legal counsel, recorded in the catalog against the dataset, with access through the platform that you can revoke. If a partner needs a file, send the minimum and require proof of deletion. The tradeoff: agreements slow the first exchange but stop reuse nobody approved."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "14.14",
+  "name": "Data sharing agreements",
+  "what": {
+   "answer": "A data sharing agreement sets out what data the company shares with, or receives from, a partner, public body or vendor: the purpose, protections, how long it is kept and how sharing ends.",
+   "category": "It is a legal and governance document, alongside contracts such as a [[dpa|data processing agreement]] with vendors or a data license. It is recorded against each shared dataset in the catalog.",
+   "analogy": "It is like a lending agreement for a museum piece: what is lent, for how long, how it must be kept, and when it comes back.",
+   "analogy_breaks": "A lent object comes back, but shared data can be copied, so the agreement must also cover deletion and what can be done with copies."
+  },
+  "context": {
+   "center": "Sharing agreement",
+   "boxes": [
+    {
+     "label": "Partner or public body",
+     "relation": "receives or sends data",
+     "side": "left"
+    },
+    {
+     "label": "Legal counsel",
+     "relation": "reviews terms",
+     "side": "left"
+    },
+    {
+     "label": "Data catalog",
+     "relation": "links agreement",
+     "side": "right"
+    },
+    {
+     "label": "Platform sharing",
+     "relation": "enforces access",
+     "side": "right"
+    },
+    {
+     "label": "Data lead",
+     "relation": "renews or ends it",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without written terms, data is shared on a handshake, and nobody knows what the partner may do with it or how to stop it.",
+   "paragraphs": [
+    "Most companies share data both ways. A ride app may report trip data to the cities and airports it operates in, send ride details to a business customer's expense system, and buy flight or map data from vendors. Much of it starts with an email and a file.",
+    "An agreement settles the questions that matter later: can the partner republish it, combine it with other data, keep it after the project ends? Who handles a person's request to see or erase their data? Who is liable for a breach? The UK regulator's data sharing code, for example, lists the parties, purpose, data items, legal basis, individual rights, retention, security, review and termination. Recording the agreement against the dataset, and sharing through the platform's revocable access rather than file exports, means the terms can be enforced and ended."
+   ],
+   "gains": [
+    "Clear rights and limits for both sides",
+    "Sharing can be revoked cleanly",
+    "Breach responsibilities are known in advance",
+    "Agreements are found when the dataset is"
+   ],
+   "costs": [
+    "Legal review slows the first exchange",
+    "Agreements need renewal and tracking",
+    "Revocable sharing may need partners on compatible platforms"
+   ],
+   "before": "A partner keeps using a dataset years after the project ended, with no way to stop it.",
+   "after": "The agreement ends sharing on a date and access is revoked automatically."
+  },
+  "who": {
+   "answer": "The data lead drafts and tracks agreements, legal counsel and privacy staff approve them, engineers set up sharing, and partners sign and follow them.",
+   "personas": [
+    {
+     "role": "Data lead",
+     "icon": "shield",
+     "interaction": "drafts, records and renews agreements",
+     "cares": "Every shared dataset has terms.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "Legal counsel",
+     "icon": "building",
+     "interaction": "reviews terms and liability",
+     "cares": "Standard terms, few exceptions.",
+     "frequency": "Per agreement"
+    },
+    {
+     "role": "Records and privacy",
+     "icon": "lock",
+     "interaction": "checks that personal data is minimized or removed",
+     "cares": "That riders could not be identified from what is shared.",
+     "frequency": "Per agreement"
+    },
+    {
+     "role": "Data engineer",
+     "icon": "pipeline",
+     "interaction": "sets up and revokes sharing",
+     "cares": "Sharing that can be switched off.",
+     "frequency": "Per agreement"
+    }
+   ]
+  },
+  "how": {
+   "answer": "A request triggers a standard agreement, legal review and signatures; the agreement is recorded in the catalog, sharing is set up through the platform, and it is reviewed before it ends.",
+   "zones": [
+    "Agree",
+    "Share",
+    "Review"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "chat",
+     "title": "Partner asks",
+     "detail": "Pickups by hour for a study"
+    },
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Use the template",
+     "detail": "Purpose, fields, end date",
+     "arrow": "draft"
+    },
+    {
+     "zone": 0,
+     "icon": "building",
+     "title": "Legal review",
+     "detail": "Liability and privacy terms",
+     "arrow": "review",
+     "person": "Counsel approves"
+    },
+    {
+     "zone": 1,
+     "icon": "search",
+     "title": "Record in catalog",
+     "detail": "Linked to the dataset",
+     "arrow": "record"
+    },
+    {
+     "zone": 1,
+     "icon": "lock",
+     "title": "Share access",
+     "detail": "Revocable, not a file",
+     "arrow": "grant"
+    },
+    {
+     "zone": 2,
+     "icon": "clock",
+     "title": "Review before end",
+     "detail": "Renew or revoke",
+     "arrow": "on end date"
+    }
+   ],
+   "walk": [
+    "A partner asks for data, such as an airport authority asking for ride pickups by hour and curb zone for a curb planning study.",
+    "The data lead drafts from a standard template: purpose, fields, protections, retention and an end date.",
+    "Legal counsel and privacy staff first check that the sharing is allowed: the reason for it, what people were told, and whether the data crosses a border. Then they review liability and privacy terms; standard terms mean quick review.",
+    "The signed agreement is recorded in the catalog against the dataset.",
+    "Access is shared through the platform with permissions the company can revoke, using a feature such as Delta Sharing or Snowflake's data sharing, rather than an emailed file. The shared data is [[aggregated|aggregated]] where possible.",
+    "Before the end date, the data lead renews or revokes, and confirms the partner deleted any copies."
+   ],
+   "edge_cases": [
+    "What if the partner needs a file? Share a minimized extract and require deletion confirmation.",
+    "What if the company is receiving data? The same template covers what the company may do with it.",
+    "What if a law or permit requires the sharing? The agreement still records the fields, format and protections, and cites the requirement."
+   ]
+  },
+  "when": {
+   "answer": "Use one for any recurring or sensitive data exchange outside the company.",
+   "fit": [
+    "Data shared with cities, airports or regulators",
+    "Data received from vendors or partners",
+    "Anything with personal data",
+    "Data used in joint research"
+   ],
+   "nofit": [
+    "Published open data under an open license",
+    "Data shared only between teams inside the company"
+   ],
+   "alternative": "For open data, the published license and terms of use serve as the agreement."
+  },
+  "example": {
+   "answer": "A standard agreement let an airport authority use Larkway's pickup data for a curb study and end cleanly afterwards.",
+   "story": [
+    "An airport authority asked Larkway for ride pickups and drop-offs by hour and curb zone, to plan a redesign of its arrivals curb. Scheduled business rides made up a growing share of those pickups.",
+    "The data lead used the standard template: [[aggregated|aggregated]] counts by zone and hour only, no rider names, phone numbers or exact trip routes, study use only, deleted 90 days after the study ends. Privacy staff checked that small counts could not point to individual riders.",
+    "Legal counsel reviewed it in a week because the terms were standard. The agreement went into the catalog linked to the dataset.",
+    "The data engineer shared a curated, zone-level view with the airport's account. When the study ended, access was revoked on the end date and within the agreed 90 days the airport confirmed it had deleted its copies.",
+    "Without it, the airport might have kept the data indefinitely and combined it with other datasets in ways nobody approved."
+   ],
+   "timeline": [
+    {
+     "when": "Week 1",
+     "what": "Airport requests zone data"
+    },
+    {
+     "when": "Week 2",
+     "what": "Template drafted, no personal data"
+    },
+    {
+     "when": "Week 3",
+     "what": "Counsel approves standard terms"
+    },
+    {
+     "when": "Month 2",
+     "what": "Zone view shared to airport"
+    },
+    {
+     "when": "After study",
+     "what": "Access revoked, deletion confirmed"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "dpa",
+    "term": "Data processing agreement",
+    "def": "A contract with a vendor that handles personal data on the company's behalf, setting out what the vendor may do with it. Under GDPR Article 28, such processing must be governed by a contract or another binding legal act."
+   },
+   {
+    "slug": "aggregated",
+    "term": "Aggregated data",
+    "def": "Data summarized into counts or totals for groups, such as pickups per zone per hour, instead of one row per person or trip."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Data sharing agreements (ICO data sharing code)",
+    "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-sharing/data-sharing-a-code-of-practice/data-sharing-agreements/"
+   },
+   {
+    "title": "Data sharing: a code of practice (ICO)",
+    "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-sharing/data-sharing-a-code-of-practice/"
+   },
+   {
+    "title": "Art. 28 GDPR: Processor (gdpr-info.eu)",
+    "url": "https://gdpr-info.eu/art-28-gdpr/"
+   }
+  ],
+  "source_note": "Drawn from the data sharing code of the UK data protection regulator (ICO, now the Information Commission), which is under review after a 2025 law change, and the text of GDPR Article 28, read 24 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-22",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Core text made neutral"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Data lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "General practice",
+  "reach": "Any team",
+  "travels": "As code: reviewed text"
+ },
+ "roles": {
+  "does": "dl",
+  "works_with": [
+   "legal",
+   "rec",
+   "de"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Sharing data by emailing files",
+   "No agreement, so no limits on use",
+   "Agreements with no end date"
+  ],
+  "key_questions": [
+   "What may the partner do with this data, and until when?",
+   "Is it the minimum they need?"
+  ],
+  "signs": [
+   "Every share has a written agreement with an end date",
+   "Only needed data is shared"
+  ],
+  "measure": "Data shares without a current agreement",
+  "depends_on": [
+   "C109"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "A standard agreement for data you send or receive: purpose, fields, protections, how long it is kept, an end date and how sharing stops. Open data relies on its published license instead."
+   },
+   {
+    "kind": "People",
+    "text": "Privacy staff and legal counsel who check first that the sharing is allowed, including what people were told and whether data crosses a border. Then they review the terms."
+   },
+   {
+    "kind": "Record",
+    "text": "Each signed agreement, recorded in the catalog beside its dataset."
+   },
+   {
+    "kind": "Setting",
+    "text": "Partners get access through the platform that you can revoke, with only the fields they need. If they need a file, it is the smallest extract that works."
+   },
+   {
+    "kind": "Routine",
+    "text": "Before the end date, the data lead renews or ends the sharing. The partner confirms its copies are deleted."
+   }
+  ],
+  "status": {
+   "have": "Every recurring or sensitive exchange with an outside group has a current, signed agreement with an end date, checked by legal and privacy staff. Only needed data is shared, and sharing can end with deletion confirmed. With no exchanges, the standard agreement is ready.",
+   "partial": "Some exchanges are covered, but at least one has no current agreement, no end date, no legal and privacy check, more data than needed, or no way to end it. Or nothing is exchanged yet and the standard agreement is only a draft.",
+   "missing": "Data is exchanged with outside groups on a handshake, with no signed agreements. Or nothing is exchanged yet, and nobody has agreed what a first exchange would need."
+  },
+  "proof": [
+   {
+    "look_at": "Shares against agreements",
+    "how": "List every outside account with access, every scheduled export and every feed from a partner. Match each one to a signed agreement that is still current.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "Fields sent",
+    "how": "For one live share, compare the column names with the fields in its agreement. Nothing extra is there. Read the names only, not the data.",
+    "when": "Every 3 months, a different share each time"
+   },
+   {
+    "look_at": "Sharing that ended",
+    "how": "For each agreement that ended, confirm that access is gone and the partner confirmed deletion. If none ended, revoke a test account and check that it is refused.",
+    "when": "Every 3 months"
+   }
+  ],
+  "proof_example": "Seven of eight shares matched a current agreement. The eighth had expired, so access was paused until it is renewed. The study that ended in June lost access on its end date, and the partner confirmed deletion."
+ },
+ "see_also": []
+}

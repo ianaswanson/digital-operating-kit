@@ -1,0 +1,472 @@
+{
+ "id": "C161",
+ "number": "11.14",
+ "previous_numbers": [],
+ "area": "AI-native building",
+ "name": "Specs before agents",
+ "what": "Short written specs and plans that agents build from, kept in the repo",
+ "needed_by": "First 90 days",
+ "owner_role": "Product lead",
+ "notes": "",
+ "risk": {
+  "level": "Medium",
+  "text": "Agents build the wrong thing from vague prompts, and the team throws away days of work."
+ },
+ "card": {
+  "story": "As a developer, I want short written specs and plans in the repo before agents build so that agents produce what we meant, not what they guessed.",
+  "description": "Spec-driven development means writing a brief description of the goal, constraints and acceptance criteria first. For a larger change to an existing system, the agent first writes down how the code works now, and a person corrects it. The agent then plans and builds from the spec, which stays with the code.",
+  "common": [
+   "Markdown specs and plans in the repo",
+   "Plan mode in the coding tool, for example Claude Code or Grok Build (formerly Cursor)",
+   "Cloud agents that work from issues, for example GitHub Copilot or OpenAI Codex",
+   "Architecture decision records"
+  ],
+  "open_source": [
+   "GitHub Spec Kit (MIT) for spec, plan and task templates",
+   "AI-DLC Workflows from AWS Labs (MIT-0), staged workflows with approval points"
+  ],
+  "decision": "Choose how much to write down, and where a person must approve, for each kind of work. The usual default goes by size: a clear issue for a small fix, and a one-page spec in the repo (goal, limits, acceptance criteria), reviewed before any code, for larger work, roughly anything over an hour. Some teams add a level for risk: work that touches payments or personal data also needs its design approved, whatever its size. The tradeoff: a thin spec leaves the agent guessing, but heavy templates get skipped and too many approvals get waved through. The spec also feeds independent tests for agent code (13.13)."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "11.14",
+  "name": "Specs before agents",
+  "what": {
+   "answer": "Specs before agents means writing down the goal, the limits and what counts as done, and saving that file in the repo, so the AI agent builds from it instead of from a one-line request.",
+   "category": "It is a working practice, often called [[spec-driven-development|spec-driven development]]. It uses plain [[markdown|Markdown]] files, sometimes with a helper toolkit such as GitHub's open source Spec Kit, and sits between the product backlog and the agent that writes the code.",
+   "analogy": "It is like handing a contractor a work order with measurements and a finish date, instead of saying \"fix the kitchen\" and hoping.",
+   "analogy_breaks": "A contractor asks questions when the order is unclear, but an agent usually guesses and keeps going, so the spec has to cover what it would otherwise guess."
+  },
+  "context": {
+   "center": "Specs before agents",
+   "boxes": [
+    {
+     "label": "Product lead",
+     "relation": "writes the goal",
+     "side": "left"
+    },
+    {
+     "label": "Backlog issue",
+     "relation": "links to the spec",
+     "side": "left"
+    },
+    {
+     "label": "Spec file in repo",
+     "relation": "holds the details",
+     "side": "left"
+    },
+    {
+     "label": "AI agent",
+     "relation": "plans and builds",
+     "side": "right"
+    },
+    {
+     "label": "Reviewer",
+     "relation": "checks against spec",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without a spec, agents build what they guessed you meant, and the team throws away days of confident, wrong work.",
+   "paragraphs": [
+    "An AI agent can write hundreds of lines of working code in minutes. That speed hides a risk. Given a vague request, it fills the gaps with its own assumptions, and the result can look finished while solving the wrong problem. A person then spends longer reviewing and undoing it than the agent spent writing it.",
+    "A spec moves the thinking to the front. In a page or less, it says what the change is for, who uses it, what must not change, and the [[acceptance-criteria|acceptance criteria]]. The agent reads it, writes a plan, and a person checks the plan before any code exists. Because the spec lives in the repo, the next person or agent can see why the code looks the way it does."
+   ],
+   "gains": [
+    "Fewer changes that solve the wrong problem",
+    "Reviewers check the change against written criteria, not memory",
+    "The reason for each change stays next to the code",
+    "Product and design staff can shape the work without writing code"
+   ],
+   "costs": [
+    "Writing a spec takes 15 to 60 minutes before any code",
+    "A spec can go stale if the plan changes and nobody updates it",
+    "Too much ceremony for tiny fixes"
+   ],
+   "before": "A developer asks an agent to \"add ride cancellation for business bookings\" and gets a large change nobody asked for.",
+   "after": "The agent works from a one-page spec, proposes a plan the developer approves, and builds only that."
+  },
+  "who": {
+   "answer": "The product lead or developer writes the spec, the agent builds from it, a reviewer checks the result against it, and the business owner reads it before work starts.",
+   "personas": [
+    {
+     "role": "Product lead",
+     "icon": "doc",
+     "interaction": "writes the goal and acceptance criteria",
+     "cares": "That the built thing solves the real problem.",
+     "frequency": "Every feature"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "adds technical limits and runs the agent",
+     "cares": "Fewer surprises in agent output.",
+     "frequency": "Daily"
+    },
+    {
+     "role": "Designer and researcher",
+     "icon": "eye",
+     "interaction": "adds screens and accessibility needs to the spec",
+     "cares": "That the agent does not invent its own interface.",
+     "frequency": "Most features"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "reads the spec before work starts",
+     "cares": "That the change matches how the business actually works.",
+     "frequency": "Per feature in their area"
+    }
+   ]
+  },
+  "how": {
+   "answer": "A person writes the spec, the agent turns it into a plan and tasks, a person approves the plan, and the agent builds and checks its work against the spec.",
+   "zones": [
+    "Backlog",
+    "Repo",
+    "Agent session"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "Pick the issue",
+     "detail": "Issue: cancel a scheduled ride"
+    },
+    {
+     "zone": 1,
+     "icon": "doc",
+     "title": "Write the spec",
+     "detail": "specs/ride-cancel/spec.md",
+     "arrow": "link"
+    },
+    {
+     "zone": 2,
+     "icon": "robot",
+     "title": "Agent drafts plan",
+     "detail": "Plan mode: no files changed",
+     "arrow": "read spec"
+    },
+    {
+     "zone": 2,
+     "icon": "eye",
+     "title": "Approve the plan",
+     "detail": "Edit plan.md, then approve",
+     "arrow": "review",
+     "person": "Developer approves"
+    },
+    {
+     "zone": 2,
+     "icon": "list",
+     "title": "Split into tasks",
+     "detail": "tasks.md: 6 small steps",
+     "arrow": "break down"
+    },
+    {
+     "zone": 2,
+     "icon": "code",
+     "title": "Build and test",
+     "detail": "One task at a time, then its tests",
+     "arrow": "implement"
+    },
+    {
+     "zone": 1,
+     "icon": "check",
+     "title": "Review vs spec",
+     "detail": "Each acceptance criterion ticked",
+     "arrow": "pull request",
+     "person": "Reviewer"
+    }
+   ],
+   "walk": [
+    "The work starts as an issue in the backlog, such as letting a business customer cancel a scheduled ride.",
+    "If the change is to an existing system, the agent first writes a short account of how that part works now, and someone who knows it corrects it. Then someone writes a short [[markdown|Markdown]] spec in the repo: the goal, who it is for, what must not change, and the [[acceptance-criteria|acceptance criteria]]. The issue links to it. A second person who knows the need, often the product lead or business owner, agrees on it before the agent starts.",
+    "The developer starts the agent in [[plan-mode|plan mode]]. It reads the spec and the code and writes a plan without changing any files.",
+    "The developer reads the plan, corrects anything wrong, and approves it. This is the cheapest moment to catch a misunderstanding.",
+    "The plan is split into small tasks. Spec Kit, for example, keeps these as plan and tasks files beside the spec.",
+    "The agent builds one task at a time and runs the tests after each. The tests for the acceptance criteria are written or checked by a person or a separate agent session (item 13.13), so the builder does not mark its own work.",
+    "The [[pull-request|pull request]] links the spec, and the reviewer checks each acceptance criterion before approving."
+   ],
+   "edge_cases": [
+    "What if the spec turns out to be wrong halfway through? Stop, fix the spec first, and regenerate the plan, so the file stays true.",
+    "What if the fix is one line? Skip the spec, unless it touches something risky such as payments. The practice is for work an agent could plausibly misread.",
+    "What happens to the spec after the change ships? The code and tests become the truth. The spec is marked as done or moved to an archive folder, so a later agent does not build from an old one.",
+    "Does every change need the same steps? No. Agree on the levels in advance. For example, a small fix needs a clear issue, and most features need a spec and an approved plan. Risky work, such as payments, also needs its design approved by someone who owns that area. When a change fits two levels, use the stricter one. If people approve without reading, there may be too many stops."
+   ]
+  },
+  "when": {
+   "answer": "It fits any change large enough that an agent could build the wrong thing, roughly anything over an hour of work.",
+   "fit": [
+    "New features and changes to customer-facing screens",
+    "Work handed to background agents with nobody watching",
+    "Changes touching rules, such as fees, prices or deadlines",
+    "Work that a product or design person shapes but does not code"
+   ],
+   "nofit": [
+    "Typo fixes and one-line changes",
+    "Short experiments where the goal is to learn what is possible"
+   ],
+   "alternative": "For small fixes, a clear issue description with one acceptance criterion does the same job."
+  },
+  "example": {
+   "answer": "At Larkway, a one-page spec for canceling scheduled business rides caught a fee rule the agent would have missed, before any code was written.",
+   "story": [
+    "The head of Larkway for Business wants business customers to cancel a scheduled airport ride from the booking page. A developer is ready to hand the job to an agent.",
+    "The product lead writes a one-page spec first. While writing the [[acceptance-criteria|acceptance criteria]], the product lead asks a question the request did not cover: what happens if a ride is canceled less than two hours before pickup, after a driver has accepted it? The answer is a late cancellation fee on the monthly invoice and a payment to the driver.",
+    "The agent reads the spec in [[plan-mode|plan mode]] and proposes a plan. The developer notices the plan recalculates the invoice in the booking app instead of using the existing billing service, and changes it. Because the change touches fees, the tech lead, who owns the payments code, approves the design too. Nothing has been built yet.",
+    "The agent then builds six small tasks. The reviewer ticks each acceptance criterion in the [[pull-request|pull request]], including the late-fee path.",
+    "Without the spec, the agent would have built a cancel button with no late-fee rule and a second copy of the billing logic, and the team would have found both in testing or on a customer's invoice."
+   ],
+   "timeline": [
+    {
+     "when": "Monday",
+     "what": "Spec written; late-fee rule found"
+    },
+    {
+     "when": "Monday pm",
+     "what": "Agent plan corrected before coding"
+    },
+    {
+     "when": "Wednesday",
+     "what": "Six tasks built and tested"
+    },
+    {
+     "when": "Thursday",
+     "what": "Reviewer checks each criterion"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "spec-driven-development",
+    "term": "Spec-driven development",
+    "def": "A way of working where a written description of what to build comes first, and code, often written by an AI agent, is produced from it and checked against it."
+   },
+   {
+    "slug": "markdown",
+    "term": "Markdown",
+    "def": "A simple way to format plain text files with symbols, such as # for a heading, that source hosts and most tools display neatly. Agents read it easily."
+   },
+   {
+    "slug": "acceptance-criteria",
+    "term": "Acceptance criteria",
+    "def": "Short, testable statements of what must be true for the work to count as done.",
+    "example": "for example, a cancellation under two hours before pickup shows the late fee"
+   },
+   {
+    "slug": "plan-mode",
+    "term": "Plan mode",
+    "def": "A setting in agent tools such as Claude Code where the agent can read files and propose a plan but cannot change anything until a person approves."
+   },
+   {
+    "slug": "pull-request",
+    "term": "Pull request",
+    "def": "A request to merge a set of changes into the main code. Teammates read it, comment and approve before it merges. GitLab calls it a merge request."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Spec Kit (GitHub repository)",
+    "url": "https://github.com/github/spec-kit"
+   },
+   {
+    "title": "Manage costs effectively: use plan mode (Claude Code docs)",
+    "url": "https://code.claude.com/docs/en/costs"
+   },
+   {
+    "title": "AI-DLC Workflows: scopes and depth (AWS Labs, GitHub)",
+    "url": "https://github.com/awslabs/aidlc-workflows/blob/main/docs/guide/05-scopes-and-depth.md"
+   },
+   {
+    "title": "Spec-Driven Development as Prescribed and as Practiced (arXiv)",
+    "url": "https://arxiv.org/abs/2608.25202"
+   }
+  ],
+  "source_note": "Drawn from the GitHub Spec Kit repository and Claude Code documentation, rewritten as a neutral page on 23 December 2026. Levels of work and the account of existing code added on 26 December 2026, after reading AI-DLC Workflows 2.12.0. The usual default was corrected the same day against a 2026 study of how teams use specs."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-26",
+    "change": "Decision widened to levels of work and approval points; added checking how existing code works before the spec (from the AI-DLC comparison)"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Product lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Any team",
+  "travels": "Practice travels"
+ },
+ "roles": {
+  "does": "pl",
+  "works_with": [
+   "dev",
+   "dr",
+   "dso"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Giving agents a one-line request for a large change",
+   "Specs written after the code",
+   "Specs nobody reviews",
+   "The same steps and approvals for a small fix and a payments change"
+  ],
+  "key_questions": [
+   "Is there a short spec an agent and a reviewer can both check against?",
+   "Who agreed on it?",
+   "For existing code, who checked the agent's account of how it works now?"
+  ],
+  "signs": [
+   "Larger agent tasks start from a reviewed spec",
+   "Reviews compare the change to the spec",
+   "The team has a short written list: for each kind of work, what to write down and who approves"
+  ],
+  "measure": "Agent changes reworked for missing requirements",
+  "depends_on": [
+   "C180"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "A short list of the kinds of work, what to write down for each and who approves. Some teams add a level for risk: work that touches payments or personal data also needs its design approved."
+   },
+   {
+    "kind": "Record",
+    "text": "For larger work, roughly anything over an hour, a one-page spec in the repo: goal, limits and acceptance criteria. It is marked done or archived after the change ships."
+   },
+   {
+    "kind": "People",
+    "text": "A second person who knows the need agrees on the spec, and a developer approves the agent's plan, before any code."
+   },
+   {
+    "kind": "Routine",
+    "text": "For a larger change to an existing system, the agent first writes down how that part works now, and someone who knows it corrects the account."
+   },
+   {
+    "kind": "Routine",
+    "text": "The reviewer checks the change against each acceptance criterion."
+   }
+  ],
+  "status": {
+   "have": "The team has a list of what each kind of work needs and who approves. Larger agent work starts from a spec a second person agreed on and a plan a developer approved, and reviews check the change against the spec.",
+   "partial": "There is a list or some work starts from a spec, but some large work does not, nobody agrees on specs or plans before the code, reviews ignore the spec, or there is no list of what each kind of work needs.",
+   "missing": "Agents build large changes from one-line requests, and no rule asks for more."
+  },
+  "proof": [
+   {
+    "look_at": "Five larger changes",
+    "how": "Pick five recent ones built by agents. Each has a spec agreed on before the code was written, and a review that covers every acceptance criterion.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "The last risky change",
+    "how": "Only if your list adds a level for risk: find the latest agent change at that level. Someone who owns that area approved the design before the code was written.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Work done again",
+    "how": "Count the agent changes reworked because a requirement was missing. For one of them, ask what the spec left out.",
+    "when": "Every 3 months"
+   }
+  ],
+  "proof_example": "Four of five changes had a spec agreed on first, and the fifth began as a small fix that grew. Our list adds a level for risk, and the last payments change had its design approved. Two changes were reworked, down from six. One spec had left out refunds."
+ },
+ "see_also": [
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "Code Generation",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "covered"
+  },
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "Functional Design",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "covered"
+  },
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "Requirements Analysis",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "covered"
+  },
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "Reverse Engineering",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "partial"
+  },
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "Rule: approval gate after each stage",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "covered"
+  },
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "Rule: workflow profiles sized to the work",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "covered"
+  },
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "Scope Definition",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "covered"
+  },
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "Units Generation",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "covered"
+  }
+ ]
+}

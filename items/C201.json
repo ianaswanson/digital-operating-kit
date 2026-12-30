@@ -1,0 +1,410 @@
+{
+ "id": "C201",
+ "number": "14.12",
+ "previous_numbers": [],
+ "area": "Data engineering and platform",
+ "name": "Fine-grained access and masking",
+ "what": "Access by dataset, row and column; sensitive fields masked; access granted to roles, not to named people",
+ "needed_by": "Before first launch",
+ "owner_role": "Platform and operations lead",
+ "notes": "Added 22 Dec 2026. Applies when the team runs its own data platform or lake.",
+ "risk": {
+  "level": "High",
+  "text": "Analysts see personal data they don't need, and one broad permission exposes a whole table of customer or staff records."
+ },
+ "card": {
+  "story": "As a data steward, I want access controlled by role down to rows and columns so that analysts see only the personal data their work needs.",
+  "description": "Permissions by workspace, table, row and column; sensitive columns masked by default; access granted through identity groups mapped to roles, and reviewed quarterly.",
+  "common": [
+   "Role-based access through identity groups",
+   "Row and column security in the warehouse or database",
+   "Dynamic masking for personal columns",
+   "Quarterly access review"
+  ],
+  "open_source": [
+   "Apache Ranger (Apache 2.0): policy-based access for open-source lakes"
+  ],
+  "decision": "Choose how finely to control access: by whole table, or down to rows and columns. The usual default is access through identity groups mapped to roles, never named people, with the raw layer limited to engineers and personal columns masked unless a role needs them. Fully public data needs only simple read access. The tradeoff: row and column rules add setup time and query cost, but one broad grant can expose a whole table."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "14.12",
+  "name": "Fine-grained access and masking",
+  "what": {
+   "answer": "Fine-grained access controls who can see which tables, rows and columns in the platform, with sensitive fields masked by default and access granted by role through groups.",
+   "category": "It is a data security control built into most lakehouse and warehouse platforms: [[rls|row-level security]], [[cls|column-level security]] and [[masking|masking]]. Databricks calls them row filters and column masks; Snowflake calls them row access and masking policies. It works with data classification (8.1).",
+   "analogy": "It is like a library with a public floor, a reading room and a locked archive: most people browse freely, some can request specific boxes, and a few hold keys.",
+   "analogy_breaks": "A library checks people at the door once, but data access is checked on every query, by every tool."
+  },
+  "context": {
+   "center": "Data access",
+   "boxes": [
+    {
+     "label": "Directory groups",
+     "relation": "define roles",
+     "side": "left"
+    },
+    {
+     "label": "Data classification",
+     "relation": "marks sensitive fields",
+     "side": "left"
+    },
+    {
+     "label": "Raw layer",
+     "relation": "engineers only",
+     "side": "right"
+    },
+    {
+     "label": "Curated tables",
+     "relation": "row and column rules",
+     "side": "right"
+    },
+    {
+     "label": "Quarterly review",
+     "relation": "checks who has what",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, analysts see personal data they don't need, and one broad permission exposes a whole table of customers.",
+   "paragraphs": [
+    "A lake brings data together, which is its value and its risk. Trips, pickup addresses, phone numbers and payment status can sit in one place. If access is all-or-nothing by table or workspace, everyone who needs one column gets them all.",
+    "Fine-grained access narrows that. Engineers can reach the raw layer; most analysts can't. In curated tables, [[cls|column-level security]] hides phone numbers from people who only need counts, and [[rls|row-level security]] lets a team see only its own region's rows. [[masking|Masking]] can show a partial value, such as the last four digits. Access goes through groups in the company's sign-in directory, mapped to roles, so it's granted and removed consistently."
+   ],
+   "gains": [
+    "People see only what their work needs",
+    "A single mistake exposes far less",
+    "Access is consistent across tools",
+    "Reviews can check groups rather than individuals"
+   ],
+   "costs": [
+    "Rules take time to design and test",
+    "Some queries fail when they hit hidden columns",
+    "On some platforms admins and table owners bypass the rules, so admin roles must stay small"
+   ],
+   "before": "Every analyst can query riders' phone numbers and home pickup addresses.",
+   "after": "Only support sees phone numbers, for its own region; analysts see trips by area."
+  },
+  "who": {
+   "answer": "Privacy staff and the data lead decide the rules, the platform lead implements them, and the quarterly access review checks them.",
+   "personas": [
+    {
+     "role": "Records and privacy",
+     "icon": "shield",
+     "interaction": "decides who may see which fields",
+     "cares": "Least access that still lets work happen.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "Platform and operations lead",
+     "icon": "lock",
+     "interaction": "builds roles and rules",
+     "cares": "Rules that behave the same in every tool.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "Data lead",
+     "icon": "chart",
+     "interaction": "works within the access each role gives",
+     "cares": "A quick way to request more when justified.",
+     "frequency": "Daily"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "person",
+     "interaction": "never sees it but is protected by it",
+     "cares": "Their phone number and home address seen only when needed.",
+     "frequency": "Never directly"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Sensitive fields are classified, roles are defined as directory groups, each role gets tables, rows and columns, and access is reviewed quarterly.",
+   "zones": [
+    "Decide",
+    "Platform",
+    "Review"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "Classify fields",
+     "detail": "phone = confidential"
+    },
+    {
+     "zone": 0,
+     "icon": "people",
+     "title": "Define roles",
+     "detail": "Directory group per role",
+     "arrow": "map"
+    },
+    {
+     "zone": 1,
+     "icon": "lock",
+     "title": "Lock raw layer",
+     "detail": "Engineers only",
+     "arrow": "restrict"
+    },
+    {
+     "zone": 1,
+     "icon": "eye",
+     "title": "Mask columns",
+     "detail": "Phone hidden from analysts",
+     "arrow": "mask"
+    },
+    {
+     "zone": 1,
+     "icon": "search",
+     "title": "Filter rows",
+     "detail": "Each region, own rows",
+     "arrow": "filter"
+    },
+    {
+     "zone": 2,
+     "icon": "check",
+     "title": "Test as each role",
+     "detail": "Query and confirm",
+     "arrow": "verify"
+    },
+    {
+     "zone": 2,
+     "icon": "clock",
+     "title": "Quarterly review",
+     "detail": "Group members, admin roles",
+     "arrow": "every quarter"
+    }
+   ],
+   "walk": [
+    "Privacy staff classify fields, marking phone numbers and pickup addresses as confidential.",
+    "Each kind of user becomes a role, backed by a group in the sign-in directory, such as Okta, Google Workspace or Microsoft Entra ID, rather than named people.",
+    "The raw layer is limited to engineers.",
+    "[[cls|Column-level security]] or [[masking|masking]] hides confidential columns from roles that don't need them. The rule runs at query time, on every query.",
+    "[[rls|Row-level security]] limits each role to the rows it should see, such as its own region.",
+    "The team tests by querying as each role before rules go live.",
+    "Every quarter, group membership and admin roles are reviewed, because admins may not be limited by these rules."
+   ],
+   "edge_cases": [
+    "What if someone needs a hidden column for one project? Add them to a role for a fixed period, then remove them.",
+    "What if a report connects through one shared account, or holds its own copy of the data? Then the platform's rules no longer see the person viewing. Pass the viewer's own identity through, or repeat the rules in the report tool. Block tools that can do neither.",
+    "What if someone copies a protected table? The copy may have no rules, so attach rules to a sensitivity tag where the platform allows it, and check new tables for personal fields. Test role combinations too, because some platforms add access together."
+   ]
+  },
+  "when": {
+   "answer": "Apply it before any personal or confidential data reaches the platform.",
+   "fit": [
+    "Tables with personal data about riders, drivers or staff",
+    "Shared platforms used by several teams",
+    "Data with mixed sensitivity in one table",
+    "Anything subject to privacy law such as GDPR or a US state privacy law"
+   ],
+   "nofit": [
+    "Fully public data, such as published open datasets",
+    "Tables of totals with no personal or confidential detail"
+   ],
+   "alternative": "For public data, simple read access for everyone is enough."
+  },
+  "example": {
+   "answer": "Column and row rules let scheduled ride analytics go ahead without exposing riders' phone numbers.",
+   "story": [
+    "Larkway's data lead wanted scheduled business rides in the lake for analysis, but the table included riders' phone numbers and pickup addresses, often their homes.",
+    "Privacy staff agreed on three roles: support could see phone numbers for its own region, analysts could see rides without phone or street address, and engineers could reach raw data.",
+    "The platform lead built the roles as directory groups, masked the two columns for analysts and added a region filter for support. They tested each role with sample queries.",
+    "Analysts built their dashboards on areas and dates. The rows were still treated as personal data, because a pattern of trips can point to one person even without a name. In the quarterly review, one support agent who had moved to sales was still in the group and was removed.",
+    "Without fine-grained rules, every analyst would have had riders' phone numbers and home addresses, and the privacy review would have blocked the project."
+   ],
+   "timeline": [
+    {
+     "when": "Week 1",
+     "what": "Three roles agreed with privacy"
+    },
+    {
+     "when": "Week 2",
+     "what": "Columns masked, region filter added"
+    },
+    {
+     "when": "Week 2",
+     "what": "Tested as each role"
+    },
+    {
+     "when": "Week 3",
+     "what": "Analysts build area dashboards"
+    },
+    {
+     "when": "Quarter",
+     "what": "Moved staff member removed"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "rls",
+    "term": "Row-level security",
+    "def": "Rules that limit which rows of a table a user can see, such as only their own region's records."
+   },
+   {
+    "slug": "cls",
+    "term": "Column-level security",
+    "def": "Rules that hide specific columns, such as phone numbers, from users who don't need them."
+   },
+   {
+    "slug": "masking",
+    "term": "Masking",
+    "def": "Showing a hidden or partial version of a value to users without full access, applied when the query runs.",
+    "example": "showing a phone number as ***-***-4821"
+   }
+  ],
+  "sources": [
+   {
+    "title": "Row filters and column masks (Databricks on AWS)",
+    "url": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/filters-and-masks"
+   },
+   {
+    "title": "Understanding Dynamic Data Masking (Snowflake Documentation)",
+    "url": "https://docs.snowflake.com/en/user-guide/security-column-ddm-intro"
+   },
+   {
+    "title": "Row Security Policies (PostgreSQL documentation)",
+    "url": "https://www.postgresql.org/docs/current/ddl-rowsecurity.html"
+   }
+  ],
+  "source_note": "Drawn from the Databricks docs on row filters and column masks and the Snowflake docs on dynamic data masking, read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-22",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Core text made neutral"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Data lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "plat",
+  "works_with": [
+   "sec",
+   "rec",
+   "dl"
+  ]
+ },
+ "fit": {
+  "applies_if": {
+   "any": [
+    "own_data_platform"
+   ]
+  },
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Everyone sees every column",
+   "Personal data copied into wide-open tables",
+   "Access rules different in each tool"
+  ],
+  "key_questions": [
+   "Who can see personal data in the lake?",
+   "Are sensitive columns masked by default?"
+  ],
+  "signs": [
+   "Access is granted by role and dataset",
+   "Sensitive fields are masked"
+  ],
+  "measure": "Users with access to unmasked personal data",
+  "depends_on": [
+   "C109"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "Which fields are personal or confidential, and which roles may see them, decided with privacy staff."
+   },
+   {
+    "kind": "Setting",
+    "text": "All access comes through a directory group for each role, never through a named person. The raw layer is limited to engineers."
+   },
+   {
+    "kind": "Setting",
+    "text": "Personal columns are masked unless a role needs them, and each role sees only its own rows, such as one region."
+   },
+   {
+    "kind": "Setting",
+    "text": "Report tools pass through the identity of the person viewing, or repeat the same rules. Tools that can do neither are blocked, and new tables are checked for personal fields."
+   },
+   {
+    "kind": "Routine",
+    "text": "A review each quarter of group members and admin roles. Extra access for a project has an end date."
+   }
+  ],
+  "status": {
+   "have": "Access comes only through role groups, and only engineers reach raw data. Each role sees only the rows it needs, with personal columns masked by default. Reports and copies follow these rules, and access is reviewed quarterly. Public data needs only read access.",
+   "partial": "Some role groups or masks exist, but some access goes to named people, a role sees raw data, rows or personal columns it does not need, reports or copies escape the rules, or access is not reviewed every quarter.",
+   "missing": "There are no role groups and no masks. Anyone who can get in sees whole tables, personal columns included."
+  },
+  "proof": [
+   {
+    "look_at": "Each role, tried",
+    "how": "Fill a table with made-up people and give it the same rules as the live one. With a test account in each role, open it directly and through a report. Masked columns, hidden rows and the raw layer all stay closed.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "Who sees unmasked data",
+    "how": "Count the accounts that can see unmasked personal columns, admins included. Each one matches a role that needs it.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "Groups against jobs",
+    "how": "Compare each group's members with the jobs they hold now. Remove anyone who has moved or left.",
+    "when": "Every 3 months"
+   }
+  ],
+  "proof_example": "Test accounts in all four roles saw only what they should, directly and in reports. Nine accounts can see phone numbers, down from 14. Two people who had changed jobs were removed."
+ },
+ "see_also": []
+}

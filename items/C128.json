@@ -1,0 +1,449 @@
+{
+ "id": "C128",
+ "number": "9.10",
+ "previous_numbers": [],
+ "area": "Running the team",
+ "name": "Delivery measures",
+ "what": "The five DORA measures, including rework rate, reviewed monthly",
+ "needed_by": "First 90 days",
+ "owner_role": "Tech lead",
+ "notes": "DORA added rework rate as a fifth measure",
+ "risk": {
+  "level": "Low",
+  "text": "The team cannot show whether it is getting faster or creating more rework, weakening its case for funding."
+ },
+ "card": {
+  "story": "As a platform lead, I want deploy frequency, lead time, failure rate, recovery time and rework rate reviewed monthly so that we spot slowdowns before users feel them.",
+  "description": "DORA is a long-running research program that uses five measures of how fast and how safely a team delivers software, and links them to better results for the organization. The team pulls them from its source host and deploy history each month and discusses trends, not individual scores.",
+  "common": [
+   "DORA five measures and Quick Check (dora.dev)",
+   "Deployment history from the pipeline, for example GitHub Actions or GitLab CI/CD",
+   "DX (Atlassian) or LinearB"
+  ],
+  "open_source": [
+   "Apache DevLake (Apache 2.0), collects GitHub and deploy data into DORA dashboards"
+  ],
+  "decision": "Choose how to collect the numbers: a small script, an open source tool such as Apache DevLake, or a paid product. The usual default is to start with a script over deployment, change and incident records the team already has, reviewed monthly as team trends and never as individual scores. The tradeoff: a script is cheap and under your control but needs upkeep, while a product is polished but adds a vendor."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "9.10",
+  "name": "Delivery measures",
+  "what": {
+   "answer": "Delivery measures are five numbers, defined by the [[dora|DORA]] research program, that show how fast and how safely a team gets changes to production, reviewed together once a month.",
+   "category": "It is a measurement practice. The five measures come from source host and deploy history, either by a small script or a tool such as Apache DevLake. It sits next to [[slo|service level objectives]], which measure how well a running service behaves, while these measure how well the team changes it.",
+   "analogy": "It is like a clinic tracking wait times and repeat visits: the numbers do not treat anyone, but a rising trend tells the staff where to look.",
+   "analogy_breaks": "Clinic numbers are often compared between clinics, while [[dora|DORA]] measures are meant for a team to compare with itself over time, not to rank teams or people."
+  },
+  "context": {
+   "center": "Delivery measures",
+   "boxes": [
+    {
+     "label": "Source history",
+     "relation": "gives change times",
+     "side": "left"
+    },
+    {
+     "label": "Deploy pipeline",
+     "relation": "records deploys",
+     "side": "left"
+    },
+    {
+     "label": "Incident log",
+     "relation": "marks failures",
+     "side": "left"
+    },
+    {
+     "label": "Monthly review",
+     "relation": "reads the trends",
+     "side": "right"
+    },
+    {
+     "label": "Executive sponsor",
+     "relation": "sees the summary",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without them, a team cannot tell whether it is getting faster or slower, or safer or riskier, until customers feel the result.",
+   "paragraphs": [
+    "Teams usually judge their own speed by feel. Feelings miss slow trends. Reviews might take a day longer each quarter, or one in four deploys might start needing a quick fix, and nobody notices until a launch slips or an outage lands. Leaders asking 'how is the team doing' get stories, not evidence.",
+    "[[dora|DORA]] spent over a decade studying thousands of teams and found a small set of measures that track healthy delivery. Three measure speed: how long a change takes to reach production, how often the team deploys, and how fast it recovers from a failed deploy. Two measure stability: how often a deploy fails, and how many deploys are unplanned fixes for production problems. Looking at all five together stops a team from getting faster by getting careless."
+   ],
+   "gains": [
+    "Slowdowns and rising failure rates show up early",
+    "Process changes can be judged by their effect",
+    "Leaders get a short, honest summary of delivery health",
+    "Speed and stability are weighed together"
+   ],
+   "costs": [
+    "Someone must define what counts as a deploy and a failure, and keep it consistent",
+    "Collecting the data takes a script or a tool and some upkeep",
+    "Numbers can be gamed or misused to rank people if the team is not careful"
+   ],
+   "before": "The team says it ships 'pretty often', and nobody notices [[lead-time|lead time]] has doubled since spring.",
+   "after": "The monthly chart shows [[lead-time|lead time]] rising, and the team finds reviews are waiting two days to start."
+  },
+  "who": {
+   "answer": "The tech lead keeps the numbers, the team discusses them monthly, and leaders read a short summary.",
+   "personas": [
+    {
+     "role": "Tech lead",
+     "icon": "chart",
+     "interaction": "builds the report and runs the monthly look",
+     "cares": "That trends lead to one concrete change.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "Platform and operations lead",
+     "icon": "shield",
+     "interaction": "owns the deploy and incident data",
+     "cares": "That every deploy and failure is recorded the same way.",
+     "frequency": "Every deploy"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "uses it as evidence when asking for time to fix friction",
+     "cares": "That the numbers are about the team, never about individuals.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "Executive sponsor",
+     "icon": "building",
+     "interaction": "reads the summary",
+     "cares": "Whether the team is getting healthier over time.",
+     "frequency": "Quarterly"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "person",
+     "interaction": "never sees it but feels it when it fails",
+     "cares": "That fixes arrive quickly and do not break other things.",
+     "frequency": "Only when something breaks"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Deploy and incident records are joined to source history to compute the five measures each month, and the team reads the trend and picks one thing to improve.",
+   "zones": [
+    "Source and cloud",
+    "Report",
+    "Team review"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "git",
+     "title": "Merge a change",
+     "detail": "Commit time stored in Git"
+    },
+    {
+     "zone": 0,
+     "icon": "pipeline",
+     "title": "Deploy it",
+     "detail": "Deployment record in pipeline",
+     "arrow": "pipeline runs"
+    },
+    {
+     "zone": 0,
+     "icon": "alert",
+     "title": "Tag failures",
+     "detail": "Label: caused-by-deploy",
+     "arrow": "if it breaks"
+    },
+    {
+     "zone": 1,
+     "icon": "gear",
+     "title": "Collect monthly",
+     "detail": "Script or DevLake pulls records",
+     "arrow": "month end"
+    },
+    {
+     "zone": 1,
+     "icon": "chart",
+     "title": "Compute five",
+     "detail": "Lead time, frequency, fail rate...",
+     "arrow": "calculate"
+    },
+    {
+     "zone": 2,
+     "icon": "people",
+     "title": "Read the trends",
+     "detail": "30 minutes, whole team",
+     "arrow": "share"
+    },
+    {
+     "zone": 2,
+     "icon": "flag",
+     "title": "Pick one change",
+     "detail": "e.g. start reviews in 1 day",
+     "arrow": "decide",
+     "person": "Team agrees"
+    },
+    {
+     "zone": 1,
+     "icon": "doc",
+     "title": "Send summary",
+     "detail": "Half page to leadership",
+     "arrow": "report"
+    }
+   ],
+   "walk": [
+    "Every change has a commit time in Git history, recorded before it is reviewed and merged. That is the start of [[lead-time|change lead time]].",
+    "Every deploy through the [[pipeline|pipeline]] creates a deployment record. That gives the end of [[lead-time|lead time]] and the count for [[deployment-frequency|deployment frequency]].",
+    "When a deploy causes a problem, the incident is labeled as caused by a deploy, with the time it started and the time it was fixed. That feeds [[change-fail-rate|change fail rate]] and recovery time. Unplanned fix deploys feed [[rework-rate|rework rate]].",
+    "At month end, a script, the open source tool Apache DevLake, or a paid product such as DX (bought by Atlassian in 2025) or LinearB pulls these records together.",
+    "It computes the five measures: [[lead-time|change lead time]], [[deployment-frequency|deployment frequency]], [[recovery-time|failed deployment recovery time]], [[change-fail-rate|change fail rate]] and [[rework-rate|deployment rework rate]].",
+    "The team spends 30 minutes on the trends, not single numbers. A rising line is the signal.",
+    "The team agrees on one change to try in the next cycle, such as starting every review within a working day.",
+    "The tech lead sends leadership a half-page summary with the trends and the chosen change."
+   ],
+   "edge_cases": [
+    "What if one deploy skews the month? Look at three-month trends, and note unusual events in the summary.",
+    "What if someone asks for numbers per person? [[dora|DORA]]'s guide says the measures apply to one application or service at a time and are for improving over time, not competing. Per-person scores invite gaming and hide the real causes.",
+    "What if the numbers look good but customers still wait? The clock starts when code is committed, so waiting for a decision or design does not show. Track how long items take on the work board too."
+   ]
+  },
+  "when": {
+   "answer": "Start once the team deploys through a [[pipeline|pipeline]] regularly, usually within the first 90 days.",
+   "fit": [
+    "Teams that deploy their own services through automated [[pipeline|pipelines]]",
+    "Checking whether a process change actually helped",
+    "Giving leaders an honest view of delivery health",
+    "Spotting a slow rise in failed deploys"
+   ],
+   "nofit": [
+    "Ranking or rating individual people",
+    "Comparing very different teams against each other",
+    "Services the team does not deploy itself, such as rented software"
+   ],
+   "alternative": "Before automated deploys exist, teams use [[dora|DORA]]'s short online Quick Check survey to get a rough starting picture."
+  },
+  "example": {
+   "answer": "The monthly look showed rising rework on Larkway's business booking service, which led the team to fix its test copy and bring rework back down.",
+   "story": [
+    "The team deployed the scheduled rides for business service several times a week. In the June review, [[deployment-frequency|deployment frequency]] looked fine, but [[rework-rate|rework rate]] had climbed: one in three deploys was an unplanned fix for a production problem.",
+    "The data lead traced the fix deploys. Most followed changes to the price step. In the test copy, a stand-in for the AI price model never returned a high estimate, so the path that sends high prices to a person for review was never exercised before release.",
+    "The team agreed on one change: make the stand-in return a spread of prices, including high ones, and add an automated test for the review path. A developer did it in the next cycle.",
+    "By August, [[rework-rate|rework rate]] was back to about one in ten, and the summary to the CTO showed the trend with the reason.",
+    "Without the measures, the team would have felt busy fixing things without seeing the pattern, and business customers would have kept seeing stuck bookings whenever a high price came up."
+   ],
+   "timeline": [
+    {
+     "when": "June review",
+     "what": "Rework rate at one in three deploys"
+    },
+    {
+     "when": "June",
+     "what": "Fix deploys traced to price step"
+    },
+    {
+     "when": "July",
+     "what": "Test stand-in returns high prices"
+    },
+    {
+     "when": "July",
+     "what": "Review path test added"
+    },
+    {
+     "when": "August",
+     "what": "Rework rate near one in ten"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "dora",
+    "term": "DORA",
+    "def": "DevOps Research and Assessment, a long-running research program, now part of Google Cloud, that studies what makes software teams effective and publishes the delivery measures."
+   },
+   {
+    "slug": "slo",
+    "term": "Service level objective (SLO)",
+    "def": "A target for how well a running service behaves, such as 99.5 percent of page loads under two seconds."
+   },
+   {
+    "slug": "pipeline",
+    "term": "Pipeline",
+    "def": "An automated sequence of steps that runs when code changes, such as testing and then deploying it. Common tools include GitHub Actions, GitLab CI and CircleCI."
+   },
+   {
+    "slug": "lead-time",
+    "term": "Change lead time",
+    "def": "How long a change takes from being committed in Git to running in production."
+   },
+   {
+    "slug": "deployment-frequency",
+    "term": "Deployment frequency",
+    "def": "How often the team deploys to production, or the time between deploys."
+   },
+   {
+    "slug": "change-fail-rate",
+    "term": "Change fail rate",
+    "def": "The share of deploys that need immediate fixing, such as a rollback or an urgent patch."
+   },
+   {
+    "slug": "rework-rate",
+    "term": "Deployment rework rate",
+    "def": "The share of deploys that are unplanned and happen because of a production problem. It is the newest of the five measures."
+   },
+   {
+    "slug": "recovery-time",
+    "term": "Failed deployment recovery time",
+    "def": "How long it takes to get the service working again after a deploy causes a problem."
+   }
+  ],
+  "sources": [
+   {
+    "title": "DORA's software delivery performance metrics (dora.dev)",
+    "url": "https://dora.dev/guides/dora-metrics/"
+   },
+   {
+    "title": "Apache DevLake",
+    "url": "https://devlake.apache.org/"
+   },
+   {
+    "title": "DORA Quick Check (dora.dev)",
+    "url": "https://dora.dev/quickcheck/"
+   },
+   {
+    "title": "Atlassian completes acquisition of DX (Business Wire)",
+    "url": "https://www.businesswire.com/news/home/20251110683591/en/Atlassian-Completes-Acquisition-of-DX-Advancing-Engineering-Intelligence-for-Enterprises/"
+   }
+  ],
+  "source_note": "Drawn from dora.dev's metrics guide, the Apache DevLake site and Atlassian's November 2025 announcement on DX. Page dated 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Tech lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "tl",
+  "works_with": [
+   "plat",
+   "dev"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Measuring speed only",
+   "Using measures to judge individuals",
+   "Measures nobody looks at"
+  ],
+  "key_questions": [
+   "How often do we deploy, and how often does it break?",
+   "How long does a change take from commit to production, and where does it wait before that?"
+  ],
+  "signs": [
+   "The team tracks a few delivery measures over time",
+   "Measures inform retrospectives"
+  ],
+  "measure": "The five DORA measures: change lead time, deployment frequency, failed deployment recovery time, change fail rate and deployment rework rate",
+  "depends_on": [
+   "C057",
+   "C087"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Record",
+    "text": "A record of every deployment, with its time and the change it carried."
+   },
+   {
+    "kind": "Setting",
+    "text": "Incidents caused by a deployment are labeled, with start and fix times."
+   },
+   {
+    "kind": "Tool",
+    "text": "A script or product that turns those records into the five measures."
+   },
+   {
+    "kind": "Written rule",
+    "text": "The numbers describe the team and are never used to judge one person."
+   },
+   {
+    "kind": "Routine",
+    "text": "A 30-minute monthly look at the trends that ends with one thing to try."
+   }
+  ],
+  "status": {
+   "have": "The five measures come from real records, and the monthly review is in the calendar.",
+   "partial": "Only some measures are collected, the numbers are guesses, or nobody looks at them together.",
+   "missing": "Nobody can say how often the team deploys or how often a deployment causes trouble."
+  },
+  "proof": [
+   {
+    "look_at": "A check by hand",
+    "how": "Pick one deployment and work out its lead time from the raw records. The report shows the same number.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "What changed",
+    "how": "The notes from the last three reviews each name one thing the team tried.",
+    "when": "Every quarter"
+   }
+  ],
+  "proof_example": "Lead time checked by hand on one release and it matched. The last three reviews each led to one change.",
+  "small_team": "Start with two: how often you deploy, and how often a deployment causes a problem. Add the others once those are trusted."
+ },
+ "see_also": [
+  {
+   "framework": "DORA capability catalog",
+   "item": "Visibility of work in the value stream",
+   "url": "https://dora.dev/capabilities",
+   "match": "covered"
+  }
+ ]
+}

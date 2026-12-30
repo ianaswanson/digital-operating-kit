@@ -1,0 +1,31 @@
+{
+ "about": "Traits describe a group: a whole company or one part of one. A group answers each trait once. Items use them to say when they apply at all (applies_if) and when they matter more (matters_more). Presets are common combinations.",
+ "traits": [
+  {"id": "outside_users", "short": "Outside users", "question": "Do people outside the group use what you build: the public, customers or partners?"},
+  {"id": "staff_users", "short": "Staff users", "question": "Do your own organization's staff use what you build?"},
+  {"id": "charges", "short": "Charges money", "question": "Do you charge for it: subscriptions, payments, invoices?"},
+  {"id": "many_products", "short": "Many products", "question": "Do you run more than one product or service?"},
+  {"id": "many_teams", "short": "Many teams", "question": "Do more than one team build and run them?"},
+  {"id": "public_sector", "short": "Public sector", "question": "Do public-sector rules apply: public records, public procurement, public accountability?"},
+  {"id": "software_is_product", "short": "Software is the product", "question": "Is the software itself what you offer, rather than a tool that supports a service you deliver?"},
+  {"id": "parent_org", "short": "Part of a larger organization", "question": "Is there a larger organization above you, with central IT or shared rules you must work within?"},
+  {"id": "ai_in_product", "short": "AI in the product", "question": "Does what you build use AI models to answer, decide or generate for its users?"},
+  {"id": "own_data_platform", "short": "Own data platform", "question": "Do you run your own data platform: pipelines, a lake or warehouse, shared datasets?"},
+  {"id": "ships_app", "short": "Ships an app", "question": "Do you ship an app that people install on a phone, tablet or computer?"},
+  {"id": "regulated_data", "short": "Regulated data", "question": "Do you handle data with its own rules: health, payment card, student or children's data?"}
+ ],
+ "presets": [
+  {"id": "one-product-one-team", "name": "Software group: one product, one team",
+   "traits": {"outside_users": true, "charges": true, "software_is_product": true}},
+  {"id": "one-product-many-teams", "name": "Software group: one product, many teams",
+   "traits": {"outside_users": true, "charges": true, "software_is_product": true, "many_teams": true}},
+  {"id": "many-products", "name": "Software group: many products",
+   "traits": {"outside_users": true, "charges": true, "software_is_product": true, "many_teams": true, "many_products": true}},
+  {"id": "digital-service-company", "name": "Digitally native service company",
+   "traits": {"outside_users": true, "charges": true, "staff_users": true}},
+  {"id": "internal-digital-team", "name": "Internal digital team",
+   "traits": {"staff_users": true, "parent_org": true}},
+  {"id": "government-team", "name": "Government team",
+   "traits": {"outside_users": true, "staff_users": true, "public_sector": true, "parent_org": true}}
+ ]
+}

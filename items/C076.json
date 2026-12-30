@@ -1,0 +1,497 @@
+{
+ "id": "C076",
+ "number": "5.11",
+ "previous_numbers": [],
+ "area": "Cloud platform",
+ "name": "Infrastructure as code",
+ "what": "Cloud resources described in text files, built by a tool such as Terraform or OpenTofu, and reviewed like any other change",
+ "needed_by": "Before first launch",
+ "owner_role": "Platform and operations lead",
+ "notes": "",
+ "risk": {
+  "level": "Medium",
+  "text": "Cloud settings are clicked together by hand, cannot be rebuilt after a failure, and drift without review."
+ },
+ "card": {
+  "story": "As a platform lead, I want cloud resources defined in code and reviewed in pull requests so that any environment can be rebuilt exactly and every change has a reviewer.",
+  "description": "Instead of clicking in the cloud's web console, resources are described in text files kept with the team's code. A pipeline applies them, so changes are reviewed, versioned and repeatable, and it is easy to spot when someone has changed the cloud by hand.",
+  "common": [
+   "Terraform (source-available since 2023, no longer open source)",
+   "A cloud's own tool, for example AWS CloudFormation or Azure Bicep",
+   "A preview of each change, posted on the pull request by the pipeline"
+  ],
+  "open_source": [
+   "OpenTofu (MPL 2.0, open fork of Terraform)",
+   "Checkov (Apache 2.0, IaC security scanning)"
+  ],
+  "decision": "Choose which tool describes your infrastructure: one that works across providers, or a single cloud's own. The usual default is a cross-provider tool when you use more than one platform, and the cloud's own tool when everything runs in one place. Either way, pull requests show the planned change and only the pipeline applies it to production. The tradeoff: a cross-provider tool is portable but often keeps a state file you must guard, while a single-cloud tool is simpler but ties you to that cloud."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "5.11",
+  "name": "Infrastructure as code",
+  "what": {
+   "answer": "Infrastructure as code means you describe your cloud setup, such as web apps, databases, networks and permissions, in text files kept in the team's [[repository|repository]], and a [[pipeline|pipeline]] builds the real thing from those files.",
+   "category": "It is a practice, carried out with a tool: [[terraform|Terraform]] and its open source fork [[opentofu|OpenTofu]] work across many clouds, Pulumi does the same in ordinary programming languages, and each big cloud has its own single-cloud option, such as AWS CloudFormation or Azure Bicep. It sits between the team's code [[repository|repository]] and the cloud, next to the [[pipeline|pipeline]] that deploys the application itself.",
+   "analogy": "It is like an architect's drawing set under change control: the building is built from the drawings, and every change starts as a revised drawing that someone signs off.",
+   "analogy_breaks": "A building is built once, but cloud resources can be torn down and rebuilt from the same files in minutes, so the files are used again and again."
+  },
+  "context": {
+   "center": "Infrastructure as code",
+   "boxes": [
+    {
+     "label": "Code repository",
+     "relation": "stores the files",
+     "side": "left"
+    },
+    {
+     "label": "Reviewer",
+     "relation": "approves each change",
+     "side": "left"
+    },
+    {
+     "label": "Developer",
+     "relation": "edits the files",
+     "side": "left"
+    },
+    {
+     "label": "CI pipeline",
+     "relation": "applies the change",
+     "side": "right"
+    },
+    {
+     "label": "Cloud account",
+     "relation": "runs the resources",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, the cloud setup lives in someone's clicks in a web console, so nobody can say exactly what exists, who changed it, or how to rebuild it.",
+   "paragraphs": [
+    "Most teams start by clicking through the cloud's [[azure-portal|web console]] to create a database or a web app. That works until something breaks. Then the questions start. Which settings did we pick? Who opened that firewall rule last month? Can we make a test copy that really matches production? Clicks leave no reviewable record, and two people clicking will build two slightly different things.",
+    "With infrastructure as code, the files are the record. Opening a firewall rule becomes a few changed lines in a [[pull-request|pull request]] that a teammate reads before it goes live. If an environment is lost, the same files rebuild it, and backups (5.10) put the data back."
+   ],
+   "gains": [
+    "Every change has an author, a reviewer and a date in Git history",
+    "Test and production are built from the same files, so they match",
+    "A lost environment can be rebuilt in hours instead of days, with its data restored from backups (5.10)",
+    "Hand edits to resources in the files show up as [[drift|drift]] at the next check"
+   ],
+   "costs": [
+    "Learning [[terraform|Terraform]] or a similar tool takes a developer a few weeks",
+    "Urgent small fixes take longer, because they go through review",
+    "[[terraform|Terraform]] and [[opentofu|OpenTofu]] keep a [[state-file|state file]] that must be stored and locked safely"
+   ],
+   "before": "A developer rebuilds the test database from memory and gets the backup settings wrong.",
+   "after": "A reviewer reads a six-line change, approves it, and test and production are built the same way."
+  },
+  "who": {
+   "answer": "Developers write the files, a second person reviews every change, and everyone else relies on the result without seeing it.",
+   "personas": [
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "writes and changes the files",
+     "cares": "That a change does exactly what the preview said it would.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Platform and operations lead",
+     "icon": "shield",
+     "interaction": "configures the [[pipeline|pipeline]] and approves production changes",
+     "cares": "That nobody changes production outside the files.",
+     "frequency": "Every production change"
+    },
+    {
+     "role": "Data engineer",
+     "icon": "database",
+     "interaction": "uses databases that are built the same way each time",
+     "cares": "That the test reporting database matches production.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "IT security",
+     "icon": "eye",
+     "interaction": "reads the change history during audits",
+     "cares": "Proof of who changed what, when, and who approved it.",
+     "frequency": "A few times a year"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "never sees it but feels it when it fails",
+     "cares": "That the business booking site is back quickly after an outage.",
+     "frequency": "Only when something breaks"
+    }
+   ]
+  },
+  "how": {
+   "answer": "You edit a file, a tool compares it with what is running in the cloud and previews the differences, a person approves, and a [[pipeline|pipeline]] makes the cloud match the file.",
+   "zones": [
+    "Laptop",
+    "Source host",
+    "Cloud"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "code",
+     "title": "Edit the file",
+     "detail": "main.tf: add a storage bucket"
+    },
+    {
+     "zone": 0,
+     "icon": "search",
+     "title": "Preview locally",
+     "detail": "tofu plan",
+     "arrow": "run"
+    },
+    {
+     "zone": 1,
+     "icon": "git",
+     "title": "Open pull request",
+     "detail": "Branch: add-receipt-storage",
+     "arrow": "push"
+    },
+    {
+     "zone": 1,
+     "icon": "pipeline",
+     "title": "Automated checks",
+     "detail": "Lint and plan in CI",
+     "arrow": "triggers"
+    },
+    {
+     "zone": 1,
+     "icon": "eye",
+     "title": "Review the diff",
+     "detail": "1 to add, 0 to change, 0 to delete",
+     "arrow": "results posted",
+     "person": "Reviewer approves"
+    },
+    {
+     "zone": 1,
+     "icon": "check",
+     "title": "Merge to main",
+     "detail": "Approval saved in Git history",
+     "arrow": "approved"
+    },
+    {
+     "zone": 2,
+     "icon": "cloud",
+     "title": "Apply to cloud",
+     "detail": "Signs in with no stored password",
+     "arrow": "deploys"
+    },
+    {
+     "zone": 2,
+     "icon": "clock",
+     "title": "Check for drift",
+     "detail": "Nightly plan flags hand edits",
+     "arrow": "every night"
+    }
+   ],
+   "walk": [
+    "A developer adds a storage bucket for business ride receipts to a [[terraform|Terraform]] file in the team's [[repository|repository]], reusing a [[module|module]] instead of writing every setting by hand.",
+    "Before sharing it, they run a [[what-if|plan]] command. It lists what would change in the cloud without changing anything.",
+    "They push the change on a branch and open a [[pull-request|pull request]].",
+    "The [[pipeline|pipeline]] checks the file for mistakes and posts its own [[what-if|plan]] result on the [[pull-request|pull request]].",
+    "A teammate reads the code change and the preview. One new resource and nothing deleted is what they expected, so they approve.",
+    "Merging puts the change on the main branch, with the approval recorded in Git history.",
+    "The [[pipeline|pipeline]] signs in to the cloud with a [[federated-credential|federated credential]] and applies the file. The cloud now matches the file.",
+    "A scheduled run repeats the preview every night. A difference usually means someone changed the cloud by hand, which is called [[drift|drift]]. The check covers only resources the files describe, so teams also search the cloud for resources that are missing from the files."
+   ],
+   "edge_cases": [
+    "What if someone fixes production by hand during an outage? That is fine in an emergency, but the fix must be copied into the files afterward, or the next deploy will undo it.",
+    "What if the preview shows a delete nobody expected? The reviewer rejects the [[pull-request|pull request]] and nothing changes in the cloud.",
+    "What if a resource is removed from the file? [[terraform|Terraform]] and [[opentofu|OpenTofu]] plan to delete it, and the [[what-if|plan]] shows the delete so the reviewer sees it first. Some single-cloud tools leave it running unless a special mode is used."
+   ]
+  },
+  "when": {
+   "answer": "It pays off for anything that must exist in more than one environment, last more than a few weeks, or outlive the person who built it.",
+   "fit": [
+    "Production services and their test copies",
+    "Networks, firewalls and permissions, where one wrong click is costly",
+    "Anything an auditor or a large customer may ask about later",
+    "Setups rebuilt often, such as a fresh test environment for each project"
+   ],
+   "nofit": [
+    "A one-afternoon experiment you will delete tonight",
+    "Software you rent and configure only in its own admin screens",
+    "A setting the cloud provider does not expose to these tools yet"
+   ],
+   "alternative": "For short experiments, teams click in the [[azure-portal|web console]] inside a separate [[subscription|sandbox account]] that is wiped on a schedule."
+  },
+  "example": {
+   "answer": "Larkway used its infrastructure files to build an exact test copy of the business booking system, and the preview step caught a mistake that would have removed production backups.",
+   "story": [
+    "Nadia, who runs Larkway for Business, wants scheduled airport rides for business live by 2 March. The developers need a test copy that matches production exactly, so they can try monthly invoicing without touching real bookings.",
+    "Because the team keeps its cloud setup in [[terraform|Terraform]] files, Jess, a developer, builds the test copy by running the same files with a different environment name. It takes twenty minutes, and Leo, the data engineer, gets a reporting database set up exactly like the real one, filled with test data.",
+    "In mid February, the [[what-if|plan]] result on a [[pull-request|pull request]] shows that a change would remove the production database's backup policy. The platform lead, reviewing, asks why. Jess finds a typo in a [[module|module]] setting and fixes it. Nothing reached the cloud.",
+    "Two weeks after launch, the nightly [[drift|drift]] check flags a firewall rule someone opened by hand while debugging. The platform lead closes it through a [[pull-request|pull request]], and the history shows when it was closed and who approved it.",
+    "Without the files, the test copy would have been rebuilt from memory, and the backup removal or the open firewall rule could have stayed hidden until an outage or an audit."
+   ],
+   "timeline": [
+    {
+     "when": "2 January",
+     "what": "Test copy built from the same files"
+    },
+    {
+     "when": "13 February",
+     "what": "Preview catches a backup policy removal"
+    },
+    {
+     "when": "2 March",
+     "what": "Business rides go live"
+    },
+    {
+     "when": "16 March",
+     "what": "Nightly check flags a hand-made rule"
+    },
+    {
+     "when": "17 March",
+     "what": "Rule closed through a pull request"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "repository",
+    "term": "Repository",
+    "def": "A folder of files tracked by Git, kept on a source host such as GitHub, GitLab or Bitbucket, that keeps every past version and who changed it.",
+    "example": "for example, a repository named larkway-infra holding the team's cloud files"
+   },
+   {
+    "slug": "pull-request",
+    "term": "Pull request",
+    "def": "A request to merge a set of changes into the main version of the files. Teammates read it, comment and approve before it is merged. GitLab calls it a merge request."
+   },
+   {
+    "slug": "pipeline",
+    "term": "Pipeline",
+    "def": "An automated sequence of steps that runs when code changes, such as checking files and then deploying them, run by a CI service such as GitHub Actions or GitLab CI/CD."
+   },
+   {
+    "slug": "azure-portal",
+    "term": "Web console",
+    "def": "The cloud provider's website for managing resources by pointing and clicking, such as the AWS Management Console, Google Cloud console or Azure portal. Changes made there leave no reviewable file behind."
+   },
+   {
+    "slug": "terraform",
+    "term": "Terraform",
+    "def": "A widely used infrastructure-as-code tool that works across many clouds through plug-ins. It is made by HashiCorp, now owned by IBM, and since 2023 its license allows use but is no longer open source."
+   },
+   {
+    "slug": "opentofu",
+    "term": "OpenTofu",
+    "def": "An open source fork of Terraform, started in 2023 after the license change and now run under the Linux Foundation. It reads the same files and is designed as a drop-in replacement.",
+    "example": "for example, a team can switch by installing OpenTofu and running tofu instead of terraform"
+   },
+   {
+    "slug": "state-file",
+    "term": "State file",
+    "def": "A file in which Terraform or OpenTofu records which real cloud resources match which lines of code. It can contain secrets, so teams store it in protected cloud storage and lock it during each run."
+   },
+   {
+    "slug": "what-if",
+    "term": "Plan",
+    "def": "A command that shows what a deployment would create, change or delete, without making any change. Terraform and OpenTofu call it plan; Azure Bicep calls it what-if."
+   },
+   {
+    "slug": "drift",
+    "term": "Drift",
+    "def": "A difference between what the files say and what is actually running, usually caused by someone changing the cloud by hand."
+   },
+   {
+    "slug": "module",
+    "term": "Module",
+    "def": "A reusable, pre-tested block of infrastructure code. Public registries, such as the Terraform and OpenTofu registries, publish many.",
+    "example": "for example, a standard storage bucket with logging and backups already turned on"
+   },
+   {
+    "slug": "federated-credential",
+    "term": "Federated credential",
+    "def": "A setting that lets a pipeline prove who it is to the cloud with a short-lived token, so no password or secret key is stored in the CI service."
+   },
+   {
+    "slug": "subscription",
+    "term": "Sandbox account",
+    "def": "A separate cloud account for experiments, with its own bill and rules, that can be wiped without touching real services."
+   }
+  ],
+  "sources": [
+   {
+    "title": "terraform plan command reference (HashiCorp Developer)",
+    "url": "https://developer.hashicorp.com/terraform/cli/commands/plan"
+   },
+   {
+    "title": "OpenTofu",
+    "url": "https://opentofu.org/"
+   },
+   {
+    "title": "Install Terraform (HashiCorp Developer)",
+    "url": "https://developer.hashicorp.com/terraform/install"
+   }
+  ],
+  "source_note": "Drawn from HashiCorp's terraform plan reference, the OpenTofu project site and Terraform release listings (Terraform 1.17, OpenTofu 1.13 current), read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Core text made neutral"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Platform and operations lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "plat",
+  "works_with": [
+   "dev",
+   "arch"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Changes made by clicking in the console",
+   "Infrastructure code that no longer matches reality",
+   "One giant file nobody dares change",
+   "The state file kept on one laptop, or readable by everyone, though it can hold secrets"
+  ],
+  "key_questions": [
+   "Could we rebuild production from code?",
+   "Do console changes get detected?"
+  ],
+  "signs": [
+   "All infrastructure is created from reviewed code",
+   "Drift is detected and fixed"
+  ],
+  "measure": "Resources not managed by code",
+  "depends_on": [
+   "C035",
+   "C066"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Tool",
+    "text": "One tool that builds cloud resources from text files, kept in the repository and split into parts small enough to review."
+   },
+   {
+    "kind": "Setting",
+    "text": "Each pull request shows what would change in the cloud, and a teammate approves it."
+   },
+   {
+    "kind": "Setting",
+    "text": "Only the pipeline applies changes to production."
+   },
+   {
+    "kind": "Setting",
+    "text": "If the tool keeps a state file, it sits in shared, protected storage that few people can read, because it can hold secrets."
+   },
+   {
+    "kind": "Routine",
+    "text": "A scheduled check looks for changes made by hand and for resources missing from the files. An emergency fix made by hand is copied into the files afterward."
+   }
+  ],
+  "status": {
+   "have": "Cloud resources are built from reviewed files, and only the pipeline changes production. Any state file is protected, and changes made by hand are found and fixed.",
+   "partial": "Some resources are in files, but others were made by hand, changes skip review or go to production from a laptop, the state file is unprotected, or nobody checks for changes made by hand.",
+   "missing": "People click cloud resources together by hand, and no files describe them."
+  },
+  "proof": [
+   {
+    "look_at": "A rebuild",
+    "how": "Build a fresh test copy from the files alone, in a non-production account with made-up data. Write down anything that had to be added by hand, then delete the copy.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "A planted change",
+    "how": "In a test account, change a harmless label by hand. The next scheduled check reports it.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Resources outside the files",
+    "how": "Count what runs in the cloud but is not in the files. The number falls or stays at zero.",
+    "when": "Monthly"
+   }
+  ],
+  "proof_example": "The test copy took 35 minutes and needed one setting by hand, now in the files. The planted change was reported the next morning. Four older resources are still outside the files, down from nine.",
+  "small_team": "A lone developer has no teammate to approve changes. Reading the preview before every merge counts as your review. Still let only the pipeline apply it, and get a second opinion on any change that deletes something."
+ },
+ "see_also": [
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "Environment Provisioning",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "covered"
+  },
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "Infrastructure Design",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "covered"
+  },
+  {
+   "framework": "AWS Well-Architected DevOps Guidance",
+   "item": "Everything as code",
+   "url": "https://docs.aws.amazon.com/wellarchitected/latest/devops-guidance/the-devops-sagas.html",
+   "match": "covered"
+  },
+  {
+   "framework": "DORA capability catalog",
+   "item": "Flexible infrastructure",
+   "url": "https://dora.dev/capabilities",
+   "match": "covered"
+  }
+ ]
+}

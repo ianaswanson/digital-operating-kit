@@ -1,0 +1,444 @@
+{
+ "id": "C236",
+ "number": "8.14",
+ "previous_numbers": [],
+ "area": "Data",
+ "name": "Consent and privacy choices",
+ "what": "When you must ask people before using their data or contacting them, how you record the answer, and how they change their mind",
+ "needed_by": "Before first launch",
+ "owner_role": "Product lead",
+ "notes": "The privacy notice (8.13) tells people what you do. This item covers the times you must ask, or give people a way to say no. Consent to take part in user research is in 2.1",
+ "risk": {
+  "level": "High",
+  "text": "People are tracked or emailed without a yes the group can prove, or cannot find how to say no, which brings complaints, fines and data it may have to delete."
+ },
+ "card": {
+  "story": "As a customer, I want a clear yes or no for the things that are up to me, and an easy way to change my mind, so that I stay in control of my data.",
+  "description": "The team lists each use of personal data and each kind of message, and decides which need a yes first, which need a way to say no, and which need neither. It asks at the moment the question makes sense, records each answer, and makes the product obey it. \"We need no consent\" is a valid answer, written down with the reason.",
+  "common": [
+   "A list of uses, each marked ask first, offer a way out, or neither",
+   "A settings page for messages and privacy choices",
+   "A consent platform, for example OneTrust, Usercentrics or Osano",
+   "Permission prompts built into phones, for location, camera and notifications"
+  ],
+  "open_source": [
+   "CookieConsent (MIT), a cookie choice banner",
+   "tarteaucitron.js (MIT), a cookie consent manager for websites"
+  ],
+  "decision": "Choose which uses of personal data you ask about first, which you only let people turn off, and which you drop so there is nothing to ask. The usual default is to drop tracking you do not need, ask first for anything optional, keep a dated record of each answer, and make saying no as easy as saying yes. The tradeoff: fewer people say yes, so you learn less and reach fewer of them."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "name": "Consent and privacy choices",
+  "what": {
+   "answer": "Consent and privacy choices are how a service asks people before it uses their data for something optional, remembers the answer, and lets them change it.",
+   "category": "It is a decision about each use of data, plus a small feature: a question, a record and a settings page. It sits next to the privacy notice (8.13), which tells people what you do, while [[consent|consent]] asks them.",
+   "analogy": "It is like asking a guest before you take their photo, and deleting it when they change their mind.",
+   "analogy_breaks": "A guest sees the camera. People rarely see a script or a mailing list, so the question has to be put in front of them."
+  },
+  "context": {
+   "center": "Privacy choices",
+   "boxes": [
+    {
+     "label": "Personal data record",
+     "relation": "lists each use",
+     "side": "left"
+    },
+    {
+     "label": "Legal counsel",
+     "relation": "says where to ask",
+     "side": "left"
+    },
+    {
+     "label": "Privacy notice",
+     "relation": "explains each use",
+     "side": "left"
+    },
+    {
+     "label": "Analytics tool",
+     "relation": "runs only if allowed",
+     "side": "right"
+    },
+    {
+     "label": "Email and texts",
+     "relation": "obey each choice",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, a service tracks or emails people who never agreed, and cannot prove otherwise when one of them complains.",
+   "paragraphs": [
+    "Some teams never ask: a tracking script runs from the first page, and every sign-up joins the mailing list. Others ask about everything, with a banner on each visit, until people press any button to make it go away.",
+    "The rules differ by place and by use. EU rules want a yes before a site stores or reads anything on a person's device that is not strictly necessary. They usually want one before marketing email too, with an exception for a business's own customers. US rules let a business send marketing email without asking, but it must stop within 10 business days of being told. Marketing texts and calls often have stricter rules than email. So the question is never \"do we need consent?\" but \"for which use, and where?\""
+   ],
+   "gains": [
+    "People can say no without leaving the service",
+    "A complaint is answered with a record, not a guess",
+    "The list often shows tracking you can simply drop"
+   ],
+   "costs": [
+    "Fewer people on mailing lists and in detailed analytics",
+    "Every tool that uses the data has to obey the answer",
+    "Legal advice for each place you serve"
+   ],
+   "before": "A customer says she never agreed to these emails, and nobody can tell.",
+   "after": "Support sees what she was asked, when, and what she answered, and turns the emails off."
+  },
+  "who": {
+   "answer": "The product lead decides with legal counsel, a designer writes the question, developers record and obey the answer, and customers choose.",
+   "personas": [
+    {
+     "role": "Product lead",
+     "icon": "list",
+     "interaction": "decides which uses are worth asking about",
+     "cares": "Asking rarely, and for a good reason.",
+     "frequency": "Each new use of data"
+    },
+    {
+     "role": "Legal counsel",
+     "icon": "building",
+     "interaction": "confirms where a yes is required",
+     "cares": "That each place's rules are met.",
+     "frequency": "Each new use or country"
+    },
+    {
+     "role": "Designer and researcher",
+     "icon": "eye",
+     "interaction": "words the question and the settings page",
+     "cares": "That both answers are equally easy.",
+     "frequency": "Each new question"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "records answers and makes tools obey them",
+     "cares": "One source for every tool to check.",
+     "frequency": "Each new tool"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "person",
+     "interaction": "say yes or no, and change their mind",
+     "cares": "That a no is respected.",
+     "frequency": "When asked, or any time"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The team sorts every use into ask first, offer a way out, or neither, then asks at the right moment, stores the answer once, and has every tool check it.",
+   "zones": [
+    "Decide",
+    "Ask",
+    "Obey"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "List every use",
+     "detail": "Tracking, emails, texts, location"
+    },
+    {
+     "zone": 0,
+     "icon": "check",
+     "title": "Sort each use",
+     "detail": "Ask first, way out, or neither",
+     "arrow": "then",
+     "person": "Legal confirms"
+    },
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Drop or record",
+     "detail": "\"No consent needed, because...\"",
+     "arrow": "cut"
+    },
+    {
+     "zone": 1,
+     "icon": "chat",
+     "title": "Ask in the moment",
+     "detail": "Yes and No, same size",
+     "arrow": "ask"
+    },
+    {
+     "zone": 1,
+     "icon": "database",
+     "title": "Record the answer",
+     "detail": "Who, what, when, which wording",
+     "arrow": "save"
+    },
+    {
+     "zone": 2,
+     "icon": "gear",
+     "title": "Check before use",
+     "detail": "No yes, no script, no email",
+     "arrow": "every time"
+    },
+    {
+     "zone": 2,
+     "icon": "person",
+     "title": "Let people change",
+     "detail": "One settings page, always there",
+     "arrow": "any time"
+    }
+   ],
+   "walk": [
+    "Start from the record of personal data (8.2), and add every kind of message you send and every script or permission you use.",
+    "Sort each one with legal counsel. Some need a yes first, called [[opt-in|opt-in]]. Some only need a way to say no, called [[opt-out|opt-out]]. Many need neither, because the service cannot work without them or a law requires them.",
+    "Drop uses that are not worth a question. For the rest, write down the decision. \"We need no [[consent|consent]]\" is a good answer when it comes with the reason and a date.",
+    "Ask when the question makes sense, such as asking for location when someone taps \"use my location\". Say what the person gets. Give yes and no the same weight, and leave no box ticked in advance.",
+    "Save a [[consent-record|consent record]]: who answered, what they were asked, the wording they saw, the answer and the time. Under the EU's GDPR, you must be able to show that a person agreed.",
+    "Every tool checks the record before it acts. Until there is a yes, an [[opt-in|opt-in]] script does not load and an [[opt-in|opt-in]] email does not send.",
+    "People can change any answer in one place. GDPR says taking consent back must be as easy as giving it. A no does not end the service. When someone takes back a yes, stop that use, and delete what you collected only for it unless another legal reason lets you keep it."
+   ],
+   "edge_cases": [
+    "What about messages the service needs, such as a receipt or \"your car is here\"? These are [[service-message|service messages]]. They usually need no marketing consent, as long as no advertising is slipped in.",
+    "What if the browser answers for the person? Some browsers send a signal called [[gpc|Global Privacy Control]]. California, for example, treats it as a request not to sell or share that person's data, so check for it.",
+    "What about simple visitor counts? It depends on the place. Since February 2026, UK rules allow some without a yes, if people are told and can easily object. Product analytics (8.7) covers which tool to use.",
+    "What about children? In many places a parent has to agree. See sector data rules (8.15)."
+   ]
+  },
+  "when": {
+   "answer": "Settle it before the first outside user arrives, and look again whenever you add a tool, a message or a country.",
+   "fit": [
+    "Marketing emails, texts or calls",
+    "Tracking, advertising or detailed analytics on a site or app",
+    "Phone permissions such as location, contacts or camera",
+    "Using data for something new, such as training a model"
+   ],
+   "nofit": [
+    "Data the service cannot work without, such as a pickup address, though the notice still explains it",
+    "Staff tools, where a yes to an employer may not be a free choice, so legal counsel looks for another ground"
+   ],
+   "alternative": "A small team with no tracking and no marketing can write one line, \"we need no consent, because we do neither\", and check it when that changes."
+  },
+  "example": {
+   "answer": "Larkway finds that its business booking pages need only two questions, and a dated record later settles a complaint in minutes.",
+   "story": [
+    "In January, the product lead and legal counsel go through every use of data in the business service. Web analytics uses the cookie-free tool chosen while writing the privacy notice (8.13), and counsel writes down why it needs no banner in the places Larkway serves. Invoices and pickup texts are [[service-message|service messages]].",
+    "Two uses are left. A monthly product news email is optional, so the sign-up form has a box for it, not ticked. The app can use a phone's location to suggest a pickup point, so it asks only when a rider taps that button. Typing the address works too.",
+    "A developer stores each answer with the wording shown and the time. The email tool checks that record before every send.",
+    "In May, a travel manager writes that she never agreed to the news email. Support opens the [[consent-record|consent record]], tells her she ticked the box on 9 March, and turns it off while she is in the chat. The June email skips her. Her 1 June invoice still arrives.",
+    "Without the record, support could only have apologized, and one switch might have stopped her invoices too."
+   ],
+   "timeline": [
+    {
+     "when": "January",
+     "what": "Uses listed; two need a question"
+    },
+    {
+     "when": "Before launch",
+     "what": "Box not ticked, location asked on tap"
+    },
+    {
+     "when": "9 March",
+     "what": "A travel manager ticks the news box"
+    },
+    {
+     "when": "May",
+     "what": "She objects; the record settles it"
+    },
+    {
+     "when": "1 June",
+     "what": "Her invoice still arrives"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "consent",
+    "term": "Consent",
+    "def": "A clear yes from a person to a specific use of their data, given freely and after being told what it is for."
+   },
+   {
+    "slug": "opt-in",
+    "term": "Opt-in",
+    "def": "Nothing happens until the person says yes."
+   },
+   {
+    "slug": "opt-out",
+    "term": "Opt-out",
+    "def": "It happens unless the person says no, so the way to say no must be easy to find."
+   },
+   {
+    "slug": "consent-record",
+    "term": "Consent record",
+    "def": "A stored note of who agreed or refused, what they were asked, the wording they saw and when."
+   },
+   {
+    "slug": "service-message",
+    "term": "Service message",
+    "def": "A message a person needs because they use the service, such as a receipt or a pickup alert, with no advertising in it."
+   },
+   {
+    "slug": "gpc",
+    "term": "Global Privacy Control",
+    "def": "A setting in some browsers that tells every site the person visits not to sell or share their data."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Conditions for consent (GDPR, Article 7)",
+    "url": "https://gdpr-info.eu/art-7-gdpr/"
+   },
+   {
+    "title": "Right to erasure (GDPR, Article 17)",
+    "url": "https://gdpr-info.eu/art-17-gdpr/"
+   },
+   {
+    "title": "Rules on telemarketing calls and texts, 47 CFR 64.1200 (Cornell Legal Information Institute)",
+    "url": "https://www.law.cornell.edu/cfr/text/47/64.1200"
+   },
+   {
+    "title": "Directive on privacy and electronic communications (EUR-Lex)",
+    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02002L0058-20091219"
+   },
+   {
+    "title": "Exceptions for storing information on a device (UK regulations, Schedule A1)",
+    "url": "https://www.legislation.gov.uk/uksi/2003/2426/schedule/A1"
+   },
+   {
+    "title": "California Consumer Privacy Act (California Attorney General)",
+    "url": "https://oag.ca.gov/privacy/ccpa"
+   },
+   {
+    "title": "CAN-SPAM Act: a compliance guide for business (US Federal Trade Commission)",
+    "url": "https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business"
+   }
+  ],
+  "source_note": "Drawn from EU, UK, California and US federal rules on consent, tracking and marketing email, read 25 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-25",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Card, explainer and practice notes written"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Reviewed: independent review applied"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Product lead",
+  "last_reviewed": "2026-12-25",
+  "review_every_months": 6,
+  "facts_to_recheck": [
+   "EU Digital Omnibus (2025/0360(COD)): proposed change to cookie consent rules, not law on 29 December 2026. The Council has a position; Parliament has not voted. Recheck in April 2027"
+  ]
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-25"
+ },
+ "lens": {
+  "comes_from": "General practice",
+  "reach": "Any team",
+  "travels": "As code: reviewed text"
+ },
+ "roles": {
+  "does": "pl",
+  "works_with": [
+   "legal",
+   "dev",
+   "dl"
+  ]
+ },
+ "fit": {
+  "applies_if": {
+   "any": [
+    "outside_users"
+   ]
+  },
+  "matters_more": [
+   "charges"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "A bright Accept button, with the way to refuse two screens away",
+   "One yes that covers everything, now and later",
+   "A banner that asks while the tracking is already running",
+   "Answers kept only in the email tool, so other tools ignore them"
+  ],
+  "key_questions": [
+   "Which of our uses need a yes first, and who confirmed it?",
+   "Can we show what this person agreed to, and when?",
+   "What still works for someone who says no to everything?"
+  ],
+  "signs": [
+   "Turning something off takes no more steps than turning it on",
+   "Every tool that uses optional data checks one record",
+   "Uses that need no consent are written down with the reason"
+  ],
+  "measure": "Share of optional uses of data with a recorded answer behind them",
+  "depends_on": [
+   "C110"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Record",
+    "text": "A list of every optional and required use of personal data and every kind of message. Each is marked ask first, offer a way out, or neither, with the reason and date, and legal counsel has confirmed it."
+   },
+   {
+    "kind": "Setting",
+    "text": "People are asked when the question makes sense. Yes and no have equal weight, no box is ticked in advance, and nothing that needs a yes runs before it."
+   },
+   {
+    "kind": "Record",
+    "text": "A consent record: who answered, the wording they saw, their answer and the time."
+   },
+   {
+    "kind": "Setting",
+    "text": "Every tool checks that record, and any browser signal the law counts as an answer, before it tracks or sends."
+   },
+   {
+    "kind": "Setting",
+    "text": "One place to change any answer. Saying no is as easy as saying yes, and the service still works. The use stops, and data collected only for it is deleted unless another legal reason applies."
+   }
+  ],
+  "status": {
+   "have": "Every use is sorted and confirmed by legal counsel. Where a yes is needed, nothing starts before it. Answers are recorded, every tool obeys them, and no is as easy as yes. \"We need no consent\" counts if dated, with a true reason.",
+   "partial": "Some uses are sorted or some people are asked, but answers are not recorded, a tool ignores them, something runs too early, or no takes more steps than yes.",
+   "missing": "Nobody has sorted the uses, and nobody can show what anyone agreed to."
+  },
+  "proof": [
+   {
+    "look_at": "Saying no",
+    "how": "Visit as a new test user. Nothing optional loads before you answer. Say no to everything, check that the service still works, and count the steps for yes and for no.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "A change of mind",
+    "how": "With a test account, say yes, then take it back. The record shows both answers, and the next test message skips the account.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "List against tools",
+    "how": "Compare the list with the scripts, phone permissions and message types in use. Everything in use is on the list.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "Nothing optional loaded before an answer, and yes and no each took one tap. The test account was skipped after it said no, and one old script not on the list was removed.",
+  "small_team": "With no tracking and no marketing, write one dated line: \"we need no consent, because we do neither\". Check it whenever that changes."
+ },
+ "see_also": []
+}

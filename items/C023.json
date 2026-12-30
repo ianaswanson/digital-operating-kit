@@ -1,0 +1,478 @@
+{
+ "id": "C023",
+ "number": "2.9",
+ "previous_numbers": [],
+ "area": "Design and research",
+ "name": "Plain language standard",
+ "what": "One written standard for plain language, adopted from a public guide, that every page and message follows, with key content tested on real readers",
+ "needed_by": "Before first launch",
+ "owner_role": "Content designer",
+ "notes": "Review suggested combining with 2.16",
+ "risk": {
+  "level": "Medium",
+  "text": "Customers misread prices, rules or instructions written in jargon, leading to errors, disputes and more support calls."
+ },
+ "card": {
+  "story": "As a content designer, I want a plain-language standard tested with real readers so that people understand what to do on the first read.",
+  "description": "The standard is a short set of rules, such as short sentences, common words and the main point first, taken from an existing public guide. Key pages are tested with real readers to confirm they are understood. The organization's own voice and word list are separate (2.16).",
+  "common": [
+   "digital.gov plain language guides",
+   "GOV.UK style guide",
+   "Mailchimp Content Style Guide",
+   "Readability checkers, for example Hemingway Editor or Readable"
+  ],
+  "open_source": [
+   "Vale (MIT) prose linter in CI",
+   "alex (MIT) flags insensitive wording; last release August 2023",
+   "write-good (MIT) style checks; last release February 2021"
+  ],
+  "decision": "Choose which writing guide to follow and how to prove that readers understand. The usual default is to adopt an existing public guide rather than write one, run its main rules as automated checks on drafts, give the same guide to AI writing tools, and test key pages with real readers. Where legal wording cannot change, add a plain summary beside it. The tradeoff: automated checks are quick and catch long sentences and jargon, but only slower testing shows whether people understand."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "2.9",
+  "name": "Plain language standard",
+  "what": {
+   "answer": "A plain language standard is a short set of [[plain-language|plain language]] rules, adopted from an existing public writing guide, that every page and message must follow, with key pages tested on real readers to confirm they understand them on the first read.",
+   "category": "It is a practice with a written standard behind it, borrowed rather than invented: the [[digital-gov|digital.gov]] [[plain-language|plain language]] guides and a [[style-guide|style guide]] such as GOV.UK's or Mailchimp's. It sits next to the content [[style-guide|style guide]] (2.16), which adds the organization's own voice and word choices on top.",
+   "analogy": "It is like a building's accessibility code for words: it sets a minimum that every page must meet before it opens to the public.",
+   "analogy_breaks": "A ramp either meets the code or not, while [[plain-language|plain language]] is proven only by watching real readers succeed."
+  },
+  "context": {
+   "center": "Plain language standard",
+   "boxes": [
+    {
+     "label": "Public writing guides",
+     "relation": "supply the rules",
+     "side": "left"
+    },
+    {
+     "label": "Content designer",
+     "relation": "writes and edits",
+     "side": "left"
+    },
+    {
+     "label": "Subject expert",
+     "relation": "checks accuracy",
+     "side": "left"
+    },
+    {
+     "label": "Customers",
+     "relation": "test understanding",
+     "side": "right"
+    },
+    {
+     "label": "Customer pages",
+     "relation": "follow the standard",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, prices, rules and instructions are written in in-house jargon, customers misread them, and the result is wrong bookings, disputed charges and more support calls.",
+   "paragraphs": [
+    "Business and legal content is usually written by experts for other experts. A terms page might say 'a no-show charge applies where the passenger fails to present within the grace period' when it means 'if you are not at the pickup spot within 10 minutes, we charge you'. The expert finds the first version precise. A customer finds it a wall.",
+    "[[plain-language|Plain language]] is not dumbing down. It means writing for the reader's task: short sentences, common words, the most important thing first, and [[active-voice|active voice]] that says who does what. The US [[plain-writing-act|Plain Writing Act of 2010]] requires this of federal agencies. Most organizations are not bound by that law, but its rules are free to reuse and well tested."
+   ],
+   "gains": [
+    "Customers complete tasks correctly the first time",
+    "Fewer support calls and emails asking what a page means",
+    "Pages are easier to translate into other languages",
+    "Writers and AI tools follow one shared rule set"
+   ],
+   "costs": [
+    "Subject experts may resist rewrites of wording they consider exact",
+    "Testing with customers takes time to recruit and run",
+    "Legal text may need a plain summary beside the official wording"
+   ],
+   "before": "A business terms page talks about 'chargeable waiting time accrual' and many client companies dispute their first invoice.",
+   "after": "The page says 'after 10 free minutes, waiting costs 50 cents a minute' and disputes about waiting fees almost stop."
+  },
+  "who": {
+   "answer": "Content designers write to the standard, subject experts check facts, customers test the result, and every customer reading a page benefits.",
+   "personas": [
+    {
+     "role": "Content designer",
+     "icon": "doc",
+     "interaction": "writes and edits every customer page to the standard",
+     "cares": "That readers can act on a page after one read.",
+     "frequency": "Daily"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "checks the facts as the subject expert and approves the page",
+     "cares": "That plain wording is still accurate and fair.",
+     "frequency": "Every page they own"
+    },
+    {
+     "role": "Designer and researcher",
+     "icon": "search",
+     "interaction": "runs [[comprehension-test|comprehension tests]] with customers",
+     "cares": "Proof that people understood, not just that the text scores well.",
+     "frequency": "Before each launch"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "runs the [[prose-linter|prose linter]] in the [[pipeline|pipeline]]",
+     "cares": "That error messages and buttons follow the same rules.",
+     "frequency": "Every pull request"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "people",
+     "interaction": "read pages they understand the first time",
+     "cares": "Knowing what to do and what they will pay.",
+     "frequency": "Every visit"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Writers draft to the adopted guide, an automated checker flags long sentences and jargon, a subject expert confirms accuracy, and customers are asked to explain the page back before it goes live.",
+   "zones": [
+    "Drafting",
+    "Review",
+    "Customer test",
+    "Live site"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Draft to the guide",
+     "detail": "Most important point first"
+    },
+    {
+     "zone": 0,
+     "icon": "robot",
+     "title": "Run the checker",
+     "detail": "Flags long sentences and jargon",
+     "arrow": "lint"
+    },
+    {
+     "zone": 1,
+     "icon": "person",
+     "title": "Expert checks it",
+     "detail": "Business owner reviews",
+     "arrow": "send",
+     "person": "Subject expert"
+    },
+    {
+     "zone": 2,
+     "icon": "people",
+     "title": "Test with readers",
+     "detail": "5 people explain it back",
+     "arrow": "test"
+    },
+    {
+     "zone": 2,
+     "icon": "alert",
+     "title": "Note confusions",
+     "detail": "'No-show' missed by 4 of 5",
+     "arrow": "record"
+    },
+    {
+     "zone": 1,
+     "icon": "gear",
+     "title": "Revise",
+     "detail": "Swap terms, split long steps",
+     "arrow": "fix"
+    },
+    {
+     "zone": 3,
+     "icon": "globe",
+     "title": "Publish",
+     "detail": "Page live, review date set",
+     "arrow": "approve"
+    }
+   ],
+   "walk": [
+    "The content designer writes the page to the guides the team adopted, for example the [[digital-gov|digital.gov]] [[plain-language|plain language]] principles, with the GOV.UK [[style-guide|style guide]] for detailed rules such as how to write dates and numbers.",
+    "A [[prose-linter|prose linter]] such as [[vale|Vale]] checks the draft for long sentences, [[active-voice|passive voice]] and words on the team's avoid list. Some writers also use [[hemingway-editor|Hemingway Editor]], which scores reading difficulty.",
+    "The business owner reads the draft for accuracy. Disagreements about wording are settled by asking what the reader needs to do.",
+    "A researcher asks five customers to read the page and explain, in their own words, what they would do next and what they would be charged.",
+    "Every misunderstanding is written down with how many people had it.",
+    "The content designer rewrites the confusing parts. Terms that tripped people up are replaced or explained where they appear.",
+    "The page goes live with a review date, so it is checked again when prices or rules change."
+   ],
+   "edge_cases": [
+    "What if legal wording must stay exact? Keep the official text and put a plain summary above it, clearly labeled.",
+    "What if a reading score looks good but customers still fail? The test with customers wins. Scores only measure sentence and word length."
+   ]
+  },
+  "when": {
+   "answer": "It applies to every page and message customers read, and matters most where a misreading costs someone money, time or a missed ride.",
+   "fit": [
+    "Prices, terms, sign-up and booking instructions",
+    "Error messages and form labels",
+    "Help pages read by every customer",
+    "Notices that will be translated into other languages"
+   ],
+   "nofit": [
+    "Technical reference for developers, which has its own conventions",
+    "Contract or legal text that must be quoted exactly",
+    "Internal code comments"
+   ],
+   "alternative": "For legal or technical texts that cannot change, teams publish a [[plain-language|plain language]] summary alongside the official version."
+  },
+  "example": {
+   "answer": "At Larkway, testing the business terms page with five office managers exposed two terms that most readers misunderstood, and fixing them cut disputed invoices sharply.",
+   "story": [
+    "The Head of Larkway for Business wants the terms page for scheduled rides for business to reduce disputed invoices. In the first month after launch, many client companies disputed charges they had not expected.",
+    "The content designer rewrites the page to the [[plain-language|plain language]] standard. The [[prose-linter|prose linter]] flags eleven long sentences and three words on the avoid list. The business owner agrees to most changes but insists on keeping 'no-show', which has a specific meaning in client contracts.",
+    "The designer and researcher tests the page with five office managers from client companies. Four of the five cannot say when a no-show charge applies, and three think the airport waiting fee is optional. The content designer keeps the term but adds a one-line explanation beside it, and moves the possible charges into a numbered list with an example for each.",
+    "The next month brings far fewer disputed invoices, and support emails asking what a charge means drop as well.",
+    "Without the test, the page would have scored well on readability and still failed the people it was written for."
+   ],
+   "timeline": [
+    {
+     "when": "Monday",
+     "what": "Page rewritten to the standard"
+    },
+    {
+     "when": "Tuesday",
+     "what": "Checker and owner review done"
+    },
+    {
+     "when": "Thursday",
+     "what": "Five office managers test the page"
+    },
+    {
+     "when": "Friday",
+     "what": "Two terms explained, charges listed"
+    },
+    {
+     "when": "Next month",
+     "what": "Disputed invoices fall"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "plain-language",
+    "term": "Plain language",
+    "def": "Writing that the intended reader can find, understand and act on the first time they read it."
+   },
+   {
+    "slug": "digital-gov",
+    "term": "digital.gov",
+    "def": "A US federal government website with guides for government digital work. It now hosts selected plain language guidance from the former plainlanguage.gov site, free for anyone to use."
+   },
+   {
+    "slug": "plain-writing-act",
+    "term": "Plain Writing Act of 2010",
+    "def": "A US federal law requiring federal agencies to write public documents clearly. It does not apply to companies or to most local governments."
+   },
+   {
+    "slug": "style-guide",
+    "term": "Style guide",
+    "def": "A reference of writing rules, such as how to write dates, numbers and abbreviations, so all writers do it the same way.",
+    "example": "for example, the GOV.UK style guide writes '2 June', not '2nd June'"
+   },
+   {
+    "slug": "active-voice",
+    "term": "Active voice",
+    "def": "A sentence where the subject does the action, such as 'the driver waits 10 minutes'. Passive voice hides who acts: 'a waiting period is applied'."
+   },
+   {
+    "slug": "vale",
+    "term": "Vale",
+    "def": "A free, open source tool that checks writing against style rules, the way a code linter checks code. It can run on every pull request."
+   },
+   {
+    "slug": "prose-linter",
+    "term": "Prose linter",
+    "def": "A program that automatically flags writing problems, such as long sentences or banned words, against a set of rules."
+   },
+   {
+    "slug": "hemingway-editor",
+    "term": "Hemingway Editor",
+    "def": "A writing app that highlights hard-to-read sentences and gives a reading grade level."
+   },
+   {
+    "slug": "comprehension-test",
+    "term": "Comprehension test",
+    "def": "A short session where a person reads content and explains it back in their own words, showing whether they understood it."
+   },
+   {
+    "slug": "pipeline",
+    "term": "Pipeline",
+    "def": "An automated sequence of checks that runs when files change, such as on every pull request in the code host."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Plain language guide series (digital.gov)",
+    "url": "https://digital.gov/guides/plain-language"
+   },
+   {
+    "title": "A to Z style guide (GOV.UK)",
+    "url": "https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/style-guides/a-to-z-style-guide/"
+   },
+   {
+    "title": "Vale",
+    "url": "https://vale.sh/"
+   }
+  ],
+  "source_note": "Drawn from digital.gov's plain language guide series, the GOV.UK A to Z style guide and the Vale project site, read 21 December 2026; reset in a neutral example setting on 23 December 2026 and matched to its new name on 25 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Content designer now does this; wording made neutral"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Renamed from \"Plain language and content guide\" to \"Plain language standard\""
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Text matched to the new name"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Reviewed: independent review of this round's changes applied"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Content designer",
+  "last_reviewed": "2026-12-25",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Government",
+  "reach": "Any team",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "cd",
+  "works_with": [
+   "dr",
+   "res",
+   "dso",
+   "dev"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": [
+   "public_sector"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "Plain language treated as dumbing down",
+   "Legal or technical terms left in key steps",
+   "Writing for the organization, not the reader"
+  ],
+  "key_questions": [
+   "Would a first-time user understand this without help?",
+   "Have we tested the words with real users?"
+  ],
+  "signs": [
+   "Key pages pass a reading test with users",
+   "Help contacts about wording fall"
+  ],
+  "measure": "Share of test readers who can correctly explain a key page",
+  "depends_on": []
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "One public writing guide, adopted for every page and message customers read. Where legal wording cannot change, a plain summary goes beside it."
+   },
+   {
+    "kind": "Tool",
+    "text": "An automated check on drafts for long sentences and jargon. AI writing tools are given the same guide."
+   },
+   {
+    "kind": "People",
+    "text": "A subject expert who checks each draft for accuracy."
+   },
+   {
+    "kind": "Routine",
+    "text": "Before a key page goes live, real readers explain it in their own words, and the parts they misread are rewritten."
+   },
+   {
+    "kind": "Routine",
+    "text": "Each page has a review date, and is checked again when prices or rules change."
+   }
+  ],
+  "status": {
+   "have": "One guide is adopted for everything customers read. Drafts go through an automated check, and real readers test key pages before they go live, with the parts they misread rewritten.",
+   "partial": "A guide is adopted or some writing is checked, but part of the content is left out, drafts skip the automated check, some key pages are not tested with real readers, or misread parts stay as they are.",
+   "missing": "No guide is adopted, and nobody checks whether customers understand the words."
+  },
+  "proof": [
+   {
+    "look_at": "Readers explaining a page",
+    "how": "Ask five people who match your customers to read a key page and say what they would do next and what it costs. Count how many are right.",
+    "when": "Every 6 months, a different page each time"
+   },
+   {
+    "look_at": "Five recent pages",
+    "how": "Run the automated check on each. Look for a review date that has not passed.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Questions about wording",
+    "how": "Count the support contacts that ask what something means. Compare the number with the last count.",
+    "when": "Every 3 months"
+   }
+  ],
+  "proof_example": "Four of five readers explained the refund page correctly, and we reworded the line the fifth misread. All five recent pages passed the check and had a review date. Questions about wording fell from 14 to 6."
+ },
+ "see_also": [
+  {
+   "framework": "GOV.UK Service Standard",
+   "item": "Make the service simple to use",
+   "url": "https://www.gov.uk/service-manual/service-standard",
+   "match": "covered"
+  },
+  {
+   "framework": "US Digital Services Playbook",
+   "item": "Make it simple and intuitive",
+   "url": "https://playbook.usds.gov/",
+   "match": "covered"
+  }
+ ]
+}

@@ -1,0 +1,455 @@
+{
+ "id": "C048",
+ "number": "3.14",
+ "previous_numbers": [],
+ "area": "Engineering",
+ "name": "Documentation home and upkeep",
+ "what": "One place docs live, an owner for each, docs updated in the same pull request, and a quarterly prune",
+ "needed_by": "Before first launch",
+ "owner_role": "Tech lead",
+ "notes": "",
+ "risk": {
+  "level": "Medium",
+  "text": "Docs scatter across drives and chats, go stale within months, and nobody trusts them when it matters."
+ },
+ "card": {
+  "story": "As a developer, I want one docs home with owners and updates in the same pull request so that documentation stays current instead of rotting.",
+  "description": "All team documentation lives in one place, each page has an owner, code changes include doc updates in the same pull request, and a quarterly review deletes what is stale.",
+  "common": [
+   "Docs-as-code in the repo",
+   "Diátaxis framework",
+   "Static site hosting, for example GitHub Pages, GitLab Pages or Cloudflare Pages",
+   "An intranet or wiki for staff-facing material"
+  ],
+  "open_source": [
+   "Docusaurus (MIT): docs site from Markdown",
+   "Zensical (MIT): successor to Material for MkDocs, which is in maintenance mode",
+   "MkDocs (BSD 2): simple Markdown docs site; no stable release since August 2024",
+   "Backstage TechDocs (Apache 2.0): docs inside a developer portal"
+  ],
+  "decision": "The choice is where docs live and who keeps them true. The usual default is engineering docs as Markdown beside the code, published to one internal site, with staff material left in the wiki or shared drive staff already use. The tradeoff: two homes is realistic, but needs one index page and a quarterly prune by page owners."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "3.14",
+  "name": "Documentation home and upkeep",
+  "what": {
+   "answer": "A documentation home is one agreed place for all the team's docs, where every page has an owner, code changes update their docs in the same [[pull-request|pull request]], and stale pages are removed each quarter.",
+   "category": "It is a practice, often called [[docs-as-code|docs as code]], supported by a few tools: Markdown files in the [[repository|repository]], an owners file, and optionally a [[static-site-generator|static site generator]] that turns the files into a website. It sits next to the code and feeds the service overviews, API docs and staff guides.",
+   "analogy": "It is like a company's official policy manual: one place, each section has a responsible owner, and a policy change is not in force until the text is updated.",
+   "analogy_breaks": "Policies are rarely deleted, but team docs should be pruned hard, because a wrong page is worse than a missing one."
+  },
+  "context": {
+   "center": "Docs home",
+   "boxes": [
+    {
+     "label": "Repository docs folder",
+     "relation": "holds the pages",
+     "side": "left"
+    },
+    {
+     "label": "Page owner",
+     "relation": "keeps it accurate",
+     "side": "left"
+    },
+    {
+     "label": "Pull request",
+     "relation": "updates code and docs",
+     "side": "left"
+    },
+    {
+     "label": "Docs website",
+     "relation": "publishes the pages",
+     "side": "right"
+    },
+    {
+     "label": "AI coding agent",
+     "relation": "reads and updates docs",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, docs are scattered across wikis, shared drives and chat, nobody knows which version is right, and pages quietly go out of date until someone follows one during an outage.",
+   "paragraphs": [
+    "New teams write plenty of docs. The trouble starts in month three. Setup steps sit in a wiki, the design notes in a shared drive, the important warning in a chat thread. Code changes, but the docs do not, because updating them is a separate task nobody owns. Then someone follows a [[runbook|runbook]] that describes last spring's setup and makes an outage worse.",
+    "A docs home fixes the three causes. One place means people and AI agents know where to look. An owner per page means someone is responsible when it is wrong. Updating docs in the same [[pull-request|pull request]] as the code means the reviewer sees both together and can ask why one changed without the other. A quarterly prune removes what nobody owns or needs."
+   ],
+   "gains": [
+    "Anyone, including an AI agent, knows where the current answer lives",
+    "Docs change at the same moment as the code they describe",
+    "Every page has someone to ask when it looks wrong",
+    "Fewer pages, each more trustworthy"
+   ],
+   "costs": [
+    "Reviews take a little longer when docs must change too",
+    "Moving existing docs into one place takes a few days",
+    "Staff used to a wiki may find Markdown files unfamiliar at first"
+   ],
+   "before": "An on-call developer follows a wiki page that names a server retired six months ago.",
+   "after": "The page was updated in the same [[pull-request|pull request]] that retired the server, and the old wiki is gone."
+  },
+  "who": {
+   "answer": "The tech lead sets it up, every writer keeps their pages current, reviewers enforce the same-pull-request rule, and staff outside the team read the result.",
+   "personas": [
+    {
+     "role": "Tech lead",
+     "icon": "gear",
+     "interaction": "sets up the home and runs the quarterly prune",
+     "cares": "Fewer, truer pages.",
+     "frequency": "Quarterly"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "updates docs in the same [[pull-request|pull request]] as code",
+     "cares": "That docs do not become a second, separate chore.",
+     "frequency": "Most pull requests"
+    },
+    {
+     "role": "Designer and researcher",
+     "icon": "eye",
+     "interaction": "owns the research and design pages",
+     "cares": "That findings are easy to find and link to.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Developer",
+     "icon": "check",
+     "interaction": "as reviewer, approves through it by checking docs changed with the code",
+     "cares": "That a behavior change is explained where people will look.",
+     "frequency": "Every pull request"
+    },
+    {
+     "role": "On-call responder",
+     "icon": "alert",
+     "interaction": "follows its pages when supporting a service",
+     "cares": "One trustworthy place to look at 2am.",
+     "frequency": "When something breaks"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Docs are Markdown files in the [[repository|repository]], each folder has an owner in a [[codeowners|CODEOWNERS]] file, the [[pull-request|pull request]] template asks whether docs changed, and a quarterly review deletes or fixes stale pages.",
+   "zones": [
+    "Repository",
+    "Pull request",
+    "Docs site",
+    "Every quarter"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "One docs folder",
+     "detail": "docs/ with 4 sections"
+    },
+    {
+     "zone": 0,
+     "icon": "people",
+     "title": "Name owners",
+     "detail": "CODEOWNERS: /docs/ops/ @lead",
+     "arrow": "assign"
+    },
+    {
+     "zone": 1,
+     "icon": "code",
+     "title": "Change code",
+     "detail": "Retire old export job",
+     "arrow": "work"
+    },
+    {
+     "zone": 1,
+     "icon": "check",
+     "title": "Update docs too",
+     "detail": "Template box: docs updated",
+     "arrow": "same PR",
+     "person": "Reviewer checks"
+    },
+    {
+     "zone": 2,
+     "icon": "globe",
+     "title": "Publish site",
+     "detail": "Pipeline builds HTML on merge",
+     "arrow": "merge"
+    },
+    {
+     "zone": 3,
+     "icon": "clock",
+     "title": "Quarterly prune",
+     "detail": "Pages not changed in 6 months",
+     "arrow": "every 3 months",
+     "person": "Owners decide"
+    },
+    {
+     "zone": 3,
+     "icon": "list",
+     "title": "Fix or delete",
+     "detail": "12 reviewed, 4 deleted",
+     "arrow": "result"
+    }
+   ],
+   "walk": [
+    "All docs go in a docs folder in the [[repository|repository]], split into four kinds following [[diataxis|Diátaxis]]: tutorials, how-to guides, reference and explanation.",
+    "A [[codeowners|CODEOWNERS]] file names an owner for each docs folder. The source host then asks that person to review any change to their pages.",
+    "A developer changes some code, for example retiring an old nightly export job.",
+    "The [[pull-request|pull request]] template has a box: docs updated, or no docs affected. The reviewer checks it is true before approving.",
+    "On merge, a [[pipeline|pipeline]] can build the Markdown into a searchable website with a [[static-site-generator|static site generator]] such as Docusaurus or Zensical. The source host also shows the files directly. Keep a copy of the [[runbook|runbooks]] somewhere that still opens if the docs site or company sign-in is down.",
+    "Every quarter the tech lead lists pages not changed in six months and sends each to its owner.",
+    "Owners confirm, fix or delete each page. A page with no owner goes to the tech lead, who finds an owner, archives it, or deletes it once sure nobody needs it. Pages that count as official records follow the retention rules (8.12)."
+   ],
+   "edge_cases": [
+    "What about docs for people outside the engineering teams, such as operations or support staff? Those can live in a tool staff already use, such as the company wiki, but the index in the docs home links to them.",
+    "What if an AI agent writes the docs? Agents are good at drafting docs from code, but a person who knows the service reviews them like any other change.",
+    "What if a doc is truly shared across several repositories? It lives in one team docs [[repository|repository]], and the others link to it rather than copying it."
+   ]
+  },
+  "when": {
+   "answer": "Set it up before the first service launches, while there are still few docs to move.",
+   "fit": [
+    "Any team running services that others will support",
+    "Teams that rely on AI agents reading docs for context",
+    "Services with runbooks or setup steps that change often",
+    "Work that will be handed over to another team or owner"
+   ],
+   "nofit": [
+    "Formal records with their own system, such as signed contracts",
+    "Public web content, which belongs in the content system",
+    "Personal notes and drafts not meant for others"
+   ],
+   "alternative": "For formal records, the team links from the docs home to the records system rather than copying the document."
+  },
+  "example": {
+   "answer": "The same-pull-request rule kept the invoice export runbook accurate through a change that would otherwise have left it wrong.",
+   "story": [
+    "Larkway runs a nightly job that builds the running monthly totals behind each business customer's invoice for scheduled rides. Its runbook explains what to do if the job fails.",
+    "The data engineer moves the job to a new scheduler. The [[pull-request|pull request]] changes the job's code and settings. The reviewer sees the docs box unticked and the runbook untouched, and asks for an update. The engineer rewrites the restart steps in ten minutes, and the [[codeowners|CODEOWNERS]] file asks the operations page owner to approve.",
+    "Five weeks later the job fails on a holiday weekend. The on-call developer, who has never touched it, follows the runbook and restarts it in twenty minutes, before any invoice is affected.",
+    "At the next quarterly prune, the old wiki page about the job turns up in a search. Nobody owns it, so it is deleted.",
+    "Without the rule, the runbook would still have described the old scheduler, and the holiday fix would have meant calling the data engineer at home."
+   ],
+   "timeline": [
+    {
+     "when": "2 Oct",
+     "what": "Job moved, docs updated in same PR"
+    },
+    {
+     "when": "2 Oct",
+     "what": "Page owner approves the runbook change"
+    },
+    {
+     "when": "8 Nov",
+     "what": "Job fails on a holiday weekend"
+    },
+    {
+     "when": "8 Nov +20m",
+     "what": "On-call restarts it from the runbook"
+    },
+    {
+     "when": "January",
+     "what": "Quarterly prune deletes the old wiki page"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "pull-request",
+    "term": "Pull request",
+    "def": "A request on a source host such as GitHub or GitLab to merge a set of changes. Teammates read it, comment and approve before it is merged."
+   },
+   {
+    "slug": "docs-as-code",
+    "term": "Docs as code",
+    "def": "Writing documentation as plain text files kept and reviewed with the code, using the same tools: Git, pull requests and pipelines."
+   },
+   {
+    "slug": "repository",
+    "term": "Repository",
+    "def": "A folder of files tracked by Git, on a source host such as GitHub or GitLab, that keeps every past version and who changed it."
+   },
+   {
+    "slug": "codeowners",
+    "term": "CODEOWNERS",
+    "def": "A file, supported by GitHub and GitLab, that names who owns which files or folders. The host automatically asks those owners to review changes, and rules can require their approval."
+   },
+   {
+    "slug": "diataxis",
+    "term": "Diátaxis",
+    "def": "A widely used way to organize technical docs into four kinds: tutorials, how-to guides, reference and explanation. Created by Daniele Procida."
+   },
+   {
+    "slug": "pipeline",
+    "term": "Pipeline",
+    "def": "An automated sequence of steps, such as building and publishing, that runs when files change, for example in GitHub Actions or GitLab CI."
+   },
+   {
+    "slug": "static-site-generator",
+    "term": "Static site generator",
+    "def": "A tool that turns a folder of Markdown files into a plain website with navigation and search.",
+    "example": "for example, Docusaurus, or Zensical from the makers of Material for MkDocs"
+   },
+   {
+    "slug": "runbook",
+    "term": "Runbook",
+    "def": "A step-by-step guide for handling a known problem or routine task with a service."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Diátaxis",
+    "url": "https://diataxis.fr/"
+   },
+   {
+    "title": "About code owners (GitHub Docs)",
+    "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners"
+   },
+   {
+    "title": "Zensical team",
+    "url": "https://zensical.org/about/team/"
+   }
+  ],
+  "source_note": "Drawn from the Diátaxis site, GitHub Docs on code owners and the Zensical project, as used in the earlier page, dated 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Tech lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Any team",
+  "travels": "As code: reviewed text"
+ },
+ "roles": {
+  "does": "tl",
+  "works_with": [
+   "dev",
+   "dr"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Documentation spread across wikis, drives and chat",
+   "Docs out of date the day after writing",
+   "No owner for any page"
+  ],
+  "key_questions": [
+   "Where is the one place to look?",
+   "When was this page last reviewed?"
+  ],
+  "signs": [
+   "Docs live in one home and every page has an owner",
+   "Pages unchanged for six months are confirmed, fixed or deleted each quarter"
+  ],
+  "measure": "Pages unchanged for six months that no owner has confirmed",
+  "depends_on": [
+   "C035",
+   "C036"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "Where docs live. Engineering docs usually sit beside the code, and staff docs stay where staff already look. One index page links to both."
+   },
+   {
+    "kind": "People",
+    "text": "A named owner for every page or folder."
+   },
+   {
+    "kind": "Routine",
+    "text": "A change to the code updates its docs in the same pull request, and the reviewer checks that it did."
+   },
+   {
+    "kind": "Routine",
+    "text": "Each quarter, owners confirm, fix or delete pages unchanged for six months. Official records follow the retention rules (8.12)."
+   },
+   {
+    "kind": "Setting",
+    "text": "A copy of the runbooks that still opens if the docs site or company sign-in is down."
+   }
+  ],
+  "status": {
+   "have": "Docs are in the agreed places and reachable from one index. Every page has an owner, code changes update their docs, and old pages are confirmed, fixed or deleted each quarter.",
+   "partial": "Some docs have a home or an owner, but others are scattered, pages lack owners, code changes leave docs behind, or the quarterly clean-up does not happen.",
+   "missing": "There is no agreed home. Docs are spread across drives, wikis and chat, and nobody owns them."
+  },
+  "proof": [
+   {
+    "look_at": "Old pages",
+    "how": "List the pages unchanged for six months. Count those no owner has confirmed.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "Ten merged changes",
+    "how": "Pick ten recent changes to how something works. For each, the docs changed too, or the reviewer agreed none were affected.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Following a page",
+    "how": "Someone who did not write it follows one how-to page from start to finish, in a test environment. Fix whatever was wrong.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "We found 12 old pages: seven confirmed, one fixed and four deleted. Nine of ten changes had matching docs, and we fixed the tenth. A new developer followed the restart page with no help.",
+  "small_team": "Three people can use the readme as the index and put one name on each folder. Do the quarterly clean-up together in an hour."
+ },
+ "see_also": [
+  {
+   "framework": "CNCF Platforms white paper and Platform Engineering Maturity Model",
+   "item": "Web portals",
+   "url": "https://tag-app-delivery.cncf.io/whitepapers/platforms/",
+   "match": "covered"
+  },
+  {
+   "framework": "DORA capability catalog",
+   "item": "Documentation quality",
+   "url": "https://dora.dev/capabilities",
+   "match": "covered"
+  }
+ ]
+}

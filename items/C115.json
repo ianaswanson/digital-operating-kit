@@ -1,0 +1,453 @@
+{
+ "id": "C115",
+ "number": "8.7",
+ "previous_numbers": [],
+ "area": "Data",
+ "name": "Product analytics",
+ "what": "How we learn what users do in our services, within privacy rules",
+ "needed_by": "First 90 days",
+ "owner_role": "Product lead",
+ "notes": "",
+ "risk": {
+  "level": "Medium",
+  "text": "The team guesses what users actually do and keeps improving the wrong parts of a service."
+ },
+ "card": {
+  "story": "As a product lead, I want to see how people use our services, without tracking individuals, so that we improve what matters and respect privacy.",
+  "description": "Product analytics measures things like page views, task completion and drop-off points. It is set up to collect as little personal data as possible and to follow the organization's privacy rules.",
+  "common": [
+   "Analytics tools, for example Google Analytics 4, Amplitude or PostHog (weigh privacy and cookie consent)",
+   "Cookieless, aggregated metrics by design",
+   "Task completion and drop-off measures tied to service goals"
+  ],
+  "open_source": [
+   "Plausible Community Edition (AGPL 3.0), cookieless page analytics",
+   "Matomo (GPL 3.0), self-hosted web analytics",
+   "Umami (MIT), lightweight cookieless analytics"
+  ],
+  "decision": "Choose how much to record about each user: aggregated counts, or detailed tracking tied to cookies or accounts. The usual default is cookieless, aggregated analytics on a few key tasks per service, with no ad trackers or session recording, in a tool that keeps data where your privacy rules require. Detailed tracking fits only when a named question needs it and legal counsel has confirmed the consent rules. The tradeoff: less detail on individual journeys, which user research has to fill."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "8.7",
+  "name": "Product analytics",
+  "what": {
+   "answer": "Product analytics is measuring how people use the team's services, such as which screens they visit, where they give up and how many finish a task, set up to collect as little personal data as possible.",
+   "category": "It is a practice backed by a measurement tool added to a website or app. It sits next to user research: research explains why people struggle, analytics shows where and how often.",
+   "analogy": "It is like counting how many shoppers walk into each aisle of a store and where they put the basket down, without asking anyone's name.",
+   "analogy_breaks": "Aisle counts are anonymous by nature, but web and app tools can easily collect far more than counts, so the limits must be chosen on purpose."
+  },
+  "context": {
+   "center": "Product analytics",
+   "boxes": [
+    {
+     "label": "User's browser or app",
+     "relation": "sends screen events",
+     "side": "left"
+    },
+    {
+     "label": "Our service",
+     "relation": "sends task events",
+     "side": "left"
+    },
+    {
+     "label": "Analytics tool",
+     "relation": "counts and charts",
+     "side": "right"
+    },
+    {
+     "label": "Product lead",
+     "relation": "decides what to fix",
+     "side": "right"
+    },
+    {
+     "label": "Privacy rules",
+     "relation": "limit what's kept",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, the team guesses what users actually do and keeps improving the parts of a service that were never the problem.",
+   "paragraphs": [
+    "A team launches a self-service sign-up for business customers. Sales calls asking for help do not drop. Is the sign-up hard to find? Do people start it and give up? Which step loses them? Without measurement, the team debates opinions. With it, they see that of the people who give up, 60 percent do so at the step where they add travelers.",
+    "Measurement also carries duties. Privacy law such as the EU's GDPR or a US state privacy law limits what can be collected and may require consent for tracking, and users notice when an app follows them. That points to counting rather than tracking: no advertising tools, no following people across sites, no storing more than the question needs. Several tools are built this way, counting visits without [[cookie|cookies]] or stored IP addresses."
+   ],
+   "gains": [
+    "Evidence of where a service loses people",
+    "A way to see whether a change actually helped",
+    "Fewer debates based on opinion",
+    "Numbers to report on service use to leaders"
+   ],
+   "costs": [
+    "Someone must decide what to measure and read the results",
+    "Privacy limits mean some questions cannot be answered",
+    "Numbers show what happened, not why, so research is still needed"
+   ],
+   "before": "The team redesigns the sign-up's first screen, but the real drop-off is at the traveler step.",
+   "after": "A [[funnel|funnel]] chart points to the traveler step, and one fix raises completions by a third."
+  },
+  "who": {
+   "answer": "The product lead decides what to measure and acts on it, developers add the measurement, and users are protected by the limits on what is collected.",
+   "personas": [
+    {
+     "role": "Product lead",
+     "icon": "flag",
+     "interaction": "decides what to measure and what to fix",
+     "cares": "Clear answers to a few important questions.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "adds the script and task [[event|events]]",
+     "cares": "A light script that does not slow the page.",
+     "frequency": "Each release"
+    },
+    {
+     "role": "Designer and researcher",
+     "icon": "people",
+     "interaction": "pairs the numbers with interviews",
+     "cares": "Knowing where to look before talking to users.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "Data lead",
+     "icon": "database",
+     "interaction": "approves what data is kept",
+     "cares": "That analytics follows the privacy rules.",
+     "frequency": "At setup and review"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "person",
+     "interaction": "uses the service and is counted, not tracked",
+     "cares": "Not being followed around the web.",
+     "frequency": "Each visit"
+    }
+   ]
+  },
+  "how": {
+   "answer": "A small script on each page and a few [[event|events]] in the code send activity to the analytics tool, which is set to strip identifiers and shows visits, [[funnel|funnels]] and task completion.",
+   "zones": [
+    "Browser or app",
+    "Analytics tool",
+    "Team"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "globe",
+     "title": "Page loads",
+     "detail": "Lightweight script, no cookie"
+    },
+    {
+     "zone": 0,
+     "icon": "check",
+     "title": "Task event",
+     "detail": "event: travellers_added",
+     "arrow": "on submit"
+    },
+    {
+     "zone": 1,
+     "icon": "lock",
+     "title": "Strip identifiers",
+     "detail": "No raw IP stored",
+     "arrow": "send"
+    },
+    {
+     "zone": 1,
+     "icon": "chart",
+     "title": "Count and chart",
+     "detail": "Visits, funnel, completion rate",
+     "arrow": "aggregate"
+    },
+    {
+     "zone": 2,
+     "icon": "search",
+     "title": "Read the funnel",
+     "detail": "60% of drop-offs: traveler step",
+     "arrow": "weekly",
+     "person": "Product lead reviews"
+    },
+    {
+     "zone": 2,
+     "icon": "code",
+     "title": "Change and compare",
+     "detail": "Completion before and after",
+     "arrow": "act"
+    }
+   ],
+   "walk": [
+    "When a page loads, a small script sends a page view to the analytics tool. Privacy-focused tools such as Plausible, or Matomo with its cookieless option, do this without [[cookie|cookies]].",
+    "Developers add [[event|events]] for the moments that matter, such as travelers added or sign-up abandoned. These are named actions, not recordings of what people type. The team keeps a short list of [[event|event]] names and meanings, so the same action is not counted under two names.",
+    "The tool removes identifiers. Plausible, for example, combines the visitor's address and browser with a random secret to make a daily code. The secret is deleted every 24 hours, so visits can be counted for a day but not linked across days.",
+    "The tool adds the [[event|events]] up into counts and charts. A [[funnel|funnel]] shows how many people reach each step of a task.",
+    "The product lead reviews the numbers on a schedule and looks for the steps where most people stop.",
+    "The team changes the step that loses people and compares the [[completion-rate|completion rate]] before and after. Other things may have changed in the same weeks, so where there is enough traffic an A/B test (1.19), which shows the change to only some users, gives a surer answer. A designer and researcher then talks to a few users to learn why."
+   ],
+   "edge_cases": [
+    "What if the team wants to know who struggled? That is a research question. Recruit participants and ask, instead of identifying people in analytics.",
+    "What about consent? Full-featured tools such as Google Analytics, Amplitude or Mixpanel collect more, often use [[cookie|cookies]] or user IDs, and may need a consent banner. Going without [[cookie|cookies]] does not settle it. EU rules can also cover other ways of reading information from a device, and some countries, such as France, exempt simple visitor counts only under set conditions. Legal counsel confirms for each country. How to ask, and record the answer, is in consent and privacy choices (8.14).",
+    "What about signed-in users? Their actions can be linked to an account, so the team decides in advance which [[event|events]], if any, keep the account ID and for how long."
+   ]
+  },
+  "when": {
+   "answer": "It fits any service where the team wants to know if people can complete their task, with a count of the main task from launch day as a baseline and fuller measurement within the first 90 days.",
+   "fit": [
+    "Sign-up, booking and checkout flows",
+    "Help pages that should reduce support calls",
+    "Comparing a service before and after a change",
+    "Reporting on how much a feature is used"
+   ],
+   "nofit": [
+    "Screens with very little traffic, where numbers are too small to mean much",
+    "Questions about why people behave as they do, which need research"
+   ],
+   "alternative": "For low-traffic or sensitive services, the team uses server-side counts of completed tasks, which need no script at all."
+  },
+  "example": {
+   "answer": "A [[funnel|funnel]] showed that most of the companies that gave up on Larkway's business sign-up did so at the traveler step, and a simpler upload raised completions by a third.",
+   "story": [
+    "Larkway launches self-service sign-up for scheduled rides for business, hoping companies can start booking airport rides without a sales call. A month later, the head of Larkway for Business still gets the same number of calls asking for help.",
+    "The product lead opens the analytics. Of 400 companies that started sign-up, 140 finished. The [[funnel|funnel]] shows that 60 percent of those who stopped did so at the step where bookers add travelers one by one. The tool stores no names or emails, only counts per step.",
+    "The designer and researcher watches five travel bookers try it. Each has a spreadsheet of staff and expects to upload it. A developer adds a file upload with a template.",
+    "Over the next month, the [[completion-rate|completion rate]] rises from 35 percent to 47 percent, and help calls about sign-up fall.",
+    "Without analytics, the team had planned to redesign the pricing screen, which was not the problem at all."
+   ],
+   "timeline": [
+    {
+     "when": "2 March",
+     "what": "Sign-up launches, cookieless analytics"
+    },
+    {
+     "when": "1 April",
+     "what": "Funnel shows drop at traveler step"
+    },
+    {
+     "when": "8 April",
+     "what": "Five-person research session"
+    },
+    {
+     "when": "12 April",
+     "what": "Spreadsheet upload released"
+    },
+    {
+     "when": "12 May",
+     "what": "Completion up from 35% to 47%"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "cookie",
+    "term": "Cookie",
+    "def": "A small file a website stores in your browser so it can recognize you on later visits. Many analytics tools use them to follow people over time."
+   },
+   {
+    "slug": "event",
+    "term": "Event",
+    "def": "A named action that the service records when it happens, such as 'travellers_added', counted without recording what the person typed."
+   },
+   {
+    "slug": "funnel",
+    "term": "Funnel",
+    "def": "A chart of how many people reach each step of a task, which shows where most people give up."
+   },
+   {
+    "slug": "completion-rate",
+    "term": "Completion rate",
+    "def": "The share of people who start a task and finish it.",
+    "example": "for example, 140 finished out of 400 started is 35 percent"
+   }
+  ],
+  "sources": [
+   {
+    "title": "Data policy (Plausible Analytics)",
+    "url": "https://plausible.io/data-policy"
+   },
+   {
+    "title": "Can I use Matomo without asking for consent or using a cookie banner? (Matomo)",
+    "url": "https://matomo.org/faq/new-to-piwik/how-do-i-use-matomo-analytics-without-consent-or-cookie-banner/"
+   },
+   {
+    "title": "Guidelines 2/2023 on the technical scope of Art. 5(3) of the ePrivacy Directive (EDPB, PDF)",
+    "url": "https://www.edpb.europa.eu/system/files/documents/2024-10/edpb_guidelines_202302_technical_scope_art_53_eprivacydirective_v2_en_0.pdf"
+   },
+   {
+    "title": "Use analytics on your websites and applications (CNIL, France)",
+    "url": "https://www.cnil.fr/en/sheet-ndeg16-use-analytics-your-websites-and-applications"
+   }
+  ],
+  "source_note": "Drawn from Plausible's data policy, Matomo's consent guidance, and pages on tracking and consent from the European Data Protection Board and the French regulator CNIL, read 24 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Core text made neutral"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Pointed consent questions to 8.14"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Product lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "pl",
+  "works_with": [
+   "dl",
+   "dr",
+   "dev",
+   "legal"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": [
+   "outside_users",
+   "software_is_product",
+   "charges"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "Tracking everything and using nothing",
+   "Events with inconsistent names",
+   "Tracking personal data without need"
+  ],
+  "key_questions": [
+   "Which user actions tell us if the service works?",
+   "Is event tracking documented?",
+   "Do we need consent for this in the countries we serve, and does our privacy notice cover it?"
+  ],
+  "signs": [
+   "Key actions are tracked with consistent names",
+   "Product decisions cite the data"
+  ],
+  "measure": "Undocumented tracked events",
+  "depends_on": [
+   "C008"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "A short list of the actions counted, with one name and meaning for each. Every one is tied to a key task or a named question."
+   },
+   {
+    "kind": "Setting",
+    "text": "Counts are aggregated and need no cookies. There are no ad trackers or session recordings, typed text is never captured, and the data stays where your privacy rules require."
+   },
+   {
+    "kind": "Written rule",
+    "text": "More detailed tracking needs a named question. It says which actions keep an account ID and for how long."
+   },
+   {
+    "kind": "People",
+    "text": "Legal counsel confirms the consent rules for each place served, including for simple counts, and the privacy notice (8.13) covers the tool."
+   },
+   {
+    "kind": "Routine",
+    "text": "The product lead looks at the numbers on a schedule and picks the step that loses the most people."
+   }
+  ],
+  "status": {
+   "have": "Key tasks are counted, every tracked action is on the list, and nobody is tracked in detail without a named question. Legal counsel has confirmed the consent rules, the privacy notice covers it, and the numbers shape product decisions.",
+   "partial": "Something is counted, but some actions are not on the list, people are tracked in detail for no named reason, the consent rules are not confirmed, the notice leaves it out, or nobody uses the numbers.",
+   "missing": "Nothing about use is counted, and the team guesses where people give up."
+  },
+  "proof": [
+   {
+    "look_at": "A test visit",
+    "how": "Do the main task with a test account and watch what is sent. Every action is on the list, and no names, typed text or ad trackers appear.",
+    "when": "Every 12 months and after a tool change"
+   },
+   {
+    "look_at": "Decisions from numbers",
+    "how": "Take three product changes from the past year. Find the number that led to each, and compare it before and after.",
+    "when": "Every 12 months"
+   }
+  ],
+  "proof_example": "The test visit sent eight actions, all on the list, with no personal details. Two of the last three changes started from the numbers, and one raised completed sign-ups from 40 to 52 percent.",
+  "small_team": "For a low-traffic or sensitive service, counting completed tasks on the server is enough, with no script on the page. Write one line on what is counted and why."
+ },
+ "see_also": [
+  {
+   "framework": "AWS Well-Architected DevOps Guidance",
+   "item": "Strategic instrumentation",
+   "url": "https://docs.aws.amazon.com/wellarchitected/latest/devops-guidance/the-devops-sagas.html",
+   "match": "covered"
+  },
+  {
+   "framework": "DORA capability catalog",
+   "item": "Monitoring systems to inform business decisions",
+   "url": "https://dora.dev/capabilities",
+   "match": "partial"
+  },
+  {
+   "framework": "EnterpriseReady",
+   "item": "Reporting & Analytics",
+   "url": "https://www.enterpriseready.io/",
+   "match": "partial"
+  },
+  {
+   "framework": "Microsoft Engineering Fundamentals Checklist",
+   "item": "Observability",
+   "url": "https://microsoft.github.io/code-with-engineering-playbook/engineering-fundamentals-checklist/",
+   "match": "covered"
+  },
+  {
+   "framework": "US Digital Services Playbook",
+   "item": "Use data to drive decisions",
+   "url": "https://playbook.usds.gov/",
+   "match": "covered"
+  }
+ ]
+}

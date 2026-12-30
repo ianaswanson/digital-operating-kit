@@ -1,0 +1,463 @@
+{
+ "id": "C235",
+ "number": "5.21",
+ "previous_numbers": [],
+ "area": "Cloud platform",
+ "name": "Databases and data services",
+ "what": "Which main database the product uses, who upgrades it, how it stays up, and when to add a cache, a queue or file storage",
+ "needed_by": "Before first launch",
+ "owner_role": "Platform and operations lead",
+ "notes": "The technical strategy (3.9) names the default stack and the hosting target (5.3) says where the code runs. This item covers the services that hold the data. Copies you can restore from are in backups (5.10)",
+ "risk": {
+  "level": "High",
+  "text": "The one database everything depends on runs an old version that no longer gets security fixes, or stops with nothing ready to take its place, and the whole product stops with it."
+ },
+ "card": {
+  "story": "As a platform and operations lead, I want one main database with a named owner, a second copy ready to take over and a plan for upgrades so that a broken server or an old version does not stop the product.",
+  "description": "Most products need one main database, and changing it later is slow and costly. This item settles which one, who runs and upgrades it, and what happens when its server fails. It also sets the test for adding something beside it: a cache, a queue or file storage.",
+  "common": [
+   "Managed databases from a large cloud provider (for example Amazon RDS, Google Cloud SQL, Azure Database for PostgreSQL)",
+   "Managed databases from a smaller platform (for example Neon, Supabase, MongoDB Atlas)",
+   "A standby copy in a second data center, with automatic switchover",
+   "A weekly maintenance window for small updates"
+  ],
+  "open_source": [
+   "PostgreSQL (PostgreSQL License), a relational database",
+   "MariaDB Server (GPL v2), a relational database",
+   "Valkey (BSD), a cache",
+   "RabbitMQ (MPL 2.0), a message queue"
+  ],
+  "decision": "Choose the main database, who runs it, and how long it may be down when a server fails. The usual default is one managed relational database, such as PostgreSQL or MySQL, with an automatic standby once customers depend on it, a set weekly time for small updates, and one planned big upgrade every year or two. The tradeoff: a managed service and a standby cost more each month than running one server yourself, but far less of your team's time."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "name": "Databases and data services",
+  "what": {
+   "answer": "Databases and data services are the systems that hold what a product knows, and this item is the decision about which main one you use, who upgrades it, and what happens when it fails.",
+   "category": "It is a platform decision. It takes the default from the technical strategy (3.9) and sits beside the hosting target (5.3), which runs the code. Other data services are added beside it only when a clear need appears.",
+   "analogy": "The database is like the foundation of a house: nobody visits to admire it, everything stands on it, and it is the hardest part to change later.",
+   "analogy_breaks": "A foundation can sit untouched for decades. A database needs updates every few months and a bigger upgrade every year or two."
+  },
+  "context": {
+   "center": "Main database",
+   "boxes": [
+    {
+     "label": "Technical strategy",
+     "relation": "names the default",
+     "side": "left"
+    },
+    {
+     "label": "App and its jobs",
+     "relation": "read and write to it",
+     "side": "left"
+    },
+    {
+     "label": "Standby copy",
+     "relation": "takes over on failure",
+     "side": "right"
+    },
+    {
+     "label": "Backups",
+     "relation": "let you go back in time",
+     "side": "right"
+    },
+    {
+     "label": "Cache, queue, files",
+     "relation": "added when needed",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without this decision, the most important part of the product runs on whatever someone picked first, and nobody is watching its age or its single point of failure.",
+   "paragraphs": [
+    "Code is easy to replace. A database is not, because it holds live customer data and every part of the product expects it to behave a certain way.",
+    "Two problems build up quietly. One is age. PostgreSQL, for example, supports each [[major-version|major version]] for five years. After that, the community that makes it stops publishing security fixes. The other is that one database on one server is a [[single-point-of-failure|single point of failure]]. If it breaks, the app is running and can do nothing."
+   ],
+   "gains": [
+    "A broken database server costs a minute or two, not an afternoon",
+    "Upgrades happen on a quiet morning you chose",
+    "Fewer kinds of data service to learn, secure and pay for"
+   ],
+   "costs": [
+    "A standby is a second server to pay for",
+    "Big upgrades still need testing and a short pause",
+    "You depend on the provider's schedule and limits"
+   ],
+   "before": "One database on one server, set up two years ago, and nobody knows which version it is.",
+   "after": "One database with a named owner, a standby, a weekly update hour and a date for the next big upgrade."
+  },
+  "who": {
+   "answer": "The platform lead runs it, the tech lead agrees on the choice, developers use it all day, and the business feels it first when it stops.",
+   "personas": [
+    {
+     "role": "Platform and operations lead",
+     "icon": "database",
+     "interaction": "owns it, plans upgrades and tests the standby",
+     "cares": "No surprises from the one thing everything needs.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "Tech lead",
+     "icon": "flag",
+     "interaction": "decides which database and what may be added",
+     "cares": "A small set of tools the team knows well.",
+     "frequency": "A few times a year"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "writes the queries and handles short breaks",
+     "cares": "Clear rules on where data goes.",
+     "frequency": "Daily"
+    },
+    {
+     "role": "Finance and budget",
+     "icon": "money",
+     "interaction": "approves the cost of the standby",
+     "cares": "What the extra money buys.",
+     "frequency": "Yearly"
+    },
+    {
+     "role": "Business owner",
+     "icon": "building",
+     "interaction": "agrees on how long a stop is acceptable",
+     "cares": "Customers can always book.",
+     "frequency": "Yearly"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The team picks one main database, gives it an owner and a standby, sets a time for small updates, practices a failure, and plans each big upgrade on a copy first.",
+   "zones": [
+    "Choose",
+    "Set up",
+    "Keep healthy"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "database",
+     "title": "Pick one database",
+     "detail": "One the team already knows"
+    },
+    {
+     "zone": 0,
+     "icon": "person",
+     "title": "Name who runs it",
+     "detail": "Provider: servers. You: the rest",
+     "arrow": "then",
+     "person": "Platform lead owns it"
+    },
+    {
+     "zone": 1,
+     "icon": "server",
+     "title": "Add a standby",
+     "detail": "Second data center, same region",
+     "arrow": "protect"
+    },
+    {
+     "zone": 1,
+     "icon": "clock",
+     "title": "Set an update hour",
+     "detail": "Wednesday, 3am to 4am",
+     "arrow": "schedule"
+    },
+    {
+     "zone": 2,
+     "icon": "alert",
+     "title": "Practice a failure",
+     "detail": "Force the switch in staging",
+     "arrow": "test"
+    },
+    {
+     "zone": 2,
+     "icon": "gear",
+     "title": "Plan big upgrades",
+     "detail": "On a copy, before support ends",
+     "arrow": "regularly"
+    },
+    {
+     "zone": 2,
+     "icon": "list",
+     "title": "Test each addition",
+     "detail": "What can the database not do?",
+     "arrow": "if asked"
+    }
+   ],
+   "walk": [
+    "A [[relational-database|relational database]] suits most products, because it keeps linked records, such as customers and bookings, consistent.",
+    "With a [[managed-database|managed database]], the provider looks after the servers, the disks and small updates. The team still owns the data design, slow queries, access and big upgrades.",
+    "A [[standby|standby]] is a second copy in another data center that receives every change as it happens. If the main server fails, the provider moves the work over. This [[failover|failover]] typically takes one to two minutes on Amazon RDS, for example.",
+    "Small updates go in during a [[maintenance-window|maintenance window]], a weekly hour the team picks. Pick a quiet hour when somebody could respond.",
+    "The team forces a failover in staging and watches the app. The database usually recovers by itself, but the app can hold on to dead connections.",
+    "A new [[major-version|major version]] can change how things work, so the team tries it on a copy, runs its tests, then books a time. The date to beat is the end of support. After it, some providers charge extra for the old version, and in the end upgrade it for you, on their date.",
+    "Each request for another data service gets the same question: what does this do that the main database cannot?"
+   ],
+   "edge_cases": [
+    "When is a [[cache|cache]] worth adding? When the same slow answer is needed over and over and a better query or index did not fix it. Everything in it must be safe to lose.",
+    "When is a [[queue|queue]] worth adding? When work can wait, such as sending an email, and must not be lost if a server stops.",
+    "When is [[file-storage|file storage]] worth adding? As soon as people upload photos or you create documents. The database then keeps only the address of each file.",
+    "Does a standby replace backups? No. If someone deletes the wrong rows, the standby deletes them too, a moment later. Backups (5.10) are how you go back to before the mistake."
+   ]
+  },
+  "when": {
+   "answer": "Decide it before the first launch, because the first real customer record is what makes the choice hard to change.",
+   "fit": [
+    "A product that stores accounts, orders, bookings or cases",
+    "A service people expect to work every day",
+    "A team about to add its second or third kind of data service"
+   ],
+   "nofit": [
+    "A site with no records",
+    "A prototype with made-up data",
+    "A bought product, where the vendor runs the database"
+   ],
+   "alternative": "A small internal tool can run on one managed database with no standby, if the team writes down how long it could be down and who said that was fine."
+  },
+  "example": {
+   "answer": "At Larkway, practicing a database failure in January showed that the app would not reconnect by itself, so a real switch in June passed unnoticed.",
+   "story": [
+    "By December the tech lead has settled that the booking service will use PostgreSQL. The platform lead has to settle everything around it. The team picks a managed service and pays for a [[standby|standby]] in a second data center. The head of Larkway for Business agrees: a company that cannot book for an afternoon may not come back.",
+    "Next is the [[maintenance-window|maintenance window]]. Sunday night looks quietest, but nobody is on call then. The platform lead picks Wednesday from 3am to 4am, when few people book and on-call has started.",
+    "In January the platform lead forces a [[failover|failover]] in staging. The database is back in just over a minute. The booking service still fails 14 minutes later, because it keeps using connections to the server that is gone. A developer makes it drop dead connections and try again. The second practice recovers with no one touching it.",
+    "In February a load test finds slow price searches, and a developer suggests a [[cache|cache]]. An index fixes the search, so the team adds nothing. In April, when invoices are automated, the PDF files do go to [[file-storage|file storage]].",
+    "On a Wednesday in June, an operating system update moves the database to its standby at 3:12am. Booking pauses for about a minute and nobody is paged. Without the practice, booking would have stayed down until someone restarted it."
+   ],
+   "timeline": [
+    {
+     "when": "December",
+     "what": "Managed service and standby chosen"
+    },
+    {
+     "when": "January",
+     "what": "Practice: app fails to reconnect, fixed"
+    },
+    {
+     "when": "February",
+     "what": "Index fixes slow search, no cache added"
+    },
+    {
+     "when": "June, 3:12am",
+     "what": "Real switch, about a minute"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "relational-database",
+    "term": "Relational database",
+    "def": "A database that keeps data in linked tables, such as customers and their bookings, and enforces rules between them. PostgreSQL, MySQL and SQL Server are examples."
+   },
+   {
+    "slug": "managed-database",
+    "term": "Managed database",
+    "def": "A database a provider runs for you, including the servers, disks and small updates."
+   },
+   {
+    "slug": "major-version",
+    "term": "Major version",
+    "def": "A big release of a database, such as PostgreSQL 18 to 19. It can change how things work, so it needs testing."
+   },
+   {
+    "slug": "single-point-of-failure",
+    "term": "Single point of failure",
+    "def": "One part that stops everything else when it breaks."
+   },
+   {
+    "slug": "standby",
+    "term": "Standby",
+    "def": "A second, up-to-date copy of the database that takes over if the main one fails."
+   },
+   {
+    "slug": "failover",
+    "term": "Failover",
+    "def": "The switch from the main server to the standby."
+   },
+   {
+    "slug": "maintenance-window",
+    "term": "Maintenance window",
+    "def": "A set time when the provider may install updates that can cause a short pause."
+   },
+   {
+    "slug": "cache",
+    "term": "Cache",
+    "def": "A fast, temporary store for answers that are used again and again."
+   },
+   {
+    "slug": "queue",
+    "term": "Queue",
+    "def": "A list of jobs waiting to be done, which keeps each job safe until a worker finishes it."
+   },
+   {
+    "slug": "file-storage",
+    "term": "File storage",
+    "def": "A service made for files such as photos and PDFs. Cloud providers often call it object storage."
+   }
+  ],
+  "sources": [
+   {
+    "title": "PostgreSQL versioning policy",
+    "url": "https://www.postgresql.org/support/versioning/"
+   },
+   {
+    "title": "Failing over a Multi-AZ DB instance (Amazon RDS)",
+    "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.Failover.html"
+   },
+   {
+    "title": "Maintaining a DB instance (Amazon RDS)",
+    "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_UpgradeDBInstance.Maintenance.html"
+   },
+   {
+    "title": "About high availability (Google Cloud SQL)",
+    "url": "https://docs.cloud.google.com/sql/docs/postgres/high-availability"
+   },
+   {
+    "title": "Planned maintenance in Azure Database for PostgreSQL (Microsoft Learn)",
+    "url": "https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/concepts-maintenance"
+   }
+  ],
+  "source_note": "Drawn from the PostgreSQL versioning policy and the Amazon, Google and Microsoft documentation on managed databases, read 25 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-25",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Written in full: what, card, explainer and practice"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Reviewed: independent review applied"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Platform and operations lead",
+  "last_reviewed": "2026-12-25",
+  "review_every_months": 6,
+  "facts_to_recheck": [
+   "Amazon RDS: failover typically 60 to 120 seconds. Confirmed on 29 December 2026. Look again December 2027"
+  ]
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-25"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Software only",
+  "travels": "Stays in software"
+ },
+ "roles": {
+  "does": "plat",
+  "works_with": [
+   "tl",
+   "dev"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": [
+   "outside_users",
+   "charges"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "Adding a new kind of database for each new feature",
+   "A standby that has never been made to take over",
+   "Treating the standby as a backup",
+   "Finding out a version is out of support from an auditor"
+  ],
+  "key_questions": [
+   "If the database server died now, how long would we be down, and has anyone tried it?",
+   "Which version are we on, and when does its support end?",
+   "What does this new data service do that our database cannot?"
+  ],
+  "signs": [
+   "The team can name the database owner, the version and the date support ends",
+   "The last practice switch has a date and a result",
+   "Each extra data service has a written reason"
+  ],
+  "measure": "Months until the main database version loses support",
+  "depends_on": [
+   "C066",
+   "C068"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Record",
+    "text": "The decision: which main database, who runs and upgrades it, and how long it may be down. It names the database owner, the version and the date support ends."
+   },
+   {
+    "kind": "Setting",
+    "text": "A standby in a second data center that takes over by itself once customers depend on the product. A small internal tool may go without if someone accepts the downtime in writing."
+   },
+   {
+    "kind": "Routine",
+    "text": "A practice switch to the standby in staging, with the date and result written down."
+   },
+   {
+    "kind": "Routine",
+    "text": "A set weekly time for small updates, when somebody can respond, and a planned big upgrade every year or two, tried on a copy first."
+   },
+   {
+    "kind": "Written rule",
+    "text": "Each extra data service needs a written reason: what it does that the main database cannot. A standby never counts as a backup (5.10)."
+   }
+  ],
+  "status": {
+   "have": "The main database has an owner, an agreed limit on downtime, a supported version and a planned upgrade. A practiced standby is ready, or the downtime is accepted in writing for a small internal tool. Every extra data service has a written reason.",
+   "partial": "A main database is chosen, but it has no owner or agreed downtime, nobody tracks when support ends, the standby has never taken over, there is none and nobody accepted that, or data services were added without a reason.",
+   "missing": "Nobody chose or owns the main database, and nobody knows its version or what happens if its server fails."
+  },
+  "proof": [
+   {
+    "look_at": "A practice switch",
+    "how": "In staging, force the standby to take over. Note how long the database takes and whether the app reconnects without help. With no standby, time a rebuild of the staging database instead.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "Months of support left",
+    "how": "Compare the version running now with the provider's end date. The next big upgrade is booked before it.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "Extra data services",
+    "how": "List every cache, queue and other data store in use. Each has a written reason.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "The practice switch took 70 seconds, and the app reconnected by itself. Support ends in 19 months, and the upgrade is booked for the spring. The one cache and one queue both have a written reason."
+ },
+ "see_also": [
+  {
+   "framework": "CNCF Platforms white paper and Platform Engineering Maturity Model",
+   "item": "Data services",
+   "url": "https://tag-app-delivery.cncf.io/whitepapers/platforms/",
+   "match": "covered"
+  },
+  {
+   "framework": "CNCF Platforms white paper and Platform Engineering Maturity Model",
+   "item": "Messaging and events",
+   "url": "https://tag-app-delivery.cncf.io/whitepapers/platforms/",
+   "match": "partial"
+  }
+ ]
+}

@@ -1,0 +1,446 @@
+{
+ "id": "C187",
+ "number": "13.11",
+ "previous_numbers": [],
+ "area": "Quality",
+ "name": "Severity scale and bug triage",
+ "what": "One set of severity levels for bugs, incidents and tickets, and a regular meeting that gives every open bug a level, an owner and a decision",
+ "needed_by": "Before first launch",
+ "owner_role": "Tech lead",
+ "notes": "",
+ "risk": {
+  "level": "Medium",
+  "text": "People argue over how urgent a problem is, and serious bugs sit in the backlog unnoticed."
+ },
+ "card": {
+  "story": "As a developer, I want one severity scale and a regular bug triage so that urgent means the same to everyone and no serious bug sits forgotten.",
+  "description": "A single severity scale, such as Sev 1 to Sev 4, defines impact and response time. Bugs, incidents and support tickets share it. In a regular triage, often weekly, the team checks each new bug's level, decides to fix it, plan it or close it, and looks at the ones that have waited too long.",
+  "common": [
+   "Severity levels defined in the team handbook",
+   "Labels or fields in the issue tracker, such as GitHub Issues, GitLab or Jira",
+   "PagerDuty or Atlassian incident severity guides as references",
+   "Weekly bug triage"
+  ],
+  "open_source": [],
+  "decision": "Choose how many levels to have, what response each one promises, and how often you triage. The usual default is four levels, Sev 1 to Sev 4, defined by impact on customers and used for bugs, incidents and support tickets alike, plus a 30-minute triage each week that ends with a decision on every new bug. A team of three can do it in ten minutes. The tradeoff: more levels are more precise but cause more arguments, and closing bugs you will never fix is honest but disappoints whoever reported them."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "13.11",
+  "name": "Severity scale and bug triage",
+  "what": {
+   "answer": "A severity scale is one written set of levels, such as Sev 1 to Sev 4, used for bugs, incidents and support tickets alike, and [[bug-triage|bug triage]] is the regular meeting where the team gives every new bug a level, an owner and a decision.",
+   "category": "It is a team standard plus a short routine. The levels are labels or fields in an issue tracker or ticket system. The [[bug-triage|triage]] keeps them honest. It sits next to the [[incident-process|incident process]], which handles what is broken right now.",
+   "analogy": "It is like the triage colors in an emergency room: everyone from the paramedic to the surgeon reads 'red' the same way, without discussion.",
+   "analogy_breaks": "Hospital triage is set by medical standards, while a team writes its own levels and must tune them to its own services."
+  },
+  "context": {
+   "center": "Severity and bug triage",
+   "boxes": [
+    {
+     "label": "Bug reports",
+     "relation": "get a level",
+     "side": "left"
+    },
+    {
+     "label": "Support tickets",
+     "relation": "get a level",
+     "side": "left"
+    },
+    {
+     "label": "Incidents",
+     "relation": "get a level",
+     "side": "left"
+    },
+    {
+     "label": "Response times",
+     "relation": "follow the level",
+     "side": "right"
+    },
+    {
+     "label": "Bug triage",
+     "relation": "decides on each bug",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, every report is described as urgent or not by whoever files it, so the team argues about priority during an outage and old serious bugs sit unnoticed.",
+   "paragraphs": [
+    "A small team gets problems from many directions: riders and drivers through support, business customers by email, alerts from monitoring, bugs found in review. If each source uses its own words, 'critical' from one person and 'high' from another cannot be compared. In an outage, the first minutes go to debating how bad it is.",
+    "A scale alone is not enough. Bugs filed and never looked at again teach people to stop reporting them. A regular [[bug-triage|triage]] fixes that: every new bug gets a decision within a week, and the team can see that three Sev 2 bugs have waited a month and ask why."
+   ],
+   "gains": [
+    "Everyone describes impact the same way, from support to the developer",
+    "Response times follow the level automatically",
+    "Every reported bug gets an answer, even if the answer is no",
+    "Trends become measurable, such as how many Sev 1s each quarter"
+   ],
+   "costs": [
+    "The team must agree on the definitions, and triage takes three people half an hour a week",
+    "People need reminding to set and update the level",
+    "Levels can inflate if everything is filed as Sev 1 to get attention"
+   ],
+   "before": "A support ticket says 'urgent', an alert says 'warning', and nobody knows which to handle first.",
+   "after": "Both are labeled Sev 2, and the on-call developer starts within the hour."
+  },
+  "who": {
+   "answer": "The tech lead owns the definitions and runs the triage with the product lead and the support lead. Everyone who files a problem sets a level, and customers get faster, fairer answers.",
+   "personas": [
+    {
+     "role": "Tech lead",
+     "icon": "shield",
+     "interaction": "writes the levels and runs [[bug-triage|bug triage]]",
+     "cares": "That levels mean the same thing every time.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "On-call responder",
+     "icon": "alert",
+     "interaction": "responds within the time each level sets",
+     "cares": "Not being woken for a Sev 4.",
+     "frequency": "Every incident"
+    },
+    {
+     "role": "Support lead",
+     "icon": "phone",
+     "interaction": "sets levels on tickets and speaks for customers in triage",
+     "cares": "Simple definitions with examples support staff can apply in seconds.",
+     "frequency": "Daily"
+    },
+    {
+     "role": "Product lead",
+     "icon": "list",
+     "interaction": "decides in triage what gets fixed ahead of new work",
+     "cares": "Seeing how many serious bugs are open.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "quotes the response times to customers",
+     "cares": "Telling a business customer when a reported problem will be fixed.",
+     "frequency": "When a customer reports something"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The team writes four levels with impact examples and response times, turns them into labels, applies one to every problem, and meets each week to decide what happens to each open bug.",
+   "zones": [
+    "Handbook",
+    "Issue tracker",
+    "Team review"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Define 4 levels",
+     "detail": "Sev 1 outage to Sev 4 cosmetic"
+    },
+    {
+     "zone": 0,
+     "icon": "clock",
+     "title": "Set response times",
+     "detail": "Sev 1: 15 min, Sev 4: next sprint",
+     "arrow": "add"
+    },
+    {
+     "zone": 1,
+     "icon": "flag",
+     "title": "Create labels",
+     "detail": "sev-1, sev-2, sev-3, sev-4",
+     "arrow": "set up"
+    },
+    {
+     "zone": 1,
+     "icon": "bug",
+     "title": "File a problem",
+     "detail": "Issue template asks for level",
+     "arrow": "new report"
+    },
+    {
+     "zone": 1,
+     "icon": "alert",
+     "title": "Route by level",
+     "detail": "Sev 1 and 2 page on-call",
+     "arrow": "labeled"
+    },
+    {
+     "zone": 2,
+     "icon": "people",
+     "title": "Weekly triage",
+     "detail": "New bugs first, then the oldest",
+     "arrow": "weekly",
+     "person": "Tech lead runs"
+    },
+    {
+     "zone": 2,
+     "icon": "check",
+     "title": "Decide each bug",
+     "detail": "Fix now, plan it or close it",
+     "arrow": "for each",
+     "person": "Product lead decides"
+    },
+    {
+     "zone": 2,
+     "icon": "chart",
+     "title": "Track trends",
+     "detail": "Count by level each quarter",
+     "arrow": "quarterly"
+    }
+   ],
+   "walk": [
+    "The tech lead drafts four levels, each with a one-line impact and two examples from the team's own services. Sev 1: booking is down or data is exposed. Sev 2: a main task fails for some users. Sev 3: a problem with a workaround. Sev 4: cosmetic.",
+    "Each level gets two times: how soon someone starts, and how soon it should be fixed or eased. Sev 1 starts within 15 minutes, at any hour the team covers, and work goes on until service is back. Sev 4 waits for normal planning.",
+    "The levels become labels in the issue tracker, such as GitHub Issues, GitLab or Jira, and a severity field in the support tool, such as Zendesk or Freshdesk. Same words in both.",
+    "Every bug, ticket and incident gets a level when filed. An [[issue-template|issue template]] asks for it, with the definitions shown.",
+    "Sev 1 and Sev 2 trigger the [[on-call|on-call]] alert. Lower levels go to the backlog.",
+    "Once a week the tech lead, product lead and support lead hold a 30-minute [[bug-triage|bug triage]]. They read new bugs first and check each one can be repeated, is not a duplicate and has the right level. Then they look at any bug older than its target time.",
+    "Each bug leaves the meeting with one of three decisions: fix it now with a named owner, put it in the backlog, or close it and tell the person who reported it. Large projects triage too. Firefox teams look at new bugs daily and aim to finish sorting each one within a week.",
+    "Each quarter, the team counts items by level. A rise in Sev 1s or in fixes rushed out after releases is a signal. DORA, the main research program on delivery performance, tracks this as [[rework-rate|rework rate]]."
+   ],
+   "edge_cases": [
+    "What if people disagree on a level? Teams usually take the higher one and adjust later.",
+    "What is the difference between severity and priority? Severity is impact. Priority is when the team will act. A Sev 3 can be top priority if a deadline makes it so.",
+    "What if hundreds of old bugs have piled up? Do not read them all. Many teams close anything minor that nobody has touched for a set time, such as six months, tell the reporter it can be reopened, and triage what is left.",
+    "Do vendors use the same scale? Usually not. Keep a short mapping, such as 'vendor P1 equals our Sev 1'."
+   ]
+  },
+  "when": {
+   "answer": "It is useful from the first live service, and becomes essential once there is any [[on-call|on-call]] duty.",
+   "fit": [
+    "Any team that takes reports from customers, staff and monitoring",
+    "Teams with an [[on-call|on-call]] rotation",
+    "Services with outside support contracts that use their own levels",
+    "Teams that want to measure quality over time"
+   ],
+   "nofit": [
+    "A single prototype with no users yet",
+    "Feature requests, which are planned, not triaged by severity",
+    "Security vulnerabilities scored by an outside standard, such as CVSS, though teams often map them to their own levels"
+   ],
+   "alternative": "Before anything is live, teams track bugs in a simple list. A steady trickle of bugs can be sorted as each one arrives, with a meeting only for the ones that need discussion."
+  },
+  "example": {
+   "answer": "A shared scale sorted three reports in one morning, and that Friday's triage found a bug that had waited six weeks.",
+   "story": [
+    "On a Monday morning three problems arrive at Larkway. Support logs a call: a travel manager cannot submit a scheduled ride booking. Monitoring sends an alert: the price quote service is returning errors for everyone. A business customer emails: their company name is misspelled on the monthly invoice.",
+    "The alert is Sev 1, because no one can get a price, so no one can book. The submission problem is Sev 2: one form fails for some users. The spelling is Sev 4.",
+    "The [[on-call|on-call]] developer starts on the quote service within ten minutes. It is a database certificate that expired; it is back in 40 minutes. The Sev 2 turns out to be the same cause and closes with it. The spelling fix goes into Thursday's release.",
+    "At Friday's [[bug-triage|bug triage]], the tech lead, product lead and support lead go through nine new bugs in 25 minutes. Four get a fix date, three go to the backlog and two are duplicates and are closed. Then they look at the oldest: a Sev 3 open for six weeks, which support says drivers now ask about daily. It stays a Sev 3, because there is a workaround, but it moves to the top of next week's work."
+   ],
+   "timeline": [
+    {
+     "when": "Mon 8:05am",
+     "what": "Three reports arrive"
+    },
+    {
+     "when": "Mon 8:10am",
+     "what": "Levels set: Sev 1, Sev 2, Sev 4"
+    },
+    {
+     "when": "Mon 8:45am",
+     "what": "Quotes restored, Sev 2 closes with it"
+    },
+    {
+     "when": "Thursday",
+     "what": "Spelling fix released"
+    },
+    {
+     "when": "Friday",
+     "what": "Triage: 9 bugs decided, old Sev 3 planned"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "incident-process",
+    "term": "Incident process",
+    "def": "The team's agreed steps for when a live service is broken: who leads, who fixes, who tells people, and how the review afterward happens."
+   },
+   {
+    "slug": "bug-triage",
+    "term": "Bug triage",
+    "def": "A short, regular meeting to sort reported problems: confirm each one's level, decide what to fix next and close what no longer matters."
+   },
+   {
+    "slug": "issue-template",
+    "term": "Issue template",
+    "def": "A ready-made issue form with standard questions, so every new report includes the same information."
+   },
+   {
+    "slug": "on-call",
+    "term": "On-call",
+    "def": "A rotation where one person is reachable outside normal hours to respond to serious problems."
+   },
+   {
+    "slug": "rework-rate",
+    "term": "Rework rate",
+    "def": "One of DORA's five delivery measures: the share of deployments that are unplanned and made because of a problem in production."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Understanding incident severity levels (Atlassian)",
+    "url": "https://www.atlassian.com/incident-management/kpis/severity-levels"
+   },
+   {
+    "title": "DORA's software delivery performance metrics (dora.dev)",
+    "url": "https://dora.dev/guides/dora-metrics/"
+   },
+   {
+    "title": "Managing labels (GitHub Docs)",
+    "url": "https://docs.github.com/en/issues/using-labels-and-milestones-to-track-work/managing-labels"
+   },
+   {
+    "title": "Triage for Bugzilla (Firefox Source Docs, Mozilla)",
+    "url": "https://firefox-source-docs.mozilla.org/bug-mgmt/policies/triage-bugzilla.html"
+   }
+  ],
+  "source_note": "Drawn from Atlassian's incident management guide, dora.dev and GitHub Docs, read 23 December 2026, and Mozilla's guide to triaging Firefox bugs, read 25 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Renamed from \"One severity scale\" to \"Severity scale and bug triage\""
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Now covers a regular bug triage as well as the scale"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Reviewed: independent review of this round's changes applied"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Tech lead",
+  "last_reviewed": "2026-12-25",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Any team",
+  "travels": "Practice travels"
+ },
+ "roles": {
+  "does": "tl",
+  "works_with": [
+   "oc",
+   "pl",
+   "sup"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Each team rating bugs differently",
+   "Everything rated critical",
+   "Severity with no link to response time",
+   "Bugs filed and never looked at again"
+  ],
+  "key_questions": [
+   "What makes a problem critical here?",
+   "How fast do we start and fix at each level?",
+   "When do we triage, who comes, and who decides?",
+   "When did we last close old bugs?"
+  ],
+  "signs": [
+   "One severity scale is used everywhere",
+   "Triage happens every week, and each new bug leaves with a decision",
+   "Each level has a response time"
+  ],
+  "measure": "Open bugs older than the target time for their level",
+  "depends_on": []
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "A set of levels, usually four, defined by impact on customers with examples from your own services. Each says how soon someone starts and how soon it is fixed."
+   },
+   {
+    "kind": "Setting",
+    "text": "The same levels, in the same words, for bugs, incidents and support tickets. The form asks for one when a problem is filed."
+   },
+   {
+    "kind": "Setting",
+    "text": "The top levels alert whoever is on call. The rest wait for triage."
+   },
+   {
+    "kind": "Routine",
+    "text": "A regular triage, usually weekly. Each new bug leaves with a decision: fix now with a named owner, plan it, or close it and tell the reporter."
+   },
+   {
+    "kind": "Routine",
+    "text": "The same triage looks at any bug older than the target time for its level."
+   }
+  ],
+  "status": {
+   "have": "Bugs, incidents and tickets share one scale, and each level has a response time. Every new bug is given a level and a decision at a regular triage or as it arrives, and overdue bugs are reviewed.",
+   "partial": "Only one half works, the scale or the triage. Or both exist, but teams use different levels, levels carry no response time, or some bugs wait with no decision.",
+   "missing": "There are no agreed levels and nobody goes through the bugs, so urgency is argued case by case."
+  },
+  "proof": [
+   {
+    "look_at": "Five made-up problems",
+    "how": "Three people each give them a level without talking. Compare the answers, and reword any level they disagree on.",
+    "when": "Every 12 months"
+   },
+   {
+    "look_at": "Overdue bugs",
+    "how": "Count the open bugs older than the target time for their level.",
+    "when": "Monthly"
+   },
+   {
+    "look_at": "New bugs last month",
+    "how": "Each has a level and a decision, and the reporter of any closed bug was told.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "Three people agreed on four of five made-up problems, so we reworded Sev 2. Two bugs are past their target time, down from nine. All 17 new bugs last month have a decision.",
+  "small_team": "Three people can do the triage in ten minutes."
+ },
+ "see_also": []
+}

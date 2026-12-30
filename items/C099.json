@@ -1,0 +1,472 @@
+{
+ "id": "C099",
+ "number": "7.3",
+ "previous_numbers": [],
+ "area": "Security and compliance",
+ "name": "Vendor and SaaS review",
+ "what": "Security, accessibility and contract checks before adopting any outside tool or embedded widget",
+ "needed_by": "Before first launch",
+ "owner_role": "IT executive",
+ "notes": "",
+ "risk": {
+  "level": "High",
+  "text": "A tool or embedded widget is adopted that leaks customers' data or locks out disabled users, and nobody finds out until it is live."
+ },
+ "card": {
+  "story": "As a product lead, I want a standard check before adopting any tool or widget so that we don't sign up for something insecure, inaccessible or with weak contract terms.",
+  "description": "Before buying or embedding a product, the team reviews its security, accessibility and contract. That includes an accessibility conformance report, a contract clause on how fast the vendor must report a breach, and a short note on how you would leave.",
+  "common": [
+   "VPAT and Accessibility Conformance Report (ACR)",
+   "SOC 2 Type 2 or ISO 27001 report review",
+   "CSA CAIQ or HECVAT questionnaire"
+  ],
+  "open_source": [
+   "axe-core (MPL 2.0), spot-check a vendor's accessibility claims",
+   "OpenSSF Scorecard (Apache 2.0), health check for open source dependencies"
+  ],
+  "decision": "Choose how much checking each outside tool gets, and who makes the final call. The usual default is one intake form that sorts tools by risk: a light check when there is no personal data, and a full security, accessibility and contract review for anything that handles personal data or sits in a public page. Specialists review their parts, a named executive decides, and the full review includes how you would leave. The tradeoff: a full review for everything is consistent but slow, while light checks are quick but rely on sorting the risk correctly."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "7.3",
+  "name": "Vendor and SaaS review",
+  "what": {
+   "answer": "A vendor and SaaS review is a standard check before adopting any outside product, service or embedded widget, covering security, accessibility and contract terms, so problems surface before the company is committed.",
+   "category": "It is a process run with procurement, legal and security staff. It uses common evidence: an [[acr|accessibility conformance report]] built on the [[vpat|VPAT]] template, a [[soc2|SOC 2 Type 2]] or ISO 27001 report, and questionnaires such as [[caiq|CSA CAIQ]] or, in education, [[hecvat|HECVAT]]. It sits between the choice to buy (1.22) and purchasing, beside the team's own security baseline (7.1).",
+   "analogy": "It is like checking a contractor's license, insurance and references before they start work on your building.",
+   "analogy_breaks": "A contractor leaves when done, while a software vendor keeps the company's data and changes its product for years, so the review is repeated at renewal."
+  },
+  "context": {
+   "center": "Vendor review",
+   "boxes": [
+    {
+     "label": "Vendor",
+     "relation": "supplies evidence",
+     "side": "left"
+    },
+    {
+     "label": "Team requester",
+     "relation": "fills the intake",
+     "side": "left"
+    },
+    {
+     "label": "Security",
+     "relation": "reviews security",
+     "side": "right"
+    },
+    {
+     "label": "Procurement and legal",
+     "relation": "set contract terms",
+     "side": "right"
+    },
+    {
+     "label": "Vendor register",
+     "relation": "records decision",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without a review, the team signs up for a tool that later turns out to leak data, lock out screen reader users, or be impossible to leave.",
+   "paragraphs": [
+    "A developer can add a chat widget, a form builder or an AI service with a credit card and a few lines of code. Each may receive customers' data and come with terms nobody read. If the vendor is breached, the company may still have to notify its customers.",
+    "A standard review asks the same questions every time, early. Security: how is data protected, and is there independent evidence? Accessibility: does the product meet [[wcag|WCAG]] 2.1 or 2.2 AA, the level that laws such as the US [[ada|ADA]] rule for state and local governments and the European Accessibility Act point to? Contract: who owns the data, can the company export it, may the vendor use it to train AI models, and how fast will the vendor report a breach? Privacy law such as [[gdpr|GDPR]] can set short deadlines, so the vendor's clause has to fit inside them. Exit: how would we leave?"
+   ],
+   "gains": [
+    "Risky tools are caught before money or data is committed",
+    "The company can get its data back and leave",
+    "A register of approved tools the whole company can reuse"
+   ],
+   "costs": [
+    "A review can take one to four weeks, longer for big contracts",
+    "Someone must re-check vendors at renewal"
+   ],
+   "before": "A free chat widget goes into the business portal; months later it proves unusable by keyboard and shares visitor emails with an advertiser.",
+   "after": "The intake flags the widget's missing accessibility report and data sharing terms, and the team picks another."
+  },
+  "who": {
+   "answer": "An IT executive such as the CTO owns the process, the team member who wants the tool starts it, and security, procurement and legal staff each review their part.",
+   "personas": [
+    {
+     "role": "IT executive",
+     "icon": "shield",
+     "interaction": "final decision on adoption",
+     "cares": "That the company is not exposed by a tool nobody vetted.",
+     "frequency": "Each new tool"
+    },
+    {
+     "role": "Designer and researcher",
+     "icon": "eye",
+     "interaction": "requests tools and checks accessibility claims",
+     "cares": "That riders and business users with disabilities can use what Larkway offers.",
+     "frequency": "A few times a year"
+    },
+    {
+     "role": "IT security",
+     "icon": "lock",
+     "interaction": "reviews security evidence",
+     "cares": "Independent proof, not marketing claims.",
+     "frequency": "Each review"
+    },
+    {
+     "role": "Procurement",
+     "icon": "doc",
+     "interaction": "sets contract terms with legal counsel",
+     "cares": "Breach notice, data ownership and exit rights in writing.",
+     "frequency": "Each contract"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The requester fills a short intake that sorts the tool by risk, the vendor supplies standard evidence, each specialist reviews their part, and the decision and conditions are recorded in a register.",
+   "zones": [
+    "Intake",
+    "Evidence",
+    "Decide"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Fill the intake",
+     "detail": "What data, who uses it, cost"
+    },
+    {
+     "zone": 0,
+     "icon": "flag",
+     "title": "Sort by risk",
+     "detail": "Low, medium or high tier",
+     "arrow": "score"
+    },
+    {
+     "zone": 1,
+     "icon": "mail",
+     "title": "Request evidence",
+     "detail": "ACR, SOC 2 Type 2, CAIQ",
+     "arrow": "ask vendor"
+    },
+    {
+     "zone": 1,
+     "icon": "shield",
+     "title": "Security review",
+     "detail": "Encryption, SSO, data location",
+     "arrow": "check",
+     "person": "Security reviews"
+    },
+    {
+     "zone": 1,
+     "icon": "eye",
+     "title": "Test accessibility",
+     "detail": "ACR plus a quick keyboard test",
+     "arrow": "test it"
+    },
+    {
+     "zone": 1,
+     "icon": "list",
+     "title": "Contract and exit",
+     "detail": "Breach notice, export, AI use",
+     "arrow": "read terms"
+    },
+    {
+     "zone": 2,
+     "icon": "check",
+     "title": "Decide",
+     "detail": "Approve, approve with conditions",
+     "arrow": "results",
+     "person": "CTO decides"
+    },
+    {
+     "zone": 2,
+     "icon": "database",
+     "title": "Record it",
+     "detail": "Vendor register, renewal date",
+     "arrow": "log"
+    }
+   ],
+   "walk": [
+    "The person who wants the tool fills a one-page intake: what it does, what data it will hold, who will use it, and the cost.",
+    "The answers sort it into a risk tier. A diagram tool with no customer data is low. A support chat collecting customers' names and emails is high.",
+    "For medium and high tiers, the vendor is asked for standard evidence: an [[acr|accessibility conformance report]], a [[soc2|SOC 2 Type 2]] report, and a security questionnaire such as [[caiq|CAIQ]].",
+    "Security staff check how data is encrypted, whether it supports single sign-on, and where data is stored. Reading the report means asking whether it covers this product, how recent it is, what exceptions it found, and which controls the customer must run. For connected apps, they check what access the app asks for.",
+    "The designer reads the [[acr|ACR]] against [[wcag|WCAG]] AA and spends ten minutes trying the product with only a keyboard and a screen reader, because reports can be optimistic.",
+    "Procurement and legal check the contract: breach notice fast enough to meet the company's own legal deadlines, ownership of its data, and any use of data to train AI models (12.7 covers AI services). Legal also asks for a [[dpa|data processing agreement]] and the vendor's list of subprocessors, the other companies that handle the data. The requester adds an [[exit-note|exit note]]: how the data comes out and in what format, how much notice is needed, and what would replace the tool. For a tool you could not work without, try the export before signing.",
+    "The CTO decides: approve, approve with conditions such as a fix date for an accessibility gap, or decline.",
+    "The decision, conditions and renewal date go into the tool register (9.11). Between renewals, the owner watches for breach notices. When a tool is dropped, the team follows the exit note, exports its data and gets written confirmation the vendor deleted it."
+   ],
+   "edge_cases": [
+    "What if the vendor has no SOC 2 report? Smaller vendors often do not, so teams rely on a questionnaire and limit the tool to low-risk data.",
+    "What if the tool is \"free\"? It goes through the same intake; free terms often allow the most data sharing.",
+    "What if the vendor shuts down, or doubles its price? This is what the exit note is for. Hosting providers get one too (5.3). A sudden outage has a separate plan (3.21)."
+   ]
+  },
+  "when": {
+   "answer": "Run it before signing up for, paying for or embedding any outside product, and again at each contract renewal.",
+   "fit": [
+    "SaaS tools that will hold company or customer data",
+    "Widgets embedded in the app or public pages",
+    "AI services that receive prompts or documents",
+    "Apps that connect to company email, files or CRM through a consent screen or API token"
+   ],
+   "nofit": [
+    "Open source libraries used inside the team's own code, which are covered by dependency scanning",
+    "Tools already approved in the register for the same use"
+   ],
+   "alternative": "For libraries in the team's own code, dependency and license scanning replaces a manual review."
+  },
+  "example": {
+   "answer": "Reviewing a support chat service for the business portal found an accessibility gap and an AI training clause, both fixed before signing.",
+   "story": [
+    "The head of Larkway for Business wants live chat in the business portal, so travel managers can get help while booking. The designer finds a chat service that looks ideal and fills the intake. It will hold customers' names, emails and messages, so it is high tier.",
+    "The vendor's [[soc2|SOC 2 Type 2]] report satisfies security. Its [[acr|ACR]] says the chat window \"partially supports\" screen readers. The designer tries it, and the reply box has no label a screen reader can announce.",
+    "Legal counsel finds the standard contract lets the vendor use chat transcripts to train its AI models, and promises breach notice only \"within a commercially reasonable time.\" Where [[gdpr|GDPR]] applies, Larkway would have 72 hours to tell a regulator after learning of a breach.",
+    "The vendor agrees to stop training AI on Larkway's data, to report any breach within 48 hours, and to fix the label by a set date. The designer tries the export and gets every conversation as a spreadsheet, so leaving is possible. The CTO approves with those conditions.",
+    "Without the review, screen reader users would have been blocked, and customers' messages would have trained someone else's model."
+   ],
+   "timeline": [
+    {
+     "when": "Week 1",
+     "what": "Intake filed, rated high tier"
+    },
+    {
+     "when": "Week 2",
+     "what": "SOC 2 and ACR received"
+    },
+    {
+     "when": "Week 2",
+     "what": "Chat box fails screen reader test"
+    },
+    {
+     "when": "Week 3",
+     "what": "AI training off, 48-hour notice"
+    },
+    {
+     "when": "Week 4",
+     "what": "Approved with conditions, logged"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "acr",
+    "term": "Accessibility conformance report",
+    "def": "A vendor's completed report on how well a product meets accessibility standards such as WCAG, written using the VPAT template. Often shortened to ACR."
+   },
+   {
+    "slug": "vpat",
+    "term": "VPAT",
+    "def": "Voluntary Product Accessibility Template, the blank form published by the Information Technology Industry Council. The current version, 2.5Rev, has editions for WCAG, for the US federal accessibility rules known as Section 508, for the EU standard, and an international edition."
+   },
+   {
+    "slug": "soc2",
+    "term": "SOC 2 Type 2",
+    "def": "An independent auditor's report on how well a service company's security controls actually worked over a period, usually 3 to 12 months."
+   },
+   {
+    "slug": "caiq",
+    "term": "CAIQ",
+    "def": "The Consensus Assessments Initiative Questionnaire from the Cloud Security Alliance: a standard set of yes or no security questions for cloud providers. Version 4.1 is current."
+   },
+   {
+    "slug": "hecvat",
+    "term": "HECVAT",
+    "def": "A vendor security questionnaire built by the higher education community through EDUCAUSE. Version 4 combines the earlier full and lite versions and adds AI questions."
+   },
+   {
+    "slug": "wcag",
+    "term": "WCAG",
+    "def": "The Web Content Accessibility Guidelines from the W3C. Level AA is the level most accessibility laws and contracts point to."
+   },
+   {
+    "slug": "dpa",
+    "term": "Data processing agreement",
+    "def": "A contract that sets how a vendor may use and protect personal data it handles for a customer."
+   },
+   {
+    "slug": "ada",
+    "term": "ADA",
+    "def": "The Americans with Disabilities Act, a US law against discrimination on the basis of disability."
+   },
+   {
+    "slug": "gdpr",
+    "term": "GDPR",
+    "def": "The General Data Protection Regulation, the European Union's main privacy law."
+   },
+   {
+    "slug": "exit-note",
+    "term": "Exit note",
+    "def": "A few lines on how you would leave a vendor: how your data comes out, how much notice is needed and what would replace it."
+   }
+  ],
+  "sources": [
+   {
+    "title": "VPAT (Information Technology Industry Council)",
+    "url": "https://www.itic.org/voluntary-product-accessibility-template-vpat/"
+   },
+   {
+    "title": "STAR Level 1 Security Questionnaire, CAIQ v4.1 (Cloud Security Alliance)",
+    "url": "https://cloudsecurityalliance.org/artifacts/star-level-1-security-questionnaire-caiq-v4-1"
+   },
+   {
+    "title": "HECVAT 4: Better than Ever (EDUCAUSE Review)",
+    "url": "https://er.educause.edu/articles/2025/2/hecvat-4-better-than-ever"
+   }
+  ],
+  "source_note": "Drawn from ITI on the VPAT, the Cloud Security Alliance on CAIQ and EDUCAUSE on HECVAT 4, read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Points to Build, buy or reuse (1.22)"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Added how you would leave a vendor: an exit note and a tried export"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Reviewed: independent review of this round's changes applied"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "IT executive",
+  "last_reviewed": "2026-12-25",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "General practice",
+  "reach": "Any team",
+  "travels": "Human work"
+ },
+ "roles": {
+  "does": "dcio",
+  "works_with": [
+   "sec",
+   "proc",
+   "legal"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Signing up for tools without review",
+   "Reviews that take months, so people skip them",
+   "No check of where data goes",
+   "No way to get your data back in a form you can use"
+  ],
+  "key_questions": [
+   "What does this tool do with our data?",
+   "Who approved it, and when is it reviewed again?",
+   "How would we leave, and have we tried the export?"
+  ],
+  "signs": [
+   "New tools are reviewed before use",
+   "Reviews take days, not months"
+  ],
+  "measure": "Tools in use without a review",
+  "depends_on": [
+   "C109"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Routine",
+    "text": "A one-page intake before anyone signs up for, pays for or embeds a tool, free ones included. The answers sort it by risk."
+   },
+   {
+    "kind": "Written rule",
+    "text": "What each risk level gets: a light check when there is no personal data, and a full security, accessibility and contract review for personal data or anything in a public page."
+   },
+   {
+    "kind": "People",
+    "text": "Named reviewers for security, accessibility and the contract, and one executive who makes the final call."
+   },
+   {
+    "kind": "Written rule",
+    "text": "Contract terms to insist on: fast breach notice, who owns the data, no AI training on it without agreement, a data processing agreement, and a way to get the data out."
+   },
+   {
+    "kind": "Record",
+    "text": "The decision, its conditions and the renewal date in the tool register (9.11), with a fresh review at each renewal."
+   }
+  ],
+  "status": {
+   "have": "Every outside tool and widget in use has had the check its risk calls for, repeated at renewal. The decision, conditions and renewal date are in the register, and tools with personal data or on public pages have a note on how to leave.",
+   "partial": "Some tools are reviewed, or a rule says they should be, but others are in use without a review, a part such as accessibility or leaving is skipped, renewals go unchecked, or decisions are not recorded.",
+   "missing": "Anyone can sign up for or embed a tool, and nobody checks it first."
+  },
+  "proof": [
+   {
+    "look_at": "Tools without a review",
+    "how": "Compare the register with last quarter's bills, the apps connected to work accounts and the widgets on your public pages. Count what is not in the register.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "The last three reviews",
+    "how": "Each covers what its risk level asks for, took days rather than months, and any condition was met by its date. Try one accessibility claim yourself with only a keyboard.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "A trial export",
+    "how": "Pick a tool you could not work without. Export made-up records from a test workspace and open the file somewhere else.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "Two of 31 tools had no review, a survey widget and a note taker, and both are now in intake. The support chat export opened as a spreadsheet with every test conversation in it.",
+  "small_team": "One person can fill the intake and decide, but gets outside help reading the contract for any tool that will hold personal data."
+ },
+ "see_also": [
+  {
+   "framework": "OWASP SAMM v2",
+   "item": "Security Requirements",
+   "url": "https://owaspsamm.org/model/",
+   "match": "covered"
+  },
+  {
+   "framework": "US Digital Services Playbook",
+   "item": "Structure budgets and contracts to support delivery",
+   "url": "https://playbook.usds.gov/",
+   "match": "covered"
+  }
+ ]
+}

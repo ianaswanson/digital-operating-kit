@@ -1,0 +1,437 @@
+{
+ "id": "C157",
+ "number": "11.10",
+ "previous_numbers": [],
+ "area": "AI-native building",
+ "name": "Agent activity logs",
+ "what": "Usage, cost and tool approvals from every agent session go to an organization-held collector nobody can switch off",
+ "needed_by": "First 90 days",
+ "owner_role": "Platform and operations lead",
+ "notes": "For public bodies, these logs may also be public records, see 10.1",
+ "risk": {
+  "level": "Medium",
+  "text": "Nobody can reconstruct what an agent did or spent, which hampers incident investigations, audits and legal requests."
+ },
+ "card": {
+  "story": "As a platform lead, I want usage, cost and tool approvals from every agent session sent to an organization-held collector so that we can investigate problems and answer audits.",
+  "description": "Agent activity logs record what each agent session did, what it cost and which actions were approved. Logs go to a central store users cannot turn off, which supports security, cost control, audits and legal requests.",
+  "common": [
+   "OpenTelemetry export from coding agents, for example Claude Code or OpenAI Codex",
+   "Audit log streaming from the code host, for example GitHub or GitLab"
+  ],
+  "open_source": [
+   "OpenTelemetry Collector (Apache 2.0), receives and forwards agent telemetry"
+  ],
+  "decision": "Choose how much of each agent session to record, and how long to keep it. The usual default is to send usage, cost and tool approvals from every agent to a log store the organization owns, locked in managed settings, with a set retention period and prompt text off. Full commands are often recorded only for unattended agents, with few people able to read them. The tradeoff: more detail makes an investigation possible, but it also captures secrets and personal data that need protecting."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "11.10",
+  "name": "Agent activity logs",
+  "what": {
+   "answer": "Agent activity logs record, for every AI agent session, what it cost, which tools it used and which actions were approved or denied, and send that record to a collector the organization controls and individual users cannot switch off.",
+   "category": "It is an observability and audit practice, built on [[opentelemetry|OpenTelemetry]] export from agents into a [[log-analytics|log store]] such as Grafana Loki, Splunk, Datadog or a cloud provider's log service. It sits beside the agent register (item 11.9), which says what should run, while the logs show what did.",
+   "analogy": "It is like a fleet's vehicle trackers and fuel cards: you see where each truck went and what it cost, and drivers cannot unplug the tracker.",
+   "analogy_breaks": "Trucks record location, which is simple, but agent logs can capture prompts and code that contain sensitive data, so the team must choose carefully what is recorded."
+  },
+  "context": {
+   "center": "Agent activity logs",
+   "boxes": [
+    {
+     "label": "Coding agents",
+     "relation": "emit telemetry",
+     "side": "left"
+    },
+    {
+     "label": "Managed settings",
+     "relation": "lock the export",
+     "side": "left"
+    },
+    {
+     "label": "Company collector",
+     "relation": "receives the data",
+     "side": "right"
+    },
+    {
+     "label": "Log store",
+     "relation": "stores and queries",
+     "side": "right"
+    },
+    {
+     "label": "Records and privacy",
+     "relation": "answers requests",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without them, nobody can say what agents did, what they cost, or who approved a risky action, and the organization cannot answer an audit, an incident review or a legal request.",
+   "paragraphs": [
+    "Agent sessions leave little trace by default. Costs appear as one monthly bill. Approvals of risky commands happen in a developer's terminal and vanish. If an agent made a damaging change, the team would have to reconstruct what happened from memory. Records duties add a further reason: auditors and lawyers may ask how work was done, and in government these logs may be [[public-record|public records]] that must be kept.",
+    "Claude Code, like several agents, can export [[telemetry|telemetry]] using [[opentelemetry|OpenTelemetry]]. It reports cost in US dollars, [[token|token]] counts, sessions, and each tool decision with whether it was accepted or rejected and why. By default it leaves out prompts and tool details, so the log shows that a command ran but not which one. Tool details make an investigation possible, but commands can contain secrets or personal data. Teams often turn them on for unattended agents and limit who can read them. When the export is set in [[managed-settings|managed settings]], developers' own settings cannot redirect it, which is what makes the collector hard to switch off."
+   ],
+   "gains": [
+    "Cost per person, project and agent is visible every day",
+    "Every approved or denied risky action has a record",
+    "Incident reviews start from facts, not memory",
+    "The organization can meet records and audit duties"
+   ],
+   "costs": [
+    "Storing logs costs money and needs a retention rule",
+    "Logs can contain sensitive data if prompts are captured",
+    "Logs that name individuals raise privacy and, in some workplaces, labor questions"
+   ],
+   "before": "An agent bill doubles in a month and nobody can tell which project or agent caused it.",
+   "after": "A daily chart shows one background agent looping overnight, and it is fixed the next morning."
+  },
+  "who": {
+   "answer": "The platform lead builds and locks the export, the tech lead and finance use the data, and records and security staff rely on it.",
+   "personas": [
+    {
+     "role": "Platform and operations lead",
+     "icon": "pipeline",
+     "interaction": "sets up export and locks it in managed settings",
+     "cares": "That every session reports, with no gaps.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "Finance and budget",
+     "icon": "money",
+     "interaction": "reads the spend report by project",
+     "cares": "That agent costs stay inside the budget.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "IT security",
+     "icon": "shield",
+     "interaction": "searches logs during incidents",
+     "cares": "Seeing which tools ran and who approved them.",
+     "frequency": "When something happens"
+    },
+    {
+     "role": "Records and privacy",
+     "icon": "doc",
+     "interaction": "sets retention and answers requests",
+     "cares": "Keeping what the law requires, and no more.",
+     "frequency": "A few times a year"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "never sees it but feels it when it fails",
+     "cares": "That logs are used for safety and cost, not to judge them.",
+     "frequency": "Rarely"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Managed settings turn on telemetry and point it at a collector the organization runs, the collector stores it in a log store, and dashboards and alerts read from there.",
+   "zones": [
+    "Agent session",
+    "Collector",
+    "Log store"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "gear",
+     "title": "Lock settings",
+     "detail": "Telemetry on, address locked"
+    },
+    {
+     "zone": 0,
+     "icon": "robot",
+     "title": "Session runs",
+     "detail": "Cost, tokens, tool decisions",
+     "arrow": "every session"
+    },
+    {
+     "zone": 1,
+     "icon": "server",
+     "title": "Collector receives",
+     "detail": "OTLP endpoint the team runs",
+     "arrow": "exports"
+    },
+    {
+     "zone": 1,
+     "icon": "lock",
+     "title": "Strip or keep",
+     "detail": "Prompts off, secrets removed",
+     "arrow": "filters"
+    },
+    {
+     "zone": 2,
+     "icon": "database",
+     "title": "Store",
+     "detail": "Log store, retention by rule",
+     "arrow": "writes"
+    },
+    {
+     "zone": 2,
+     "icon": "chart",
+     "title": "Dashboards",
+     "detail": "Spend by project and agent",
+     "arrow": "queries"
+    },
+    {
+     "zone": 2,
+     "icon": "alert",
+     "title": "Alerts",
+     "detail": "Daily spend over $50 per agent",
+     "arrow": "thresholds"
+    }
+   ],
+   "walk": [
+    "The platform lead sets the telemetry switch and the collector address in [[managed-settings|managed settings]], so developers cannot change where data goes.",
+    "Each agent session sends cost, [[token|token]] counts, session counts and every tool decision, accepted or rejected, with the reason. Each record names the agent and the person or schedule that started it.",
+    "The data goes to a collector the organization runs, using the standard [[otlp|OTLP]] protocol, not to a vendor's dashboard alone.",
+    "The collector can remove fields the team chose not to keep, such as passwords in commands. Prompt text stays off unless there is an approved reason. Tool details, which show the actual commands, are decided separately, because an incident review usually needs them.",
+    "Records go into the [[log-analytics|log store]], with a retention period set with records and privacy staff.",
+    "Dashboards show spend by project and agent, and how often risky actions were approved or denied.",
+    "Alerts fire on unusual patterns, such as one agent's daily spend crossing a set limit."
+   ],
+   "edge_cases": [
+    "What if a repository's own settings try to turn reporting off? A project file can switch off one kind of data, such as logs. So the platform lead locks those choices in [[managed-settings|managed settings]] too, and a gap in reporting raises an alert.",
+    "What about agents that do not support telemetry? They are either run through a gateway that logs their model calls, or not approved.",
+    "What about actions agents take on the code host? The code host's own audit log records those, and it can be streamed to the same store."
+   ]
+  },
+  "when": {
+   "answer": "It is needed as soon as more than one person uses agents on the organization's work, and certainly before background agents run.",
+   "fit": [
+    "Any team paying for agent usage",
+    "Background agents that run unattended",
+    "Agents with approval prompts for risky commands",
+    "Work that may face audit, legal requests or, in government, public records requests"
+   ],
+   "nofit": [
+    "A single trial account used for a week of evaluation",
+    "Chat assistants already logged by the organization's office suite or vendor admin tools"
+   ],
+   "alternative": "For short trials, teams use the vendor's own usage dashboard and export it before the trial ends."
+  },
+  "example": {
+   "answer": "A spend alert caught a background agent stuck retrying a failing test all night, and the logs showed exactly where it looped.",
+   "story": [
+    "At Larkway, a background agent works overnight on tests that fail at random in the scheduled rides booking service. Its [[risk-tier|risk tier]] lets it open pull requests only.",
+    "At 2am a spend alert fired: the agent had used five times its usual daily cost. The platform lead opened the dashboard the next morning.",
+    "Larkway keeps tool details on for unattended agents. The logs showed the agent had run the same failing test hundreds of times, each time trying a small change, then reverting it. Every tool decision was there, with times and costs.",
+    "Omar, the tech lead, added a retry limit to the agent's instructions and a hard cap in its schedule. The CTO saw the cost spike explained in the weekly spend report.",
+    "Without the logs, the team would have seen only a higher monthly bill weeks later, with no way to tell which agent or night caused it."
+   ],
+   "timeline": [
+    {
+     "when": "11pm",
+     "what": "Overnight agent starts its run"
+    },
+    {
+     "when": "2am",
+     "what": "Daily spend alert fires"
+    },
+    {
+     "when": "8am",
+     "what": "Logs show a retry loop on one test"
+    },
+    {
+     "when": "10am",
+     "what": "Retry limit and spend cap added"
+    },
+    {
+     "when": "Friday",
+     "what": "Spike explained in spend report"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "opentelemetry",
+    "term": "OpenTelemetry",
+    "def": "An open standard and set of tools for sending metrics, logs and traces from software to any monitoring system."
+   },
+   {
+    "slug": "otlp",
+    "term": "OTLP",
+    "def": "The OpenTelemetry Protocol, the standard format software uses to send telemetry to a collector."
+   },
+   {
+    "slug": "telemetry",
+    "term": "Telemetry",
+    "def": "Data that software sends about its own activity, such as counts, costs, timings and errors."
+   },
+   {
+    "slug": "log-analytics",
+    "term": "Log store",
+    "def": "A service that stores logs and lets you search and chart them with queries, such as Grafana Loki, Splunk, Datadog or a cloud provider's own log service."
+   },
+   {
+    "slug": "managed-settings",
+    "term": "Managed settings",
+    "def": "Settings for an agent that an administrator sets centrally and users cannot override."
+   },
+   {
+    "slug": "public-record",
+    "term": "Public record",
+    "def": "In government, any writing about the public's business that a public body prepares, uses or keeps, in any form, which the public can usually request under public records law."
+   },
+   {
+    "slug": "risk-tier",
+    "term": "Risk tier",
+    "def": "A level in the agent register that says how much harm an agent could do and what access it gets."
+   },
+   {
+    "slug": "token",
+    "term": "Token",
+    "def": "The unit AI models count and bill by: a short piece of a word. Both what you send and what the model writes back are counted."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Monitoring usage (Claude Code docs)",
+    "url": "https://code.claude.com/docs/en/monitoring-usage"
+   },
+   {
+    "title": "Control MCP server access: Monitor MCP usage (Claude Code docs)",
+    "url": "https://code.claude.com/docs/en/managed-mcp"
+   }
+  ],
+  "source_note": "Drawn from Claude Code monitoring and administrator docs, read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Core text made neutral"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Platform and operations lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "plat",
+  "works_with": [
+   "sec",
+   "rec"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "No record of what agents did",
+   "Logs that miss the person who started the agent",
+   "Logs kept nowhere searchable"
+  ],
+  "key_questions": [
+   "If an agent made a bad change, could we see every step it took?",
+   "Who started it?"
+  ],
+  "signs": [
+   "Every unattended agent's actions are logged with the commands it ran and who or what started it",
+   "Interactive sessions log cost and tool approvals, and logs are searchable"
+  ],
+  "measure": "Agent incidents that could be fully traced",
+  "depends_on": [
+   "C081"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Setting",
+    "text": "Managed settings send usage, cost and tool approvals from every agent session to a searchable log store the organization owns. People and project files cannot switch it off."
+   },
+   {
+    "kind": "Setting",
+    "text": "Each record names the agent and the person or schedule that started it. Unattended agents also record the commands they ran."
+   },
+   {
+    "kind": "Written rule",
+    "text": "What is recorded and how long it is kept, agreed with records and privacy staff. Prompt text stays off unless there is an approved reason."
+   },
+   {
+    "kind": "People",
+    "text": "Only a few named people can read full commands. Passwords and other secrets are removed before records are stored."
+   },
+   {
+    "kind": "Setting",
+    "text": "Alerts for unusual spending and for gaps in reporting."
+   }
+  ],
+  "status": {
+   "have": "Every agent session sends usage, cost and tool approvals to a store the organization owns, and nobody can switch it off. Records show who started it, and commands for unattended agents. Secrets are removed, and how long records stay and who reads them are set.",
+   "partial": "Some sessions report, or all do, but people can switch it off, records lack cost, approvals, commands or who started it, secrets are stored, or nobody has decided how long records stay and who reads them.",
+   "missing": "The organization keeps no record of its own. At most, people can see what a vendor's dashboard shows."
+  },
+  "proof": [
+   {
+    "look_at": "One traced run",
+    "how": "Someone allowed to read the logs picks a recent unattended run. From the logs alone, they say what started it, which commands it ran, what was approved and what it cost.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "Trying to hide",
+    "how": "In a test project, switch reporting off in the project's settings, then have an unattended agent run a harmless command with a made-up password. The record still arrives, without the password.",
+    "when": "At setup, then every 6 months"
+   },
+   {
+    "look_at": "Logs against bills",
+    "how": "Compare a month of logged cost with the AI bills. A large gap means some agents are not reporting.",
+    "when": "Every 3 months"
+   }
+  ],
+  "proof_example": "We traced an overnight run from start to finish in 15 minutes. The test record arrived without the made-up password. Logged cost was 97 percent of the bill."
+ },
+ "see_also": [
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "Rule: audit trail and saved state for each piece of work",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "partial"
+  }
+ ]
+}

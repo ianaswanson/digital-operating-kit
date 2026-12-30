@@ -1,0 +1,467 @@
+{
+ "id": "C117",
+ "number": "8.9",
+ "previous_numbers": [],
+ "area": "Data",
+ "name": "Open data publishing",
+ "what": "How and when datasets are published for the public",
+ "needed_by": "First year",
+ "owner_role": "Data lead",
+ "notes": "",
+ "risk": {
+  "level": "Low",
+  "text": "Datasets reach the public inconsistently or not at all, and each data request is handled one by one."
+ },
+ "card": {
+  "story": "As a resident, I want public datasets published on a predictable schedule in usable formats so that I can trust and reuse the data.",
+  "description": "This sets which datasets are published, in what formats, how often and with what documentation and license. Publishing is automated where possible and follows classification rules.",
+  "common": [
+   "ArcGIS Hub",
+   "Tyler Open Data Platform (formerly Socrata)",
+   "A shared metadata standard, for example DCAT-US 3.0 in the US or DCAT-AP in Europe",
+   "An open license, for example CC BY 4.0, the UK Open Government License or a public domain dedication"
+  ],
+  "open_source": [
+   "CKAN (AGPL 3.0), open data portal",
+   "Frictionless Data tools (MIT), package and validate published files"
+  ],
+  "decision": "Choose which datasets to publish on a schedule, and whether to use an existing portal or set up your own. The usual default is to start with the most requested datasets on an existing portal, released by the pipeline after quality (8.5) and classification (8.1) checks, each with a schedule, data dictionary, license and contact. Rarely requested data can stay on request. The tradeoff: automation keeps data fresh but needs a reliable block on anything not cleared as public."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "8.9",
+  "name": "Open data publishing",
+  "what": {
+   "answer": "Open data publishing is the agreed way the team releases datasets to the public: which datasets, in what formats, how often, with what description and [[license|license]], and how each release is checked first.",
+   "category": "It is a practice plus a public website, an [[open-data-portal|open data portal]], where datasets are listed and downloaded. It sits downstream of [[data-classification|data classification]], which decides what may be published, and the [[analytics-platform|analytics platform]], which produces the files.",
+   "analogy": "It is like a library's public shelf: a chosen set of books, each with a label and a due date for the next edition, open to anyone who walks in.",
+   "analogy_breaks": "A library lends copies back and forth, but published data is copied freely and cannot be recalled once someone downloads it."
+  },
+  "context": {
+   "center": "Open data publishing",
+   "boxes": [
+    {
+     "label": "Analytics platform",
+     "relation": "produces extracts",
+     "side": "left"
+    },
+    {
+     "label": "Data classification",
+     "relation": "allows only public",
+     "side": "left"
+    },
+    {
+     "label": "Dataset owner",
+     "relation": "approves release",
+     "side": "left"
+    },
+    {
+     "label": "Open data portal",
+     "relation": "lists and serves",
+     "side": "right"
+    },
+    {
+     "label": "Public and press",
+     "relation": "download and reuse",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, datasets reach the public inconsistently or not at all, and each request is handled by hand, one at a time.",
+   "paragraphs": [
+    "People ask a public body for data all the time: researchers, journalists, neighborhood groups, app builders, contractors, other agencies. Without a publishing practice, each request goes through email, someone exports a file by hand, and the next person gets a slightly different version. Popular datasets are sent dozens of times. Useful ones are never released because nobody owns the job.",
+    "A publishing practice turns that into a schedule. Chosen datasets are released on a known cadence, in open formats, with a description, a [[data-dictionary|data dictionary]] and a [[license|license]]. A [[metadata-standard|metadata standard]] lets other catalogs, including national ones, list them automatically. Every release passes the same checks, so nothing confidential slips out."
+   ],
+   "gains": [
+    "Fewer one-off data requests to answer by hand",
+    "Residents and partners can trust and reuse the data",
+    "Consistent versions instead of many emailed copies",
+    "Visible proof of transparency"
+   ],
+   "costs": [
+    "Each dataset needs a description, a dictionary and an owner",
+    "Published data invites questions and corrections",
+    "Portal software has a cost, even when it is open source"
+   ],
+   "before": "A journalist emails for permit data and gets a different spreadsheet from last month's contractor.",
+   "after": "Both download the same monthly file from the portal, with a dictionary explaining each column."
+  },
+  "who": {
+   "answer": "The data lead runs publishing, dataset owners approve each release, the records officer advises, and the public, press and partners use the result.",
+   "personas": [
+    {
+     "role": "Data lead",
+     "icon": "flag",
+     "interaction": "runs the portal and the release schedule",
+     "cares": "Releases that are on time and safe.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "signs off each new dataset",
+     "cares": "That the data is fair, correct and explained.",
+     "frequency": "Each new dataset"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "builds the extracts and checks",
+     "cares": "Automated releases, not manual exports.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Records and privacy",
+     "icon": "doc",
+     "interaction": "advises on records and privacy rules",
+     "cares": "That publishing fits public records law and protects people.",
+     "frequency": "A few times a year"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "person",
+     "interaction": "residents and businesses download the data",
+     "cares": "Data that is current, documented and stable.",
+     "frequency": "Whenever they need it"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The team chooses datasets, checks each is public and documented, automates an extract on a schedule, and publishes it to the portal with standard metadata.",
+   "zones": [
+    "Choose and check",
+    "Pipeline",
+    "Portal"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "Choose datasets",
+     "detail": "Most requested first"
+    },
+    {
+     "zone": 0,
+     "icon": "lock",
+     "title": "Confirm public",
+     "detail": "Classification: public only",
+     "arrow": "check"
+    },
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Document it",
+     "detail": "Description, dictionary, license",
+     "arrow": "describe"
+    },
+    {
+     "zone": 0,
+     "icon": "check",
+     "title": "Owner signs off",
+     "detail": "First release approved",
+     "arrow": "approve",
+     "person": "Owner approves"
+    },
+    {
+     "zone": 1,
+     "icon": "pipeline",
+     "title": "Automate extract",
+     "detail": "Monthly CSV and GeoJSON",
+     "arrow": "schedule"
+    },
+    {
+     "zone": 1,
+     "icon": "search",
+     "title": "Check each release",
+     "detail": "Quality, and only public fields",
+     "arrow": "test"
+    },
+    {
+     "zone": 2,
+     "icon": "globe",
+     "title": "Publish",
+     "detail": "Portal page plus data.json",
+     "arrow": "release"
+    },
+    {
+     "zone": 2,
+     "icon": "chat",
+     "title": "Take feedback",
+     "detail": "Contact link on each dataset",
+     "arrow": "listen"
+    }
+   ],
+   "walk": [
+    "The team picks datasets to publish, often starting with the ones people ask for most.",
+    "Each one must be classified as public. If the source is confidential, a public version is made. Removing names is not enough, because a date, a place and a rare detail can still point to one person. The team combines small groups, rounds dates and locations, then tests whether anyone could be picked out by matching the file with other public data. It also looks for security risks, such as alarm details.",
+    "The team checks it has the right to release all of it, since parts bought from a vendor or shared by another body may not be theirs to publish. Then each dataset gets a plain description, a [[data-dictionary|data dictionary]], an update schedule and an open [[license|license]] that says how people may reuse it.",
+    "The dataset's owner approves the first release.",
+    "A [[data-pipeline|pipeline]] produces the extract automatically on the schedule, in open formats such as CSV for tables and GeoJSON for maps.",
+    "Every release runs quality checks and a check that it contains only columns cleared as public. A failure stops the release.",
+    "The file goes to the portal with metadata in a standard such as [[metadata-standard|DCAT-US]] in the US or DCAT-AP in Europe. Common portal tools include the open source CKAN, used by the governments of Canada and Australia, ArcGIS Hub, and Tyler's Open Data Platform, formerly Socrata.",
+    "Each dataset page has a contact so users can report errors or ask questions, and the steward answers them."
+   ],
+   "edge_cases": [
+    "What if a published dataset has an error? Fix it, publish a corrected version, and note the correction on the page.",
+    "What if a public records request asks for unpublished data? That follows the public records law process. Publishing does not replace it.",
+    "What about open data laws? Some states and countries require certain public bodies to publish data. Check which apply, and use their standards as a model even where they do not."
+   ]
+  },
+  "when": {
+   "answer": "It fits datasets that are public, requested often or useful to others, once the team can produce them reliably.",
+   "fit": [
+    "Frequently requested datasets",
+    "Data used in public reports and dashboards",
+    "Map data such as permits, parks and facilities",
+    "Data partner agencies need on a schedule"
+   ],
+   "nofit": [
+    "Confidential or restricted data that cannot be safely de-identified",
+    "Data so unstable or poor in quality that it would mislead"
+   ],
+   "alternative": "For rarely requested data, the team answers requests one by one but uses the same extract and dictionary each time."
+  },
+  "example": {
+   "answer": "Publishing monthly building permit data on a schedule replaced dozens of email requests to the City of Alder Falls with one documented download.",
+   "story": [
+    "Alder Falls' digital services team receives about four requests a month for building permit data: from contractors, a local newspaper, a university researcher and the county. Each is exported by hand from the permits system, slightly differently.",
+    "The data lead proposes publishing it monthly. The records and privacy officer reviews the fields: applicants' names and phone numbers are removed, and permit address, type, value and issue date stay, because the city already treats them as public. A developer writes a description and a [[data-dictionary|data dictionary]] that explains each permit type and that values are in dollars.",
+    "The permits manager, as owner, approves. A [[data-pipeline|pipeline]] now publishes a CSV and a map file on the fifth of each month, after quality checks pass and a check confirms no applicant contact fields are included.",
+    "Requests drop to almost none. When a contractor spots that one month's roofing permit count looks wrong, they use the contact link, the team confirms a coding error upstream, and a corrected file is posted with a note.",
+    "Without publishing, the city would still be answering the same request by hand every week, each time risking a different answer."
+   ],
+   "timeline": [
+    {
+     "when": "January",
+     "what": "Four manual requests a month"
+    },
+    {
+     "when": "February",
+     "what": "Fields reviewed, dictionary written"
+    },
+    {
+     "when": "5 March",
+     "what": "First scheduled monthly release"
+    },
+    {
+     "when": "June",
+     "what": "User reports a roofing count error"
+    },
+    {
+     "when": "June",
+     "what": "Corrected file posted with a note"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "open-data-portal",
+    "term": "Open data portal",
+    "def": "A public website that lists datasets with descriptions and lets anyone download them or use them through an API."
+   },
+   {
+    "slug": "data-classification",
+    "term": "Data classification",
+    "def": "Sorting data into levels, such as public and confidential, with rules for each level, including whether it may be published."
+   },
+   {
+    "slug": "analytics-platform",
+    "term": "Analytics platform",
+    "def": "The one agreed place where the team stores cleaned data and builds reports and extracts."
+   },
+   {
+    "slug": "data-dictionary",
+    "term": "Data dictionary",
+    "def": "A list of every column in a dataset with what it means, its units and allowed values."
+   },
+   {
+    "slug": "metadata-standard",
+    "term": "Metadata standard",
+    "def": "An agreed format for describing datasets so catalogs can share listings. The US federal one is DCAT-US, at version 3.0 since May 2026, though Data.gov still accepts the older 1.1 for now. Europe's is DCAT-AP."
+   },
+   {
+    "slug": "license",
+    "term": "License",
+    "def": "A short statement of how others may reuse the data, such as a public domain dedication or an open license that asks for credit."
+   },
+   {
+    "slug": "data-pipeline",
+    "term": "Data pipeline",
+    "def": "An automated series of steps that collects data, cleans it and loads or publishes it, usually on a schedule."
+   }
+  ],
+  "sources": [
+   {
+    "title": "DCAT-US Schema v3.0 (resources.data.gov)",
+    "url": "https://resources.data.gov/resources/dcat-us3/"
+   },
+   {
+    "title": "DCAT-AP (SEMIC, European Commission)",
+    "url": "https://semiceu.github.io/DCAT-AP/"
+   },
+   {
+    "title": "CKAN",
+    "url": "https://ckan.org/"
+   },
+   {
+    "title": "Open Data Platform (Tyler Technologies)",
+    "url": "https://www.tylertech.com/products/data-insights/open-data-platform"
+   },
+   {
+    "title": "Guidance on intruder testing (UK Office for National Statistics)",
+    "url": "https://www.ons.gov.uk/methodology/methodologytopicsandstatisticalconcepts/disclosurecontrol/guidanceonintrudertesting"
+   }
+  ],
+  "source_note": "Drawn from the DCAT-US 3.0 and DCAT-AP pages, CKAN, Tyler Technologies and the UK Office for National Statistics, read 24 December 2026. The change of name from Socrata was checked on Tyler's developer site."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Core text made neutral"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Data lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": [
+   "Tyler's product name for the former Socrata platform (Open Data Platform, in its Data & Insights line). Tyler's own product page blocked automated reading on 29 December 2026, so open it by hand. Look again December 2027"
+  ]
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 3: first year",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Government",
+  "reach": "Technical teams",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "dl",
+  "works_with": [
+   "dso",
+   "rec",
+   "dev"
+  ]
+ },
+ "fit": {
+  "applies_if": {
+   "any": [
+    "public_sector"
+   ]
+  },
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Publishing data without checking for personal details",
+   "Removing names and assuming nobody can be identified",
+   "Publishing vendor or partner data without the right to",
+   "Datasets published once and never updated",
+   "Formats nobody can use"
+  ],
+  "key_questions": [
+   "Which of our data could be published, and is it safe to?",
+   "How often is it refreshed?"
+  ],
+  "signs": [
+   "Open datasets are checked, documented and refreshed",
+   "Users can find and download them"
+  ],
+  "measure": "Published datasets past their refresh date",
+  "depends_on": [
+   "C109",
+   "C113",
+   "C118"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Record",
+    "text": "A list of the datasets to publish, starting with the most requested. Each has an owner, schedule, data dictionary, license and contact."
+   },
+   {
+    "kind": "Written rule",
+    "text": "What must be true before a first release: the data is public, nobody can be picked out, no security details are included, all of it is yours to publish, and the owner approves."
+   },
+   {
+    "kind": "People",
+    "text": "Legal counsel or records staff who confirm which open data laws and standards apply."
+   },
+   {
+    "kind": "Setting",
+    "text": "Every release is checked for quality (8.5) and for columns not cleared as public. A failure stops it."
+   },
+   {
+    "kind": "Routine",
+    "text": "The steward answers questions, and errors are corrected with a note on the page."
+   }
+  ],
+  "status": {
+   "have": "The most requested datasets are published on schedule, each with a dictionary, license and contact. Each was cleared before its first release, and a failed check stops any later one.",
+   "partial": "Some datasets are chosen or published, but they are late, undocumented or never cleared, or nothing would stop a release that holds private details.",
+   "missing": "No datasets have been chosen or published, and each request for data is handled one by one."
+  },
+  "proof": [
+   {
+    "look_at": "A blocked release",
+    "how": "On a test copy, add a made-up phone number column to a file and run the release. It stops, and nothing reaches the portal.",
+    "when": "Every 12 months"
+   },
+   {
+    "look_at": "A public download",
+    "how": "Download three datasets as any member of the public would. Each opens, matches its dictionary, and is no older than its schedule says.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Picking someone out",
+    "how": "Privacy staff try to match a published file with other public data. They report only whether it can be done, never who was found.",
+    "when": "Every 12 months and before a first release"
+   }
+  ],
+  "proof_example": "The test release with a phone number column was stopped. All three downloads opened, one was a month late, and privacy staff could not pick anyone out."
+ },
+ "see_also": [
+  {
+   "framework": "US Digital Services Playbook",
+   "item": "Default to open",
+   "url": "https://playbook.usds.gov/",
+   "match": "covered"
+  }
+ ]
+}

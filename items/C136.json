@@ -1,0 +1,428 @@
+{
+ "id": "C136",
+ "number": "9.18",
+ "previous_numbers": [],
+ "area": "Running the team",
+ "name": "Hiring plan",
+ "what": "Which gaps to hire for versus train for",
+ "needed_by": "First year",
+ "owner_role": "IT executive",
+ "notes": "",
+ "risk": {
+  "level": "Medium",
+  "text": "Gaps get filled in a rush, with hasty hires or training that arrives too late."
+ },
+ "card": {
+  "story": "As a platform lead, I want a plan for which gaps to hire for and which to train for so that budget goes where it closes real risk.",
+  "description": "A hiring plan compares the skills the team needs against what it has. Each gap is marked as hire, train, contract or accept, with timing tied to budget cycles.",
+  "common": [
+   "Skills gap analysis",
+   "Build, buy, borrow framework",
+   "Workforce plan tied to the budget cycle"
+  ],
+  "open_source": [],
+  "decision": "Choose how to close each skills gap: hire, train, contract or accept. The usual default is to hire only for gaps that are permanent and core, train for adjacent skills and contract for occasional ones, reviewed twice a year, once before the budget request. Tradeoff: hiring closes a gap for good but is slowest and hardest to undo."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "9.18",
+  "name": "Hiring plan",
+  "what": {
+   "answer": "A hiring plan compares the skills the team needs with the skills it has, and marks each gap as hire, train, contract or accept, with timing tied to the organization's budget cycle.",
+   "category": "It is a workforce planning document, often built on the [[build-buy-borrow|build, buy, borrow]] idea. It reads the gaps from the [[skills-map|skills map]], sends small gaps to the [[training-plan|training plan]], sends occasional needs to outside expert help, and turns lasting gaps into [[position-request|position requests]] in the budget.",
+   "analogy": "It is like a sports club's off-season plan: develop players from the youth team, sign a free agent for the gap that cannot wait, and borrow a player on loan for half a season.",
+   "analogy_breaks": "A club can sign a player in a week, while a new position usually needs budget approval and a recruitment that takes months."
+  },
+  "context": {
+   "center": "Hiring plan",
+   "boxes": [
+    {
+     "label": "Skills map",
+     "relation": "shows the gaps",
+     "side": "left"
+    },
+    {
+     "label": "Team goals",
+     "relation": "show what is needed",
+     "side": "left"
+    },
+    {
+     "label": "IT executive",
+     "relation": "owns the plan",
+     "side": "left"
+    },
+    {
+     "label": "Budget process",
+     "relation": "funds positions",
+     "side": "right"
+    },
+    {
+     "label": "HR recruiting",
+     "relation": "runs the hiring",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without a plan, hiring happens in a rush after someone leaves or a project fails, and budget goes to whatever is loudest rather than the gap that carries the most risk.",
+   "paragraphs": [
+    "Every gap looks like a reason to hire. But a team of a dozen cannot double overnight, and most organizations fund new positions through a yearly or half-yearly budget. A team that asks for a position without evidence may get the wrong one, or none. A team that never asks will burn out its people covering gaps.",
+    "A hiring plan sorts gaps by how they should be closed. Some skills a current person can learn in a few months. Some are needed only a few times a year, so a contract fits. Some are needed every week and nobody can learn them in time, so they justify a position. Some are accepted as risks for now. The plan ties each to the budget calendar, because a position needed next July must be requested months before."
+   ],
+   "gains": [
+    "Budget requests rest on evidence from the [[skills-map|skills map]]",
+    "Training, contracts and hires are used where each fits",
+    "[[position-request|Position requests]] go in on time for the budget cycle",
+    "Accepted risks are written down, not ignored"
+   ],
+   "costs": [
+    "Building the plan takes time from busy leaders",
+    "Budget decisions may not follow the plan",
+    "Forecasting needs a year out is uncertain"
+   ],
+   "before": "After the only machine learning engineer resigns, the team asks for an emergency hire and waits six months.",
+   "after": "The plan had flagged machine learning as a one-person risk, and a second position was already in the budget."
+  },
+  "who": {
+   "answer": "An IT executive, such as the CTO, owns the plan, the tech and data leads supply the gap analysis, and finance and human resources turn it into funded, posted positions.",
+   "personas": [
+    {
+     "role": "IT executive",
+     "icon": "building",
+     "interaction": "owns the plan and makes the budget case",
+     "cares": "That each request closes a real, explained risk.",
+     "frequency": "Each budget cycle"
+    },
+    {
+     "role": "Tech lead",
+     "icon": "people",
+     "interaction": "supplies the gap analysis from the [[skills-map|skills map]]",
+     "cares": "That the hardest gaps are first in line.",
+     "frequency": "Twice a year"
+    },
+    {
+     "role": "Data lead",
+     "icon": "chart",
+     "interaction": "supplies the gaps on the data side",
+     "cares": "Budget going where it closes real operating risk.",
+     "frequency": "Twice a year"
+    },
+    {
+     "role": "Finance and budget",
+     "icon": "money",
+     "interaction": "puts approved positions in the budget",
+     "cares": "Requests with clear cost and justification.",
+     "frequency": "Each budget cycle"
+    },
+    {
+     "role": "Human resources",
+     "icon": "search",
+     "interaction": "runs the recruitment with the manager",
+     "cares": "A job description that matches a real level and need.",
+     "frequency": "Each hire"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The gaps from the [[skills-map|skills map]] are sorted into train, contract, hire or accept, each with a reason and a date, and hire decisions are timed to the budget calendar.",
+   "zones": [
+    "Gap analysis",
+    "Decision",
+    "Budget and HR"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "search",
+     "title": "Read the gaps",
+     "detail": "Empty or one-name skills"
+    },
+    {
+     "zone": 0,
+     "icon": "flag",
+     "title": "Check the goals",
+     "detail": "Which gaps block team goals",
+     "arrow": "prioritize"
+    },
+    {
+     "zone": 1,
+     "icon": "list",
+     "title": "Sort each gap",
+     "detail": "Train, contract, hire, accept",
+     "arrow": "decide",
+     "person": "IT executive decides"
+    },
+    {
+     "zone": 1,
+     "icon": "person",
+     "title": "Train gaps",
+     "detail": "To training plan, 3-6 months",
+     "arrow": "build"
+    },
+    {
+     "zone": 1,
+     "icon": "doc",
+     "title": "Contract gaps",
+     "detail": "Existing contract, occasional need",
+     "arrow": "borrow"
+    },
+    {
+     "zone": 2,
+     "icon": "money",
+     "title": "Hire gaps",
+     "detail": "Position request, budget cycle",
+     "arrow": "buy"
+    },
+    {
+     "zone": 2,
+     "icon": "people",
+     "title": "Recruit",
+     "detail": "Manager and HR post the job",
+     "arrow": "funded"
+    },
+    {
+     "zone": 0,
+     "icon": "clock",
+     "title": "Revisit the plan",
+     "detail": "Before budget, mid-year",
+     "arrow": "repeat"
+    }
+   ],
+   "walk": [
+    "The tech lead pulls the gaps from the [[skills-map|skills map]]: skills nobody has, and skills only one person has.",
+    "Each gap is checked against the team's goals and services. A gap that blocks a goal or threatens a live service ranks higher.",
+    "The IT executive first asks whether someone could move over or the work could stop. Each remaining gap goes into one of four options, with a one-line reason and, for an accepted gap, who accepted it.",
+    "Gaps a current person can close in three to six months go to the [[training-plan|training plan]]. In [[build-buy-borrow|build, buy, borrow]] terms, this is build.",
+    "Gaps needed only occasionally go to outside expert help through an existing contract. This is borrow.",
+    "Gaps needed every week that training cannot close in time become a [[position-request|position request]]. This is buy. Describing the skill with a shared framework such as SFIA helps the manager and HR write an accurate job description.",
+    "Once a position is funded, the manager and human resources recruit for it (9.24), at the right [[job-level|job level]].",
+    "The plan is reviewed before each budget request and at mid-year, when the [[skills-map|skills map]] is refreshed."
+   ],
+   "edge_cases": [
+    "What if the budget does not fund the position? The gap stays in the plan as accepted risk, with contract hours or training as a stopgap, until the next cycle.",
+    "What if a contractor works like staff for months? In many places the law may treat them as an employee, with tax and benefits owed. Ask human resources or legal counsel first.",
+    "What if AI agents change what a role does? Review the roles each year. A gap may shift, for example from writing code to reviewing it."
+   ]
+  },
+  "when": {
+   "answer": "Write the first version in the team's first year, before the first budget request, and update it twice a year.",
+   "fit": [
+    "Before each budget cycle",
+    "After a [[skills-map|skills map]] shows a one-person or empty skill",
+    "When the team takes on a new kind of service",
+    "After someone resigns or retires"
+   ],
+   "nofit": [
+    "Writing the job and choosing between candidates, which hiring and selection (9.24) covers",
+    "Short-term needs of a few weeks, which a contract covers",
+    "Organization-wide workforce plans, which human resources leads"
+   ],
+   "alternative": "When budget is frozen, teams use the same sorting with only train, contract and accept, and keep hire needs documented for later."
+  },
+  "example": {
+   "answer": "The hiring plan used the [[skills-map|skills map]] to justify a second person who could maintain the price-estimate model, and the position was funded before the first one left.",
+   "story": [
+    "In the autumn, Omar, the tech lead, and Wen, the data lead, ran the gap analysis for Larkway's business rides work. Maintaining the price-estimate model had only one strong name, a machine learning engineer. Next year's goals included estimating prices for two more cities and a new monthly invoice report for business customers.",
+    "The CTO sorted the gaps. Accessibility auditing went to training for Sam, the designer and researcher. Security review of AI agents went to an outside expert contract. Model maintenance went to hire, because it was needed every week and training someone would take a year.",
+    "The CTO submitted a [[position-request|position request]] with the [[skills-map|skills map]] row, the goals it blocked and the cost. Finance asked for the risk in plain terms: if the one person left, nobody could retrain the model when prices drifted, and upfront prices for business rides would go stale. The position was funded for July.",
+    "In September, soon after the new hire started, the original engineer accepted a job elsewhere. With a second person in place, there was time to hand over the model.",
+    "Without the plan, the request would have been made only after the resignation, and the model would have gone unsupported for half a year."
+   ],
+   "timeline": [
+    {
+     "when": "October",
+     "what": "Gap analysis: one model maintainer"
+    },
+    {
+     "when": "November",
+     "what": "Gaps sorted; position requested"
+    },
+    {
+     "when": "May",
+     "what": "Budget adopted with the position"
+    },
+    {
+     "when": "July",
+     "what": "Recruitment opens"
+    },
+    {
+     "when": "September",
+     "what": "Original engineer resigns; hire starts"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "build-buy-borrow",
+    "term": "Build, buy, borrow",
+    "def": "A workforce planning shorthand: build means training current staff, buy means hiring, and borrow means using contractors or consultants."
+   },
+   {
+    "slug": "skills-map",
+    "term": "Skills map",
+    "def": "A table of the skills the team needs and each person's level in each one. It shows gaps and skills held by only one person."
+   },
+   {
+    "slug": "training-plan",
+    "term": "Training plan",
+    "def": "The written schedule of what each person will learn next, how, and with how much work time set aside."
+   },
+   {
+    "slug": "position-request",
+    "term": "Position request",
+    "def": "A formal request in the budget process to fund a new permanent job, with its cost and justification."
+   },
+   {
+    "slug": "job-level",
+    "term": "Job level",
+    "def": "The official level a position sits at, set by human resources, which fixes its title, expected scope and pay band. In government this is called a job classification."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Workforce planning made easy: build, borrow, buy talent (SHRM)",
+    "url": "https://www.shrm.org/enterprise-solutions/insights/workforce-planning-made-easy-build-borrow-buy-talent"
+   },
+   {
+    "title": "SFIA 9 home",
+    "url": "https://sfia-online.org/en/sfia-9"
+   }
+  ],
+  "source_note": "Drawn from SHRM's build, borrow, buy guidance and the SFIA 9 framework, read 23 December 2026. Budget and recruitment steps follow each organization's own processes."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Points to Hiring and selection (9.24)"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Recruiting is shared by the manager and human resources, to match Hiring and selection (9.24)"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "IT executive",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 3: first year",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "General practice",
+  "reach": "Any team",
+  "travels": "Human work"
+ },
+ "roles": {
+  "does": "dcio",
+  "works_with": [
+   "hr",
+   "fin",
+   "tl",
+   "dl"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Hiring for today's gap only",
+   "No plan, so hires come in a rush",
+   "Roles copied from other organizations"
+  ],
+  "key_questions": [
+   "Which roles will we need in a year, and why?",
+   "Can we train for any of them instead?"
+  ],
+  "signs": [
+   "The hiring plan follows the skills map",
+   "Roles are filled before work depends on them"
+  ],
+  "measure": "Weeks a needed role stays open",
+  "depends_on": [
+   "C123"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Record",
+    "text": "A list of skills gaps, each marked hire, train, contract or accept, with a one-line reason."
+   },
+   {
+    "kind": "People",
+    "text": "A named person who accepts each gap the team decides to live with."
+   },
+   {
+    "kind": "Routine",
+    "text": "Two reviews a year, one of them before the budget request."
+   },
+   {
+    "kind": "Record",
+    "text": "For each hire, when the work will need that person and when recruiting has to start."
+   }
+  ],
+  "status": {
+   "have": "Every known gap has a choice and a reason, and the next review comes before the budget request.",
+   "partial": "The plan lists hires but not the other gaps, or gaps have no reason beside them.",
+   "missing": "Hiring starts when someone leaves or a project is already late."
+  },
+  "proof": [
+   {
+    "look_at": "Gaps against the plan",
+    "how": "Take the current gaps from the skills map (9.5). Each one appears in the plan.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "The last role filled",
+    "how": "Compare the date the person started with the date the work needed them.",
+    "when": "After each hire"
+   }
+  ],
+  "proof_example": "All six gaps have a choice: one hire, three train, one contract, one accept. The last hire started two weeks before the work did."
+ },
+ "see_also": [
+  {
+   "framework": "US Digital Services Playbook",
+   "item": "Bring in experienced teams",
+   "url": "https://playbook.usds.gov/",
+   "match": "covered"
+  }
+ ]
+}

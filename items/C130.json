@@ -1,0 +1,440 @@
+{
+ "id": "C130",
+ "number": "9.12",
+ "previous_numbers": [],
+ "area": "Running the team",
+ "name": "Outside expert help",
+ "what": "Experts on call, under an agreement already in place, to review the setup and fill skills the team needs only sometimes",
+ "needed_by": "First 90 days",
+ "owner_role": "IT executive",
+ "notes": "",
+ "risk": {
+  "level": "Medium",
+  "text": "Blind spots in security, architecture, accessibility or the AI setup go unchallenged until they cause a problem, and when expert help is urgent it takes weeks to contract."
+ },
+ "card": {
+  "story": "As a platform lead, I want outside experts on call to review our AI agent setup so that blind spots get caught by people who have seen many setups.",
+  "description": "A small standing agreement with consultants who can review architecture, security, accessibility or the AI agent setup. They fill gaps a small team cannot cover itself, without a full hire.",
+  "common": [
+   "Master services agreement with short statements of work",
+   "Monthly retainer",
+   "Marketplaces of vetted contractors",
+   "For US public bodies, cooperative contracts such as NASPO ValuePoint",
+   "Scheduled outside architecture, security or accessibility review"
+  ],
+  "open_source": [],
+  "decision": "Choose how to buy expert help: a standing agreement with short statements of work, a monthly retainer, or a new contract each time. The usual default is a standing agreement signed before it is needed, with a spending ceiling and a review about twice a year. Tradeoff: setup takes legal time, but help then arrives in days."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "9.12",
+  "name": "Outside expert help",
+  "what": {
+   "answer": "Outside expert help is a standing arrangement, usually a small contract, that lets the team call in experienced consultants to review its AI agent setup, security or architecture and to fill gaps the team cannot cover itself.",
+   "category": "It is a contracting and people practice. It usually takes the form of a [[msa|master services agreement]] with short [[sow|statements of work]], or a [[retainer|retainer]], set up through the company's purchasing and legal review. It sits next to the [[hiring-plan|hiring plan]], which covers lasting gaps, and the [[training-plan|training plan]], which grows the team's own skills.",
+   "analogy": "It is like a small clinic having a specialist on call: the clinic handles most cases itself, and books the specialist when a case needs a second opinion.",
+   "analogy_breaks": "A specialist's advice is the end of their job, while a good consultant here also teaches the team, so the next similar question needs no call."
+  },
+  "context": {
+   "center": "Outside expert help",
+   "boxes": [
+    {
+     "label": "Procurement and legal",
+     "relation": "set up the contract",
+     "side": "left"
+    },
+    {
+     "label": "IT executive",
+     "relation": "approves each call",
+     "side": "left"
+    },
+    {
+     "label": "Consultant",
+     "relation": "reviews and advises",
+     "side": "right"
+    },
+    {
+     "label": "Tech lead",
+     "relation": "scopes the work",
+     "side": "right"
+    },
+    {
+     "label": "Team members",
+     "relation": "pair and learn",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without a contract already in place, the team either goes without expert review or waits weeks for contracting when a question turns urgent.",
+   "paragraphs": [
+    "A small team cannot be expert in everything a software team needs: agent permissions, cloud security, accessibility audits, data architecture. AI agent setups are especially new, and mistakes there can leak data or let an agent change systems it should not touch. OWASP lists [[excessive-agency|excessive agency]], including permissions beyond what a task needs, as a top risk for AI applications. A team checking its own work tends to miss the same things each time.",
+    "Bringing in an outside firm takes time. Purchasing wants quotes, legal wants confidentiality and data terms, and security wants to know what the consultant will touch. Agreeing the general terms once, before they are needed, means each later piece of work needs only a one-page [[sow|statement of work]], and an expert can start within days."
+   ],
+   "gains": [
+    "Expert review is days away, not weeks",
+    "Blind spots get caught by people who have seen many setups",
+    "The team pays only for hours used, not a full salary",
+    "Consultants can pair with staff, leaving skills behind"
+   ],
+   "costs": [
+    "Setting up the agreement takes purchasing and legal time",
+    "Consultants cost more per hour than staff",
+    "Knowledge leaves with the consultant unless pairing is required"
+   ],
+   "before": "A question about whether the coding agents can reach production secrets waits five weeks for a new contract.",
+   "after": "The tech lead books twelve review hours under an existing agreement and gets a written answer that week."
+  },
+  "who": {
+   "answer": "An IT executive, such as the CTO, owns the agreement, the tech lead or platform lead scopes each request, and procurement and legal make sure the agreement is set up correctly.",
+   "personas": [
+    {
+     "role": "IT executive",
+     "icon": "building",
+     "interaction": "owns the agreement and approves each use",
+     "cares": "That spend stays inside the budget and closes real risk.",
+     "frequency": "Each request"
+    },
+    {
+     "role": "Tech lead",
+     "icon": "shield",
+     "interaction": "scopes the questions and works with the consultant",
+     "cares": "A clear written answer, not a sales pitch.",
+     "frequency": "A few times a year"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "pairs with the consultant on fixes",
+     "cares": "Learning enough to fix similar issues alone next time.",
+     "frequency": "During each engagement"
+    },
+    {
+     "role": "Procurement",
+     "icon": "doc",
+     "interaction": "runs vendor selection and checks the terms",
+     "cares": "Fair rates and terms that protect the company.",
+     "frequency": "When the agreement is set up or renewed"
+    },
+    {
+     "role": "Service owner",
+     "icon": "people",
+     "interaction": "never sees it but feels it when it fails",
+     "cares": "That their service is not the one with an unnoticed security gap.",
+     "frequency": "Only when something breaks"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Purchasing and legal set up an agreement once with rates and a ceiling; after that, each need becomes a short [[sow|statement of work]] that the IT executive approves, and the consultant delivers a written result while pairing with staff.",
+   "zones": [
+    "Set up once",
+    "Each engagement",
+    "After"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "search",
+     "title": "Define the need",
+     "detail": "Agents, security, accessibility"
+    },
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Pick a firm",
+     "detail": "Two or three quotes compared",
+     "arrow": "ask",
+     "person": "Procurement advises"
+    },
+    {
+     "zone": 0,
+     "icon": "check",
+     "title": "Sign agreement",
+     "detail": "Rates, ceiling, data terms",
+     "arrow": "agree"
+    },
+    {
+     "zone": 1,
+     "icon": "list",
+     "title": "Write the SOW",
+     "detail": "Scope, hours, deliverable",
+     "arrow": "need arises"
+    },
+    {
+     "zone": 1,
+     "icon": "flag",
+     "title": "Approve the SOW",
+     "detail": "Checked against the ceiling",
+     "arrow": "submit",
+     "person": "IT executive signs"
+    },
+    {
+     "zone": 1,
+     "icon": "people",
+     "title": "Review and pair",
+     "detail": "Consultant works with a dev",
+     "arrow": "start"
+    },
+    {
+     "zone": 2,
+     "icon": "doc",
+     "title": "Written findings",
+     "detail": "Findings with a fix list",
+     "arrow": "deliver"
+    },
+    {
+     "zone": 2,
+     "icon": "chart",
+     "title": "Track spend",
+     "detail": "Hours used vs ceiling",
+     "arrow": "invoice"
+    }
+   ],
+   "walk": [
+    "The team lists the kinds of help it expects to need: AI agent configuration reviews, security architecture, accessibility audits, data architecture.",
+    "Procurement collects two or three proposals, checks references, and asks about conflicts of interest, such as selling the product under review. Some companies use a marketplace of vetted contractors instead.",
+    "The company signs a [[msa|master services agreement]] with hourly rates, a total spending ceiling, a term, and terms on confidentiality, ownership of work and data access. If the consultant may see personal data, a data processing agreement under privacy law such as GDPR or a US state privacy law is added.",
+    "When a need comes up, the tech lead writes a short [[sow|statement of work]]: the question, the expected hours and the deliverable.",
+    "The IT executive approves it, checking that the hours fit within the ceiling.",
+    "The consultant does the work alongside a team member, so the team sees how they reason and not just the answer.",
+    "The consultant delivers written findings with a prioritized fix list. These become items on the team's work board.",
+    "The IT executive tracks hours used against the ceiling and plans any renewal well before the agreement ends."
+   ],
+   "edge_cases": [
+    "What if the consultant needs access to systems? They get the least access needed, through the normal account process, and it is removed when the [[sow|statement of work]] ends.",
+    "What if the question is legal, such as whether a privacy rule applies? That goes to legal counsel, not a technical consultant.",
+    "What if the ceiling runs out? The IT executive works with procurement on an amendment or a new agreement."
+   ]
+  },
+  "when": {
+   "answer": "Set it up in the first 90 days, before an urgent need arrives, for skills the team uses only occasionally.",
+   "fit": [
+    "Periodic reviews of AI agent setup and permissions",
+    "Second opinions on security or cloud architecture",
+    "Specialist audits, such as accessibility, before a big launch",
+    "Short bursts of work beyond the team's capacity"
+   ],
+   "nofit": [
+    "Work needed every week, which suggests a hire",
+    "Running a core service long term, which creates [[key-person-risk|key-person risk]] outside the company",
+    "Legal advice, which comes from legal counsel"
+   ],
+   "alternative": "For skills needed every week, teams add a position through the [[hiring-plan|hiring plan]] instead of relying on contract hours."
+  },
+  "example": {
+   "answer": "An existing agreement let Larkway get an outside review of its AI coding agent setup within a week, which found a permission that was far too broad.",
+   "story": [
+    "The team building scheduled rides for business used AI coding agents to write and test changes. The tech lead worried that one agent could read the deployment secrets for the payment service that sends monthly invoices. Nobody on the team had reviewed an agent setup before.",
+    "Because an agreement was already in place, the tech lead wrote a [[sow|statement of work]] for twelve hours: review agent permissions, secrets access and logging, and deliver written findings. The CTO approved it the next day.",
+    "The consultant paired with the developer for two days. They found that one agent's identity had read access to every secret in a shared vault, not just the two it needed, a textbook case of [[excessive-agency|excessive agency]]. They also found agent logs were kept for only seven days.",
+    "The findings became four items on the board. The developer narrowed the permissions that week, and the tech lead raised log retention with the platform lead.",
+    "Without the agreement, the review would have waited for new contracting, and the broad permission would have stayed in place for weeks."
+   ],
+   "timeline": [
+    {
+     "when": "Monday",
+     "what": "Concern raised about agent access"
+    },
+    {
+     "when": "Tuesday",
+     "what": "Statement of work approved: 12 hours"
+    },
+    {
+     "when": "Thursday",
+     "what": "Consultant and developer start review"
+    },
+    {
+     "when": "Next Monday",
+     "what": "Findings delivered: 4 fixes"
+    },
+    {
+     "when": "Next Friday",
+     "what": "Permissions narrowed"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "msa",
+    "term": "Master services agreement",
+    "def": "A contract that sets the general terms for an ongoing relationship, such as rates, confidentiality, ownership of work and how to end it, so they are not renegotiated for each project."
+   },
+   {
+    "slug": "sow",
+    "term": "Statement of work (SOW)",
+    "def": "A short document under a master services agreement that sets the scope, hours, price, deadline and deliverable for one piece of work."
+   },
+   {
+    "slug": "retainer",
+    "term": "Retainer",
+    "def": "An arrangement where a consultant is paid to be available for a set number of hours each month."
+   },
+   {
+    "slug": "hiring-plan",
+    "term": "Hiring plan",
+    "def": "A plan for which skill gaps the team will fill by hiring or contracting rather than by training current staff."
+   },
+   {
+    "slug": "training-plan",
+    "term": "Training plan",
+    "def": "The written schedule of what each person will learn next, how, and with how much work time set aside."
+   },
+   {
+    "slug": "excessive-agency",
+    "term": "Excessive agency",
+    "def": "OWASP's name for the risk that an AI system can take damaging actions because it has more functions, permissions or freedom to act than its task needs."
+   },
+   {
+    "slug": "key-person-risk",
+    "term": "Key-person risk",
+    "def": "The risk that a task or service stops when one particular person is away or leaves, because nobody else can do it."
+   }
+  ],
+  "sources": [
+   {
+    "title": "What Is a Master Service Agreement and When Do You Need One? (Nolo)",
+    "url": "https://www.nolo.com/legal-encyclopedia/what-is-a-master-service-agreement-and-when-do-you-need-one.html"
+   },
+   {
+    "title": "LLM03:2026 Excessive Agency (OWASP Gen AI Security Project)",
+    "url": "https://genai.owasp.org/llm2026/llm032026-excessive-agency/"
+   }
+  ],
+  "source_note": "Drawn from Nolo on master service agreements, read 23 December 2026, and OWASP's 2026 entry on excessive agency, read 24 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "IT executive",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "General practice",
+  "reach": "Any team",
+  "travels": "Human work"
+ },
+ "roles": {
+  "does": "dcio",
+  "works_with": [
+   "tl",
+   "proc",
+   "legal",
+   "dev"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Experts brought in too late",
+   "Advice that leaves with the consultant",
+   "Paying for help the team could get free"
+  ],
+  "key_questions": [
+   "Where do we need outside expertise this year?",
+   "How will its knowledge stay with us?"
+  ],
+  "signs": [
+   "Outside help has a defined goal and handover",
+   "The team can do the work afterwards"
+  ],
+  "measure": "Outside engagements with a written handover",
+  "depends_on": [
+   "C123"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Record",
+    "text": "A signed agreement with rates, a spending ceiling, an end date, and terms on confidentiality, data and who owns the work."
+   },
+   {
+    "kind": "Written rule",
+    "text": "How a request is made: the question, the expected hours and what will be delivered."
+   },
+   {
+    "kind": "People",
+    "text": "A person who approves each request, and a teammate who works alongside the expert."
+   },
+   {
+    "kind": "Routine",
+    "text": "A review about twice a year of hours used, the ceiling and the end date."
+   }
+  ],
+  "status": {
+   "have": "The agreement is signed, has time and money left, and the team knows how to ask for help under it.",
+   "partial": "A provider is chosen but nothing is signed, or the agreement is signed but has run low, or the team does not know how to use it.",
+   "missing": "The team would have to find and contract someone from scratch."
+  },
+  "proof": [
+   {
+    "look_at": "The last engagement",
+    "how": "It has a written question, written findings and a fix list on the work board.",
+    "when": "After each engagement"
+   },
+   {
+    "look_at": "Doing it without them",
+    "how": "Ask the teammate who worked alongside to explain or repeat the work.",
+    "when": "After each engagement"
+   }
+  ],
+  "proof_example": "One review this year. Its nine fixes are on the board, six are done, and our developer ran the follow-up check alone.",
+  "small_team": "If nothing has been used yet, the proof is one test request: how many days until someone could start?"
+ },
+ "see_also": [
+  {
+   "framework": "US Digital Services Playbook",
+   "item": "Bring in experienced teams",
+   "url": "https://playbook.usds.gov/",
+   "match": "covered"
+  },
+  {
+   "framework": "US Digital Services Playbook",
+   "item": "Structure budgets and contracts to support delivery",
+   "url": "https://playbook.usds.gov/",
+   "match": "covered"
+  }
+ ]
+}

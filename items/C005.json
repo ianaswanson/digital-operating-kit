@@ -1,0 +1,439 @@
+{
+ "id": "C005",
+ "number": "1.5",
+ "previous_numbers": [],
+ "area": "Product",
+ "name": "Prioritization rules",
+ "what": "A written way to decide what gets built next, and who decides",
+ "needed_by": "First 90 days",
+ "owner_role": "Product lead",
+ "notes": "",
+ "risk": {
+  "level": "Medium",
+  "text": "Every new request becomes a negotiation, the order of work keeps changing, and people lose trust when their request is bumped without a reason."
+ },
+ "card": {
+  "story": "As a product lead, I want written prioritization rules so that I can explain to anyone who asks why their request is next, later or declined.",
+  "description": "Requests that serve neither a current goal nor a legal duty are set aside first. A short scoring method then ranks the rest by value, urgency, reach and effort, and one named person makes the final call. Writing it down makes decisions repeatable and easier to defend.",
+  "common": [
+   "RICE scoring",
+   "Weighted Shortest Job First (WSJF)",
+   "Cost of Delay",
+   "MoSCoW",
+   "Score fields in the work tracker, such as GitHub Projects, Jira or Linear"
+  ],
+  "open_source": [],
+  "decision": "Choose how requests are ranked and who makes the final call. The usual default is one published scoring formula such as RICE, with fixed legal or contract dates placed first, the product lead deciding and senior leaders settling ties. Where the cost of waiting matters most, a formula such as WSJF fits better. The tradeoff: a formula makes decisions easy to explain, but its rough estimates can look exact and undervalue small groups, so use it as a guide, not a substitute for judgment."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "1.5",
+  "name": "Prioritization rules",
+  "what": {
+   "answer": "Prioritization rules are a short written method for deciding which accepted request gets built next, using the same scoring for every request and naming who makes the final call.",
+   "category": "It is a decision practice, usually a scoring formula plus a named decider. It sits between [[intake|intake]], which collects requests, and the [[roadmap|roadmap]], which shows the order that results.",
+   "analogy": "It is like a grant panel's scoring rubric: every application is judged on the same criteria, and the panel can explain each result.",
+   "analogy_breaks": "A grant rubric is applied once per funding round, while prioritization scores are revisited whenever new requests arrive or facts change."
+  },
+  "context": {
+   "center": "Prioritization rules",
+   "boxes": [
+    {
+     "label": "Intake queue",
+     "relation": "feeds requests",
+     "side": "left"
+    },
+    {
+     "label": "Developers",
+     "relation": "estimate effort",
+     "side": "left"
+    },
+    {
+     "label": "Product lead",
+     "relation": "scores and decides",
+     "side": "left"
+    },
+    {
+     "label": "Roadmap",
+     "relation": "shows the order",
+     "side": "right"
+    },
+    {
+     "label": "Steering group",
+     "relation": "breaks big ties",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without written rules, the order of work depends on who asked and how loudly, and the team cannot explain to a requester why their work is waiting.",
+   "paragraphs": [
+    "Every team has more requests than time. Something decides the order either way. If that something is unwritten, it tends to be seniority, persistence or whatever was discussed most recently. Requesters notice, and trust erodes when they cannot see why another request went first.",
+    "A written method does not make choices easy, but it makes them repeatable and explainable. Scoring forces the same questions for every request: how many people does it help, how much, how sure are we, and how much work is it. The answers can be argued with, which is better than a decision nobody can trace."
+   ],
+   "gains": [
+    "Any requester can be told why their work is next, later or declined",
+    "Similar requests get similar treatment",
+    "Debates shift from opinion to the numbers behind a score",
+    "Small, high-value work stops being crowded out by big projects"
+   ],
+   "costs": [
+    "Scores rest on rough estimates and can give false precision",
+    "Counting reach undervalues small groups, such as disabled users, unless a separate rule protects their needs",
+    "Legal deadlines and political commitments still override the formula sometimes"
+   ],
+   "before": "The team builds a senior manager's dashboard first because it was asked for at a leadership meeting, while a fix that would help thousands of riders waits.",
+   "after": "Both requests are scored the same way, the rider fix wins clearly, and the manager sees the numbers."
+  },
+  "who": {
+   "answer": "The product lead owns the method and the final call, the team supplies estimates, and requesters see the scores.",
+   "personas": [
+    {
+     "role": "Product lead",
+     "icon": "list",
+     "interaction": "scores requests and decides the order",
+     "cares": "An order she can defend to anyone who asks.",
+     "frequency": "Every two weeks"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "estimates effort for each candidate",
+     "cares": "Estimates treated as ranges, not promises.",
+     "frequency": "Every two weeks"
+    },
+    {
+     "role": "Data lead",
+     "icon": "chart",
+     "interaction": "supplies reach numbers from real usage data",
+     "cares": "Reach based on counts, not guesses.",
+     "frequency": "As needed"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "reads the score for their team's request and can challenge the numbers",
+     "cares": "Understanding why their request is waiting.",
+     "frequency": "When they ask"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Each accepted request gets a score from a published formula such as [[rice|RICE]], items are sorted, fixed-date items are placed first, and the product lead confirms the order and publishes it.",
+   "zones": [
+    "Scoring sheet",
+    "Planning meeting",
+    "Roadmap"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "Pull accepted items",
+     "detail": "Label: intake/accepted"
+    },
+    {
+     "zone": 0,
+     "icon": "chart",
+     "title": "Estimate reach",
+     "detail": "Customers per quarter",
+     "arrow": "for each"
+    },
+    {
+     "zone": 0,
+     "icon": "gear",
+     "title": "Rate impact",
+     "detail": "3, 2, 1, 0.5 or 0.25",
+     "arrow": "then"
+    },
+    {
+     "zone": 0,
+     "icon": "search",
+     "title": "Rate confidence",
+     "detail": "100%, 80% or 50%",
+     "arrow": "then"
+    },
+    {
+     "zone": 0,
+     "icon": "clock",
+     "title": "Estimate effort",
+     "detail": "Person-months, minimum 0.5",
+     "arrow": "then"
+    },
+    {
+     "zone": 1,
+     "icon": "people",
+     "title": "Review the sort",
+     "detail": "Score = R x I x C / E",
+     "arrow": "sorted"
+    },
+    {
+     "zone": 1,
+     "icon": "flag",
+     "title": "Apply hard dates",
+     "detail": "Legal deadlines go first",
+     "arrow": "adjust",
+     "person": "Product lead decides"
+    },
+    {
+     "zone": 2,
+     "icon": "doc",
+     "title": "Publish the order",
+     "detail": "Scores visible on each item",
+     "arrow": "confirmed"
+    }
+   ],
+   "walk": [
+    "The product lead pulls every request that passed [[intake|intake]], adds the team's own candidates from research, usage data and maintenance, and sets aside anything that serves neither a current goal nor a legal duty.",
+    "For each one, the team estimates reach: how many people it affects in a set period, such as customers per quarter. The data lead uses real counts where they exist.",
+    "Impact is rated on the [[rice|RICE]] scale: 3 for massive, 2 high, 1 medium, 0.5 low, 0.25 minimal.",
+    "Confidence is rated 100, 80 or 50 percent, to discount requests built on hope.",
+    "Developers estimate effort in [[person-month|person-months]], with half a month as the smallest value.",
+    "The score is reach times impact times confidence, divided by effort. The team reviews the sorted list in its planning meeting and questions any score that looks wrong.",
+    "Items with a fixed legal or contractual date move ahead of the formula. The product lead records any such exception and the reason.",
+    "The confirmed order goes onto the [[roadmap|roadmap]], and each item keeps its score so requesters can see it."
+   ],
+   "edge_cases": [
+    "What if two items score nearly the same? The product lead decides, and writes one line on why.",
+    "What if a requester disputes their score? They can supply better numbers, and the item is rescored at the next meeting.",
+    "What if a tie involves two senior leaders? It goes to the steering group with both scores.",
+    "What if the scores and the strategy disagree? Work that does not serve the people named on the strategy page needs a strong reason. See Product vision and strategy (1.20)."
+   ]
+  },
+  "when": {
+   "answer": "It is needed from the moment the team has more accepted requests than it can do in the next few months.",
+   "fit": [
+    "A shared team with several business areas competing for time",
+    "Requests of very different sizes, from small fixes to big projects",
+    "Decisions that may later be questioned by leaders or a board",
+    "Teams that want to show steady, explainable choices"
+   ],
+   "nofit": [
+    "Work ordered by law, such as a fixed accessibility deadline",
+    "Urgent outages and security fixes, which skip the queue",
+    "Choosing between small tasks inside one feature"
+   ],
+   "alternative": "For ordering by deadline pressure, many teams use [[wsjf|WSJF]], which divides the cost of waiting by the size of the job."
+  },
+  "example": {
+   "answer": "At Larkway, scoring showed that a small fix to the rider app's airport pickup search would help far more people than a manager's internal dashboard, and the shared scores kept the decision calm.",
+   "story": [
+    "Two requests reach the planning meeting. One is from a senior operations manager who wants a dashboard of driver hours. The other is from the support lead: the rider app's search for an airport pickup spot often returns nothing for common terminal names.",
+    "The data lead finds about 40,000 riders use the pickup search each quarter and about a fifth of them get no result, so reach is about 8,000 riders a quarter. The dashboard would serve about 12 managers. The team rates the search fix at impact 1, confidence 80 percent, effort half a month. The dashboard gets impact 2, confidence 80 percent, effort two months.",
+    "The search fix scores 12,800. The dashboard scores 9.6. The product lead puts the search fix first and offers the manager a simple report from existing data as a stopgap.",
+    "When the manager asks why, the product lead shares both scores and the inputs. The manager disputes the dashboard's reach and suggests 30 users, which changes the score to 24, still far behind. The order stands, and the manager accepts it.",
+    "Without written rules, the dashboard would likely have gone first because of who asked, and riders' failed searches would have continued for another quarter, just as scheduled airport rides for business were about to launch."
+   ],
+   "timeline": [
+    {
+     "when": "Monday",
+     "what": "Two requests reach planning"
+    },
+    {
+     "when": "Tuesday",
+     "what": "Data lead supplies usage counts"
+    },
+    {
+     "when": "Wednesday",
+     "what": "Scores 12,800 versus 9.6"
+    },
+    {
+     "when": "Next week",
+     "what": "Manager disputes reach; order holds"
+    },
+    {
+     "when": "Two weeks",
+     "what": "Search fix live"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "intake",
+    "term": "Intake",
+    "def": "The single route through which people across the organization ask the team for work, so every request is recorded and reviewed."
+   },
+   {
+    "slug": "roadmap",
+    "term": "Roadmap",
+    "def": "A simple view of what the team is working on now, what comes next and what is planned for later."
+   },
+   {
+    "slug": "rice",
+    "term": "RICE",
+    "def": "A scoring method published by Intercom in 2018. It multiplies Reach, Impact and Confidence, then divides by Effort, giving roughly the value delivered per unit of work."
+   },
+   {
+    "slug": "person-month",
+    "term": "Person-month",
+    "def": "The work one person can do in one month. Two people for two weeks is also one person-month."
+   },
+   {
+    "slug": "wsjf",
+    "term": "WSJF",
+    "def": "Weighted Shortest Job First, a method from the Scaled Agile Framework. It divides the cost of delay, made of user value, time pressure and risk reduction, by the size of the job."
+   }
+  ],
+  "sources": [
+   {
+    "title": "RICE: Simple prioritization for product managers (Intercom)",
+    "url": "https://www.intercom.com/blog/rice-simple-prioritization-for-product-managers/"
+   },
+   {
+    "title": "WSJF (Scaled Agile Framework)",
+    "url": "https://framework.scaledagile.com/wsjf"
+   },
+   {
+    "title": "DACI decision-making framework (Atlassian Team Playbook)",
+    "url": "https://www.atlassian.com/team-playbook/plays/daci"
+   }
+  ],
+  "source_note": "Drawn from Intercom's RICE article, the Scaled Agile Framework site and the Atlassian Team Playbook, read 21 December 2026; reset in a neutral example setting on 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Now builds on the new item C234 Product vision and strategy"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Product lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Any team",
+  "travels": "Practice travels"
+ },
+ "roles": {
+  "does": "pl",
+  "works_with": [
+   "dcio",
+   "dev",
+   "dl",
+   "dso"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": [
+   "many_products",
+   "many_teams",
+   "parent_org"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "Priorities change every week with whoever asked last",
+   "Everything is priority one",
+   "Scoring rules exist but nobody uses them",
+   "Scores adjusted until the favorite comes out on top"
+  ],
+  "key_questions": [
+   "What would we drop if something urgent arrived today?",
+   "Can a stakeholder see why their request ranks where it does?"
+  ],
+  "signs": [
+   "The top of the backlog is stable across a cycle",
+   "Ranking decisions can be explained from the written rules"
+  ],
+  "measure": "Number of priority changes mid-cycle",
+  "depends_on": [
+   "C004",
+   "C234"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "One published way to score requests, covering value, urgency, reach and effort. Requests that serve neither a current goal nor a legal duty are set aside first."
+   },
+   {
+    "kind": "Written rule",
+    "text": "Work with a fixed legal or contract date goes ahead of the scores, and the reason is recorded. Urgent outages and security fixes skip the queue."
+   },
+   {
+    "kind": "People",
+    "text": "A product lead who makes the final call, and senior leaders who settle ties."
+   },
+   {
+    "kind": "Routine",
+    "text": "A planning meeting where the team reviews the sorted list and questions any score that looks wrong."
+   },
+   {
+    "kind": "Record",
+    "text": "The confirmed order, with each item's score, where requesters can see it."
+   }
+  ],
+  "status": {
+   "have": "The rules are published, name who decides and are used for every accepted request. Requesters can see the order and the scores, and any exception has a written reason.",
+   "partial": "There is an agreed way to rank requests, but it is not written down, some requests skip it, nobody is named to decide, exceptions have no reason, or requesters cannot see the scores.",
+   "missing": "There is no agreed way to rank requests, and the order follows whoever asked last."
+  },
+  "proof": [
+   {
+    "look_at": "A second scoring",
+    "how": "Two people score the same five requests separately, using only the written rules. Compare the two orders and discuss any big gap.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Changes mid-cycle",
+    "how": "Count the priority changes made mid-cycle in the past six months. Each has a reason the rules allow.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "A requester's view",
+    "how": "Ask someone whose request was declined or delayed to find out why, using only what is published.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "Two people put the same three requests on top. There were four mid-cycle changes, three for outages and one with no reason given. The requester found her score in a minute."
+ },
+ "see_also": [
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "Scope Definition",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "covered"
+  }
+ ]
+}

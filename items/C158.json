@@ -1,0 +1,415 @@
+{
+ "id": "C158",
+ "number": "11.11",
+ "previous_numbers": [],
+ "area": "AI-native building",
+ "name": "Token budgets and spend alerts",
+ "what": "Monthly AI spend per person and per team, with alerts before limits",
+ "needed_by": "Before first launch",
+ "owner_role": "IT executive",
+ "notes": "Confirm how AI usage is billed",
+ "risk": {
+  "level": "Medium",
+  "text": "A runaway agent or heavy user burns through the AI budget in days with no warning."
+ },
+ "card": {
+  "story": "As a product lead, I want monthly AI spend tracked per person and team with alerts before limits so that we never get a surprise bill.",
+  "description": "Token budgets cap how much each person or team can spend on AI models each month. Alerts warn at set thresholds so usage can be adjusted before money runs out.",
+  "common": [
+   "Claude admin console spend limits",
+   "GitHub Copilot budgets"
+  ],
+  "open_source": [
+   "LiteLLM proxy (MIT core), per-user keys and budgets across model providers",
+   "Langfuse (MIT core), usage and cost tracking"
+  ],
+  "decision": "The choice is where limits warn and where they stop work. The usual default is warnings for people at 50, 80 and 100 percent of a monthly amount, and a hard stop for agents that run unattended, both per run and per month. Limits are set where each tool bills, and a gateway is added only when several apps share the same models. The tradeoff: hard stops can halt useful work, while warnings alone let a loop spend all night."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "11.11",
+  "name": "Token budgets and spend alerts",
+  "what": {
+   "answer": "[[token|Token]] budgets set how much each person and each team may spend on AI models in a month, and spend alerts warn the right people well before that limit is reached.",
+   "category": "It is a cost control practice, carried out with settings in the tools that bill for AI: AI coding assistants such as Claude Code or GitHub Copilot, model provider consoles, and the cloud account. It sits next to the team's general cloud [[budget|budgets]] and the logs that record what each agent session did.",
+   "analogy": "It is like a fuel card for a fleet vehicle: each driver has a monthly limit, and the fleet office gets a text when a card is running hot.",
+   "analogy_breaks": "Fuel use is roughly steady, but one long agent session can use as many [[token|tokens]] as a normal week, so AI spend jumps in spikes rather than climbing evenly."
+  },
+  "context": {
+   "center": "Token budgets",
+   "boxes": [
+    {
+     "label": "Developer",
+     "relation": "runs agent sessions",
+     "side": "left"
+    },
+    {
+     "label": "AI tool admin console",
+     "relation": "sets per-user caps",
+     "side": "left"
+    },
+    {
+     "label": "Coding assistant",
+     "relation": "bills by usage",
+     "side": "left"
+    },
+    {
+     "label": "Cloud cost tool",
+     "relation": "sends budget alerts",
+     "side": "right"
+    },
+    {
+     "label": "IT executive",
+     "relation": "owns the monthly limit",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without budgets and alerts, the first sign of a runaway agent or a heavy month is the invoice, after the money is already spent.",
+   "paragraphs": [
+    "AI tools charge by the [[token|token]], the small chunk of text a model reads or writes. An agent that reads a whole code base, loops on a failing test, or runs overnight can use far more [[token|tokens]] than a person typing questions. Anthropic's documentation for Claude Code puts the average cost at about $13 per developer per active day, with 90 percent of users under $30. The rare outlier is the problem.",
+    "A [[budget|budget]] turns that risk into a number someone owns. A [[spend-limit|spend limit]] can stop usage at a set amount, and alerts at 50, 80 and 100 percent give the team time to ask why before the money runs out. That warning matters for a young company with limited cash, or any group whose AI budget was approved months ago."
+   ],
+   "gains": [
+    "A runaway session is noticed in hours, not at month end",
+    "Each person can see their own spend against a clear limit",
+    "Leads can explain AI costs to finance with real numbers",
+    "Limits per team stop one project from using everyone's budget"
+   ],
+   "costs": [
+    "A hard cap can stop a developer mid task on a busy day",
+    "Every tool bills differently, so limits are set in several places",
+    "Someone has to read the alerts and act on them"
+   ],
+   "before": "Finance asks in March why the AI invoice tripled in February, and nobody knows.",
+   "after": "The tech lead gets an 80 percent alert on the 18th, finds one stuck overnight agent, and stops it."
+  },
+  "who": {
+   "answer": "The CTO sets the totals, the tech lead watches the alerts, developers see their own spend, and finance uses the reports.",
+   "personas": [
+    {
+     "role": "IT executive",
+     "icon": "money",
+     "interaction": "approves the monthly limit for each team",
+     "cares": "That AI spend stays inside the approved budget.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "Tech lead",
+     "icon": "alert",
+     "interaction": "receives the alerts and follows up",
+     "cares": "That a spike is explained within a day.",
+     "frequency": "When an alert fires"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "checks their own usage and stays under the cap",
+     "cares": "Not being cut off in the middle of a release.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Finance and budget",
+     "icon": "chart",
+     "interaction": "reads the report of spend by team and month",
+     "cares": "Costs matched to the right budget line.",
+     "frequency": "Monthly"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Each billing tool gets a limit per person or per team, alerts fire at set percentages, and the tech lead investigates any alert the same day.",
+   "zones": [
+    "AI tool consoles",
+    "Cloud account",
+    "Team"
+   ],
+   "steps": [
+    {
+     "zone": 2,
+     "icon": "money",
+     "title": "Set the totals",
+     "detail": "Monthly AI amount, split by team",
+     "person": "Executive approves"
+    },
+    {
+     "zone": 0,
+     "icon": "gear",
+     "title": "Cap per person",
+     "detail": "Admin console > usage limits",
+     "arrow": "configure"
+    },
+    {
+     "zone": 0,
+     "icon": "gear",
+     "title": "Cap assistant use",
+     "detail": "Budget per user, stop at limit",
+     "arrow": "configure"
+    },
+    {
+     "zone": 1,
+     "icon": "cloud",
+     "title": "Cloud AI budget",
+     "detail": "Alerts at 50, 80, 100 percent",
+     "arrow": "configure"
+    },
+    {
+     "zone": 1,
+     "icon": "gear",
+     "title": "Token quota",
+     "detail": "Gateway limit per app, monthly",
+     "arrow": "for apps"
+    },
+    {
+     "zone": 1,
+     "icon": "alert",
+     "title": "Alert fires",
+     "detail": "Email and chat message to lead",
+     "arrow": "threshold hit"
+    },
+    {
+     "zone": 2,
+     "icon": "search",
+     "title": "Find the cause",
+     "detail": "Spend report grouped by user",
+     "arrow": "same day",
+     "person": "Tech lead checks"
+    },
+    {
+     "zone": 2,
+     "icon": "check",
+     "title": "Adjust or raise",
+     "detail": "Stop the job or raise the cap",
+     "arrow": "decide"
+    }
+   ],
+   "walk": [
+    "The CTO agrees on a monthly AI amount and splits it between the product teams, the data team and any customer-facing AI feature.",
+    "In the AI tool's admin settings, an owner sets a [[spend-limit|spend limit]] for each person and for the whole organization.",
+    "Coding assistants such as GitHub Copilot bill extra usage in units such as [[ai-credit|AI credits]]. An admin sets a [[budget|budget]] per user and turns on the option that stops usage at the limit.",
+    "In the cloud account (AWS, Google Cloud or Azure), a [[budget|budget]] on the AI services sends alerts at set percentages. Most can alert on the forecast as well as on actual spend.",
+    "For apps that call models through an [[ai-gateway|AI gateway]], a token quota can cap [[token|tokens]] per app per month and refuse calls above it.",
+    "When a threshold is crossed, the alert goes to the tech lead by email and to a team chat channel.",
+    "The tech lead opens the spend report, groups it by user or app, and finds what drove the jump.",
+    "They stop a stuck job, change a setting, or ask the CTO to raise the cap for a known busy week."
+   ],
+   "edge_cases": [
+    "What if cloud alerts arrive late? Cloud cost data often lags by several hours, and a cloud [[budget|budget]] usually only warns; it does not stop anything. Hard stops come from the AI tools' own limits.",
+    "What if a developer hits the cap during a release? An admin can raise that person's limit in minutes, and the change is visible in the console.",
+    "What if one tool has no per-user limit? Teams route its traffic through an [[ai-gateway|AI gateway]] that counts [[token|tokens]] per key.",
+    "What stops one bad night from using the whole month? A limit on each run: a maximum time, number of steps or cost."
+   ]
+  },
+  "when": {
+   "answer": "It is worth setting up from the first day anyone on the team has a paid AI account.",
+   "fit": [
+    "Agent tools billed by usage rather than a flat seat price",
+    "Background or scheduled agents that run without anyone watching",
+    "Customer-facing AI features whose traffic can spike",
+    "Any month with a fixed approved AI budget"
+   ],
+   "nofit": [
+    "Flat-rate seats with no extra usage turned on",
+    "A one-week trial with a small prepaid credit"
+   ],
+   "alternative": "For flat-rate tools, teams track seat counts and renewal dates instead, because usage cannot raise the bill."
+  },
+  "example": {
+   "answer": "At Larkway, a spend alert on one agent's account caught an overnight loop on day 18 of the month, so the team fixed it with most of the data team's budget still unspent.",
+   "story": [
+    "Larkway's data engineer builds an agent that checks the scheduled business ride bookings every night for trips with no price estimate. It runs in the background through the data team's AI account.",
+    "One night a change to the bookings export makes the agent's check fail, and the agent keeps retrying. Each retry rereads the whole file, using [[token|tokens]] each time.",
+    "At 7am the agent account's spending reaches 80 percent of its [[spend-limit|spend limit]], and the tech lead gets an alert. The spend report shows one account used more overnight than the whole data team used the week before.",
+    "The data engineer adds a retry limit and a check that stops the run after three failures. The tech lead lowers the agent account's cap so a repeat cannot use more than a few days' budget.",
+    "Without the alert, the loop would have run every night until the invoice arrived, and the CTO would have spent the next board update explaining it."
+   ],
+   "timeline": [
+    {
+     "when": "17th, night",
+     "what": "Agent starts retrying a failed check"
+    },
+    {
+     "when": "18th, 7am",
+     "what": "80 percent alert reaches the tech lead"
+    },
+    {
+     "when": "18th, 9am",
+     "what": "Spend report points to one agent account"
+    },
+    {
+     "when": "18th, noon",
+     "what": "Retry limit added, cap lowered"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "token",
+    "term": "Token",
+    "def": "The unit AI models count and bill by: a short piece of a word, roughly three or four characters of English. Both what you send and what the model writes back are counted.",
+    "example": "for example, a 1,000 word document is about 1,300 tokens"
+   },
+   {
+    "slug": "budget",
+    "term": "Budget",
+    "def": "A spending amount set in a billing tool for a period, usually a month, with alerts when spend passes chosen percentages of it. A cloud budget usually only warns; it does not stop anything."
+   },
+   {
+    "slug": "spend-limit",
+    "term": "Spend limit",
+    "def": "A cap in an AI tool's admin settings that blocks further paid usage once reached, for one person, a team or the whole organization."
+   },
+   {
+    "slug": "ai-credit",
+    "term": "AI credit",
+    "def": "A billing unit some AI tools use for usage beyond what a plan includes. GitHub bills Copilot usage this way, with a pool of credits included per license on business plans."
+   },
+   {
+    "slug": "ai-gateway",
+    "term": "AI gateway",
+    "def": "A service that sits between apps and AI models and applies rules to every call, such as limits on tokens per minute or per month. Examples include LiteLLM, Kong and cloud API management services."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Manage costs effectively (Claude Code docs)",
+    "url": "https://code.claude.com/docs/en/costs"
+   },
+   {
+    "title": "Optimizing your budget configuration (GitHub Docs)",
+    "url": "https://docs.github.com/en/copilot/tutorials/budgets/optimizing-your-budget-configuration"
+   }
+  ],
+  "source_note": "Drawn from Claude Code and GitHub documentation and the earlier version of this page, rewritten as a neutral page on 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "IT executive",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": [
+   "GitHub Copilot billing term: AI credits, confirmed on 29 December 2026. Look again June 2027"
+  ]
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "dcio",
+  "works_with": [
+   "fin",
+   "tl"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "No budget, so spend surprises finance",
+   "One runaway job uses a month's budget",
+   "Alerts that go to nobody"
+  ],
+  "key_questions": [
+   "What is our monthly AI spend limit, and who is alerted?",
+   "Is there a cap per job?"
+  ],
+  "signs": [
+   "Spend has budgets and alerts",
+   "Runaway jobs are stopped automatically"
+  ],
+  "measure": "AI spend against budget",
+  "depends_on": [
+   "C074"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "A monthly AI amount, approved by an executive and split by team, with a limit for each person."
+   },
+   {
+    "kind": "Setting",
+    "text": "Warnings at 50, 80 and 100 percent in each place that bills for AI use. They go to the tech lead and the team's chat channel."
+   },
+   {
+    "kind": "Setting",
+    "text": "A hard stop for every agent that runs unattended, both per run and per month."
+   },
+   {
+    "kind": "People",
+    "text": "A tech lead who finds the cause of an alert the same day, then stops the job, changes a setting or asks for a higher limit."
+   },
+   {
+    "kind": "People",
+    "text": "An admin who can raise one person's limit quickly, so a release is not held up."
+   }
+  ],
+  "status": {
+   "have": "Every tool billed by use has monthly limits for people and teams, and warnings reach someone who acts on them. Unattended agents stop by themselves at a limit per run and per month.",
+   "partial": "There is a budget, or some limits or warnings, but a tool billed by use is left out, nobody acts on the warnings, or an unattended agent has no hard stop.",
+   "missing": "There are no limits and no warnings. The team learns what it spent from the invoice."
+  },
+  "proof": [
+   {
+    "look_at": "A test stop",
+    "how": "Give a test agent a very small limit and a harmless job that repeats. The warning reaches the tech lead, and the agent stops by itself.",
+    "when": "At setup, then every 6 months"
+   },
+   {
+    "look_at": "Spend against budget",
+    "how": "Compare the month's AI spend with the budget, by team and by unattended agent.",
+    "when": "Monthly"
+   },
+   {
+    "look_at": "The last real warning",
+    "how": "Compare when it fired with when someone found the cause. Both are on the same day.",
+    "when": "After each one, or every 6 months"
+   }
+  ],
+  "proof_example": "The test agent stopped at its limit, and the warning arrived in four minutes. Last month's spend was 82 percent of budget. The last real warning was traced the same morning to a job stuck retrying."
+ },
+ "see_also": []
+}

@@ -1,0 +1,437 @@
+{
+ "id": "C033",
+ "number": "2.19",
+ "previous_numbers": [],
+ "area": "Design and research",
+ "name": "Design system ownership",
+ "what": "Who owns it and how changes are proposed and accepted",
+ "needed_by": "First 90 days",
+ "owner_role": "Designer and researcher",
+ "notes": "Review suggested combining into 2.8",
+ "risk": {
+  "level": "Medium",
+  "text": "The design system either freezes or splinters as each project changes it locally, with nobody to approve changes."
+ },
+ "card": {
+  "story": "As a designer, I want a clear owner and change process for the design system so that I know how to propose a new component and when to expect an answer.",
+  "description": "One person owns the design system and a lightweight process handles proposals: suggest, review against criteria, decide and publish. It keeps the system trusted without stalling the team.",
+  "common": [
+   "CODEOWNERS file on the design system repository (GitHub or GitLab)",
+   "GitHub Discussions, GitLab issues or Jira for proposals",
+   "GOV.UK Design System contribution criteria",
+   "Publishing rights in the design tool limited to the owner"
+  ],
+  "open_source": [],
+  "decision": "Choose who approves changes to the design system: one owner or any two people on the team. The usual default once a second service uses it is one named owner, often a designer with a developer as backup, who judges proposals against short published criteria and answers within a set time, such as two weeks. Before that, any two people approving together is enough. The tradeoff: a single owner keeps the system coherent but can become a bottleneck, which is why the backup matters."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "2.19",
+  "name": "Design system ownership",
+  "what": {
+   "answer": "[[design-system|Design system]] ownership means one named person is responsible for the [[design-system|design system]], and a lightweight process lets anyone propose a new or changed [[component|component]], have it judged against clear [[contribution-criteria|criteria]], and see it decided and published.",
+   "category": "It is a governance practice: a role, a short set of [[contribution-criteria|criteria]] and a request route, usually run through a [[github-discussions|discussion forum]], issues and a [[codeowners|CODEOWNERS]] file on the source host. It sits above the shared [[component|components]], [[design-token|tokens]] and design library, and keeps them trusted without stalling the team.",
+   "analogy": "It is like a city's sign shop: anyone can request a new sign, but one office checks it against the standards before it goes up.",
+   "analogy_breaks": "A sign shop works for the public, while here the requesters are mostly the team's own designers, developers and agents, and the owner often helps build what is asked for."
+  },
+  "context": {
+   "center": "Design system owner",
+   "boxes": [
+    {
+     "label": "Designers",
+     "relation": "propose changes",
+     "side": "left"
+    },
+    {
+     "label": "Developers",
+     "relation": "propose and build",
+     "side": "left"
+    },
+    {
+     "label": "Proposal forum",
+     "relation": "holds proposals",
+     "side": "left"
+    },
+    {
+     "label": "CODEOWNERS file",
+     "relation": "routes reviews",
+     "side": "right"
+    },
+    {
+     "label": "Shared components",
+     "relation": "change when approved",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without an owner and a process, the [[design-system|design system]] either freezes because nobody can approve changes, or splinters as each project edits it locally.",
+   "paragraphs": [
+    "[[design-system|Design systems]] fail in two opposite ways. In one, nobody feels allowed to change anything, so teams work around the system and build their own parts. In the other, everyone changes it freely, so the shared button gains three new styles in a month and nobody trusts it.",
+    "A named owner and a short process avoid both. People know where to suggest a change and when to expect an answer. The owner judges each request against the same [[contribution-criteria|criteria]] every time. The GOV.UK [[design-system|Design System]] team publishes a well-known version: a [[proposal|proposal]] must be useful and unique, and before publication it must be usable, consistent and versatile."
+   ],
+   "gains": [
+    "A clear answer to 'who do I ask?'",
+    "Requests decided by [[contribution-criteria|criteria]], not by who argues hardest",
+    "The system keeps up with real needs instead of freezing",
+    "Changes are reviewed before they reach every service"
+   ],
+   "costs": [
+    "The owner needs protected time, often a few hours a week",
+    "Some requests will be declined, which can frustrate the requester",
+    "A single owner is a bottleneck without a named backup"
+   ],
+   "before": "A developer changes the shared alert color for one project, and five screens across three apps change with it.",
+   "after": "The developer proposes the change, the owner checks it, and only an approved version ships."
+  },
+  "who": {
+   "answer": "The design lead usually owns it with a developer as backup, anyone on the team can propose changes, and every service relies on the result.",
+   "personas": [
+    {
+     "role": "Designer and researcher",
+     "icon": "shield",
+     "interaction": "as owner, decides on every [[proposal|proposal]]",
+     "cares": "A system that is trusted and keeps up with needs.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "as backup owner, reviews code changes and covers absences",
+     "cares": "That changes are tested before release.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Product lead",
+     "icon": "eye",
+     "interaction": "proposes new parts that their team's product needs",
+     "cares": "Knowing how to propose and when to expect a decision.",
+     "frequency": "A few times a month"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "never sees it but feels it when it fails",
+     "cares": "That their product is not broken by someone else's change.",
+     "frequency": "Only when something breaks"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Anyone opens a [[proposal|proposal]], the owner checks it is useful and unique, the requester and owner build and test it, the owner checks it is usable, consistent and versatile, and it is published with [[release-notes|release notes]].",
+   "zones": [
+    "Proposal",
+    "Build and test",
+    "Release"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "chat",
+     "title": "Open a proposal",
+     "detail": "Discussion template"
+    },
+    {
+     "zone": 0,
+     "icon": "check",
+     "title": "Useful and unique?",
+     "detail": "Decision within 10 working days",
+     "arrow": "triage",
+     "person": "Owner decides"
+    },
+    {
+     "zone": 1,
+     "icon": "code",
+     "title": "Build it",
+     "detail": "Requester and owner pair",
+     "arrow": "accepted"
+    },
+    {
+     "zone": 1,
+     "icon": "people",
+     "title": "Test it",
+     "detail": "5 users, incl. assistive tech",
+     "arrow": "test"
+    },
+    {
+     "zone": 1,
+     "icon": "eye",
+     "title": "Final review",
+     "detail": "Usable, consistent, versatile",
+     "arrow": "pull request",
+     "person": "Owner reviews"
+    },
+    {
+     "zone": 2,
+     "icon": "flag",
+     "title": "Publish",
+     "detail": "Release notes, version 2.4.0",
+     "arrow": "approved"
+    },
+    {
+     "zone": 2,
+     "icon": "doc",
+     "title": "Log the decision",
+     "detail": "Discussion closed with reason",
+     "arrow": "record"
+    }
+   ],
+   "walk": [
+    "Anyone on the team opens a [[proposal|proposal]] using a short template: what problem they found, which services need it, and what evidence they have.",
+    "The owner checks two things: is it useful to more than one service, and is it unique, not a duplicate of something already in the system? They answer within a set time.",
+    "If accepted, the requester builds it with the owner's help, using existing [[design-token|tokens]] and [[component|components]] where possible.",
+    "A new part, or a change to how one behaves, is tested with users, including people who use [[assistive-technology|assistive technology]]. A small fix needs only the usual keyboard and screen reader check.",
+    "The change arrives as a [[pull-request|pull request]]. A [[codeowners|CODEOWNERS]] file asks the owner for a review automatically, and a branch rule makes that approval required. The owner checks it is usable, consistent with the rest of the system and versatile enough for other services.",
+    "The owner publishes a new version with [[release-notes|release notes]] so every service knows what changed.",
+    "The [[proposal|proposal]] is closed with the decision and the reason, so the next person with the same idea can find it."
+   ],
+   "edge_cases": [
+    "What if the [[proposal|proposal]] is declined? The owner explains which [[contribution-criteria|criterion]] it failed, and the requester can build it locally as a labeled exception.",
+    "What if the owner is away? The backup owner is also listed in [[codeowners|CODEOWNERS]] and can approve in their place.",
+    "How is a part retired? The owner marks it as outdated in the docs, names the replacement and gives services a date to switch before it is removed in a major version."
+   ]
+  },
+  "when": {
+   "answer": "It is needed as soon as the [[design-system|design system]] is used by more than one service or more than two or three people.",
+   "fit": [
+    "Several apps or teams sharing one [[component|component]] package",
+    "Teams with designers, developers and agents all changing screens",
+    "Systems that must stay accessible as they grow",
+    "Companies where staff turnover is likely"
+   ],
+   "nofit": [
+    "A single small app with one designer",
+    "Very early days, before the first shared [[component|component]] exists",
+    "Vendor [[design-system|design systems]] the team cannot change"
+   ],
+   "alternative": "Very small teams sometimes let any two people approve a change together, and add a formal owner once a second service adopts the system."
+  },
+  "example": {
+   "answer": "A [[proposal|proposal]] for a new 'status tracker' [[component|component]] was accepted, tested and published in three weeks, and later reused by two other teams.",
+   "story": [
+    "The product lead for scheduled rides for business finds that travel managers keep emailing support to ask where a booking stands. Some high prices go to a person for review before they are confirmed, and customers cannot see that step. The team wants a status tracker with steps such as booked, price confirmed, driver assigned and on the way.",
+    "The product lead opens a [[proposal|proposal]] on the team's [[github-discussions|discussion forum]] with support ticket figures and two interview findings. The [[design-system|design system]] owner checks the existing step indicator, finds it is built for filling in a form rather than tracking something after it is submitted, and accepts the [[proposal|proposal]] as useful and unique.",
+    "The designer and a developer build the tracker from existing [[design-token|tokens]] and [[component|components]]. Five travel managers test it, including one screen reader user, and a labeling problem is fixed. The [[pull-request|pull request]] is reviewed by the owner through [[codeowners|CODEOWNERS]].",
+    "Version 2.4.0 of the [[component|component]] package ships with [[release-notes|release notes]]. Within two months, the driver team uses the same tracker for driver sign-up checks, and the support team uses it for refund requests.",
+    "Without ownership, the business team would have built its own tracker, and the other two teams would probably have built theirs too."
+   ],
+   "timeline": [
+    {
+     "when": "Week 1",
+     "what": "Proposal opened with evidence"
+    },
+    {
+     "when": "Week 1",
+     "what": "Owner accepts: useful and unique"
+    },
+    {
+     "when": "Week 2",
+     "what": "Built and tested with five customers"
+    },
+    {
+     "when": "Week 3",
+     "what": "Owner approves, version 2.4.0 ships"
+    },
+    {
+     "when": "Month 3",
+     "what": "Two more teams adopt it"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "design-system",
+    "term": "Design system",
+    "def": "A shared set of reusable screen parts, rules and code that a team uses so every service looks and works the same way."
+   },
+   {
+    "slug": "proposal",
+    "term": "Proposal",
+    "def": "A written request to add or change something in the design system, with the problem and the evidence behind it."
+   },
+   {
+    "slug": "contribution-criteria",
+    "term": "Contribution criteria",
+    "def": "The tests a proposal must pass. GOV.UK uses useful and unique to accept a proposal, then usable, consistent and versatile before publishing."
+   },
+   {
+    "slug": "github-discussions",
+    "term": "Discussion forum",
+    "def": "A forum built into a source host for questions and proposals that are not yet specific tasks, such as GitHub Discussions, or issues used the same way in GitLab or Jira."
+   },
+   {
+    "slug": "codeowners",
+    "term": "CODEOWNERS",
+    "def": "A file in a repository, supported by GitHub and GitLab, that names who owns which files. Owners are asked to review any pull request that changes their files, and rules can require their approval."
+   },
+   {
+    "slug": "component",
+    "term": "Component",
+    "def": "One reusable piece of interface, such as a button or an alert, built once and used on many screens."
+   },
+   {
+    "slug": "pull-request",
+    "term": "Pull request",
+    "def": "A request on a source host such as GitHub or GitLab to merge a set of changes into the main version of the files, reviewed by teammates first."
+   },
+   {
+    "slug": "release-notes",
+    "term": "Release notes",
+    "def": "A short summary published with each new version saying what was added, changed or fixed."
+   },
+   {
+    "slug": "assistive-technology",
+    "term": "Assistive technology",
+    "def": "Tools people with disabilities use with computers, such as screen readers and voice control."
+   },
+   {
+    "slug": "design-token",
+    "term": "Design token",
+    "def": "A named value for a visual choice, such as a color or spacing step, stored once and used everywhere."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Contribution criteria (GOV.UK Design System)",
+    "url": "https://design-system.service.gov.uk/community/contribution-criteria/"
+   },
+   {
+    "title": "About code owners (GitHub Docs)",
+    "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners"
+   }
+  ],
+  "source_note": "Drawn from the GOV.UK Design System contribution criteria and GitHub Docs on code owners, checked 24 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Designer and researcher",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "Practice travels"
+ },
+ "roles": {
+  "does": "dr",
+  "works_with": [
+   "dev"
+  ]
+ },
+ "fit": {
+  "applies_if": {
+   "any": [
+    "many_teams",
+    "many_products"
+   ]
+  },
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Everyone owns the design system, so nobody does",
+   "Requests for changes go unanswered",
+   "A single person holds all the knowledge"
+  ],
+  "key_questions": [
+   "Who decides what goes into the design system?",
+   "How long does a change request take?"
+  ],
+  "signs": [
+   "Requests get an answer within a set time",
+   "The system has a roadmap and releases"
+  ],
+  "measure": "Open design system requests older than 30 days",
+  "depends_on": [
+   "C022"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "People",
+    "text": "One named owner, and a backup who can approve when the owner is away."
+   },
+   {
+    "kind": "Written rule",
+    "text": "Short published criteria: useful to more than one service, not a duplicate, usable, consistent and versatile."
+   },
+   {
+    "kind": "Written rule",
+    "text": "How to propose a change, and how soon an answer comes."
+   },
+   {
+    "kind": "Setting",
+    "text": "Changes to the design system need the owner's approval, and only the owner or backup can publish."
+   },
+   {
+    "kind": "Routine",
+    "text": "New parts are tested with users, including people who use assistive technology. Each version has release notes, and each proposal is closed with a decision and a reason."
+   }
+  ],
+  "status": {
+   "have": "One owner and a backup approve changes, judge proposals against published criteria and answer within the set time. While only one service uses the system, any two people approving each change together is enough.",
+   "partial": "Changes get approved, but not every time. Or they always do, but a second service uses the system and there is still no named owner, backup, criteria or set time, or proposals wait too long.",
+   "missing": "Nobody is named, there is no way to propose a change, and each project changes the system on its own."
+  },
+  "proof": [
+   {
+    "look_at": "Last five proposals",
+    "how": "Compare the date each was opened with the date it was answered. Each has a decision and a reason.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "An unapproved change",
+    "how": "Try to merge a harmless change to the design system without the needed approval. It is refused. Then close it.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Old requests",
+    "how": "Count the requests open for more than 30 days. Each has a next step and a date.",
+    "when": "Monthly"
+   }
+  ],
+  "proof_example": "Four of the last five proposals were answered within two weeks, and the fifth took three. The unapproved change was refused. One request is older than 30 days, with a decision due Friday.",
+  "small_team": "While one service uses the system, any two people approve a change together. Name an owner and a backup when a second service starts using it."
+ },
+ "see_also": []
+}

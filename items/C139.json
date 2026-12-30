@@ -1,0 +1,482 @@
+{
+ "id": "C139",
+ "number": "2.22",
+ "previous_numbers": [
+  "10.3"
+ ],
+ "area": "Design and research",
+ "name": "Accessibility law: scope, statement and complaints",
+ "what": "A short list of the accessibility laws and contract terms that apply to each service, a public accessibility statement, and a named person who answers complaints",
+ "needed_by": "Before first launch",
+ "owner_role": "Service owner",
+ "notes": "The level to meet is set in 2.2 and testing is in 2.3. This item covers the legal part",
+ "risk": {
+  "level": "High",
+  "text": "The organization misses a law that applies to it, or a customer reports a barrier and nobody answers, and the report becomes a formal complaint or a lawsuit."
+ },
+ "card": {
+  "story": "As a customer who uses a screen reader, I want to know what does not work yet and who will answer me so that I can get help without filing a legal complaint.",
+  "description": "Accessibility laws differ by place, by type of organization and by who the customers are. The team lists the ones that apply, publishes a statement that names the known gaps, and gives complaints an owner and a reply time. The level to meet is a separate choice: see Accessibility standard (WCAG) (2.2).",
+  "common": [
+   "A one-page list of laws and contract terms, by market and service",
+   "An accessibility statement, for example from the W3C generator or the GOV.UK sample",
+   "A contact form or email address that a named person reads",
+   "A written complaint procedure with reply times"
+  ],
+  "open_source": [],
+  "decision": "Choose who confirms which laws apply, who owns the statement, and how fast complaints get an answer. The usual default is that legal counsel confirms the list before launch and each year, and the service owner publishes one statement per service, reviews it at each big release and answers reports within a few working days. The tradeoff: a statement that names real gaps helps customers and shows good faith, but it puts those gaps in public, so each one needs a workaround and a fix date, and some laws also require telling an authority."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "2.22",
+  "name": "Accessibility law: scope, statement and complaints",
+  "what": {
+   "answer": "This is the legal side of accessibility: knowing which laws apply to your service, publishing an [[accessibility-statement|accessibility statement]], and answering people who report a barrier.",
+   "category": "It is a legal and customer care duty, owned by whoever owns the service. It sits next to two other items. The level to meet is chosen in Accessibility standard (WCAG) (2.2), and the checks are done in Accessibility and device testing (2.3).",
+   "analogy": "It is like the notice by a building entrance that says where the ramp is, which elevator is out of order and who to call.",
+   "analogy_breaks": "A building has one address and one set of rules. An online service can be used from many places, each with its own law."
+  },
+  "context": {
+   "center": "Law and statement",
+   "boxes": [
+    {
+     "label": "Legal counsel",
+     "relation": "confirms what applies",
+     "side": "left"
+    },
+    {
+     "label": "Client contracts",
+     "relation": "can add terms",
+     "side": "left"
+    },
+    {
+     "label": "Accessibility tests",
+     "relation": "show the real gaps",
+     "side": "left"
+    },
+    {
+     "label": "Customers",
+     "relation": "learn what works",
+     "side": "right"
+    },
+    {
+     "label": "Backlog",
+     "relation": "gets the fixes",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, a team can build to a good standard and still miss a duty the law sets, or leave a customer with no one to tell.",
+   "paragraphs": [
+    "The laws ask different things of different groups. In the US, [[title-iii|Title III of the ADA]] covers businesses open to the public, but no regulation sets a detailed technical standard for their websites. State and local governments have one: a 2024 rule names [[wcag|WCAG]] 2.1 level AA, due in April 2027 or April 2028 by size. States can add their own laws. In the UK, equality law asks every service provider to make reasonable adjustments for disabled people. In the EU, the [[eaa|European Accessibility Act]] has covered consumer services such as online shops and banking since June 2025. It exempts service businesses with fewer than 10 staff and up to 2 million euros in yearly turnover or assets.",
+    "Some laws also set out the paperwork. Public bodies in the UK and the EU must publish an [[accessibility-statement|accessibility statement]] with a way to report problems. US state and local governments with 50 or more staff must publish a [[grievance-procedure|grievance procedure]]. The European Accessibility Act asks companies to explain, in their terms or a similar document, how the service meets the rules. A statement that only lists gaps does not do that."
+   ],
+   "gains": [
+    "Customers know what works, what does not and who to ask",
+    "The team builds to the right rules the first time",
+    "Problems reach the people who can fix them",
+    "A dated record shows what was known and done"
+   ],
+   "costs": [
+    "Legal time before launch and once a year",
+    "Known gaps are visible to everyone",
+    "Someone must answer reports, even in a busy week"
+   ],
+   "before": "A customer cannot read an invoice, finds no contact and calls a lawyer.",
+   "after": "The customer writes to the address in the statement and gets a readable copy the same day."
+  },
+  "who": {
+   "answer": "The service owner publishes the statement and answers for complaints, legal counsel confirms the laws, and the designer supplies the test results.",
+   "personas": [
+    {
+     "role": "Service owner",
+     "icon": "person",
+     "interaction": "publishes the statement and owns replies",
+     "cares": "No surprises, and no report left waiting.",
+     "frequency": "Each release"
+    },
+    {
+     "role": "Legal counsel",
+     "icon": "building",
+     "interaction": "confirms which laws and contracts apply",
+     "cares": "That every public claim is true.",
+     "frequency": "Before launch, then yearly"
+    },
+    {
+     "role": "Designer and researcher",
+     "icon": "eye",
+     "interaction": "lists the known gaps from testing",
+     "cares": "That gaps get fixed, not only listed.",
+     "frequency": "Each release"
+    },
+    {
+     "role": "Support lead",
+     "icon": "list",
+     "interaction": "spots barrier reports and passes them on",
+     "cares": "Knowing what to offer the customer today.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "person",
+     "interaction": "read the statement and report barriers",
+     "cares": "Getting the task done now.",
+     "frequency": "When something fails"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Legal counsel lists the laws, the service owner publishes a statement built from real test results, and every report gets a reply, a workaround and a fix.",
+   "zones": [
+    "Find out",
+    "Publish",
+    "Respond"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "List the facts",
+     "detail": "Markets, customers, contracts"
+    },
+    {
+     "zone": 0,
+     "icon": "building",
+     "title": "Confirm the laws",
+     "detail": "One page, dated",
+     "arrow": "review",
+     "person": "Legal counsel"
+    },
+    {
+     "zone": 1,
+     "icon": "eye",
+     "title": "Gather the gaps",
+     "detail": "From the latest test results",
+     "arrow": "then"
+    },
+    {
+     "zone": 1,
+     "icon": "doc",
+     "title": "Write statement",
+     "detail": "Standard, gaps, contact, date",
+     "arrow": "draft"
+    },
+    {
+     "zone": 1,
+     "icon": "check",
+     "title": "Publish it",
+     "detail": "Footer link and app store page",
+     "arrow": "approve",
+     "person": "Service owner"
+    },
+    {
+     "zone": 2,
+     "icon": "person",
+     "title": "Answer reports",
+     "detail": "Reply in two working days",
+     "arrow": "report"
+    },
+    {
+     "zone": 2,
+     "icon": "bug",
+     "title": "Fix and update",
+     "detail": "Close the gap, change the page",
+     "arrow": "fix"
+    }
+   ],
+   "walk": [
+    "The service owner writes down what decides the law: where customers are, whether they are consumers, businesses or the public, how big the organization is, and what contracts promise.",
+    "Legal counsel turns that into one dated page: each law or contract, what it asks for, and which services it covers. It is checked each year and before entering a new market.",
+    "The designer lists the known gaps from the latest tests, measured against the level chosen in Accessibility standard (WCAG) (2.2).",
+    "The service owner writes the [[accessibility-statement|accessibility statement]]: the standard used, each known gap with a workaround and a fix date, how to report a problem, how fast to expect a reply, where to complain if that does not help, and the date. Where a law sets the wording, that wording is used.",
+    "Legal counsel reads it, the service owner approves it, and it goes live with the service, linked from every page and from the app store listing.",
+    "Each report goes to a named person, the same day if it arrives by phone or the general problem form. The customer gets a reply in the promised time and, where possible, another way to do the task that day.",
+    "The barrier goes on the backlog with a date. Once it is fixed, the team tells the customer and updates the statement."
+   ],
+   "edge_cases": [
+    "What if the law asks for more than a public note? Under the European Accessibility Act, a business that finds its service falls short must put it right and tell the national authority straight away. A contract may also need the client to be told.",
+    "What if a fix would cost far too much? Some laws allow for that, for example as a [[disproportionate-burden|disproportionate burden]] in the EU and UK. The organization must assess it, keep the record and, under the European Accessibility Act, usually tell the authority. The customer is still offered another way.",
+    "What if a vendor's product causes the barrier? Buying a tool often does not move the duty, so legal counsel checks who carries it."
+   ]
+  },
+  "when": {
+   "answer": "Do it before the first public launch, and again for each new market, big release or client contract with accessibility terms.",
+   "fit": [
+    "Any website or app the public or customers use",
+    "A service moving into a new country or state",
+    "A client contract that names an accessibility standard"
+   ],
+   "nofit": [
+    "A prototype shown only to invited testers",
+    "A separate statement for each small feature of one service"
+   ],
+   "alternative": "Where no law asks for a statement, a small internal tool can do with a contact name. Some public bodies must publish one for staff sites too."
+  },
+  "example": {
+   "answer": "At Larkway, legal counsel found that the clearest duty came from a client contract, and the statement's contact address settled an invoice problem in a day.",
+   "story": [
+    "In December, Nadia, the business owner, lists the facts for scheduled rides for business. Legal counsel writes one page. [[title-iii|Title III]] of the ADA applies but sets no detailed technical standard. The [[eaa|European Accessibility Act]] does not apply, because Larkway has no customers there. One client contract does name a standard: [[wcag|WCAG]] 2.1 level AA, the level the team is already building to.",
+    "In late February, testing leaves one gap: a [[screen-reader|screen reader]] cannot read the monthly invoice, a PDF from the finance tool. The contract covers invoices, so Nadia tells the client before launch, sets a fix date in mid-April and signs for the gap. The statement goes live on 2 March. It names the gap and the date, offers a spreadsheet instead, and promises a reply within two working days.",
+    "The first invoices go out on 1 April. On 2 April, an accounts clerk at a client company writes to the address in the statement: the PDF reads out as a jumble of numbers. The support lead sends the spreadsheet that afternoon.",
+    "In mid-April, when invoices are automated, the new version has proper headings and table labels. Sam, the designer, tests it, Nadia removes the gap from the statement, and support tells the clerk. The 1 May invoice reads correctly.",
+    "Without the statement, the clerk would have had no one to write to, and a problem settled in a day could have become a contract dispute."
+   ],
+   "timeline": [
+    {
+     "when": "December",
+     "what": "Laws and contracts on one page"
+    },
+    {
+     "when": "2 March",
+     "what": "Statement live, one gap listed"
+    },
+    {
+     "when": "2 April",
+     "what": "Report answered the same day"
+    },
+    {
+     "when": "Mid-April",
+     "what": "Invoice fixed, gap removed"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "accessibility-statement",
+    "term": "Accessibility statement",
+    "def": "A public page that says which standard a service aims for, where it falls short, how to report a problem and where to complain next."
+   },
+   {
+    "slug": "wcag",
+    "term": "WCAG",
+    "def": "Web Content Accessibility Guidelines, a set of testable rules from the World Wide Web Consortium. Level AA is the middle of three levels."
+   },
+   {
+    "slug": "title-iii",
+    "term": "Title III of the ADA",
+    "def": "The part of the Americans with Disabilities Act that covers businesses open to the public. Title II covers state and local governments."
+   },
+   {
+    "slug": "eaa",
+    "term": "European Accessibility Act",
+    "def": "An EU law with accessibility rules for certain products and consumer services. Each member country applies it through its own law."
+   },
+   {
+    "slug": "grievance-procedure",
+    "term": "Grievance procedure",
+    "def": "A written, public process for making a complaint and getting an answer."
+   },
+   {
+    "slug": "disproportionate-burden",
+    "term": "Disproportionate burden",
+    "def": "A legal test for when meeting a rule would cost an organization too much compared with the benefit. It must be assessed and written down."
+   },
+   {
+    "slug": "screen-reader",
+    "term": "Screen reader",
+    "def": "Software that reads the screen aloud or sends it to a braille display, so blind and low-vision people can use a computer or phone.",
+    "example": "for example, NVDA on Windows or VoiceOver on Apple devices"
+   }
+  ],
+  "sources": [
+   {
+    "title": "Guidance on web accessibility and the ADA (ADA.gov)",
+    "url": "https://www.ada.gov/resources/web-guidance/"
+   },
+   {
+    "title": "Web rule for state and local governments (ADA.gov)",
+    "url": "https://www.ada.gov/resources/2024-03-08-web-rule/"
+   },
+   {
+    "title": "Title II regulations, section 35.107 (ADA.gov)",
+    "url": "https://www.ada.gov/law-and-regs/regulations/title-ii-2010-regulations/"
+   },
+   {
+    "title": "European Accessibility Act, Directive 2019/882 (text on legislation.gov.uk)",
+    "url": "https://www.legislation.gov.uk/eudr/2019/882"
+   },
+   {
+    "title": "Web Accessibility Directive (European Commission)",
+    "url": "https://digital-strategy.ec.europa.eu/en/policies/web-accessibility"
+   },
+   {
+    "title": "Web Accessibility Directive 2016/2102 (text on legislation.gov.uk)",
+    "url": "https://www.legislation.gov.uk/eudr/2016/2102"
+   },
+   {
+    "title": "Accessibility requirements for public sector bodies (GOV.UK)",
+    "url": "https://www.gov.uk/guidance/accessibility-requirements-for-public-sector-websites-and-apps"
+   },
+   {
+    "title": "Developing an accessibility statement (W3C)",
+    "url": "https://www.w3.org/WAI/planning/statements/"
+   }
+  ],
+  "source_note": "Drawn from ADA.gov, the text of the European Accessibility Act, European Commission and GOV.UK guidance and W3C advice on statements, read 24 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Core text made neutral"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Profiles removed from the resources; facts to recheck that applied to one team dropped"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Renumbered 10.3 to 2.22"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Moved from 10.3 to Design and research"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Narrowed to the legal part (which laws apply, the statement, complaints) and renamed from \"Accessibility law compliance\"; owner is now the service owner; page rewritten"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed independently: legal claims, example and overlap with 2.2, 2.3 and 2.5"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Service owner",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": [
+   "ADA Title II web rule dates: 26 April 2027 (50,000 or more people) and 26 April 2028 (smaller and special district governments)",
+   "ADA Title III: still no detailed technical standard for businesses",
+   "European Accessibility Act: each country applies it through its own law",
+   "ADA Title II dates come from an interim final rule of April 2026, still in the regulations on 22 December 2026. A lawsuit (National Federation of the Blind v. Department of Justice, Maryland) asks the court to cancel the extension, with no ruling found. Recheck before April 2027",
+   "Directive texts were read on legislation.gov.uk, which may lack later EU amendments"
+  ]
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "General practice",
+  "reach": "Any team",
+  "travels": "Human work"
+ },
+ "roles": {
+  "does": "dso",
+  "works_with": [
+   "legal",
+   "dr",
+   "sup",
+   "pl"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": [
+   "public_sector",
+   "outside_users"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "A statement that claims full compliance when nobody has tested",
+   "A statement copied from another site, with that site's contact details",
+   "Reports that land in a shared inbox nobody owns"
+  ],
+  "key_questions": [
+   "Which laws and contracts apply to this service, and who confirmed it?",
+   "Who answers when someone reports a barrier, and by when?"
+  ],
+  "signs": [
+   "The statement lists real gaps, each with a workaround and a fix date",
+   "Reports get an answer from a person within the promised time"
+  ],
+  "measure": "Share of accessibility reports answered within the promised time",
+  "depends_on": [
+   "C016",
+   "C017"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Record",
+    "text": "One dated page listing each law and contract term, what it asks for and which services it covers. Legal counsel confirms it before launch, each year and before a new market."
+   },
+   {
+    "kind": "Record",
+    "text": "A public statement for each service, linked from every page and the app store listing. It gives the standard used, each known gap with a workaround and fix date, and where to complain."
+   },
+   {
+    "kind": "People",
+    "text": "A service owner who approves the statement, and a named person who answers reports."
+   },
+   {
+    "kind": "Written rule",
+    "text": "How fast reports get a reply, and who tells an authority or a client when a law or contract requires it."
+   },
+   {
+    "kind": "Routine",
+    "text": "The statement is reviewed at each big release. When a barrier is fixed, the customer is told and the statement is updated."
+   }
+  ],
+  "status": {
+   "have": "Legal counsel has confirmed the list within the past year. Each public service, and any other the law covers, has a statement that names its real gaps with workarounds and fix dates, and a named person answers reports within the promised time.",
+   "partial": "Some of this exists, but the list is unconfirmed or old, a required statement is missing or does not match the test results, or reports have no named person or get late answers.",
+   "missing": "Nobody has checked which laws apply, there is no statement, and nobody is named to answer reports."
+  },
+  "proof": [
+   {
+    "look_at": "A test report",
+    "how": "Send a made-up barrier to the contact in the statement, marked as a test. A person replies within the promised time.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "The statement",
+    "how": "Compare it with the latest test results. Every known gap is listed, no fix date has passed, and one workaround you try yourself works.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "Reports answered",
+    "how": "Count the reports since the last check and how many were answered in time. Use the dates only, not the customers' details.",
+    "when": "Every 3 months"
+   }
+  ],
+  "proof_example": "The test report got a reply the next working day. The statement listed both known gaps, and the workaround we tried worked. Five of six reports were answered in time, and the late one had gone to an old inbox that now forwards to the named person.",
+  "small_team": "For a small internal tool, a contact name is enough where no law asks for a statement. Legal counsel confirms that first."
+ },
+ "see_also": []
+}

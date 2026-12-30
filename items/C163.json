@@ -1,0 +1,418 @@
+{
+ "id": "C163",
+ "number": "11.16",
+ "previous_numbers": [],
+ "area": "AI-native building",
+ "name": "Agent-readable knowledge",
+ "what": "Docs, decisions and data definitions kept where agents can read them",
+ "needed_by": "First 90 days",
+ "owner_role": "Data lead",
+ "notes": "Plain files in the repo first; a context layer only if plain files fail. Control who can write to it",
+ "risk": {
+  "level": "Low",
+  "text": "Agents miss past decisions and data definitions, so their output contradicts what the team already agreed."
+ },
+ "card": {
+  "story": "As a developer, I want docs, decisions and data definitions where agents can read them so that agents give answers grounded in how we actually work.",
+  "description": "Agent-readable knowledge means plain Markdown files in the repo first, such as decision records and a data dictionary. A search layer over the documents is added only if plain files stop working, with control over who can edit them.",
+  "common": [
+   "Markdown docs, ADRs and a data glossary in the repo",
+   "CLAUDE.md and AGENTS.md agent instruction files",
+   "MCP servers for approved knowledge sources"
+  ],
+  "open_source": [
+   "MkDocs (BSD 2-Clause; no stable release since August 2024) to publish the same Markdown as a site",
+   "dbt OSS or dbt Core v1 (Apache 2.0; the default dbt v2 is proprietary) docs for data definitions",
+   "Model Context Protocol SDKs (MIT, moving to Apache 2.0) for an approved knowledge server"
+  ],
+  "decision": "The choice: where the knowledge agents rely on lives, and who may change it. The usual default is plain Markdown files in the repo, because agents already read them, and changes are reviewed like code. The tradeoff: a search layer copes with more documents but is one more system to run and secure, so it waits until plain files stop working."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "11.16",
+  "name": "Agent-readable knowledge",
+  "what": {
+   "answer": "Agent-readable knowledge means the team's documents, past decisions and data definitions are kept as plain text files in the repo, where AI agents can find and read them before they answer or write code.",
+   "category": "It is a documentation practice with an AI reader in mind. It starts with plain [[markdown|Markdown]] files such as [[adr|decision records]] and a [[data-dictionary|data dictionary]], and adds a search layer or an [[mcp|MCP]] server only if plain files stop working. It sits next to the documentation home and the per-repo agent instruction files. The pages an AI feature answers customers from are a separate item (12.14).",
+   "analogy": "It is like leaving a well-labeled binder at the front desk for temporary staff: they do better work when the house rules are written down where they will look.",
+   "analogy_breaks": "Temporary staff remember what they read yesterday, but an agent starts each session fresh, so the binder has to be in the place it looks every time."
+  },
+  "context": {
+   "center": "Agent-readable knowledge",
+   "boxes": [
+    {
+     "label": "Decision records",
+     "relation": "explain past choices",
+     "side": "left"
+    },
+    {
+     "label": "Data dictionary",
+     "relation": "defines each field",
+     "side": "left"
+    },
+    {
+     "label": "Agent instruction file",
+     "relation": "points to the docs",
+     "side": "left"
+    },
+    {
+     "label": "AI agent",
+     "relation": "reads before acting",
+     "side": "right"
+    },
+    {
+     "label": "Search or MCP server",
+     "relation": "added only if needed",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, agents never see what the team already agreed, so their work contradicts past decisions and misreads the data.",
+   "paragraphs": [
+    "An agent knows a lot about software in general and nothing about this team. It does not know that the team chose one database over another last spring, or that a field called status in the ride data means trip status, not payment status. Those facts live in people's heads, in chat threads and in slide decks the agent cannot open.",
+    "Writing them as short files in the repo fixes most of this. Agents in Claude Code, Grok Build (formerly Cursor), GitHub Copilot and similar tools already read the repo, and an instruction file can point them to the decisions and definitions folders. Google's DORA research program, which studies what makes software teams effective, names AI-accessible internal data as one of seven capabilities that make AI help more. Plain files are also easy to review, version and correct, which matters because whatever agents read, they repeat."
+   ],
+   "gains": [
+    "Agent output matches decisions the team already made",
+    "Data work uses the right meaning for each field",
+    "New staff and agents learn from the same source",
+    "Every change to the knowledge is reviewed in a [[pull-request|pull request]]"
+   ],
+   "costs": [
+    "Someone must write and prune the files",
+    "Stale files mislead agents as confidently as good ones help",
+    "A search layer, if added, is one more system to secure"
+   ],
+   "before": "An agent proposes a new database for the invoicing feature, unaware the team ruled that out three months ago.",
+   "after": "The agent reads the decision record first and builds on the database the team chose."
+  },
+  "who": {
+   "answer": "The data lead owns the definitions, every team member writes decisions down, agents are the most frequent readers, and the business owner feels it in the reports.",
+   "personas": [
+    {
+     "role": "Data lead",
+     "icon": "database",
+     "interaction": "owns the data dictionary and who may edit it",
+     "cares": "One agreed meaning for each field.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "writes decision records and points agents at them",
+     "cares": "Agents that respect past choices.",
+     "frequency": "Every big decision"
+    },
+    {
+     "role": "Tech lead",
+     "icon": "robot",
+     "interaction": "keeps the agent instruction file current",
+     "cares": "Clear, current, findable text for every session.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "never sees it but feels it when it fails",
+     "cares": "Reports that use the right definition of a completed ride.",
+     "frequency": "Each report"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Knowledge is written as short files in known folders, an instruction file tells agents where to look, changes go through review, and a search layer is added only when the files outgrow simple reading.",
+   "zones": [
+    "Repo",
+    "Agent session",
+    "Optional layer"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Write a decision",
+     "detail": "docs/decisions/0007-database.md"
+    },
+    {
+     "zone": 0,
+     "icon": "database",
+     "title": "Define the data",
+     "detail": "docs/data/trip-status.md",
+     "arrow": "also"
+    },
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "Point agents there",
+     "detail": "AGENTS.md: an index of the docs",
+     "arrow": "link"
+    },
+    {
+     "zone": 0,
+     "icon": "eye",
+     "title": "Review changes",
+     "detail": "Docs change in a pull request",
+     "arrow": "edit",
+     "person": "Data lead approves"
+    },
+    {
+     "zone": 1,
+     "icon": "robot",
+     "title": "Agent reads",
+     "detail": "Opens decisions before coding",
+     "arrow": "each session"
+    },
+    {
+     "zone": 1,
+     "icon": "check",
+     "title": "Agent cites it",
+     "detail": "\"Per decision 0007, use...\"",
+     "arrow": "answer"
+    },
+    {
+     "zone": 2,
+     "icon": "search",
+     "title": "Add search later",
+     "detail": "Search index or MCP server",
+     "arrow": "if files fail"
+    }
+   ],
+   "walk": [
+    "When the team makes a big technical choice, someone writes a short [[adr|decision record]]: what was decided, by whom and why.",
+    "The data lead keeps a [[data-dictionary|data dictionary]]: one short file per important field or dataset, saying what it means and where it comes from.",
+    "An instruction file such as AGENTS.md or CLAUDE.md at the top of the repo gives agents a short index: which file to open for which kind of task, for example the ride data definitions before writing a report. It does not ask them to read everything each time, which would add cost and noise. AGENTS.md is now an open format looked after by a Linux Foundation group.",
+    "Changes to these files go through a [[pull-request|pull request]] like code, and the data lead approves changes to definitions. This controls who can write what agents will believe.",
+    "When an agent starts a task, it opens the relevant files as part of reading the repo.",
+    "Good output then refers back to the record, which makes it easy for a reviewer to check.",
+    "If the knowledge grows past what an agent can find quickly, the team adds a search index or an [[mcp|MCP]] server that serves approved documents, with the same write controls. It must also respect who may read what, so an agent sees only what the person using it could open."
+   ],
+   "edge_cases": [
+    "What if a decision is reversed? Write a new record that replaces the old one and mark the old one as superseded, so agents do not follow it.",
+    "What if knowledge lives in another team's system? Link to it, or copy the needed definition in with its source and date."
+   ]
+  },
+  "when": {
+   "answer": "It pays off from the first week the team uses agents on its own code and data.",
+   "fit": [
+    "Repos where agents do regular work",
+    "Datasets with fields whose meaning is not obvious",
+    "Decisions that a newcomer, human or agent, would likely undo",
+    "Teams with turnover or many part-time contributors"
+   ],
+   "nofit": [
+    "Throwaway experiments",
+    "Confidential material that should not sit in the repo at all"
+   ],
+   "alternative": "For confidential material, teams keep it in an access-controlled store and give agents a short pointer, not the content."
+  },
+  "example": {
+   "answer": "At Larkway, a data definition stopped an agent from building a business rides report on the wrong meaning of one field.",
+   "story": [
+    "The head of Larkway for Business wants a monthly report of scheduled business rides that never happened, by customer. The data engineer asks an agent to build it. The source table has a field called status.",
+    "Before writing any query, the agent reads the [[data-dictionary|data dictionary]] the instruction file points to. It says status is the trip's state in the app, and that a rider no-show is a separate flag the driver sets. The agent builds the report on the flag and the canceled state together, as the definition describes.",
+    "The reviewer sees the agent's note quoting the definition and checks the numbers against last month's hand count. They match.",
+    "A week later the data lead updates the definition, because the driver app added a new no-show reason. The change goes through a [[pull-request|pull request]] and every later agent session picks it up.",
+    "Without the file, the agent would have guessed from the field name, and the report sent to business customers would have counted rides still in progress as rides that never happened."
+   ],
+   "timeline": [
+    {
+     "when": "Monday",
+     "what": "Agent asked for a missed-rides report"
+    },
+    {
+     "when": "Monday",
+     "what": "Agent reads the definition first"
+    },
+    {
+     "when": "Tuesday",
+     "what": "Report matches the hand count"
+    },
+    {
+     "when": "Next week",
+     "what": "Definition updated through review"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "markdown",
+    "term": "Markdown",
+    "def": "A simple way to format plain text files with symbols, such as # for a heading. Both people and AI agents read it easily."
+   },
+   {
+    "slug": "adr",
+    "term": "Decision record",
+    "def": "A short file recording one significant decision: the context, what was chosen, the alternatives and why. Often called an ADR, for architecture decision record."
+   },
+   {
+    "slug": "data-dictionary",
+    "term": "Data dictionary",
+    "def": "A list of the fields in a dataset with what each one means, where it comes from and any rules about its values."
+   },
+   {
+    "slug": "mcp",
+    "term": "MCP",
+    "def": "Model Context Protocol: an open standard that lets AI tools connect to outside data and tools through a small server. Anthropic created it and gave it to a Linux Foundation group in December 2025."
+   },
+   {
+    "slug": "pull-request",
+    "term": "Pull request",
+    "def": "A request to merge a set of changes. Teammates read and approve it before it merges, which gives every change a reviewer."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Introducing the DORA AI Capabilities Model (Google Cloud blog)",
+    "url": "https://cloud.google.com/blog/products/ai-machine-learning/introducing-doras-inaugural-ai-capabilities-model"
+   },
+   {
+    "title": "Linux Foundation announces the Agentic AI Foundation",
+    "url": "https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation"
+   },
+   {
+    "title": "Model Context Protocol specification 2026-07-28",
+    "url": "https://modelcontextprotocol.io/specification/2026-07-28"
+   }
+  ],
+  "source_note": "Drawn from DORA's AI Capabilities Model, the Linux Foundation announcement and the MCP specification, rewritten as a neutral page on 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Core text made neutral"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Pointer added to source content for AI answers (12.14)"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Data lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Any team",
+  "travels": "As code: reviewed text"
+ },
+ "roles": {
+  "does": "dl",
+  "works_with": [
+   "tl",
+   "de",
+   "dev"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Knowledge in chats and meetings agents cannot read",
+   "Docs in formats agents cannot parse",
+   "Out-of-date docs agents trust"
+  ],
+  "key_questions": [
+   "Could an agent answer a new starter's question from our docs?",
+   "Who can change what agents read, and who checks those changes?"
+  ],
+  "signs": [
+   "Key knowledge is written where agents can read it",
+   "Docs are reviewed and dated"
+  ],
+  "measure": "Agent answers corrected for missing or stale docs",
+  "depends_on": [
+   "C048"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Record",
+    "text": "Decision records and a data dictionary, kept as plain text files in the repo and dated."
+   },
+   {
+    "kind": "Written rule",
+    "text": "A short index in each repository's agent instructions (11.6) that says which file to open for which kind of task."
+   },
+   {
+    "kind": "People",
+    "text": "A named person who approves changes to these files. For data definitions, that is the data lead."
+   },
+   {
+    "kind": "Routine",
+    "text": "When a decision is reversed, someone writes a new record and marks the old one as replaced, so agents do not follow it."
+   },
+   {
+    "kind": "Written rule",
+    "text": "Confidential material stays in a store with limited access. Agents get a short pointer to it, not the content."
+   }
+  ],
+  "status": {
+   "have": "Key decisions and data definitions are where agents can read them, with an index that points there. Changes are reviewed, files are current, and confidential material stays out. Any search layer shows people only what they may open.",
+   "partial": "Some knowledge is written down, but key parts are still in chats, agents are not pointed to it, files are out of date, changes are not reviewed, confidential material is mixed in, or search shows people files they may not open.",
+   "missing": "Decisions and definitions live in chats, meetings and people's heads, where agents cannot read them."
+  },
+  "proof": [
+   {
+    "look_at": "Three known answers",
+    "how": "In a fresh session, ask an agent three questions a new starter would ask, where you know the answers. It gets them right and names the file it used.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Corrected answers",
+    "how": "Count the agent answers people corrected because a file was missing or out of date. Each correction led to a changed file.",
+    "when": "Every 3 months"
+   }
+  ],
+  "proof_example": "The agent got two of three answers right and named the files. The third came from an old definition, which is now fixed. People corrected four other answers this quarter, and all four led to a changed file."
+ },
+ "see_also": [
+  {
+   "framework": "DORA capability catalog",
+   "item": "AI-accessible internal data",
+   "url": "https://dora.dev/capabilities",
+   "match": "covered"
+  }
+ ]
+}

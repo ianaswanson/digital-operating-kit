@@ -1,0 +1,439 @@
+{
+ "id": "C171",
+ "number": "12.7",
+ "previous_numbers": [],
+ "area": "AI in the product",
+ "name": "AI vendor terms",
+ "what": "Contracts say your users' data is not used for training, how long it is kept, where it goes, how breaches are reported, and who owns the output",
+ "needed_by": "Before first launch",
+ "owner_role": "IT executive",
+ "notes": "",
+ "risk": {
+  "level": "High",
+  "text": "User data is used to train vendor models or kept indefinitely, a privacy loss that cannot be undone, or the group ships output it has no clear right to."
+ },
+ "card": {
+  "story": "As a customer, I want AI contracts to bar training on my data and limit retention so that what I share stays private.",
+  "description": "AI vendor terms set how a provider may use the data sent to its models, and what you may do with what comes back. Key clauses cover training, retention, data location, breach notice, ownership of the output, and who pays if it copies someone's work.",
+  "common": [
+   "Business terms from providers such as Anthropic, OpenAI, Google or Microsoft",
+   "The provider's data processing addendum",
+   "GovAI Coalition vendor agreement templates (for public agencies)"
+  ],
+  "open_source": [],
+  "decision": "Choose which AI providers may receive your data, and on what terms. The usual default is a short checklist every contract must meet: no training on your data, stated retention limits, data location, a list of subcontractors, breach notice, you own the output, and the provider defends you if it copies someone's work. The tradeoff: business terms or a stricter tier can cost more and take longer, but a privacy loss cannot be undone. A team of three can run the same list against standard terms."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "12.7",
+  "name": "AI vendor terms",
+  "what": {
+   "answer": "AI vendor terms are the contract clauses that say what an AI provider may do with the data you send to its models, and what you may do with the answers that come back.",
+   "category": "It is a procurement and legal control, not a technical one. It lives in the provider's terms and [[dpa|data processing addendum]], and it sits next to the general vendor review (7.3) and the AI risk assessment (12.5). It covers AI in the product and the team's own AI coding tools (3.3).",
+   "analogy": "It is like the agreement with a document shredding company: it says who may read the papers, how long they may sit in the truck, and what happens if a box goes missing.",
+   "analogy_breaks": "A shredder destroys paper once, but an AI provider may keep copies for a while, so retention matters as much as the no-training promise."
+  },
+  "context": {
+   "center": "AI vendor terms",
+   "boxes": [
+    {
+     "label": "Procurement",
+     "relation": "runs the purchase",
+     "side": "left"
+    },
+    {
+     "label": "Legal counsel",
+     "relation": "reviews the clauses",
+     "side": "left"
+    },
+    {
+     "label": "IT executive",
+     "relation": "owns the decision",
+     "side": "left"
+    },
+    {
+     "label": "AI provider",
+     "relation": "processes the data",
+     "side": "right"
+    },
+    {
+     "label": "Customer data",
+     "relation": "is what is protected",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without the right terms, customer data could be used to train a vendor's models or kept indefinitely, a privacy loss the company cannot take back.",
+   "paragraphs": [
+    "Every question a customer types into an AI feature, and every record it reads, goes to a provider's servers. Consumer AI products have often used conversations to improve their models. Business terms usually do not, but some providers keep prompts for a period for [[abuse-monitoring|abuse monitoring]], store them in another country, or let staff review flagged content.",
+    "The output has terms too. Business terms from Anthropic, OpenAI and Google all leave it with the customer. That settles things only between you and the provider. It does not make the output original, or stop another customer from getting the same answer."
+   ],
+   "gains": [
+    "A written promise that customer data is not used for training",
+    "Known retention periods and storage locations",
+    "Clear breach notice duties and contacts",
+    "Clear rights to use the output, and a known limit to them"
+   ],
+   "costs": [
+    "Legal and procurement time for each provider",
+    "Some protections, such as no retention, need approval or a higher tier",
+    "Terms change, so they must be rechecked at renewal"
+   ],
+   "before": "A developer signs up for an AI API with a personal card and starts sending ride records to it.",
+   "after": "The team uses a provider whose reviewed terms bar training, set retention and keep data in a chosen region."
+  },
+  "who": {
+   "answer": "The CTO owns the decision, procurement and legal do the review, and developers build only on approved terms.",
+   "personas": [
+    {
+     "role": "IT executive",
+     "icon": "shield",
+     "interaction": "approves which AI providers may be used",
+     "cares": "Protecting customer data and the company's reputation.",
+     "frequency": "Each new provider"
+    },
+    {
+     "role": "Legal counsel",
+     "icon": "doc",
+     "interaction": "reviews and negotiates the clauses",
+     "cares": "Enforceable terms on training, retention and breach.",
+     "frequency": "Each contract and renewal"
+    },
+    {
+     "role": "Procurement",
+     "icon": "money",
+     "interaction": "runs the purchase and tracks renewals",
+     "cares": "Following purchasing rules and dates.",
+     "frequency": "Each purchase"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "builds only on approved services and settings",
+     "cares": "Knowing which services they may send data to.",
+     "frequency": "When starting a feature"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The team lists the data each AI feature will send, checks the provider's standard terms against a short clause list, negotiates gaps, and records the approved service and settings.",
+   "zones": [
+    "Team",
+    "Provider terms",
+    "Legal and procurement"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "database",
+     "title": "List the data",
+     "detail": "Rider names, pickup addresses"
+    },
+    {
+     "zone": 1,
+     "icon": "doc",
+     "title": "Read the terms",
+     "detail": "Product terms and DPA"
+    },
+    {
+     "zone": 1,
+     "icon": "list",
+     "title": "Check clauses",
+     "detail": "Data use, location, output rights",
+     "arrow": "compare"
+    },
+    {
+     "zone": 1,
+     "icon": "eye",
+     "title": "Check monitoring",
+     "detail": "Who may review flagged prompts",
+     "arrow": "also"
+    },
+    {
+     "zone": 2,
+     "icon": "chat",
+     "title": "Negotiate gaps",
+     "detail": "Ask for shorter retention",
+     "arrow": "if gaps",
+     "person": "Legal counsel"
+    },
+    {
+     "zone": 2,
+     "icon": "check",
+     "title": "Approve and record",
+     "detail": "Approved: service, tier, region",
+     "arrow": "sign",
+     "person": "Executive approves"
+    },
+    {
+     "zone": 0,
+     "icon": "clock",
+     "title": "Recheck at renewal",
+     "detail": "Terms change; review yearly",
+     "arrow": "yearly"
+    }
+   ],
+   "walk": [
+    "The developer and product lead list what data the feature will send, for example ride records that contain riders' names and pickup addresses.",
+    "They read the provider's product terms and its [[dpa|data processing addendum]]. Most business terms say prompts and responses are not used to train models unless you agree.",
+    "They check a short clause list: no training on customer data, how long prompts and outputs are kept, which country or region handles them, which other companies receive them, and how fast a breach is reported. Then the output: who owns it, and who pays if someone says it copies their work. Anthropic, OpenAI and Google each promise an [[indemnity|indemnity]] for that, but not on every plan or service, so check that yours is covered.",
+    "They check [[abuse-monitoring|abuse monitoring]]: whether flagged prompts are stored, and who may read them. These options change. Microsoft, for example, will stop offering its option to switch off that storage for models first released from 15 January 2027.",
+    "Where defaults fall short, legal counsel asks for changes, such as a shorter retention period or a named storage region.",
+    "The CTO approves the service, the tier and the region, and the decision is written where developers will find it.",
+    "Terms are rechecked at each renewal and whenever the provider announces changes."
+   ],
+   "edge_cases": [
+    "When does the [[indemnity|indemnity]] not apply? Exceptions differ by provider. Common ones are output you should have known was copied, output you changed or combined with something else, trademark claims, a safety or citation filter you switched off, and test versions of a feature. Code is nearly always changed and combined, so read these closely.",
+    "Does owning the output mean copyright protects it? Not always, and it depends on the country. The US Copyright Office says prompts alone are not enough, and a person must shape the expression. UK law protects some work made by a computer with no human author, and its government has proposed ending that. Ask legal counsel if the output is something you sell.",
+    "What if a provider will not change its terms? Send it only public information, or use another provider.",
+    "Does the promise cover every feature? Often not. Uploaded files, code tools or a feedback button can have different rules, so check each one. AI bundled inside other software gets the same check."
+   ]
+  },
+  "when": {
+   "answer": "Before any AI feature sends data that is not already public to an outside provider.",
+   "fit": [
+    "Customer-facing AI that reads what customers type",
+    "AI that processes records with personal information",
+    "New AI providers or new service tiers",
+    "Contract renewals for existing AI services"
+   ],
+   "nofit": [
+    "AI that only ever sees public information, such as published help pages",
+    "Models the team runs on its own servers, though the model's license still needs reading"
+   ],
+   "alternative": "For public-only data, a lighter review of the terms is enough."
+  },
+  "example": {
+   "answer": "At Larkway, a terms review before the price estimator launched led the team to a different service tier that processes data in one region.",
+   "story": [
+    "The price model for Scheduled rides for business sends each booking's pickup address, flight time and company name to an AI provider. Pickup addresses are often staff home addresses, which is personal data under privacy law.",
+    "The developer finds that the quickest option is a [[global-processing|global processing]] tier, which the provider's terms say may process data in any region where the model runs. The terms bar training, and stored data stays in one region. But processing anywhere does not match what Larkway promises its business customers.",
+    "The CTO, legal counsel and the developer meet. They choose a [[regional-processing|regional processing]] tier, where the terms keep processing inside one named region, and confirm the breach notice clause and the [[abuse-monitoring|abuse monitoring]] retention.",
+    "The approval is written in the team's AI services list with the tier and region. The feature's fact sheet for business customers uses the same wording.",
+    "Without the review, staff home addresses would have been processed in whatever region was fastest that day."
+   ],
+   "timeline": [
+    {
+     "when": "Week 1",
+     "what": "Data listed; terms read"
+    },
+    {
+     "when": "Week 1",
+     "what": "Global tier ruled out"
+    },
+    {
+     "when": "Week 2",
+     "what": "Regional tier approved"
+    },
+    {
+     "when": "Week 3",
+     "what": "Fact sheet states where data goes"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "dpa",
+    "term": "Data processing addendum",
+    "def": "A contract document, often called a DPA, that sets how a vendor may process, store and protect a customer's data."
+   },
+   {
+    "slug": "abuse-monitoring",
+    "term": "Abuse monitoring",
+    "def": "A provider's checks for misuse of its AI service. Flagged prompts and answers may be stored for a period and reviewed by the provider's staff."
+   },
+   {
+    "slug": "indemnity",
+    "term": "Indemnity",
+    "def": "A promise in a contract to defend the other side and pay the cost if a third party makes a certain kind of claim, such as that a work was copied."
+   },
+   {
+    "slug": "global-processing",
+    "term": "Global processing",
+    "def": "A service option where requests can be processed in any region where the model runs, which is often fastest and cheapest but gives no control over country."
+   },
+   {
+    "slug": "regional-processing",
+    "term": "Regional processing",
+    "def": "A service option that keeps processing inside one named area, such as the United States or the European Union. Microsoft Foundry calls this a data zone."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Data, privacy, and security for Microsoft Foundry models (Microsoft Learn)",
+    "url": "https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/data-privacy"
+   },
+   {
+    "title": "Is my data used for model training? (Anthropic Privacy Center)",
+    "url": "https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training"
+   },
+   {
+    "title": "Commercial Terms of Service (Anthropic)",
+    "url": "https://www.anthropic.com/legal/commercial-terms"
+   },
+   {
+    "title": "Services Agreement (OpenAI)",
+    "url": "https://openai.com/policies/services-agreement/"
+   },
+   {
+    "title": "Service Terms (OpenAI)",
+    "url": "https://openai.com/policies/service-terms/"
+   },
+   {
+    "title": "Service Specific Terms, Generative AI Services (Google Cloud)",
+    "url": "https://cloud.google.com/terms/service-terms"
+   },
+   {
+    "title": "Copyright Office Releases Part 2 of Artificial Intelligence Report (US Copyright Office)",
+    "url": "https://www.copyright.gov/newsnet/2025/1060.html"
+   },
+   {
+    "title": "Report on Copyright and Artificial Intelligence (UK government)",
+    "url": "https://www.gov.uk/government/publications/report-and-impact-assessment-on-copyright-and-artificial-intelligence/report-on-copyright-and-artificial-intelligence"
+   }
+  ],
+  "source_note": "Drawn from the business terms of Anthropic, OpenAI and Google Cloud and Microsoft's data privacy page, as examples, and US Copyright Office and UK government reports, read 25 December 2026. Not legal advice."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Core text made neutral"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Added who owns the output and who pays if it copies someone's work"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Reviewed: independent review of this round's changes applied"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "IT executive",
+  "last_reviewed": "2026-12-25",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "General practice",
+  "reach": "Any team",
+  "travels": "Human work"
+ },
+ "roles": {
+  "does": "dcio",
+  "works_with": [
+   "proc",
+   "legal"
+  ]
+ },
+ "fit": {
+  "applies_if": {
+   "any": [
+    "ai_in_product"
+   ]
+  },
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Vendor may train on your data",
+   "No idea where prompts are processed or stored",
+   "Terms changing without anyone noticing",
+   "Assuming that owning the output means nobody else can claim it or use it"
+  ],
+  "key_questions": [
+   "Does the vendor train on our data or keep our prompts?",
+   "Where is our data processed?",
+   "Who owns the output, and who pays if it copies someone's work?"
+  ],
+  "signs": [
+   "Vendor terms are reviewed and recorded",
+   "Terms are re-checked yearly"
+  ],
+  "measure": "Months since vendor terms were reviewed",
+  "depends_on": [
+   "C099"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "A checklist every contract must meet: no training on your data, how long it is kept, who may read it, where it is processed, which other companies get it, and how fast a breach is reported."
+   },
+   {
+    "kind": "Written rule",
+    "text": "The same checklist covers what comes back: you own the output, and the provider defends you if it copies someone's work. Note where that promise does not apply."
+   },
+   {
+    "kind": "Record",
+    "text": "A list of approved AI services, coding tools and AI inside bought software included, with the tier, the region, the date reviewed and the data each may receive, kept where developers will find it."
+   },
+   {
+    "kind": "People",
+    "text": "Legal counsel to ask for changes where terms fall short, and an executive who approves each service."
+   },
+   {
+    "kind": "Routine",
+    "text": "Terms are checked again yearly, at each renewal, and when the provider announces a change."
+   }
+  ],
+  "status": {
+   "have": "Every AI service that gets non-public data, coding tools included, has terms checked against the full list, gaps settled, and an approval naming its tier and region. Terms are rechecked at least yearly.",
+   "partial": "Some services were reviewed, but others get data without approval, gaps were left open, the check skipped points such as breach notice or output rights, or it has not been repeated in the past year.",
+   "missing": "Data goes to AI providers and nobody has read the terms or decided which services are allowed."
+  },
+  "proof": [
+   {
+    "look_at": "Settings against approvals",
+    "how": "For each AI service in use, compare the live account's tier, region, and training and storage settings with the approved list. Any service not on the list is a gap.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "One service's clauses",
+    "how": "Pick one service. Someone who did not do the review finds the training, retention, breach and output clauses in the current terms and compares them with the record.",
+    "when": "Every 3 months, a different service each time"
+   }
+  ],
+  "proof_example": "Five of six services matched the approved tier and region; the sixth had moved to processing in any region and was switched back that day. All four clauses for the chat provider matched our record.",
+  "small_team": "Run the same checklist against the provider's standard business terms. If a term falls short and will not change, send only public information or choose another provider."
+ },
+ "see_also": []
+}

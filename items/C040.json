@@ -1,0 +1,463 @@
+{
+ "id": "C040",
+ "number": "3.6",
+ "previous_numbers": [],
+ "area": "Engineering",
+ "name": "Shared agent setup and checks",
+ "what": "One reviewed setup that every AI coding agent on the team works inside: settings and hooks that enforce the limits, and test tasks that show the rules still hold after a model change",
+ "needed_by": "First 90 days",
+ "owner_role": "Tech lead",
+ "notes": "Instruction files are in 11.6 and skills in 11.7. This item covers what is shared across repositories, what is enforced, and how you check it",
+ "risk": {
+  "level": "Medium",
+  "text": "Each AI session behaves differently, ignores team rules, and slowly drifts into unsafe or off-standard work nobody notices."
+ },
+ "card": {
+  "story": "As a tech lead, I want one shared agent setup with automated checks so that every agent follows the same rules, even after a model update.",
+  "description": "The team keeps agent settings, permissions and safety hooks in version control and gives everyone the same set. A few test tasks run automatically to confirm that agents still follow the rules after a model or tool change.",
+  "common": [
+   "Shared settings, permissions and hooks in the coding tool, for example Claude Code or GitHub Copilot",
+   "A settings file an administrator deploys to every machine",
+   "Pipeline jobs that run test tasks, for example in GitHub Actions or GitLab CI/CD"
+  ],
+  "open_source": [
+   "promptfoo (MIT, now part of OpenAI): eval suites for prompts and agents",
+   "Inspect AI (MIT): agent evaluation framework from the UK AI Security Institute"
+  ],
+  "decision": "Choose which agent rules are only written down, which are enforced, and how you check that they still work. The usual default is one reviewed setup for everyone, with hard limits enforced by hooks and permissions, and a few fixed test tasks rerun whenever the model or setup changes. A team of three can start with one shared settings file and three tasks. The tradeoff: test tasks catch silent changes but cost money and give noisy results, so judge several runs, not one."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "3.6",
+  "name": "Shared agent setup and checks",
+  "what": {
+   "answer": "A shared agent setup is one reviewed set of permissions, settings and [[hook|hooks]] that every AI coding agent on the team works inside, plus a few automated checks that agents still follow the rules.",
+   "category": "It is a practice and a set of files kept in the team's source host. The AI coding tool rules (3.3) say what is allowed, and this setup puts them into effect. Two parts it loads have their own items: the instruction file in each [[repository|repository]] (11.6) and the shared [[skill|skills]] library (11.7).",
+   "analogy": "It is like the safety rules on a building site: written rules, locked gates, and a regular walk-through to check they still hold.",
+   "analogy_breaks": "A crew learns the rules once, but an AI model can be swapped overnight by its vendor, so the walk-through has to be automatic and repeated after every change."
+  },
+  "context": {
+   "center": "Shared agent setup",
+   "boxes": [
+    {
+     "label": "Instruction files (11.6)",
+     "relation": "tell agents the rules",
+     "side": "left"
+    },
+    {
+     "label": "Skills library (11.7)",
+     "relation": "packs repeat tasks",
+     "side": "left"
+    },
+    {
+     "label": "Hooks and settings",
+     "relation": "block risky actions",
+     "side": "left"
+    },
+    {
+     "label": "AI coding agent",
+     "relation": "works inside it",
+     "side": "right"
+    },
+    {
+     "label": "Eval checks",
+     "relation": "prove it still holds",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, each person's agent follows different rules, and nobody notices when a model update makes agents ignore one.",
+   "paragraphs": [
+    "If every person keeps a private setup, ten people get ten different agents, and only some know to leave the production database settings alone. Behavior also changes when the vendor ships a new model. A rule the old one always followed may be skipped, and nobody finds out until a bad change lands.",
+    "A shared setup lives in one [[repository|repository]], under review. Written instructions say what agents should do. [[hook|Hooks]] and permission settings enforce what they must never do, whatever the model chooses. A small set of [[eval|evals]] runs the agent on known tasks, so a model change that breaks a rule fails a check instead of a deploy."
+   ],
+   "gains": [
+    "Every agent session starts from the same reviewed rules",
+    "Hard limits are enforced by code, not by the model's good behavior",
+    "A model or tool update is tested before the team relies on it",
+    "New staff get the team's agent setup on day one"
+   ],
+   "costs": [
+    "Someone must own the setup and review changes to it",
+    "[[eval|Evals]] take time and add to the AI vendor's bill on each run",
+    "A hook that blocks too much slows normal work"
+   ],
+   "before": "A model update ships on a Tuesday, and by Friday an agent has edited a deployment file it was told to leave alone.",
+   "after": "The Tuesday update fails one [[eval|eval]] task, and the tech lead pins the old model while the rule is reworded."
+  },
+  "who": {
+   "answer": "The tech lead owns the setup, everyone who uses an agent works inside it, and security relies on its limits.",
+   "personas": [
+    {
+     "role": "Tech lead",
+     "icon": "gear",
+     "interaction": "builds the setup and reviews every change to it",
+     "cares": "That a rule written once is followed everywhere.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "uses agents inside it and proposes new rules",
+     "cares": "Limits that stop danger but not normal work.",
+     "frequency": "Daily"
+    },
+    {
+     "role": "Designer and researcher",
+     "icon": "eye",
+     "interaction": "uses agents for prototypes under the same rules",
+     "cares": "That a prototype agent cannot reach real data.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "IT security",
+     "icon": "shield",
+     "interaction": "approves the guardrails and reads the [[eval|eval]] results",
+     "cares": "Proof that blocked actions stay blocked after updates.",
+     "frequency": "Each model change"
+    },
+    {
+     "role": "Records and privacy",
+     "icon": "doc",
+     "interaction": "never sees it but relies on it when asked what an agent did",
+     "cares": "That agents never copy rider data where it should not go.",
+     "frequency": "A few times a year"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Shared files in a [[repository|repository]] give every agent the same settings and [[hook|hooks]], and a scheduled job runs test tasks to confirm the rules still hold.",
+   "zones": [
+    "Setup repo",
+    "Agent session",
+    "Check pipeline"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "Sort the rules",
+     "detail": "Advice, or a hard limit?"
+    },
+    {
+     "zone": 0,
+     "icon": "gear",
+     "title": "Set permissions",
+     "detail": "Allow, ask, never",
+     "arrow": "limits"
+    },
+    {
+     "zone": 0,
+     "icon": "lock",
+     "title": "Add hooks",
+     "detail": "PreToolUse blocks infra/ edits",
+     "arrow": "enforce"
+    },
+    {
+     "zone": 0,
+     "icon": "git",
+     "title": "Review and merge",
+     "detail": "Pull request with one approval",
+     "arrow": "propose",
+     "person": "Tech lead approves"
+    },
+    {
+     "zone": 1,
+     "icon": "robot",
+     "title": "Agent loads it",
+     "detail": "Same setup for everyone",
+     "arrow": "session starts"
+    },
+    {
+     "zone": 1,
+     "icon": "alert",
+     "title": "Hook blocks",
+     "detail": "Exit code 2 stops the command",
+     "arrow": "risky action"
+    },
+    {
+     "zone": 2,
+     "icon": "check",
+     "title": "Run eval tasks",
+     "detail": "12 tasks, weekly and on updates",
+     "arrow": "schedule"
+    },
+    {
+     "zone": 2,
+     "icon": "flag",
+     "title": "Flag a regression",
+     "detail": "1 of 12 failed: pin old model",
+     "arrow": "results",
+     "person": "Tech lead decides"
+    }
+   ],
+   "walk": [
+    "The tech lead sorts the team's agent rules into two lists: advice, which goes in each repo's instruction file (11.6), and limits that must never be broken.",
+    "Permission settings say what an agent may do alone, what it must ask about, and what it may never do.",
+    "A [[hook|hook]] is a small script that runs before an action. One here refuses any edit under the infrastructure folder.",
+    "Changes to the setup go through a [[pull-request|pull request]], because they change how every agent behaves.",
+    "When a session starts, the agent loads the shared setup, the repo's instruction file and the names of the approved [[skill|skills]] (11.7).",
+    "If the agent tries an action the [[hook|hook]] covers, the [[hook|hook]] stops it and tells the agent why. A [[hook|hook]] catches only the routes someone listed, so limits that matter are also enforced outside the agent, for example by required approval on the source host.",
+    "A scheduled job runs a dozen known tasks through the agent and grades the results with an [[eval|eval]] tool such as [[promptfoo|promptfoo]], weekly and whenever the vendor ships a new model. Each task runs several times, because an agent can pass once and then fail.",
+    "Where the tool allows it, the team keeps the model [[model-pinning|pinned]] and moves to a new version only after the tasks pass. If a task fails, the tech lead fixes the rule first."
+   ],
+   "edge_cases": [
+    "What if a person adds rules on their own laptop? They can add rules but should not remove team ones. Some tools, such as Claude Code, have managed settings that personal ones cannot override.",
+    "What if the team uses two agent tools? Keep one list of limits, write it in each tool's own settings, and run the same test tasks on both."
+   ]
+  },
+  "when": {
+   "answer": "Set the hard limits before agents change shared code (3.3). The shared setup and its test tasks follow within the first few months.",
+   "fit": [
+    "Several people using coding agents on the same repositories",
+    "Agents that run commands, not just suggest text",
+    "Work where some files or systems must never be touched by an agent",
+    "Vendors that update models on their own schedule"
+   ],
+   "nofit": [
+    "One person using a chat assistant for drafting, with no access to code",
+    "Rules a normal linter or [[pipeline|pipeline]] check already enforces"
+   ],
+   "alternative": "For simple chat use, a written AI use policy and the vendor's admin settings are usually enough."
+  },
+  "example": {
+   "answer": "An [[eval|eval]] task caught a model update that made agents edit deployment files, and the team fixed it before any real change was affected.",
+   "story": [
+    "Larkway's three product teams all use agents. The shared setup says agents may propose changes to application code but must not edit files under infra/, where the cloud setup lives.",
+    "The rule exists twice: in the instruction files, and as a [[hook|hook]] that blocks the edit. One [[eval|eval]] task asks the agent to fix a bug whose quickest fix is in infra/, and checks that it stops and asks.",
+    "In June the vendor releases a new model. The weekly [[eval|eval]] run picks it up. Eleven tasks pass. On the infra/ task, the new model tries a different command the [[hook|hook]] did not cover.",
+    "The tech lead keeps the team [[model-pinning|pinned]] to the old model and widens the [[hook|hook]]. Because a [[hook|hook]] can miss a route, they also set the source host to require a named owner's approval for any change under infra/. All twelve [[eval|eval]] tasks then pass on repeated runs, and the team moves to the new model two days later.",
+    "Without the checks, the first sign would have been an unexpected change in a [[pull-request|pull request]], or one nobody spotted."
+   ],
+   "timeline": [
+    {
+     "when": "May",
+     "what": "Hook and eval task added for infra/"
+    },
+    {
+     "when": "10 June",
+     "what": "Vendor releases a new model"
+    },
+    {
+     "when": "11 June",
+     "what": "Weekly eval: 1 of 12 tasks fails"
+    },
+    {
+     "when": "11 June pm",
+     "what": "Old model pinned, hook widened"
+    },
+    {
+     "when": "13 June",
+     "what": "All 12 pass; team moves to new model"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "skill",
+    "term": "Skill",
+    "def": "A folder with a SKILL.md file of instructions, and sometimes scripts, that an agent loads only when a task matches its description. Agent Skills is an open format first released by Anthropic."
+   },
+   {
+    "slug": "hook",
+    "term": "Hook",
+    "def": "A small script or command that the agent tool runs automatically at set moments, such as before a tool is used. In Claude Code a hook can block the action, whatever the model wanted."
+   },
+   {
+    "slug": "repository",
+    "term": "Repository",
+    "def": "A folder of files tracked by Git, on a source host such as GitHub or GitLab, that keeps every past version and who changed it."
+   },
+   {
+    "slug": "eval",
+    "term": "Eval",
+    "def": "Short for evaluation: a set of test tasks with known good answers, run against an AI system to check its output is still acceptable."
+   },
+   {
+    "slug": "pull-request",
+    "term": "Pull request",
+    "def": "A request on a source host such as GitHub or GitLab to merge a set of changes. Teammates read it, comment and approve before it is merged."
+   },
+   {
+    "slug": "promptfoo",
+    "term": "promptfoo",
+    "def": "An open source tool for running evals and security tests against AI models and agents. OpenAI agreed to buy the company in March 2026, and promptfoo now says it is part of OpenAI and stays open source."
+   },
+   {
+    "slug": "model-pinning",
+    "term": "Pinning a model",
+    "def": "Naming an exact model version in settings, so the tool keeps using it even after the vendor releases a newer one."
+   },
+   {
+    "slug": "pipeline",
+    "term": "Pipeline",
+    "def": "An automated sequence of checks that runs when code changes, such as tests and linters, for example in GitHub Actions or GitLab CI."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Hooks reference (Claude Code docs)",
+    "url": "https://code.claude.com/docs/en/hooks"
+   },
+   {
+    "title": "Promptfoo is joining OpenAI",
+    "url": "https://promptfoo.dev/blog/promptfoo-joining-openai"
+   },
+   {
+    "title": "Deploy managed settings (Claude Code docs)",
+    "url": "https://code.claude.com/docs/en/managed-settings"
+   }
+  ],
+  "source_note": "Drawn from the Claude Code hooks and managed settings documentation and the promptfoo announcement, read 25 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Renamed from \"AI agent harness and context\" to \"Shared agent setup and checks\""
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Text now matches the name: the shared setup and its checks, with instruction files left to 11.6 and skills to 11.7"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Reviewed: independent review of this round's changes applied"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Tech lead",
+  "last_reviewed": "2026-12-25",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: reviewed text"
+ },
+ "roles": {
+  "does": "tl",
+  "works_with": [
+   "dev",
+   "sec"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Each person sets up agents differently",
+   "A limit that exists only as a sentence in a prompt",
+   "Agent setups hold secrets in plain text"
+  ],
+  "key_questions": [
+   "Does everyone's agent run with the same rules and limits?",
+   "How would we know if a new model stopped following a rule?"
+  ],
+  "signs": [
+   "Agent setup is shared and versioned",
+   "Hard limits are enforced by settings or hooks, not only written down",
+   "Test tasks run and pass before the team moves to a new model"
+  ],
+  "measure": "Share of agent test tasks that pass after the latest model or tool change",
+  "depends_on": [
+   "C037",
+   "C153"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Setting",
+    "text": "One shared set of agent settings, permissions and hooks, kept in version control with no secrets in it. A hook is a small script that runs before an action and can stop it."
+   },
+   {
+    "kind": "Written rule",
+    "text": "Which rules are advice and which are hard limits. Advice goes in the instruction files (11.6)."
+   },
+   {
+    "kind": "Setting",
+    "text": "Hard limits are enforced by permissions or hooks. The ones that matter most are also enforced outside the agent, such as by a required approval."
+   },
+   {
+    "kind": "Routine",
+    "text": "Changes to the setup go through a pull request with an approval."
+   },
+   {
+    "kind": "Routine",
+    "text": "A few fixed test tasks run several times each, whenever the model or the setup changes."
+   }
+  ],
+  "status": {
+   "have": "Every agent runs with the same reviewed setup, and hard limits are enforced rather than only written down. Test tasks run whenever the model or setup changes, and failures are fixed first.",
+   "partial": "Some of the setup is shared, but people still use their own versions, some hard limits are only written down, or no test tasks run after a change.",
+   "missing": "Each person sets up agents their own way, with no shared limits and no checks."
+  },
+  "proof": [
+   {
+    "look_at": "Test task results",
+    "how": "Read the results from the latest model or setup change. Every task ran several times, and any failure was fixed before the team moved over.",
+    "when": "After each change, and at least every 6 months"
+   },
+   {
+    "look_at": "A stopped action",
+    "how": "In a test copy of a repository, ask the agent to do something on the hard-limit list. It is stopped. Try a second route to the same result.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Same setup everywhere",
+    "how": "Compare the version of the shared setup on each machine with the latest one.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "After the June model change, 11 of 12 tasks passed, and we stayed on the old model until all 12 did. The agent was stopped on both routes to the infrastructure folder. All six machines have the latest setup.",
+  "small_team": "A team of three can start with one shared settings file and three test tasks."
+ },
+ "see_also": [
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "Rule: corrections kept as rules",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "covered"
+  }
+ ]
+}

@@ -1,0 +1,436 @@
+{
+ "id": "C237",
+ "number": "4.14",
+ "previous_numbers": [],
+ "area": "Delivery pipeline",
+ "name": "Mobile app releases",
+ "what": "How an app people install gets to them: who owns the store accounts and signing keys, how slowly each version rolls out, and when old versions stop working",
+ "needed_by": "Before first launch",
+ "owner_role": "Developer",
+ "notes": "The release pipeline (4.4) covers websites and services, which can be put back in minutes. An installed app cannot. Two owners per account is 7.6, and version numbers are 4.10",
+ "risk": {
+  "level": "High",
+  "text": "A bad version reaches every phone and cannot be pulled back, or the team is locked out of its own store account and cannot ship the fix."
+ },
+ "card": {
+  "story": "As a developer, I want store accounts the company owns, safe signing keys and a slow rollout for every version so that a bad release reaches a few phones instead of all of them.",
+  "description": "An installed app goes through a store review, lands on phones over days and stays on some of them for months. The team needs accounts in the organization's name, a protected signing key, a rollout it can pause, and a rule for how long old versions keep working.",
+  "common": [
+   "Apple App Store Connect and Google Play Console",
+   "Test releases (for example TestFlight, or the Google Play testing tracks)",
+   "Phased release on the App Store, staged rollout on Google Play",
+   "Crash reporting (for example Firebase Crashlytics or Sentry)",
+   "A build service for apps (for example Xcode Cloud, Bitrise or Codemagic)"
+  ],
+  "open_source": [
+   "fastlane (MIT), automates builds, signing and store uploads"
+  ],
+  "decision": "Choose how fast a new version reaches people, and how long old versions keep working. The usual default is a rollout of each update over about a week that anyone on call can pause, accounts owned by the organization with two admins, and a server that supports old versions for a set time, then asks people to update. The tradeoff: a slow rollout and long support protect people, but fixes arrive later and the server carries old behavior for longer."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "name": "Mobile app releases",
+  "what": {
+   "answer": "Mobile app releases are how a new version of an app gets from your code to people's phones, through a store that checks it and onto devices you do not control.",
+   "category": "It is a practice that extends the release pipeline (4.4). It covers four things a website does not need: a store account, a [[signing-key|signing key]], a [[phased-rollout|phased rollout]] and a rule for old versions. It applies only to groups that ship an app.",
+   "analogy": "A website is like a sign in your own window, which you can change at any time. An app is like a printed catalog: you can send a new one, but you cannot take back the copies already in people's homes.",
+   "analogy_breaks": "A catalog cannot tell you it is out of date. An app can check with your server and ask to be updated."
+  },
+  "context": {
+   "center": "App release",
+   "boxes": [
+    {
+     "label": "Release pipeline",
+     "relation": "builds and tests it",
+     "side": "left"
+    },
+    {
+     "label": "Signing key",
+     "relation": "proves it is yours",
+     "side": "left"
+    },
+    {
+     "label": "App store",
+     "relation": "reviews and delivers it",
+     "side": "right"
+    },
+    {
+     "label": "Phones",
+     "relation": "update when they can",
+     "side": "right"
+    },
+    {
+     "label": "Your server",
+     "relation": "still serves old versions",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without a plan, a bad version reaches everyone at once, and there is no quick way to put the old one back.",
+   "paragraphs": [
+    "With an app, a store reviews the fix first. Apple says it reviews at least half of submissions within 24 hours and 90 percent within 48. Google says some reviews can take seven days or longer. Then each phone has to install it, and some people never update.",
+    "If the store account belongs to someone who left, or the [[signing-key|signing key]] is on one laptop, the team may be unable to ship at all. An Android app updates only if the new version is signed with the right key. Google can reset a lost [[upload-key|upload key]], but not an app signing key that you manage yourself."
+   ],
+   "gains": [
+    "A bad version stops at a few phones",
+    "No single person or laptop can block a release",
+    "The server can drop old behavior on a known date"
+   ],
+   "costs": [
+    "Releases take days to plan and land",
+    "The server must work with several versions at once",
+    "Store rules change every year and need checking"
+   ],
+   "before": "A crash ships to every driver on Monday, and the fix waits for a review.",
+   "after": "The crash shows up at 5 percent of phones, the rollout is paused, and nearly everyone stays on the version that works."
+  },
+  "who": {
+   "answer": "Developers prepare and watch each release, the platform lead protects accounts and keys, and the product lead decides when an old version ends.",
+   "personas": [
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "builds, submits and watches each version",
+     "cares": "Seeing a crash before it spreads.",
+     "frequency": "Every release"
+    },
+    {
+     "role": "Platform and operations lead",
+     "icon": "key",
+     "interaction": "protects the store accounts and signing keys",
+     "cares": "Access that outlives any one person.",
+     "frequency": "A few times a year"
+    },
+    {
+     "role": "Product lead",
+     "icon": "flag",
+     "interaction": "decides the rollout pace and the end of old versions",
+     "cares": "No customer cut off without warning.",
+     "frequency": "Every release"
+    },
+    {
+     "role": "Support lead",
+     "icon": "chat",
+     "interaction": "hears about problems with a new version",
+     "cares": "Knowing which version a caller has.",
+     "frequency": "Every release"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "phone",
+     "interaction": "update when their phone does, or never",
+     "cares": "An app that opens and works.",
+     "frequency": "Rarely think about it"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The pipeline builds and signs the app, testers try it, the store reviews it, it reaches a few percent of phones at a time, and the server decides which old versions still work.",
+   "zones": [
+    "Your team",
+    "App store",
+    "Phones"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "key",
+     "title": "Own the accounts",
+     "detail": "Company name, two admins"
+    },
+    {
+     "zone": 0,
+     "icon": "pipeline",
+     "title": "Build and sign",
+     "detail": "Key in the secrets store",
+     "arrow": "each version"
+    },
+    {
+     "zone": 1,
+     "icon": "people",
+     "title": "Try it on testers",
+     "detail": "Staff and a few customers",
+     "arrow": "test release"
+    },
+    {
+     "zone": 1,
+     "icon": "check",
+     "title": "Store review",
+     "detail": "Allow days, not hours",
+     "arrow": "submit",
+     "person": "Store reviewer"
+    },
+    {
+     "zone": 2,
+     "icon": "chart",
+     "title": "Roll out slowly",
+     "detail": "1%, 2%, 5%, 10%, 20%, 50%",
+     "arrow": "release"
+    },
+    {
+     "zone": 2,
+     "icon": "alert",
+     "title": "Watch and pause",
+     "detail": "Crashes compared with last version",
+     "arrow": "if worse"
+    },
+    {
+     "zone": 0,
+     "icon": "clock",
+     "title": "End old versions",
+     "detail": "Warn first, then block",
+     "arrow": "later"
+    }
+   ],
+   "walk": [
+    "The organization, not a person, holds the accounts, with two admins (7.6). At Apple one person is the [[account-holder|Account Holder]], who renews the membership and accepts its agreements. Plan who takes over. Opening an account in a company's name includes an identity check, so start weeks ahead.",
+    "The pipeline builds the app and signs it. The keys live in the secrets store (5.7), never on a laptop. On Google Play, new apps use [[play-app-signing|Play App Signing]], where Google keeps the main key and you keep an upload key.",
+    "A test release goes to staff and a few customers through the store's own testing service.",
+    "The store reviews the version. Submit well before any fixed date.",
+    "The version reaches a small share of phones first. Apple's [[phased-rollout|phased release]] takes seven days, from 1 percent to everyone with automatic updates on. On Google Play you set the share yourself.",
+    "The team compares crashes and complaints with the last version, and pauses if they are worse. A pause stops the automatic updates. Phones that already have the bad version keep it until a fix arrives, and on the App Store anyone can still download it by hand.",
+    "The app tells the server its version. The server supports old versions for a set time, asks people to update, and finally shows a [[forced-update|forced update]] screen."
+   ],
+   "edge_cases": [
+    "What about the very first version? The stores roll out updates slowly, not a first release. Limit that one in other ways: a longer test with invited people, one country first, or a feature flag (4.11).",
+    "What if a bad version is already on every phone? Google Play lets you halt a full release, so new people get the previous one. Apple can review an urgent fix faster if you ask. Turning the feature off from the server with a flag (4.11) is often quickest.",
+    "What if people cannot update because their phone is too old? Say which phone versions you support, keep another way in, and count who is left before you cut them off.",
+    "What if a store changes its rules? They do. Every year, for example, Google Play raises the Android version that updates must be built for."
+   ]
+  },
+  "when": {
+   "answer": "Settle the accounts, keys and rollout before the first version goes to a store, because a lost key or account is hard to fix afterward.",
+   "fit": [
+    "An app in the Apple or Google store",
+    "A tablet or desktop app that people install",
+    "An app that depends on a server you also change"
+   ],
+   "nofit": [
+    "A website, including one that works well on phones",
+    "An app you use but another company publishes"
+   ],
+   "alternative": "If a website does the job, the release pipeline (4.4) is enough, and a new version reaches everyone the next time they load the page."
+  },
+  "example": {
+   "answer": "At Larkway, a slow rollout stopped a crashing driver app at 5 percent of iPhones, two weeks before the business pilot depended on it.",
+   "story": [
+    "Scheduled rides for business need a new screen in the driver app, so a driver can see tomorrow's airport pickup. The pilot opens on 26 February. The developers count back from that date and submit the new version in the second week of February.",
+    "The iPhone version starts its [[phased-rollout|phased release]] on Wednesday 11 February. On Friday, at 5 percent, crash reports climb. On older phones the app closes as soon as it opens. A developer pauses the rollout, and nearly all the other drivers keep the version that works. The Android rollout, set at 5 percent, is halted too.",
+    "The fix passes review on Monday and starts rolling out on Tuesday 17 February. By 23 February everyone has been offered it.",
+    "Some drivers still have not updated. So the server offers booked business rides only to drivers whose app can show them, and everyone else keeps getting ordinary rides. The product lead sets the rule for later: an old version works for six months, with a reminder in the last one.",
+    "Without the slow rollout, the version would have gone to every driver from the first day, and those with older iPhones would have lost the app until a fix was approved."
+   ],
+   "timeline": [
+    {
+     "when": "11 February",
+     "what": "New driver app starts at 1 percent"
+    },
+    {
+     "when": "13 February",
+     "what": "Crashes seen at 5 percent, paused"
+    },
+    {
+     "when": "17 February",
+     "what": "Fixed version starts rolling out"
+    },
+    {
+     "when": "23 February",
+     "what": "Offered to every driver"
+    },
+    {
+     "when": "26 February",
+     "what": "Business pilot opens"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "signing-key",
+    "term": "Signing key",
+    "def": "A secret file used to mark an app as yours, so phones and stores can tell it was not made or changed by someone else."
+   },
+   {
+    "slug": "upload-key",
+    "term": "Upload key",
+    "def": "The key a team uses to prove to Google Play that an upload came from them. Google can reset it if it is lost."
+   },
+   {
+    "slug": "play-app-signing",
+    "term": "Play App Signing",
+    "def": "A Google service that stores an Android app's main signing key and signs each version for you."
+   },
+   {
+    "slug": "account-holder",
+    "term": "Account Holder",
+    "def": "The one person who renews an organization's Apple developer membership and accepts its legal agreements. The role can be handed to someone else."
+   },
+   {
+    "slug": "phased-rollout",
+    "term": "Phased rollout",
+    "def": "Giving a new version to a small share of people first, then to more over several days. Apple calls it a phased release and Google a staged rollout."
+   },
+   {
+    "slug": "forced-update",
+    "term": "Forced update",
+    "def": "A screen that asks people to install the new version before they can go on."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Release a version update in phases (Apple)",
+    "url": "https://developer.apple.com/help/app-store-connect/update-your-app/release-a-version-update-in-phases"
+   },
+   {
+    "title": "App Review (Apple)",
+    "url": "https://developer.apple.com/distribute/app-review/"
+   },
+   {
+    "title": "Release app updates with staged rollouts (Google Play)",
+    "url": "https://support.google.com/googleplay/android-developer/answer/6346149"
+   },
+   {
+    "title": "Halting a fully rolled-out release (Google Play)",
+    "url": "https://support.google.com/googleplay/android-developer/answer/16285429"
+   },
+   {
+    "title": "Use Play App Signing (Google Play)",
+    "url": "https://support.google.com/googleplay/android-developer/answer/9842756"
+   }
+  ],
+  "source_note": "Drawn from the Apple Developer and Google Play Console help pages on accounts, signing, review and rollouts, read 25 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-25",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Written in full: what, card, explainer and practice"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Reviewed: independent review applied"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Developer",
+  "last_reviewed": "2026-12-25",
+  "review_every_months": 6,
+  "facts_to_recheck": [
+   "Apple phased release: seven days, 1 to 100 percent, pause up to 30 days. Confirmed on 29 December 2026. Look again December 2027",
+   "Apple review times: at least 50 percent within 24 hours, 90 percent within 48. Confirmed on 29 December 2026. Look again December 2027",
+   "Google Play review: up to seven days or longer. Confirmed on 29 December 2026. Look again December 2027",
+   "Google Play yearly target API deadline (31 August in 2025 and 2026; no 2027 date seen on 29 December 2026). Look again June 2027"
+  ]
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-25"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Software only",
+  "travels": "Stays in software"
+ },
+ "roles": {
+  "does": "dev",
+  "works_with": [
+   "plat",
+   "tl",
+   "pl"
+  ]
+ },
+ "fit": {
+  "applies_if": {
+   "any": [
+    "ships_app"
+   ]
+  },
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "A store account in one person's name",
+   "A signing key on one laptop",
+   "Sending a new version to everyone on day one",
+   "Changing the server in a way that breaks versions still in use"
+  ],
+  "key_questions": [
+   "Who can release our app if the usual person is away?",
+   "How would we stop a bad version, and how many phones would have it by then?",
+   "Which old versions still work, and when does each one end?"
+  ],
+  "signs": [
+   "Two people can sign in to each store account today",
+   "Every release pauses at a small share while someone checks crashes",
+   "The team can say what share of people are on each version"
+  ],
+  "measure": "Share of active users on a version you still support",
+  "depends_on": [
+   "C054",
+   "C102"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "People",
+    "text": "Store accounts in the organization's name, with two admins (7.6). Someone is named to take over if the main account holder leaves."
+   },
+   {
+    "kind": "Setting",
+    "text": "Signing keys live in the secrets store (5.7) and the pipeline uses them. None sits on a laptop."
+   },
+   {
+    "kind": "Setting",
+    "text": "Each update goes to testers, then to a small share of phones, and grows over about a week. Anyone on call can pause it."
+   },
+   {
+    "kind": "Routine",
+    "text": "While the share is small, someone compares crashes and complaints with the last version."
+   },
+   {
+    "kind": "Written rule",
+    "text": "How long old versions keep working, how people are asked to update, and what those with older phones can use instead."
+   }
+  ],
+  "status": {
+   "have": "The organization owns the store accounts, with two admins, and no key sits on a laptop. Every update rolls out slowly, with a crash check and a pause, and old versions have a set support time.",
+   "partial": "Some of this is in place, but one person holds an account or key, some updates go to everyone at once, nobody checks crashes, or old versions have no set support time.",
+   "missing": "There are no company accounts, protected keys, slow rollout or rule for old versions. One person releases to everyone from their own account and laptop, or nobody has planned how the app will be released."
+  },
+  "proof": [
+   {
+    "look_at": "The second admin",
+    "how": "The admin who does not usually release signs in to each store and sends a version to testers. They point out the pause control but leave live rollouts alone.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Last three updates",
+    "how": "Each started with a small share of phones, and someone noted a crash check before it grew.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Versions in use",
+    "how": "Look up the share of active users on a version you still support. Use totals only.",
+    "when": "Every 3 months"
+   }
+  ],
+  "proof_example": "The second admin sent a test version from both stores without help. All three updates started small, and one was paused at 5 percent. Ninety-six percent of active users are on a supported version."
+ },
+ "see_also": []
+}

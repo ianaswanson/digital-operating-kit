@@ -1,0 +1,442 @@
+{
+ "id": "C127",
+ "number": "9.9",
+ "previous_numbers": [],
+ "area": "Running the team",
+ "name": "Work tracking tool",
+ "what": "One shared board for all of the team's work, from ideas to bugs, showing who is doing what, what is next and what is stuck",
+ "needed_by": "Before first launch",
+ "owner_role": "Product lead",
+ "notes": "",
+ "risk": {
+  "level": "Medium",
+  "text": "Requests scatter across email and chat, get lost, and nobody can see the team's full workload."
+ },
+ "card": {
+  "story": "As a team member, I want one board for all work so that I can see priorities, who's on what and what's blocked without asking around.",
+  "description": "A work tracking tool holds every piece of work, from ideas to bugs, on one shared board. Linking items to code changes shows progress automatically.",
+  "common": [
+   "GitHub Projects with GitHub Issues",
+   "Jira",
+   "Linear"
+  ],
+  "open_source": [
+   "OpenProject (GPL 3.0)",
+   "Plane (AGPL 3.0)",
+   "Taiga (MPL 2.0 back end, AGPL 3.0 front end)"
+  ],
+  "decision": "Choose between the tracker built into the source host and a separate one connected to it. The usual default for a small software team is the built-in one, with one project and a few custom fields; a group whose organization already runs a tracker uses that. The tradeoff: a built-in tracker needs no extra tool, while separate ones usually have stronger planning and reporting and suit people who do not code."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "9.9",
+  "name": "Work tracking tool",
+  "what": {
+   "answer": "A work tracking tool is the one shared board where every piece of the team's work lives, from ideas to bugs, showing who is doing what, what is next and what is stuck.",
+   "category": "It is a tool. Common choices are GitHub Projects with GitHub [[issue|Issues]], Jira, Linear and Azure Boards. It sits between the [[intake|intake process]], which brings requests in, and the code [[repository|repositories]], where linked [[pull-request|pull requests]] show progress automatically.",
+   "analogy": "It is like the dispatch board at a delivery depot: every route and van on one wall, so anyone can see which jobs are out, which are late and who is on each.",
+   "analogy_breaks": "A dispatch board is updated by a dispatcher, while a good work board updates itself from code activity, such as a merged [[pull-request|pull request]] closing its ticket."
+  },
+  "context": {
+   "center": "Work tracking tool",
+   "boxes": [
+    {
+     "label": "Intake requests",
+     "relation": "become items",
+     "side": "left"
+    },
+    {
+     "label": "Team members",
+     "relation": "update their work",
+     "side": "left"
+    },
+    {
+     "label": "Code repositories",
+     "relation": "link pull requests",
+     "side": "right"
+    },
+    {
+     "label": "Planning cycle",
+     "relation": "sets the iteration",
+     "side": "right"
+    },
+    {
+     "label": "Delivery measures",
+     "relation": "read its history",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without one board, work is scattered across email, chat, sticky notes and memory, so nobody can see priorities, overlaps or what is blocked without asking around.",
+   "paragraphs": [
+    "On a new team, requests arrive everywhere. Sales emails one person, support asks in chat, a bug is mentioned in a meeting. Each person keeps their own list. Two people fix the same bug. A request sits for a month because the person who got it went on leave. Asking 'what is the team working on' takes a meeting.",
+    "One board fixes this by making each piece of work a single item with an owner, a status and a priority. When the board is linked to the source host, opening a [[pull-request|pull request]] that mentions an item moves it along, and merging can close it. The board becomes a true picture of the work with little manual upkeep."
+   ],
+   "gains": [
+    "Anyone can see priorities and status without asking",
+    "Blocked work is visible and gets help sooner",
+    "Each item links to the code that delivered it",
+    "History feeds delivery measures and later reviews"
+   ],
+   "costs": [
+    "The team must agree to put all work on it, or it becomes one more list",
+    "Fields and labels need occasional cleanup",
+    "Some tools cost per user, and connecting them to the source host takes setup"
+   ],
+   "before": "Two developers spend a day each fixing the same invoice bug, reported to them in different chats.",
+   "after": "The bug is one item, assigned to one person, linked to the fix that closed it."
+  },
+  "who": {
+   "answer": "The product lead owns the board's structure and priorities, every team member keeps their own items current, and stakeholders view it to check status.",
+   "personas": [
+    {
+     "role": "Product lead",
+     "icon": "list",
+     "interaction": "sets it up and orders the priorities",
+     "cares": "That the order on the board is the real order of work.",
+     "frequency": "Daily"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "picks up items and links [[pull-request|pull requests]]",
+     "cares": "Knowing what to work on next without asking.",
+     "frequency": "Daily"
+    },
+    {
+     "role": "Data engineer",
+     "icon": "chart",
+     "interaction": "tracks data requests and pipeline fixes",
+     "cares": "That data requests are not lost in email.",
+     "frequency": "Daily"
+    },
+    {
+     "role": "Support lead",
+     "icon": "building",
+     "interaction": "views the status of requests they raised",
+     "cares": "Knowing whether a request is queued, in progress or done.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "person",
+     "interaction": "never sees it but feels it when work is lost",
+     "cares": "That a reported problem actually gets fixed.",
+     "frequency": "Only when something slips"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Each piece of work becomes an item with a status, owner and priority; [[view|views]] slice the same items for different needs, and links to the source host move items as code changes.",
+   "zones": [
+    "Intake",
+    "Board",
+    "Source host"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "mail",
+     "title": "Request arrives",
+     "detail": "Form, email or chat"
+    },
+    {
+     "zone": 1,
+     "icon": "list",
+     "title": "Create the item",
+     "detail": "Issue: title, area, priority",
+     "arrow": "triage"
+    },
+    {
+     "zone": 1,
+     "icon": "flag",
+     "title": "Prioritize",
+     "detail": "Order in the Next column",
+     "arrow": "sort",
+     "person": "Product lead orders"
+    },
+    {
+     "zone": 1,
+     "icon": "person",
+     "title": "Pick it up",
+     "detail": "Assign self, status: In progress",
+     "arrow": "pull"
+    },
+    {
+     "zone": 2,
+     "icon": "git",
+     "title": "Link the change",
+     "detail": "PR text: Fixes #212",
+     "arrow": "code"
+    },
+    {
+     "zone": 2,
+     "icon": "check",
+     "title": "Merge closes it",
+     "detail": "Automation sets status: Done",
+     "arrow": "merged"
+    },
+    {
+     "zone": 1,
+     "icon": "eye",
+     "title": "Views for each need",
+     "detail": "Board, table, roadmap",
+     "arrow": "same data"
+    },
+    {
+     "zone": 1,
+     "icon": "chart",
+     "title": "Read the history",
+     "detail": "Cycle time, blocked items",
+     "arrow": "monthly"
+    }
+   ],
+   "walk": [
+    "A request arrives through the [[intake|intake process]]: a form, an email or a chat message.",
+    "Someone turns it into one item. In GitHub Projects, for example, items are [[issue|issues]] with fields for area, priority and the cycle they belong to. Jira and Linear have the same ideas under similar names.",
+    "The product lead orders the items in the Next column. Top of the column is what gets picked up first.",
+    "A team member assigns the item to themselves and moves it to In progress. One owner per item.",
+    "When they open a [[pull-request|pull request]], they write a closing keyword such as Fixes #212 in its description. The source host links the two.",
+    "Merging the [[pull-request|pull request]] into the main branch closes the [[issue|issue]], and a [[workflow|workflow]] sets the item's status to Done.",
+    "The same items appear in different [[view|views]]: a board for daily work, a table for triage, a roadmap for leaders. Nobody keeps a second copy.",
+    "Each month the team reads the history: how long items took, and which ones sat blocked longest."
+   ],
+   "edge_cases": [
+    "What if business staff will not use the tool? They submit through a form, and the team creates the item. They can be given a read-only [[view|view]] or a regular summary.",
+    "What if an item is too big to finish in a cycle? Split it into smaller items, each shippable on its own, and link them to a parent.",
+    "What if items include customers' personal details or an unfixed security hole? Keep both out of item text, because tickets are seen by many people and kept for years. Link to the protected system, or to a restricted list for security holes."
+   ]
+  },
+  "when": {
+   "answer": "Use one from the first week, for every kind of work the team does.",
+   "fit": [
+    "Software and data work linked to code on the source host",
+    "Bugs, requests, research tasks and platform chores together",
+    "Teams that share work with several parts of the business",
+    "Any team that wants delivery measures from real history"
+   ],
+   "nofit": [
+    "Formal project budgets and contracts, which finance tools track",
+    "Sensitive HR or personnel matters",
+    "Customer support cases with private data, which belong in the support tool"
+   ],
+   "alternative": "Teams whose company already standardizes on one tracker, such as Jira, use that tool and connect it to the source host, rather than running two boards."
+  },
+  "example": {
+   "answer": "Putting all of Larkway's business team work on one board exposed a duplicate fix and a request that had been stuck for five weeks.",
+   "story": [
+    "For its first two months, the team building scheduled rides for business kept work in email, chat and personal lists. When it moved everything onto one board, the product lead found two items describing the same bug, where monthly invoices showed the wrong currency for one customer, each assigned to a different developer.",
+    "The board also showed a request from the support lead to add a cost center field to business ride receipts, sitting with no owner for five weeks. The person who received it had been on leave.",
+    "The product lead merged the duplicates and put the receipt change near the top of Next. A developer picked it up, opened a [[pull-request|pull request]] with Fixes #87, and when it merged the item closed itself.",
+    "The head of Larkway for Business, who had been messaging for updates, was given a filtered [[view|view]] of business items and stopped needing to ask.",
+    "Without the board, the duplicate work would have continued, and the receipt request would have stayed lost until a customer complained."
+   ],
+   "timeline": [
+    {
+     "when": "Week 1",
+     "what": "Board week 1: all lists moved over"
+    },
+    {
+     "when": "Week 1",
+     "what": "Duplicate invoice bug found"
+    },
+    {
+     "when": "Week 1",
+     "what": "Receipt request found, no owner 5 wks"
+    },
+    {
+     "when": "Week 2",
+     "what": "Receipt fix merged, item closes"
+    },
+    {
+     "when": "Week 3",
+     "what": "Business owner given a filtered view"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "issue",
+    "term": "Issue",
+    "def": "A ticket describing one piece of work, such as a bug or a small feature. GitHub Projects boards, for example, are built from issues and pull requests."
+   },
+   {
+    "slug": "intake",
+    "term": "Intake process",
+    "def": "The route by which requests for new work reach the team and are accepted, redirected or queued."
+   },
+   {
+    "slug": "repository",
+    "term": "Repository",
+    "def": "A folder of files tracked by Git that keeps every past version and who changed it."
+   },
+   {
+    "slug": "pull-request",
+    "term": "Pull request",
+    "def": "A request to merge a set of changes into the main version of the files. Teammates read it, comment and approve before it is merged."
+   },
+   {
+    "slug": "workflow",
+    "term": "Workflow",
+    "def": "A built-in automation in a tracking tool that changes an item's fields when something happens, such as setting status to Done when an issue closes."
+   },
+   {
+    "slug": "view",
+    "term": "View",
+    "def": "A saved way of looking at the same items, such as a board, a table or a timeline, with its own filters and grouping."
+   }
+  ],
+  "sources": [
+   {
+    "title": "About Projects (GitHub Docs)",
+    "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects"
+   },
+   {
+    "title": "Linking a pull request to an issue (GitHub Docs)",
+    "url": "https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue"
+   }
+  ],
+  "source_note": "Drawn from GitHub Docs on Projects and on linking pull requests to issues, as one example of a tracking tool, read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Product lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Any team",
+  "travels": "Practice travels"
+ },
+ "roles": {
+  "does": "pl",
+  "works_with": [
+   "dev"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Work tracked in several tools",
+   "The board does not match reality",
+   "Tasks with no owner"
+  ],
+  "key_questions": [
+   "Is every piece of work on one board?",
+   "Does the board show what is blocked?"
+  ],
+  "signs": [
+   "All work is on one board, and everything in progress has one owner",
+   "Blocked items are visible"
+  ],
+  "measure": "Items in progress with no owner, or not updated in two weeks",
+  "depends_on": []
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Tool",
+    "text": "One board that holds all of the team's work, from ideas to bugs."
+   },
+   {
+    "kind": "Setting",
+    "text": "Columns that show what is next, in progress, blocked and done, with one owner for each item in progress."
+   },
+   {
+    "kind": "Written rule",
+    "text": "Where requests come in, and that work not on the board does not get started."
+   },
+   {
+    "kind": "People",
+    "text": "One person who keeps the next column in order."
+   }
+  ],
+  "status": {
+   "have": "All work is on one board, and everything in progress has one owner.",
+   "partial": "There is a board, but some work lives elsewhere or items have no owner.",
+   "missing": "Work is tracked in people's own lists, email or chat."
+  },
+  "proof": [
+   {
+    "look_at": "Stale items",
+    "how": "Filter for items in progress with no owner, or no update in two weeks. The list is short, and someone acts on it.",
+    "when": "Monthly"
+   },
+   {
+    "look_at": "Board against reality",
+    "how": "Ask each person what they are working on today. Every answer is on the board.",
+    "when": "Every quarter"
+   }
+  ],
+  "proof_example": "One stale item out of fourteen in progress. All five people's current work was on the board."
+ },
+ "see_also": [
+  {
+   "framework": "DORA capability catalog",
+   "item": "Visibility of work in the value stream",
+   "url": "https://dora.dev/capabilities",
+   "match": "covered"
+  },
+  {
+   "framework": "DORA capability catalog",
+   "item": "Visual management",
+   "url": "https://dora.dev/capabilities",
+   "match": "covered"
+  },
+  {
+   "framework": "DORA capability catalog",
+   "item": "Work in process limits",
+   "url": "https://dora.dev/capabilities",
+   "match": "covered"
+  },
+  {
+   "framework": "Microsoft Engineering Fundamentals Checklist",
+   "item": "Work item tracking",
+   "url": "https://microsoft.github.io/code-with-engineering-playbook/engineering-fundamentals-checklist/",
+   "match": "covered"
+  }
+ ]
+}

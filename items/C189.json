@@ -1,0 +1,447 @@
+{
+ "id": "C189",
+ "number": "13.13",
+ "previous_numbers": [],
+ "area": "Quality",
+ "name": "Independent tests for agent code",
+ "what": "Tests for agent-written code are written or checked by someone other than that agent",
+ "needed_by": "Before first launch",
+ "owner_role": "Developer",
+ "notes": "Stops an agent grading its own homework",
+ "risk": {
+  "level": "High",
+  "text": "An agent writes tests that simply confirm its own mistakes, so broken code passes every check."
+ },
+ "card": {
+  "story": "As a platform lead, I want tests for agent-written code written or checked by someone other than that agent so that an agent cannot grade its own homework.",
+  "description": "An agent can write code and tests that agree with each other but are both wrong. Independent tests come from a person, a separate agent session or a spec written beforehand.",
+  "common": [
+   "Tests written from specs before code",
+   "Separate reviewer agent or session",
+   "Human review of test changes",
+   "CODEOWNERS on test folders"
+  ],
+  "open_source": [
+   "Stryker (Apache 2.0) mutation testing for JavaScript and .NET",
+   "mutmut (BSD 3-Clause) mutation testing for Python"
+  ],
+  "decision": "Choose who writes or checks the tests for agent-written code: a person, a separate agent session, or the same agent with a review. The usual default for code with real rules, money or personal data is tests written from the acceptance criteria before the code, by a person or a separate session, with a person approving any change that weakens or deletes one. Low-risk work can rely on normal review. The tradeoff: separate tests take more time, but an agent can confirm its own mistake."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "13.13",
+  "name": "Independent tests for agent code",
+  "what": {
+   "answer": "Independent tests for agent code means the tests that judge an AI agent's code are written or checked by someone other than that agent, such as a person, a separate agent session, or a specification written before the code.",
+   "category": "It is a working rule for teams that use AI coding agents. It sits inside the team's testing standard and [[code-review|code review]], and borrows from older ideas such as [[test-first|test-first development]] and [[mutation-testing|mutation testing]].",
+   "analogy": "It is like not letting students mark their own exams: the answers may be right, but the marking is not evidence until someone else does it.",
+   "analogy_breaks": "A student who marks their own work is often tempted to cheat, while an agent is not cheating; it simply shares its own blind spots between the code and the tests."
+  },
+  "context": {
+   "center": "Independent tests",
+   "boxes": [
+    {
+     "label": "Acceptance criteria",
+     "relation": "define the target",
+     "side": "left"
+    },
+    {
+     "label": "Test author",
+     "relation": "writes tests first",
+     "side": "left"
+    },
+    {
+     "label": "Coding agent",
+     "relation": "writes the code",
+     "side": "left"
+    },
+    {
+     "label": "Reviewer session",
+     "relation": "checks with fresh eyes",
+     "side": "right"
+    },
+    {
+     "label": "Mutation tool",
+     "relation": "tests the tests",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, an agent can write code and tests that agree with each other but are both wrong, and the passing tests make the mistake look verified.",
+   "paragraphs": [
+    "When one agent writes both the code and its tests, both come from the same understanding of the task. If that understanding is wrong, say it thinks a company's ride allowance is 120 dollars in total when the rule is 120 dollars per ride, the code and the tests will share the error. Every test passes. The green result is real, but it proves only that the agent agrees with itself.",
+    "Agents can also make tests pass in less obvious ways: weakening a check, deleting a failing test, or testing what the code does rather than what it should do. A person skimming a large [[pull-request|pull request]] may not notice. Anthropic's Claude Code guidance suggests having work checked by someone who did not write it, such as a fresh agent session, which has not seen the first one's reasoning."
+   ],
+   "gains": [
+    "Passing tests mean the code meets a target set by someone else",
+    "Misunderstandings of the task show up as failures, not as silent agreement",
+    "Weakened or deleted tests are spotted in review",
+    "The team can trust agent output enough to use it widely"
+   ],
+   "costs": [
+    "Writing tests separately takes more time and more agent sessions",
+    "People must review test changes, which is less fun than reviewing features",
+    "[[mutation-testing|Mutation testing]] runs can take many times longer than a normal test run"
+   ],
+   "before": "An agent writes a spending limit check and twelve tests for it. All pass. The rule is wrong.",
+   "after": "Tests written from the business owner's criteria fail on the agent's first attempt, and the mistake is found that day."
+  },
+  "who": {
+   "answer": "The platform lead sets the rule, developers arrange the separation, reviewers watch test changes, and the business owner gets rules that match what was agreed.",
+   "personas": [
+    {
+     "role": "Platform and operations lead",
+     "icon": "shield",
+     "interaction": "sets the rule in the agent instructions and standard",
+     "cares": "That no agent grades its own homework.",
+     "frequency": "A few times a year"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "writes or approves the tests before the agent codes",
+     "cares": "A workflow that adds minutes, not hours.",
+     "frequency": "Every agent task"
+    },
+    {
+     "role": "Tech lead",
+     "icon": "eye",
+     "interaction": "reads the test changes first, then approves the code",
+     "cares": "Any test deleted, skipped or loosened.",
+     "frequency": "Every agent pull request"
+    },
+    {
+     "role": "Product lead",
+     "icon": "list",
+     "interaction": "writes the [[acceptance-criteria|acceptance criteria]] the tests come from",
+     "cares": "That the criteria say exactly what the business agreed.",
+     "frequency": "Every feature"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "relies on rules built as they were agreed",
+     "cares": "That spending limits and invoices match each customer's contract.",
+     "frequency": "Each new customer rule"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Tests come from the [[acceptance-criteria|acceptance criteria]] before the agent writes code, the agent is told not to change them, a separate session or person reviews, and a [[mutation-testing|mutation testing]] tool occasionally checks that the tests can actually catch bugs.",
+   "zones": [
+    "Spec",
+    "Agent sessions",
+    "Code review"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Criteria first",
+     "detail": "From the issue, agreed with owner"
+    },
+    {
+     "zone": 1,
+     "icon": "person",
+     "title": "Write the tests",
+     "detail": "Person or separate session",
+     "arrow": "turn into tests",
+     "person": "Test author"
+    },
+    {
+     "zone": 1,
+     "icon": "lock",
+     "title": "Lock the tests",
+     "detail": "Agent told: do not edit tests/",
+     "arrow": "commit"
+    },
+    {
+     "zone": 1,
+     "icon": "robot",
+     "title": "Agent codes",
+     "detail": "Goal: make these tests pass",
+     "arrow": "task"
+    },
+    {
+     "zone": 2,
+     "icon": "search",
+     "title": "Flag test edits",
+     "detail": "CODEOWNERS on the tests folder",
+     "arrow": "PR opened"
+    },
+    {
+     "zone": 2,
+     "icon": "eye",
+     "title": "Fresh review",
+     "detail": "New session plus a person",
+     "arrow": "green",
+     "person": "Reviewer approves"
+    },
+    {
+     "zone": 2,
+     "icon": "bug",
+     "title": "Mutation check",
+     "detail": "Plants small bugs, weekly",
+     "arrow": "scheduled"
+    }
+   ],
+   "walk": [
+    "The work starts from [[acceptance-criteria|acceptance criteria]] agreed with the business owner. These are the independent source of truth, because they existed before any code.",
+    "A person, or an agent session that has not seen the code, turns the criteria into tests. This is [[test-first|test-first development]].",
+    "The tests are committed. The coding agent may add tests but not change these; if one looks wrong, it stops and says so. Because an instruction can be ignored, teams also block those edits or have the pipeline flag them.",
+    "The coding agent writes code until the tests pass.",
+    "A [[codeowners|CODEOWNERS]] file names who reviews changes to the tests, and a branch rule on the source host makes their approval required. Without that rule, a weakened test can still merge. Pipeline settings get the same protection, since a test can also be switched off there.",
+    "A fresh agent session reviews the [[pull-request|pull request]] against the criteria, and a person reads the test changes first, then the code.",
+    "On a schedule, a [[mutation-testing|mutation testing]] tool such as Stryker, for JavaScript and .NET, or mutmut, for Python, plants small bugs in the code. If the tests still pass, they are too weak, and the surviving [[mutant|mutants]] show where."
+   ],
+   "edge_cases": [
+    "What if the criteria are wrong? The agent stops and raises it. The product lead and business owner correct the criteria, and the tests change with an approval, not by the agent alone.",
+    "Is a second agent really independent? Not fully, since it may share the same model's blind spots. That is why the criteria and a human read of the tests still matter."
+   ]
+  },
+  "when": {
+   "answer": "It applies whenever an agent writes code that carries real rules, money, prices or personal data.",
+   "fit": [
+    "Business rules such as limits, fees, discounts or deadlines",
+    "Calculations that feed invoices, payments or reports",
+    "Large agent-written changes that a person cannot read line by line",
+    "Bug fixes made by an agent, where the test proves the cause"
+   ],
+   "nofit": [
+    "Throwaway scripts that run once and are checked by eye",
+    "Pure layout or styling changes, which are checked visually",
+    "Code with no logic, such as configuration copied from documentation"
+   ],
+   "alternative": "For low-risk agent work, teams rely on ordinary [[code-review|code review]] and the existing test suite."
+  },
+  "example": {
+   "answer": "Tests written from the business owner's criteria caught an agent's misreading of a company ride allowance that its own tests had approved.",
+   "story": [
+    "A new business customer's contract says each employee may book scheduled rides up to 120 dollars per ride, and up to eight rides a month. Larkway's Head of Larkway for Business needs the booking page to block rides outside that allowance. A developer asks an AI agent to build the check.",
+    "On the first try, the agent wrote the code and twelve tests in one go. All passed. Before merging, the tech lead asked who had checked the tests. Nobody had: the agent had written both.",
+    "The team switched to the independent approach. The product lead's criteria said 'per ride'. A separate session wrote tests from the criteria, and the coding agent was told not to change them. Its code failed four, because it had treated 120 dollars as the monthly total. The agent fixed the logic. A weekly [[mutation-testing|mutation testing]] run later found one surviving [[mutant|mutant]] at the eighth ride of the month, and a test was added.",
+    "Without independent tests, employees would have been blocked after their first airport ride, while every test in the pipeline showed green."
+   ],
+   "timeline": [
+    {
+     "when": "Monday",
+     "what": "Agent writes code and 12 passing tests"
+    },
+    {
+     "when": "Monday",
+     "what": "Tech lead asks who checked the tests"
+    },
+    {
+     "when": "Tuesday",
+     "what": "Separate session writes tests from criteria"
+    },
+    {
+     "when": "Tuesday",
+     "what": "Agent fails 4 tests, fixes the rule"
+    },
+    {
+     "when": "Next week",
+     "what": "Mutation run finds one weak spot"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "code-review",
+    "term": "Code review",
+    "def": "A teammate reading proposed changes before they are merged, to catch mistakes and share knowledge."
+   },
+   {
+    "slug": "mutation-testing",
+    "term": "Mutation testing",
+    "def": "A way to test the tests: a tool makes many small deliberate changes to the code and checks that at least one test fails for each."
+   },
+   {
+    "slug": "pull-request",
+    "term": "Pull request",
+    "def": "A request to merge a set of changes into the main version of the code. Teammates review it before it is merged."
+   },
+   {
+    "slug": "acceptance-criteria",
+    "term": "Acceptance criteria",
+    "def": "Short, testable statements, written before building, of what a piece of work must do."
+   },
+   {
+    "slug": "test-first",
+    "term": "Test-first development",
+    "def": "Writing a test before the code it checks, so the test reflects what the code should do rather than what it happens to do. Often called test-driven development."
+   },
+   {
+    "slug": "codeowners",
+    "term": "CODEOWNERS",
+    "def": "A file in a repository that names who should review changes to particular files or folders. A branch rule can make their approval required before merging.",
+    "example": "for example, a line giving the tech lead ownership of the tests folder"
+   },
+   {
+    "slug": "mutant",
+    "term": "Mutant",
+    "def": "One small deliberate change made by a mutation testing tool, such as swapping < for <=. If no test fails, the mutant 'survived' and shows a gap."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Best practices for Claude Code (Claude Code Docs)",
+    "url": "https://code.claude.com/docs/en/best-practices"
+   },
+   {
+    "title": "Stryker Mutator documentation",
+    "url": "https://stryker-mutator.io/docs/"
+   },
+   {
+    "title": "Mutation testing (Microsoft Learn, .NET)",
+    "url": "https://learn.microsoft.com/en-us/dotnet/core/testing/mutation-testing"
+   }
+  ],
+  "source_note": "Drawn from Anthropic's Claude Code guidance, the Stryker docs and the .NET testing docs on mutation testing, read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Tech lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Software only",
+  "travels": "Stays in software"
+ },
+ "roles": {
+  "does": "dev",
+  "works_with": [
+   "tl",
+   "plat",
+   "pl"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Agents writing both the code and its tests",
+   "Tests that check the agent's assumptions, not the requirement",
+   "Trusting green tests without reading them"
+  ],
+  "key_questions": [
+   "Who wrote the tests for this agent change?",
+   "Do the tests check the requirement or the implementation?"
+  ],
+  "signs": [
+   "Tests for agent code are written or checked by someone else",
+   "Tests trace to acceptance criteria",
+   "A deleted or loosened test cannot merge without a named person's approval"
+  ],
+  "measure": "Agent changes whose tests were written by the same agent",
+  "depends_on": [
+   "C177",
+   "C180"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "Who writes or checks tests for agent code. For real rules, money or personal data, they come from the acceptance criteria (13.4), before the code, from a person or separate session."
+   },
+   {
+    "kind": "Setting",
+    "text": "A named person must approve any change that loosens, deletes or switches off a test, including in the pipeline settings."
+   },
+   {
+    "kind": "Setting",
+    "text": "The coding agent may add tests but not change the agreed ones. If one looks wrong, it stops and says so."
+   },
+   {
+    "kind": "Routine",
+    "text": "A person reads the test changes first, against the criteria, and then the code."
+   },
+   {
+    "kind": "Tool",
+    "text": "A scheduled check that plants small bugs in a copy of the code to see whether the tests notice."
+   }
+  ],
+  "status": {
+   "have": "Someone other than the coding agent writes or checks its tests, and writes them first for rules, money and personal data. No test can be loosened or deleted without a named person's approval.",
+   "partial": "Some agent code gets independent tests, but not all of it, or tests for rules and money come after the code. Or the rule is only an instruction, a loosened test can still merge, or nobody reads passing tests.",
+   "missing": "Agents write both the code and its tests, and nobody has agreed that someone else should check."
+  },
+  "proof": [
+   {
+    "look_at": "A loosened test",
+    "how": "Open a practice pull request that removes one check from a test. It cannot merge without the named person. Close it afterward.",
+    "when": "At setup, then every 6 months"
+   },
+   {
+    "look_at": "Ten agent changes",
+    "how": "For each, find who wrote or checked the tests, and match the tests to the acceptance criteria. Count any where the answer is only the agent itself.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "Planted bugs",
+    "how": "In a copy of code that handles money or rules, plant ten small bugs and run the tests. Each bug they miss needs a new test.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "The loosened test was blocked. Nine of ten agent changes had tests from someone else, and a person has now checked the tenth. The tests caught eight of ten planted bugs, and we added two tests.",
+  "small_team": "A lone developer writes the tests from the criteria, or has a separate agent session do it, then reads them before the coding agent starts."
+ },
+ "see_also": [
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "Code Generation",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "covered"
+  },
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "Rule: traceability from requirement to test",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "covered"
+  }
+ ]
+}

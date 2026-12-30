@@ -1,0 +1,527 @@
+{
+ "id": "C097",
+ "number": "7.1",
+ "previous_numbers": [],
+ "area": "Security and compliance",
+ "name": "Security baseline and review",
+ "what": "Each service checked against OWASP ASVS (Level 2 with sign-in or personal data, otherwise Level 1) and reviewed by security staff before launch, with one list of accepted risks, each with an owner and a review date",
+ "needed_by": "Before first launch",
+ "owner_role": "Tech lead",
+ "notes": "",
+ "risk": {
+  "level": "High",
+  "text": "Services launch with common security flaws nobody checked for, leading to breaches of customer data."
+ },
+ "card": {
+  "story": "As a developer, I want a clear security checklist for each service so that I know what good looks like and the security review holds no surprises.",
+  "description": "Each service is checked against a recognized list of security requirements, at a stricter level when it handles personal data. Typical requirements cover who may see which record, safe login handling, and encryption. Security staff review the results before launch. Anything knowingly left open goes on one list of accepted risks, with an owner and a review date.",
+  "common": [
+   "OWASP ASVS 5.0 (Level 2 with sign-in or personal data, otherwise Level 1)",
+   "Code scanning on the code host or a separate tool, for example GitHub Code Security, GitLab SAST, SonarQube or Snyk Code",
+   "One list of accepted risks, in the issue tracker or a shared table"
+  ],
+  "open_source": [
+   "ZAP (Apache 2.0), automated web scan in the pipeline",
+   "Semgrep Community Edition (engine LGPL 2.1; maintained rules under Semgrep's own license) or the Opengrep fork (LGPL 2.1), code rules",
+   "Trivy (Apache 2.0), container and infrastructure scanning",
+   "Checkov (Apache 2.0), infrastructure as code checks"
+  ],
+  "decision": "Choose which security standard services are checked against, how strict a level each one needs, and who may accept a risk. The usual default for web apps is OWASP ASVS, at Level 2 for anything with sign-in or personal data and Level 1 otherwise, with automated checks in the pipeline and a security review before launch. Risks left open go on one list, each with an owner and a review date. The tradeoff: a higher level closes more gaps but takes days of work per service, and automated checks run on every change but catch less than a person does."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "7.1",
+  "name": "Security baseline and review",
+  "what": {
+   "answer": "A security baseline and review means each service is checked against a published list of security requirements, at a stricter level if it handles personal data, and reviewed with security staff before launch. Anything left open goes on one [[accepted-risk|accepted risk]] list.",
+   "category": "It is a practice built on a standard. For web applications the usual standard is [[asvs|OWASP ASVS]], now at version 5.0. Automated tools such as code scanners and a [[cspm|cloud posture tool]] check part of it. It sits next to threat modeling and code scanning during building, and the launch readiness review at the end.",
+   "analogy": "It is like a building inspection against the building code: the builder knows what the code says before construction, and the inspector checks it before anyone moves in.",
+   "analogy_breaks": "A building inspection happens once, while software changes every week, so the checklist is used during building and rechecked after major changes, not only at the end."
+  },
+  "context": {
+   "center": "Security baseline",
+   "boxes": [
+    {
+     "label": "OWASP ASVS",
+     "relation": "sets requirements",
+     "side": "left"
+    },
+    {
+     "label": "Code scanning",
+     "relation": "checks automatically",
+     "side": "left"
+    },
+    {
+     "label": "Developers",
+     "relation": "fill the checklist",
+     "side": "left"
+    },
+    {
+     "label": "Security reviewer",
+     "relation": "reviews results",
+     "side": "right"
+    },
+    {
+     "label": "Launch review",
+     "relation": "needs sign-off",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without a baseline, each developer decides privately what \"secure enough\" means, gaps appear in the same places again and again, and the security review turns into a surprise list of blockers the week before launch.",
+   "paragraphs": [
+    "Most web security problems are well known: weak login handling, missing checks on who may see which record, unchecked input, secrets in code, outdated libraries. No team remembers all of them, and AI coding agents repeat whatever patterns they were shown, good or bad.",
+    "A published standard turns this into a shared checklist. [[asvs|ASVS]] groups requirements into chapters such as authentication, access control and data protection, and into three [[asvs-level|levels]], picked by risk. Level 1 is the place to start, Level 2 fits most apps holding customers' [[personal-data|personal data]], and Level 3 is for the most critical systems. Some gaps will still be left open on purpose. If those choices sit in old tickets, nobody looks at them again, so one list keeps them in view."
+   ],
+   "gains": [
+    "Developers know what good looks like before they write code",
+    "Fewer last-minute blockers at the security review",
+    "Consistent protection across all the team's services",
+    "Evidence for auditors and for enterprise customers' security questionnaires"
+   ],
+   "costs": [
+    "Working through Level 2 for the first service takes several days",
+    "Some requirements need design changes, not just settings",
+    "Some code scanning tools cost money per active committer"
+   ],
+   "before": "A security reviewer finds the business portal lets any travel manager open another company's bookings by changing a number in the address, one week before launch.",
+   "after": "The access control check is on the checklist from day one, an automated test covers it, and the review passes."
+  },
+  "who": {
+   "answer": "The tech lead owns the baseline and the accepted risk list, developers work through the checklist, security staff review it, and the service owner approves each risk left open.",
+   "personas": [
+    {
+     "role": "Tech lead",
+     "icon": "shield",
+     "interaction": "sets the level, tracks the checklist and keeps the risk list",
+     "cares": "That nothing reaches customers with a known, preventable gap.",
+     "frequency": "Each new service"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "builds to the checklist and records evidence",
+     "cares": "Clear requirements instead of vague advice.",
+     "frequency": "Throughout a build"
+    },
+    {
+     "role": "IT security",
+     "icon": "eye",
+     "interaction": "reviews results before launch",
+     "cares": "Evidence, not promises, for each requirement.",
+     "frequency": "Before each launch"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "approves each accepted risk",
+     "cares": "That business customers' data does not end up in the news.",
+     "frequency": "Each launch and risk review"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Pick the level from the data the service holds, turn the standard into a checklist, let tools check what they can, record evidence for the rest, review it with security staff before launch, and list every risk left open.",
+   "zones": [
+    "Plan",
+    "Build",
+    "Review"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "database",
+     "title": "Classify the data",
+     "detail": "Names and addresses: personal"
+    },
+    {
+     "zone": 0,
+     "icon": "flag",
+     "title": "Pick the level",
+     "detail": "ASVS Level 2",
+     "arrow": "decides"
+    },
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "Make a checklist",
+     "detail": "security/asvs-l2.md in repo",
+     "arrow": "copy"
+    },
+    {
+     "zone": 1,
+     "icon": "search",
+     "title": "Automated checks",
+     "detail": "Code, library, secret scans",
+     "arrow": "on each PR"
+    },
+    {
+     "zone": 1,
+     "icon": "cloud",
+     "title": "Cloud settings",
+     "detail": "Posture tool flags risky config",
+     "arrow": "continuously"
+    },
+    {
+     "zone": 1,
+     "icon": "check",
+     "title": "Record evidence",
+     "detail": "Test, screenshot, or N/A reason",
+     "arrow": "per item"
+    },
+    {
+     "zone": 2,
+     "icon": "shield",
+     "title": "Security review",
+     "detail": "Walk the checklist together",
+     "arrow": "before launch",
+     "person": "Security reviews"
+    },
+    {
+     "zone": 2,
+     "icon": "git",
+     "title": "Track findings",
+     "detail": "Issues: fix before or after",
+     "arrow": "results"
+    },
+    {
+     "zone": 2,
+     "icon": "list",
+     "title": "List open risks",
+     "detail": "Risk, owner, review date",
+     "arrow": "not fixed",
+     "person": "Owner accepts"
+    }
+   ],
+   "walk": [
+    "The team lists what data the service holds. Names, addresses, emails or payment details count as [[personal-data|personal data]]. Card numbers also bring a separate rulebook, [[pci-dss|PCI DSS]], so most teams keep them out by using a payment provider's hosted form (1.18).",
+    "Data decides the [[asvs-level|level]]. A public marketing page with no accounts might be Level 1; a business booking portal with staff names and travel plans is Level 2.",
+    "The tech lead copies the relevant [[asvs|ASVS]] requirements into a checklist file in the service's repository, so it is versioned with the code.",
+    "Tools check what they can on every [[pull-request|pull request]]: a code scanner such as [[codeql|CodeQL]] or Semgrep looks for risky code patterns, a dependency scanner such as Dependabot or Renovate flags vulnerable libraries, and secret scanning blocks passwords and keys.",
+    "A [[cspm|cloud posture tool]] checks cloud settings, such as storage left open to the public, against a security benchmark.",
+    "For each requirement, the developer records evidence: an automated test, a setting, a screenshot, or why it does not apply.",
+    "Before launch, the team walks the checklist with security staff, who may also run their own tests, such as an automated attack on the running site with ZAP, a free web scanner.",
+    "Findings become tracked issues. The reviewers decide which must be fixed before launch and which can follow on a date.",
+    "Anything the team decides not to fix goes on one list of [[accepted-risk|accepted risks]] for all services. Risks from threat modeling (7.8) and outside tests (7.12) go there too. Each has an owner who can accept it and a date to look again."
+   ],
+   "edge_cases": [
+    "What if a review date passes? The owner looks again: fix it, or accept it for another set period. A date that keeps moving is a sign it should be fixed.",
+    "What if an AI agent wrote the code? The checklist applies the same way. Agents should be given it as context.",
+    "What if there is no security team? A senior developer outside the build team can review, or the company can hire an outside tester for the first launch. Naming a security lead is covered in Roles and responsibilities (9.1)."
+   ]
+  },
+  "when": {
+   "answer": "Every service gets a level before building starts and a review before its first public launch, plus a recheck after major changes.",
+   "fit": [
+    "Public web apps, mobile APIs and partner APIs",
+    "Anything with sign-in or [[personal-data|personal data]]",
+    "Services built partly by AI coding agents",
+    "Internal tools that reach payment or customer systems"
+   ],
+   "nofit": [
+    "Rented software, which goes through vendor review instead",
+    "Static pages with no forms, data or sign-in, where a light check is enough"
+   ],
+   "alternative": "For rented software, the team uses the vendor and SaaS review, asking for the vendor's own evidence such as a [[soc2|SOC 2 report]]."
+  },
+  "example": {
+   "answer": "Building the business booking portal to ASVS Level 2 from the start meant the security review found two small issues instead of a launch-blocking one.",
+   "story": [
+    "Larkway plans a business portal where travel managers book rides for their staff, with names, phone numbers and flight details. The tech lead classifies it as holding [[personal-data|personal data]] and sets [[asvs|ASVS]] Level 2.",
+    "The developers work from the checklist. One requirement says users must only reach records they are allowed to see. A developer writes an automated test that signs in as one company's travel manager and tries to open another company's booking. It fails, as it should, and runs on every [[pull-request|pull request]].",
+    "During building, [[codeql|CodeQL]] flags an export handler that trusts a file name from the browser. The developer fixes it the same day. The [[cspm|cloud posture tool]] points out a storage bucket for invoice files open to the public, and the platform team closes it that afternoon.",
+    "A week before launch, a security reviewer walks the checklist with the tech lead. They find two minor issues: session timeout is too long, and one error page shows a version number. Both are fixed in a day.",
+    "Three low risks are left open: two from the outside penetration test and one about keeping ride reports for a year. They go on the [[accepted-risk|accepted risk]] list. The head of Larkway for Business owns each one, and the review date is in June. Without the baseline, a travel manager might have found the access gap first."
+   ],
+   "timeline": [
+    {
+     "when": "Week 1",
+     "what": "Data classified, Level 2 chosen"
+    },
+    {
+     "when": "December",
+     "what": "Access control test added"
+    },
+    {
+     "when": "January",
+     "what": "Scanner flags export handler; fixed"
+    },
+    {
+     "when": "23 February",
+     "what": "Security review: 2 fixes, 3 risks listed"
+    },
+    {
+     "when": "2 March",
+     "what": "Launch to all business customers"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "asvs",
+    "term": "OWASP ASVS",
+    "def": "The Application Security Verification Standard from OWASP, a nonprofit, listing security requirements for web apps and APIs. Version 5.0 was released in May 2025."
+   },
+   {
+    "slug": "asvs-level",
+    "term": "ASVS level",
+    "def": "One of three levels of strictness in ASVS, chosen by risk. Level 1 is the starting point, Level 2 suits most apps holding personal data, and Level 3 is for the most critical systems."
+   },
+   {
+    "slug": "cspm",
+    "term": "Cloud posture tool",
+    "def": "A tool that checks cloud account settings against a security benchmark and lists risky ones, for example AWS Security Hub, Google Security Command Center, Microsoft Defender for Cloud or open source Prowler. Also called CSPM."
+   },
+   {
+    "slug": "personal-data",
+    "term": "Personal data",
+    "def": "Information that identifies a person, such as a name, home address, email, phone number or payment details."
+   },
+   {
+    "slug": "pull-request",
+    "term": "Pull request",
+    "def": "A request to merge changes into the main version of the code. Automated checks and teammates review it first."
+   },
+   {
+    "slug": "codeql",
+    "term": "CodeQL",
+    "def": "GitHub's code scanning engine, which looks for security flaws such as unchecked input. It is part of GitHub Code Security, and free for public repositories."
+   },
+   {
+    "slug": "pci-dss",
+    "term": "PCI DSS",
+    "def": "The payment card industry's security standard. It applies to any organization that stores, processes or sends card numbers."
+   },
+   {
+    "slug": "soc2",
+    "term": "SOC 2 report",
+    "def": "An independent auditor's report on how well a service company's security controls work."
+   },
+   {
+    "slug": "accepted-risk",
+    "term": "Accepted risk",
+    "def": "A known weakness the group decides to leave open for now, with a named person who took that decision and a date to look at it again.",
+    "example": "for example, an error page that shows a little too much detail"
+   }
+  ],
+  "sources": [
+   {
+    "title": "OWASP ASVS",
+    "url": "https://asvs.owasp.org/"
+   },
+   {
+    "title": "Introducing GitHub Secret Protection and GitHub Code Security (GitHub changelog)",
+    "url": "https://blog.github.com/changelog/2025-03-04-introducing-github-secret-protection-and-github-code-security/"
+   }
+  ],
+  "source_note": "Drawn from the OWASP ASVS site and GitHub's changelog on its security products, read 23 December 2026; accepted risk list added 25 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Core text made neutral"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added encryption in transit and at rest (from the Microsoft checklist)"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Pointer to naming a security lead in C119 Roles and responsibilities"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Added one list of accepted security risks, each with an owner and a review date"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Reviewed: independent review of this round's changes applied"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Tech lead",
+  "last_reviewed": "2026-12-25",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "tl",
+  "works_with": [
+   "sec",
+   "plat",
+   "dev"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Security checked once, just before launch",
+   "A checklist ticked without evidence",
+   "Relying on scanners alone, which miss checks on who may see each record",
+   "Accepted risks scattered across old tickets"
+  ],
+  "key_questions": [
+   "Which security standard do we check against, and at what level?",
+   "Who reviews the results?",
+   "Which risks have we accepted, who owns each, and when do we look again?"
+  ],
+  "signs": [
+   "Each service is checked against the baseline",
+   "Findings are fixed before launch or on the accepted risk list",
+   "No accepted risk is past its review date"
+  ],
+  "measure": "Open baseline findings by severity",
+  "depends_on": [
+   "C109"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "Which security standard services are checked against, how the data a service holds sets its level, and who may accept a risk."
+   },
+   {
+    "kind": "Record",
+    "text": "A checklist in each service's repository, with evidence for every requirement: a test, a setting, a screenshot, or why it does not apply."
+   },
+   {
+    "kind": "Setting",
+    "text": "Automated checks for risky code, vulnerable libraries and leaked secrets on every pull request, and a tool that watches cloud settings."
+   },
+   {
+    "kind": "Routine",
+    "text": "Security staff walk the checklist with the team before launch, and again after a major change."
+   },
+   {
+    "kind": "Record",
+    "text": "One list of accepted risks for all services. Each has an owner who can accept it and a review date."
+   }
+  ],
+  "status": {
+   "have": "Every live service was checked at the right level, with evidence, and reviewed by security staff or someone outside the build team, again after major changes. Automated checks run. Findings are fixed, dated, or on the accepted risk list with a current review date.",
+   "partial": "A standard is chosen or some checks run, but a service or major change skipped the review, automated checks are missing, the checklist has no evidence, fixes are past their date, or accepted risks are scattered or past their review date.",
+   "missing": "No standard is chosen, and services launch without a security check."
+  },
+  "proof": [
+   {
+    "look_at": "Five checklist items",
+    "how": "Pick five requirements marked as met. Repeat each check on a test copy. For example, sign in as one test customer and try to open another test customer's record. It is refused.",
+    "when": "Every 3 months, a different service each time"
+   },
+   {
+    "look_at": "The accepted risk list",
+    "how": "No review date has passed, and each owner still works here and knows the risk is theirs.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "Recent launches",
+    "how": "For each service launched or greatly changed since the last look, compare the launch date with the review date. The review came first.",
+    "when": "Every 3 months"
+   }
+  ],
+  "proof_example": "Four of five sampled requirements held on the test copy. The fifth, a session timeout, was fixed that week. Six accepted risks, none past its date.",
+  "small_team": "With no security staff, a senior developer outside the build team does the review, or you hire an outside tester for the first launch."
+ },
+ "see_also": [
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "Feasibility & Constraints",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "covered"
+  },
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "NFR Requirements",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "covered"
+  },
+  {
+   "framework": "DORA capability catalog",
+   "item": "Pervasive security",
+   "url": "https://dora.dev/capabilities",
+   "match": "covered"
+  },
+  {
+   "framework": "GOV.UK Service Standard",
+   "item": "Create a secure service which protects users' privacy",
+   "url": "https://www.gov.uk/service-manual/service-standard",
+   "match": "covered"
+  },
+  {
+   "framework": "Microsoft Engineering Fundamentals Checklist",
+   "item": "Security",
+   "url": "https://microsoft.github.io/code-with-engineering-playbook/engineering-fundamentals-checklist/",
+   "match": "covered"
+  },
+  {
+   "framework": "OWASP SAMM v2",
+   "item": "Policy & Compliance",
+   "url": "https://owaspsamm.org/model/",
+   "match": "covered"
+  },
+  {
+   "framework": "OWASP SAMM v2",
+   "item": "Requirements-driven Testing",
+   "url": "https://owaspsamm.org/model/",
+   "match": "partial"
+  },
+  {
+   "framework": "OWASP SAMM v2",
+   "item": "Security Requirements",
+   "url": "https://owaspsamm.org/model/",
+   "match": "covered"
+  },
+  {
+   "framework": "OWASP SAMM v2",
+   "item": "Strategy & Metrics",
+   "url": "https://owaspsamm.org/model/",
+   "match": "partial"
+  }
+ ]
+}

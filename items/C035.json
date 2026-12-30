@@ -1,0 +1,452 @@
+{
+ "id": "C035",
+ "number": "3.1",
+ "previous_numbers": [],
+ "area": "Engineering",
+ "name": "Source control host",
+ "what": "Where all code lives, with team access, not personal accounts",
+ "needed_by": "Before first launch",
+ "owner_role": "Tech lead",
+ "notes": "Confirm the account on the code host is owned by the organization, not a person",
+ "risk": {
+  "level": "High",
+  "text": "Code sits in personal accounts and leaves when someone quits, so the organization loses its own software and its history."
+ },
+ "card": {
+  "story": "As a developer, I want all code in an account on the code host that the organization owns, so that nothing is lost when someone leaves or a personal account is closed.",
+  "description": "Code lives in an organization account on the code host, such as GitHub or GitLab, with access through staff sign-on rather than personal accounts. Teams and permissions are managed centrally.",
+  "common": [
+   "GitHub (Team or Enterprise Cloud)",
+   "GitLab",
+   "Bitbucket",
+   "Azure Repos"
+  ],
+  "open_source": [
+   "GitLab Community Edition (MIT): self-hosted alternative",
+   "Forgejo (GPL 3.0): lightweight self-hosted git forge"
+  ],
+  "decision": "Choose which code host to use and whether people bring their own accounts or get centrally managed ones. The usual default is one organization-owned account where people use their own logins and also pass the work sign-in, if the plan allows it. Managed accounts fit when strict control matters more than public code, but decide at the start, because switching later means migrating accounts. The tradeoff: managed accounts give cleaner offboarding but can limit work on public projects."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "name": "Source control host",
+  "what": {
+   "answer": "The source control host is the shared account, owned by the organization rather than any one person, where all of the team's code lives, for example a [[github-organization|GitHub organization]].",
+   "category": "It is a service plus an ownership arrangement. It sits under almost everything else in engineering: reviews, [[pipeline|pipelines]], security scanning and AI coding tools all start from it. GitHub is the common choice; GitLab and Bitbucket do the same job.",
+   "analogy": "It is like the organization's records vault for software: every version of every file is kept and dated, and the vault belongs to the organization, not to whoever filed the record.",
+   "analogy_breaks": "A records vault is mostly read, while this one is written to many times a day, by people and by automated tools."
+  },
+  "context": {
+   "center": "Source host account",
+   "boxes": [
+    {
+     "label": "Sign-in directory",
+     "relation": "signs staff in",
+     "side": "left"
+    },
+    {
+     "label": "Developers and agents",
+     "relation": "push code",
+     "side": "left"
+    },
+    {
+     "label": "Org owners (2+)",
+     "relation": "manage access",
+     "side": "left"
+    },
+    {
+     "label": "Pipelines",
+     "relation": "build and deploy",
+     "side": "right"
+    },
+    {
+     "label": "Hosting accounts",
+     "relation": "run what is built",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without an organization-owned host, code sits in personal accounts and leaves when someone quits, so the organization can lose its own software and its history.",
+   "paragraphs": [
+    "It is easy for a new team to start in the wrong place. A developer creates a [[repository|repository]] under their own GitHub account to get going, a contractor keeps a [[fork|fork]], a data analyst stores scripts on a laptop. Months later, the person leaves and takes the only copy, or the access, with them.",
+    "A shared account on the source host, such as a [[github-organization|GitHub organization]], fixes this when the organization owns it. [[repository|Repositories]] belong to that account, not to people. Where the plan allows, sign-in is tied to the [[sign-in-directory|sign-in directory]], and [[scim|SCIM]] removes a leaver when their work account is turned off. [[single-sign-on|Single sign-on]] alone is not enough: without [[scim|SCIM]], an owner must also remove the person by hand. Teams and permissions are managed in one place, and every change keeps its author and date."
+   ],
+   "gains": [
+    "Code and its history stay with the organization when people leave",
+    "Access can follow work accounts and groups, including [[offboarding|offboarding]]",
+    "One place for reviews, [[pipeline|pipelines]] and security scanning",
+    "A clear record of who changed what, for audits and disputes"
+   ],
+   "costs": [
+    "On GitHub, connecting to a [[sign-in-directory|sign-in directory]] needs Enterprise Cloud, not the cheaper Team plan",
+    "Setting up [[single-sign-on|single sign-on]] takes an admin's help",
+    "Fully [[emu|managed accounts]] cannot publish public open source code"
+   ],
+   "before": "A developer leaves, and the booking site's code is in their personal GitHub account.",
+   "after": "Their work account is turned off, their access to the code is removed, and the code stays in the organization's shared account."
+  },
+  "who": {
+   "answer": "The tech lead and a second owner run it, whoever manages sign-in connects it, every developer and agent works in it, and leaders depend on its history without seeing it.",
+   "personas": [
+    {
+     "role": "Tech lead",
+     "icon": "shield",
+     "interaction": "configures the [[github-organization|organization]] as an owner",
+     "cares": "That access is right and nothing lives outside it.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "IT security",
+     "icon": "key",
+     "interaction": "connects [[single-sign-on|single sign-on]] and account syncing",
+     "cares": "That joiners and leavers flow through automatically.",
+     "frequency": "At setup, then rarely"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "uses it for every change",
+     "cares": "Fast access to the [[repository|repositories]] they need.",
+     "frequency": "Daily"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "never sees it but feels it when it fails",
+     "cares": "That their service's code is never lost.",
+     "frequency": "Only when something breaks"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The organization creates a shared account on the source host, such as a [[github-organization|GitHub organization]], names two owners, connects staff sign-in where the plan allows, and creates every [[repository|repository]] inside it.",
+   "zones": [
+    "Sign-in directory",
+    "Source host account",
+    "Repositories"
+   ],
+   "steps": [
+    {
+     "zone": 1,
+     "icon": "building",
+     "title": "Create the org",
+     "detail": "Billed to the org, not a person"
+    },
+    {
+     "zone": 1,
+     "icon": "people",
+     "title": "Two owners",
+     "detail": "Tech lead plus one more",
+     "arrow": "assign"
+    },
+    {
+     "zone": 0,
+     "icon": "key",
+     "title": "Connect sign-in",
+     "detail": "SAML or OIDC single sign-on",
+     "arrow": "link",
+     "person": "Sign-in admin"
+    },
+    {
+     "zone": 0,
+     "icon": "people",
+     "title": "Sync accounts",
+     "detail": "SCIM adds and removes people",
+     "arrow": "sync"
+    },
+    {
+     "zone": 1,
+     "icon": "shield",
+     "title": "Set defaults",
+     "detail": "Base permission: no access",
+     "arrow": "configure"
+    },
+    {
+     "zone": 2,
+     "icon": "git",
+     "title": "Create repositories",
+     "detail": "larkway/booking-service",
+     "arrow": "owned by org"
+    },
+    {
+     "zone": 0,
+     "icon": "lock",
+     "title": "Offboard by default",
+     "detail": "Removed by SCIM or an owner",
+     "arrow": "leaver"
+    }
+   ],
+   "walk": [
+    "The organization creates a shared account on the source host, such as a [[github-organization|GitHub organization]], and pays for it centrally, not on one person's card.",
+    "At least two named people are made owners, so one absence never locks everyone out. They require [[two-factor|two-factor sign-in]] for every member.",
+    "On a plan that supports it, whoever manages staff sign-in connects the host to the [[sign-in-directory|sign-in directory]] using [[single-sign-on|single sign-on]]. In an ordinary [[github-organization|GitHub organization]], people keep their own GitHub account and must also pass the work sign-in to reach the code.",
+    "[[scim|SCIM]] then lets the directory add and remove people automatically. With [[emu|Enterprise Managed Users]], it creates and suspends the GitHub accounts themselves. Without [[scim|SCIM]], an owner adds and removes people by hand.",
+    "The [[base-permission|base permission]] is set low, and teams decide who can reach which [[repository|repository]], so people see only what they need.",
+    "Every [[repository|repository]] is created inside the shared account. Personal accounts and outside [[fork|forks]] are not used for the organization's work.",
+    "When someone leaves, [[scim|SCIM]] removes them once their work account is turned off, or an owner does it the same day as part of [[offboarding|offboarding]]. The owner also replaces shared keys and tokens the person set up, because some, such as GitHub deploy keys, keep working after they go."
+   ],
+   "edge_cases": [
+    "What if the team is too small for a paid plan? A free organization still keeps code out of personal accounts. Sign-in is not connected, so removing leavers is a manual step that must be on the [[offboarding|offboarding]] checklist.",
+    "What if the team wants to publish open source code? Fully [[emu|managed accounts]] cannot create public content, so teams that publish openly use a standard organization with [[single-sign-on|single sign-on]], or keep a separate public organization.",
+    "What if the [[sign-in-directory|sign-in directory]] is down? Owners keep emergency access that does not depend on it, as covered in Two owners and emergency access (7.6)."
+   ]
+  },
+  "when": {
+   "answer": "It is needed before the first line of code is written, and it is very hard to fix after code has spread across personal accounts.",
+   "fit": [
+    "Any team writing code, infrastructure files or data scripts",
+    "Teams using AI coding agents, which need a governed place to work",
+    "Teams with contractors or volunteers who will eventually leave",
+    "Work that may be subject to an audit or a records request"
+   ],
+   "nofit": [
+    "Configuration done entirely inside a vendor product's admin screens",
+    "Personal learning projects unrelated to the organization's work",
+    "Large binary files such as video, which need a file store"
+   ],
+   "alternative": "GitLab and Bitbucket work the same way. Teams already deep in one vendor's tools sometimes use its built-in code host, which has a smaller ecosystem of add-on tools."
+  },
+  "example": {
+   "answer": "When a contract developer's engagement ended, their access stopped the same day and the booking code stayed in Larkway's organization with its full history.",
+   "story": [
+    "A contract developer spends two months at Larkway building invoicing for scheduled rides. They work only in Larkway's [[github-organization|organization]] on the code host, signing in with a contractor work account.",
+    "On the last day of the contract, Larkway turns off the work account as part of normal [[offboarding|offboarding]]. Because sign-in is connected, [[scim|SCIM]] suspends the code host account within minutes. No one has to remember a separate step.",
+    "Omar, the tech lead, checks the organization's [[audit-log|audit log]] and sees the suspension. Every commit, pull request and review the contractor made is still there.",
+    "A month later, a business customer disputes a booking fee. Nadia, who runs Larkway for Business, asks when the fee logic changed, and Omar answers from the history in two minutes.",
+    "Without an organization-owned host, the code might have lived in the contractor's own account, and Larkway would have had to ask for a copy and hope the history came with it."
+   ],
+   "timeline": [
+    {
+     "when": "Month 1",
+     "what": "Contractor joins with a work account"
+    },
+    {
+     "when": "Month 2",
+     "what": "Contract ends, account turned off"
+    },
+    {
+     "when": "Same day",
+     "what": "Code host access suspended"
+    },
+    {
+     "when": "Month 3",
+     "what": "Fee question answered from history"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "github-organization",
+    "term": "GitHub organization",
+    "def": "A shared account on GitHub that owns repositories and teams, instead of a single person's account."
+   },
+   {
+    "slug": "pipeline",
+    "term": "Pipeline",
+    "def": "An automated sequence of steps, such as checking code and then deploying it. On GitHub this is usually GitHub Actions."
+   },
+   {
+    "slug": "repository",
+    "term": "Repository",
+    "def": "A folder of files tracked by Git that keeps every past version and who changed it."
+   },
+   {
+    "slug": "fork",
+    "term": "Fork",
+    "def": "A copy of a repository under another account, which can drift from the original and stays with whoever owns it."
+   },
+   {
+    "slug": "sign-in-directory",
+    "term": "Sign-in directory",
+    "def": "The system that holds an organization's staff accounts and lets them sign in to other services, for example Google Workspace, Microsoft Entra ID or Okta."
+   },
+   {
+    "slug": "single-sign-on",
+    "term": "Single sign-on",
+    "def": "Signing in to many services with one work account, so access is controlled in one place."
+   },
+   {
+    "slug": "emu",
+    "term": "Enterprise Managed Users",
+    "def": "A GitHub Enterprise Cloud option where the organization's sign-in directory creates and controls every account. Managed accounts cannot create public content."
+   },
+   {
+    "slug": "scim",
+    "term": "SCIM",
+    "def": "A standard for automatically creating, updating and removing user accounts in another service when they change in the directory."
+   },
+   {
+    "slug": "base-permission",
+    "term": "Base permission",
+    "def": "The access every member of a GitHub organization gets to every repository by default, before team access is added."
+   },
+   {
+    "slug": "offboarding",
+    "term": "Offboarding",
+    "def": "The steps taken when someone leaves, such as turning off their accounts and removing their access."
+   },
+   {
+    "slug": "audit-log",
+    "term": "Audit log",
+    "def": "A record of actions taken in a system, such as who was added, removed or given access, and when."
+   },
+   {
+    "slug": "two-factor",
+    "term": "Two-factor sign-in",
+    "def": "Signing in with a password plus a second proof, such as a code from an app or a security key, so a stolen password is not enough."
+   }
+  ],
+  "sources": [
+   {
+    "title": "About Enterprise Managed Users (GitHub Docs)",
+    "url": "https://docs.github.com/en/enterprise-cloud@latest/admin/concepts/identity-and-access-management/enterprise-managed-users"
+   },
+   {
+    "title": "Setting base permissions for an organization (GitHub Docs)",
+    "url": "https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/setting-base-permissions-for-an-organization"
+   }
+  ],
+  "source_note": "Drawn from GitHub Docs on Enterprise Managed Users and organization base permissions, read 21 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Core text made neutral"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Tech lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: reviewed text"
+ },
+ "roles": {
+  "does": "tl",
+  "works_with": [
+   "sec",
+   "dev"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Code in personal accounts",
+   "Leavers keep access to the code",
+   "Repositories created outside the organization"
+  ],
+  "key_questions": [
+   "Is every repository owned by the organization?",
+   "When someone leaves, does their access end the same day?",
+   "If the code host locked us out tomorrow, do we have a recent copy?"
+  ],
+  "signs": [
+   "All code lives in the organization's account",
+   "Access follows work accounts"
+  ],
+  "measure": "Repositories outside the organization's account",
+  "depends_on": []
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Setting",
+    "text": "One account on the code host, owned and paid for by the organization. Every repository is created inside it."
+   },
+   {
+    "kind": "People",
+    "text": "At least two named owners, so one absence never locks everyone out."
+   },
+   {
+    "kind": "Setting",
+    "text": "Every member needs two-factor sign-in. New members see no code until a team gives them access."
+   },
+   {
+    "kind": "Written rule",
+    "text": "Whether people use their own logins or managed accounts, decided before the code spreads."
+   },
+   {
+    "kind": "Routine",
+    "text": "When someone leaves, their access ends the same day. An owner also replaces any shared keys and tokens they set up."
+   }
+  ],
+  "status": {
+   "have": "All code is in the organization's account, with two or more owners and two-factor sign-in for everyone. Leavers lose access the same day, and their shared keys are replaced.",
+   "partial": "The organization has an account, but some code sits outside it, it has one owner, two-factor sign-in is optional, or leavers keep access or working keys.",
+   "missing": "The organization has no account of its own. Code lives in personal accounts or on laptops."
+  },
+  "proof": [
+   {
+    "look_at": "Code outside the account",
+    "how": "Ask each team where its code, scripts and infrastructure files live. Compare the answers with the repositories in the account, and count any that are elsewhere.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "Members against staff",
+    "how": "Compare the account's members with the current staff and contractor list. Nobody who has left is still there.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "A leaver's access",
+    "how": "Take the most recent leaver. Compare their last day with the day access ended, and check that keys they set up were replaced. If nobody left, walk through the steps with a test account.",
+    "when": "Every 3 months"
+   }
+  ],
+  "proof_example": "All 14 repositories are in our account, and its 11 members match the staff list. The last contractor lost access on their final day, and the one key they had set up was replaced.",
+  "small_team": "A lone developer still uses an organization account, and names a trusted second owner outside the team. On a free plan, put removing leavers on the offboarding checklist (7.11)."
+ },
+ "see_also": [
+  {
+   "framework": "DORA capability catalog",
+   "item": "Version control",
+   "url": "https://dora.dev/capabilities",
+   "match": "covered"
+  },
+  {
+   "framework": "Microsoft Engineering Fundamentals Checklist",
+   "item": "Source control",
+   "url": "https://microsoft.github.io/code-with-engineering-playbook/engineering-fundamentals-checklist/",
+   "match": "covered"
+  }
+ ]
+}

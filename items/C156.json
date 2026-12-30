@@ -1,0 +1,430 @@
+{
+ "id": "C156",
+ "number": "11.9",
+ "previous_numbers": [],
+ "area": "AI-native building",
+ "name": "Register of agents and risk tiers",
+ "what": "Every background agent has an owner, a purpose, a risk tier (read, open pull requests, merge, deploy) and an off switch",
+ "needed_by": "First 90 days",
+ "owner_role": "Tech lead",
+ "notes": "Local agents on laptops are invisible to the rest of the team",
+ "risk": {
+  "level": "High",
+  "text": "A background agent with no owner or off switch keeps misbehaving until someone happens to notice."
+ },
+ "card": {
+  "story": "As a platform lead, I want every background agent registered with an owner, purpose, risk tier and off switch so that no agent runs unseen or unstoppable.",
+  "description": "An agent register lists every agent that runs without a person watching, what it can do and who answers for it. Risk tiers range from read only to deploy, and each has a way to stop it.",
+  "common": [
+   "Agent register in a shared list or a repository",
+   "Inventory of apps and bots on the code host, for example GitHub Apps or GitLab service accounts",
+   "NIST AI RMF Govern function"
+  ],
+  "open_source": [],
+  "decision": "The choice is where the register lives and which agents must be on it. The usual default is a file in a shared repository with owner, purpose, risk tier, data it can see, identity and how to stop it, and a rule that nothing runs unattended without an entry. A vendor's agent registry can replace the file once there are too many agents to track by hand. The tradeoff: a file is free and simple but only as honest as the people filling it in, while a registry finds agents by itself but only on the systems it can see."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "11.9",
+  "name": "Register of agents and risk tiers",
+  "what": {
+   "answer": "A register of agents is one list of every AI agent that runs without a person watching, recording its owner, purpose, identity, [[risk-tier|risk tier]] and how to switch it off.",
+   "category": "It is a governance record, kept in a repository file or in a vendor's agent registry, such as Microsoft's [[agent-365|Agent 365]]. It sits above agent identities (item 11.8) and activity logs (item 11.10), and it is the team's version of the [[ai-inventory|AI system inventory]] that the [[nist-ai-rmf|NIST AI Risk Management Framework]] calls for.",
+   "analogy": "It is like a company's vehicle list: each entry names who is responsible, how dangerous the vehicle is to operate, and where the keys are kept.",
+   "analogy_breaks": "Vehicles sit in a yard you can count, but agents can be started by anyone with a laptop, so the register only works if running an unregistered agent is against the rules."
+  },
+  "context": {
+   "center": "Agent register",
+   "boxes": [
+    {
+     "label": "Agent owner",
+     "relation": "registers each agent",
+     "side": "left"
+    },
+    {
+     "label": "Tech lead",
+     "relation": "assigns the tier",
+     "side": "left"
+    },
+    {
+     "label": "Agent identities",
+     "relation": "match the tier",
+     "side": "right"
+    },
+    {
+     "label": "Activity logs",
+     "relation": "show what ran",
+     "side": "right"
+    },
+    {
+     "label": "Security team",
+     "relation": "reviews the list",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, agents multiply quietly, nobody can say what is running or what it can touch, and when one misbehaves nobody knows who owns it or how to stop it.",
+   "paragraphs": [
+    "Background agents are easy to start. A developer sets one up to triage issues, a data engineer schedules one to refresh a report, someone else leaves one running overnight to fix tests. Each is reasonable. A year later there are fifteen, some with access nobody remembers granting. Agents running on personal laptops are invisible to everyone else unless they are written down.",
+    "[[risk-tier|Risk tiers]] make the register useful. A common ladder for coding agents is: read only, can open [[pull-request|pull requests]], can merge, can deploy. Each step up needs more review, a narrower purpose and a tested [[kill-switch|off switch]]. Power over code is not the only risk, so an agent moves up a tier if it can see private data, read content from outsiders, or send messages. The tier guides what the agent's identity may do, so the register and the permissions match. The [[nist-ai-rmf|NIST framework's]] Govern function asks organizations to keep this kind of inventory, with a named person responsible, and to plan how systems are retired."
+   ],
+   "gains": [
+    "Anyone can see every running agent and who owns it",
+    "Higher-risk agents get more review before they start",
+    "Every agent has a tested way to stop it",
+    "Audits and legal requests have one place to start"
+   ],
+   "costs": [
+    "Registering and reviewing agents adds steps before starting one",
+    "The register is only accurate if people follow the rule",
+    "Quarterly reviews take time from the tech lead and owners"
+   ],
+   "before": "An unknown agent comments on every pull request for a week before anyone finds who started it.",
+   "after": "The register shows the owner, the tier and the off switch, and the agent is paused in a minute."
+  },
+  "who": {
+   "answer": "Agent owners register their agents, the tech lead sets tiers and reviews the list, and security and records staff rely on it.",
+   "personas": [
+    {
+     "role": "Tech lead",
+     "icon": "list",
+     "interaction": "assigns tiers and runs the quarterly review",
+     "cares": "That no agent runs above its approved tier.",
+     "frequency": "Quarterly"
+    },
+    {
+     "role": "Developer",
+     "icon": "person",
+     "interaction": "registers the agents they own and keeps each entry current",
+     "cares": "A quick path to approval for low-risk agents.",
+     "frequency": "Each new agent"
+    },
+    {
+     "role": "Platform and operations lead",
+     "icon": "key",
+     "interaction": "builds the identity and off switch for each tier",
+     "cares": "That the off switch really works.",
+     "frequency": "Each new agent"
+    },
+    {
+     "role": "IT security",
+     "icon": "shield",
+     "interaction": "signs off merge and deploy tiers",
+     "cares": "Seeing everything that can change production.",
+     "frequency": "Quarterly"
+    },
+    {
+     "role": "Records and privacy",
+     "icon": "doc",
+     "interaction": "looks up which agents touch records",
+     "cares": "Knowing which agents touched which customer records.",
+     "frequency": "A few times a year"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Before an agent runs unattended, its owner adds an entry, the tech lead assigns a tier, the identity is built to match, and the off switch is tested.",
+   "zones": [
+    "Register",
+    "Setup",
+    "Ongoing"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Add an entry",
+     "detail": "Owner, purpose, trigger, data"
+    },
+    {
+     "zone": 0,
+     "icon": "flag",
+     "title": "Assign a tier",
+     "detail": "1 read, 2 PRs, 3 merge, 4 deploy",
+     "arrow": "review",
+     "person": "Tech lead assigns"
+    },
+    {
+     "zone": 1,
+     "icon": "key",
+     "title": "Match identity",
+     "detail": "Permissions capped at the tier",
+     "arrow": "build"
+    },
+    {
+     "zone": 1,
+     "icon": "alert",
+     "title": "Test off switch",
+     "detail": "Disable identity, confirm it stops",
+     "arrow": "before start"
+    },
+    {
+     "zone": 1,
+     "icon": "shield",
+     "title": "Extra sign-off",
+     "detail": "Tiers 3 and 4 need security",
+     "arrow": "if high tier",
+     "person": "Security approves"
+    },
+    {
+     "zone": 2,
+     "icon": "chart",
+     "title": "Compare with logs",
+     "detail": "Any unregistered agent flagged",
+     "arrow": "weekly"
+    },
+    {
+     "zone": 2,
+     "icon": "clock",
+     "title": "Quarterly review",
+     "detail": "Keep, lower tier or retire",
+     "arrow": "every quarter"
+    }
+   ],
+   "walk": [
+    "The owner adds an entry: who owns it, what it does, what starts it, what data it can see.",
+    "The tech lead assigns a [[risk-tier|risk tier]], from read only up to deploy, based on what the agent could break. Access to private data, content from outsiders or a way to send messages moves it up.",
+    "The platform lead builds the agent's identity with permissions no higher than its tier allows, and adds branch rules where the code host's permissions cannot separate opening a change from merging it.",
+    "Before the agent starts, the owner tests its [[kill-switch|off switch]], for example disabling its identity and confirming it stops.",
+    "Agents at the merge or deploy tiers also need security sign-off and a stronger reason to exist. Even then, an agent never merges its own work, only changes that people have already approved (item 11.3).",
+    "Each week, activity logs are compared with the register, and any agent that ran without an entry is flagged.",
+    "Each quarter, owners confirm each agent is still needed. Unused agents are retired, and their entries are kept for the retention period."
+   ],
+   "edge_cases": [
+    "What about a developer's interactive agent session? It is not registered, because a person is watching. The register is for agents that run unattended.",
+    "What if an agent's job grows? Its tier is reviewed again before its permissions change.",
+    "What if the owner leaves? The leaving checklist includes a search of the register, so a new owner is named or the agent is stopped by the person's last day. The quarterly review catches any that were missed."
+   ]
+  },
+  "when": {
+   "answer": "It is needed as soon as the first agent runs without a person watching, usually in the first 90 days.",
+   "fit": [
+    "Scheduled or event-driven background agents",
+    "Agents that open pull requests or post messages",
+    "Any agent that can merge or deploy",
+    "Agents run by vendors on the team's systems"
+   ],
+   "nofit": [
+    "Interactive sessions where a person approves each step",
+    "Chat assistants with no tools"
+   ],
+   "alternative": "Interactive sessions are covered by the sandbox, approved tools and activity logs instead of the register."
+  },
+  "example": {
+   "answer": "Comparing activity logs with the register found an unregistered overnight agent with deploy access, and it was stopped and rebuilt with less access before it caused harm.",
+   "story": [
+    "Larkway's register listed six agents, from a read-only report checker to a tier 2 agent that opens pull requests for dependency updates.",
+    "In the weekly comparison, the activity logs showed a seventh agent running at night under a [[service-account|service account]]. It was not in the register.",
+    "Omar, the tech lead, traced it to an experiment a former contractor had set up to fix failing tests overnight. The service account could deploy to the test environment for the scheduled rides booking service, which made it tier 4 in practice.",
+    "The platform lead disabled the account the same morning. The team decided the job was useful, re-created it as a tier 2 agent that only opens pull requests, registered it with an owner, and tested its off switch.",
+    "Without the register, the agent would have kept running with deploy access and no owner, until something it deployed went wrong."
+   ],
+   "timeline": [
+    {
+     "when": "Monday",
+     "what": "Logs show an unregistered agent"
+    },
+    {
+     "when": "Monday",
+     "what": "Traced to former contractor's test"
+    },
+    {
+     "when": "Monday",
+     "what": "Service account disabled"
+    },
+    {
+     "when": "Thursday",
+     "what": "Rebuilt as tier 2 with owner"
+    },
+    {
+     "when": "Thursday",
+     "what": "Off switch tested and recorded"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "risk-tier",
+    "term": "Risk tier",
+    "def": "A level that says how much harm an agent could do, which sets how much review it needs and what access it gets.",
+    "example": "for example, read only, open pull requests, merge, deploy"
+   },
+   {
+    "slug": "agent-365",
+    "term": "Agent 365",
+    "def": "Microsoft's registry and control center for AI agents across an organization, including agents not made by Microsoft. Other vendors and open source tools offer similar registries, and a simple file in a repository also works."
+   },
+   {
+    "slug": "ai-inventory",
+    "term": "AI system inventory",
+    "def": "An organized list of AI systems with their documentation, owners and contacts, so an organization knows what it runs."
+   },
+   {
+    "slug": "nist-ai-rmf",
+    "term": "NIST AI Risk Management Framework",
+    "def": "Voluntary US guidance from the National Institute of Standards and Technology on managing AI risk. Its Govern function covers inventories and accountability. Version 1.0 dates from 2023. A draft version 2.0, released in December 2026, is renamed the Super Intelligence Risk Management Framework."
+   },
+   {
+    "slug": "kill-switch",
+    "term": "Off switch",
+    "def": "A tested way to stop an agent quickly, such as disabling its identity or turning off its schedule."
+   },
+   {
+    "slug": "pull-request",
+    "term": "Pull request",
+    "def": "A request on a code host such as GitHub, GitLab or Bitbucket to merge a set of changes, often shortened to PR. Reviewers read it and approve before it is merged."
+   },
+   {
+    "slug": "service-account",
+    "term": "Service account",
+    "def": "An account used by software rather than a person, so a program can sign in and do its job."
+   }
+  ],
+  "sources": [
+   {
+    "title": "AI RMF Playbook: Govern (NIST)",
+    "url": "https://airc.nist.gov/airmf-resources/playbook/govern/"
+   },
+   {
+    "title": "Agent registry convergence (Microsoft Learn)",
+    "url": "https://learn.microsoft.com/en-us/entra/agent-id/agent-registry-convergence"
+   },
+   {
+    "title": "Technology Radar Vol. 35, November 2026 (Thoughtworks)",
+    "url": "https://www.thoughtworks.com/content/dam/thoughtworks/documents/radar/2026/11/tr_technology_radar_vol_35_en.pdf"
+   }
+  ],
+  "source_note": "Drawn from the NIST AI RMF Playbook, Microsoft Learn on the Agent 365 registry and the Thoughtworks Technology Radar of November 2026, read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Tech lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "tl",
+  "works_with": [
+   "sec",
+   "dev",
+   "plat"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": [
+   "many_teams"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "Nobody knows how many agents are running",
+   "High-risk agents with no extra controls",
+   "Agents left running after their purpose ends"
+  ],
+  "key_questions": [
+   "Which agents run, who owns them, and how risky are they?",
+   "When was each last reviewed?"
+  ],
+  "signs": [
+   "Every agent is registered with an owner and tier",
+   "High-tier agents have extra controls"
+  ],
+  "measure": "Agents running that are not in the register",
+  "depends_on": [
+   "C155"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Record",
+    "text": "One register, in a file or a vendor's tool. Each entry gives the owner, purpose, what starts the agent, the data it sees, its identity, its risk tier and how to stop it."
+   },
+   {
+    "kind": "Written rule",
+    "text": "Nothing runs unattended without an entry. The tech lead assigns the tier, from read only up to deploy, and permissions never go above it."
+   },
+   {
+    "kind": "People",
+    "text": "Security signs off on agents at the merge and deploy tiers. Even then, an agent never merges its own work (11.3)."
+   },
+   {
+    "kind": "Setting",
+    "text": "An off switch for every agent, which its owner tries before the agent starts."
+   },
+   {
+    "kind": "Routine",
+    "text": "Compare the activity logs with the register weekly. Owners confirm each quarter that the agent is still needed, and a leaver's agents get a new owner or stop."
+   }
+  ],
+  "status": {
+   "have": "Every unattended agent is registered with an owner, purpose, tier and off switch, and security signs off on the high tiers. The register is compared with the logs weekly and reviewed each quarter.",
+   "partial": "There is a list or a rule, but some agents are not on it, entries lack an owner, tier or off switch, high tiers get no extra sign-off, or nobody keeps it current.",
+   "missing": "There is no list of unattended agents and no rule that they need one."
+  },
+  "proof": [
+   {
+    "look_at": "Agents in the logs",
+    "how": "List every agent that ran unattended in the past week. Count any with no entry in the register.",
+    "when": "Weekly"
+   },
+   {
+    "look_at": "An off switch",
+    "how": "Start one agent on a harmless test job, then stop it using only what its entry says. It stops.",
+    "when": "Every 6 months, a different agent each time"
+   },
+   {
+    "look_at": "Tiers against access",
+    "how": "Compare what each agent's identity is allowed to do with its tier. None can do more, and merge or deploy agents have a security sign-off.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "All seven agents in last week's logs are registered. The test job stopped within a minute. One agent could do more than its tier allows, so its access was cut the same day."
+ },
+ "see_also": []
+}

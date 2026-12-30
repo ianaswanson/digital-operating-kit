@@ -1,0 +1,489 @@
+{
+ "id": "C120",
+ "number": "9.2",
+ "previous_numbers": [],
+ "area": "Running the team",
+ "name": "Training plan",
+ "what": "What each person will learn next, how, and how much work time is set aside, plus a yearly security and phishing practice for everyone",
+ "needed_by": "First 90 days",
+ "owner_role": "Team manager",
+ "notes": "A shared starting session is a common first step. Review suggested combining into 9.5",
+ "risk": {
+  "level": "Medium",
+  "text": "Skills with AI tools and the stack stay uneven, so quality and speed depend on who happened to do the work."
+ },
+ "card": {
+  "story": "As a new team member, I want a training plan that starts with a shared session and continues per person so that I keep growing in the skills the team needs.",
+  "description": "The training plan sets one or two learning goals for each person, taken from the gaps in the skills map, with a method for each and work time set aside. Everyone also does a short security and phishing practice each year.",
+  "common": [
+   "Individual development plans",
+   "Vendor learning paths, for example AWS Skill Builder, Microsoft Learn or GitHub Learn",
+   "Pairing and stretch tasks on real work",
+   "A shared starting workshop",
+   "A short yearly security and phishing practice"
+  ],
+  "open_source": [],
+  "decision": "Choose how learning gets protected time, who picks the goals, and what security practice everyone does. The usual default is one or two goals per person per cycle, chosen from the skills map (9.5) with their manager, about 10 percent of hours booked on the work board, and a short security and phishing practice once a year. The tradeoff: delivery slows a little now, in return for fewer tasks only one person can do. Studies found that neither a yearly course nor fake phishing emails do much to change who clicks, so the practice is best aimed at fast reporting. Fake emails can also cost trust."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "9.2",
+  "name": "Training plan",
+  "what": {
+   "answer": "A training plan is a written schedule of what each person on the team will learn next, how they will learn it, and how much work time is set aside for it. It also holds the one thing everyone practices each year: security, including [[phishing|phishing]].",
+   "category": "It is a people process, kept as a short document per person plus a team calendar. It sits next to the [[skills-map|skills map]], which shows the gaps, and the [[hiring-plan|hiring plan]], which covers gaps that training cannot close in time.",
+   "analogy": "It is like a training schedule for a sports team: everyone attends the same preseason camp, then each player gets drills for the weak spots the coach saw.",
+   "analogy_breaks": "A coach sets the drills, but here each person helps choose their own goals and the team lead mostly protects the time."
+  },
+  "context": {
+   "center": "Training plan",
+   "boxes": [
+    {
+     "label": "Skills map",
+     "relation": "shows the gaps",
+     "side": "left"
+    },
+    {
+     "label": "Shared workshop",
+     "relation": "starts the plan",
+     "side": "left"
+    },
+    {
+     "label": "Team member",
+     "relation": "picks their goals",
+     "side": "left"
+    },
+    {
+     "label": "Planning cycle",
+     "relation": "reserves the time",
+     "side": "right"
+    },
+    {
+     "label": "Training budget",
+     "relation": "pays for courses",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without a plan, learning happens only when someone has spare time, which on a busy small team means it stops after the first workshop.",
+   "paragraphs": [
+    "A team is new to some of the ways it now has to work. A two-day workshop gives everyone the same starting picture, but nobody leaves it able to run [[ci|continuous integration]], an accessibility test or a data [[pipeline|pipeline]] alone. Skills grow through repeated practice over months. If that practice is not scheduled, delivery pressure eats it, and the same two people end up doing every hard task.",
+    "A training plan names the goal, the method and the hours. It turns 'I should learn cloud networking' into 'four hours a week for six weeks on one vendor learning path, then pair on the next network change'.",
+    "Security practice is for everyone, because one stolen sign-in can expose customers' data. Hopes should be modest. One study followed more than 14,000 employees for 15 months, and another tested over 19,500 health care staff for eight months. Both found that training shown after someone fell for a fake [[phishing|phishing]] email did little to stop the next click. The second also found no clear link between having just done a yearly course and clicking less. In the first, warnings on suspicious emails and a button to report them did help. So practice works best on reporting fast, backed by sign-in that a fake page cannot steal (5.5)."
+   ],
+   "gains": [
+    "Learning time is planned like any other work, so it survives busy weeks",
+    "Training money goes to the gaps that matter, not the loudest request",
+    "People can see their own growth, which helps keep them",
+    "Fewer tasks depend on one person"
+   ],
+   "costs": [
+    "Delivery slows a little while people learn",
+    "Someone must check progress every few weeks, or the plan goes stale",
+    "Paid courses and certifications need budget approval"
+   ],
+   "before": "Six months after the workshop, only one developer can deploy, because only they had time to practice.",
+   "after": "Each person has one learning goal per cycle, and three people can now deploy."
+  },
+  "who": {
+   "answer": "Each team member shapes their own plan, the team manager keeps the team view and approves time and money, and the tech lead points out the riskiest technical gaps.",
+   "personas": [
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "writes and follows their own plan",
+     "cares": "Time to learn that does not vanish when a deadline appears.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Tech lead",
+     "icon": "people",
+     "interaction": "points out the riskiest technical gaps",
+     "cares": "That the riskiest gaps get covered first.",
+     "frequency": "Every cycle"
+    },
+    {
+     "role": "Data engineer",
+     "icon": "chart",
+     "interaction": "uses it to learn tools outside their background",
+     "cares": "Learning enough Git and testing to ship [[pipeline|pipeline]] changes safely.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Team manager",
+     "icon": "money",
+     "interaction": "keeps the team view and approves fees and hours",
+     "cares": "That training spend closes real risk.",
+     "frequency": "Twice a year"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "never sees it but feels it when it fails",
+     "cares": "That a fix does not wait for the one person who knows the system.",
+     "frequency": "Only when something breaks"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Gaps from the [[skills-map|skills map]] become one or two goals per person, each with a method and a time budget, reviewed at the end of every work cycle.",
+   "zones": [
+    "Workshop",
+    "Planning",
+    "Daily work"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "people",
+     "title": "Run the workshop",
+     "detail": "2 days, whole team"
+    },
+    {
+     "zone": 1,
+     "icon": "search",
+     "title": "Read the gaps",
+     "detail": "Skills map: blanks, single names",
+     "arrow": "self-ratings"
+    },
+    {
+     "zone": 1,
+     "icon": "person",
+     "title": "Set goals",
+     "detail": "1 or 2 goals per person, per cycle",
+     "arrow": "pick gaps",
+     "person": "Each member chooses"
+    },
+    {
+     "zone": 1,
+     "icon": "list",
+     "title": "Choose methods",
+     "detail": "Course, pairing or stretch task",
+     "arrow": "for each goal"
+    },
+    {
+     "zone": 1,
+     "icon": "clock",
+     "title": "Book the time",
+     "detail": "10 percent of hours, on the board",
+     "arrow": "reserve",
+     "person": "Manager approves"
+    },
+    {
+     "zone": 2,
+     "icon": "code",
+     "title": "Practice on work",
+     "detail": "Pair on a real ticket",
+     "arrow": "apply"
+    },
+    {
+     "zone": 2,
+     "icon": "chat",
+     "title": "Share back",
+     "detail": "15-minute show and tell",
+     "arrow": "teach"
+    },
+    {
+     "zone": 1,
+     "icon": "check",
+     "title": "Review and reset",
+     "detail": "Update skills map each cycle",
+     "arrow": "cycle ends"
+    },
+    {
+     "zone": 2,
+     "icon": "mail",
+     "title": "Practice security",
+     "detail": "Spot, report, say if you clicked",
+     "arrow": "once a year",
+     "person": "Everyone takes part"
+    }
+   ],
+   "walk": [
+    "Many teams begin with a shared session, such as a two-day workshop that follows one change from idea to production. It shows each person where they feel least sure.",
+    "The team manager reads the [[skills-map|skills map]] and looks for empty cells and for skills only one person has.",
+    "Each person picks one or two goals from those gaps. The person chooses, because people finish goals they picked.",
+    "Each goal gets a method: a vendor learning path such as AWS Skill Builder, Microsoft Learn or GitHub Learn, [[pair-programming|pair programming]] with someone who knows it, or a [[stretch-task|stretch task]] on a real ticket.",
+    "Learning hours go on the work board like any other task. The manager approves the hours and any course fees.",
+    "The person applies the skill on real work as soon as possible, ideally pairing on a live ticket.",
+    "At a short show and tell, the learner teaches one thing to the team.",
+    "At the end of each work cycle, the person updates their column in the [[skills-map|skills map]] and picks the next goal.",
+    "Once a year, and when someone joins, everyone spends under an hour on security: what a suspicious message looks like, how to report one, and who to tell at once if they clicked. That report starts the security incident steps (7.14)."
+   ],
+   "edge_cases": [
+    "What if a deadline hits mid-cycle? The manager can pause learning time for that cycle, but the pause is written down and the time comes back next cycle.",
+    "What if nobody on the team knows the skill? The plan uses a course or outside expert help, and the gap may move to the [[hiring-plan|hiring plan]].",
+    "Should the team send fake [[phishing|phishing]] emails? They show how many people report and how fast, and some customers or rules expect them. They can also embarrass people and break trust. The UK's National Cyber Security Centre says to check with HR first, count reports as well as clicks, and never punish people who click. A gentler option is to have staff write their own examples."
+   ]
+  },
+  "when": {
+   "answer": "It fits any team whose work needs skills the team does not fully have yet, which is every new team.",
+   "fit": [
+    "A new team after its first shared workshop",
+    "People moving into unfamiliar work, such as a data engineer learning deployment",
+    "Any skill held by only one person",
+    "Before a new platform or tool arrives"
+   ],
+   "nofit": [
+    "A one-off fact someone can look up in five minutes",
+    "A skill needed next week, with no time to learn it",
+    "Required courses outside digital work that HR already schedules"
+   ],
+   "alternative": "For skills needed right away, teams bring in outside expert help or a contractor and pair with them so the knowledge stays."
+  },
+  "example": {
+   "answer": "Larkway's data engineer used a planned six-week goal to learn deployment, so a business dashboard fix did not wait for the one developer who knew how.",
+   "story": [
+    "After a shared workshop, the [[skills-map|skills map]] showed that only one developer could deploy the team's data [[pipeline|pipelines]]. The data engineer set a goal for the next cycle: deploy a [[pipeline|pipeline]] change alone.",
+    "The plan gave them four hours a week for six weeks. They worked through a course on the team's build and deploy tool, then paired with the developer on two real changes. The manager approved the hours and put them on the board.",
+    "In week five, the head of Larkway for Business reported that business customers' dashboards showed last month's airport trips twice. The developer was on leave. The data engineer found the bad join, fixed it, and deployed the change through the [[pipeline|pipeline]] themselves.",
+    "At the show and tell they walked the team through the fix. Their rating in the [[skills-map|skills map]] moved from 'learning' to 'can do alone'.",
+    "Without the plan, the dashboards would have stayed wrong until the developer returned, and travel managers would have questioned their monthly invoices."
+   ],
+   "timeline": [
+    {
+     "when": "Week 0",
+     "what": "Skills map shows one person can deploy"
+    },
+    {
+     "when": "Weeks 1-3",
+     "what": "Course on the deploy tool"
+    },
+    {
+     "when": "Week 4",
+     "what": "Pairs on two real changes"
+    },
+    {
+     "when": "Week 5",
+     "what": "Fixes dashboard alone while dev is away"
+    },
+    {
+     "when": "Week 6",
+     "what": "Skills map rating updated"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "skills-map",
+    "term": "Skills map",
+    "def": "A table listing the skills the team needs down one side and each person across the top, with a rating in each cell. It shows gaps and skills held by only one person."
+   },
+   {
+    "slug": "hiring-plan",
+    "term": "Hiring plan",
+    "def": "A plan for which skill gaps the team will fill by hiring or contracting rather than by training current staff."
+   },
+   {
+    "slug": "ci",
+    "term": "Continuous integration (CI)",
+    "def": "Automatically building and testing every code change as soon as it is pushed, so problems show up within minutes."
+   },
+   {
+    "slug": "pipeline",
+    "term": "Pipeline",
+    "def": "An automated sequence of steps that moves code or data from one stage to the next, such as test, then deploy. A data pipeline moves and reshapes data on a schedule."
+   },
+   {
+    "slug": "pair-programming",
+    "term": "Pair programming",
+    "def": "Two people working on the same task at one screen, one typing and one reviewing, swapping often. It spreads knowledge quickly."
+   },
+   {
+    "slug": "stretch-task",
+    "term": "Stretch task",
+    "def": "A real piece of work chosen because it is slightly beyond what the person can already do, with help available.",
+    "example": "for example, a designer writing their first automated accessibility check"
+   },
+   {
+    "slug": "phishing",
+    "term": "Phishing",
+    "def": "A message that pretends to come from someone you trust, to get you to click a link, share a password or send money.",
+    "example": "for example, an email that looks like the payroll system asking you to sign in again"
+   }
+  ],
+  "sources": [
+   {
+    "title": "GitHub Learn (GitHub Skills now redirects here)",
+    "url": "https://learn.github.com/skills"
+   },
+   {
+    "title": "Microsoft Learn training",
+    "url": "https://learn.microsoft.com/en-us/training/"
+   },
+   {
+    "title": "SFIA 9 (Skills Framework for the Information Age)",
+    "url": "https://sfia-online.org/en/sfia-9"
+   },
+   {
+    "title": "Phishing in Organizations: Findings from a Large-Scale and Long-Term Study (arXiv)",
+    "url": "https://arxiv.org/abs/2112.07498"
+   },
+   {
+    "title": "Understanding the Efficacy of Phishing Training in Practice (UC San Diego)",
+    "url": "https://sysnet.ucsd.edu/~voelker/pubs/phishtrain-oakland25.pdf"
+   },
+   {
+    "title": "Phishing attacks: defending your organisation (UK National Cyber Security Centre)",
+    "url": "https://www.ncsc.gov.uk/guidance/phishing"
+   }
+  ],
+  "source_note": "Drawn from GitHub Learn, Microsoft Learn and the SFIA 9 framework pages, read 23 December 2026, and two studies of phishing training and the UK National Cyber Security Centre's phishing guidance, read 25 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Added a yearly security and phishing practice, with the evidence on fake phishing emails"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Reviewed: independent review of this round's changes applied"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Team manager",
+  "last_reviewed": "2026-12-25",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "General practice",
+  "reach": "Any team",
+  "travels": "Human work"
+ },
+ "roles": {
+  "does": "tm",
+  "works_with": [
+   "tl",
+   "hr",
+   "dev",
+   "sec"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Training budget unspent",
+   "Training chosen with no link to the skills map",
+   "Courses taken but skills never used"
+  ],
+  "key_questions": [
+   "Which gaps on our skills map does this year's training close?",
+   "How do we share what people learn?",
+   "Does everyone know how to report a suspicious message, and when did we last practice?"
+  ],
+  "signs": [
+   "Training follows the skills map",
+   "People apply what they learned within a cycle",
+   "Suspicious messages get reported, and nobody is punished for clicking"
+  ],
+  "measure": "Skills gaps closed this year",
+  "depends_on": [
+   "C123"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "One or two learning goals for each person, tied to a gap on the skills map (9.5)."
+   },
+   {
+    "kind": "Setting",
+    "text": "Learning hours booked on the work board like any other task."
+   },
+   {
+    "kind": "People",
+    "text": "A manager who agrees on the goals with each person, and approves hours and course fees."
+   },
+   {
+    "kind": "Routine",
+    "text": "A short security practice once a year, and when someone joins: what a suspicious message looks like, how to report it, and who to tell after a click."
+   }
+  ],
+  "status": {
+   "have": "Everyone has a current goal with hours booked, and the yearly security practice has a date.",
+   "partial": "Some people have goals, or there are goals with no time set aside, or the security practice has no date.",
+   "missing": "Training happens only when someone asks for a course."
+  },
+  "proof": [
+   {
+    "look_at": "Finished goals",
+    "how": "List the goals from last cycle. Each one names the real work where the person used the skill.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Hours used",
+    "how": "Compare the learning hours booked on the board with the hours spent.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Reported messages",
+    "how": "Count the suspicious messages people reported and how fast. Do not list who clicked.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "Five of six goals finished and used on live work. People reported nine suspicious messages, most within an hour.",
+  "small_team": "With two or three people, pairing on real work can be the whole plan. Keep the yearly security practice."
+ },
+ "see_also": [
+  {
+   "framework": "AWS Well-Architected DevOps Guidance",
+   "item": "Personal and professional development",
+   "url": "https://docs.aws.amazon.com/wellarchitected/latest/devops-guidance/the-devops-sagas.html",
+   "match": "covered"
+  },
+  {
+   "framework": "DORA capability catalog",
+   "item": "Learning culture",
+   "url": "https://dora.dev/capabilities",
+   "match": "covered"
+  },
+  {
+   "framework": "OWASP SAMM v2",
+   "item": "Education & Guidance",
+   "url": "https://owaspsamm.org/model/",
+   "match": "partial"
+  }
+ ]
+}

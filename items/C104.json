@@ -1,0 +1,471 @@
+{
+ "id": "C104",
+ "number": "7.8",
+ "previous_numbers": [],
+ "area": "Security and compliance",
+ "name": "Threat modeling",
+ "what": "A session of about an hour per service, while it is being designed, on what could go wrong",
+ "needed_by": "Before first launch",
+ "owner_role": "Tech lead",
+ "notes": "",
+ "risk": {
+  "level": "Medium",
+  "text": "Obvious attack paths are missed at design time and found later by attackers or auditors, forcing costly rework."
+ },
+ "card": {
+  "story": "As a developer, I want a short session on what could go wrong before building a service so that we design out the biggest risks instead of patching them later.",
+  "description": "Threat modeling is a structured conversation about how a service could be attacked or misused. The team sketches the system, lists threats and decides which controls to add, in about an hour.",
+  "common": [
+   "STRIDE method",
+   "Threat Modeling Manifesto",
+   "Data flow diagram kept in the repo"
+  ],
+  "open_source": [
+   "OWASP Threat Dragon (Apache 2.0), diagram based threat models",
+   "pytm (MIT), threat models as code"
+  ],
+  "decision": "Choose which work gets a threat modeling session, and how deep it goes. The usual default is about an hour at design time for each new service, before its first launch, and again when a change adds personal data, a new connection or AI features, using a checklist such as STRIDE. Keep the diagram and threat list in the repository with the design decisions. The tradeoff: short, regular sessions keep pace with the code but miss some depth, so a high-risk service may need a second session with a security specialist."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "7.8",
+  "name": "Threat modeling",
+  "what": {
+   "answer": "Threat modeling is a structured team session of about an hour, held while a service is being designed, where the team sketches how it works, lists what could go wrong, and decides what to do about each risk.",
+   "category": "It is a practice: a meeting with a method and a simple diagram, not a product. Free tools such as OWASP Threat Dragon, the Microsoft Threat Modeling Tool or pytm help draw and record it. It sits early in design, before the [[security-review|security review]] that checks the built service.",
+   "analogy": "It is like a building inspector walking the plans with the architect before construction, asking where a fire would spread and where a burglar would get in.",
+   "analogy_breaks": "Buildings rarely change after they open, but software changes weekly, so the model is revisited whenever the design changes."
+  },
+  "context": {
+   "center": "Threat modeling",
+   "boxes": [
+    {
+     "label": "Design sketch",
+     "relation": "is the input",
+     "side": "left"
+    },
+    {
+     "label": "Developers",
+     "relation": "draw the diagram",
+     "side": "left"
+    },
+    {
+     "label": "Researcher",
+     "relation": "brings misuse cases",
+     "side": "left"
+    },
+    {
+     "label": "Backlog",
+     "relation": "receives fixes",
+     "side": "right"
+    },
+    {
+     "label": "Security review",
+     "relation": "checks it later",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, obvious attack paths are missed at design time and found later by attackers or auditors, when fixing them means rework.",
+   "paragraphs": [
+    "Most security problems are design problems. A file upload that accepts any file type. An admin page reachable from the internet. A screen that lets one customer see another's bookings by changing a number in the address. Each is cheap to avoid on a whiteboard and expensive to fix after launch.",
+    "Threat modeling makes the team ask four questions on purpose, the ones in the [[manifesto|Threat Modeling Manifesto]]: What are we working on? What can go wrong? What are we going to do about it? Did we do a good enough job? An hour spent on those questions often removes the biggest risks before any code exists. Many small teams choose short, regular sessions over one long, thorough one, because the design keeps changing."
+   ],
+   "gains": [
+    "Risks are designed out instead of patched later",
+    "The whole team learns to think like an attacker",
+    "A short written record shows reviewers what was considered",
+    "Security work lands in the backlog with the feature, not after it"
+   ],
+   "costs": [
+    "About an hour of the team's time per service or big change",
+    "The first sessions feel slow until the method is familiar",
+    "It finds design risks, not coding bugs, so testing is still needed"
+   ],
+   "before": "A penetration tester finds that anyone can download any company's monthly ride report.",
+   "after": "The team spots that risk on the whiteboard and adds an ownership check in the first build."
+  },
+  "who": {
+   "answer": "The tech lead runs it and keeps the record, developers and the designer and researcher take part, security staff may join for high-risk services, and the service owner accepts any risk left open.",
+   "personas": [
+    {
+     "role": "Tech lead",
+     "icon": "shield",
+     "interaction": "runs the session and keeps the record",
+     "cares": "That the biggest risks have an owner and a fix.",
+     "frequency": "Each new service or big change"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "draws the diagram and builds the fixes",
+     "cares": "Knowing about a risk before writing the code.",
+     "frequency": "A few times a quarter"
+    },
+    {
+     "role": "Designer and researcher",
+     "icon": "people",
+     "interaction": "adds how real people might misuse it",
+     "cares": "That safety fixes do not make the service harder for customers.",
+     "frequency": "A few times a quarter"
+    },
+    {
+     "role": "IT security",
+     "icon": "eye",
+     "interaction": "joins for high-risk services",
+     "cares": "Consistent methods across the company.",
+     "frequency": "A few times a year"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "approves accepted risks",
+     "cares": "Knowing which risks were left open and why.",
+     "frequency": "Each new service"
+    }
+   ]
+  },
+  "how": {
+   "answer": "In about an hour, the team draws how data flows through the service, walks each part with a checklist of threat types, and turns the important threats into backlog items with owners.",
+   "zones": [
+    "Whiteboard session",
+    "Backlog",
+    "Later"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Draw the system",
+     "detail": "Browser, API, database, storage"
+    },
+    {
+     "zone": 0,
+     "icon": "lock",
+     "title": "Mark boundaries",
+     "detail": "Internet to app, app to database",
+     "arrow": "then"
+    },
+    {
+     "zone": 0,
+     "icon": "search",
+     "title": "Walk with STRIDE",
+     "detail": "6 threat types per element",
+     "arrow": "for each part"
+    },
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "Rank the threats",
+     "detail": "High, medium, low",
+     "arrow": "list"
+    },
+    {
+     "zone": 1,
+     "icon": "flag",
+     "title": "Decide each one",
+     "detail": "Fix, reduce, accept or transfer",
+     "arrow": "decide",
+     "person": "Owner accepts risk"
+    },
+    {
+     "zone": 1,
+     "icon": "check",
+     "title": "Create the work",
+     "detail": "Issue label: security",
+     "arrow": "add to backlog"
+    },
+    {
+     "zone": 2,
+     "icon": "clock",
+     "title": "Revisit the model",
+     "detail": "When the design changes",
+     "arrow": "on change"
+    }
+   ],
+   "walk": [
+    "Someone draws a [[data-flow-diagram|data flow diagram]], on a whiteboard or in a free tool: the customer's browser or phone, the app, the database, file storage and any outside service, with arrows for data moving between them.",
+    "The team marks each [[trust-boundary|trust boundary]], where data crosses from a less trusted place to a more trusted one, such as from the internet into the app.",
+    "They walk each part with [[stride|STRIDE]], asking six questions in turn: can someone pretend to be someone else, change data, deny what they did, see data they should not, make it stop working for others, or gain powers they should not have? For AI features, teams often add a checklist such as the [[owasp-llm|OWASP Top 10 for LLM Applications]], and they ask how a signed-in user could misuse the feature on purpose.",
+    "Each threat gets a rough rating by how likely and how harmful it is.",
+    "For each important threat the team picks a response: fix it, reduce it, accept it, or move it to someone else, for example a vendor. The service owner approves each accepted risk, and it goes on the list of accepted risks with a review date (7.1).",
+    "Fixes become issues in the backlog, labeled so they are not lost. The diagram and decisions are saved in the [[repository|repository]] next to the code and the design decision records.",
+    "The model is updated when the design changes, such as adding payments, a new data source or an AI feature, not just once."
+   ],
+   "edge_cases": [
+    "What if nobody on the team is a security expert? The method is designed for non-experts. A checklist and a facilitator are enough to start.",
+    "What if the hour runs out? Stop there. Teams usually fix the top few threats and record the rest with owners. A high-risk service gets a second session, not a longer first one.",
+    "What if the service is a bought product? Model how it connects to the company's data and accounts, which is the part the team controls."
+   ]
+  },
+  "when": {
+   "answer": "Hold it while a new service is being designed, always before its first launch, and again before any change that adds new data, users or connections.",
+   "fit": [
+    "New services, especially ones open to the public",
+    "Features that handle personal data, payments or uploads",
+    "New connections to other systems or vendors",
+    "Adding AI agents or models that can act on data"
+   ],
+   "nofit": [
+    "Small content or styling changes",
+    "Throwaway prototypes with fake data that will not go live"
+   ],
+   "alternative": "For small changes, a few security questions in the [[pull-request|pull request]] template stand in for a full session."
+  },
+  "example": {
+   "answer": "A one-hour session on a new monthly ride report found that companies could see each other's reports, and the fix went into the first build.",
+   "story": [
+    "In December, twelve weeks before scheduled rides for business launches, Larkway's team is designing a monthly ride report. Travel managers will download it, and it lists each staff member's rides, pickup addresses and costs. The tech lead books an hour before any code is written.",
+    "A developer sketches the flow on a whiteboard: browser, business portal, report job, storage, and the download link. The designer and researcher points out that large companies have several travel managers, and some should see only their own department.",
+    "Walking the storage step with [[stride|STRIDE]], the team spots an information disclosure risk: if report files are named by a simple number, anyone could guess another company's report. They also note a spoofing risk if download links are emailed and forwarded.",
+    "Both become issues: check company and department on every download, store files under random names, and make links expire after a day. The head of Larkway for Business accepts one low risk about reports kept for a year, and it goes on the list of accepted risks.",
+    "In February, the outside penetration test checks the business portal and finds nothing serious in the reports. Without the session, the guessable file names could have reached production with staff home addresses inside."
+   ],
+   "timeline": [
+    {
+     "when": "8 Dec, 10am",
+     "what": "One-hour session with whiteboard"
+    },
+    {
+     "when": "8 Dec, noon",
+     "what": "Five security issues added"
+    },
+    {
+     "when": "January",
+     "what": "Ownership checks built with feature"
+    },
+    {
+     "when": "February",
+     "what": "Outside test: nothing serious in it"
+    },
+    {
+     "when": "2 March",
+     "what": "Report launches with the service"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "security-review",
+    "term": "Security review",
+    "def": "A check of a built service against a security standard before it goes live, usually with security staff."
+   },
+   {
+    "slug": "manifesto",
+    "term": "Threat Modeling Manifesto",
+    "def": "A short statement of values and principles written by a group of threat modeling practitioners, built around four questions any team can ask."
+   },
+   {
+    "slug": "data-flow-diagram",
+    "term": "Data flow diagram",
+    "def": "A simple drawing of the parts of a system and the data moving between them. It is the usual starting point for a threat model."
+   },
+   {
+    "slug": "trust-boundary",
+    "term": "Trust boundary",
+    "def": "A line in the diagram where data passes between places with different levels of trust, such as from the public internet into the app. Many threats sit on these lines."
+   },
+   {
+    "slug": "stride",
+    "term": "STRIDE",
+    "def": "A checklist of six threat types created at Microsoft: Spoofing, Tampering, Repudiation, Information disclosure, Denial of service and Elevation of privilege.",
+    "example": "for example, 'information disclosure' asks who could see data they should not"
+   },
+   {
+    "slug": "repository",
+    "term": "Repository",
+    "def": "A folder of files tracked by Git that keeps every version and who changed it."
+   },
+   {
+    "slug": "pull-request",
+    "term": "Pull request",
+    "def": "A request to merge a set of changes. Teammates read it and approve it before it is merged."
+   },
+   {
+    "slug": "owasp-llm",
+    "term": "OWASP Top 10 for LLM Applications",
+    "def": "A list from OWASP of the most common security risks in apps built on large language models, such as prompt injection."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Threat Modeling Manifesto",
+    "url": "https://www.threatmodelingmanifesto.org/"
+   },
+   {
+    "title": "OWASP Threat Dragon releases (GitHub)",
+    "url": "https://github.com/OWASP/threat-dragon/releases"
+   }
+  ],
+  "source_note": "Drawn from the Threat Modeling Manifesto and the OWASP Threat Dragon project (version 2.6.2, May 2026, free web and desktop tool), read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Due date moved from \"First 90 days\" to \"Before first launch\""
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Limited to about an hour per service, before first launch; example dates moved before launch"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Reviewed: independent review of this round's changes applied"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Tech lead",
+  "last_reviewed": "2026-12-25",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "Practice travels"
+ },
+ "roles": {
+  "does": "tl",
+  "works_with": [
+   "sec",
+   "dev",
+   "dr",
+   "dso"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Threat modeling once, never revisited",
+   "A session so long that nobody books the next one",
+   "Only security staff take part"
+  ],
+  "key_questions": [
+   "What are the worst things an attacker could do here?",
+   "What have we done about each?"
+  ],
+  "signs": [
+   "Every service had a short threat model before launch",
+   "Each top threat has a control or an accepted risk"
+  ],
+  "measure": "Top threats without a control",
+  "depends_on": [
+   "C052"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "Which work gets a session: each new service while it is being designed, and any change that adds personal data, a new connection or AI features. A high-risk service gets a second session with a security specialist."
+   },
+   {
+    "kind": "Routine",
+    "text": "About an hour with a drawing of how data moves and a checklist of threat types."
+   },
+   {
+    "kind": "People",
+    "text": "Someone to run the session, and the people who design and build the service, not only security staff."
+   },
+   {
+    "kind": "Record",
+    "text": "The diagram and threat list, saved in the repository with the design decisions and updated when the design changes."
+   },
+   {
+    "kind": "Record",
+    "text": "A backlog item with an owner for each fix. Risks the service owner accepts go on the accepted risk list (7.1) with a review date."
+   }
+  ],
+  "status": {
+   "have": "Every service has had a session, new ones before launch, and so has each later change that adds personal data, connections or AI features. Each top threat has a control or an accepted risk.",
+   "partial": "Sessions happen for some services or changes but not all, or threats are listed and nobody has decided what to do about them.",
+   "missing": "No sessions are held, and nobody asks what could go wrong until something does."
+  },
+  "proof": [
+   {
+    "look_at": "Three top threats",
+    "how": "Pick a service and its three top threats. On a test copy with test accounts, try what each threat describes and see the control stop it. For an accepted risk, find the owner and review date.",
+    "when": "Every 6 months, a different service each time"
+   },
+   {
+    "look_at": "Launches and big changes",
+    "how": "List what went live in the past six months with new data, connections or AI features. Each has a session dated before it went live.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "Two controls stopped our test, and the third threat is an accepted risk due for review in June. Four of five launches had a session first, and the fifth was held a week late.",
+  "small_team": "A person working alone uses the same checklist and asks a developer from outside to join for the hour, since it is hard to spot gaps in your own design."
+ },
+ "see_also": [
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "NFR Design",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "covered"
+  },
+  {
+   "framework": "DORA capability catalog",
+   "item": "Pervasive security",
+   "url": "https://dora.dev/capabilities",
+   "match": "covered"
+  },
+  {
+   "framework": "Microsoft Engineering Fundamentals Checklist",
+   "item": "Design reviews",
+   "url": "https://microsoft.github.io/code-with-engineering-playbook/engineering-fundamentals-checklist/",
+   "match": "covered"
+  },
+  {
+   "framework": "OWASP SAMM v2",
+   "item": "Requirements-driven Testing",
+   "url": "https://owaspsamm.org/model/",
+   "match": "partial"
+  },
+  {
+   "framework": "OWASP SAMM v2",
+   "item": "Threat Assessment",
+   "url": "https://owaspsamm.org/model/",
+   "match": "covered"
+  }
+ ]
+}

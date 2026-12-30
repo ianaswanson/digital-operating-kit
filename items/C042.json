@@ -1,0 +1,439 @@
+{
+ "id": "C042",
+ "number": "3.8",
+ "previous_numbers": [],
+ "area": "Engineering",
+ "name": "Decision records",
+ "what": "Short written notes on big technical decisions: what was decided, who decided and why",
+ "needed_by": "Before first launch",
+ "owner_role": "Tech lead",
+ "notes": "Review suggested combining with 9.3",
+ "risk": {
+  "level": "Low",
+  "text": "The reasons behind big technical choices are forgotten, so the team reopens settled debates or reverses them blindly."
+ },
+ "card": {
+  "story": "As a developer, I want short decision records for big choices so that future teammates know what we decided, who decided and why.",
+  "description": "Architecture decision records are one-page notes stored in the repo, each covering a decision, its context, options and consequences. They prevent re-arguing settled questions.",
+  "common": [
+   "Michael Nygard ADR format",
+   "Decision records in each repo's docs folder",
+   "Pull request review as the approval",
+   "Discussion threads for weighing options, for example GitHub Discussions or GitLab issues"
+  ],
+  "open_source": [
+   "MADR (MIT): Markdown decision record template",
+   "Log4brains (Apache 2.0): publishes decision records as a browsable site"
+  ],
+  "decision": "Choose which decisions are big enough to record, and where the records live. The usual default is a numbered text file in the repo it affects, merged by pull request so the review is the approval, for any new service, major dependency or choice costly to reverse. Cross-team decisions go in a shared repo; small ones need only a clear pull request description. The tradeoff: recording more keeps more of the reasoning, but each record takes an hour or two and must be written at the time."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "3.8",
+  "name": "Decision records",
+  "what": {
+   "answer": "A decision record is a one-page note, kept in the [[repository|repository]], that says what big technical choice the team made, what options it weighed, who decided and why.",
+   "category": "It is a lightweight documentation practice, usually called an [[adr|architecture decision record]] or ADR. It sits next to the code it explains, and next to the team's decision log for product and organization choices, which the map lists separately.",
+   "analogy": "It is like the minutes of a board vote: they record the motion, the debate, the vote and the date, so nobody has to remember them.",
+   "analogy_breaks": "Minutes cover every item discussed, but a decision record is written only for choices that are costly to reverse."
+  },
+  "context": {
+   "center": "Decision record",
+   "boxes": [
+    {
+     "label": "Tech lead",
+     "relation": "drafts the record",
+     "side": "left"
+    },
+    {
+     "label": "Team",
+     "relation": "reviews the options",
+     "side": "left"
+    },
+    {
+     "label": "docs/decisions folder",
+     "relation": "stores it with code",
+     "side": "right"
+    },
+    {
+     "label": "Future teammate",
+     "relation": "reads the reasons",
+     "side": "right"
+    },
+    {
+     "label": "AI coding agent",
+     "relation": "follows past choices",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without decision records, the reasons behind big choices leave with the people who made them, so settled questions are argued again and good decisions get undone by accident.",
+   "paragraphs": [
+    "A year from now someone will ask why the team picked PostgreSQL over MySQL, or why booking price changes are stored in one place and not another. If the answer lives in a chat thread or one person's memory, it is gone. The team either repeats the debate or changes course without knowing what the original choice was protecting against.",
+    "A decision record captures the reasoning while it is fresh. It is short, written in plain words, and reviewed in a [[pull-request|pull request]] like code. Once accepted it is not edited. If the team changes its mind, it writes a new record that [[superseded|supersedes]] the old one, so the history stays readable."
+   ],
+   "gains": [
+    "New staff learn why things are the way they are in an afternoon",
+    "Settled questions stay settled unless something has changed",
+    "Auditors, investors and customers' security reviewers can see who decided and when",
+    "AI agents can read the records and stop proposing rejected options"
+   ],
+   "costs": [
+    "Writing one takes an hour or two of a lead's time",
+    "Teams must agree on which decisions are big enough to record",
+    "Records that are never linked or read become clutter"
+   ],
+   "before": "Two developers spend a week rebuilding a feature the way the team had already rejected, for reasons nobody wrote down.",
+   "after": "A developer finds the record in five minutes, reads the rejected option, and moves on."
+  },
+  "who": {
+   "answer": "The tech lead usually writes records, the team reviews them, and anyone who joins or audits later reads them.",
+   "personas": [
+    {
+     "role": "Tech lead",
+     "icon": "doc",
+     "interaction": "drafts records and marks them accepted",
+     "cares": "That the reasoning, not just the outcome, is written down.",
+     "frequency": "A few times a month"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "reviews drafts and reads past records",
+     "cares": "Knowing which constraints are deliberate before changing them.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Product lead",
+     "icon": "list",
+     "interaction": "contributes the user and cost side of trade-offs",
+     "cares": "That technical choices match what customers and the business need.",
+     "frequency": "Each major decision"
+    },
+    {
+     "role": "IT architecture and governance",
+     "icon": "building",
+     "interaction": "reads it in architecture review; at a company this size, often the CTO",
+     "cares": "A clear record of options and risks.",
+     "frequency": "A few times a year"
+    },
+    {
+     "role": "Finance and budget",
+     "icon": "money",
+     "interaction": "never sees it but relies on what it protects",
+     "cares": "That the history behind every invoice can be shown when a customer disputes it.",
+     "frequency": "When a dispute arrives"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Someone copies a template into a numbered file, fills in context, options and the decision, the team reviews it in a [[pull-request|pull request]], and the merged file becomes the permanent record.",
+   "zones": [
+    "Laptop",
+    "Source host",
+    "Later"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Copy template",
+     "detail": "docs/decisions/0007-price-history.md"
+    },
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "Write context",
+     "detail": "Problem, drivers, 3 options",
+     "arrow": "fill in"
+    },
+    {
+     "zone": 0,
+     "icon": "check",
+     "title": "State decision",
+     "detail": "\"Append price changes, never edit\"",
+     "arrow": "choose"
+    },
+    {
+     "zone": 1,
+     "icon": "git",
+     "title": "Open pull request",
+     "detail": "Status: proposed",
+     "arrow": "push"
+    },
+    {
+     "zone": 1,
+     "icon": "people",
+     "title": "Team reviews",
+     "detail": "Comments on trade-offs",
+     "arrow": "discuss",
+     "person": "Decider approves"
+    },
+    {
+     "zone": 1,
+     "icon": "flag",
+     "title": "Merge as accepted",
+     "detail": "Status: accepted, date, names",
+     "arrow": "approved"
+    },
+    {
+     "zone": 2,
+     "icon": "search",
+     "title": "Read and link",
+     "detail": "Linked from service overview",
+     "arrow": "months later"
+    },
+    {
+     "zone": 2,
+     "icon": "clock",
+     "title": "Supersede if needed",
+     "detail": "0012 supersedes 0007",
+     "arrow": "if it changes"
+    }
+   ],
+   "walk": [
+    "The tech lead copies a [[madr|MADR]] template into the docs/decisions folder with the next number and a short title.",
+    "They describe the problem and what matters most, such as cost or an audit trail, and list the options considered.",
+    "The decision is one plain sentence, followed by its consequences, good and bad.",
+    "The file goes up as a [[pull-request|pull request]] with status proposed, so the team can comment on the wording and the options.",
+    "Teammates challenge weak reasoning or add a missing option. The named decider approves when the record is honest.",
+    "Merging marks it accepted with a date and the people involved. After that, the text is not edited.",
+    "The [[service-overview|service overview]] and code comments link to the record, so readers find it when they need it.",
+    "If the team later changes course, a new record explains why and marks the old one [[superseded|superseded]], with links both ways."
+   ],
+   "edge_cases": [
+    "What if a decision is urgent? Make it, then write the record within the week. A late record beats none.",
+    "What if nobody agrees? The record names who decides. It captures the disagreement in the options section rather than hiding it.",
+    "What if the decision is about product scope or staffing, not technology? That goes in the team's decision log, though some teams keep both in one folder."
+   ]
+  },
+  "when": {
+   "answer": "Write one for any choice that affects how a system is built, is expensive to reverse, or will puzzle someone later.",
+   "fit": [
+    "Choosing a database, hosting service or main framework",
+    "Deciding where personal data is stored and for how long",
+    "Rejecting an obvious option for a non-obvious reason",
+    "Accepting a known risk or shortcut on purpose"
+   ],
+   "nofit": [
+    "Small choices a code review already covers, such as a variable name",
+    "Choices that are easy to reverse next week",
+    "Meeting notes or status updates"
+   ],
+   "alternative": "For small, easily reversed choices, a clear [[pull-request|pull request]] description is enough of a record."
+  },
+  "example": {
+   "answer": "A decision record stopped the team from undoing a storage choice that kept the price history behind every business invoice.",
+   "story": [
+    "In December, Larkway is building scheduled rides for business. When the AI model estimates a high price, a person reviews it and may change it. The tech lead writes record 0007: store every price change as a new row in a price history table, rather than overwriting the price on the booking. The record notes that business customers will dispute invoices, and finance needs to show the estimate, the reviewer's change and who made it.",
+    "The team reviews it in a [[pull-request|pull request]]. The data lead adds an option, logging changes to a separate analytics store, which the record lists and rejects because logs there are kept for only 30 days. The tech lead merges it as accepted.",
+    "In autumn a new developer, helped by an AI agent, proposes updating the booking row directly to simplify a slow report. The agent's instructions point it to docs/decisions. It finds record 0007 and flags the audit reason in the [[pull-request|pull request]].",
+    "The developer speeds up the report another way. Finance never has to explain the rule again.",
+    "Without the record, the change would have looked like a clean-up, and the price history could have been lost without anyone noticing until the first disputed invoice."
+   ],
+   "timeline": [
+    {
+     "when": "December",
+     "what": "Record 0007 drafted and reviewed"
+    },
+    {
+     "when": "December",
+     "what": "Merged as accepted"
+    },
+    {
+     "when": "October",
+     "what": "Change to edit prices in place proposed"
+    },
+    {
+     "when": "October",
+     "what": "Agent flags record 0007"
+    },
+    {
+     "when": "October",
+     "what": "Report fixed without the change"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "repository",
+    "term": "Repository",
+    "def": "A folder of files tracked by Git, on a source host such as GitHub or GitLab, that keeps every past version and who changed it."
+   },
+   {
+    "slug": "adr",
+    "term": "Architecture decision record",
+    "def": "A short document recording one significant technical decision, its context and its consequences. Often shortened to ADR. Michael Nygard described the format in 2011."
+   },
+   {
+    "slug": "pull-request",
+    "term": "Pull request",
+    "def": "A request on a source host such as GitHub or GitLab to merge a set of changes. Teammates read it, comment and approve before it is merged."
+   },
+   {
+    "slug": "superseded",
+    "term": "Superseded",
+    "def": "The status of a decision record that a newer record has replaced. The old record is kept unchanged and points to the new one."
+   },
+   {
+    "slug": "madr",
+    "term": "MADR",
+    "def": "Markdown Architectural Decision Records, a popular free template. Version 4.0.0 suggests files named like 0001-short-title.md in a docs/decisions folder."
+   },
+   {
+    "slug": "service-overview",
+    "term": "Service overview",
+    "def": "A one-page description of a service: what it does, its parts, what it depends on and who to contact."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Documenting Architecture Decisions (Michael Nygard, Cognitect)",
+    "url": "https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions"
+   },
+   {
+    "title": "About MADR",
+    "url": "https://adr.github.io/madr/"
+   }
+  ],
+  "source_note": "Drawn from Michael Nygard's original post and the MADR project, as used in the earlier page, dated 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Tech lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Any team",
+  "travels": "As code: reviewed text"
+ },
+ "roles": {
+  "does": "tl",
+  "works_with": [
+   "dev",
+   "pl"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Big decisions made in chat and lost",
+   "Decision records written after the fact",
+   "Records nobody can find"
+  ],
+  "key_questions": [
+   "Why did we choose this, and where is that written?",
+   "What did we consider instead?"
+  ],
+  "signs": [
+   "Significant decisions have a short record with alternatives",
+   "Records sit with the code"
+  ],
+  "measure": "Major choices without a decision record",
+  "depends_on": [
+   "C035",
+   "C036"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "Which decisions need a record: any new service, major dependency or choice that is costly to reverse."
+   },
+   {
+    "kind": "Tool",
+    "text": "A one-page template with the problem, the options, the decision, who made it and what follows from it."
+   },
+   {
+    "kind": "Record",
+    "text": "Numbered records in the repository they affect, and a shared repository for decisions that cross teams."
+   },
+   {
+    "kind": "Routine",
+    "text": "Each record is reviewed in a pull request while the choice is being made. An urgent one is written within the week."
+   },
+   {
+    "kind": "Routine",
+    "text": "A changed decision gets a new record that replaces the old one. The old text stays, with links both ways."
+   }
+  ],
+  "status": {
+   "have": "The team has agreed which decisions need a record, and writes one at the time for each of them. Records give the options, the decider and the reasons, and sit with the code.",
+   "partial": "Some big decisions have records, but others do not, or records are written long afterward, leave out the options or the decider, or are hard to find.",
+   "missing": "Big technical decisions are not written down. The reasons live in chat or in someone's memory."
+  },
+  "proof": [
+   {
+    "look_at": "Choices without a record",
+    "how": "List the new services, major dependencies and costly choices from the past year. Match each one to a record and count the gaps.",
+    "when": "Every 12 months"
+   },
+   {
+    "look_at": "Finding the reason",
+    "how": "Ask someone who was not there why one big choice was made. They find the answer in the records without asking anyone.",
+    "when": "Every 12 months"
+   }
+  ],
+  "proof_example": "Seven of eight big choices last year had a record, and we wrote the eighth that week. Our newest developer found why we store every price change in under five minutes.",
+  "small_team": "A lone developer writes the same page for the next person, and asks someone outside the team to challenge the reasoning on the costliest choices."
+ },
+ "see_also": [
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "Domain Design",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "partial"
+  },
+  {
+   "framework": "Microsoft Engineering Fundamentals Checklist",
+   "item": "Design reviews",
+   "url": "https://microsoft.github.io/code-with-engineering-playbook/engineering-fundamentals-checklist/",
+   "match": "covered"
+  }
+ ]
+}

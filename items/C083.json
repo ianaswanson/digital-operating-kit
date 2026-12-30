@@ -1,0 +1,456 @@
+{
+ "id": "C083",
+ "number": "6.3",
+ "previous_numbers": [],
+ "area": "Operations and SRE",
+ "name": "Alerting",
+ "what": "Alerts that fire on real problems and reach a person",
+ "needed_by": "Before first launch",
+ "owner_role": "Platform and operations lead",
+ "notes": "",
+ "risk": {
+  "level": "High",
+  "text": "A service fails overnight and nobody is told, so users face an outage for hours before the team notices."
+ },
+ "card": {
+  "story": "As a developer, I want alerts only for real, user-facing problems that reach a named person so that I trust them and don't learn to ignore the noise.",
+  "description": "Alerts are rules that notify someone when a measure crosses a threshold, ideally tied to reliability targets. Good alerting routes to a person or rotation, not just a shared channel nobody watches.",
+  "common": [
+   "Paging tools for urgent alerts, for example PagerDuty, incident.io or Jira Service Management",
+   "Google SRE guidance on alerting on SLOs"
+  ],
+  "open_source": [
+   "Prometheus Alertmanager (Apache 2.0)",
+   "Sloth (Apache 2.0, generates SLO burn-rate alerts)"
+  ],
+  "decision": "Choose which problems may interrupt a person. The usual default is two levels: a problem users can feel pages someone through a paging tool, and everything else becomes a ticket or chat message. Every alert has an owner and a linked runbook. The tradeoff: fewer alerts are trusted more but may miss an early hint, so teams review them monthly and delete those nobody acts on."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "6.3",
+  "name": "Alerting",
+  "what": {
+   "answer": "Alerting is a set of rules that watch a service's numbers and notify a named person when something has gone wrong for users, not just when a number twitches.",
+   "category": "It is a practice built on a tool. The [[alert-rule|alert rules]] live in a monitoring tool such as Prometheus with Alertmanager, Datadog or a cloud provider's monitoring service, which sends notices through a [[notification-route|notification route]] to email, chat, text or a paging tool. It sits between monitoring, which produces the numbers, and the [[on-call|on-call]] person and incident process, which respond.",
+   "analogy": "It is like a smoke alarm: silent nearly all the time, loud when there is a real fire, and useless if it goes off every time someone makes toast.",
+   "analogy_breaks": "A smoke alarm only knows one thing, while a good [[alert-rule|alert rule]] can tell a short blip from a slow problem that will use up a month's allowance of failures."
+  },
+  "context": {
+   "center": "Alerting",
+   "boxes": [
+    {
+     "label": "Monitoring",
+     "relation": "supplies numbers",
+     "side": "left"
+    },
+    {
+     "label": "Reliability target",
+     "relation": "sets the line",
+     "side": "left"
+    },
+    {
+     "label": "Runbook",
+     "relation": "linked in alert",
+     "side": "left"
+    },
+    {
+     "label": "On-call person",
+     "relation": "gets notified",
+     "side": "right"
+    },
+    {
+     "label": "Paging tool",
+     "relation": "delivers urgently",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without good alerting, problems sit unseen in a dashboard or a busy chat channel, or the team gets so many false alarms that it stops reading them.",
+   "paragraphs": [
+    "There are two ways to get alerting wrong. The first is too little: nothing tells anyone, so an outage runs until a customer complains. The second is too much: every brief spike sends a message, people learn the messages mean nothing, and the real one is missed. This second failure is called [[alert-fatigue|alert fatigue]], and it is common.",
+    "Google's SRE guidance says every page should need a human to act, and act soon. Its workbook suggests tying alerts to the service's [[slo|reliability target]] and measuring how fast the [[error-budget|error budget]] is being used, called the [[burn-rate|burn rate]]. A fast burn wakes someone. A slow burn opens a ticket for working hours."
+   ],
+   "gains": [
+    "A named person learns about a real problem within minutes",
+    "Fewer false alarms, so people trust the ones that come",
+    "Urgent and non-urgent problems go to different places",
+    "Each alert links to the [[runbook|runbook]] that says what to do"
+   ],
+   "costs": [
+    "Tuning [[threshold|thresholds]] takes several rounds after launch",
+    "Every [[alert-rule|alert rule]] is something to maintain when the service changes",
+    "Alerts that reach phones at night raise pay and fairness questions"
+   ],
+   "before": "A shared channel gets forty automated messages a day, and nobody notices the one that mattered.",
+   "after": "Two alerts in a month reach the person [[on-call|on call]], and both are real."
+  },
+  "who": {
+   "answer": "The platform lead writes and tunes the rules, developers [[on-call|on call]] receive and act on them, and the product lead agrees on what counts as worth interrupting someone.",
+   "personas": [
+    {
+     "role": "Platform and operations lead",
+     "icon": "gear",
+     "interaction": "configures rules and where they go",
+     "cares": "That every alert is real and reaches the right person.",
+     "frequency": "Monthly tuning"
+    },
+    {
+     "role": "On-call responder",
+     "icon": "phone",
+     "interaction": "receives alerts and acts on them",
+     "cares": "Not being woken for something that could wait.",
+     "frequency": "During their on-call week"
+    },
+    {
+     "role": "Product lead",
+     "icon": "flag",
+     "interaction": "approves which problems are urgent",
+     "cares": "That riders' and business customers' biggest pain points are covered.",
+     "frequency": "Each new service"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "never sees it but feels it when it fails",
+     "cares": "That business bookings are fixed before the morning airport rush.",
+     "frequency": "Only when something breaks"
+    }
+   ]
+  },
+  "how": {
+   "answer": "A rule checks a number on a schedule, and when it crosses a set line for long enough, a [[notification-route|notification route]] sends a message to the right people with a link to what to do.",
+   "zones": [
+    "Monitoring tool",
+    "Notify",
+    "Person"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "chart",
+     "title": "Pick a signal",
+     "detail": "Failed bookings over 5 minutes"
+    },
+    {
+     "zone": 0,
+     "icon": "flag",
+     "title": "Set the line",
+     "detail": "Over 2% failures for 10 min",
+     "arrow": "define"
+    },
+    {
+     "zone": 0,
+     "icon": "alert",
+     "title": "Rule fires",
+     "detail": "Severity: critical, firing",
+     "arrow": "crosses line"
+    },
+    {
+     "zone": 1,
+     "icon": "list",
+     "title": "Route the alert",
+     "detail": "team=business to its rotation",
+     "arrow": "groups"
+    },
+    {
+     "zone": 1,
+     "icon": "doc",
+     "title": "Attach runbook",
+     "detail": "Link in the alert text",
+     "arrow": "includes"
+    },
+    {
+     "zone": 2,
+     "icon": "phone",
+     "title": "Person notified",
+     "detail": "Phone rings, alert acknowledged",
+     "arrow": "delivers",
+     "person": "On-call acknowledges"
+    },
+    {
+     "zone": 0,
+     "icon": "check",
+     "title": "Auto-resolve",
+     "detail": "Back under the line: resolved",
+     "arrow": "recovers"
+    }
+   ],
+   "walk": [
+    "The team picks a signal users would feel, such as the share of bookings that fail, rather than something internal like memory use.",
+    "They set a [[threshold|threshold]] and a duration, so a single bad minute does not fire but ten bad minutes do. On a quiet service they also set a minimum count, so one failed booking out of five at 3am pages nobody.",
+    "The monitoring tool checks the rule on a schedule. When the condition is met, the alert fires with a severity, such as critical or warning.",
+    "A [[notification-route|notification route]] groups related alerts and sends them to the right team. Critical alerts go to a paging tool; warnings go only to email, chat or a ticket.",
+    "The alert text includes a link to the [[runbook|runbook]], so the person knows where to start.",
+    "The [[on-call|on-call]] person gets the message. For true out-of-hours urgency, a paging tool that keeps calling and escalates is used rather than plain text messages.",
+    "When the number recovers, the alert closes itself and sends a resolved message."
+   ],
+   "edge_cases": [
+    "What if an alert fires every day and nobody acts? Either raise the line, turn it into a ticket instead of a page, or delete it. An ignored alert is worse than none.",
+    "What if the monitoring tool itself is down? An outside check from another provider catches that. So can a paging tool that expects a regular \"still running\" signal and raises an alarm when it stops.",
+    "What if many alerts fire at once? Grouping bundles them into one notice, so a large outage does not send a hundred separate pages.",
+    "What about signs of an attack? Those are covered in Security monitoring and detection (7.14). They can use the same paging route."
+   ]
+  },
+  "when": {
+   "answer": "Every production service needs at least one alert on what users feel, set up before launch and tuned in the first month.",
+   "fit": [
+    "Public services with a [[slo|reliability target]]",
+    "Nightly data loads that must finish before staff arrive",
+    "Certificates and domain names that expire on a date",
+    "Cost spikes, such as a sudden jump in AI model spend",
+    "Traffic or monitoring data that suddenly stops, which a rule on failures would miss"
+   ],
+   "nofit": [
+    "Numbers nobody would act on, such as normal daily traffic swings",
+    "Internal details that only matter once a person is already investigating"
+   ],
+   "alternative": "For numbers worth watching but not worth interrupting anyone for, teams use a dashboard or a weekly report instead of an alert."
+  },
+  "example": {
+   "answer": "A tuned alert caught a payment failure on the business booking service early on a Monday, after the team had removed the noisy alerts that had been ignored.",
+   "story": [
+    "In its first month, Larkway's business booking service sent a dozen alert emails a day, mostly about brief CPU spikes. The developers stopped reading them. The platform lead deleted most of the rules and replaced them with one: more than two percent of booking attempts failing for ten minutes.",
+    "Three weeks later, at 6:40am on a Monday, the outside payment service starts rejecting company cards. Booking failures climb to thirty percent. The rule fires at 6:50am and the developer [[on-call|on call]] gets a text and a phone call.",
+    "The alert links to the [[runbook|runbook]] for payment failures. Step one is to check the payment provider's status page, which shows an outage. The developer turns on the banner that says bookings are accepted and cards will be charged later.",
+    "The payment provider recovers at 7:30am, the alert resolves on its own, and the held charges go through. The head of Larkway for Business reads a short summary that morning.",
+    "With the old noisy rules, the 6:50am message would have looked like the other dozen, and the failures would have run until travel managers started emailing."
+   ],
+   "timeline": [
+    {
+     "when": "Month 1",
+     "what": "Noisy alerts deleted, one rule kept"
+    },
+    {
+     "when": "Mon 6:40am",
+     "what": "Payment provider rejects cards"
+    },
+    {
+     "when": "Mon 6:50am",
+     "what": "Alert fires, on-call notified"
+    },
+    {
+     "when": "Mon 7:00am",
+     "what": "Banner switched on from the runbook"
+    },
+    {
+     "when": "Mon 7:30am",
+     "what": "Provider recovers, alert resolves"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "alert-rule",
+    "term": "Alert rule",
+    "def": "A saved condition that a monitoring tool checks on a schedule, such as failures above two percent for ten minutes. When it is met, the alert fires."
+   },
+   {
+    "slug": "notification-route",
+    "term": "Notification route",
+    "def": "The setting that decides who hears about an alert and how: email, chat, text, voice call, or a paging tool. Alertmanager calls this a routing tree; other tools call it an action group or a notification policy."
+   },
+   {
+    "slug": "on-call",
+    "term": "On call",
+    "def": "Being the named person responsible for responding to alerts during a set period, including outside working hours if the service needs it."
+   },
+   {
+    "slug": "alert-fatigue",
+    "term": "Alert fatigue",
+    "def": "What happens when people receive so many unimportant alerts that they start ignoring all of them, including the real ones."
+   },
+   {
+    "slug": "slo",
+    "term": "Reliability target (SLO)",
+    "def": "A service level objective: an agreed goal for how often a service should work, such as 99.5 percent of requests succeeding over 30 days."
+   },
+   {
+    "slug": "error-budget",
+    "term": "Error budget",
+    "def": "The amount of failure a reliability target allows. A 99.5 percent target over 30 days allows 0.5 percent of requests to fail in that time."
+   },
+   {
+    "slug": "burn-rate",
+    "term": "Burn rate",
+    "def": "How fast a service is using up its error budget compared with a steady pace. A burn rate of 1 uses exactly the whole budget by the end of the period; 14 uses it in about two days."
+   },
+   {
+    "slug": "threshold",
+    "term": "Threshold",
+    "def": "The line a number must cross for an alert to fire, usually with a time window so short blips are ignored."
+   },
+   {
+    "slug": "runbook",
+    "term": "Runbook",
+    "def": "A short written guide for handling one known problem: how to recognize it, what to check and what to do."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Alerting on SLOs (Google SRE Workbook)",
+    "url": "https://sre.google/workbook/alerting-on-slos/"
+   },
+   {
+    "title": "Monitoring Distributed Systems (Google SRE book)",
+    "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+   },
+   {
+    "title": "Alertmanager (Prometheus)",
+    "url": "https://prometheus.io/docs/alerting/latest/alertmanager/"
+   }
+  ],
+  "source_note": "Drawn from the Google SRE book and workbook and the Prometheus Alertmanager docs, read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Pointer added to the new item C229 Security monitoring and detection"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Platform and operations lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "plat",
+  "works_with": [
+   "oc",
+   "pl"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Alerts on every warning, so people mute them",
+   "Alerts with no owner or runbook",
+   "Urgent alerts sent only to chat"
+  ],
+  "key_questions": [
+   "Which alerts woke someone this month, and were they real?",
+   "Does every alert say what to do?"
+  ],
+  "signs": [
+   "Alerts fire on real user impact",
+   "Each alert links to a runbook",
+   "A test alert reached the right person in the last three months"
+  ],
+  "measure": "Share of alerts that needed action",
+  "depends_on": [
+   "C082"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "Two levels: a problem users can feel pages a person, and everything else becomes a ticket or a chat message."
+   },
+   {
+    "kind": "Setting",
+    "text": "Each rule has a line to cross and a length of time, so one bad minute wakes nobody."
+   },
+   {
+    "kind": "People",
+    "text": "A named owner for every alert, and a named person or rotation who receives it."
+   },
+   {
+    "kind": "Record",
+    "text": "A runbook (6.10) linked from every alert, saying what to do first."
+   },
+   {
+    "kind": "Routine",
+    "text": "A monthly review that fixes or deletes any alert nobody acts on."
+   }
+  ],
+  "status": {
+   "have": "Every live service has at least one alert on what users feel, and only such problems interrupt a named person. Every alert has an owner and a linked runbook, and the team reviews alerts monthly.",
+   "partial": "Alerts exist, but some services have none, urgent ones go to a chat nobody is named to watch, minor ones page people, or some have no owner, runbook or regular review.",
+   "missing": "No service has alerts, so the team finds out about a failure when someone happens to look or a user complains."
+  },
+  "proof": [
+   {
+    "look_at": "A test alert",
+    "how": "Send an alert marked as a test through the real route. The person on duty gets it, acknowledges it and can open its runbook. Tell the team beforehand.",
+    "when": "At setup, then every 3 months"
+   },
+   {
+    "look_at": "Last month's alerts",
+    "how": "Count the alerts that fired and how many needed action. Each one that did not is changed or deleted.",
+    "when": "Monthly"
+   },
+   {
+    "look_at": "Missed problems",
+    "how": "List the problems users reported first. For each, there is now an alert or a written reason not to have one.",
+    "when": "Every 3 months"
+   }
+  ],
+  "proof_example": "The test alert reached the person on duty in two minutes, with a working runbook link. Nine of last month's twelve alerts needed action, and the other three were deleted. Users reported one problem first, and it now has an alert."
+ },
+ "see_also": [
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "Observability Setup",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "covered"
+  },
+  {
+   "framework": "DORA capability catalog",
+   "item": "Monitoring and observability",
+   "url": "https://dora.dev/capabilities",
+   "match": "covered"
+  },
+  {
+   "framework": "DORA capability catalog",
+   "item": "Proactive failure notification",
+   "url": "https://dora.dev/capabilities",
+   "match": "covered"
+  }
+ ]
+}

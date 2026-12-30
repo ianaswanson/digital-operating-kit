@@ -1,0 +1,462 @@
+{
+ "id": "C071",
+ "number": "5.6",
+ "previous_numbers": [],
+ "area": "Cloud platform",
+ "name": "Pipeline identity and hardening",
+ "what": "The pipeline deploys without stored passwords, runs with the least permission it needs, and workflow changes need a person's review",
+ "needed_by": "Before first launch",
+ "owner_role": "Platform and operations lead",
+ "notes": "Agents can edit workflow files, so treat them as high risk",
+ "risk": {
+  "level": "High",
+  "text": "Stored deployment passwords leak or a tampered workflow gains broad cloud access, letting an attacker take over production."
+ },
+ "card": {
+  "story": "As a platform lead, I want the pipeline to deploy without stored passwords so that a leaked repo or a careless agent edit cannot hand out production keys.",
+  "description": "The pipeline proves its identity to the hosting platform with short-lived tokens instead of saved secrets where the platform supports it. Workflows get the least permission they need, and changes to workflow files require a person's approval.",
+  "common": [
+   "Short-lived sign-in from the pipeline to the cloud (OpenID Connect), for example from GitHub Actions or GitLab CI/CD",
+   "A rule that a named person must approve changes to pipeline files (for example CODEOWNERS on GitHub or GitLab)",
+   "Read-only access by default for the token each pipeline run gets",
+   "Third-party actions fixed to exact versions, by a workflow lockfile or full commit IDs",
+   "Tools that watch what a pipeline run does (for example StepSecurity Harden-Runner; check which tier covers private repos)"
+  ],
+  "open_source": [
+   "OpenSSF Scorecard (Apache 2.0, scores repo and workflow hygiene)",
+   "zizmor (MIT, static checks for unsafe Actions workflows)",
+   "actionlint (MIT, workflow linter)"
+  ],
+  "decision": "Choose how the pipeline proves who it is to the hosting platform, and who may change its workflows. The usual default is short-lived federated sign-in with no stored password, a read-only workflow token, outside actions pinned by commit, and a person's review of every workflow change, including those by agents. Where a platform cannot accept federated sign-in, use narrow deploy tokens and rotate them. The tradeoff: a leaked repository gives away far less, but setup takes longer and urgent pipeline fixes wait for a reviewer."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "5.6",
+  "name": "Pipeline identity and hardening",
+  "what": {
+   "answer": "The deploy [[pipeline|pipeline]] proves who it is to the cloud with short-lived [[oidc|OIDC]] tokens instead of stored passwords, each job runs with the least permission it needs, third-party [[action|actions]] are [[sha-pinning|pinned]] to exact versions, and any change to the [[pipeline|pipeline's]] own [[workflow-file|files]] needs a person's review.",
+   "category": "It is a set of security settings on the CI service and the cloud account, using [[workload-identity-federation|workload identity federation]], [[codeowners|CODEOWNERS]], branch rules and [[sha-pinning|pinned actions]], and checked by tools such as [[scorecard|OpenSSF Scorecard]]. The examples here use GitHub Actions, which supports this with AWS, Google Cloud and Azure; GitLab CI/CD offers the same ideas. It sits between the code repository and the cloud. Agents can edit workflow files too, which makes these files some of the most sensitive in the repository.",
+   "analogy": "It is like a delivery van that gets a one-day pass at the warehouse gate, issued only when the van's company and route match the booking, instead of a permanent key that lives in the glovebox.",
+   "analogy_breaks": "A gate guard looks at the van, but the cloud checks a signed message from the CI service that names the exact repository, branch and environment the job is running for."
+  },
+  "context": {
+   "center": "Pipeline identity",
+   "boxes": [
+    {
+     "label": "Workflow files",
+     "relation": "define the jobs",
+     "side": "left"
+    },
+    {
+     "label": "Reviewers",
+     "relation": "approve file changes",
+     "side": "left"
+    },
+    {
+     "label": "Third-party actions",
+     "relation": "run inside jobs",
+     "side": "left"
+    },
+    {
+     "label": "Cloud identity service",
+     "relation": "issues cloud access",
+     "side": "right"
+    },
+    {
+     "label": "Cloud account",
+     "relation": "accepts the deploy",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, a long-lived cloud password sits in the CI service where a leaked repository, a malicious third-party [[action|action]] or a careless agent edit can hand someone the keys to production.",
+   "paragraphs": [
+    "The deploy [[pipeline|pipeline]] usually has more power than any single person: it can change production. If it signs in with a stored secret, that secret is a target. It can leak in a log, be stolen by a compromised third-party [[action|action]], or be copied by anyone who can edit a [[workflow-file|workflow file]]. In March 2026, attackers moved the version tags of a popular scanning action so that many pipelines ran credential-stealing code, which shows the risk is real.",
+    "Hardening closes those paths. With [[oidc|OIDC]], there is no stored secret: the CI service issues a short-lived signed token for each run, and the cloud trades it for access only if it names the right repository and environment. The built-in [[github-token|repository token]] is set to read-only by default. Actions are pinned to exact commits, and [[codeowners|CODEOWNERS]] makes every workflow change wait for a named reviewer."
+   ],
+   "gains": [
+    "No cloud password exists in the CI service to leak or steal",
+    "A token stolen from one run expires soon after the job ends",
+    "A compromised outside action cannot silently change underneath the team",
+    "Nobody, human or agent, can quietly change how production is deployed"
+   ],
+   "costs": [
+    "Setting up federated credentials takes more steps than pasting a secret",
+    "Pinned actions must be updated on purpose, for example by an update bot",
+    "Workflow changes wait for a reviewer, which slows urgent pipeline fixes"
+   ],
+   "before": "A cloud secret with owner rights sits in the CI settings for two years, readable by every workflow.",
+   "after": "Each deploy gets access that expires within about an hour, and only if it runs from main in the production environment."
+  },
+  "who": {
+   "answer": "The platform lead sets it up, reviewers guard workflow changes, developers and agents work within it, and auditors rely on its record.",
+   "personas": [
+    {
+     "role": "Platform and operations lead",
+     "icon": "shield",
+     "interaction": "sets up federation, permissions and review rules",
+     "cares": "That no standing secret can reach production.",
+     "frequency": "Per repository, then monthly checks"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "edits workflows and waits for review",
+     "cares": "That reviews on workflow files are quick.",
+     "frequency": "A few times a month"
+    },
+    {
+     "role": "Tech lead",
+     "icon": "robot",
+     "interaction": "backs up the platform lead as reviewer of workflow changes, including those by AI agents",
+     "cares": "That an agent finishing its task cannot widen the pipeline's access unseen.",
+     "frequency": "When a workflow change needs review"
+    },
+    {
+     "role": "IT security",
+     "icon": "eye",
+     "interaction": "reads who approved each workflow change",
+     "cares": "Proof that production deploys follow reviewed code.",
+     "frequency": "Quarterly"
+    },
+    {
+     "role": "Finance and budget",
+     "icon": "doc",
+     "interaction": "never sees it but relies on its audit trail",
+     "cares": "That changes to production are traceable to a person for audits.",
+     "frequency": "During audits"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The cloud is told to trust tokens from one repository and environment, each run asks the CI service for a fresh token and swaps it with the cloud's identity service for short-lived access, while review rules and pinning protect the workflow itself.",
+   "zones": [
+    "CI service",
+    "Cloud identity",
+    "Cloud account"
+   ],
+   "steps": [
+    {
+     "zone": 1,
+     "icon": "gear",
+     "title": "Set up trust",
+     "detail": "Trust rule: repo + env prod"
+    },
+    {
+     "zone": 0,
+     "icon": "lock",
+     "title": "Lock down token",
+     "detail": "permissions: contents: read",
+     "arrow": "then"
+    },
+    {
+     "zone": 0,
+     "icon": "code",
+     "title": "Pin actions",
+     "detail": "uses: cloud-login@<full SHA>",
+     "arrow": "then"
+    },
+    {
+     "zone": 0,
+     "icon": "eye",
+     "title": "Guard workflows",
+     "detail": "CODEOWNERS: .github/workflows",
+     "arrow": "then",
+     "person": "Owner must approve"
+    },
+    {
+     "zone": 0,
+     "icon": "pipeline",
+     "title": "Job requests token",
+     "detail": "id-token: write, this job only",
+     "arrow": "on deploy"
+    },
+    {
+     "zone": 1,
+     "icon": "key",
+     "title": "Swap for access",
+     "detail": "Checks repo and environment",
+     "arrow": "presents"
+    },
+    {
+     "zone": 2,
+     "icon": "cloud",
+     "title": "Deploy",
+     "detail": "Access expires in about an hour",
+     "arrow": "short-lived"
+    }
+   ],
+   "walk": [
+    "In the cloud's identity service, the platform lead adds a [[workload-identity-federation|federated credential]] that trusts tokens from one repository when the job runs in the production environment, and nothing else. AWS calls this an IAM role with an OIDC trust policy; Google Cloud and Azure call it workload identity federation.",
+    "The workflow sets the default [[github-token|repository token]] to read-only, so jobs cannot write to the repository unless a step needs it and says so.",
+    "Every third-party [[action|action]] is [[sha-pinning|pinned]] to a full commit SHA instead of a version tag, so its code cannot change without a visible edit. Pinning misses other [[action|actions]] it calls. GitHub's workflow lockfile covers those too, and GitHub now recommends it.",
+    "A [[codeowners|CODEOWNERS]] rule names the platform lead as reviewer for anything in the workflows folder, including changes proposed by an agent. The file alone only asks for a review, so a branch rule that requires code owner approval is switched on too.",
+    "Only the deploy job is allowed to ask the CI service for an [[oidc|OIDC]] token.",
+    "The cloud checks that the token names the right repository and environment, then issues short-lived access. On GitHub, the default check does not include the branch once a job uses an environment, so the environment itself must be set to accept deploys only from main.",
+    "The job deploys. Its access expires on its own soon after, often within an hour, so a stolen token is useful only briefly."
+   ],
+   "edge_cases": [
+    "What if someone opens a pull request from a fork? Its jobs cannot match the production federated credential and get no production secrets, unless the workflow uses a trigger that hands secrets to outside changes, such as pull_request_target on GitHub.",
+    "What if a pinned action has a security fix? An update bot such as Dependabot or Renovate can propose the new SHA as a pull request, which goes through the same review.",
+    "How do we know the settings stay in place? [[scorecard|OpenSSF Scorecard]] runs as an action and reports on pinning, token permissions and branch rules over time."
+   ]
+  },
+  "when": {
+   "answer": "It fits every repository whose [[pipeline|pipeline]] can deploy to the cloud or publish anything others rely on.",
+   "fit": [
+    "Any workflow that deploys to staging or production",
+    "Repositories where AI agents can open pull requests",
+    "Workflows that use third-party actions",
+    "Repositories that publish packages or images"
+   ],
+   "nofit": [
+    "Repositories with no workflows at all",
+    "A personal sandbox with no access to company systems, though the habits still help",
+    "Services that cannot accept federated tokens, which need a stored secret in a secrets store with rotation (5.7)"
+   ],
+   "alternative": "Where a target cannot accept [[oidc|OIDC]] tokens, teams keep the secret in a secrets store such as HashiCorp Vault or the cloud's own, scope it narrowly and rotate it on a schedule."
+  },
+  "example": {
+   "answer": "Hardened pipelines meant a compromised outside action found no cloud secret to steal at Larkway, and a risky agent edit to a workflow was stopped at review.",
+   "story": [
+    "Larkway's business booking repository deploys to the cloud with an [[oidc|OIDC]] [[workload-identity-federation|federated credential]]. Its actions are [[sha-pinning|pinned]] to commit SHAs, and [[codeowners|CODEOWNERS]] covers the workflows folder.",
+    "In March, news breaks that a widely used scanning action had its tags moved to malicious code for about twelve hours. The platform lead checks. The team's pin points to a commit the advisory lists as unaffected, so the bad code never ran. Even if it had, there was no long-lived cloud secret in the repository to steal.",
+    "A month later an AI coding agent, asked by Jess to speed up the build, proposes a workflow change that grants write permission to every job and adds a new unpinned action. The pull request waits for the platform lead, who rejects those two lines and approves the rest.",
+    "When a large business customer sends its yearly security questionnaire, the security reviewer uses the [[pull-request|pull request]] history to show that every workflow change had a named human approver.",
+    "With a stored secret and unpinned tags, the same week could have ended with production credentials in an attacker's hands."
+   ],
+   "timeline": [
+    {
+     "when": "January",
+     "what": "OIDC and pinning set up"
+    },
+    {
+     "when": "19 March",
+     "what": "Outside action tags hijacked"
+    },
+    {
+     "when": "20 March",
+     "what": "Check: pinned commit was safe"
+    },
+    {
+     "when": "April",
+     "what": "Agent's risky edit stopped at review"
+    },
+    {
+     "when": "June",
+     "what": "Customer review uses approval history"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "pipeline",
+    "term": "Pipeline",
+    "def": "An automated sequence of steps that runs when code changes, such as testing and deploying, built from workflow files run by a CI service such as GitHub Actions or GitLab CI/CD."
+   },
+   {
+    "slug": "oidc",
+    "term": "OIDC",
+    "def": "OpenID Connect: a standard way for one system to vouch for an identity with a signed token. CI services use it to give each job a short-lived identity token."
+   },
+   {
+    "slug": "workload-identity-federation",
+    "term": "Workload identity federation",
+    "def": "A cloud feature that lets software outside the cloud, such as a CI job, swap its own signed token for cloud access, with no stored secret. The trust rule is often called a federated credential."
+   },
+   {
+    "slug": "github-token",
+    "term": "Repository token",
+    "def": "A token the CI service creates for each workflow run so jobs can act on the repository. GitHub calls it GITHUB_TOKEN. Its permissions should be limited, ideally read-only by default."
+   },
+   {
+    "slug": "sha-pinning",
+    "term": "Pinned action",
+    "def": "Referring to a third-party action by the full commit SHA, a long fingerprint of its exact code, rather than a tag like v2 that its owner or an attacker could move."
+   },
+   {
+    "slug": "codeowners",
+    "term": "CODEOWNERS",
+    "def": "A file in a repository that names who must review changes to particular folders or files. GitHub and GitLab both support it."
+   },
+   {
+    "slug": "scorecard",
+    "term": "OpenSSF Scorecard",
+    "def": "A free tool from the Open Source Security Foundation that checks a repository against security practices, such as pinned actions and limited token permissions, and gives each a score."
+   },
+   {
+    "slug": "pull-request",
+    "term": "Pull request",
+    "def": "A request to merge a set of changes into the main code. Reviewers approve it before it is merged. GitLab calls it a merge request."
+   },
+   {
+    "slug": "action",
+    "term": "Action",
+    "def": "A ready-made step written by someone else that a workflow can run, such as signing in to a cloud or scanning code. GitHub uses this name."
+   },
+   {
+    "slug": "workflow-file",
+    "term": "Workflow file",
+    "def": "A text file in the repository that tells the CI service which steps to run and when."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Secure use reference (GitHub Docs)",
+    "url": "https://docs.github.com/en/actions/reference/security/secure-use"
+   },
+   {
+    "title": "OpenID Connect (GitHub Docs)",
+    "url": "https://docs.github.com/en/actions/concepts/security/openid-connect"
+   },
+   {
+    "title": "Trivy ecosystem supply chain compromise, GHSA-69fq-xp46-6x23 (GitHub)",
+    "url": "https://github.com/aquasecurity/trivy/security/advisories/GHSA-69fq-xp46-6x23"
+   }
+  ],
+  "source_note": "Drawn from GitHub Docs on secure use of Actions and OpenID Connect, and the Trivy advisory from March 2026, read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Core text made neutral"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Platform and operations lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "plat",
+  "works_with": [
+   "sec",
+   "dev",
+   "tl"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Long-lived deploy keys stored in the pipeline",
+   "The pipeline has admin rights to everything",
+   "Pipeline changes with no review",
+   "A trust rule so broad that any repository or branch can get production access"
+  ],
+  "key_questions": [
+   "What can the pipeline change, and with what credentials?",
+   "Who can change the pipeline itself?"
+  ],
+  "signs": [
+   "The pipeline uses short-lived credentials",
+   "Its permissions are limited to what it deploys"
+  ],
+  "measure": "Long-lived credentials in pipelines",
+  "depends_on": [
+   "C054",
+   "C066"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Setting",
+    "text": "The pipeline signs in to the cloud with short-lived access, not a stored password. The cloud trusts only the named repository and its production environment, which accepts deployments only from main."
+   },
+   {
+    "kind": "Setting",
+    "text": "Each job can only read the repository unless it needs more, and the deploy identity can change only what it deploys."
+   },
+   {
+    "kind": "Setting",
+    "text": "Actions from outside are fixed to an exact version by commit or lockfile."
+   },
+   {
+    "kind": "Setting",
+    "text": "A named person must approve every change to pipeline files, including changes by agents. A branch rule enforces it."
+   },
+   {
+    "kind": "Record",
+    "text": "A list of any deploy tokens still stored because a platform needs them, each narrow, with an owner and a date to replace it (5.7)."
+   }
+  ],
+  "status": {
+   "have": "Every pipeline that can deploy or publish uses short-lived access that only the right repository and branch can get, or a listed, narrow token that gets replaced. Permissions are minimal, outside actions are pinned, and pipeline changes need a named person's approval.",
+   "partial": "Some of these protections are on, but at least one pipeline keeps an unlisted long-lived key, trusts too many repositories or branches, has more access than it needs, uses unpinned outside actions, or can be changed without review.",
+   "missing": "Pipelines deploy with stored, long-lived keys and broad access, and anyone can change them without review."
+  },
+  "proof": [
+   {
+    "look_at": "A refused job",
+    "how": "From a test branch, run a job that only asks for production access and does nothing with it. It is refused.",
+    "when": "At setup, then every 3 months"
+   },
+   {
+    "look_at": "Stored credentials",
+    "how": "List the names of the credentials saved in every repository's pipeline settings, never the values. Any long-lived one is on the list with an owner and a date.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "Pipeline changes",
+    "how": "Look at the last ten merged changes to pipeline files. Each was approved by a named reviewer other than its author.",
+    "when": "Every 3 months"
+   }
+  ],
+  "proof_example": "The test branch was refused. One long-lived token remains, for a platform that cannot do without it, and it was replaced in May. Ten of ten pipeline changes had a named approver.",
+  "small_team": "A lone developer is the named person for an agent's pipeline changes: read every line before merging. For your own changes to these files, ask someone you trust outside the team to approve them."
+ },
+ "see_also": [
+  {
+   "framework": "AWS Well-Architected DevOps Guidance",
+   "item": "Secure access and delegation",
+   "url": "https://docs.aws.amazon.com/wellarchitected/latest/devops-guidance/the-devops-sagas.html",
+   "match": "covered"
+  }
+ ]
+}

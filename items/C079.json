@@ -1,0 +1,425 @@
+{
+ "id": "C079",
+ "number": "5.14",
+ "previous_numbers": [],
+ "area": "Cloud platform",
+ "name": "Domains and certificates",
+ "what": "Every web address and certificate is listed, owned by a team account, set to auto-renew, with our own expiry alerts",
+ "needed_by": "Before first launch",
+ "owner_role": "Platform and operations lead",
+ "notes": "",
+ "risk": {
+  "level": "High",
+  "text": "A certificate or domain quietly expires and a public service goes offline or shows security warnings to its users."
+ },
+ "card": {
+  "story": "As a platform lead, I want every domain and certificate listed with an owner and auto-renewal so that a service never goes dark because a certificate quietly expired.",
+  "description": "This is an inventory of web addresses and certificates, owned by a team account rather than a person. Renewals are automatic where possible, and the team gets its own alerts before anything expires.",
+  "common": [
+   "One list of domains and certificates, with owner and expiry",
+   "Certificates issued and renewed by the hosting platform",
+   "A DNS host managed under a team account (for example Cloudflare, Amazon Route 53 or Google Cloud DNS)",
+   "External certificate expiry checks in uptime monitoring"
+  ],
+  "open_source": [
+   "Certbot (Apache 2.0): gets and renews free certificates from Let's Encrypt",
+   "cert-manager (Apache 2.0): does the same for apps on Kubernetes"
+  ],
+  "decision": "Choose who holds your domains and how certificates renew: automatically through the hosting platform, through your own renewal tool, or by hand. The usual default is platform-managed certificates that renew themselves, with every domain and certificate in one register and all logins under a team or central account, never a person's. Add your own outside expiry check. The tradeoff: automatic renewal removes routine work and copes with shrinking certificate lifetimes, but it can fail silently when a DNS record changes, so the check is not optional."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "5.14",
+  "name": "Domains and certificates",
+  "what": {
+   "answer": "Every web address the team uses and every [[tls-certificate|TLS certificate]] that secures one is listed in one place, owned by a team account rather than a person, set to renew automatically where possible, and watched by the team's own expiry alerts.",
+   "category": "It is an inventory and a routine. It uses a [[registrar|domain registrar]], a [[dns|DNS]] host such as Cloudflare, Amazon Route 53 or Google Cloud DNS, [[managed-certificate|managed certificates]] from the hosting platform or an issuer such as Let's Encrypt, and outside expiry checks in uptime monitoring.",
+   "analogy": "It is like the list of building leases a facilities office keeps: each lease has an owner, a renewal date and a reminder, because a missed renewal means the doors get locked.",
+   "analogy_breaks": "Leases renew every few years, but public certificate lifetimes are shrinking to 200 days in 2026, 100 days in 2027 and 47 days in 2029, so manual renewal stops being practical."
+  },
+  "context": {
+   "center": "Domains and certs",
+   "boxes": [
+    {
+     "label": "Domain registrar",
+     "relation": "holds the name",
+     "side": "left"
+    },
+    {
+     "label": "DNS host",
+     "relation": "holds the records",
+     "side": "left"
+    },
+    {
+     "label": "Team mailbox",
+     "relation": "gets renewal mail",
+     "side": "left"
+    },
+    {
+     "label": "Certificate issuer",
+     "relation": "signs the cert",
+     "side": "right"
+    },
+    {
+     "label": "Uptime checks",
+     "relation": "warn before expiry",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, a service goes dark because a certificate quietly expired or a domain lapsed on the card of someone who left, and browsers show users a scary security warning instead of the page.",
+   "paragraphs": [
+    "Every public web address needs two things kept alive: the domain name itself, renewed with a [[registrar|registrar]], and a [[tls-certificate|certificate]] that lets browsers connect securely. Both expire. When a certificate expires, browsers block the site with a full-page warning. When a domain lapses, the site disappears and the name can even be bought by someone else. These failures are common because renewals happen rarely and the reminder emails go to whoever set things up.",
+    "An inventory fixes the who and the when. Each domain and certificate is listed with an owner, a renewal method and an expiry date, under a team account and a shared mailbox. [[managed-certificate|Managed certificates]] renew themselves as long as their [[dns|DNS]] settings stay correct. The team adds its own outside check, so it hears about a failing renewal weeks before users do."
+   ],
+   "gains": [
+    "No outage from a forgotten renewal",
+    "Domains stay in the company's control when people leave",
+    "Renewal failures are caught weeks early",
+    "Shrinking certificate lifetimes are handled by automation, not calendars"
+   ],
+   "costs": [
+    "Someone must build and keep the inventory current",
+    "Automatic renewal can break silently if DNS records change",
+    "Moving names out of personal accounts takes time and care"
+   ],
+   "before": "The business booking site shows a security warning on a Saturday because a certificate set up a year ago expired.",
+   "after": "An alert 30 days out shows a renewal failing, the DNS record is fixed on Tuesday, and business customers never notice."
+  },
+  "who": {
+   "answer": "The platform lead keeps the inventory, developers set up new addresses, the web team owns the marketing names, and riders and business customers feel any failure.",
+   "personas": [
+    {
+     "role": "Platform and operations lead",
+     "icon": "list",
+     "interaction": "keeps the inventory and the expiry alerts",
+     "cares": "That nothing expires by surprise.",
+     "frequency": "Monthly review"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "adds a custom domain and certificate to a new service",
+     "cares": "That setup is a known recipe.",
+     "frequency": "Per new service"
+    },
+    {
+     "role": "Communications and web",
+     "icon": "globe",
+     "interaction": "registers campaign and marketing names",
+     "cares": "That campaign names are recorded and do not lapse.",
+     "frequency": "Per campaign"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "person",
+     "interaction": "never sees it but feels it when it fails",
+     "cares": "That the app and the booking site open without a warning.",
+     "frequency": "Every visit"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Each address is recorded with its owner, its [[dns|DNS]] records point to the app, the hosting platform or an [[acme|ACME]] client issues and renews the certificate, and an outside check alerts the team before anything expires.",
+   "zones": [
+    "Inventory",
+    "DNS host",
+    "Hosting",
+    "Monitoring"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "Record the name",
+     "detail": "business.example.com, owner, expiry"
+    },
+    {
+     "zone": 1,
+     "icon": "globe",
+     "title": "Point the name",
+     "detail": "CNAME to the app's address",
+     "arrow": "add record"
+    },
+    {
+     "zone": 1,
+     "icon": "check",
+     "title": "Prove control",
+     "detail": "TXT record _acme-challenge",
+     "arrow": "then"
+    },
+    {
+     "zone": 1,
+     "icon": "lock",
+     "title": "Allow the issuer",
+     "detail": "CAA: 0 issue letsencrypt.org",
+     "arrow": "if CAA set"
+    },
+    {
+     "zone": 2,
+     "icon": "key",
+     "title": "Managed cert",
+     "detail": "Issued and renewed automatically",
+     "arrow": "bind"
+    },
+    {
+     "zone": 3,
+     "icon": "clock",
+     "title": "Outside check",
+     "detail": "Alert if renewal is overdue",
+     "arrow": "daily"
+    },
+    {
+     "zone": 0,
+     "icon": "mail",
+     "title": "Shared contact",
+     "detail": "Registrar mail to team inbox",
+     "arrow": "renewals"
+    }
+   ],
+   "walk": [
+    "A new address, here the business booking site, is added to the inventory with its owner, [[registrar|registrar]], renewal method and expiry date.",
+    "The team adds a [[dns|DNS]] record at its DNS host that points the name at the app.",
+    "The issuer asks for proof that the team controls the name, often a file on the site or a TXT record in [[dns|DNS]], as defined by the [[acme|ACME]] standard.",
+    "If the domain has a [[caa-record|CAA record]], it must list the issuer the platform uses, or issuing and renewal fail.",
+    "The hosting platform, or an [[acme|ACME]] client such as Certbot, issues a [[managed-certificate|managed certificate]] and renews it automatically while the records stay correct.",
+    "An outside uptime check reads the certificate each day and alerts the team if renewal is overdue. A 90-day certificate normally renews with about 30 days left, so the alert is set just below that. As lifetimes shrink, the limit shrinks too: Let's Encrypt moves to 64 days in February 2027, which renew with about 21 days left.",
+    "Registrar and certificate emails go to a shared team mailbox, never a personal one. Not every issuer sends them: Let's Encrypt stopped its expiry emails in June 2025, which is one more reason for the outside check."
+   ],
+   "edge_cases": [
+    "What if a content delivery network or another go-between (a proxy) sits in front of the app, or the team needs a wildcard certificate, one that covers every name under a domain? The usual check by the issuer may then fail or not be allowed, so the team uses a [[dns|DNS]] check, or lets the proxy hold the certificate.",
+    "What if a domain is still in a former employee's personal registrar account? The team asks for a transfer to the company account while the person can still be reached, and records it in the inventory.",
+    "What happens to the name when a service is shut down? Its [[dns|DNS]] record is removed before the app is deleted. A record left pointing at a deleted app can let a stranger claim that address and show their own page under the team's domain.",
+    "What about email sent from the domain? That is covered in Email sending and domain protection (5.20)."
+   ]
+  },
+  "when": {
+   "answer": "It fits every public or staff-facing address the team runs, from the first custom domain onward.",
+   "fit": [
+    "Public sites and APIs on custom domains",
+    "Short campaign addresses that must not lapse after the campaign",
+    "Internal tools with their own certificates",
+    "Any domain registered outside the main company account"
+   ],
+   "nofit": [
+    "Default platform addresses, where the platform handles the certificate",
+    "Rented software on the vendor's own domain",
+    "Private-only names, where free public certificates do not apply"
+   ],
+   "alternative": "For names a parent company or managed provider runs, the team records them in its inventory but relies on that owner's renewal process and alerts."
+  },
+  "example": {
+   "answer": "The team's own expiry check caught a failing certificate renewal for the business booking site nearly four weeks before it would have expired.",
+   "story": [
+    "Larkway's business booking site, where companies schedule staff airport rides, runs on a hosting platform with a free [[managed-certificate|managed certificate]]. In August, the developer moves the name behind a content delivery network (servers around the world that keep copies of pages close to users) to speed up the page for business customers abroad.",
+    "Nothing looks wrong. The site still works on its existing certificate. But the platform's renewal check now reaches the network instead of the app, so the certificate can no longer renew.",
+    "In late September, the outside check reports 27 days left and no renewal. The platform lead finds the cause and agrees on a fix with the tech lead: renewal switches to a [[dns|DNS]] check. The certificate renews the next day.",
+    "The platform lead adds a note to the inventory that this name sits behind the network and must use the DNS check.",
+    "Without the check, the certificate would have expired on a Saturday in October. Business customers booking Monday airport rides would have seen a full-page browser warning, and the head of Larkway for Business would have heard about it from them."
+   ],
+   "timeline": [
+    {
+     "when": "12 Aug",
+     "what": "Name moved behind the network"
+    },
+    {
+     "when": "27 Sept",
+     "what": "Check: 27 days left, no renewal"
+    },
+    {
+     "when": "29 Sept",
+     "what": "Renewal switched to DNS check"
+    },
+    {
+     "when": "30 Sept",
+     "what": "Certificate renewed"
+    },
+    {
+     "when": "24 Oct",
+     "what": "Old expiry date passes unnoticed"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "tls-certificate",
+    "term": "TLS certificate",
+    "def": "A small signed file that proves a website owns its name and lets browsers connect securely over HTTPS. It expires and must be renewed."
+   },
+   {
+    "slug": "registrar",
+    "term": "Domain registrar",
+    "def": "The company where a domain name is registered and renewed, for example Cloudflare, Namecheap or GoDaddy."
+   },
+   {
+    "slug": "managed-certificate",
+    "term": "Managed certificate",
+    "def": "A certificate that the hosting platform issues and renews for a custom domain, as long as the DNS setup stays correct."
+   },
+   {
+    "slug": "dns",
+    "term": "DNS",
+    "def": "The internet's address book, which turns a name like a booking site address into the network address of the server that runs it."
+   },
+   {
+    "slug": "acme",
+    "term": "ACME",
+    "def": "A standard way for software to ask a certificate issuer for a certificate and prove control of the name, used by Let's Encrypt and most automatic renewal tools."
+   },
+   {
+    "slug": "caa-record",
+    "term": "CAA record",
+    "def": "A DNS record that lists which certificate issuers may issue certificates for a domain. An issuer left off the list should refuse."
+   }
+  ],
+  "sources": [
+   {
+    "title": "TLS/SSL certificate validity FAQ (DigiCert)",
+    "url": "https://www.digicert.com/faq/tls-ssl-certificate-validity"
+   },
+   {
+    "title": "Challenge Types (Let's Encrypt)",
+    "url": "https://letsencrypt.org/docs/challenge-types/"
+   },
+   {
+    "title": "Certification Authority Authorization (CAA) (Let's Encrypt)",
+    "url": "https://letsencrypt.org/docs/caa/"
+   }
+  ],
+  "source_note": "Drawn from DigiCert's summary of the CA/Browser Forum lifetime schedule and Let's Encrypt docs on challenge types and CAA, read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Pointer added to the new item C232 Email sending and domain protection"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Platform and operations lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "plat",
+  "works_with": [
+   "comms",
+   "dev"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Domains registered by a person who left",
+   "Certificates that expire by surprise",
+   "DNS changes by hand",
+   "DNS records left pointing at a service that was deleted, which lets a stranger claim the address"
+  ],
+  "key_questions": [
+   "Who owns our domains, and when do they renew?",
+   "Do certificates renew automatically?",
+   "Is the domain registrar login protected with two-factor sign-in, a transfer lock and two owners?"
+  ],
+  "signs": [
+   "Domains are owned by the organization",
+   "Certificates renew themselves"
+  ],
+  "measure": "Days until the nearest certificate expiry",
+  "depends_on": [
+   "C066"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Record",
+    "text": "One list of every domain and certificate, with its owner, where it is registered, how it renews and when it expires."
+   },
+   {
+    "kind": "People",
+    "text": "Two owners for the domain and DNS logins, held under a team account with two-factor sign-in and a transfer lock. Notices go to a shared mailbox."
+   },
+   {
+    "kind": "Setting",
+    "text": "Domains and certificates renew themselves wherever possible. Any renewed by hand has an owner and a date."
+   },
+   {
+    "kind": "Setting",
+    "text": "The team's own outside check reads every certificate daily and alerts the team when a renewal is overdue."
+   },
+   {
+    "kind": "Routine",
+    "text": "DNS changes are reviewed, not made by hand. When a service closes, its DNS record is removed before the app is deleted."
+   }
+  ],
+  "status": {
+   "have": "Every domain and certificate is listed and held by the organization, with two owners and a protected login. Renewal is automatic wherever possible, the team's own check watches expiry, and DNS records of closed services are removed.",
+   "partial": "Some of this is done, but a domain or certificate is unlisted, a login is personal, unprotected or held by one person, renewals are needlessly done by hand, no outside check watches expiry, or old DNS records are left behind.",
+   "missing": "There is no list. Domains belong to whoever bought them, and the team learns about an expiry when a site stops working."
+  },
+  "proof": [
+   {
+    "look_at": "A test alert",
+    "how": "Point the outside check at a test address whose certificate is about to expire or already has. The alert reaches the team.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "The nearest expiry",
+    "how": "Read the days left on every certificate and domain from the outside. None is past the date it should have renewed.",
+    "when": "Monthly"
+   },
+   {
+    "look_at": "Old DNS records",
+    "how": "Follow each record to where it points. Each leads to something the team still runs.",
+    "when": "Every 3 months"
+   }
+  ],
+  "proof_example": "The test alert arrived in four minutes. The nearest certificate expiry is 41 days away, and every renewal is on time. Of 30 DNS records, one pointed at a closed service and was removed."
+ },
+ "see_also": []
+}

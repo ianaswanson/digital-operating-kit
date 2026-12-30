@@ -1,0 +1,449 @@
+{
+ "id": "C041",
+ "number": "3.7",
+ "previous_numbers": [],
+ "area": "Engineering",
+ "name": "Coding standards",
+ "what": "Languages, linters and formatters the team agrees on",
+ "needed_by": "First 90 days",
+ "owner_role": "Tech lead",
+ "notes": "",
+ "risk": {
+  "level": "Low",
+  "text": "Code style differs across people and agents, making reviews slower and bugs easier to miss."
+ },
+ "card": {
+  "story": "As a developer, I want agreed languages, linters and formatters so that code reviews focus on logic, not spacing and style arguments.",
+  "description": "A short list of approved languages plus tools that automatically check and format code. They run in editors and in CI, so every file follows the same conventions.",
+  "common": [
+   "EditorConfig",
+   "Lint and format checks required before merge, for example with GitHub rulesets or GitLab pipelines",
+   "Each language's common tools, for example Ruff for Python or ESLint for TypeScript",
+   "PEP 8 and other language style guides"
+  ],
+  "open_source": [
+   "ESLint and Prettier (MIT): JavaScript and TypeScript",
+   "Ruff (MIT): Python linting and formatting",
+   "SQLFluff (MIT): SQL linting",
+   "pre-commit (MIT): runs the checks before each commit",
+   "mypy and Pyright (MIT): Python type checking"
+  ],
+  "decision": "The choice is how many languages to allow and how strict the rules are. The usual default is a small set, for example TypeScript, Python and SQL, each with its standard formatter and near-default rules, checked in the editor, at commit and in CI. The tradeoff: fewer languages limits choice but lets everyone review each other's code."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "3.7",
+  "name": "Coding standards",
+  "what": {
+   "answer": "Coding standards are a short agreed list of languages plus [[linter|linters]] and [[formatter|formatters]] that check and tidy code automatically, so every file follows the same rules whoever, or whatever, wrote it.",
+   "category": "It is a team agreement carried out by tools. It sits inside each [[repository|repository]] as configuration files, and runs in the editor, in a [[pre-commit|pre-commit]] check and in the [[ci|continuous integration]] pipeline.",
+   "analogy": "It is like a house style guide at a newspaper, except a machine copy-edits every story before an editor ever reads it.",
+   "analogy_breaks": "A copy editor uses judgment, but a [[linter|linter]] only applies the rules it was given, so rules about naming and design still need human review."
+  },
+  "context": {
+   "center": "Coding standards",
+   "boxes": [
+    {
+     "label": "Config files in repo",
+     "relation": "hold the rules",
+     "side": "left"
+    },
+    {
+     "label": "Developer's editor",
+     "relation": "fixes on save",
+     "side": "left"
+    },
+    {
+     "label": "AI coding agent",
+     "relation": "follows the same rules",
+     "side": "left"
+    },
+    {
+     "label": "CI pipeline",
+     "relation": "blocks failing code",
+     "side": "right"
+    },
+    {
+     "label": "Code reviewer",
+     "relation": "reads only the logic",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without them, reviews fill up with arguments about spacing and style, each person's code looks different, and simple mistakes slip through that a tool would have caught.",
+   "paragraphs": [
+    "A [[pull-request|pull request]] with forty changed lines might hold three that matter. If the other thirty-seven are someone's editor reformatting quotes and indentation, the reviewer misses the three. Style debates also eat time, and they never end because nobody wrote the answer down.",
+    "Coding standards settle those questions once. A [[formatter|formatter]] rewrites code to one layout, so there is nothing to argue about. A [[linter|linter]] flags likely bugs, such as an unused variable or a database query built from raw text. The same rules run on every laptop, for every AI agent and in the [[ci|pipeline]], so code that breaks them cannot merge."
+   ],
+   "gains": [
+    "Reviews focus on logic and behavior, not layout",
+    "Common bugs are caught in seconds, before review",
+    "AI-written code is held to the same rules as human code",
+    "Any file in any repo reads the same way"
+   ],
+   "costs": [
+    "Turning on a [[linter|linter]] in an existing project produces a burst of warnings to clear",
+    "Rule changes need agreement, or the tools get switched off quietly",
+    "Each language needs its own tools and settings to maintain"
+   ],
+   "before": "A review stalls for two days over tabs versus spaces while a real bug sits unnoticed.",
+   "after": "The [[formatter|formatter]] has already fixed the layout, and the reviewer spends ten minutes on the one real bug."
+  },
+  "who": {
+   "answer": "The tech lead proposes the standard, the whole technical team agrees on it, and tools apply it to everyone's code.",
+   "personas": [
+    {
+     "role": "Tech lead",
+     "icon": "gear",
+     "interaction": "writes the standard and the tool settings",
+     "cares": "Rules short enough that people keep them on.",
+     "frequency": "A few times a year"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "gets fixes on save and warnings before commit",
+     "cares": "Not being blocked by a rule nobody explained.",
+     "frequency": "Daily"
+    },
+    {
+     "role": "Data engineer",
+     "icon": "chart",
+     "interaction": "runs the SQL and Python checks on data scripts",
+     "cares": "That shared queries are readable by the next person.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Developer",
+     "icon": "eye",
+     "interaction": "as reviewer, reads smaller, cleaner changes",
+     "cares": "Seeing only the changes that matter.",
+     "frequency": "Every pull request"
+    },
+    {
+     "role": "Platform and operations lead",
+     "icon": "building",
+     "interaction": "never sees it but feels it at handover",
+     "cares": "Inheriting code that looks familiar and has no hidden surprises.",
+     "frequency": "When a service is handed over"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Configuration files in each [[repository|repository]] name the tools and rules, and the same checks run in three places: the editor, a [[pre-commit|pre-commit]] step, and the [[ci|pipeline]].",
+   "zones": [
+    "Team agreement",
+    "Laptop",
+    "Source host"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "Pick languages",
+     "detail": "Python, TypeScript, SQL",
+     "person": "Team agrees"
+    },
+    {
+     "zone": 0,
+     "icon": "gear",
+     "title": "Pick the tools",
+     "detail": "Ruff, ESLint, Prettier, SQLFluff",
+     "arrow": "for each"
+    },
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Commit settings",
+     "detail": "pyproject.toml, .editorconfig",
+     "arrow": "write"
+    },
+    {
+     "zone": 1,
+     "icon": "code",
+     "title": "Fix on save",
+     "detail": "Editor runs the formatter",
+     "arrow": "while coding"
+    },
+    {
+     "zone": 1,
+     "icon": "check",
+     "title": "Check at commit",
+     "detail": ".pre-commit-config.yaml",
+     "arrow": "git commit"
+    },
+    {
+     "zone": 2,
+     "icon": "pipeline",
+     "title": "Check in CI",
+     "detail": "ruff check . fails the build",
+     "arrow": "push"
+    },
+    {
+     "zone": 2,
+     "icon": "eye",
+     "title": "Review the logic",
+     "detail": "Only real changes in the diff",
+     "arrow": "green",
+     "person": "Reviewer reads"
+    }
+   ],
+   "walk": [
+    "The team agrees on a short list of languages for new work, so nobody starts a service in a language only one person knows.",
+    "For each language they pick one [[linter|linter]] and one [[formatter|formatter]]. [[ruff|Ruff]] does both for Python. [[eslint|ESLint]] and Prettier cover TypeScript. SQLFluff covers SQL. Many teams add a type checker, a tool that confirms each value is the kind the code expects, such as TypeScript's strict mode, or mypy or Pyright for Python.",
+    "The settings live as files in the [[repository|repository]]. An [[editorconfig|EditorConfig]] file sets basics such as line endings for every editor.",
+    "Editors such as VS Code or JetBrains IDEs read those files and reformat code each time it is saved.",
+    "A [[pre-commit|pre-commit]] check runs the same tools on changed files at each commit and stops the commit if a rule fails.",
+    "The [[ci|pipeline]] runs the checks again on every [[pull-request|pull request]], because laptop checks can be skipped. A failure blocks the merge.",
+    "By the time a reviewer opens the [[pull-request|pull request]], layout is settled and they read only the logic."
+   ],
+   "edge_cases": [
+    "What if a rule is wrong for one line? Most tools allow a marked exception on that line, which the reviewer can see and question.",
+    "What if an old project has thousands of warnings? Teams run the [[formatter|formatter]] once in a single [[pull-request|pull request]], then fix [[linter|linter]] warnings file by file.",
+    "What if a tool changes its configuration format? [[eslint|ESLint]] version 10 dropped its old format, so upgrades are planned like any dependency change."
+   ]
+  },
+  "when": {
+   "answer": "It is worth setting up before the second person, or the first AI agent, touches a [[repository|repository]].",
+   "fit": [
+    "Any code more than one person maintains",
+    "Repositories where AI agents write a large share of the code",
+    "Shared SQL and notebook code used by the data team",
+    "Code that will be handed to another team later"
+   ],
+   "nofit": [
+    "A one-off script deleted after use",
+    "Generated code that is never edited by hand",
+    "Low-code tools with no text files to check"
+   ],
+   "alternative": "For generated code, teams exclude the folder from the checks and test the output instead."
+  },
+  "example": {
+   "answer": "Turning on shared rules cut review time on the pickup point lookup for scheduled rides and caught a bug before it shipped.",
+   "story": [
+    "For scheduled rides for business, a business customer enters an office address and the app finds the nearest pickup point. A developer and a data engineer both write code for it, the developer in TypeScript and the data engineer in Python and SQL. An AI agent writes much of the first draft.",
+    "Early reviews are slow. One [[pull-request|pull request]] shows 300 changed lines because the agent reformatted a whole file. The tech lead proposes the standard, the team agrees in one meeting, and the settings files go into the [[repository|repository]].",
+    "The next week, the [[ci|pipeline]] fails a [[pull-request|pull request]] from the data engineer. [[ruff|Ruff]] flags a variable that is assigned but never used. Looking closer, the data engineer sees the address cleanup step was being skipped, so office addresses with suite numbers would have returned no pickup point.",
+    "After a month, the average [[pull-request|pull request]] is smaller, and reviews take hours instead of days.",
+    "Without the standard, the agent's reformatting would have kept hiding real changes, and the skipped cleanup step would have reached business customers as a confusing blank result when they tried to book."
+   ],
+   "timeline": [
+    {
+     "when": "Week 1",
+     "what": "300-line diff, mostly reformatting"
+    },
+    {
+     "when": "Week 2",
+     "what": "Team agrees languages and tools"
+    },
+    {
+     "when": "Week 3",
+     "what": "CI flags an unused variable"
+    },
+    {
+     "when": "Week 3",
+     "what": "Skipped address cleanup found and fixed"
+    },
+    {
+     "when": "Week 6",
+     "what": "Reviews take hours, not days"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "linter",
+    "term": "Linter",
+    "def": "A tool that reads code without running it and flags likely mistakes or rule breaks, such as unused variables or unsafe patterns."
+   },
+   {
+    "slug": "formatter",
+    "term": "Formatter",
+    "def": "A tool that rewrites code to one fixed layout, such as indentation and quote style, so layout is never a matter of opinion.",
+    "example": "for example, Prettier for JavaScript and TypeScript"
+   },
+   {
+    "slug": "repository",
+    "term": "Repository",
+    "def": "A folder of files tracked by Git, on a source host such as GitHub or GitLab, that keeps every past version and who changed it."
+   },
+   {
+    "slug": "pre-commit",
+    "term": "Pre-commit check",
+    "def": "A check that runs automatically when someone makes a Git commit and stops the commit if it fails. The pre-commit framework manages these through a .pre-commit-config.yaml file."
+   },
+   {
+    "slug": "ci",
+    "term": "Continuous integration",
+    "def": "Running automated checks, tests and builds on every change pushed to the source host. Often shortened to CI, and run by a pipeline such as GitHub Actions, GitLab CI or CircleCI."
+   },
+   {
+    "slug": "pull-request",
+    "term": "Pull request",
+    "def": "A request on a source host such as GitHub or GitLab to merge a set of changes. Teammates read it, comment and approve before it is merged."
+   },
+   {
+    "slug": "ruff",
+    "term": "Ruff",
+    "def": "A fast linter and formatter for Python made by the company Astral, which agreed in March 2026 to join OpenAI. One tool replaces several older ones, such as Flake8, Black and isort."
+   },
+   {
+    "slug": "eslint",
+    "term": "ESLint",
+    "def": "The most widely used linter for JavaScript and TypeScript. Version 10, released in February 2026, supports only its newer single-file configuration format."
+   },
+   {
+    "slug": "editorconfig",
+    "term": "EditorConfig",
+    "def": "A small file named .editorconfig that tells almost any editor basic settings, such as tabs or spaces and line endings, for a project."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Ruff documentation (Astral)",
+    "url": "https://docs.astral.sh/ruff/"
+   },
+   {
+    "title": "ESLint v10.0.0 released",
+    "url": "https://eslint.org/blog/2026/02/eslint-v10.0.0-released/"
+   },
+   {
+    "title": "pre-commit",
+    "url": "https://pre-commit.com/"
+   }
+  ],
+  "source_note": "Drawn from the Ruff, ESLint and pre-commit project sites, as used in the earlier page, dated 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Tech lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Software only",
+  "travels": "Stays in software"
+ },
+ "roles": {
+  "does": "tl",
+  "works_with": [
+   "dev"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Standards in a document, checked by eye",
+   "Arguing style in every review",
+   "Standards nobody updates"
+  ],
+  "key_questions": [
+   "Which standards does a tool check automatically?",
+   "When did we last update them?"
+  ],
+  "signs": [
+   "Formatting and linting run on every change",
+   "Reviews focus on logic, not style"
+  ],
+  "measure": "Review comments about formatting",
+  "depends_on": [
+   "C054"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "A short list of languages for new work, agreed by the team."
+   },
+   {
+    "kind": "Tool",
+    "text": "One linter and one formatter for each language. A linter flags likely mistakes, and a formatter tidies the layout."
+   },
+   {
+    "kind": "Setting",
+    "text": "The rules live as files in each repository, so every editor and agent uses the same ones."
+   },
+   {
+    "kind": "Setting",
+    "text": "The same checks run in the editor, at each commit and on every pull request. A failure blocks the merge."
+   }
+  ],
+  "status": {
+   "have": "The languages are agreed, each with a linter and a formatter. The checks run on every pull request in every shared repository, and a failure blocks the merge.",
+   "partial": "Some languages or tools are agreed, but some repositories are not covered, or the checks can fail without stopping a merge.",
+   "missing": "No languages or tools are agreed. Style depends on who, or which agent, wrote the code."
+  },
+  "proof": [
+   {
+    "look_at": "A blocked change",
+    "how": "In each shared repository, open a pull request with a badly formatted file and an unused variable. The checks fail and it cannot be merged. Close it afterward.",
+    "when": "At setup, then every 12 months"
+   },
+   {
+    "look_at": "Review comments",
+    "how": "Read the comments on ten recent pull requests. Count the ones about layout or style rather than logic.",
+    "when": "Every 12 months"
+   }
+  ],
+  "proof_example": "The test change was blocked in all eight repositories. Ten recent reviews held 41 comments, and one was about formatting.",
+  "small_team": "A lone developer still sets up the checks, because an AI agent writes in a different style each time. Keep the language list to what the next person could maintain."
+ },
+ "see_also": [
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "Practices Discovery",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "covered"
+  },
+  {
+   "framework": "DORA capability catalog",
+   "item": "Code maintainability",
+   "url": "https://dora.dev/capabilities",
+   "match": "covered"
+  }
+ ]
+}

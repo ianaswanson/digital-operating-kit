@@ -1,0 +1,435 @@
+{
+ "id": "C034",
+ "number": "2.20",
+ "previous_numbers": [],
+ "area": "Design and research",
+ "name": "Guides and training for staff users",
+ "what": "How-to guides, an admin guide and short training for the staff who use our internal tools",
+ "needed_by": "Before first launch",
+ "owner_role": "Content designer",
+ "notes": "",
+ "risk": {
+  "level": "Medium",
+  "text": "Every staff question becomes a ticket to the team, and tools go unused because nobody knows how they work."
+ },
+ "card": {
+  "story": "As a staff member in another team, I want how-to guides and short training for the tools I use so that I can do my job without calling the developers.",
+  "description": "Task-based guides, an administrator guide and short training sessions or videos for the staff in other teams who use our tools day to day. They are updated when features change.",
+  "common": [
+   "Diataxis framework (tutorials, how-to, reference)",
+   "Step-by-step guide recorders, for example Scribe or Tango"
+  ],
+  "open_source": [
+   "Docusaurus (MIT): guide site built from Markdown",
+   "Zensical (MIT): static docs site from the Material for MkDocs team",
+   "OBS Studio (GPL 2.0): screen recording for short videos"
+  ],
+  "decision": "Choose where staff guides live and who can edit them: with the code, or in a wiki staff already use. The usual default is one short guide per task, published where staff already look and linked from the screen it explains, with updates part of every release and a recorded training at launch. For a tool with one or two users, a recorded walkthrough and a page of notes is enough. The tradeoff: guides kept with the code stay current, but a wiki makes it easier for staff to suggest fixes."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "2.20",
+  "name": "Guides and training for staff users",
+  "what": {
+   "answer": "Guides and training for staff users are the short [[how-to-guide|how-to guides]], [[admin-guide|admin guide]], videos and training sessions that let staff in other teams run the team's internal tools without calling the developers.",
+   "category": "It is a documentation and training practice, aimed at the people who use the team's tools at work rather than at customers or developers. A common framework for it is [[diataxis|Diátaxis]], which separates tutorials, [[how-to-guide|how-to guides]], reference and explanation. It sits next to the documentation home and the service handover pack.",
+   "analogy": "It is like the laminated card and short induction a new staff member gets for the office phone system, rather than the engineer's wiring manual.",
+   "analogy_breaks": "A phone system rarely changes, while the team's tools change every few weeks, so these guides must be updated as part of each release."
+  },
+  "context": {
+   "center": "Staff guides and training",
+   "boxes": [
+    {
+     "label": "Product team",
+     "relation": "writes and updates",
+     "side": "left"
+    },
+    {
+     "label": "Release notes",
+     "relation": "trigger updates",
+     "side": "left"
+    },
+    {
+     "label": "Internal guide site",
+     "relation": "hosts the guides",
+     "side": "right"
+    },
+    {
+     "label": "Operations staff",
+     "relation": "use them daily",
+     "side": "right"
+    },
+    {
+     "label": "Support requests",
+     "relation": "drop when it works",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without staff guides, every question becomes a ticket to the developers, and tools go unused because nobody remembers how they work.",
+   "paragraphs": [
+    "The team builds tools that other staff run: a price review queue where an operations analyst checks high AI price estimates, a refund screen for support agents, an admin page where account managers set up business customers. The people who built them know every button. An analyst who works the review queue twice a week does not, and a new hire six months later knows even less.",
+    "If the only source of answers is the developers, the developers become a help desk. Short, task-based guides and a 20-minute training session change that. Staff find the answer to 'how do I refund a canceled booking?' themselves, and the team's time goes back to building."
+   ],
+   "gains": [
+    "Fewer [[support-request|support requests]] to the development team",
+    "New staff become productive in days, not weeks",
+    "Tools get used as intended, so the data they collect is better",
+    "Administrators in other teams can handle routine settings themselves"
+   ],
+   "costs": [
+    "Guides go stale fast unless updating them is part of every release",
+    "Writing and recording takes time away from building",
+    "Training sessions need scheduling with busy teams"
+   ],
+   "before": "An operations analyst messages a developer three times a week asking how to approve a price after the pickup time changed.",
+   "after": "The analyst opens a two-minute [[how-to-guide|how-to guide]] with screenshots and approves it alone."
+  },
+  "who": {
+   "answer": "The content designer writes them, operations staff and administrators use them, and the developers see the benefit in fewer interruptions.",
+   "personas": [
+    {
+     "role": "Content designer",
+     "icon": "doc",
+     "interaction": "writes the guides and runs the training",
+     "cares": "Guides that answer the questions staff actually ask.",
+     "frequency": "Every release"
+    },
+    {
+     "role": "Support lead",
+     "icon": "person",
+     "interaction": "updates the guides every week and points agents to them",
+     "cares": "Finding the answer quickly, in plain words.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Service owner",
+     "icon": "gear",
+     "interaction": "uses the [[admin-guide|admin guide]] to manage users and settings",
+     "cares": "Doing routine setup without a ticket.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "never sees it but feels it when it fails",
+     "cares": "Fewer interruptions for questions the guides can answer.",
+     "frequency": "Daily"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The team lists the tasks staff do, writes one short [[how-to-guide|how-to guide]] per task plus an [[admin-guide|admin guide]], records short videos for the hardest tasks, runs a launch training, and updates the guides with every release.",
+   "zones": [
+    "Product team",
+    "Guide site",
+    "Operations"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "List staff tasks",
+     "detail": "From support requests and tests"
+    },
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Write how-to guides",
+     "detail": "One task per page, numbered",
+     "arrow": "draft"
+    },
+    {
+     "zone": 0,
+     "icon": "eye",
+     "title": "Record short videos",
+     "detail": "2 minutes, captioned",
+     "arrow": "add"
+    },
+    {
+     "zone": 1,
+     "icon": "globe",
+     "title": "Publish the guides",
+     "detail": "Internal wiki, searchable",
+     "arrow": "publish"
+    },
+    {
+     "zone": 2,
+     "icon": "people",
+     "title": "Run training",
+     "detail": "20 minutes before go-live",
+     "arrow": "launch",
+     "person": "Staff attend"
+    },
+    {
+     "zone": 2,
+     "icon": "chat",
+     "title": "Collect questions",
+     "detail": "Each new question is logged",
+     "arrow": "feedback"
+    },
+    {
+     "zone": 0,
+     "icon": "clock",
+     "title": "Update each release",
+     "detail": "Guide check in release list",
+     "arrow": "every release"
+    }
+   ],
+   "walk": [
+    "The team lists what staff actually need to do, drawing on [[support-request|support requests]], [[usability-test|usability tests]] and the operations team's own process notes.",
+    "Each task gets one [[how-to-guide|how-to guide]]: a title that names the goal, numbered steps and a screenshot where it helps. An [[admin-guide|admin guide]] covers user accounts, settings and routine fixes. In [[diataxis|Diátaxis]] terms these are [[how-to-guide|how-to guides]], kept separate from reference and explanation.",
+    "For the trickiest tasks, someone records a short captioned video with a [[screen-recorder|screen recorder]]. Tools such as [[scribe|Scribe]] can capture a process as it is done and turn it into written steps. Screenshots and recordings use test data, never real customer records.",
+    "The guides go on a searchable [[intranet|internal wiki]] that staff can reach from a help link inside the tool.",
+    "Before go-live, the team runs a short live training for the staff who will use the tool and records it for later hires.",
+    "Every new question from staff is logged. If it comes up twice, the team first asks whether the screen itself should be clearer. If the screen is fine, the answer becomes a guide.",
+    "The [[release-checklist|release checklist]] includes 'update staff guides', so a change to the tool and its guide ship together."
+   ],
+   "edge_cases": [
+    "What if staff never open the guides? Put a help link on the exact screen where the task happens, and point to the guide when answering a question.",
+    "What if the operations team writes its own guide? Link to it and keep the product team's guide focused on how the tool works, not on operations policy, such as which prices to approve."
+   ]
+  },
+  "when": {
+   "answer": "It is needed for any internal tool that staff outside the product team use on their own, and most of all for tools used rarely or by many people.",
+   "fit": [
+    "Internal tools such as review queues and refund screens",
+    "Admin screens that other teams manage themselves",
+    "Tools used only at peak times, such as holiday surge settings",
+    "Teams with frequent staff turnover, such as support"
+   ],
+   "nofit": [
+    "Customer-facing screens, which should be self-explanatory",
+    "Tools used only by the team's own developers",
+    "One-off scripts run once"
+   ],
+   "alternative": "For tools used by only one or two people, a short recorded walkthrough and a single page of notes is often enough."
+  },
+  "example": {
+   "answer": "Five short guides and a 20-minute training cut price review questions to the developers from about a dozen a week to one or two.",
+   "story": [
+    "Larkway launches scheduled rides for business. When the AI pricing model estimates a high future price, the booking goes to a review queue where an operations analyst approves or adjusts it. The team had left the guides until after launch, which turned out to be a mistake. In the first week, developers receive about twelve questions, most about the same three tasks: approving after a pickup time changes, adjusting a price and handing a booking to a colleague.",
+    "The content designer writes five [[how-to-guide|how-to guides]], one per common task, and an [[admin-guide|admin guide]] for the operations manager who sets review thresholds. They record two short videos with a [[screen-recorder|screen recorder]] for the price adjustment steps, which touch the invoice.",
+    "The guides go on the company's [[intranet|internal wiki]], with a 'Help' link added to each screen of the queue. The content designer runs a 20-minute session with the analysts and records it.",
+    "By the third week, questions to the developers drop to one or two a week. A new analyst hired in the spring learns the queue from the recording and the guides in a day.",
+    "Without the guides, the developers would have kept answering the same questions, and the new analyst would have needed hours of one-to-one help."
+   ],
+   "timeline": [
+    {
+     "when": "Week 1",
+     "what": "Queue launches, 12 questions arrive"
+    },
+    {
+     "when": "Week 2",
+     "what": "Five guides and two videos published"
+    },
+    {
+     "when": "Week 2",
+     "what": "20-minute training, recorded"
+    },
+    {
+     "when": "Week 3",
+     "what": "Questions drop to one or two a week"
+    },
+    {
+     "when": "Spring",
+     "what": "New analyst trained from the guides"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "how-to-guide",
+    "term": "How-to guide",
+    "def": "A short page that helps someone complete one specific task, with numbered steps."
+   },
+   {
+    "slug": "admin-guide",
+    "term": "Admin guide",
+    "def": "A guide for the people who manage a tool's users, settings and routine fixes, rather than everyday users."
+   },
+   {
+    "slug": "diataxis",
+    "term": "Diátaxis",
+    "def": "A widely used framework by Daniele Procida that sorts documentation into four kinds: tutorials, how-to guides, reference and explanation."
+   },
+   {
+    "slug": "scribe",
+    "term": "Scribe",
+    "def": "A commercial tool that captures how someone does a task on screen and turns it into written documentation."
+   },
+   {
+    "slug": "release-checklist",
+    "term": "Release checklist",
+    "def": "The list of steps the team completes for every release, such as testing, notes and updating guides."
+   },
+   {
+    "slug": "support-request",
+    "term": "Support request",
+    "def": "A question or problem raised by a user, often through email or a ticketing system."
+   },
+   {
+    "slug": "usability-test",
+    "term": "Usability test",
+    "def": "A session where a person tries real tasks on a design while the team watches, to find where they get stuck."
+   },
+   {
+    "slug": "screen-recorder",
+    "term": "Screen recorder",
+    "def": "A tool that records what happens on a screen, often with a voice-over, to make short how-to videos.",
+    "example": "for example, Loom, Camtasia or the free OBS Studio"
+   },
+   {
+    "slug": "intranet",
+    "term": "Internal wiki",
+    "def": "A company-only website where staff publish and search pages such as guides and policies.",
+    "example": "for example, Confluence, Notion or SharePoint"
+   }
+  ],
+  "sources": [
+   {
+    "title": "Diátaxis",
+    "url": "https://diataxis.fr/"
+   },
+   {
+    "title": "Scribe",
+    "url": "https://scribe.com/"
+   }
+  ],
+  "source_note": "Drawn from the Diátaxis site and the Scribe product site, checked 24 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Content designer",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "General practice",
+  "reach": "Any team",
+  "travels": "As code: reviewed text"
+ },
+ "roles": {
+  "does": "cd",
+  "works_with": [
+   "sup",
+   "dso"
+  ]
+ },
+ "fit": {
+  "applies_if": {
+   "any": [
+    "staff_users"
+   ]
+  },
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Training only at launch, never again",
+   "Guides written for developers, not staff",
+   "No way for staff to ask questions",
+   "Writing a guide to cover for a confusing screen that should be fixed"
+  ],
+  "key_questions": [
+   "Can a new staff member do their job with the guide alone?",
+   "Where do staff go with questions?"
+  ],
+  "signs": [
+   "Staff complete common tasks without calling for help",
+   "Guides are updated with each change"
+  ],
+  "measure": "Staff help requests per release",
+  "depends_on": [
+   "C048"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Record",
+    "text": "One short guide per common task, with numbered steps. Videos have captions. Screenshots and videos use test data, never real customer records."
+   },
+   {
+    "kind": "Record",
+    "text": "An admin guide for user accounts, settings and routine fixes."
+   },
+   {
+    "kind": "Tool",
+    "text": "Guides are published where staff already look, and linked from the screen they explain."
+   },
+   {
+    "kind": "Routine",
+    "text": "Live training before the tool opens, recorded for later hires, and a known place to ask questions."
+   },
+   {
+    "kind": "Routine",
+    "text": "Each release updates the guides. When a question comes up twice, the team first asks whether the screen should be clearer, then writes a guide."
+   }
+  ],
+  "status": {
+   "have": "Every common task has a guide, linked from its screen and updated each release, with no real customer data. There is an admin guide, recorded training and a place for questions. With one or two users, a current walkthrough and page of notes are enough.",
+   "partial": "Some help exists, but it is out of date, shows real customer data or is hard to find. Or a tool with more than two users lacks guides for common tasks, an admin guide, recorded training or a place for questions.",
+   "missing": "There are no guides and no training, so staff work it out alone or call the developers."
+  },
+  "proof": [
+   {
+    "look_at": "A first try",
+    "how": "Someone new to the tool does one common task on a test copy, using only the guide. Note every point where they get stuck.",
+    "when": "Every 6 months, a different task each time"
+   },
+   {
+    "look_at": "Three changed screens",
+    "how": "Pick three screens that changed in recent releases. Follow the guide for each. The steps and button names match.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "Staff questions",
+    "how": "Count the help requests since the last check. Any question asked twice led to a clearer screen or a guide.",
+    "when": "Every 3 months"
+   }
+  ],
+  "proof_example": "A new hire finished a refund on the test copy and got stuck once, on a renamed button. Guides for two of three changed screens matched, and we fixed the third. Help requests fell from 18 to 7.",
+  "small_team": "For a tool with one or two users, a recorded walkthrough and one page of notes is enough. Update both when the tool changes."
+ },
+ "see_also": []
+}

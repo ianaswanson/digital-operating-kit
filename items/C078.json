@@ -1,0 +1,495 @@
+{
+ "id": "C078",
+ "number": "5.13",
+ "previous_numbers": [],
+ "area": "Cloud platform",
+ "name": "Cloud guardrails",
+ "what": "Platform rules or settings that block risky setups automatically",
+ "needed_by": "First 90 days",
+ "owner_role": "Platform and operations lead",
+ "notes": "Often owned by central IT",
+ "risk": {
+  "level": "High",
+  "text": "Someone accidentally creates a public storage account or open database, exposing data with no automatic block."
+ },
+ "card": {
+  "story": "As a platform lead, I want automatic guardrails that block risky setups so that nobody, human or agent, can create a public storage account or open database by mistake.",
+  "description": "Guardrails are rules set above the individual cloud accounts, at the organization level, that deny or flag unsafe setups. They catch mistakes when something is created instead of after an audit. In a larger organization, central IT often manages them.",
+  "common": [
+   "Three rules before launch: no public file storage, no public database, approved regions only",
+   "The cloud's own policy engine (for example AWS Organizations policies, Azure Policy, Google Organization Policy)",
+   "Checks on infrastructure code in the pipeline, before anything is created",
+   "Organization-level security settings on platform services",
+   "Warn-only first, then block"
+  ],
+  "open_source": [
+   "Open Policy Agent (Apache 2.0): checks setups against rules written as code",
+   "Checkov (Apache 2.0): scans infrastructure code for risky settings",
+   "Enterprise Policy as Code, EPAC (MIT): manages Azure Policy from Git"
+  ],
+  "decision": "Choose which rules block a setup outright and which only warn. The usual default is to block a short list of serious risks, such as public storage, open databases and regions you do not allow, and to warn on others. Three come first, before launch: no public file storage, no public database, and only the regions you approve. The rest can follow in the first 90 days. Set the rules above the individual accounts, keep them as code, and try each in warn-only mode or on a test account first. The tradeoff: more blocking rules prevent more mistakes, but they also stop legitimate work by people and agents until someone grants an exemption."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "5.13",
+  "name": "Cloud guardrails",
+  "what": {
+   "answer": "Cloud guardrails are automatic rules, applied above the team's [[subscription|cloud accounts]], that block or flag risky setups the moment someone tries to create them, such as a storage bucket open to the public internet or a database with no firewall.",
+   "category": "It is a set of rules written in the cloud's [[azure-policy|policy service]], such as AWS service control policies, Google Cloud organization policies or Azure Policy, often grouped into an [[initiative|policy set]] based on a published [[mcsb|security benchmark]], and reported on by a [[defender-for-cloud|cloud security posture tool]]. Guardrails are usually set at the [[management-group|organization level]], above the hosting accounts the organization owns (5.1). They catch mistakes from people and AI agents alike.",
+   "analogy": "It is like a building code enforced at the permit counter: the counter will not issue a permit for a deck with no railing, no matter who drew the plans.",
+   "analogy_breaks": "A permit counter reviews plans once, but a policy service checks every change as it happens and can keep re-checking resources that already exist."
+  },
+  "context": {
+   "center": "Cloud guardrails",
+   "boxes": [
+    {
+     "label": "IT security",
+     "relation": "sets company rules",
+     "side": "left"
+    },
+    {
+     "label": "Platform lead",
+     "relation": "adds team rules",
+     "side": "left"
+    },
+    {
+     "label": "Developers and agents",
+     "relation": "create resources",
+     "side": "left"
+    },
+    {
+     "label": "Cloud control plane",
+     "relation": "checks each request",
+     "side": "right"
+    },
+    {
+     "label": "Posture tool",
+     "relation": "reports the score",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, a single wrong setting, made by a tired person or an AI agent, can expose a database or storage account to the whole internet, and nobody finds out until an audit or a breach.",
+   "paragraphs": [
+    "Many cloud data leaks come from simple settings, not clever attacks: a storage container set to public, a database firewall opened to every address for a quick test, encryption turned off. People make mistakes, and AI coding agents can create resources quickly and confidently with the wrong settings.",
+    "Guardrails stop those mistakes at the point of creation. Every request to create or change a resource passes through the cloud's control plane, the part that carries out such requests, and the [[azure-policy|policy service]] checks it against the rules. A rule with the [[deny-effect|deny effect]] refuses the request outright. An audit or dry-run rule lets it through but logs it as non-compliant, so it shows up in reports. Some rules can fix things automatically."
+   ],
+   "gains": [
+    "Common risky setups cannot be created at all",
+    "Agents and people are held to the same rules",
+    "Existing resources can be checked all year, by the policy service or a posture tool, not just at audit time",
+    "Compliance reports are ready when auditors or customers ask"
+   ],
+   "costs": [
+    "A deny rule can block legitimate work until an exemption is granted",
+    "Rules set at the organization level can only be changed by whoever owns that level",
+    "Too many audit-only rules produce reports nobody reads"
+   ],
+   "before": "A developer opens a database firewall to every address for a test and forgets to close it for three months.",
+   "after": "The cloud refuses the change with a message naming the rule, and the developer uses a private connection instead."
+  },
+  "who": {
+   "answer": "IT security and the platform lead write the rules, developers and agents meet them every day, and auditors and customers read the results.",
+   "personas": [
+    {
+     "role": "IT security",
+     "icon": "shield",
+     "interaction": "assigns company-wide rules at the organization level",
+     "cares": "That every cloud account meets the baseline.",
+     "frequency": "Quarterly updates"
+    },
+    {
+     "role": "Platform and operations lead",
+     "icon": "cloud",
+     "interaction": "adds team rules and handles exemption requests",
+     "cares": "That rules block real risks without blocking work.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "sees a clear refusal when a setup breaks a rule",
+     "cares": "Knowing which rule blocked them and why.",
+     "frequency": "Occasionally"
+    },
+    {
+     "role": "Finance and budget",
+     "icon": "eye",
+     "interaction": "uses the compliance report in the yearly audit",
+     "cares": "Evidence that controls are in place and working.",
+     "frequency": "Yearly"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Rules are assigned at a scope such as the [[management-group|organization level]], every create or change request is checked against them, and the result is either allowed, refused, flagged or fixed.",
+   "zones": [
+    "Rules",
+    "Cloud control plane",
+    "Reports"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "Choose the rules",
+     "detail": "Benchmark plus team rules"
+    },
+    {
+     "zone": 0,
+     "icon": "flag",
+     "title": "Start in audit",
+     "detail": "Audit or dry run, two weeks",
+     "arrow": "assign"
+    },
+    {
+     "zone": 2,
+     "icon": "chart",
+     "title": "Read the impact",
+     "detail": "12 non-compliant resources",
+     "arrow": "report"
+    },
+    {
+     "zone": 0,
+     "icon": "shield",
+     "title": "Switch to deny",
+     "detail": "Public bucket access: deny",
+     "arrow": "then"
+    },
+    {
+     "zone": 1,
+     "icon": "robot",
+     "title": "Request arrives",
+     "detail": "Agent creates a storage bucket",
+     "arrow": "someone tries"
+    },
+    {
+     "zone": 1,
+     "icon": "alert",
+     "title": "Refused",
+     "detail": "Request denied by policy",
+     "arrow": "checked"
+    },
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Exempt if needed",
+     "detail": "Named, reasoned, with expiry",
+     "arrow": "rare",
+     "person": "Platform lead approves"
+    }
+   ],
+   "walk": [
+    "The team starts from a published [[mcsb|security benchmark]], such as the CIS Benchmarks or a cloud vendor's own, and adds a few of its own. The three that come before launch can be switched on at once in accounts that are still empty.",
+    "New rules are first assigned in audit or dry-run mode, which only logs problems. Azure Policy and Google Cloud offer this. AWS service control policies do not, so teams there try a new rule on one or two test accounts first.",
+    "After a couple of weeks, the platform lead reads the compliance report to see what the rule would block and fixes existing resources.",
+    "Rules that guard against serious risks are switched to the [[deny-effect|deny effect]].",
+    "Later, an AI agent writing [[iac|infrastructure code]] tries to create a storage bucket that allows public access.",
+    "The cloud refuses the request with an error naming the rule, so the agent or developer knows exactly what to change.",
+    "If a real need exists, the platform lead grants a narrow [[exemption|exemption]] with a reason and an expiry date."
+   ],
+   "edge_cases": [
+    "What if a team disagrees with a company-wide rule? It asks the rule's owner for a change or an exemption, since rules set above the account are not the team's to remove.",
+    "What if a rule is set only on the account? People with high rights on that account can change it, which is why security rules belong at the [[management-group|organization level]] and changes to them need approval. Even there, check for exceptions: on AWS these rules do not limit the management account at the top, so no services should run in it.",
+    "Do guardrails replace review? No. They catch known bad settings. Design mistakes still need people (7.1, 7.8).",
+    "What if the team uses a platform service with no policy engine? Turn on the same three protections in its settings, write them down, and check them each quarter."
+   ]
+  },
+  "when": {
+   "answer": "Three rules come first, before launch: no public file storage, no public database, and only approved regions. The full set follows in the first 90 days, blocking clear, serious risks and only flagging the rest.",
+   "fit": [
+    "Public network access to data stores",
+    "Encryption and secure connection settings",
+    "Approved regions, matching the list of where data may sit (5.19)",
+    "Required tags (5.12) and diagnostic logs"
+   ],
+   "nofit": [
+    "Rules that depend on judgment, such as whether a design is sensible",
+    "App code and logic, which belong to code scanning (4.8)",
+    "Sandbox accounts, where most rules can be audit-only, though blocks on public data still apply"
+   ],
+   "alternative": "For judgment calls, teams rely on [[pull-request|pull request]] review and security review (7.1) rather than automatic rules."
+  },
+  "example": {
+   "answer": "A deny rule stopped an AI agent from creating a public storage bucket for Larkway's business ride receipts, and the fix took one line.",
+   "story": [
+    "A developer asks an AI coding agent to add storage for the receipts that Larkway's scheduled business rides produce for each traveler. The agent writes [[iac|infrastructure code]] and, copying an old online example, sets the bucket to allow public access.",
+    "The pipeline deploys to the dev [[subscription|account]]. The cloud refuses the request because a company-wide rule denies public bucket access. The error names the rule.",
+    "The developer reads the error, asks the agent to remove the public setting and use a [[private-endpoint|private endpoint]], and redeploys. It passes. The whole detour takes fifteen minutes.",
+    "Months later, a large business customer's security questionnaire asks how Larkway prevents public storage. The platform lead shows the rule, its assignment at the [[management-group|organization level]] and the compliance report with zero exceptions, and the head of Larkway for Business sends the answer the same day.",
+    "Without the guardrail, the setting could have reached production, leaving receipts with travelers' names and pickup addresses readable by anyone with the link."
+   ],
+   "timeline": [
+    {
+     "when": "Mon 10am",
+     "what": "Agent writes storage with public access"
+    },
+    {
+     "when": "Mon 10:05am",
+     "what": "Cloud refuses: policy denies it"
+    },
+    {
+     "when": "Mon 10:20am",
+     "what": "Fixed and redeployed privately"
+    },
+    {
+     "when": "Months later",
+     "what": "Rule and report shown to a customer"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "subscription",
+    "term": "Cloud account",
+    "def": "The top-level container for resources and billing on a cloud platform. Rules can be set on it or on the organization level above it. AWS calls it an account, Azure a subscription and Google Cloud a project."
+   },
+   {
+    "slug": "azure-policy",
+    "term": "Policy service",
+    "def": "A cloud's rule engine. Each rule checks requests or resources against a condition and applies an effect such as deny or audit. Examples are AWS service control policies, Google Cloud Organization Policy and Azure Policy."
+   },
+   {
+    "slug": "initiative",
+    "term": "Policy set",
+    "def": "A named bundle of policy rules assigned together, such as a security benchmark. Azure calls this an initiative."
+   },
+   {
+    "slug": "mcsb",
+    "term": "Security benchmark",
+    "def": "A published set of recommended security settings for a cloud, such as the CIS Benchmarks or a cloud vendor's own benchmark, often available as a ready-made policy set."
+   },
+   {
+    "slug": "defender-for-cloud",
+    "term": "Cloud security posture tool",
+    "def": "A service that scores your cloud setup against benchmarks and lists fixes, such as AWS Security Hub CSPM, Google Security Command Center or Microsoft Defender for Cloud."
+   },
+   {
+    "slug": "management-group",
+    "term": "Organization level",
+    "def": "A layer above individual cloud accounts, such as an AWS organizational unit, a Google Cloud folder or an Azure management group. Rules set there apply to every account inside."
+   },
+   {
+    "slug": "deny-effect",
+    "term": "Deny effect",
+    "def": "A policy setting that refuses any create or change request that breaks the rule."
+   },
+   {
+    "slug": "exemption",
+    "term": "Exemption",
+    "def": "A recorded, scoped exception to a policy rule for a specific resource, ideally with a reason and an expiry date."
+   },
+   {
+    "slug": "iac",
+    "term": "Infrastructure code",
+    "def": "Text files that describe cloud resources, kept in Git and applied by a pipeline. See 5.11."
+   },
+   {
+    "slug": "pull-request",
+    "term": "Pull request",
+    "def": "A request to merge a set of changes into the main code. Teammates review it before it is merged. GitLab calls it a merge request."
+   },
+   {
+    "slug": "private-endpoint",
+    "term": "Private endpoint",
+    "def": "A private network address for a cloud service, so it can be reached only from inside a chosen network."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Service control policies (SCPs) (AWS Organizations)",
+    "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html"
+   },
+   {
+    "title": "Organization Policy overview (Google Cloud Documentation)",
+    "url": "https://docs.cloud.google.com/organization-policy/overview"
+   },
+   {
+    "title": "Azure Policy compliance states (Microsoft Learn)",
+    "url": "https://learn.microsoft.com/azure/governance/policy/concepts/compliance-states"
+   },
+   {
+    "title": "Blocking public access to your Amazon S3 storage (AWS)",
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html"
+   },
+   {
+    "title": "Organization policy constraints (Google Cloud)",
+    "url": "https://docs.cloud.google.com/resource-manager/docs/organization-policy/org-policy-constraints"
+   },
+   {
+    "title": "Azure Policy built-in policy definitions (Microsoft Learn)",
+    "url": "https://learn.microsoft.com/en-us/azure/governance/policy/samples/built-in-policies"
+   }
+  ],
+  "source_note": "Drawn from AWS docs on service control policies, Google Cloud's Organization Policy overview and Microsoft Learn on Azure Policy compliance, read 23 December 2026, and each cloud's rules for public storage, public databases and regions, read 25 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Core text made neutral"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Says which three rules come first, before launch"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Reviewed: independent review of this round's changes applied"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Platform and operations lead",
+  "last_reviewed": "2026-12-25",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "plat",
+  "works_with": [
+   "sec",
+   "arch"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": [
+   "parent_org",
+   "many_teams"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "Guardrails added only after an incident",
+   "Guardrails so strict teams work around them",
+   "Rules nobody can see or explain"
+  ],
+  "key_questions": [
+   "Are the first three rules on: no public file storage, no public database, approved regions only?",
+   "What can nobody do, even by mistake?",
+   "How do teams ask for an exception?"
+  ],
+  "signs": [
+   "Risky settings are blocked automatically",
+   "Exceptions are rare and recorded"
+  ],
+  "measure": "Guardrail exceptions open",
+  "depends_on": [
+   "C076"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Setting",
+    "text": "Three rules that block, on before launch: no public file storage, no public database, and approved regions only."
+   },
+   {
+    "kind": "Setting",
+    "text": "Rules are set above the individual accounts and kept as code. A platform with no such rules has the same three protections in its settings, written down and checked each quarter."
+   },
+   {
+    "kind": "Written rule",
+    "text": "A page anyone can read that says which rules block, which only warn, and how to ask for an exception."
+   },
+   {
+    "kind": "Routine",
+    "text": "Each new rule is first tried in warn-only mode or on a test account. Someone fixes what it finds before it blocks."
+   },
+   {
+    "kind": "Record",
+    "text": "Every exception, with its reason and expiry date."
+   }
+  ],
+  "status": {
+   "have": "The three first rules cover every account, and account admins cannot turn them off without approval. A platform without such rules has the same protections in settings, checked quarterly. Other agreed rules block or warn, and recorded exceptions have end dates.",
+   "partial": "Some rules are on, but one of the first three is missing or only warns, an account is not covered, account admins can turn rules off, a platform's settings go unchecked, or exceptions are unrecorded or never end.",
+   "missing": "Nothing stops a risky setup. The team finds out from an audit or an incident."
+  },
+  "proof": [
+   {
+    "look_at": "Three refused attempts",
+    "how": "In an empty test account under the same rules, try to create public file storage, a public database, and anything in a region you do not allow. All three are refused. Delete at once anything that gets through.",
+    "when": "At setup, then every 3 months"
+   },
+   {
+    "look_at": "Accounts covered",
+    "how": "Compare the list of accounts with the accounts the rules apply to. No services run in an account the rules cannot limit. On a platform without such rules, check its three settings.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "Open exceptions",
+    "how": "Count them. Each has a reason and an end date still to come.",
+    "when": "Monthly"
+   }
+  ],
+  "proof_example": "All three attempts were refused, and the error named the rule each time. All seven accounts are covered. Two exceptions are open, and both end next month."
+ },
+ "see_also": [
+  {
+   "framework": "AWS Well-Architected DevOps Guidance",
+   "item": "Automated compliance and guardrails",
+   "url": "https://docs.aws.amazon.com/wellarchitected/latest/devops-guidance/the-devops-sagas.html",
+   "match": "covered"
+  },
+  {
+   "framework": "CNCF Platforms white paper and Platform Engineering Maturity Model",
+   "item": "Security services",
+   "url": "https://tag-app-delivery.cncf.io/whitepapers/platforms/",
+   "match": "covered"
+  },
+  {
+   "framework": "DORA capability catalog",
+   "item": "Platform engineering",
+   "url": "https://dora.dev/capabilities",
+   "match": "covered"
+  },
+  {
+   "framework": "OWASP SAMM v2",
+   "item": "Environment Management",
+   "url": "https://owaspsamm.org/model/",
+   "match": "covered"
+  }
+ ]
+}

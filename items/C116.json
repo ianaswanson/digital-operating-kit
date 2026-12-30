@@ -1,0 +1,428 @@
+{
+ "id": "C116",
+ "number": "8.8",
+ "previous_numbers": [],
+ "area": "Data",
+ "name": "Data catalog",
+ "what": "A searchable list of datasets and what's in them",
+ "needed_by": "First year",
+ "owner_role": "Data lead",
+ "notes": "",
+ "risk": {
+  "level": "Low",
+  "text": "Staff cannot find datasets that already exist, so they rebuild them or spend days asking around."
+ },
+ "card": {
+  "story": "As a product lead, I want a searchable list of our datasets and what's in them so that I find existing data instead of rebuilding it.",
+  "description": "A data catalog is an inventory of datasets with descriptions, owners, classification and where each lives. People search it to discover data and see whether they may use it.",
+  "common": [
+   "The catalog built into a data platform, for example Databricks Unity Catalog or Snowflake Horizon Catalog",
+   "A separate catalog product, for example Atlan, Alation, Collibra or Microsoft Purview",
+   "A shared spreadsheet or README listing datasets, for small teams"
+  ],
+  "open_source": [
+   "DataHub (Apache 2.0), metadata catalog",
+   "OpenMetadata (Apache 2.0), catalog with glossary and lineage"
+  ],
+  "decision": "Choose between a shared list, the catalog built into your data platform, and a separate catalog product. The usual default is the built-in catalog, with a README or spreadsheet while there are only a handful of datasets, and a separate product only when several platforms need covering. Every dataset gets an owner, steward, level and description before it is shared. The tradeoff: a separate catalog covers more systems but is one more to run, and any catalog goes stale without upkeep."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "8.8",
+  "name": "Data catalog",
+  "what": {
+   "answer": "A data catalog is a searchable inventory of the team's datasets that shows, for each one, what it contains, who owns it, how sensitive it is, where it lives and whether you may use it.",
+   "category": "It is a tool that reads [[metadata|metadata]] from data systems automatically and lets people add descriptions. It may be open source, such as DataHub or OpenMetadata, a paid service such as Atlan, or built into a data platform. It sits on top of the [[analytics-platform|analytics platform]] and brings together ownership, [[data-classification|classification]] and definitions.",
+   "analogy": "It is like a library's catalog: you search by subject, see where the book is shelved and whether you can borrow it, without walking every aisle.",
+   "analogy_breaks": "Library books do not change, but datasets are updated daily, so the catalog must refresh itself from the systems rather than rely on someone typing entries."
+  },
+  "context": {
+   "center": "Data catalog",
+   "boxes": [
+    {
+     "label": "Analytics platform",
+     "relation": "supplies metadata",
+     "side": "left"
+    },
+    {
+     "label": "Data pipelines",
+     "relation": "supply lineage",
+     "side": "left"
+    },
+    {
+     "label": "Data stewards",
+     "relation": "add descriptions",
+     "side": "left"
+    },
+    {
+     "label": "Staff who use data",
+     "relation": "search and request",
+     "side": "right"
+    },
+    {
+     "label": "Dataset owners",
+     "relation": "approve access",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, staff cannot find datasets that already exist, so they rebuild them or spend days asking around.",
+   "paragraphs": [
+    "A product lead needs flight delay data to see whether late flights are why some airport pickups run long. Does the company already have it? Is it current? Who would know? Without a catalog, the answer is to message five people and wait. Often someone builds a new version from scratch, and now there are two.",
+    "A catalog makes data findable. People search 'flight arrivals', see the dataset, its description, its owner, its [[data-classification|classification]] and when it last refreshed. They can see [[lineage|lineage]], which shows where the data came from and which reports use it. If access is restricted, they can request it from the owner in the same place."
+   ],
+   "gains": [
+    "Existing data is found instead of rebuilt",
+    "Owners, levels and definitions are visible in one place",
+    "[[lineage|Lineage]] shows which reports break if a source changes",
+    "New staff get up to speed faster"
+   ],
+   "costs": [
+    "Running a catalog is real work, even when it is open source",
+    "Descriptions must be written and kept current by people",
+    "A catalog nobody updates becomes a list of wrong answers"
+   ],
+   "before": "A product lead spends a week asking around for flight data, then a new copy gets built.",
+   "after": "A search finds the flight dataset, its owner and its last refresh time in a minute."
+  },
+  "who": {
+   "answer": "The data lead runs the catalog, stewards fill in descriptions, and anyone in the company who works with data searches it.",
+   "personas": [
+    {
+     "role": "Data lead",
+     "icon": "database",
+     "interaction": "chooses, configures and runs it",
+     "cares": "That it stays accurate without heavy manual work.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Data engineer",
+     "icon": "check",
+     "interaction": "as steward, writes descriptions and tags",
+     "cares": "Templates that make good entries quick to write.",
+     "frequency": "Each new dataset"
+    },
+    {
+     "role": "Product lead",
+     "icon": "flag",
+     "interaction": "searches for data and reads [[lineage|lineage]]",
+     "cares": "Finding the right table and trusting it.",
+     "frequency": "A few times a month"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "approves access to their datasets",
+     "cares": "Knowing who uses their data and why.",
+     "frequency": "A few times a month"
+    },
+    {
+     "role": "Records and privacy",
+     "icon": "doc",
+     "interaction": "uses it as one source for finding personal data",
+     "cares": "Answering audits, and people who ask what data is held about them.",
+     "frequency": "A few times a year"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The catalog connects to the data platforms, harvests names, columns and [[lineage|lineage]] automatically, and people add descriptions, owners and labels on top.",
+   "zones": [
+    "Data platforms",
+    "Catalog",
+    "People"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "database",
+     "title": "Platforms hold data",
+     "detail": "Warehouse, storage, reports"
+    },
+    {
+     "zone": 1,
+     "icon": "gear",
+     "title": "Harvest metadata",
+     "detail": "Nightly scan: tables, columns",
+     "arrow": "connect"
+    },
+    {
+     "zone": 1,
+     "icon": "pipeline",
+     "title": "Build lineage",
+     "detail": "Source to table to report",
+     "arrow": "trace"
+    },
+    {
+     "zone": 1,
+     "icon": "doc",
+     "title": "Add the human part",
+     "detail": "Description, owner, level",
+     "arrow": "enrich",
+     "person": "Steward writes"
+    },
+    {
+     "zone": 2,
+     "icon": "search",
+     "title": "Search",
+     "detail": "Query: flight arrivals",
+     "arrow": "find"
+    },
+    {
+     "zone": 2,
+     "icon": "key",
+     "title": "Request access",
+     "detail": "Request goes to the owner",
+     "arrow": "if restricted"
+    }
+   ],
+   "walk": [
+    "The team's data lives in the [[analytics-platform|analytics platform]], storage and reporting tools.",
+    "The catalog connects to each and scans on a schedule, collecting [[metadata|metadata]]: table and column names, types, row counts and refresh times. This keeps entries current without typing.",
+    "It also reads pipeline and report definitions to draw [[lineage|lineage]], showing which source feeds which table and which reports use it.",
+    "The [[data-steward|data steward]] adds what machines cannot know: a plain description, the owner, the [[data-classification|classification]] level, and links to [[data-definitions|data definitions]] for key fields.",
+    "Anyone with access searches by keyword, tag or owner and sees the entry, including when the data last refreshed.",
+    "If a dataset is restricted, the person requests access, and the owner approves or declines."
+   ],
+   "edge_cases": [
+    "What if the company already has a catalog? Register the team's datasets there instead of starting another. If choosing a new one, check where the product is heading, because catalog products are often merged, renamed or retired.",
+    "What about confidential datasets? The entry can be visible while the data itself stays locked, so people know it exists and whom to ask. Previews and sample values are turned off for these, because they show real data.",
+    "Does it list all the personal data we hold? No. It covers only the systems it connects to. Support, email and HR tools often hold personal data too, so the record from personal data handling (8.2) is still needed."
+   ]
+  },
+  "when": {
+   "answer": "It pays off once there are more datasets than one person can remember, often around a few dozen, or when other teams start asking for data.",
+   "fit": [
+    "Teams with many datasets across several systems",
+    "Data shared across teams",
+    "Datasets with owners, levels and definitions to show",
+    "Companies that must answer what personal data they hold"
+   ],
+   "nofit": [
+    "A handful of datasets known to everyone on the team",
+    "Teams with nobody available to keep descriptions current"
+   ],
+   "alternative": "Small teams start with a single README or spreadsheet listing each dataset, owner, level and location, kept in the [[repository|repository]]."
+  },
+  "example": {
+   "answer": "Larkway's product lead found an existing flight arrivals dataset in minutes through the catalog and avoided building a duplicate.",
+   "story": [
+    "Business customers have complained that some airport pickups for scheduled rides run long. The product lead suspects late flights and wants flight arrival data by Friday to test it. Their first plan is to ask the data engineer to buy and load a new feed.",
+    "Instead, the data lead suggests searching the catalog. 'Flight arrivals' returns a dataset owned by the dispatch team, refreshed every 15 minutes, labeled internal, with a description of each field.",
+    "The [[lineage|lineage]] view shows it already feeds the driver app's pickup timing and one dashboard, so it is well used and checked. The product lead requests access, and the owner approves the same afternoon.",
+    "The product lead has the data on Tuesday and finds that most long pickups follow flights that landed over 30 minutes late. The data engineer spends the saved time on a pipeline the team had been putting off.",
+    "Without the catalog, Larkway would have paid for a second flight feed that slowly drifted from the first."
+   ],
+   "timeline": [
+    {
+     "when": "Monday 10am",
+     "what": "Product lead needs flight data"
+    },
+    {
+     "when": "Monday 11am",
+     "what": "Catalog search finds the dataset"
+    },
+    {
+     "when": "Monday 3pm",
+     "what": "Owner approves access"
+    },
+    {
+     "when": "Tuesday",
+     "what": "Late flights found behind long pickups"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "analytics-platform",
+    "term": "Analytics platform",
+    "def": "The one agreed place where the team stores cleaned data and builds reports, such as Snowflake, BigQuery or Databricks."
+   },
+   {
+    "slug": "data-classification",
+    "term": "Classification",
+    "def": "Sorting data into levels, such as public, internal, confidential and restricted, with rules for each level."
+   },
+   {
+    "slug": "lineage",
+    "term": "Lineage",
+    "def": "A map of where data comes from and where it goes: which sources feed a table, and which reports use it."
+   },
+   {
+    "slug": "metadata",
+    "term": "Metadata",
+    "def": "Data about data, such as table names, column types, owners, sizes and refresh times."
+   },
+   {
+    "slug": "data-steward",
+    "term": "Data steward",
+    "def": "The person who looks after a dataset day to day, including its documentation and quality."
+   },
+   {
+    "slug": "data-definitions",
+    "term": "Data definitions",
+    "def": "Plain descriptions of what each field in a dataset means, its units, allowed values and where it comes from."
+   },
+   {
+    "slug": "repository",
+    "term": "Repository",
+    "def": "A folder of files tracked by Git that keeps every version and who changed it."
+   }
+  ],
+  "sources": [
+   {
+    "title": "DataHub",
+    "url": "https://datahub.com/"
+   },
+   {
+    "title": "OpenMetadata",
+    "url": "https://open-metadata.org/"
+   },
+   {
+    "title": "Custom Ownership Types (DataHub docs)",
+    "url": "https://docs.datahub.com/docs/ownership/ownership-types"
+   }
+  ],
+  "source_note": "Drawn from the DataHub and OpenMetadata websites and DataHub's docs on ownership types. Page dated 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Data lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 3: first year",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "General practice",
+  "reach": "Technical teams",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "dl",
+  "works_with": [
+   "de",
+   "dso",
+   "rec"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": [
+   "own_data_platform"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "A catalog nobody updates",
+   "Datasets nobody can find",
+   "Entries with no owner or meaning"
+  ],
+  "key_questions": [
+   "Could a new analyst find the right dataset in minutes?",
+   "Does each entry say what the data means?"
+  ],
+  "signs": [
+   "Datasets are listed with owners and definitions",
+   "People find data through the catalog"
+  ],
+  "measure": "Percentage of shared datasets with an owner, level and description in the catalog",
+  "depends_on": [
+   "C111",
+   "C114"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Tool",
+    "text": "One searchable place for all shared datasets: the platform's built-in catalog, a separate product, or a spreadsheet or README while there are only a handful."
+   },
+   {
+    "kind": "Record",
+    "text": "An entry for each shared dataset with its owner, steward, level, location and a plain description."
+   },
+   {
+    "kind": "Written rule",
+    "text": "No dataset is shared until its entry is complete."
+   },
+   {
+    "kind": "Setting",
+    "text": "Confidential datasets show an entry but no preview or sample values. Requests for access go to the owner."
+   },
+   {
+    "kind": "Routine",
+    "text": "Entries are kept current by a scheduled scan, by the steward, or both."
+   }
+  ],
+  "status": {
+   "have": "Every shared dataset has a complete, current entry in one searchable place. Confidential entries show no real values, and people know how to ask for access.",
+   "partial": "There is a catalog or list, but some shared datasets are missing, entries are incomplete or out of date, or confidential values show in previews.",
+   "missing": "There is no list, and finding data means asking around."
+  },
+  "proof": [
+   {
+    "look_at": "A search test",
+    "how": "Ask someone new to find the right dataset for a real question, using only the catalog. Note how many minutes it takes and where they get stuck.",
+    "when": "Every 12 months"
+   },
+   {
+    "look_at": "Ten entries",
+    "how": "Compare each with the dataset itself. The fields match the description, the owner still holds the role, and the level is right.",
+    "when": "Every 12 months"
+   },
+   {
+    "look_at": "A confidential entry",
+    "how": "Open one with an ordinary test account. The description shows, but no sample values do.",
+    "when": "Every 12 months"
+   }
+  ],
+  "proof_example": "A new analyst found the right dataset in six minutes. Eight of ten entries were right, and the other two were corrected that week. The confidential entry showed no values.",
+  "small_team": "One spreadsheet or README is enough: each dataset, its owner, level, location and a sentence on what it holds. Leave out sample values."
+ },
+ "see_also": [
+  {
+   "framework": "DORA capability catalog",
+   "item": "Healthy data ecosystems",
+   "url": "https://dora.dev/capabilities",
+   "match": "covered"
+  }
+ ]
+}

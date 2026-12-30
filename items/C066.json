@@ -1,0 +1,420 @@
+{
+ "id": "C066",
+ "number": "5.1",
+ "previous_numbers": [],
+ "area": "Cloud platform",
+ "name": "Hosting accounts the organization owns",
+ "what": "Set up hosting accounts the organization owns: who owns them, who pays, who has access, and a separate space per environment",
+ "needed_by": "Before first launch",
+ "owner_role": "Platform and operations lead",
+ "notes": "",
+ "risk": {
+  "level": "High",
+  "text": "Work starts in someone's personal or trial account and must be moved later, with data and access scattered."
+ },
+ "card": {
+  "story": "As a platform lead, I want our hosting accounts set up and owned by the organization from day one so that every app lands in a known, governed place instead of someone's trial account.",
+  "description": "Once the provider is chosen (5.3), this settles the accounts on it: that they belong to the organization, who pays, who the owners are, and who else can get in. The rest of this section, from cost limits to access, builds on it.",
+  "common": [
+   "Organization-owned accounts on each platform, never personal ones",
+   "A shared address, such as a group mailbox, for the account owner email",
+   "Central billing with a named budget owner",
+   "One list of every account, with its owners and purpose",
+   "Separate project or subscription for production"
+  ],
+  "open_source": [],
+  "decision": "Choose who owns each hosting account, who pays for it, and who can get in. The usual default is accounts created under the organization with work identities, two owners each, one central bill with a named budget owner, and production kept apart. A team of three can do this with two accounts and a short list. The tradeoff: every new account takes a little setup and a named owner, but a personal account is quick today and slow and risky to take back later."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "name": "Hosting accounts the organization owns",
+  "what": {
+   "answer": "This is the setup, written down, of the hosting accounts the team's work lives in: who owns them, who pays, who has access and how work is split across them, so every running service has a home that belongs to the organization.",
+   "category": "It is a foundation step, not a product. It comes right after choosing the provider (5.3). Every platform has its own word for it: an [[cloud-account|account]] on AWS, a subscription on Azure, a project on Google Cloud, a team on Vercel, an organization on Supabase. Budgets (5.9), guardrails (5.13) and much else attach to these accounts.",
+   "analogy": "It is like signing the lease once the building is picked: whose name is on it, who pays the rent and who holds the keys.",
+   "analogy_breaks": "A lease takes weeks to sign, but a hosting account takes a minute and a credit card, which is exactly why they multiply when nobody decides the rules first."
+  },
+  "context": {
+   "center": "Hosting accounts",
+   "boxes": [
+    {
+     "label": "Sign-in directory",
+     "relation": "says who can enter",
+     "side": "left"
+    },
+    {
+     "label": "Account owners (2+)",
+     "relation": "hold the keys",
+     "side": "left"
+    },
+    {
+     "label": "Code host",
+     "relation": "deploys into them",
+     "side": "left"
+    },
+    {
+     "label": "Running services",
+     "relation": "live inside",
+     "side": "right"
+    },
+    {
+     "label": "Billing",
+     "relation": "pays the bill",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, work starts in personal trial accounts or a shared account nobody owns, and the organization ends up running services it cannot find, secure, pay for properly or hand over.",
+   "paragraphs": [
+    "Getting started on a hosting platform is easy, which is the problem. A developer signs up with a personal email to try something. A contractor creates a project for a pilot. A year later there are six accounts, two billed to personal cards and one owned by someone who has left.",
+    "Settling this first prevents that. The team writes down that every [[cloud-account|account]] is created by and billed to the organization, that at least two people can administer each one, and how work is split, for example one account or project per service and [[environment|environment]]."
+   ],
+   "gains": [
+    "Every running service has a known home, owner and bill",
+    "Access follows the organization's own sign-in, not personal logins",
+    "Work can be handed over because it is not tied to one person",
+    "Security and cost rules can be applied once, at the account level"
+   ],
+   "costs": [
+    "Creating a new account may need a request and a short wait",
+    "The team works within rules someone else may set",
+    "How accounts are split is awkward to change later"
+   ],
+   "before": "A pilot runs in an account billed to a contractor's card, and when the contract ends nobody can sign in to it.",
+   "after": "The pilot runs in an account the organization owns, and access moves to a new person in minutes."
+  },
+  "who": {
+   "answer": "The platform lead decides the structure and creates accounts, an IT executive or central IT signs off, developers deploy into them without thinking about it, and finance relies on the bills being tidy.",
+   "personas": [
+    {
+     "role": "Platform and operations lead",
+     "icon": "cloud",
+     "interaction": "writes the plan and creates or requests accounts",
+     "cares": "That the team gets what it needs quickly, inside the rules.",
+     "frequency": "At the start, then per new service"
+    },
+    {
+     "role": "IT executive",
+     "icon": "building",
+     "interaction": "approves who owns the accounts and who pays",
+     "cares": "That nothing important runs outside the organization's control.",
+     "frequency": "At the start, then rarely"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "deploys into an account that is ready to use",
+     "cares": "Not having to think about where things go.",
+     "frequency": "Daily, without noticing"
+    },
+    {
+     "role": "Finance and budget",
+     "icon": "money",
+     "interaction": "reads the bills, one per account or project",
+     "cares": "That hosting costs land on the right budget line.",
+     "frequency": "Monthly"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The team writes a short account plan, creates each [[cloud-account|account]] under the organization with its own sign-in and two owners, splits work by service and environment, and records every account in one list.",
+   "zones": [
+    "Team",
+    "Organization",
+    "Hosting platforms"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Plan the accounts",
+     "detail": "Owners, who pays, how to split"
+    },
+    {
+     "zone": 1,
+     "icon": "people",
+     "title": "Get sign-off",
+     "detail": "Budget holder named",
+     "arrow": "review",
+     "person": "IT executive agrees"
+    },
+    {
+     "zone": 1,
+     "icon": "key",
+     "title": "Org sign-in",
+     "detail": "Accounts use work identities",
+     "arrow": "connect"
+    },
+    {
+     "zone": 2,
+     "icon": "cloud",
+     "title": "Create account",
+     "detail": "biz-booking-prod",
+     "arrow": "per service"
+    },
+    {
+     "zone": 2,
+     "icon": "people",
+     "title": "Two owners",
+     "detail": "Never one person only",
+     "arrow": "assign"
+    },
+    {
+     "zone": 2,
+     "icon": "money",
+     "title": "Billing and budget",
+     "detail": "Org card, alert at 80%",
+     "arrow": "set"
+    },
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "Record it",
+     "detail": "One list of every account",
+     "arrow": "log"
+    }
+   ],
+   "walk": [
+    "With the provider chosen (5.3), the team adds a short plan to the same [[adr|decision record]]: who owns the accounts, who pays, who gets access and how work is split.",
+    "An IT executive, or central IT in a larger organization, signs off on the owners, the budget and who pays.",
+    "Each platform is connected to the organization's [[sign-in-directory|sign-in directory]] where the plan allows it, so staff use their work accounts.",
+    "For each new service, the platform lead creates an [[cloud-account|account]] or project with a clear name that shows the service and [[environment|environment]]. On a large cloud, it is created under one organization at the top, so billing, sign-in and rules apply to every account.",
+    "At least two people are made owners, so the account never depends on one person. Everyone else gets only the access their work needs (7.2). The first, all-powerful login gets strong two-factor sign-in, is kept for emergencies and is not used for daily work (7.6).",
+    "Billing goes to the organization's payment method, and a spending alert is set (5.9).",
+    "The account is added to one list of every account the team runs, with its owners and purpose, so nothing is forgotten."
+   ],
+   "edge_cases": [
+    "What if a vendor offers to host the pilot in its own account? That keeps the organization's data outside its control, so it needs a vendor review (7.3), including how you would leave.",
+    "What if the team uses a hosting platform for the front end and a separate database service? Each is its own account to own and record.",
+    "What if a free plan cannot connect to the organization's sign-in? Note it as a known gap, and move to a plan that can before the service holds real data."
+   ]
+  },
+  "when": {
+   "answer": "This is settled once, after the provider is chosen and before the first service is built, and revisited when the team adds a platform or its shape changes.",
+   "fit": [
+    "A new team starting its first hosted work",
+    "Moving pilots out of personal or vendor accounts",
+    "When adding a new hosting or database platform"
+   ],
+   "nofit": [
+    "Software the team rents as a finished product, which lives in the vendor's accounts",
+    "A short personal experiment, which belongs in a sandbox",
+    "Day-to-day changes inside an account that already exists"
+   ],
+   "alternative": "For quick experiments, a sandbox [[cloud-account|account]] with a small budget that is cleared on a schedule keeps trials out of personal accounts without slowing anyone down."
+  },
+  "example": {
+   "answer": "Deciding account ownership in Larkway's first month meant a pilot could become a real service without moving anything.",
+   "story": [
+    "In Larkway's first month, the handful of people building the app want to try a page that shows drivers where riders are waiting. The tech lead could sign up for a free hosting account with his personal email and have it running that afternoon.",
+    "The hosting platform and the database service are already chosen. Instead of signing up himself, the tech lead, who covers platform work until there is a platform team, spends an hour adding an account plan to the [[adr|decision record]]: both accounts created with Larkway work emails, billed to the company card, with two owners each. One project per service and [[environment|environment]].",
+    "He creates the two accounts the next morning, adds the CTO as second owner of each, sets a 50 dollar monthly budget with an alert at 80 percent, and adds them to the account list.",
+    "Three months later the CTO wants every driver to use the page. Nothing needs to move. Finance already sees the costs on the right line, and when the developer who built the page leaves, an owner removes their access in a minute.",
+    "Had the pilot started in a personal account, the team would have had to rebuild it, move the data and untangle the billing."
+   ],
+   "timeline": [
+    {
+     "when": "Week 1",
+     "what": "Account plan written"
+    },
+    {
+     "when": "Week 1",
+     "what": "Two accounts created, two owners"
+    },
+    {
+     "when": "Week 2",
+     "what": "Pilot deployed"
+    },
+    {
+     "when": "Month 4",
+     "what": "Pilot opens to every driver"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "cloud-account",
+    "term": "Hosting account",
+    "def": "The container a platform uses for resources, access and billing. Names differ: an account on AWS, a subscription on Azure, a project on Google Cloud, a team on Vercel, an organization and projects on Supabase."
+   },
+   {
+    "slug": "environment",
+    "term": "Environment",
+    "def": "A separate copy of a service used for one stage of work, such as development, staging or production."
+   },
+   {
+    "slug": "sign-in-directory",
+    "term": "Sign-in directory",
+    "def": "The system that holds an organization's staff accounts and lets them sign in to other services, for example Google Workspace, Microsoft Entra ID or Okta."
+   },
+   {
+    "slug": "adr",
+    "term": "Decision record",
+    "def": "A short document, often called an architecture decision record or ADR, that states a decision, the options considered and the reasons, kept with the team's code."
+   }
+  ],
+  "sources": [
+   {
+    "title": "AWS Organizations: best practices for a multi-account environment (AWS)",
+    "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_best-practices.html"
+   },
+   {
+    "title": "What is an Azure landing zone? (Microsoft Learn)",
+    "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/landing-zone/"
+   },
+   {
+    "title": "Resource hierarchy (Google Cloud)",
+    "url": "https://docs.cloud.google.com/resource-manager/docs/cloud-platform-resource-hierarchy"
+   },
+   {
+    "title": "Supabase organizations and projects (Supabase Docs)",
+    "url": "https://supabase.com/docs/guides/platform/access-control"
+   },
+   {
+    "title": "Root user best practices for your AWS account (AWS IAM)",
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html"
+   }
+  ],
+  "source_note": "Drawn from account and project structure guidance from AWS, Microsoft, Google Cloud and Supabase, read 23 December 2026, and AWS guidance on organizations and the root user, read 25 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Core text made neutral"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Narrowed to the accounts (who owns, who pays, who has access); choosing the provider moved to 5.3, which this now builds on"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Reviewed: independent review of this round's changes applied"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Platform and operations lead",
+  "last_reviewed": "2026-12-25",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "plat",
+  "works_with": [
+   "arch",
+   "fin",
+   "dcio"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Services in personal or trial accounts",
+   "One person holds the only admin access",
+   "Accounts billed to personal cards",
+   "The top-level (root or global admin) login used for daily work, or left without two-factor sign-in"
+  ],
+  "key_questions": [
+   "Is every hosting account owned and paid for by the organization?",
+   "Does each have at least two owners, and who else can get in?",
+   "Who is the named budget owner for each account?"
+  ],
+  "signs": [
+   "All accounts are recorded with two owners",
+   "Billing goes to the organization"
+  ],
+  "measure": "Accounts missing from the account list",
+  "depends_on": [
+   "C068"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Record",
+    "text": "One list of every hosting account, with its purpose, its owners and its budget owner."
+   },
+   {
+    "kind": "People",
+    "text": "At least two owners on each account, and a named person who answers for its budget."
+   },
+   {
+    "kind": "Setting",
+    "text": "Accounts are created under the organization with work identities and billed to the organization. The owner email is a shared address, and production has its own account or project."
+   },
+   {
+    "kind": "Setting",
+    "text": "The first, all-powerful login has strong two-factor sign-in and is kept for emergencies (7.6)."
+   },
+   {
+    "kind": "Written rule",
+    "text": "Who may open a new account, and who else gets in. People get only the access their work needs (7.2)."
+   }
+  ],
+  "status": {
+   "have": "Every account belongs to the organization, is on the list and has two owners and a budget owner. The organization pays, access is limited and production is kept apart. The all-powerful login has two-factor sign-in and is not used for daily work.",
+   "partial": "Some accounts meet the rules, but at least one is personal, unlisted, paid from someone's own card, open to too many people or held by one owner, production is mixed with other work, or the all-powerful login is in daily use or lacks two-factor sign-in.",
+   "missing": "Nobody has decided who owns the accounts. Work runs in whatever personal or trial accounts people opened."
+  },
+  "proof": [
+   {
+    "look_at": "Bills against the list",
+    "how": "Ask finance for every hosting charge from the last three months, including expense claims. Each one matches an account on the list.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "The second owner",
+    "how": "The second owner of each account signs in alone and opens its billing and access pages, without changing anything.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Who can get in",
+    "how": "Compare the people with access to each account with the people now on the team.",
+    "when": "Every 3 months, and when someone leaves"
+   }
+  ],
+  "proof_example": "All four hosting charges matched the list. Second owners got into three of four accounts, and the fourth was fixed that day. One former contractor's access was removed.",
+  "small_team": "Two accounts and a short list are enough. If you work alone, make a trusted person in the organization, such as your sponsor, the second owner."
+ },
+ "see_also": []
+}

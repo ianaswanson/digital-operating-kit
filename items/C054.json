@@ -1,0 +1,498 @@
+{
+ "id": "C054",
+ "number": "4.1",
+ "previous_numbers": [],
+ "area": "Delivery pipeline",
+ "name": "Continuous integration",
+ "what": "Every change is automatically checked for common mistakes, tested and built",
+ "needed_by": "Before first launch",
+ "owner_role": "Tech lead",
+ "notes": "",
+ "risk": {
+  "level": "High",
+  "text": "Broken or untested code reaches staging and production, and users find the bugs instead of the build."
+ },
+ "card": {
+  "story": "As a developer, I want every change linted, tested and built automatically so that broken code is caught minutes after I push, not in production.",
+  "description": "Continuous integration runs checks on each push and pull request. If any lint, test or build step fails, the change cannot merge until it is fixed.",
+  "common": [
+   "CI built into the code host, for example GitHub Actions, GitLab CI/CD or Bitbucket Pipelines",
+   "Separate CI services, for example CircleCI, Buildkite or Jenkins",
+   "Hosted runners, or runners the team hosts itself",
+   "Shared workflow templates that every repo calls"
+  ],
+  "open_source": [
+   "Jenkins (MIT): CI server the team hosts itself",
+   "act (MIT): runs GitHub Actions workflows locally"
+  ],
+  "decision": "Choose where checks run: the code host's built-in CI or a separate service, on hosted runners or your own. The usual default is built-in CI on hosted runners, with lint, test and build as required checks. The tradeoff: hosted runners need no upkeep but often bill per minute on private repos. Your own reach private networks, but must be patched, wiped between jobs and kept away from strangers' pull requests."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "4.1",
+  "name": "Continuous integration",
+  "what": {
+   "answer": "Continuous integration means every change pushed to the shared code is automatically checked, tested and built within minutes, and a change that fails cannot be merged until it is fixed.",
+   "category": "It is a practice run by a [[github-actions|CI service]], such as GitHub Actions, GitLab CI/CD or Jenkins, and is often shortened to CI. It is the first half of the delivery [[pipeline|pipeline]]: it sits between a [[pull-request|pull request]] and the merge, before the release steps that deploy the code.",
+   "analogy": "It is like a building inspector who checks every change the moment it is made, instead of once when the whole building is finished.",
+   "analogy_breaks": "An inspector uses judgment, but CI only runs the checks the team has written, so it is only as good as its tests."
+  },
+  "context": {
+   "center": "Continuous integration",
+   "boxes": [
+    {
+     "label": "Developer or agent",
+     "relation": "pushes a change",
+     "side": "left"
+    },
+    {
+     "label": "Pull request",
+     "relation": "triggers the run",
+     "side": "left"
+    },
+    {
+     "label": "Workflow file",
+     "relation": "lists the checks",
+     "side": "left"
+    },
+    {
+     "label": "Rules on main",
+     "relation": "require a green run",
+     "side": "right"
+    },
+    {
+     "label": "Release pipeline",
+     "relation": "takes the build",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, broken code is found days later in testing or by customers, and nobody can tell which of many changes caused the problem.",
+   "paragraphs": [
+    "When checks are run by hand, they get skipped. A developer in a hurry forgets the tests. An AI agent produces twenty files that look right. Three changes merge on the same day, and on Thursday something is broken. Now the team must untangle which change did it, and the person who wrote it has moved on to other work.",
+    "CI runs the same checks on every change, in a clean environment, before it merges. A failure appears on the [[pull-request|pull request]] within minutes, next to the exact change that caused it, while the author still remembers what they did. Martin Fowler's long-standing guide sets the bar: integrate at least daily, keep the build to about ten minutes, and treat a broken build as the team's first priority."
+   ],
+   "gains": [
+    "Problems are found minutes after they are written, not days",
+    "Every change, human or AI, gets the same checks",
+    "The main branch stays in a state that could be released",
+    "A green check gives reviewers confidence to focus on design"
+   ],
+   "costs": [
+    "Tests must be written and kept fast, or people stop waiting for them",
+    "Flaky tests that fail at random erode trust quickly",
+    "[[runner|Runner]] minutes cost money on private [[repository|repositories]] beyond the plan's allowance"
+   ],
+   "before": "Three changes merge on Monday, and on Thursday the team spends a day finding which one broke the monthly invoice.",
+   "after": "The broken change shows a red check eight minutes after it is pushed, and its author fixes it before lunch."
+  },
+  "who": {
+   "answer": "The tech lead sets it up, every developer and agent gets its results on each change, and reviewers and the business rely on it without seeing it.",
+   "personas": [
+    {
+     "role": "Tech lead",
+     "icon": "gear",
+     "interaction": "builds the workflows, keeps them fast, and reviews changes once checks are green",
+     "cares": "A run under ten minutes that people trust, and no time spent on code that does not build.",
+     "frequency": "Daily"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "reads the results on every [[pull-request|pull request]], including those from an AI agent they are running",
+     "cares": "Clear failure messages that a person or an agent can act on.",
+     "frequency": "Many times a day"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "never sees it but feels it when it is missing",
+     "cares": "That booking does not break the morning a big customer starts using it.",
+     "frequency": "Only when something breaks"
+    }
+   ]
+  },
+  "how": {
+   "answer": "A workflow file in the [[repository|repository]] tells the [[github-actions|CI service]] which checks to run, a fresh [[runner|runner]] runs them on every push, and the result appears as a pass or fail on the [[pull-request|pull request]].",
+   "zones": [
+    "Laptop",
+    "Source host",
+    "CI runner"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "code",
+     "title": "Push a change",
+     "detail": "Branch: fix-pickup-time"
+    },
+    {
+     "zone": 1,
+     "icon": "git",
+     "title": "Open pull request",
+     "detail": "Runs on every pull request",
+     "arrow": "push"
+    },
+    {
+     "zone": 2,
+     "icon": "server",
+     "title": "Start a runner",
+     "detail": "Fresh ubuntu-latest machine",
+     "arrow": "starts"
+    },
+    {
+     "zone": 2,
+     "icon": "check",
+     "title": "Lint",
+     "detail": "ruff check, eslint",
+     "arrow": "step 1"
+    },
+    {
+     "zone": 2,
+     "icon": "bug",
+     "title": "Test",
+     "detail": "214 tests in 3 min",
+     "arrow": "step 2"
+    },
+    {
+     "zone": 2,
+     "icon": "gear",
+     "title": "Build",
+     "detail": "Container image built",
+     "arrow": "step 3"
+    },
+    {
+     "zone": 1,
+     "icon": "flag",
+     "title": "Report result",
+     "detail": "Required check: ci / test",
+     "arrow": "result"
+    },
+    {
+     "zone": 1,
+     "icon": "check",
+     "title": "Merge allowed",
+     "detail": "Only when all checks are green",
+     "arrow": "if green",
+     "person": "Reviewer approves"
+    }
+   ],
+   "walk": [
+    "A developer, or an AI agent, pushes a change on a short-lived branch.",
+    "Opening a [[pull-request|pull request]] triggers the workflow, a settings file written in plain text (YAML format), such as .github/workflows/ci.yml on GitHub or .gitlab-ci.yml on GitLab.",
+    "The [[github-actions|CI service]] starts a clean [[runner|runner]], a fresh virtual machine or container, so results do not depend on anyone's laptop.",
+    "The first step runs the [[linter|linters]], which catch style breaks and likely bugs in seconds.",
+    "Next come the automated tests. If any fail, the run stops and shows which test and why.",
+    "Then the code is built into the [[artifact|artifact]] that will later be deployed, such as a container image.",
+    "The result appears on the [[pull-request|pull request]] as a named check. The team marks it a [[required-check|required check]], so it must pass.",
+    "Only when every check is green, and a reviewer approves, can the change merge into main. The checks run again on main afterward, because two changes that each pass alone can still clash once combined. Busy teams use a merge queue, which tests each change together with the ones ahead of it before it merges."
+   ],
+   "edge_cases": [
+    "What if a test fails at random? Quarantine it straight away and fix or delete it. A check that cries wolf trains people to ignore red.",
+    "What if several repositories need the same steps? A [[reusable-workflow|reusable workflow]] keeps one shared copy that each [[repository|repository]] calls.",
+    "What about outside actions or plugins used in the workflow? Pin each one to a full commit ID, not a version tag. In March 2026 attackers rewrote almost all the version tags of a popular scanning action, and workflows that used those tags ran the attackers' code. Pinning is strong but not perfect: a pinned action can still call another action by its tag."
+   ]
+  },
+  "when": {
+   "answer": "Every [[repository|repository]] that holds code going to production needs it from the first commit.",
+   "fit": [
+    "Application code, data processing jobs and infrastructure files",
+    "Repositories where AI agents make changes",
+    "Teams of more than one person working on the same code",
+    "Code that must be releasable at short notice"
+   ],
+   "nofit": [
+    "Personal notes or scratch repositories",
+    "Content-only sites where a person reviews every word anyway",
+    "Vendor software configured only through its own screens"
+   ],
+   "alternative": "For vendor software, teams rely on the vendor's release testing and run their own checks only on the settings they export."
+  },
+  "example": {
+   "answer": "CI caught an AI-written change that broke Larkway's scheduled pickup times before it merged, while the author still had the context.",
+   "story": [
+    "Larkway is building scheduled rides for business, where companies book staff airport rides up to seven days ahead. Priya, the product lead, wants the booking screen to show the pickup time in the airport's local time zone. Jess, a developer, asks an AI agent to add the change. The agent edits six files and the code looks tidy.",
+    "Eight minutes after the push, the [[pull-request|pull request]] shows a red check. One test fails: a ride booked for the Sunday the clocks change now shows a pickup an hour late. The agent reads the failure, sees it missed the daylight saving case, and fixes it. The rerun is green.",
+    "Omar, the tech lead, sees all checks pass and spends his review on whether the time zone logic is easy to follow. He approves, and the change merges that afternoon.",
+    "Over the next month, the team counts eleven [[pull-request|pull requests]] that CI stopped. None reached the test environment broken.",
+    "Without CI, the wrong pickup time would have gone live, and travelers on the morning the clocks changed could have missed their flights."
+   ],
+   "timeline": [
+    {
+     "when": "10:02",
+     "what": "Agent pushes the time zone change"
+    },
+    {
+     "when": "10:10",
+     "what": "Test fails: pickup an hour late"
+    },
+    {
+     "when": "10:25",
+     "what": "Agent fixes the daylight saving case"
+    },
+    {
+     "when": "14:00",
+     "what": "Reviewer approves; change merges"
+    },
+    {
+     "when": "One month",
+     "what": "Eleven broken changes stopped by CI"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "github-actions",
+    "term": "CI service",
+    "def": "A service that runs automated checks, described in workflow files, when something happens in a repository, such as a push. Common examples are GitHub Actions, GitLab CI/CD and Jenkins."
+   },
+   {
+    "slug": "pipeline",
+    "term": "Pipeline",
+    "def": "An automated sequence of steps that takes a code change from commit to production, such as checks, build and deploy."
+   },
+   {
+    "slug": "pull-request",
+    "term": "Pull request",
+    "def": "A request to merge a set of changes into the main code. Teammates read it, comment and approve before it is merged. GitLab calls it a merge request."
+   },
+   {
+    "slug": "repository",
+    "term": "Repository",
+    "def": "A folder of files tracked by Git, kept on a source host such as GitHub, GitLab or Bitbucket, that keeps every past version and who changed it."
+   },
+   {
+    "slug": "runner",
+    "term": "Runner",
+    "def": "The machine that runs a workflow's steps. CI services provide fresh cloud runners, or teams can host their own."
+   },
+   {
+    "slug": "linter",
+    "term": "Linter",
+    "def": "A tool that reads code without running it and flags likely mistakes or rule breaks."
+   },
+   {
+    "slug": "artifact",
+    "term": "Artifact",
+    "def": "The finished output of a build that gets deployed. It may be a zip of the web app or a container image, which is a package holding the app and everything it needs to run."
+   },
+   {
+    "slug": "required-check",
+    "term": "Required check",
+    "def": "A check that must pass before a pull request can merge, set in the repository's rules."
+   },
+   {
+    "slug": "reusable-workflow",
+    "term": "Reusable workflow",
+    "def": "A shared set of CI steps that other workflows call, so many repositories use one copy of the same steps. GitHub calls these reusable workflows; GitLab uses included templates."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Continuous Integration (Martin Fowler)",
+    "url": "https://martinfowler.com/articles/continuousIntegration.html"
+   },
+   {
+    "title": "Reuse workflows (GitHub Docs)",
+    "url": "https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows"
+   },
+   {
+    "title": "Trivy supply chain attack: what you need to know (Aqua Security)",
+    "url": "https://www.aquasec.com/blog/trivy-supply-chain-attack-what-you-need-to-know/"
+   }
+  ],
+  "source_note": "Drawn from Martin Fowler's continuous integration guide, GitHub Docs on reusable workflows and Aqua Security's incident notice, read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Tech lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "tl",
+  "works_with": [
+   "dev"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Tests only run on a developer's laptop",
+   "Branches that live for weeks, so changes are checked but never integrated",
+   "Broken builds left red for days",
+   "A pipeline so slow that people skip it",
+   "Flaky tests rerun until they pass"
+  ],
+  "key_questions": [
+   "Do tests run on every change?",
+   "How long until a broken build is fixed?"
+  ],
+  "signs": [
+   "Every change runs the tests automatically",
+   "Work merges to main at least daily",
+   "Results come back in about ten minutes",
+   "Broken builds are fixed or reverted within hours"
+  ],
+  "measure": "Minutes from push to test result",
+  "depends_on": [
+   "C035"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Setting",
+    "text": "In every repository that ships code, each pull request starts lint, test and build on a clean machine. All three are required, so a failure blocks the merge."
+   },
+   {
+    "kind": "Setting",
+    "text": "The checks run again on main after each merge, because two changes that pass alone can still clash."
+   },
+   {
+    "kind": "Written rule",
+    "text": "A broken build is fixed or reverted within hours. A test that fails at random is pulled out straight away, then fixed or deleted."
+   },
+   {
+    "kind": "Routine",
+    "text": "Work merges to main at least daily, and someone acts when results take much longer than about ten minutes."
+   },
+   {
+    "kind": "Setting",
+    "text": "Outside plugins are pinned to a full commit ID. If you host your own runners, they are patched, wiped between jobs and closed to strangers' pull requests."
+   }
+  ],
+  "status": {
+   "have": "Every repository that ships code lints, tests and builds each change, and a failure blocks the merge. Work merges to main at least daily, broken builds are fixed or reverted within hours, and outside plugins are pinned.",
+   "partial": "Checks are planned but not on, cover only some repositories, leave out lint, test or build, or do not block a merge. Or main stays red for days, branches live for weeks, or plugins are not pinned.",
+   "missing": "Nothing checks a change automatically, and nobody has agreed what should be checked. Tests run on a laptop, if at all."
+  },
+  "proof": [
+   {
+    "look_at": "Three blocked changes",
+    "how": "Open three practice pull requests: one breaks a style rule, one fails a test and one does not build. None can be merged. Close them afterward.",
+    "when": "At setup, then every 3 months"
+   },
+   {
+    "look_at": "Time to a result",
+    "how": "For the last twenty changes, note the minutes from push to test result. Most take about ten or less.",
+    "when": "Monthly"
+   },
+   {
+    "look_at": "Red builds on main",
+    "how": "List each time main failed and how long it stayed that way. If it never failed, say so.",
+    "when": "Every 3 months"
+   }
+  ],
+  "proof_example": "All three practice changes were blocked. Eighteen of the last twenty results came back within ten minutes. Main failed twice and was fixed the same morning both times."
+ },
+ "see_also": [
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "Build and Test",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "covered"
+  },
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "CI Pipeline",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "covered"
+  },
+  {
+   "framework": "AWS Well-Architected DevOps Guidance",
+   "item": "Continuous integration",
+   "url": "https://docs.aws.amazon.com/wellarchitected/latest/devops-guidance/the-devops-sagas.html",
+   "match": "covered"
+  },
+  {
+   "framework": "CNCF Platforms white paper and Platform Engineering Maturity Model",
+   "item": "Build and test automation",
+   "url": "https://tag-app-delivery.cncf.io/whitepapers/platforms/",
+   "match": "covered"
+  },
+  {
+   "framework": "DORA capability catalog",
+   "item": "Continuous delivery",
+   "url": "https://dora.dev/capabilities",
+   "match": "covered"
+  },
+  {
+   "framework": "DORA capability catalog",
+   "item": "Continuous integration",
+   "url": "https://dora.dev/capabilities",
+   "match": "covered"
+  },
+  {
+   "framework": "DORA capability catalog",
+   "item": "Test automation",
+   "url": "https://dora.dev/capabilities",
+   "match": "covered"
+  },
+  {
+   "framework": "Microsoft Engineering Fundamentals Checklist",
+   "item": "CI/CD",
+   "url": "https://microsoft.github.io/code-with-engineering-playbook/engineering-fundamentals-checklist/",
+   "match": "covered"
+  },
+  {
+   "framework": "OWASP SAMM v2",
+   "item": "Secure Build",
+   "url": "https://owaspsamm.org/model/",
+   "match": "covered"
+  },
+  {
+   "framework": "US Digital Services Playbook",
+   "item": "Automate testing and deployments",
+   "url": "https://playbook.usds.gov/",
+   "match": "covered"
+  }
+ ]
+}

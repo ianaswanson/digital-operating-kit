@@ -1,0 +1,440 @@
+{
+ "id": "C172",
+ "number": "12.8",
+ "previous_numbers": [],
+ "area": "AI in the product",
+ "name": "AI use inventory and fact sheets",
+ "what": "One list of where the group uses AI, with an owner for each use, and a short fact sheet for each one that affects people outside the group",
+ "needed_by": "Before first launch",
+ "owner_role": "Product lead",
+ "notes": "Some public bodies must publish the list. Background agents go on the register of agents (11.9), and on this list too if they read customers' details",
+ "risk": {
+  "level": "Medium",
+  "text": "Nobody can say where AI is used or what data it gets, so a customer, reporter or regulator finds a use before the group does, and trust drops."
+ },
+ "card": {
+  "story": "As a product lead, I want one list of every place we use AI so that I can answer a customer's question the same day and nothing runs without an owner.",
+  "description": "An AI use list records each use, its purpose, its data and its owner. Each use that affects people outside the group also gets a plain-language fact sheet covering what it does, the data it reads, its limits and how to reach a person.",
+  "common": [
+   "A shared table or a file kept with the code, one entry per AI use",
+   "AI fact sheet templates, for example the GovAI Coalition AI FactSheet, filled in by vendors",
+   "Public record templates, for example the UK Algorithmic Transparency Recording Standard",
+   "AI questions added to the vendor review, to catch AI inside bought tools"
+  ],
+  "open_source": [],
+  "decision": "Choose what goes on the list, and how much of it people outside can see. The usual default is one entry for every AI use (owner, purpose, data and risk tier), with a public fact sheet for each use that customers touch or that affects what people pay, earn or get. Some public bodies must publish the list, or a record of certain uses. The tradeoff: every entry needs an owner to keep it current, and a stale public page is worse than none."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "12.8",
+  "name": "AI use inventory and fact sheets",
+  "what": {
+   "answer": "An AI use inventory is one list of every place a group uses AI, and a fact sheet is a one-page plain description of one of those uses for the people it affects.",
+   "category": "It is a record-keeping practice: an internal [[register|register]], plus public pages where needed. It draws on the [[ai-risk-assessment|AI risk assessment]] for each use and sits next to the privacy notice.",
+   "analogy": "It is like the ingredient list and nutrition label on packaged food: the label is short, standard and on every product, and the full recipe stays with the maker.",
+   "analogy_breaks": "A food label stays the same for years, but an AI feature changes when its model or data changes, so the fact sheet carries a change log and a date."
+  },
+  "context": {
+   "center": "AI use list",
+   "boxes": [
+    {
+     "label": "Risk assessments",
+     "relation": "supply the details",
+     "side": "left"
+    },
+    {
+     "label": "Feature owners",
+     "relation": "keep entries current",
+     "side": "left"
+    },
+    {
+     "label": "Vendor reviews",
+     "relation": "find AI in bought tools",
+     "side": "left"
+    },
+    {
+     "label": "Fact sheets",
+     "relation": "explain each use",
+     "side": "right"
+    },
+    {
+     "label": "Customers",
+     "relation": "ask where AI is used",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without a list, nobody can say where AI is used or what data it gets, and the first person to find out may be a customer.",
+   "paragraphs": [
+    "AI uses multiply quietly. A price model here, a chat assistant there, an AI feature that appears in a tool the team already pays for. Within a year nobody can name them all. Then a customer asks which of its staff's details go to an AI model, and the honest answer is that nobody knows.",
+    "A list answers the question before it is asked. It also shows what to check when a provider changes a model, has a breach or raises its price. NIST, the US standards body, includes keeping one in its voluntary AI risk framework for organizations of any kind. Some public bodies must also publish. Most US federal agencies must post a public list every year. UK government departments, and agencies that serve the public directly, must publish a record of each tool that deals with the public or strongly shapes decisions affecting them."
+   ],
+   "gains": [
+    "One answer to \"where do you use AI?\"",
+    "Forgotten or unowned uses are found",
+    "People can understand a feature before they rely on it",
+    "A quick view of what a provider's change affects"
+   ],
+   "costs": [
+    "Every use needs an owner who keeps its entry current",
+    "Plain fact sheets take time to write and test",
+    "A stale public page is worse than none"
+   ],
+   "before": "A customer asks where AI is used, and three people give three answers.",
+   "after": "A customer asks, and gets a link to current fact sheets the same day."
+  },
+  "who": {
+   "answer": "The product lead owns the list, each feature owner keeps their entry current, legal counsel checks what is made public, and customers read the fact sheets.",
+   "personas": [
+    {
+     "role": "Product lead",
+     "icon": "list",
+     "interaction": "owns the list and the fact sheets",
+     "cares": "A complete, honest list.",
+     "frequency": "Each launch, then quarterly"
+    },
+    {
+     "role": "Tech lead",
+     "icon": "code",
+     "interaction": "supplies the model, data and provider",
+     "cares": "Entries that match what is running.",
+     "frequency": "Each major change"
+    },
+    {
+     "role": "Legal counsel",
+     "icon": "shield",
+     "interaction": "checks what is made public",
+     "cares": "That every statement is true and allowed.",
+     "frequency": "Each new fact sheet"
+    },
+    {
+     "role": "Support lead",
+     "icon": "chat",
+     "interaction": "answers questions about AI",
+     "cares": "A page to send instead of a guess.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "globe",
+     "interaction": "read a fact sheet",
+     "cares": "What it does with their data, and how to reach a person.",
+     "frequency": "Rarely"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Each AI use gets an entry when it is assessed, those that affect people outside get a fact sheet, and owners confirm their entries every quarter.",
+   "zones": [
+    "The list",
+    "Fact sheet",
+    "What people see"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "Add an entry",
+     "detail": "Name, purpose, owner, tier"
+    },
+    {
+     "zone": 0,
+     "icon": "flag",
+     "title": "Mark who it affects",
+     "detail": "Customers, staff, or both",
+     "arrow": "screen"
+    },
+    {
+     "zone": 1,
+     "icon": "doc",
+     "title": "Write a fact sheet",
+     "detail": "Purpose, data, limits",
+     "arrow": "if outside"
+    },
+    {
+     "zone": 1,
+     "icon": "people",
+     "title": "Test the wording",
+     "detail": "Three customers read it",
+     "arrow": "check",
+     "person": "Product lead"
+    },
+    {
+     "zone": 2,
+     "icon": "globe",
+     "title": "Link it",
+     "detail": "From the feature itself",
+     "arrow": "approve"
+    },
+    {
+     "zone": 1,
+     "icon": "clock",
+     "title": "Log changes",
+     "detail": "New model or data: dated note",
+     "arrow": "on change"
+    },
+    {
+     "zone": 0,
+     "icon": "check",
+     "title": "Confirm quarterly",
+     "detail": "Owners re-check each entry",
+     "arrow": "every quarter"
+    }
+   ],
+   "walk": [
+    "When an AI use is assessed, it gets an entry in the [[register|register]]: its name, purpose, owner, [[risk-tier|risk tier]], provider and the data it reads.",
+    "The entry says who the use affects. That includes people who never touch it, such as drivers whose pay depends on a price model.",
+    "A use that affects people outside, or that judges staff or job applicants, gets a [[fact-sheet|fact sheet]]: what it does, what data it reads, who checks its output, its known limits and how to reach a person.",
+    "The product lead asks a few customers to read the draft and say what they think it means, then fixes anything unclear.",
+    "The fact sheet goes on a public page, and the feature's AI label links to it. The launch readiness review (13.8) checks that both are done.",
+    "When the model, provider, data or purpose changes, the entry is updated and the fact sheet gets a dated note. The privacy notice must still match.",
+    "Every quarter each owner confirms their entry. The product lead also asks which bought tools have gained AI features. A use nobody will own is switched off."
+   ],
+   "edge_cases": [
+    "What about AI inside a tool you buy? It gets an entry like any other use. Ask the vendor what data it reads and whether it can be switched off, and check the answers against the contract. See AI vendor terms (12.7).",
+    "What about background agents? They go on a separate list, because the risks differ. See Register of agents and risk tiers (11.9). An agent that reads customers' details goes on this list too.",
+    "What if you are a public body? Check whether you must publish the list, and expect records requests about it. A central IT office often owns the list, and the records and privacy officer checks each public entry.",
+    "What if telling people would help someone cheat, as with a fraud check? Keep the full entry inside, with the reason. Say in public that the check exists and why, and leave out how it works. A person it affects can still ask for the main reasons and appeal. See AI disclosure, feedback and appeal (12.3)."
+   ]
+  },
+  "when": {
+   "answer": "Start with the first AI use, because a list is easy to begin with one entry and very hard to rebuild later.",
+   "fit": [
+    "Any AI that customers or the public use",
+    "AI that affects what people pay, earn or are offered",
+    "AI features inside bought tools"
+   ],
+   "nofit": [
+    "Everyday features such as spell check",
+    "Coding assistants, which the AI use policy covers"
+   ],
+   "alternative": "For everyday office AI, one entry can cover a whole product instead of each feature in it."
+  },
+  "example": {
+   "answer": "When a business customer asked Larkway where AI touches its travelers' details, the list gave an answer the same day and had already caught one use nobody owned.",
+   "story": [
+    "Larkway's list starts in December with the price model for scheduled rides. The booking assistant joins it before launch. Each has an owner and a [[fact-sheet|fact sheet]]. The price model's sheet says what the estimate is based on, and that a person checks unusually high prices.",
+    "At the end of March, Priya runs the first quarterly check. The support lead spots one that is not on it: the support desk tool now writes a summary of each chat. The vendor switched it on in an update, and nobody had noticed.",
+    "The tech lead turns it off that day. Legal counsel reads the vendor's terms, which let it keep chats longer than Larkway promises customers. The vendor deletes the chats it holds and agrees to a shorter time in writing, and counsel checks whether customers must be told. The use then gets its [[ai-risk-assessment|AI risk assessment]], and goes back on with an entry, a fact sheet and an owner, the support lead.",
+    "In late April, a company's travel manager writes to Nadia, the head of Larkway for Business. Which AI tools see our staff's names and trips? Nadia replies that afternoon with each use that reads them, including a nightly agent that checks bookings, and links to the fact sheets.",
+    "Without the list, the answer would have taken a week and left out the chat summaries."
+   ],
+   "timeline": [
+    {
+     "when": "December",
+     "what": "Price model is the first entry"
+    },
+    {
+     "when": "End of March",
+     "what": "Check finds an unowned use"
+    },
+    {
+     "when": "April",
+     "what": "Terms fixed, owner named"
+    },
+    {
+     "when": "Late April",
+     "what": "Customer asks, answered same day"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "register",
+    "term": "Register",
+    "def": "An official, maintained list of items of one kind, with an owner for each entry. Some governments call a public list of AI uses an algorithm register."
+   },
+   {
+    "slug": "ai-risk-assessment",
+    "term": "AI risk assessment",
+    "def": "A structured check, done before launch, of who an AI use could harm, how badly and how likely, and which controls it needs."
+   },
+   {
+    "slug": "risk-tier",
+    "term": "Risk tier",
+    "def": "A level, such as low, medium or high, given to an AI use after screening, which sets the controls it needs."
+   },
+   {
+    "slug": "fact-sheet",
+    "term": "Fact sheet",
+    "def": "A one-page description of an AI feature in plain language: purpose, data used, who checks it, limits and how to reach a person."
+   }
+  ],
+  "sources": [
+   {
+    "title": "AI RMF Playbook: Govern 1.6, inventory AI systems (NIST)",
+    "url": "https://airc.nist.gov/airmf-resources/playbook/govern/"
+   },
+   {
+    "title": "M-25-21: Accelerating Federal Use of AI through Innovation, Governance, and Public Trust (OMB)",
+    "url": "https://www.whitehouse.gov/wp-content/uploads/2025/02/M-25-21-Accelerating-Federal-Use-of-AI-through-Innovation-Governance-and-Public-Trust.pdf"
+   },
+   {
+    "title": "About the GovAI Coalition",
+    "url": "https://govaicoalition.org/about/"
+   },
+   {
+    "title": "Algorithmic Transparency Recording Standard: guidance for public sector bodies (GOV.UK)",
+    "url": "https://www.gov.uk/government/publications/guidance-for-organisations-using-the-algorithmic-transparency-recording-standard/algorithmic-transparency-recording-standard-guidance-for-public-sector-bodies"
+   },
+   {
+    "title": "Study of the GovAI Coalition FactSheet (arXiv 2604.01332)",
+    "url": "https://arxiv.org/abs/2604.01332"
+   }
+  ],
+  "source_note": "Drawn from NIST's AI risk framework playbook, OMB memo M-25-21, the GovAI Coalition's About page, a 2026 study of its FactSheet and the UK transparency guidance, read 24 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Core text made neutral"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Widened from public bodies to every group with AI in its product, after review; example moved from Alder Falls to Larkway"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-29",
+    "change": "Added UK agencies that serve the public to the publishing duty"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Product lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": [
+   "US (OMB M-25-21) and UK (ATRS) duties to publish AI uses: confirmed 29 December 2026. Recheck in December 2027",
+   "NIST draft 2.0 (SP 2400-101) keeps the inventory at Govern 1.6. Recheck in June 2027, or when it is final"
+  ]
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Government",
+  "reach": "Any team",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "pl",
+  "works_with": [
+   "dcio",
+   "rec",
+   "tl",
+   "legal"
+  ]
+ },
+ "fit": {
+  "applies_if": {
+   "any": [
+    "ai_in_product",
+    "public_sector"
+   ]
+  },
+  "matters_more": [
+   "public_sector"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "A list made once for a customer or an audit and never updated",
+   "AI switched on inside a bought tool that nobody recorded",
+   "A fact sheet that hides the limits"
+  ],
+  "key_questions": [
+   "If a customer asked today where we use AI, how long would the answer take?",
+   "Which of our bought tools gained AI features this year?"
+  ],
+  "signs": [
+   "Every AI use is on the list with a named owner",
+   "Every use that affects people outside has a current fact sheet"
+  ],
+  "measure": "AI uses found that were not on the list, and entries confirmed in the last quarter",
+  "depends_on": [
+   "C100",
+   "C169"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Record",
+    "text": "One list with an entry for every AI use, including AI inside bought tools: purpose, owner, risk level, provider, the data it reads and who it affects."
+   },
+   {
+    "kind": "Record",
+    "text": "A plain fact sheet for each use that affects people outside, or that judges staff or job applicants: what it does, its data, who checks it, its limits and how to reach a person."
+   },
+   {
+    "kind": "Setting",
+    "text": "Each AI feature people outside can see links to its public fact sheet."
+   },
+   {
+    "kind": "Routine",
+    "text": "Every quarter, owners confirm their entries and the product lead asks which bought tools have gained AI. A use nobody will own is switched off."
+   },
+   {
+    "kind": "Written rule",
+    "text": "What the public can see, and why any detail is held back. Public bodies also check what they must publish."
+   }
+  ],
+  "status": {
+   "have": "Every known AI use, bought tools included, is listed with a named owner who confirms it each quarter. Each use that affects people outside, or judges staff or job applicants, has a current fact sheet.",
+   "partial": "There is a list, but it leaves out bought tools, some entries have no owner or were not confirmed last quarter, or a fact sheet is missing or out of date.",
+   "missing": "There is no list, and finding out where AI is used means asking around."
+  },
+  "proof": [
+   {
+    "look_at": "Uses not listed",
+    "how": "Compare the list with the AI services you pay for and the features switched on in bought tools. Count the uses that were not on it.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "A made-up customer question",
+    "how": "Ask a colleague which AI uses read customers' names. Time how long they take to answer from the list alone.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Fact sheets",
+    "how": "Open each one from the feature itself. Its data, model and limits match the entry, and its date is no older than the last change.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "The March check found one unlisted use, a summary feature in the support tool, and it now has an owner. The made-up question was answered in 20 minutes, and all three fact sheets matched."
+ },
+ "see_also": []
+}

@@ -1,0 +1,383 @@
+{
+ "id": "C208",
+ "number": "14.19",
+ "previous_numbers": [],
+ "area": "Data engineering and platform",
+ "name": "Data literacy and self-service",
+ "what": "Training, office hours and starter datasets so other teams can answer their own questions safely",
+ "needed_by": "First year",
+ "owner_role": "Data lead",
+ "notes": "Added 22 Dec 2026. Applies when the team runs its own data platform or lake.",
+ "risk": {
+  "level": "Medium",
+  "text": "The team becomes a report factory, and other teams either wait weeks or build risky spreadsheets instead."
+ },
+ "card": {
+  "story": "As a business analyst, I want training and trusted starter datasets so that I can answer routine questions myself without waiting for the data team.",
+  "description": "Short training, office hours, documented starter datasets and a simple request path, so other teams self-serve routine questions safely and the team focuses on harder work.",
+  "common": [
+   "Office hours and a data champions group",
+   "Starter certified datasets with example reports"
+  ],
+  "open_source": [],
+  "decision": "Choose which questions other teams answer themselves and which stay with the data team. The usual default, once a few certified datasets exist, is self-service for routine questions: three or four starter datasets with example reports, short training, a monthly office hour and a champion in each team. Highly sensitive data stays with specialists. The tradeoff: self-service shortens the queue but creates more reports to govern, so certification (14.16) comes with it."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "14.19",
+  "name": "Data literacy and self-service",
+  "what": {
+   "answer": "Data literacy and self-service means giving other teams training, office hours and trusted starter datasets so they can answer routine questions themselves, safely, while the data team focuses on harder work.",
+   "category": "It is an enablement program, often run by a [[coe|center of excellence]]. It depends on certified datasets (14.16) and shared definitions (14.15) so self-service builds on trusted data.",
+   "analogy": "It is like a community tool library: people borrow good tools and learn to use them, rather than waiting for a contractor for every small job.",
+   "analogy_breaks": "A borrowed tool can't produce a misleading answer, but a report can, which is why self-service sits on certified data with clear definitions."
+  },
+  "context": {
+   "center": "Self-service",
+   "boxes": [
+    {
+     "label": "Certified datasets",
+     "relation": "safe starting point",
+     "side": "left"
+    },
+    {
+     "label": "Training paths",
+     "relation": "build skills",
+     "side": "left"
+    },
+    {
+     "label": "Office hours",
+     "relation": "unblock people",
+     "side": "right"
+    },
+    {
+     "label": "Data champions",
+     "relation": "help peers",
+     "side": "right"
+    },
+    {
+     "label": "Data team",
+     "relation": "freed for hard work",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, the data team becomes a report factory, and other teams either wait weeks or build risky spreadsheets instead.",
+   "paragraphs": [
+    "Most data requests are simple: a filter, a new chart, last quarter compared with this one. If every one goes to a small data team, the queue grows and the team never gets to pipelines, quality or harder analysis.",
+    "Self-service lets other teams do the simple work themselves. They learn the basics, start from certified [[starter-dataset|starter datasets]] with example reports, and get help at a regular office hour. A few [[data-champion|data champions]] in those teams help their colleagues. BI vendors publish adoption frameworks for this, such as Tableau Blueprint and Microsoft's Fabric adoption roadmap. The data team measures whether routine requests fall."
+   ],
+   "gains": [
+    "Routine questions answered in hours",
+    "The data team works on harder problems",
+    "Teams understand their own data better",
+    "Fewer risky spreadsheets outside the platform"
+   ],
+   "costs": [
+    "Training and office hours take time",
+    "More reports to govern",
+    "Some self-built reports will be wrong"
+   ],
+   "before": "A request for a new chart waits three weeks in the data team's queue.",
+   "after": "A trained colleague on the business team builds it from a starter dataset the same day."
+  },
+  "who": {
+   "answer": "The data team runs training and office hours, champions help peers, and staff in other teams build their own reports.",
+   "personas": [
+    {
+     "role": "Data lead",
+     "icon": "person",
+     "interaction": "runs the program and measures it",
+     "cares": "Fewer routine requests.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "Support lead",
+     "icon": "people",
+     "interaction": "acts as data champion for the support team",
+     "cares": "Recognition and time for the role.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Product lead",
+     "icon": "chart",
+     "interaction": "builds reports from starter datasets",
+     "cares": "Quick help when stuck.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "gets answers faster",
+     "cares": "Not waiting weeks for a chart before a customer meeting.",
+     "frequency": "Monthly"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The team publishes a few certified starter datasets with example reports, offers a short training path and monthly office hours, supports a champions group, and tracks request volume.",
+   "zones": [
+    "Prepare",
+    "Support",
+    "Measure"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "database",
+     "title": "Starter datasets",
+     "detail": "3 or 4, certified"
+    },
+    {
+     "zone": 0,
+     "icon": "chart",
+     "title": "Example reports",
+     "detail": "Copy and adapt",
+     "arrow": "pair"
+    },
+    {
+     "zone": 1,
+     "icon": "doc",
+     "title": "Training path",
+     "detail": "BI tool basics, 4 hours",
+     "arrow": "teach"
+    },
+    {
+     "zone": 1,
+     "icon": "chat",
+     "title": "Office hours",
+     "detail": "Monthly, drop in",
+     "arrow": "help"
+    },
+    {
+     "zone": 1,
+     "icon": "people",
+     "title": "Champions",
+     "detail": "One per team",
+     "arrow": "spread"
+    },
+    {
+     "zone": 2,
+     "icon": "list",
+     "title": "Track requests",
+     "detail": "Routine asks per month",
+     "arrow": "measure"
+    }
+   ],
+   "walk": [
+    "The data team publishes three or four certified [[starter-dataset|starter datasets]] covering common questions.",
+    "Each comes with an example report people can copy and adapt.",
+    "Staff take a short training path, such as the BI tool vendor's free learning modules plus a session on the company's own data.",
+    "A monthly office hour lets anyone bring a question or a broken report.",
+    "A [[data-champion|data champion]] in each team helps colleagues and passes feedback to the data team.",
+    "The data team tracks how many routine requests arrive each month, and adjusts the program."
+   ],
+   "edge_cases": [
+    "What if a self-built report is wrong? Office hours and certification catch the important ones; personal reports stay unofficial.",
+    "What if nobody comes to office hours? Move them, or hold them inside a team's own weekly meeting.",
+    "What if people ask an AI assistant instead of building a report? Point it only at certified datasets and shared measures (14.15), keep each person's own access limits, show how the number was calculated, and teach staff to check it against a known report."
+   ]
+  },
+  "when": {
+   "answer": "Start once a few certified datasets exist and routine requests begin to fill the data team's queue.",
+   "fit": [
+    "Teams with recurring simple questions",
+    "A small data team with a long queue",
+    "Platforms with certified datasets ready",
+    "Staff keen to learn"
+   ],
+   "nofit": [
+    "Before trusted datasets exist",
+    "Highly sensitive data that needs specialists"
+   ],
+   "alternative": "Before certified datasets exist, focus the data team on building them; self-service on raw data creates more problems than it solves."
+  },
+  "example": {
+   "answer": "A [[starter-dataset|starter dataset]] and monthly office hours cut the business team's requests to the data team by more than half.",
+   "story": [
+    "Larkway's business team sent the data team about 20 small requests a month: scheduled rides by customer, by month, by airport.",
+    "The data team published a certified business bookings starter dataset with an example report, and two people on the business team took the training path. One became the team's data champion.",
+    "Monthly office hours handled the questions the champion couldn't. Most were about filters and date ranges.",
+    "Three months later the business team sent eight requests a month, all for genuinely new analysis. The champion built most routine reports the same day, including the ones the Head of Larkway for Business takes into customer reviews.",
+    "Without it, the business team would have kept waiting weeks for simple counts, or built them in spreadsheets from exports."
+   ],
+   "timeline": [
+    {
+     "when": "Before",
+     "what": "20 small requests a month"
+    },
+    {
+     "when": "Month 1",
+     "what": "Starter dataset and example report"
+    },
+    {
+     "when": "Month 1",
+     "what": "Two staff trained, one champion"
+    },
+    {
+     "when": "Month 2",
+     "what": "Office hours handle the rest"
+    },
+    {
+     "when": "Month 3",
+     "what": "8 requests, all new analysis"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "coe",
+    "term": "Center of excellence",
+    "def": "A small group that sets standards, trains people and supports others in using a technology well across an organization."
+   },
+   {
+    "slug": "starter-dataset",
+    "term": "Starter dataset",
+    "def": "A certified, well-documented dataset with example reports, meant as a safe starting point for self-service."
+   },
+   {
+    "slug": "data-champion",
+    "term": "Data champion",
+    "def": "A person in a non-data team who helps colleagues use data and passes feedback to the data team."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Tableau Blueprint Overview (Tableau)",
+    "url": "https://help.tableau.com/current/blueprint/en-us/bp_overview.htm"
+   },
+   {
+    "title": "Microsoft Fabric adoption roadmap: mentoring and user enablement (Microsoft Learn)",
+    "url": "https://learn.microsoft.com/power-bi/guidance/fabric-adoption-roadmap-mentoring-and-user-enablement"
+   }
+  ],
+  "source_note": "Drawn from two BI vendors' adoption guidance, Tableau Blueprint and the Microsoft Fabric adoption roadmap, read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-22",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Data lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 3: first year",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "General practice",
+  "reach": "Any team",
+  "travels": "Human work"
+ },
+ "roles": {
+  "does": "dl",
+  "works_with": [
+   "dso",
+   "sup"
+  ]
+ },
+ "fit": {
+  "applies_if": {
+   "any": [
+    "own_data_platform"
+   ]
+  },
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Every question goes to the data team",
+   "Self-service with no training, so wrong answers spread",
+   "Tools nobody knows how to use"
+  ],
+  "key_questions": [
+   "Can staff answer common questions themselves, correctly?",
+   "What training do they get?"
+  ],
+  "signs": [
+   "Trained staff build their own views from certified data",
+   "Data team requests fall"
+  ],
+  "measure": "Routine requests to the data team, alongside staff who use certified datasets each month",
+  "depends_on": [
+   "C205"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Tool",
+    "text": "Three or four certified starter datasets, each with an example report that people can copy."
+   },
+   {
+    "kind": "Routine",
+    "text": "Short training on the reporting tool and on your own data, and a monthly office hour."
+   },
+   {
+    "kind": "People",
+    "text": "A champion in each team who helps colleagues and passes feedback to the data team."
+   },
+   {
+    "kind": "Written rule",
+    "text": "Which questions teams answer themselves and which stay with the data team. Highly sensitive data stays with specialists."
+   },
+   {
+    "kind": "Record",
+    "text": "A monthly count of routine requests to the data team, and of staff who use certified datasets."
+   }
+  ],
+  "status": {
+   "have": "Other teams have certified starter datasets, short training, a monthly office hour and a champion in each team, so they can answer routine questions themselves. Everyone knows which questions, including those on highly sensitive data, stay with specialists.",
+   "partial": "Some of this is offered, but the starter data is not certified, training or regular help is missing, some teams have no champion, or it is unclear what stays with specialists.",
+   "missing": "Every question goes to the data team, or people build their own spreadsheets from exports with no training or help."
+  },
+  "proof": [
+   {
+    "look_at": "A question, answered",
+    "how": "Ask someone outside the data team who has done the training to answer a common question from a starter dataset. Compare the result with the certified report.",
+    "when": "Every 12 months, with a different team"
+   },
+   {
+    "look_at": "Requests and users",
+    "how": "Look at both counts over the year. Routine requests fall while use of certified datasets rises. Use totals only, not names.",
+    "when": "Every 12 months"
+   }
+  ],
+  "proof_example": "A trained colleague in support answered the test question in ten minutes, and the figure matched. Routine requests fell from 20 a month to 9, while users of certified datasets rose from 12 to 31."
+ },
+ "see_also": []
+}

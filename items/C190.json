@@ -1,0 +1,419 @@
+{
+ "id": "C190",
+ "number": "14.1",
+ "previous_numbers": [],
+ "area": "Data engineering and platform",
+ "name": "Data platform architecture and layers",
+ "what": "Where data lands and how it is organized: raw, cleaned and curated layers in a data lake, a warehouse or one database, each with its own access",
+ "needed_by": "Before first launch",
+ "owner_role": "Data engineer",
+ "notes": "Added 22 Dec 2026. Applies when the team runs its own data platform or lake.",
+ "risk": {
+  "level": "Medium",
+  "text": "Every team copies and cleans the same data its own way, so numbers disagree and nobody knows which table to trust."
+ },
+ "card": {
+  "story": "As a data engineer, I want one data platform with clear raw, cleaned and curated layers so that everyone builds on the same trusted copy of the data.",
+  "description": "The basic shape of the data platform: raw data kept as it arrived, a cleaned layer with errors fixed and formats standardized, and a curated layer ready for reports. Open table formats let more than one tool read the same tables, but the layers work in any warehouse too.",
+  "common": [
+   "Databricks, Snowflake, Google BigQuery or Microsoft Fabric",
+   "A single Postgres database with one schema per layer, for small data",
+   "Medallion layers: bronze, silver, gold"
+  ],
+  "open_source": [
+   "Delta Lake (Apache 2.0): open table format",
+   "Apache Iceberg (Apache 2.0): open table format",
+   "DuckDB (MIT): local analytics engine for small data"
+  ],
+  "decision": "Choose how many layers to keep and whether they live in a lake, a warehouse or one database. The usual default is three layers (raw, cleaned and curated), each with its own access, on a platform the organization already has. For one small source, a single curated table is enough. The tradeoff: three layers mean more storage and pipelines, but mistakes can be fixed by reprocessing for as long as the raw data is kept."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "14.1",
+  "name": "Data platform architecture and layers",
+  "what": {
+   "answer": "A data platform architecture is the agreed shape of where data lands and how it is organized: raw data kept as it arrived, a cleaned layer, and a curated layer ready for reports, each with its own access. The layers can be tables in a warehouse or open-format tables in a data lake.",
+   "category": "It is a design pattern for the whole platform, whether that is a warehouse, a data lake, a [[lakehouse|lakehouse]] that mixes the two, or one database. The common version is called [[medallion|medallion architecture]], with bronze, silver and gold layers. It sits between the source systems feeding data in and the reports and models reading data out.",
+   "analogy": "It is like a recycling facility: material arrives mixed on the tipping floor, gets sorted and cleaned on the line, and leaves as baled, graded product buyers can trust.",
+   "analogy_breaks": "A recycling facility processes material once, but a data platform keeps the raw layer so any later mistake can be reprocessed from the original."
+  },
+  "context": {
+   "center": "Data platform layers",
+   "boxes": [
+    {
+     "label": "Source systems",
+     "relation": "send raw data",
+     "side": "left"
+    },
+    {
+     "label": "Ingestion pipelines",
+     "relation": "land it in raw",
+     "side": "left"
+    },
+    {
+     "label": "BI reports",
+     "relation": "read curated",
+     "side": "right"
+    },
+    {
+     "label": "Analysts and models",
+     "relation": "read cleaned",
+     "side": "right"
+    },
+    {
+     "label": "Data catalog",
+     "relation": "describes each table",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without agreed layers, every team copies and cleans the same source data its own way, so numbers disagree and nobody knows which table to trust.",
+   "paragraphs": [
+    "A data team that skips this step usually ends up with one big pile of tables. Some are straight copies of a source, some are half-cleaned, some are report-ready, and the names don't say which. Two analysts asked for last month's business ride revenue pull from different tables and get different answers.",
+    "Layers fix that by making the stage of each table explicit. The raw layer is never corrected by hand, so history can be replayed for as long as raw data is kept. The only routine change to it is deletion under retention and privacy rules (14.13). The cleaned layer fixes formats and duplicates once, for everyone. The curated layer is what the rest of the company uses. Storing tables in an open [[table-format|table format]] such as Delta Lake or Apache Iceberg lets BI tools, SQL and Python read the same copy. A warehouse that keeps tables in its own format can use the same three layers."
+   ],
+   "gains": [
+    "One trusted copy of each dataset instead of many",
+    "Mistakes can be fixed by reprocessing raw data",
+    "Different tools read the same tables",
+    "Access can be tighter on raw data and looser on curated"
+   ],
+   "costs": [
+    "More storage, because raw and cleaned copies both exist",
+    "More pipelines to build and monitor",
+    "A naming and layer discipline the whole team must keep"
+   ],
+   "before": "Three revenue tables exist and two reports disagree by 4 percent.",
+   "after": "One curated revenue table feeds every report, and the raw trip records are kept unchanged."
+  },
+  "who": {
+   "answer": "Data engineers build and own the layers, analysts mostly read the cleaned and curated ones, and business teams only ever see curated data.",
+   "personas": [
+    {
+     "role": "Data engineer",
+     "icon": "database",
+     "interaction": "builds the layers and moves data between them",
+     "cares": "A clear rule for what goes where.",
+     "frequency": "Daily"
+    },
+    {
+     "role": "Data lead",
+     "icon": "person",
+     "interaction": "approves the layer design and access rules",
+     "cares": "That the design survives staff changes.",
+     "frequency": "Quarterly"
+    },
+    {
+     "role": "Product lead",
+     "icon": "chart",
+     "interaction": "reads curated tables through dashboards",
+     "cares": "Knowing which number is the right one.",
+     "frequency": "Daily"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "never sees it but trusts the numbers it produces",
+     "cares": "One number per question.",
+     "frequency": "Weekly reports"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Data lands unchanged in raw, is cleaned into tables with consistent formats, then shaped into curated tables that reports use, with each layer in its own storage area and access group.",
+   "zones": [
+    "Sources",
+    "Data platform",
+    "Consumers"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "server",
+     "title": "Source systems",
+     "detail": "Trips, payments, app events"
+    },
+    {
+     "zone": 1,
+     "icon": "database",
+     "title": "Raw layer",
+     "detail": "Stored as it arrived",
+     "arrow": "land"
+    },
+    {
+     "zone": 1,
+     "icon": "gear",
+     "title": "Cleaned layer",
+     "detail": "Formats fixed, duplicates out",
+     "arrow": "clean"
+    },
+    {
+     "zone": 1,
+     "icon": "check",
+     "title": "Quality gate",
+     "detail": "Tests must pass to move on",
+     "arrow": "test"
+    },
+    {
+     "zone": 1,
+     "icon": "flag",
+     "title": "Curated layer",
+     "detail": "revenue_monthly, rides_daily",
+     "arrow": "shape"
+    },
+    {
+     "zone": 2,
+     "icon": "chart",
+     "title": "Reports",
+     "detail": "Shared semantic models",
+     "arrow": "read"
+    },
+    {
+     "zone": 2,
+     "icon": "people",
+     "title": "Analysts",
+     "detail": "Query cleaned tables",
+     "arrow": "explore"
+    }
+   ],
+   "walk": [
+    "Data starts in source systems such as the trip database, the payment provider and the rider and driver app event stream.",
+    "Ingestion copies it into the raw layer unchanged, with the load time added, so the original is always available.",
+    "Transformations fix dates, currencies and duplicates, and match records across systems into the cleaned layer.",
+    "Tests on keys, nulls and row counts must pass before data moves up a layer.",
+    "Curated tables are shaped for specific uses, such as monthly revenue by business customer.",
+    "Reports in a BI tool such as Power BI, Tableau or Looker read only curated tables, ideally through shared [[semantic-model|semantic models]].",
+    "Analysts can explore the cleaned layer for new questions, but publish only from curated."
+   ],
+   "edge_cases": [
+    "What if a cleaning rule was wrong for months? Fix the rule and reprocess from raw; nothing was lost.",
+    "What if a source sends personal data the platform shouldn't keep? Leave the field out of the feed, or remove it before anything is written to raw, because raw keeps what it receives. If the data is allowed but sensitive, limit raw to engineers, mask it on the way into cleaned and delete it on schedule (14.13).",
+    "What if a team wants a table nobody else needs? It can live in a sandbox area, but not in curated."
+   ]
+  },
+  "when": {
+   "answer": "Use it as soon as more than one person or report depends on shared data from several sources.",
+   "fit": [
+    "Several source systems feeding many reports",
+    "Data that must be reprocessed when rules change",
+    "A team that wants one copy readable by several tools",
+    "Data with different sensitivity at different stages"
+   ],
+   "nofit": [
+    "One report reading one small database",
+    "A short-lived analysis that won't be reused"
+   ],
+   "alternative": "For a single small source, a report connected directly to that database, or a single curated table, is simpler."
+  },
+  "example": {
+   "answer": "Layering ended an argument about how much revenue scheduled business rides brought in.",
+   "story": [
+    "Larkway's Head of Larkway for Business reports business ride revenue to the CTO and the board each month. Two analysts produced numbers 4 percent apart, because one counted late-cancellation fees and one didn't.",
+    "The data engineer landed every trip record unchanged in the raw layer, wrote one cleaning step that applies the agreed rule on cancellation fees, and built a curated monthly revenue table.",
+    "The data lead signed off the rule and recorded it with the table. Both analysts' reports now read the same curated table.",
+    "Six months later the airport fee for one city was found to have been set wrong for three weeks. The engineer corrected the rule for that period and reprocessed from raw in an afternoon.",
+    "Without layers, the analysts would still be reconciling spreadsheets, and the fee error would have meant hunting down every copy."
+   ],
+   "timeline": [
+    {
+     "when": "Week 1",
+     "what": "Trip records land unchanged in raw"
+    },
+    {
+     "when": "Week 2",
+     "what": "One rule for cancellation fees"
+    },
+    {
+     "when": "Week 3",
+     "what": "Curated monthly revenue table live"
+    },
+    {
+     "when": "Month end",
+     "what": "Both reports show the same number"
+    },
+    {
+     "when": "Month 7",
+     "what": "Fee error fixed by reprocessing raw"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "lakehouse",
+    "term": "Lakehouse",
+    "def": "A data platform that stores files cheaply like a data lake but lets you query them as tables like a warehouse. Databricks, Snowflake and Microsoft Fabric are common examples."
+   },
+   {
+    "slug": "medallion",
+    "term": "Medallion architecture",
+    "def": "A layering pattern with bronze for raw data, silver for cleaned data and gold for curated, report-ready data."
+   },
+   {
+    "slug": "table-format",
+    "term": "Open table format",
+    "def": "A published way of storing tables as files, such as Delta Lake or Apache Iceberg, so many tools can read and write them."
+   },
+   {
+    "slug": "semantic-model",
+    "term": "Semantic model",
+    "def": "A shared model in a BI tool that defines tables, relationships and measures so reports reuse the same calculations."
+   }
+  ],
+  "sources": [
+   {
+    "title": "What is Medallion Architecture? (Databricks blog)",
+    "url": "https://www.databricks.com/blog/what-is-medallion-architecture"
+   },
+   {
+    "title": "Apache Iceberg",
+    "url": "https://iceberg.apache.org/"
+   }
+  ],
+  "source_note": "Drawn from the Databricks glossary on medallion architecture and the Apache Iceberg project site, read 23 December 2026; matched to its new name on 25 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-22",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Renamed from \"Lake architecture and layers\" to \"Data platform architecture and layers\""
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Text matched to the new name: a data platform of any kind, not only a lake"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Reviewed: independent review of this round's changes applied"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Data engineer",
+  "last_reviewed": "2026-12-25",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "de",
+  "works_with": [
+   "arch",
+   "dl"
+  ]
+ },
+ "fit": {
+  "applies_if": {
+   "any": [
+    "own_data_platform"
+   ]
+  },
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "One big pile of data with no layers",
+   "Each team building its own data platform",
+   "Nobody knows which layer to use"
+  ],
+  "key_questions": [
+   "Which layer should a report read from?",
+   "What does each layer promise?"
+  ],
+  "signs": [
+   "Raw, cleaned and curated layers are defined and used",
+   "Reports read from the curated layer"
+  ],
+  "measure": "Reports reading raw data",
+  "depends_on": [
+   "C066",
+   "C109"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "What each layer promises: raw as it arrived, cleaned with errors fixed, curated ready for reports. Reports read only from curated."
+   },
+   {
+    "kind": "Setting",
+    "text": "Each layer has its own storage area and its own access group, tightest on raw."
+   },
+   {
+    "kind": "Setting",
+    "text": "Data moves up a layer only when tests on keys, empty values and row counts pass."
+   },
+   {
+    "kind": "Written rule",
+    "text": "Nobody corrects raw data by hand. It changes only through deletion under the retention rules (14.13), and personal data the platform should not keep is removed before it lands."
+   },
+   {
+    "kind": "People",
+    "text": "A data lead who approves the layers and who can reach each one."
+   }
+  ],
+  "status": {
+   "have": "The layers are in use, each with its own access. Raw data stays as it arrived, minus personal data it should not hold. Data is tested before it moves up, and reports read only curated tables. For one small source, one curated table is enough.",
+   "partial": "Some layers are agreed or built, but some reports read raw or cleaned data, layers share the same access, data moves up untested, raw data is edited by hand, or it holds personal data it should not.",
+   "missing": "No layers are agreed. Each team copies and cleans the same data its own way."
+  },
+  "proof": [
+   {
+    "look_at": "A table rebuilt",
+    "how": "Rebuild one curated table from raw data, or from the source if you keep a single table, into a separate copy with the same access limits. Compare the row count and totals with the live one.",
+    "when": "Every 3 months, a different table each time"
+   },
+   {
+    "look_at": "A refused look",
+    "how": "Sign in with a test account that has only report access and try to open the raw layer. It is refused.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "What reports read",
+    "how": "List the tables behind every shared report. Count the reports that read anything other than curated.",
+    "when": "Every 3 months"
+   }
+  ],
+  "proof_example": "Monthly revenue rebuilt from raw matched the live table to the cent. The test account could not open raw. One of 18 shared reports still read a cleaned table, and it moves next week."
+ },
+ "see_also": []
+}

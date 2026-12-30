@@ -1,0 +1,71 @@
+/* Color tokens, the shared menu, and night mode for every page.
+   Night mode applies when <html data-theme="dark">. theme.js sets it from the saved choice or the system setting. */
+:root{--k-bg:#EEF1EF;--k-card:#fff;--k-soft:#E6ECE9;--k-ink:#1F3B33;--k-quiet:#4F6159;--k-line:#D3DCD7;--k-edge:#7D9087;--k-link:#2F6F98;--k-accent:#3F8FBF;
+  --k-risk:#C8553D;--k-gold:#D9A21B;--k-decide:#FFF8E6;--k-t0:#E2EFF6;--k-t1:#FBEFD6;--k-t2:#ECE8F5;--k-t3:#E2F0E3;--k-t4:#F1EEE6}
+html[data-theme=dark]{--k-bg:#0F1513;--k-card:#1A2320;--k-soft:#26322D;--k-ink:#E4ECE8;--k-quiet:#A9B8B1;--k-line:#33413B;--k-edge:#6F837A;--k-link:#8CC4E6;--k-accent:#6FB3DD;
+  --k-risk:#E5806A;--k-gold:#D9A21B;--k-decide:#3A3020;--k-t0:#1D3240;--k-t1:#3A3020;--k-t2:#2B2740;--k-t3:#1D3324;--k-t4:#2F2C25}
+.t0{--tint:var(--k-t0)} .t1{--tint:var(--k-t1)} .t2{--tint:var(--k-t2)} .t3{--tint:var(--k-t3)} .t4{--tint:var(--k-t4)}
+
+/* The shared menu. theme/apply.py puts it at the top of every page. */
+#kitnav{display:flex;align-items:center;gap:4px 24px;padding:0 24px;background:var(--k-card);border-bottom:1px solid var(--k-line);font:600 15px/1.3 'Public Sans',system-ui,sans-serif}
+#kitnav a{color:var(--k-ink);text-decoration:none} #kitnav .home{font-weight:800;padding:14px 0;white-space:nowrap}
+#kitnav ul{list-style:none;display:flex;gap:4px;margin:0;padding:0;flex:1;font-size:15px} #kitnav li{margin:0}
+#kitnav li a{display:block;padding:14px 12px;border-bottom:3px solid transparent;margin-bottom:-1px}
+#kitnav li a:hover{border-bottom-color:var(--k-line)} #kitnav li a[aria-current]{border-bottom-color:var(--k-ink);font-weight:800}
+#kitnav a:focus-visible,#themebtn button:focus-visible{outline:3px solid var(--k-accent);outline-offset:-3px}
+/* light, dark, match the device: three symbols, the one in use is filled in */
+#themebtn{display:flex;flex:none} #themebtn button{box-sizing:border-box;width:36px;height:44px;margin:0;padding:0;border:0;background:none;color:var(--k-quiet);cursor:pointer;display:grid;place-items:center}
+#themebtn svg{box-sizing:border-box;display:block;max-width:none;width:32px;height:32px;padding:7px;margin:0;border-radius:8px;box-shadow:none!important;background:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#themebtn button:hover svg{background:var(--k-soft)} #themebtn button[aria-pressed=true]{color:var(--k-ink)} #themebtn button[aria-pressed=true] svg{background:var(--k-line)}
+@media(max-width:700px){#kitnav{flex-wrap:wrap;padding:0 16px} #kitnav .home{flex:1;padding:12px 0} #kitnav ul{order:3;flex:1 0 100%;gap:0;justify-content:space-between;margin:0 -8px} #kitnav li a{padding:11px 8px}}
+@media(max-width:360px){#kitnav li a{padding:11px 4px}}
+/* On paper: no menu, and keep the colors that carry meaning. theme.js turns night mode off while printing. */
+@media print{#kitnav,nav.jump,.turn{display:none!important} body{background:#fff!important} h2,h3{break-after:avoid} .fig,.timeline{overflow:visible!important} .fig svg{max-width:100%!important;height:auto!important} .timeline>*{min-width:0!important;flex:1 1 0!important} *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+html[data-theme=dark]{color-scheme:dark}
+
+/* Pages */
+html[data-theme=dark] body{background:#0F1513 !important;color:#E4ECE8 !important}
+html[data-theme=dark] a{color:#8CC4E6}
+
+/* SVG posters and diagrams: remap the fixed palette */
+html[data-theme=dark] svg [fill="#fff"],html[data-theme=dark] svg [fill="#FFF"],html[data-theme=dark] svg [fill="white"]{fill:#1A2320}
+html[data-theme=dark] svg [stroke="#fff"]{stroke:#1A2320}
+html[data-theme=dark] svg [fill="#1F3B33"]{fill:#E4ECE8}
+html[data-theme=dark] svg [stroke="#1F3B33"]{stroke:#C9D6D0}
+html[data-theme=dark] svg [fill="#4F6159"]{fill:#A9B8B1}
+html[data-theme=dark] svg [stroke="#4F6159"]{stroke:#A9B8B1}
+html[data-theme=dark] svg [fill="#E2EFF6"]{fill:#1D3240}
+html[data-theme=dark] svg [fill="#FBEFD6"]{fill:#3A3020}
+html[data-theme=dark] svg [fill="#ECE8F5"]{fill:#2B2740}
+html[data-theme=dark] svg [fill="#E2F0E3"]{fill:#1D3324}
+html[data-theme=dark] svg [fill="#F1EEE6"]{fill:#2F2C25}
+html[data-theme=dark] svg [fill="#F4C766"]{fill:#7A6224}
+html[data-theme=dark] svg [fill="#C8553D"]{fill:#E5806A}
+html[data-theme=dark] svg [fill="#3F8FBF"]{fill:#6FB3DD}
+html[data-theme=dark] svg [fill="#2F6F98"]{fill:#8CC4E6}
+html[data-theme=dark] svg [stroke="#3F8FBF"]{stroke:#6FB3DD}
+html[data-theme=dark] svg{box-shadow:0 2px 16px rgba(0,0,0,.5) !important}
+
+/* Explainer pages */
+html[data-theme=dark] .page{background:#161E1B !important;box-shadow:0 0 0 1px #2A3631 !important}
+html[data-theme=dark] header{border-bottom-color:#2A3631}
+html[data-theme=dark] .crumb,html[data-theme=dark] .note,html[data-theme=dark] .hub,html[data-theme=dark] .persona .freq,
+html[data-theme=dark] .tl span,html[data-theme=dark] .sources,html[data-theme=dark] footer{color:#A9B8B1}
+html[data-theme=dark] .crumb a,html[data-theme=dark] .sources a,html[data-theme=dark] .persona .how,html[data-theme=dark] #glossary .back{color:#8CC4E6}
+html[data-theme=dark] .lede{color:#E4ECE8}
+html[data-theme=dark] nav.jump{background:#161E1B;border-color:#2A3631} html[data-theme=dark] nav.jump a,html[data-theme=dark] .turn small{color:#A9B8B1} html[data-theme=dark] nav.jump a:hover,html[data-theme=dark] nav.jump a[aria-current]{color:#E4ECE8;border-color:#E4ECE8} html[data-theme=dark] .turn{border-color:#2A3631} html[data-theme=dark] .turn a{color:#8CC4E6}
+html[data-theme=dark] h2 .n,html[data-theme=dark] ol.walk li:before{background:#E4ECE8;color:#121816}
+html[data-theme=dark] .card,html[data-theme=dark] .persona{background:#1A2320;border-color:#33413B}
+html[data-theme=dark] .fit,html[data-theme=dark] .ba .a{background:#18291E}
+html[data-theme=dark] .nofit,html[data-theme=dark] .ba .b{background:#2E1C18}
+html[data-theme=dark] .persona .ic{background:#24312C}
+html[data-theme=dark] .edge{background:#1E2724}
+html[data-theme=dark] .tl{border-top-color:#C9D6D0} html[data-theme=dark] .tl:before{background:#161E1B;border-color:#C9D6D0}
+html[data-theme=dark] .decide{background:#33291A} html[data-theme=dark] .analogy{background:#2C2618}
+html[data-theme=dark] #glossary .ent.flash{background:#4A3F1A}
+html[data-theme=dark] a.term{text-decoration-color:#6FB3DD}
+html[data-theme=dark] #setup .kind,html[data-theme=dark] #setup a,html[data-theme=dark] #practice a{color:#8CC4E6} html[data-theme=dark] #setup .have{border-top-color:#5B9C6E} html[data-theme=dark] #setup .partial{border-top-color:#D8952B} html[data-theme=dark] #setup .missing{border-top-color:#C8553D} html[data-theme=dark] #setup .when{color:#A9B8B1} html[data-theme=dark] #setup li{border-color:#33413B}
+html[data-theme=dark] #pop{background:#E4ECE8;color:#121816} html[data-theme=dark] #pop a{color:#2F6F98}
+html[data-theme=dark] svg[stroke="#1F3B33"]{stroke:#C9D6D0}
+html[data-theme=dark] svg[fill="#1F3B33"]{fill:#E4ECE8}
+#kitcredit{max-width:1100px;margin:32px auto 0;padding:0 20px 32px;font-size:13px;line-height:1.5;text-align:center;color:inherit;opacity:.8}#kitcredit a{color:inherit}

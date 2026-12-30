@@ -1,0 +1,427 @@
+{
+ "id": "C010",
+ "number": "1.10",
+ "previous_numbers": [],
+ "area": "Product",
+ "name": "Release notes for users",
+ "what": "Plain-language notes on what changed, written for users and support staff, and sent where they will see them",
+ "needed_by": "First 90 days",
+ "owner_role": "Product lead",
+ "notes": "The technical record these notes are written from is 4.10. Widened 23 Dec 2026 to cover how notes reach users.",
+ "risk": {
+  "level": "Medium",
+  "text": "Customers and front-line staff are confused when things change without warning, and support calls rise after every release."
+ },
+ "card": {
+  "story": "As a support agent, I want plain-language notes on what changed so that I can tell customers about new features without asking the developers.",
+  "description": "Short, jargon-free summaries of each meaningful change, written for users rather than engineers. They are posted in a predictable place and linked from the service itself. Big changes also reach existing users directly: an in-app notice, or an email or text to people who signed up for updates. The technical change log they are written from is a separate item (4.10).",
+  "common": [
+   "In-app \"What's new\" page",
+   "Email or text updates to users who opted in",
+   "In-app notice for a big change",
+   "A short note to support staff before customers see the change",
+   "First draft taken from the technical change log (4.10)"
+  ],
+  "open_source": [
+   "listmonk (AGPL 3.0) sends updates to people who signed up"
+  ],
+  "decision": "Choose how notes for users get written and where people will see them. The usual default is for the product lead to take the user-facing items from the technical change log (4.10) and rewrite them in plain language for a What's new page, with an in-app notice for big changes. For a service that rarely changes, a dated note on the help page is enough. The tradeoff: a person has to spend a few minutes on every release, but a list written by developers is one most users will not read."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "1.10",
+  "name": "Release notes for users",
+  "what": {
+   "answer": "User release notes are short, plain-language summaries of what changed in a service, written for customers and front-line staff rather than engineers, and posted in the same place every time.",
+   "category": "It is a communication practice backed by a simple tool. It sits at the end of the release process, after the [[pipeline|pipeline]] deploys a change, and draws on the change log (4.10), the technical record of what went out. These notes are the version people read. The notes then reach people where they already are: the What's new page, an in-app notice for a big change, and an email or text to people who opted in.",
+   "analogy": "It is like the notice a library posts when it changes its opening hours: short, dated and about what you need to do differently.",
+   "analogy_breaks": "A library posts one notice, while a service may change every week, so notes must be quick to write and easy to scan as a running list."
+  },
+  "context": {
+   "center": "Release notes",
+   "boxes": [
+    {
+     "label": "Change log (4.10)",
+     "relation": "supplies raw changes",
+     "side": "left"
+    },
+    {
+     "label": "Developers",
+     "relation": "label what users see",
+     "side": "left"
+    },
+    {
+     "label": "Product lead",
+     "relation": "rewrites for people",
+     "side": "left"
+    },
+    {
+     "label": "Support staff",
+     "relation": "tell customers",
+     "side": "right"
+    },
+    {
+     "label": "What's new page",
+     "relation": "publishes them",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without user release notes, support staff learn about changes from confused customers, and customers see a service change with no explanation.",
+   "paragraphs": [
+    "A team that deploys often changes things people rely on: a button moves, a step is added, a rule changes. Developers know because they made the change. Support agents, account managers and customers do not. The first they hear is a message asking where something went.",
+    "Developer change lists do not solve this. They say things like \"refactor booking validation.\" User notes say \"You can now cancel a scheduled ride for free up to two hours before pickup.\" The [[keep-a-changelog|Keep a Changelog]] guide makes the same point: changelogs are for humans, not machines."
+   ],
+   "gains": [
+    "Support staff can explain changes before customers ask",
+    "Customers see the service improving",
+    "Fewer support calls after each release",
+    "A dated, readable record of what changed"
+   ],
+   "costs": [
+    "Someone must rewrite technical changes in plain words every release",
+    "Notes that are late or skipped lose readers quickly"
+   ],
+   "before": "A support agent learns the cancellation rule changed when three customers message to complain the same morning.",
+   "after": "The support agent read the note on Monday and tells customers about the new two-hour window."
+  },
+  "who": {
+   "answer": "Developers label their changes, the product lead writes the user version, and staff and customers read it.",
+   "personas": [
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "labels each [[pull-request|pull request]] by type",
+     "cares": "That writing notes does not slow down shipping.",
+     "frequency": "Every pull request"
+    },
+    {
+     "role": "Product lead",
+     "icon": "list",
+     "interaction": "rewrites the log entries in plain language and publishes them",
+     "cares": "Notes that a customer understands in one read.",
+     "frequency": "Every release"
+    },
+    {
+     "role": "Support lead",
+     "icon": "phone",
+     "interaction": "uses the notes to answer customers",
+     "cares": "Knowing about changes before customers do.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "person",
+     "interaction": "reads the What's new page when something looks different",
+     "cares": "What changed and whether they need to do anything.",
+     "frequency": "Occasionally"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Developers [[label|label]] the changes users will notice, the product lead takes those from the change log and rewrites them in plain language, and the result goes to support staff and a What's new page.",
+   "zones": [
+    "Code host",
+    "Editing",
+    "Customers"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "git",
+     "title": "Label the change",
+     "detail": "Label: user-facing or internal"
+    },
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "Take from the log",
+     "detail": "User-facing items only",
+     "arrow": "release day"
+    },
+    {
+     "zone": 1,
+     "icon": "doc",
+     "title": "Rewrite plainly",
+     "detail": "Added, changed, fixed",
+     "arrow": "copy",
+     "person": "Product lead writes"
+    },
+    {
+     "zone": 1,
+     "icon": "eye",
+     "title": "Quick check",
+     "detail": "Read by a non-technical colleague",
+     "arrow": "review"
+    },
+    {
+     "zone": 2,
+     "icon": "mail",
+     "title": "Tell support",
+     "detail": "Short note to support teams",
+     "arrow": "first"
+    },
+    {
+     "zone": 2,
+     "icon": "globe",
+     "title": "Post What's new",
+     "detail": "Newest first, dated",
+     "arrow": "publish"
+    }
+   ],
+   "walk": [
+    "Each developer adds a [[label|label]] to their [[pull-request|pull request]] that says whether users will notice the change.",
+    "On release day, the product lead opens the change log for that version (4.10) and picks out the items marked as user-facing. Internal changes and library updates stay in the log.",
+    "The product lead rewrites each user-facing item as one sentence about what people can now do, using headings like Added, Changed and Fixed.",
+    "A colleague outside the team reads it. If they need to ask what something means, it gets rewritten.",
+    "Support staff get the note before customers do, on the same day at the latest.",
+    "The notes go on the service's What's new page, newest first, with the date. A big change also gets an in-app notice, and people who signed up for updates get an email or text. A change to a rule, price or key step is announced ahead of time to everyone it affects, not only to people who signed up for updates."
+   ],
+   "edge_cases": [
+    "What if a release has no user-facing changes? No user note is needed; the change log still records it.",
+    "What if a change affects only one group, such as drivers? The note goes to that group, not the general page.",
+    "What if a change fixes a security problem? The note says it was fixed without describing how it could be exploited."
+   ]
+  },
+  "when": {
+   "answer": "It fits any service that changes often and is used by people outside the team.",
+   "fit": [
+    "Customer-facing services with regular releases",
+    "Internal tools that change how people work",
+    "Changes that alter rules, deadlines or steps",
+    "Services with call centers or front desks behind them",
+    "Services where users have signed up for email or text updates"
+   ],
+   "nofit": [
+    "Purely internal changes that nobody outside the team notices",
+    "Emergency outage messages, which go through the status page",
+    "Company announcements, which belong to communications staff",
+    "The technical list of every change, which is the change log (4.10)"
+   ],
+   "alternative": "For services that change rarely, teams skip a running list and add a dated note to the help page when something changes."
+  },
+  "example": {
+   "answer": "At Larkway, a plain-language note warned support agents about a cancellation rule change, and the expected flood of confused messages did not happen.",
+   "story": [
+    "The Head of Larkway for Business decides that companies can cancel a scheduled ride for free up to two hours before pickup instead of 24. A developer changes the rule and labels the [[pull-request|pull request]] as user-facing.",
+    "Thursday's release has six changes in the log. Four are internal and drop out because of their labels. The product lead rewrites the other two: \"You can now cancel a scheduled ride for free up to two hours before pickup\" and \"Your booking confirmation now shows the pickup spot on a map.\"",
+    "An account manager reads the draft and asks whether rides already booked follow the new rule. The product lead adds: \"Rides booked before today also get the new window.\"",
+    "The note goes on the What's new page, into a short in-app notice for business customers, and to the support team. On Monday, two office managers ask about canceling a ride three hours out, and the agent already knows the answer.",
+    "Without the note, support agents would have quoted the old 24-hour rule and Larkway would have looked confused about its own policy."
+   ],
+   "timeline": [
+    {
+     "when": "Tuesday",
+     "what": "Rule change merged and labeled"
+    },
+    {
+     "when": "Thursday",
+     "what": "User-facing items taken from the log"
+    },
+    {
+     "when": "Thursday",
+     "what": "Rewritten and checked by staff"
+    },
+    {
+     "when": "Thursday",
+     "what": "Posted and sent to support"
+    },
+    {
+     "when": "Monday",
+     "what": "Customers get the right answer"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "pipeline",
+    "term": "Pipeline",
+    "def": "An automated sequence of steps that checks and deploys code when it changes, built with a tool such as GitHub Actions, GitLab CI or Jenkins."
+   },
+   {
+    "slug": "pull-request",
+    "term": "Pull request",
+    "def": "A request in a code host to merge a set of changes into the main version of the code. Teammates review it before it is merged. GitLab calls it a merge request."
+   },
+   {
+    "slug": "keep-a-changelog",
+    "term": "Keep a Changelog",
+    "def": "A widely used free guide to writing changelogs. It groups changes under Added, Changed, Deprecated, Removed, Fixed and Security, newest version first."
+   },
+   {
+    "slug": "label",
+    "term": "Label",
+    "def": "A short tag attached to an issue or pull request so it can be filtered and grouped.",
+    "example": "for example, user-facing"
+   }
+  ],
+  "sources": [
+   {
+    "title": "Automatically generated release notes (GitHub Docs)",
+    "url": "https://docs.github.com/en/repositories/releasing-projects-on-github/automatically-generated-release-notes"
+   },
+   {
+    "title": "Keep a Changelog 1.1.0",
+    "url": "https://keepachangelog.com/en/1.1.0/"
+   }
+  ],
+  "source_note": "Drawn from GitHub Docs, read 21 December 2026, and Keep a Changelog, read again 25 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Widened to cover how notes reach users (in-app notice, email or text), instead of a separate item"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Renamed from \"Release notes for the public\" to a neutral name"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Named as the one home for the notes people read; the technical log and its tools left to 4.10"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Reviewed: independent review of this round's changes applied"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Product lead",
+  "last_reviewed": "2026-12-25",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Any team",
+  "travels": "As code: reviewed text"
+ },
+ "roles": {
+  "does": "pl",
+  "works_with": [
+   "dev",
+   "comms"
+  ]
+ },
+ "fit": {
+  "applies_if": {
+   "any": [
+    "outside_users",
+    "staff_users"
+   ]
+  },
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Release notes written for developers, not users",
+   "Notes that list changes nobody will notice and skip the ones they will",
+   "Silent changes that confuse users",
+   "A rule or price change announced only on the day it takes effect"
+  ],
+  "key_questions": [
+   "Would a user understand what changed and why from this note?",
+   "Where will users actually see it?"
+  ],
+  "signs": [
+   "Notable changes get a plain-language note where users look",
+   "Support sees fewer 'what changed?' questions after releases"
+  ],
+  "measure": "Support contacts about a change in the week after release",
+  "depends_on": [
+   "C063"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Routine",
+    "text": "Developers mark the changes users will notice. The product lead takes those from the technical change log (4.10) and rewrites them in plain language."
+   },
+   {
+    "kind": "People",
+    "text": "A colleague outside the team who reads each note before it goes out."
+   },
+   {
+    "kind": "Tool",
+    "text": "One place where users look, such as a What's new page, with an in-app notice for big changes. A service that rarely changes can use a dated note on its help page."
+   },
+   {
+    "kind": "Routine",
+    "text": "Support staff get the note before customers do, on the same day at the latest."
+   },
+   {
+    "kind": "Written rule",
+    "text": "A change to a rule, price or key step is announced ahead of time to everyone it affects. A note about a security fix never says how the problem could be exploited."
+   }
+  ],
+  "status": {
+   "have": "Every change users will notice gets a plain-language note where they look, and support staff see it first. Changes to rules, prices and key steps are announced ahead of time to everyone affected.",
+   "partial": "Notes go out for some changes only, are written for developers, reach support after customers, or announce a rule or price change on the day it starts.",
+   "missing": "Nothing is written for users, who find out about a change by running into it."
+  },
+  "proof": [
+   {
+    "look_at": "Notes against log",
+    "how": "Take the last three releases. Every change marked as user-facing has a note, and an outsider can say what it means.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "A support agent",
+    "how": "Ask an agent to explain the latest change and say when they heard about it. It was before customers did.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Warning given",
+    "how": "For the last rule, price or key step that changed, compare the date it was announced with the date it took effect.",
+    "when": "Every 12 months"
+   }
+  ],
+  "proof_example": "The last three releases had five user-facing changes, and all five have notes. The agent heard the day before customers. The last price change was announced 30 days ahead."
+ },
+ "see_also": [
+  {
+   "framework": "EnterpriseReady",
+   "item": "Change Management",
+   "url": "https://www.enterpriseready.io/",
+   "match": "covered"
+  }
+ ]
+}

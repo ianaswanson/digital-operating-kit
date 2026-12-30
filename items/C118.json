@@ -1,0 +1,424 @@
+{
+ "id": "C118",
+ "number": "8.10",
+ "previous_numbers": [],
+ "area": "Data",
+ "name": "Data definitions",
+ "what": "What each field in a dataset means, its units and where it comes from, kept with the dataset",
+ "needed_by": "First 90 days",
+ "owner_role": "Data engineer",
+ "notes": "",
+ "risk": {
+  "level": "Medium",
+  "text": "People read the same field differently, so reports disagree and decisions rest on misread numbers."
+ },
+ "card": {
+  "story": "As a data lead, I want each field's meaning and source written next to the dataset so that I don't misread a column and publish a wrong number.",
+  "description": "Data definitions describe what each field means, its units, allowed values and where it comes from. Keeping them with the dataset means they are updated when the data changes.",
+  "common": [
+   "Data dictionary in the repo or catalog",
+   "dbt documentation (dbt docs)",
+   "Frictionless Data Table Schema (open standard)"
+  ],
+  "open_source": [
+   "dbt OSS or dbt Core v1 (Apache 2.0; the default dbt v2 is proprietary), column descriptions in model files",
+   "OpenMetadata (Apache 2.0), glossary and lineage"
+  ],
+  "decision": "Choose where definitions live: beside the code that builds the data, in the catalog, or in a separate document. The usual default is the same files that build the data, so a column and its meaning change in one pull request and publish to the catalog automatically. Business terms used across many datasets sit with the metric definitions (14.15), or on one glossary page if you have no data platform. For data built without code, a dictionary in the same folder does the job. The tradeoff: this takes review discipline, but separate documents go out of date."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "8.10",
+  "name": "Data definitions",
+  "what": {
+   "answer": "Data definitions are short written descriptions of what each field in a dataset means, its units and allowed values, and where it comes from, kept in the same place as the data so they change when the data changes.",
+   "category": "It is documentation, usually written as text in the same files that build the data, such as a YAML file in dbt, a tool that builds clean tables from raw data, or a [[table-schema|Table Schema]] file. It feeds the [[data-catalog|data catalog]] and any data shared outside, and sits next to [[data-ownership|data ownership]], which names who keeps it right.",
+   "analogy": "It is like the legend on a map: without it, you can see lines and colors but cannot tell a road from a river.",
+   "analogy_breaks": "A map legend rarely changes, but data fields are added and redefined, so definitions must be checked whenever the data model changes."
+  },
+  "context": {
+   "center": "Data definitions",
+   "boxes": [
+    {
+     "label": "Data model code",
+     "relation": "holds the text",
+     "side": "left"
+    },
+    {
+     "label": "Data steward",
+     "relation": "writes and updates",
+     "side": "left"
+    },
+    {
+     "label": "Data catalog",
+     "relation": "displays them",
+     "side": "right"
+    },
+    {
+     "label": "Report readers",
+     "relation": "read the meaning",
+     "side": "right"
+    },
+    {
+     "label": "Customer exports",
+     "relation": "ship the dictionary",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without them, people read the same field differently, so reports disagree and decisions rest on misread numbers.",
+   "paragraphs": [
+    "A column called trips looks obvious. Is it bookings made or rides completed? Does a canceled booking with a fee count? Does a ride with two stops count once or twice? Two analysts can answer differently and both be reasonable. Their reports then disagree, and nobody notices until a leader asks why the numbers do not match.",
+    "A field definition settles it once. It says that trips means rides completed with a rider on board, excludes cancellations, counts one per booking, and comes from the dispatch service. Kept next to the data, it is updated when the field changes. Kept in a separate document, it quietly goes out of date."
+   ],
+   "gains": [
+    "Everyone reads a field the same way",
+    "New staff understand data without asking around",
+    "Data shared with customers ships with its meaning",
+    "Changes to meaning are reviewed like code changes"
+   ],
+   "costs": [
+    "Writing good definitions takes time from data staff",
+    "Business staff must settle what a field means",
+    "Definitions are only useful if they are kept current"
+   ],
+   "before": "Two reports give different trip totals because one counted bookings and the other counted completed rides.",
+   "after": "The field's definition says completed rides, and both reports use it."
+  },
+  "who": {
+   "answer": "Data stewards write and maintain the definitions, business staff approve what each field means, and anyone reading a report or dataset relies on them.",
+   "personas": [
+    {
+     "role": "Data engineer",
+     "icon": "check",
+     "interaction": "as steward, writes and updates each definition",
+     "cares": "A simple template and a place that stays current.",
+     "frequency": "Each new or changed field"
+    },
+    {
+     "role": "Data lead",
+     "icon": "chart",
+     "interaction": "reads definitions before using a field",
+     "cares": "Not reporting a wrong number by misreading a column.",
+     "frequency": "Daily"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "approves what a field means to the business",
+     "cares": "That definitions match how staff talk about the work.",
+     "frequency": "A few times a year"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "keeps field names and docs in sync",
+     "cares": "Docs that build with the code.",
+     "frequency": "Each data model change"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "person",
+     "interaction": "reads the [[data-dictionary|data dictionary]] that comes with an export",
+     "cares": "Understanding their export without emailing support.",
+     "frequency": "Whenever they download"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Each field's definition is written in the same files that build the dataset, reviewed with every change, and published automatically to the catalog and to data shared outside.",
+   "zones": [
+    "Source host",
+    "Pipeline",
+    "Readers"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "code",
+     "title": "Write the meaning",
+     "detail": "trips: completed rides only"
+    },
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "Add the details",
+     "detail": "Type, units, allowed values",
+     "arrow": "describe"
+    },
+    {
+     "zone": 0,
+     "icon": "eye",
+     "title": "Review the change",
+     "detail": "Pull request with the model",
+     "arrow": "review",
+     "person": "Steward approves"
+    },
+    {
+     "zone": 1,
+     "icon": "check",
+     "title": "Check for gaps",
+     "detail": "Fail if a column has no text",
+     "arrow": "on merge"
+    },
+    {
+     "zone": 1,
+     "icon": "doc",
+     "title": "Build the docs",
+     "detail": "Web page from the same files",
+     "arrow": "build"
+    },
+    {
+     "zone": 2,
+     "icon": "search",
+     "title": "Show in catalog",
+     "detail": "Field text on dataset page",
+     "arrow": "publish"
+    },
+    {
+     "zone": 2,
+     "icon": "globe",
+     "title": "Ship with exports",
+     "detail": "dictionary.csv beside the file",
+     "arrow": "release"
+    }
+   ],
+   "walk": [
+    "The steward writes a plain sentence for each field in the file that defines the data model. In dbt, that is a description line next to each column in a YAML file.",
+    "They add the details a reader needs: the data type, units, allowed values, how missing values are shown, the source system, and whether the field holds personal data. Standards such as Frictionless [[table-schema|Table Schema]] give a common format for most of these.",
+    "Definitions change through a [[pull-request|pull request]], in the same change as the data model. Changing what a field means is reviewed as carefully as changing the code.",
+    "An automated check can fail the build if a shared column has no description, so gaps are caught early.",
+    "The tool builds documentation from the same files. dbt, for example, generates a browsable site with every model, column and description.",
+    "The definitions appear in the [[data-catalog|data catalog]], so people see them when they find a dataset.",
+    "Data shared with customers or partners ships with a [[data-dictionary|data dictionary]] generated from the same text, so they see the same meaning the team uses."
+   ],
+   "edge_cases": [
+    "What if two teams mean different things by one field? The data lead brings them together. If both meanings are needed, they become two fields with two names.",
+    "What if the meaning changes over time? Record the date of the change in the definition, so older data is read correctly.",
+    "What about business words and measures that span many datasets? Those live with the metric definitions (14.15), which also say how each measure is calculated, and fields link to them. A group with no data platform keeps one short glossary page beside its data dictionary, with a named owner."
+   ]
+  },
+  "when": {
+   "answer": "They are needed for any dataset used by more than the person who built it, and especially for anything shared with customers or reported to leaders.",
+   "fit": [
+    "Datasets behind dashboards, invoices and board reports",
+    "Data exported to customers or partners",
+    "Fields with units, codes or business rules",
+    "Data used to train AI models"
+   ],
+   "nofit": [
+    "Scratch tables used once by one person",
+    "Working columns inside a pipeline that no reader ever sees"
+   ],
+   "alternative": "For data outside a code-based pipeline, a simple dictionary spreadsheet kept in the same folder as the dataset does the same job."
+  },
+  "example": {
+   "answer": "A written definition of 'trips' ended a dispute between two Larkway reports and became part of the export business customers receive.",
+   "story": [
+    "Two reports on scheduled rides for business land on the CTO's desk before a board meeting. One says 10,000 trips last quarter, the other 9,000. The product lead and the data lead are both confident.",
+    "The data engineer, as steward, looks into it. One report counted every booking made. The other counted rides completed, leaving out cancellations and no-shows. Nobody had written down which the field meant.",
+    "The head of Larkway for Business decides that trips means completed rides with a rider on board, and that bookings is a separate field. The data engineer writes both into the field definitions in the file that builds the dataset, with the date, through a [[pull-request|pull request]].",
+    "Both reports are rebuilt on the defined fields and now agree. When business customers download their monthly trip export, its [[data-dictionary|data dictionary]] carries the same sentences.",
+    "Without the definition, the two numbers would have kept circulating, and the board might have heard the wrong one."
+   ],
+   "timeline": [
+    {
+     "when": "Monday",
+     "what": "Two reports disagree by 1,000"
+    },
+    {
+     "when": "Tuesday",
+     "what": "Steward finds two meanings of trips"
+    },
+    {
+     "when": "Thursday",
+     "what": "Business owner approves both meanings"
+    },
+    {
+     "when": "Friday",
+     "what": "Definitions merged, reports rebuilt"
+    },
+    {
+     "when": "Next month",
+     "what": "Customer export ships with dictionary"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "table-schema",
+    "term": "Table Schema",
+    "def": "An open standard from the Frictionless Data project for describing a table's columns in a JSON file: name, title, description, type, format and rules such as required or unique."
+   },
+   {
+    "slug": "data-catalog",
+    "term": "Data catalog",
+    "def": "A searchable inventory of datasets with descriptions, owners, levels and where each lives."
+   },
+   {
+    "slug": "data-ownership",
+    "term": "Data ownership",
+    "def": "The practice of naming an accountable owner and a day-to-day steward for each dataset."
+   },
+   {
+    "slug": "pull-request",
+    "term": "Pull request",
+    "def": "A request to merge a set of changes into shared files. Teammates read it and approve it before it is merged."
+   },
+   {
+    "slug": "data-dictionary",
+    "term": "Data dictionary",
+    "def": "A list of every column in a dataset with what it means, its units and allowed values, often shipped as a file next to the data."
+   }
+  ],
+  "sources": [
+   {
+    "title": "About documentation (dbt Developer Hub)",
+    "url": "https://docs.getdbt.com/docs/build/documentation"
+   },
+   {
+    "title": "Table Schema (Data Package standard)",
+    "url": "https://datapackage.org/standard/table-schema/"
+   }
+  ],
+  "source_note": "Drawn from dbt documentation and the Data Package Table Schema specification. Page dated 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Limited to what a field means; shared business terms point to C204, with a glossary page for groups with no data platform"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Reviewed: independent review of this round's changes applied"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Data engineer",
+  "last_reviewed": "2026-12-25",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "General practice",
+  "reach": "Any team",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "de",
+  "works_with": [
+   "dso",
+   "pl",
+   "dl"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Two reports showing different numbers for the same thing",
+   "Definitions in people's heads",
+   "Definitions changed without telling anyone"
+  ],
+  "key_questions": [
+   "What does this field mean, in what units, and which system does it come from?",
+   "Is that written with the dataset, where a reader will see it?",
+   "Who approves a change to its meaning?"
+  ],
+  "signs": [
+   "Every field in a shared dataset has a written meaning, unit and source",
+   "Definitions change in the same review as the data"
+  ],
+  "measure": "Fields in shared datasets with no written definition",
+  "depends_on": [
+   "C111"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "Where definitions live: in the files that build the data, in the catalog or, for data built without code, in a dictionary in the same folder."
+   },
+   {
+    "kind": "Record",
+    "text": "For every field in a shared dataset: its meaning, type, unit, allowed values, how missing values are shown, its source, and whether it is personal data."
+   },
+   {
+    "kind": "Routine",
+    "text": "A field and its definition change in the same review. When a meaning changes, the date is written down."
+   },
+   {
+    "kind": "Setting",
+    "text": "Where code builds the data, a check fails if a shared field has no description. The same text goes to the catalog (8.8) and out with shared data."
+   },
+   {
+    "kind": "Written rule",
+    "text": "Business terms used across datasets sit with the metric definitions (14.15), or on one glossary page with a named owner."
+   }
+  ],
+  "status": {
+   "have": "Every field in every shared dataset has a written meaning, unit and source kept with the data or in the catalog, and the two change in the same review.",
+   "partial": "Some shared fields have no definition, or the definitions are out of date, sit where readers of the data do not see them, or change without review.",
+   "missing": "No definitions are written, and people ask around or guess what a field means."
+  },
+  "proof": [
+   {
+    "look_at": "Same field, two readers",
+    "how": "Pick five fields from shared reports. Ask two people who use them what each one means and in what unit, then compare with the written definition.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "A missing description",
+    "how": "On a test copy, add a field with no description. The check fails. Without code, run through the fields of one shared file and count the gaps.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Recent changes",
+    "how": "Find the last three changes to shared fields. Each changed the definition in the same review.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "Both readers matched the definition on four of five fields, and we rewrote the fifth. The field with no description was refused, and all three recent changes updated the definition."
+ },
+ "see_also": []
+}

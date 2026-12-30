@@ -1,0 +1,431 @@
+{
+ "id": "C170",
+ "number": "12.6",
+ "previous_numbers": [],
+ "area": "AI in the product",
+ "name": "Model and prompt version control",
+ "what": "Each AI feature's exact model version is fixed and recorded with its prompt and settings, and any change passes the evals before it goes live",
+ "needed_by": "Before first launch",
+ "owner_role": "Developer",
+ "notes": "The eval suite (12.1) says what good looks like. This item says which version is live and how a change reaches users",
+ "risk": {
+  "level": "High",
+  "text": "A vendor model update or a quick prompt edit changes answers overnight, and users get different, sometimes wrong, results without warning."
+ },
+ "card": {
+  "story": "As a developer, I want each feature's model version and prompt fixed and recorded so that neither can change in production without passing our evals.",
+  "description": "Version control fixes which exact model version, prompt and settings a feature uses. A change to any of them is treated like a code change: tested against the eval suite, then rolled out on purpose.",
+  "common": [
+   "Model version, prompt and settings in config committed to the repo",
+   "Prompt registries with version labels, for example in Langfuse or MLflow",
+   "Staged rollout with feature flags"
+  ],
+  "open_source": [
+   "Langfuse (MIT core) prompt versions and labels",
+   "MLflow (Apache 2.0) prompt registry"
+  ],
+  "decision": "Choose how model and prompt changes reach users. The usual default is to keep the exact model version, prompt and settings in the repo, avoid names that update themselves, and turn off automatic upgrades where the provider offers that setting. A change is a pull request that must pass the eval suite (12.1), then goes live behind a flag (4.11), to a small share of users first where the flag tool allows it. The tradeoff: answers stay steady, but someone must watch retirement dates and test each upgrade in time."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "12.6",
+  "name": "Model and prompt version control",
+  "what": {
+   "answer": "Model and prompt version control means each AI feature runs one exact model version, prompt and set of settings, recorded together, and a change to any of them goes live only after it passes the eval suite.",
+   "category": "It is a release practice that treats a new model or a reworded prompt like a code change. The eval suite (12.1) says what good looks like. This says which version is live and how a change reaches users. It uses the deployment settings at the model provider (such as Anthropic, OpenAI, Google or a cloud AI service), a [[config-file|config file]] in the repo, and the same [[pipeline|pipeline]] as every other change.",
+   "analogy": "It is like a hospital that stocks one approved brand of a medicine: when the supplier offers a new formula, it is tested and approved before it replaces the old one on the shelf.",
+   "analogy_breaks": "A hospital can keep the old stock as long as it likes, but providers retire model versions on their own schedule, so the team has to upgrade before the retirement date whether it wants to or not."
+  },
+  "context": {
+   "center": "Model and prompt version",
+   "boxes": [
+    {
+     "label": "Model provider",
+     "relation": "releases and retires",
+     "side": "left"
+    },
+    {
+     "label": "Model deployment",
+     "relation": "runs one version",
+     "side": "left"
+    },
+    {
+     "label": "Config in repo",
+     "relation": "records the version",
+     "side": "left"
+    },
+    {
+     "label": "Eval suite",
+     "relation": "tests the new one",
+     "side": "right"
+    },
+    {
+     "label": "Feature flag",
+     "relation": "rolls it out slowly",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, a provider's update can change the feature's answers overnight, or a retired version can stop answering altogether, with no warning to customers.",
+   "paragraphs": [
+    "AI providers release new model versions often and retire old ones on a published schedule. Some deployment settings move to the newest version automatically, and so do model aliases, which are names like \"latest\" that always point to the newest version. A new version can answer the same question differently: longer, more cautious, or wrong in a new way. So can a prompt edited live. If nobody tests the change, the team finds out from customers.",
+    "Pinning stops surprise changes, but it creates a deadline. Requests to a retired version fail: Anthropic, for example, returns an error for a retired model and gives at least 60 days' notice for publicly released ones. So the practice has two halves: hold the version steady, and watch the retirement calendar so the upgrade is tested and shipped in good time."
+   ],
+   "gains": [
+    "Answers change only when the team chooses",
+    "Any answer can be traced to the exact model and prompt behind it",
+    "Retirement dates are planned for, not discovered",
+    "A bad upgrade can be rolled back to the previous version"
+   ],
+   "costs": [
+    "Someone must track retirement notices",
+    "Testing each new version takes time and model spend",
+    "Staying pinned too long can mean missing cheaper or better models"
+   ],
+   "before": "The provider moves the deployment to a new default version and the booking assistant starts giving much longer answers.",
+   "after": "The new version is tested, rolled out to 10 percent of bookers, compared, then switched on fully."
+  },
+  "who": {
+   "answer": "The tech lead watches the versions and the calendar, developers run the upgrade, the product lead approves the switch, and customers feel the result.",
+   "personas": [
+    {
+     "role": "Tech lead",
+     "icon": "clock",
+     "interaction": "tracks versions and retirement dates",
+     "cares": "No upgrade forced at the last minute.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "changes the version in config and runs evals",
+     "cares": "A clear pass or fail before rollout.",
+     "frequency": "Each upgrade"
+    },
+    {
+     "role": "Product lead",
+     "icon": "flag",
+     "interaction": "approves the switch after reading results",
+     "cares": "That answers stay as good or better.",
+     "frequency": "Each upgrade"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "globe",
+     "interaction": "never sees it but feels it when it fails",
+     "cares": "Consistent, correct booking information.",
+     "frequency": "Every booking"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The version and prompt are pinned in the deployment and in the repo, retirement notices start a planned upgrade, and the new version runs the eval suite, then a staged rollout, before it replaces the old one.",
+   "zones": [
+    "Provider",
+    "Repo and pipeline",
+    "Production"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "lock",
+     "title": "Pin the version",
+     "detail": "Exact model ID, no alias"
+    },
+    {
+     "zone": 1,
+     "icon": "doc",
+     "title": "Record it",
+     "detail": "Version, prompt, settings",
+     "arrow": "match"
+    },
+    {
+     "zone": 0,
+     "icon": "mail",
+     "title": "Retirement notice",
+     "detail": "Provider email, deprecations page",
+     "arrow": "months later"
+    },
+    {
+     "zone": 1,
+     "icon": "code",
+     "title": "Try new version",
+     "detail": "Second deployment, same prompts",
+     "arrow": "plan upgrade"
+    },
+    {
+     "zone": 1,
+     "icon": "check",
+     "title": "Run evals",
+     "detail": "Old vs new on all cases",
+     "arrow": "test"
+    },
+    {
+     "zone": 2,
+     "icon": "gear",
+     "title": "Staged rollout",
+     "detail": "Flag: 10% then 100%",
+     "arrow": "pass",
+     "person": "Product lead approves"
+    },
+    {
+     "zone": 2,
+     "icon": "database",
+     "title": "Retire the old",
+     "detail": "Remove old deployment",
+     "arrow": "after a week"
+    }
+   ],
+   "walk": [
+    "The feature calls one exact model version, not a moving alias. Where the provider offers an [[upgrade-policy|upgrade policy]], it is set so the version never changes automatically.",
+    "The same version string is written in a [[config-file|config file]] in the repo, next to the prompt, the model settings and the list of tools the model may use. Version history then shows exactly which combination was live and when.",
+    "Providers announce retirements by email and on a deprecations page. The tech lead adds the date to the team calendar.",
+    "Well before that, a developer opens a [[pull-request|pull request]] that adds the new version to the [[config-file|config file]] beside the old one, and creates a second deployment with the same prompts.",
+    "The eval suite runs on both versions. The team compares scores, length of answers, speed and cost.",
+    "If the new version passes, a [[feature-flag|feature flag]] sends traffic to it while monitoring watches for complaints. A flag service can send a small share first. With a simple on or off setting, switch at a quiet time and be ready to switch back.",
+    "After a quiet week, a second [[pull-request|pull request]] removes the old version from the [[config-file|config file]], and the old deployment is deleted. Until then, the team can switch back at once."
+   ],
+   "edge_cases": [
+    "What if the new version fails the evals? Change the prompt for the new version and retest.",
+    "What if the provider gives little notice? Keep a tested second model ready as a fallback.",
+    "What if the feature searches documents? Search often uses a second model that turns text into numbers for matching. Pin that one too. Changing it means processing every document again, because old and new numbers do not match.",
+    "What if you only reword the prompt? It takes the same path: a pull request, the eval suite, then release. A separate prompt tool must keep versions and hold a change until the evals pass."
+   ]
+  },
+  "when": {
+   "answer": "Every AI feature in production needs it, from its first launch.",
+   "fit": [
+    "Customer-facing assistants and lookups",
+    "AI that classifies, prices or scores",
+    "Any feature with an eval suite",
+    "Features built on models with published retirement dates"
+   ],
+   "nofit": [
+    "Short experiments in a sandbox",
+    "Developers' own coding assistants, where newer is usually welcome"
+   ],
+   "alternative": "For coding assistants, teams accept automatic updates and rely on code review and tests to catch problems."
+  },
+  "example": {
+   "answer": "At Larkway, a planned upgrade of the business booking assistant caught a change in answer style before bookers saw it.",
+   "story": [
+    "Larkway's business booking assistant runs on a pinned model version. In March the tech lead receives a retirement notice for that version, effective in September.",
+    "In May a developer deploys the new version alongside the old one and runs the 120-case eval suite. Accuracy is the same, but answers are twice as long and often bury the cancellation deadline.",
+    "The product lead asks for a shorter answer style. The developer adjusts the prompt for the new version, and the second run matches the old version's length and accuracy, at lower cost per answer.",
+    "In June a [[feature-flag|feature flag]] sends 10 percent of bookers to the new version for a week. Feedback is steady, so it goes to 100 percent. The old deployment is removed in July, two months before retirement.",
+    "Without version control, the assistant would either have moved silently to the long-winded version or stopped answering on the retirement date during the busy autumn conference season."
+   ],
+   "timeline": [
+    {
+     "when": "March",
+     "what": "Retirement notice for September"
+    },
+    {
+     "when": "May",
+     "what": "New version tested: answers too long"
+    },
+    {
+     "when": "May",
+     "what": "Prompt adjusted; evals pass"
+    },
+    {
+     "when": "June",
+     "what": "10 percent, then all traffic"
+    },
+    {
+     "when": "July",
+     "what": "Old deployment removed"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "config-file",
+    "term": "Config file",
+    "def": "A small text file in the repo that holds settings, such as which model version a feature uses, separate from the code."
+   },
+   {
+    "slug": "pipeline",
+    "term": "Pipeline",
+    "def": "The automated checks and deployment steps that run on every change to the code or config."
+   },
+   {
+    "slug": "upgrade-policy",
+    "term": "Upgrade policy",
+    "def": "A deployment setting some providers offer, Microsoft Foundry for example, that says whether the model version moves automatically: when a new default is released, only when the current version expires, or never."
+   },
+   {
+    "slug": "feature-flag",
+    "term": "Feature flag",
+    "def": "A setting the app checks at run time, used here to send a chosen share of users to the new model version."
+   },
+   {
+    "slug": "pull-request",
+    "term": "Pull request",
+    "def": "A request to merge a change, reviewed by a teammate first, which records the change in version history."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Model deprecations (Claude API docs)",
+    "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+   },
+   {
+    "title": "Model versions in Microsoft Foundry (Microsoft Learn)",
+    "url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/model-versions"
+   },
+   {
+    "title": "Prompt registry (MLflow docs)",
+    "url": "https://mlflow.org/docs/latest/genai/prompt-registry/"
+   }
+  ],
+  "source_note": "Drawn from Anthropic's model deprecation policy, Microsoft Learn's page on model versions and upgrade policies, and MLflow's prompt registry docs, read 25 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Renamed from \"Model version control\" to \"Model and prompt version control\""
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Now covers prompts as fully as models, with a clear line to 12.1"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Reviewed: independent review of this round's changes applied"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Tech lead",
+  "last_reviewed": "2026-12-25",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "dev",
+  "works_with": [
+   "tl",
+   "pl"
+  ]
+ },
+ "fit": {
+  "applies_if": {
+   "any": [
+    "ai_in_product"
+   ]
+  },
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Calling a moving alias, so the model changes without a test",
+   "Prompts edited live in production",
+   "Finding out a version is retired when requests start failing",
+   "No way back after a bad change"
+  ],
+  "key_questions": [
+   "Which exact model version and prompt produced this output?",
+   "When is that version retired, and who is watching the date?",
+   "Can we go back if a new version or prompt is worse?"
+  ],
+  "signs": [
+   "Every AI feature names an exact model version in the repo, next to its prompt",
+   "New versions and prompt changes pass the evals before they get real traffic",
+   "Retirement dates are on the team calendar"
+  ],
+  "measure": "Model or prompt changes that reached users without passing the evals",
+  "depends_on": [
+   "C165"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Record",
+    "text": "One file in the repository per AI feature, naming the exact model version, the prompt, the settings and any tools it may use. If it searches documents, the search model's version is there too."
+   },
+   {
+    "kind": "Setting",
+    "text": "Features call that exact version, never a name that updates itself. Automatic upgrades are off where the provider offers that setting."
+   },
+   {
+    "kind": "Written rule",
+    "text": "Every model, prompt or settings change is a pull request that must pass the evals (12.1), and prompts are never edited live."
+   },
+   {
+    "kind": "Setting",
+    "text": "New versions go live behind a flag (4.11), and the old one stays ready until the new one has settled."
+   },
+   {
+    "kind": "People",
+    "text": "A tech lead who puts retirement dates on the team calendar and starts each upgrade well before them."
+   }
+  ],
+  "status": {
+   "have": "Every AI feature runs an exact, recorded model version, prompt and settings. Changes must pass the evals first, the team can switch back, and someone watches the retirement dates.",
+   "partial": "Versions are recorded for some features only, prompts can still be edited live, changes can skip the evals, there is no way back, or nobody watches retirement dates.",
+   "missing": "Features call whatever model the provider serves, prompts change in place, and nobody can say which version gave an answer."
+  },
+  "proof": [
+   {
+    "look_at": "Live against the file",
+    "how": "For each feature, compare the model version, prompt and settings running now with the file in the repository. They match exactly.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "The last five changes",
+    "how": "Pick the last five model, prompt or settings changes. Each has a pull request and an eval pass dated before users got it.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Switching back",
+    "how": "In a test environment, return a feature to its previous version and prompt, then ask it a few test questions.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "All four features matched their files, and switching back took six minutes. Four of the last five changes had an eval pass first; the fifth was a prompt edited live, and that access is now closed."
+ },
+ "see_also": []
+}

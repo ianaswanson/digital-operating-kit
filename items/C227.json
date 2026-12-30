@@ -1,0 +1,394 @@
+{
+ "id": "C227",
+ "number": "9.21",
+ "previous_numbers": [],
+ "area": "Running the team",
+ "name": "Team boundaries and interactions",
+ "what": "A written view of what each team owns, how teams work with each other, and keeping each team's load small enough to do well",
+ "needed_by": "First year",
+ "owner_role": "Team manager",
+ "notes": "",
+ "risk": {
+  "level": "Medium",
+  "text": "Teams wait on each other for every change, work falls between teams with nobody owning it, and one team carries so many systems that it does none of them well."
+ },
+ "card": {
+  "story": "As a tech lead, I want to know which team owns what and how to ask for help, so that changes do not stall waiting for someone.",
+  "description": "Each team has a clear area it owns, ideally a product or service it can change and release on its own. How teams interact is named: one team provides a service, two teams collaborate for a time, or one team helps another learn. Load is reviewed when systems are added.",
+  "common": [
+   "A team map showing what each team owns",
+   "Team APIs: how to ask a team for something and what to expect",
+   "Team types and interaction modes from the Team Topologies book",
+   "A review of each team's load when systems change hands"
+  ],
+  "open_source": [
+   "Team Topologies shapes and templates (CC BY-SA 4.0)"
+  ],
+  "decision": "Choose how teams are split: by product or customer journey, by platform layer, or by skill. The usual default is to split by product or service, so each team can release on its own, with a small platform team for shared plumbing. The tradeoff: product teams move faster but may duplicate work; skill teams share expertise but create handoffs."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "name": "Team boundaries and interactions",
+  "what": {
+   "answer": "Team boundaries and interactions is a written view of what each team owns, how teams work together, and whether each team's [[cognitive-load|load]] is manageable.",
+   "category": "It is an organization design practice. It shapes the [[reference-architecture|reference architecture]] (3.19) and the [[service-catalog|service catalog]] (6.14), because systems tend to mirror the teams that build them.",
+   "analogy": "It is like a kitchen where each station owns its dishes and knows how to call for what it needs from the others.",
+   "analogy_breaks": "A kitchen's stations rarely change; software teams take on and hand off systems all the time, so boundaries need regular review."
+  },
+  "context": {
+   "center": "Team map",
+   "boxes": [
+    {
+     "label": "Product teams",
+     "relation": "own services",
+     "side": "left"
+    },
+    {
+     "label": "Platform team",
+     "relation": "provides tools",
+     "side": "left"
+    },
+    {
+     "label": "Service catalog",
+     "relation": "shows owners",
+     "side": "right"
+    },
+    {
+     "label": "Leaders",
+     "relation": "adjust boundaries",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without clear boundaries, changes stall waiting on other teams, work falls between them, and some teams carry too much to do well.",
+   "paragraphs": [
+    "As a company grows from one team to four, nobody redraws who owns what. A simple change to the booking flow needs the payments team, the notifications team and the [[platform-team|platform team]]. Each has its own priorities, so the change takes a month.",
+    "Drawing the boundaries on purpose helps. Each team owns a product or service it can change and release mostly on its own. Interactions are named: the [[platform-team|platform team]] provides a service, two teams collaborate on a new feature for six weeks, an expert team coaches another. Load is reviewed when a team takes on another system."
+   ],
+   "gains": [
+    "Most changes need only one team",
+    "Clear owners for every system",
+    "Teams are not stretched across too many systems"
+   ],
+   "costs": [
+    "Redrawing boundaries means moving people and systems",
+    "Some duplication between teams",
+    "Needs leaders to revisit it as things change"
+   ],
+   "before": "A booking change waits a month on three other teams.",
+   "after": "The booking team owns the flow end to end and ships the change in a week."
+  },
+  "who": {
+   "answer": "The team manager and IT executive set boundaries, tech leads and product leads raise when they no longer fit, and architecture keeps systems in line with them.",
+   "personas": [
+    {
+     "role": "Team manager",
+     "icon": "people",
+     "interaction": "proposes and maintains the team map",
+     "cares": "Teams that can deliver alone.",
+     "frequency": "Quarterly"
+    },
+    {
+     "role": "IT executive",
+     "icon": "building",
+     "interaction": "approves changes to teams",
+     "cares": "An organization that scales.",
+     "frequency": "Yearly"
+    },
+    {
+     "role": "Tech lead",
+     "icon": "code",
+     "interaction": "flags dependencies that slow the team",
+     "cares": "Fewer handoffs.",
+     "frequency": "Each cycle"
+    },
+    {
+     "role": "IT architecture and governance",
+     "icon": "gear",
+     "interaction": "keeps system boundaries matching teams",
+     "cares": "Systems that fit the teams.",
+     "frequency": "Per design review"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Map what each team owns, name how teams interact, check each team's load, and redraw when dependencies or load grow.",
+   "zones": [
+    "Teams",
+    "Leaders"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "Map ownership",
+     "detail": "Each service, one team"
+    },
+    {
+     "zone": 0,
+     "icon": "chat",
+     "title": "Name interactions",
+     "detail": "Provide, collaborate, coach",
+     "arrow": "between"
+    },
+    {
+     "zone": 0,
+     "icon": "chart",
+     "title": "Check load",
+     "detail": "Systems and on-call per team",
+     "arrow": "review"
+    },
+    {
+     "zone": 1,
+     "icon": "search",
+     "title": "Find hotspots",
+     "detail": "Changes needing many teams",
+     "arrow": "look"
+    },
+    {
+     "zone": 1,
+     "icon": "flag",
+     "title": "Redraw",
+     "detail": "Move a system or a person",
+     "arrow": "decide"
+    }
+   ],
+   "walk": [
+    "Each service and system is assigned to exactly one team, shown on a team map and in the [[service-catalog|service catalog]].",
+    "How teams work together is named: one provides a service, two collaborate for a set time, or one coaches another.",
+    "Each team's load is checked: how many systems it owns and how much on-call it carries.",
+    "Leaders look for changes that regularly need several teams, and for teams that are overloaded.",
+    "Where needed, a system or person moves so that teams can deliver more on their own."
+   ],
+   "edge_cases": [
+    "What if two teams both need a shared component? One owns it and offers it as a service; the other asks through the agreed route.",
+    "What if a team is overloaded and nobody can take a system? Retire or simplify something first (1.14).",
+    "What if people have to move? Talk to them before deciding, and involve human resources early. A move can change someone's manager, duties or contract, and consultation rules differ by country. Moving a system is often easier than moving a person."
+   ]
+  },
+  "when": {
+   "answer": "Draw it once there are two or more teams, and revisit it whenever teams or systems change hands.",
+   "fit": [
+    "Organizations with several product teams",
+    "When changes regularly wait on other teams",
+    "When a team is taking on another system"
+   ],
+   "nofit": [
+    "A single team, which owns everything it builds"
+   ],
+   "alternative": "A single team keeps its scope in the team charter (9.4) instead."
+  },
+  "example": {
+   "answer": "Moving booking messages to Larkway's Business team cut [[lead-time|lead time]] from a month to a week.",
+   "story": [
+    "Larkway has three product teams and a platform team. Months after scheduled rides launch, Omar, the Business team's tech lead, notices that most booking changes also need the rider app team, which is busy with the app's home screen.",
+    "The team manager checks the team map and sees that booking messages, such as \"your driver is matched\", sit with the wrong team. The CTO agrees to move that code to the Business team. A rider app developer coaches Jess, who takes it on, for two weeks.",
+    "The rider app team now provides only the sending service. Booking changes ship in a week instead of a month.",
+    "Without the map, the delay would have been blamed on the rider app team's speed."
+   ],
+   "timeline": [
+    {
+     "when": "Month 1",
+     "what": "Team map checked"
+    },
+    {
+     "when": "Month 2",
+     "what": "Booking message code moves"
+    },
+    {
+     "when": "Month 3",
+     "what": "Lead time falls"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "cognitive-load",
+    "term": "Cognitive load",
+    "def": "How much a team has to know and keep in mind to do its work. Too many systems or domains for one team means none gets enough attention."
+   },
+   {
+    "slug": "platform-team",
+    "term": "Platform team",
+    "def": "A team that builds and runs shared tools, such as hosting and deployment, for the other teams to use."
+   },
+   {
+    "slug": "reference-architecture",
+    "term": "Reference architecture",
+    "def": "A standard picture of how the organization's systems fit together, used as the starting point for new ones."
+   },
+   {
+    "slug": "service-catalog",
+    "term": "Service catalog",
+    "def": "A list of every service, with its owner and links to its code and instructions."
+   },
+   {
+    "slug": "lead-time",
+    "term": "Lead time",
+    "def": "How long a change takes to reach production. Here it runs from the request; the delivery measures (9.10) count from the code commit."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Key concepts (Team Topologies)",
+    "url": "https://teamtopologies.com/key-concepts"
+   },
+   {
+    "title": "Loosely coupled teams (DORA)",
+    "url": "https://dora.dev/capabilities/loosely-coupled-teams/"
+   },
+   {
+    "title": "Organizational adoption (AWS DevOps Guidance)",
+    "url": "https://docs.aws.amazon.com/wellarchitected/latest/devops-guidance/organizational-adoption.html"
+   }
+  ],
+  "source_note": "Drawn from Team Topologies, DORA's page on loosely coupled teams and the AWS DevOps Guidance on organizational adoption, read 24 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-23",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Content written after the check against outside frameworks: DORA loosely coupled teams, AWS DevOps Guidance team interfaces and balanced cognitive load"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Team manager",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 3: first year",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "General practice",
+  "reach": "Any team",
+  "travels": "Human work"
+ },
+ "roles": {
+  "does": "tm",
+  "works_with": [
+   "dcio",
+   "tl",
+   "pl",
+   "arch"
+  ]
+ },
+ "fit": {
+  "applies_if": {
+   "any": [
+    "many_teams"
+   ]
+  },
+  "matters_more": [
+   "many_products"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "Most changes need several teams",
+   "Systems owned by nobody between teams",
+   "One team carrying too many systems"
+  ],
+  "key_questions": [
+   "Can this team ship most changes without waiting on another team?",
+   "How many systems does each team own?"
+  ],
+  "signs": [
+   "Most changes need one team",
+   "Every system has exactly one owning team"
+  ],
+  "measure": "Share of changes needing more than one team",
+  "depends_on": [
+   "C094"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Record",
+    "text": "A team map that gives every service and system exactly one owning team."
+   },
+   {
+    "kind": "Written rule",
+    "text": "How each pair of teams works together: one provides a service, both work together for a set time, or one coaches the other."
+   },
+   {
+    "kind": "People",
+    "text": "A leader who can move a system or a person when a team carries too much."
+   },
+   {
+    "kind": "Routine",
+    "text": "A regular check of each team's load: systems owned, on-call carried, and changes that need several teams."
+   }
+  ],
+  "status": {
+   "have": "Every system has one owning team on the map, and each team's load is checked on a set date.",
+   "partial": "Some systems have no owner or two, or the map exists but nobody checks the load.",
+   "missing": "Who owns a system is worked out when it breaks."
+  },
+  "proof": [
+   {
+    "look_at": "Changes that crossed teams",
+    "how": "Take 20 recent changes and count how many needed more than one team. Compare with last time.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Five systems",
+    "how": "Pick five systems from the bill or the service catalog. Each has one team on the map, and that team agrees.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "Four of 20 changes needed a second team, down from nine. All five sampled systems had one owner who agreed.",
+  "small_team": "A single team does not need a map. Keep its scope in the team charter (9.4), and draw the map when a second team starts."
+ },
+ "see_also": [
+  {
+   "framework": "AWS Well-Architected DevOps Guidance",
+   "item": "Balanced cognitive load",
+   "url": "https://docs.aws.amazon.com/wellarchitected/latest/devops-guidance/the-devops-sagas.html",
+   "match": "covered"
+  },
+  {
+   "framework": "AWS Well-Architected DevOps Guidance",
+   "item": "Team interfaces",
+   "url": "https://docs.aws.amazon.com/wellarchitected/latest/devops-guidance/the-devops-sagas.html",
+   "match": "covered"
+  },
+  {
+   "framework": "DORA capability catalog",
+   "item": "Loosely coupled teams",
+   "url": "https://dora.dev/capabilities",
+   "match": "covered"
+  }
+ ]
+}

@@ -1,0 +1,236 @@
+{
+ "about": "Pairs of capabilities whose answers can clash. The Builds on links say what a capability needs; they do not say which choices work together, so this list is written by hand. Used by scripts/check_decisions.py. Keep it neutral: no organization, no vendor. a and b are permanent item IDs.",
+ "pairs": [
+  {
+   "a": "C057",
+   "b": "C085",
+   "question": "If a release goes wrong an hour after people go home, who puts it right?",
+   "clash": "Releases go out at times when nobody is there to respond.",
+   "looks_like": "Releases happen at any hour, but only for services that have cover then, or releases stop some time before cover ends."
+  },
+  {
+   "a": "C083",
+   "b": "C085",
+   "question": "When an alert calls someone at 2am, is anyone expected to answer?",
+   "clash": "Alerts page people at hours that the support policy leaves uncovered.",
+   "looks_like": "Alerts page at night only for the services with night cover, and the rest wait for morning."
+  },
+  {
+   "a": "C083",
+   "b": "C086",
+   "question": "How does an urgent alert actually reach a person?",
+   "clash": "Some alerts must interrupt a person, but the only route is email or a chat channel nobody watches out of hours.",
+   "looks_like": "A channel and a ticket queue are enough because nothing pages out of hours."
+  },
+  {
+   "a": "C089",
+   "b": "C085",
+   "question": "Can the target still be met if the service breaks just after support ends?",
+   "clash": "The target allows less downtime than one uncovered night or weekend.",
+   "looks_like": "The target is measured only in supported hours, or the allowance is larger than the longest gap in cover."
+  },
+  {
+   "a": "C080",
+   "b": "C075",
+   "question": "If the database is lost just before the next backup, how much work is gone?",
+   "clash": "The plan allows less data loss than the gap between backups.",
+   "looks_like": "Backups run once a day, but a standby copy or continuous log covers the gap. A standby alone does not cover a mistake, because it copies the mistake too."
+  },
+  {
+   "a": "C080",
+   "b": "C085",
+   "question": "Who starts the recovery if the failure happens on a Saturday night?",
+   "clash": "The recovery time is promised at any hour, but nobody is on call to start the work.",
+   "looks_like": "The recovery time counts supported hours only, or recovery starts by itself."
+  },
+  {
+   "a": "C057",
+   "b": "C177",
+   "question": "Would the required tests catch the fault that would hurt users most?",
+   "clash": "Changes go live with no person checking, and the tests that block a release are few or optional.",
+   "looks_like": "Tests are light, but a person still approves each release."
+  },
+  {
+   "a": "C057",
+   "b": "C178",
+   "question": "Does a release wait for someone's yes, or not?",
+   "clash": "One answer releases automatically and the other needs a named person to approve each release.",
+   "looks_like": "The quality owner can stop a release, but nothing waits for them."
+  },
+  {
+   "a": "C057",
+   "b": "C141",
+   "question": "Which releases need central IT's yes, and what happens during a freeze?",
+   "clash": "The team releases at will, but central approval or freeze dates cover the same changes.",
+   "looks_like": "Central IT approved the team's own pipeline in advance, and only shared systems need a separate yes."
+  },
+  {
+   "a": "C036",
+   "b": "C150",
+   "question": "For a risky change made by an agent, which rule wins?",
+   "clash": "The general rule lets a change merge with fewer approvals than the agent rule needs, or lets the person who asked approve it.",
+   "looks_like": "One approval is the rule for everything, and the agent rule adds a second for risky areas."
+  },
+  {
+   "a": "C060",
+   "b": "C036",
+   "question": "Who approves an update that a bot opens?",
+   "clash": "Bot updates merge by themselves, but the review rule allows no change without a person's approval.",
+   "looks_like": "The review rule names small bot updates as an exception."
+  },
+  {
+   "a": "C181",
+   "b": "C110",
+   "question": "Could a tester see a real person's details?",
+   "clash": "Test systems hold copies of real records, but the privacy rule keeps personal data out of them.",
+   "looks_like": "The copy has been de-identified by a reviewed step, and the privacy rule allows that."
+  },
+  {
+   "a": "C162",
+   "b": "C110",
+   "question": "Is any of the data in the prototype about real people?",
+   "clash": "Prototypes use real records, but the privacy rule limits where personal data may go or needs a review first.",
+   "looks_like": "Prototypes use made-up data, or move to the main pipeline before real data arrives."
+  },
+  {
+   "a": "C223",
+   "b": "C171",
+   "question": "Where does the AI provider process and keep what you send?",
+   "clash": "Customer data is promised to stay in one place, but the AI provider may process it elsewhere.",
+   "looks_like": "The provider works in other regions, but nothing covered by the promise is ever sent to it."
+  },
+  {
+   "a": "C223",
+   "b": "C114",
+   "question": "Is the analytics copy in a place on the published list?",
+   "clash": "The analytics platform keeps customer data outside the promised region.",
+   "looks_like": "The platform is elsewhere but holds only counts, and the promise covers customer data only."
+  },
+  {
+   "a": "C138",
+   "b": "C075",
+   "question": "When a record's time is up, when does the last backup of it go?",
+   "clash": "Records must be gone by a date, but backups holding them last much longer.",
+   "looks_like": "Backups last a few weeks past the date, and the schedule says so."
+  },
+  {
+   "a": "C138",
+   "b": "C081",
+   "question": "Do the logs hold anything the retention schedule covers?",
+   "clash": "Logs hold personal data for longer than the schedule allows, or are cleared before the schedule says they may be.",
+   "looks_like": "Logs last longer but hold no personal data."
+  },
+  {
+   "a": "C224",
+   "b": "C202",
+   "question": "After someone asks to be deleted, where could they still turn up?",
+   "clash": "People are promised deletion by a date, but the data platform keeps old versions beyond it.",
+   "looks_like": "Old versions last a few days, well inside the promised date."
+  },
+  {
+   "a": "C115",
+   "b": "C236",
+   "question": "Does the tracking do anything people have not been asked about?",
+   "clash": "People are tracked one by one, but the consent answer does not ask them, or says no such tracking happens.",
+   "looks_like": "Nobody is asked because only totals are counted and nothing is tied to a person."
+  },
+  {
+   "a": "C217",
+   "b": "C115",
+   "question": "Can you tell which version each person saw and what they did next?",
+   "clash": "Experiments need results for each person or account, but analytics keeps only overall totals.",
+   "looks_like": "Each version's results are counted as a group, so nobody is followed."
+  },
+  {
+   "a": "C217",
+   "b": "C247",
+   "question": "Would you be happy to show users both versions side by side?",
+   "clash": "Experiments may test the nudges that the fairness rule forbids, or nobody checks them against it.",
+   "looks_like": "Experiments cover sign-up and checkout, but only with wording and layouts the rule allows."
+  },
+  {
+   "a": "C098",
+   "b": "C085",
+   "question": "If production breaks at night, who can approve the access to fix it?",
+   "clash": "Every use of admin rights needs a second person, and nobody is there to approve during hours the team must respond.",
+   "looks_like": "The person on call may approve their own access, or no response is promised in those hours."
+  },
+  {
+   "a": "C070",
+   "b": "C107",
+   "question": "When you switch off someone's work account, what can they still open?",
+   "clash": "Offboarding relies on closing one account, but some systems use shared or separate logins.",
+   "looks_like": "A few systems have their own logins, and the leaver checklist closes or changes each one."
+  },
+  {
+   "a": "C126",
+   "b": "C106",
+   "question": "Where does an urgent security fix fit when the plan is full?",
+   "clash": "The plan allows no new work until the cycle ends, but fixes are due sooner than that.",
+   "looks_like": "The plan is fixed, but time is held back for urgent fixes."
+  },
+  {
+   "a": "C007",
+   "b": "C228",
+   "question": "Does the contract pay for the plan as it is today or as it will change?",
+   "clash": "The roadmap changes as the team learns, but the builder is paid for a fixed scope.",
+   "looks_like": "The scope is fixed for one small, well-understood piece."
+  },
+  {
+   "a": "C009",
+   "b": "C142",
+   "question": "Who pays for the service the month after the project ends?",
+   "clash": "Money stops when the project ends, but each service is promised a standing team or upkeep.",
+   "looks_like": "Projects have their own budgets, and a separate upkeep budget starts at launch."
+  },
+  {
+   "a": "C168",
+   "b": "C088",
+   "question": "When the AI hands over to a person, is anyone there?",
+   "clash": "The fallback is a person at any hour, but the support desk has set hours or slower replies.",
+   "looks_like": "Out of hours, the fallback is a form or message that says when a person will reply."
+  },
+  {
+   "a": "C152",
+   "b": "C148",
+   "question": "Which of the three abilities does each connector give back?",
+   "clash": "Agents are said to lack one ability, such as sending data out, but an approved connector gives it to them.",
+   "looks_like": "The connector can send, but a person approves each send."
+  },
+  {
+   "a": "C157",
+   "b": "C147",
+   "question": "Can the logs be used to watch what a person does all day?",
+   "clash": "Logs record each person's work, but the agreement with staff limits this or has not been asked for.",
+   "looks_like": "Logs cover unattended agents only, so no person is recorded."
+  },
+  {
+   "a": "C043",
+   "b": "C221",
+   "question": "Is the shared way of building required, or a choice?",
+   "clash": "The approved stack is mandatory, but the platform's tools are offered as optional, or the reverse.",
+   "looks_like": "Teams may skip the platform, but still choose from the approved stack."
+  },
+  {
+   "a": "C198",
+   "b": "C191",
+   "question": "How old is the newest record at the moment people need it?",
+   "clash": "People are promised fresher data than the loading schedule can give.",
+   "looks_like": "Data loads once a night, and the promise is for yesterday's figures by morning."
+  },
+  {
+   "a": "C198",
+   "b": "C197",
+   "question": "If last night's load failed, who fixes it before the data is needed?",
+   "clash": "Data is due before anyone starts work, or at hours nobody covers.",
+   "looks_like": "Data is due early, but a failed load starts again by itself and the deadline leaves time for it."
+  },
+  {
+   "a": "C248",
+   "b": "C210",
+   "question": "On the day the old way closes, who has not moved yet?",
+   "clash": "The old system closes by a date, but the adoption plan expects many people still to be using it.",
+   "looks_like": "Take-up is below 100 percent because an assisted way in stays open, and it uses the new system."
+  }
+ ]
+}

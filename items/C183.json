@@ -1,0 +1,410 @@
+{
+ "id": "C183",
+ "number": "13.7",
+ "previous_numbers": [],
+ "area": "Quality",
+ "name": "Browser, device and screen-reader testing",
+ "what": "Check on the browsers, phones and assistive technology, such as screen readers, that customers actually use",
+ "needed_by": "Before first launch",
+ "owner_role": "Designer and researcher",
+ "notes": "Review suggested combining into 2.3",
+ "risk": {
+  "level": "High",
+  "text": "A service works on the team's laptops but fails for customers who use older phones or screen readers."
+ },
+ "card": {
+  "story": "As a customer with low vision, I want services tested on the phones, browsers and screen readers customers actually use so that they work for me.",
+  "description": "Device and assistive technology testing checks a service on common browsers, phone sizes and screen readers. Usage analytics guide the choice of browsers and devices; screen readers and other assistive technology are always on the list, because analytics cannot show who uses them.",
+  "common": [
+   "JAWS and VoiceOver screen readers",
+   "BrowserStack or Sauce Labs device clouds",
+   "Accessibility Insights for Web",
+   "Usage analytics to pick target browsers and devices"
+  ],
+  "open_source": [
+   "NVDA (GPL 2.0 or later) screen reader",
+   "axe-core (MPL 2.0) for automated accessibility checks",
+   "Playwright (Apache 2.0) for cross-browser tests"
+  ],
+  "decision": "Choose which browsers, devices and assistive technology to test, and how much of it a person does. The usual default is automated checks in the main browser engines on every change, then a manual pass on real phones, by keyboard and with screen readers before each significant release. Analytics guide the devices; assistive technology is always on the list. The tradeoff: manual passes take hours and some skill, but automated tools catch only part of the accessibility problems."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "13.7",
+  "name": "Browser, device and screen-reader testing",
+  "what": {
+   "answer": "Browser, device and screen-reader testing means checking a service on the actual browsers, phone sizes and [[assistive-technology|assistive technology]] that customers use, from a short written list, before each significant release.",
+   "category": "It is a testing practice built around a [[test-matrix|test matrix]]. It combines automated checks in the [[pipeline|pipeline]] with manual testing by a person, and sits next to the team's wider accessibility work.",
+   "analogy": "It is like a sound engineer checking a mix on studio speakers, cheap earbuds and a car stereo, because listeners will hear it on all three.",
+   "analogy_breaks": "A muddy mix is still listenable, while a form that a [[screen-reader|screen reader]] cannot read is simply unusable for that person."
+  },
+  "context": {
+   "center": "Device testing",
+   "boxes": [
+    {
+     "label": "Usage analytics",
+     "relation": "shows what to test",
+     "side": "left"
+    },
+    {
+     "label": "Designer",
+     "relation": "runs manual checks",
+     "side": "left"
+    },
+    {
+     "label": "Browser test tool",
+     "relation": "runs 3 engines",
+     "side": "left"
+    },
+    {
+     "label": "Device cloud",
+     "relation": "lends real phones",
+     "side": "right"
+    },
+    {
+     "label": "Customers",
+     "relation": "use what passes",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, a service is tested on the developer's laptop and browser, and customers on older phones, Safari or a [[screen-reader|screen reader]] find the failures.",
+   "paragraphs": [
+    "Developers usually test on a large screen with a recent Chrome. Customers do not. Many reach a service on a phone, sometimes one that is years old, and in the U.S. every iPhone browser uses Safari's engine underneath. Others use a [[screen-reader|screen reader]], screen magnifier or voice control. A button that works with a mouse may be invisible to a keyboard. A layout that fits a laptop may hide the submit button on a small phone.",
+    "Automated tools help but do not cover everything. Deque, which makes the widely used axe checker, found in 2021 that automated tests caught about 57 percent of issues by count. The rest needed a person, often using a [[screen-reader|screen reader]]. Some accessibility laws point to [[wcag|WCAG]], such as the U.S. rule for state and local government and the EU and UK rules for public bodies. They ask for an accessible service, not for these tests, but testing shows whether it is one."
+   ],
+   "gains": [
+    "Failures on common phones and browsers are found before launch",
+    "[[screen-reader|Screen reader]] users can actually complete the task",
+    "A written list makes testing repeatable, not dependent on who is free",
+    "Evidence exists if a customer or regulator asks whether the service was tested"
+   ],
+   "costs": [
+    "Manual testing takes one to three hours per significant release",
+    "Someone must learn to use [[screen-reader|screen readers]] well enough to test fairly",
+    "Real [[device-cloud|device clouds]] are a paid service"
+   ],
+   "before": "A booking page works perfectly on the developer's laptop and fails on a three-year-old iPhone.",
+   "after": "The same page is checked on six combinations from a list, including VoiceOver on iPhone."
+  },
+  "who": {
+   "answer": "The designer owns the list and manual checks, developers own the automated part, legal reviews the evidence, and customers who depend on it benefit most.",
+   "personas": [
+    {
+     "role": "Designer and researcher",
+     "icon": "eye",
+     "interaction": "owns the [[test-matrix|test matrix]] and runs manual checks",
+     "cares": "That the list reflects how customers actually arrive.",
+     "frequency": "Every significant release"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "runs automated checks across browser engines",
+     "cares": "Finding layout and keyboard bugs before review.",
+     "frequency": "Every change"
+    },
+    {
+     "role": "Data lead",
+     "icon": "chart",
+     "interaction": "pulls browser and device numbers from analytics",
+     "cares": "That the list is based on evidence.",
+     "frequency": "Every quarter"
+    },
+    {
+     "role": "Legal counsel",
+     "icon": "shield",
+     "interaction": "reviews the evidence of testing",
+     "cares": "That the service meets the accessibility law it must.",
+     "frequency": "A few times a year"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "person",
+     "interaction": "never sees it but feels it when it fails",
+     "cares": "Booking a ride with VoiceOver, without help.",
+     "frequency": "Each visit"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The team writes a short [[test-matrix|test matrix]] from evidence, automated tests cover the browser engines on every change, and a person works through the [[assistive-technology|assistive technology]] rows before release.",
+   "zones": [
+    "Planning",
+    "Pipeline",
+    "Manual testing"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "chart",
+     "title": "Check analytics",
+     "detail": "Top browsers and screen sizes"
+    },
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "Write the matrix",
+     "detail": "About 6 to 8 combinations",
+     "arrow": "informs"
+    },
+    {
+     "zone": 1,
+     "icon": "pipeline",
+     "title": "Engines in CI",
+     "detail": "Chromium, Firefox, WebKit",
+     "arrow": "every PR"
+    },
+    {
+     "zone": 1,
+     "icon": "search",
+     "title": "Automated scan",
+     "detail": "Accessibility rules, same run",
+     "arrow": "same run"
+    },
+    {
+     "zone": 2,
+     "icon": "phone",
+     "title": "Real phones",
+     "detail": "iPhone Safari, Android Chrome",
+     "arrow": "before release"
+    },
+    {
+     "zone": 2,
+     "icon": "person",
+     "title": "Screen readers",
+     "detail": "NVDA, VoiceOver, TalkBack",
+     "arrow": "same session",
+     "person": "Designer tests"
+    },
+    {
+     "zone": 2,
+     "icon": "doc",
+     "title": "Record results",
+     "detail": "Pass or issue per row",
+     "arrow": "notes"
+    }
+   ],
+   "walk": [
+    "The data lead pulls the top browsers, devices and screen sizes from the service's analytics. Analytics cannot show who uses [[assistive-technology|assistive technology]], so those rows come from published surveys and from talking to disabled customers.",
+    "The designer writes a [[test-matrix|test matrix]] of six to eight combinations. GOV.UK's public list is a common starting point: JAWS and NVDA on Windows, VoiceOver on iPhone with Safari, TalkBack on Android with Chrome, a screen magnifier and voice control.",
+    "On every [[pull-request|pull request]], a browser test tool such as [[playwright|Playwright]] runs the end-to-end tests in three browser engines, the software that draws each page. They stand in for Chrome and Edge, Firefox and Safari. It can also mimic phone screen sizes.",
+    "The same run includes an automated accessibility scan using the open source [[axe|axe]] rules, which catches missing labels and poor contrast early.",
+    "Before a significant release, a person checks the key journey on real phones, either their own or rented from a [[device-cloud|device cloud]] such as BrowserStack or Sauce Labs. Mimicked screen sizes miss real touch and keyboard behavior.",
+    "The same person completes the journey by keyboard alone, with the page enlarged to 400 percent, and with voice control. With each [[screen-reader|screen reader]] on the list, they listen to what is announced.",
+    "Results go on the release issue: one line per row, pass or a linked bug. That record shows what was tested and when."
+   ],
+   "edge_cases": [
+    "What if the team cannot test everything? Most teams cover the combinations customers use most and each type of [[assistive-technology|assistive technology]], not every version.",
+    "What if a test passes automated checks but fails with a [[screen-reader|screen reader]]? The manual result wins, and a bug is filed.",
+    "Can AI agents do the manual part? They can run and fix automated checks, but listening to a [[screen-reader|screen reader]] and judging whether a task makes sense needs a person. Some teams also invite customers who use one every day."
+   ]
+  },
+  "when": {
+   "answer": "It applies to every customer-facing website and mobile app, and to staff tools, since some staff use [[assistive-technology|assistive technology]]. Mobile apps need more device testing, because they run directly on many phone models.",
+   "fit": [
+    "Forms, payments and bookings",
+    "Services customers reach mostly on phones",
+    "New layouts, components or navigation",
+    "Content with tables, maps or charts, which are often hard for [[screen-reader|screen readers]]"
+   ],
+   "nofit": [
+    "Back-end changes with no change to any page",
+    "Data pipelines with no user interface",
+    "Small text edits inside an already tested layout"
+   ],
+   "alternative": "For changes with no visible effect, teams rely on the automated browser and accessibility checks alone."
+  },
+  "example": {
+   "answer": "At Larkway, manual testing with VoiceOver caught that the scheduled ride pickup point map could not be used by [[screen-reader|screen reader]] users, even though every automated check passed.",
+   "story": [
+    "The head of Larkway for Business wants travel bookers to schedule airport rides up to seven days ahead on the web. A developer and an AI agent build the booking flow, and all automated tests pass in three browser engines.",
+    "The data lead's numbers show that a large share of bookers arrive on iPhones. The designer tests on a real iPhone with VoiceOver. The pickup point map announces 'button, button, button' with no place names. A sighted user sees pins on a map. A [[screen-reader|screen reader]] user hears nothing useful.",
+    "The developer adds a plain list of pickup points beside the map, and each one announces its name and terminal. The designer retests on VoiceOver and TalkBack. Both pass and the results go on the release issue.",
+    "Without the matrix, the problem would have reached blind travel bookers on launch day, and legal counsel would have learned about it from a complaint."
+   ],
+   "timeline": [
+    {
+     "when": "20 February",
+     "what": "Booking flow passes all automated checks"
+    },
+    {
+     "when": "23 February",
+     "what": "VoiceOver test finds silent pickup map"
+    },
+    {
+     "when": "25 February",
+     "what": "Plain list of pickup points added"
+    },
+    {
+     "when": "26 February",
+     "what": "VoiceOver and TalkBack retests pass"
+    },
+    {
+     "when": "2 March",
+     "what": "Scheduled booking goes live"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "assistive-technology",
+    "term": "Assistive technology",
+    "def": "Software or hardware that helps disabled people use a computer, such as screen readers, screen magnifiers and voice control."
+   },
+   {
+    "slug": "test-matrix",
+    "term": "Test matrix",
+    "def": "A short table listing which browser, device and assistive technology combinations the team checks before release."
+   },
+   {
+    "slug": "pipeline",
+    "term": "Pipeline",
+    "def": "An automated sequence of steps that runs when code changes, such as running tests and then deploying."
+   },
+   {
+    "slug": "screen-reader",
+    "term": "Screen reader",
+    "def": "Software that reads a page aloud for people who are blind or have low vision. JAWS and NVDA are common on Windows, VoiceOver on Apple devices and TalkBack on Android.",
+    "example": "WebAIM's 2026 survey found JAWS and NVDA were the top two primary desktop screen readers"
+   },
+   {
+    "slug": "wcag",
+    "term": "WCAG",
+    "def": "The Web Content Accessibility Guidelines, the international standard for accessible web pages. Level AA is the level most laws require."
+   },
+   {
+    "slug": "pull-request",
+    "term": "Pull request",
+    "def": "A request to merge a set of changes into the main version of the code. Teammates review it before it is merged."
+   },
+   {
+    "slug": "playwright",
+    "term": "Playwright",
+    "def": "A free, open source tool from Microsoft that drives real browsers to test web pages automatically. It runs Chromium, Firefox and WebKit, the engine behind Safari. Cypress and Selenium are alternatives."
+   },
+   {
+    "slug": "axe",
+    "term": "axe",
+    "def": "A free, open source set of automated accessibility rules made by Deque. It plugs into browser test tools and browser extensions."
+   },
+   {
+    "slug": "device-cloud",
+    "term": "Device cloud",
+    "def": "A paid service that lets you use real phones and browsers remotely through a web page, so the team does not have to own every device."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Screen Reader User Survey #11 Results (WebAIM)",
+    "url": "https://webaim.org/projects/screenreadersurvey11/"
+   },
+   {
+    "title": "Testing with assistive technologies (GOV.UK Service Manual)",
+    "url": "https://www.gov.uk/service-manual/technology/testing-with-assistive-technologies"
+   },
+   {
+    "title": "Automated testing study identifies 57 percent of digital accessibility issues (Deque)",
+    "url": "https://www.deque.com/blog/automated-testing-study-identifies-57-percent-of-digital-accessibility-issues"
+   },
+   {
+    "title": "Playwright release notes",
+    "url": "https://playwright.dev/docs/release-notes"
+   },
+   {
+    "title": "Fact sheet: web and mobile app accessibility rule for state and local governments (ADA.gov)",
+    "url": "https://www.ada.gov/resources/2024-03-08-web-rule/"
+   }
+  ],
+  "source_note": "Drawn from WebAIM's 2026 survey, the GOV.UK Service Manual, Deque and Playwright docs, rewritten as a neutral page on 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "merged",
+  "date": "2026-12-24",
+  "reason": "Both asked for the same testing by the same role and date; one item now covers the test list and what a person checks by hand",
+  "replaced_by": [
+   "C017"
+  ],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Merged into C017 (2.3): Both asked for the same testing by the same role and date; one item now covers the test list and what a person checks by hand"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Designer and researcher",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Software only",
+  "travels": "Stays in software"
+ },
+ "roles": {
+  "does": "dr",
+  "works_with": [
+   "dev",
+   "res",
+   "dl",
+   "legal"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": [
+   "public_sector",
+   "outside_users"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "Testing only in one browser",
+   "Never testing with assistive technology",
+   "Mobile treated as an afterthought"
+  ],
+  "key_questions": [
+   "Which browsers, devices and assistive technology do we test with, and how did we choose?",
+   "How often, and before which releases?",
+   "When did someone who uses a screen reader daily last test it?"
+  ],
+  "signs": [
+   "Each release is tested on the agreed list",
+   "Issues are fixed before release"
+  ],
+  "measure": "Browser or device bugs found by users",
+  "depends_on": [
+   "C017"
+  ]
+ },
+ "see_also": []
+}

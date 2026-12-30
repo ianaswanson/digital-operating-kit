@@ -1,0 +1,436 @@
+{
+ "id": "C113",
+ "number": "8.5",
+ "previous_numbers": [],
+ "area": "Data",
+ "name": "Data quality checks",
+ "what": "Rules that test whether the values in data are right, and stop bad data before people rely on it",
+ "needed_by": "First 90 days",
+ "owner_role": "Data engineer",
+ "notes": "",
+ "risk": {
+  "level": "Medium",
+  "text": "Wrong or incomplete figures reach dashboards, reports and invoices, and the organization has to send out corrections."
+ },
+ "card": {
+  "story": "As a data engineer, I want rules that block bad data before publication so that users never see a dashboard with missing or obviously wrong numbers.",
+  "description": "Data quality checks test whether the values in incoming data are right: nothing required is missing, nothing is counted twice and no number is impossible. Failed checks stop the pipeline and alert the owner instead of publishing. Whether the data arrived at all is a separate check (14.7).",
+  "common": [
+   "Tests built into the transformation tool, for example dbt tests or SQLMesh audits",
+   "Soda Core (source-available, Elastic License 2.0 since January 2026)",
+   "Alerts to the dataset owner when a check fails"
+  ],
+  "open_source": [
+   "dbt OSS or dbt Core v1 (Apache 2.0; the default dbt v2 is proprietary), tests next to the models",
+   "GX Core, formerly Great Expectations (Apache 2.0)",
+   "Pandera (MIT), checks on Python data frames"
+  ],
+  "decision": "Choose which checks stop publication and which only warn. The usual default is to block on failures in data that reaches customers, invoices or leaders and warn on the rest, starting with missing values, duplicates and impossible numbers. The rules live in the repo beside the code that builds the tables, run on every load, and each has an owner who is alerted. The tradeoff: more checks catch more bad data, but false alarms teach people to ignore them."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "8.5",
+  "name": "Data quality checks",
+  "what": {
+   "answer": "Data quality checks are automated rules that test whether the values in data are right, with no missing fields, duplicates or impossible numbers, every time it is loaded, and stop it from reaching customers if a rule fails.",
+   "category": "It is a practice built with tools that run inside the [[data-pipeline|data pipeline]]. Three neighbors are easy to confuse. The data contract (8.4) says what a sender promised. Pipeline monitoring (14.7) asks whether the data arrived on time and complete. Quality checks ask whether the values are right, wherever they came from, including mistakes made by the team's own code.",
+   "analogy": "It is like a factory's inspection station on the production line: each batch is measured, and a bad one is pulled off before it is boxed and shipped.",
+   "analogy_breaks": "A factory knows exactly what a good part looks like, but with data the team must decide what 'good' means and keep updating it."
+  },
+  "context": {
+   "center": "Data quality checks",
+   "boxes": [
+    {
+     "label": "Raw data",
+     "relation": "is tested",
+     "side": "left"
+    },
+    {
+     "label": "Data engineer",
+     "relation": "writes the rules",
+     "side": "left"
+    },
+    {
+     "label": "Data pipeline",
+     "relation": "runs the checks",
+     "side": "right"
+    },
+    {
+     "label": "Data steward",
+     "relation": "gets the alert",
+     "side": "right"
+    },
+    {
+     "label": "Customer dashboard",
+     "relation": "gets only good data",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without them, wrong or incomplete figures reach dashboards, invoices and models, and the company has to send corrections to customers.",
+   "paragraphs": [
+    "Data goes wrong in ordinary ways. A sender swaps two columns. A file arrives twice, so every row is doubled. A new trip type appears that the report does not know about. Each of these produces numbers that look plausible on a chart. People only notice when a customer queries an invoice or an executive asks why bookings fell 40 percent.",
+    "Automated checks catch the problem when the data arrives. A rule says what must be true: every booking has an ID, no ID appears twice, an airport fare is between 15 and 400 dollars. If a rule fails, the [[data-pipeline|pipeline]] stops, yesterday's good data stays up, and the person responsible gets an alert that says which rule failed and how many rows broke it."
+   ],
+   "gains": [
+    "Bad data is caught before customers see it",
+    "Failures point to the exact rule and rows",
+    "Rules document what 'correct' means for each dataset",
+    "Confidence to automate reports and invoices, because checks guard them"
+   ],
+   "costs": [
+    "Someone must write and maintain the rules",
+    "Rules set too tight cause false alarms and get ignored",
+    "Checks only catch problems someone thought to test for"
+   ],
+   "before": "A doubled file doubles booking counts on every business customer's dashboard for a week.",
+   "after": "A uniqueness rule fails at 5am, the load is held, and the dashboards stay correct."
+  },
+  "who": {
+   "answer": "Data engineers write and run the checks, the [[data-steward|data steward]] responds to failures, and business staff and customers rely on the results.",
+   "personas": [
+    {
+     "role": "Data engineer",
+     "icon": "chart",
+     "interaction": "writes the rules and builds the checks",
+     "cares": "Rules that catch real problems without crying wolf.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Data lead",
+     "icon": "database",
+     "interaction": "sets which datasets must have checks",
+     "cares": "That every customer-facing dataset is guarded.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "Support lead",
+     "icon": "check",
+     "interaction": "hears from customers when checks miss something",
+     "cares": "Fewer calls about wrong numbers.",
+     "frequency": "When something slips through"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "helps decide what 'correct' means",
+     "cares": "That numbers match what the business sees.",
+     "frequency": "A few times a year"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "person",
+     "interaction": "never sees it but feels it when it fails",
+     "cares": "Trusting the numbers and invoices they receive.",
+     "frequency": "Only when something goes wrong"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Rules are written as code next to the data models, the [[data-pipeline|pipeline]] runs them on every load, and a failure stops publishing and alerts the [[data-steward|steward]].",
+   "zones": [
+    "Source host",
+    "Pipeline",
+    "Alerts"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "code",
+     "title": "Write the rules",
+     "detail": "booking_id: unique, not_null"
+    },
+    {
+     "zone": 0,
+     "icon": "eye",
+     "title": "Review the rules",
+     "detail": "Pull request, owner agrees",
+     "arrow": "review"
+    },
+    {
+     "zone": 1,
+     "icon": "database",
+     "title": "Load new data",
+     "detail": "Nightly run at 5am",
+     "arrow": "each run"
+    },
+    {
+     "zone": 1,
+     "icon": "search",
+     "title": "Run the checks",
+     "detail": "Build models, then run tests",
+     "arrow": "test"
+    },
+    {
+     "zone": 1,
+     "icon": "flag",
+     "title": "Pass or fail",
+     "detail": "Error blocks; warn continues",
+     "arrow": "result"
+    },
+    {
+     "zone": 2,
+     "icon": "alert",
+     "title": "Alert the steward",
+     "detail": "Failing rows saved for review",
+     "arrow": "if failed"
+    },
+    {
+     "zone": 1,
+     "icon": "check",
+     "title": "Publish good data",
+     "detail": "Dashboard refresh at 7am",
+     "arrow": "if passed"
+    }
+   ],
+   "walk": [
+    "The data engineer writes rules in a file next to the data model, the code that builds a clean table. In dbt, a common tool for building such tables, a few lines say a column must be unique and never empty, or must contain only listed values.",
+    "Rules go through a [[pull-request|pull request]], and the dataset's owner decides what counts as correct, such as the realistic range of an airport fare.",
+    "The [[data-pipeline|pipeline]] loads new data on its schedule.",
+    "The checks run against the new data. Common types are [[not-null|not null]], unique, accepted values, valid references to other tables, and ranges. Totals can also be compared with another record of the same thing, such as fares against payments. Besides dbt, GX Core and Soda Core are common tools for this.",
+    "Each rule has a [[severity|severity]]. An error stops the tables that depend on the failed one from being built. A warning lets everything continue but records the issue.",
+    "On failure, the [[data-steward|data steward]] gets an alert. Many tools can save the failing rows to a table, so the [[data-steward|steward]] sees exactly which records broke the rule. That table may hold personal data, so it needs the same access limits as the original and a short life. Alerts carry counts, not the rows themselves.",
+    "If everything passes, the dashboard or report is refreshed. If not, the last good version stays in place. This works only if the checks run on a separate copy, or on a table that comes before the one the dashboard reads. Testing a table after it has been overwritten finds the problem but does not stop it."
+   ],
+   "edge_cases": [
+    "What if a rule fails every day? Either the data has a real problem to fix upstream, or the rule is wrong. Both need a decision, not silence.",
+    "What if the problem is something nobody tested for? Add a rule after each incident, so the same problem is caught next time.",
+    "What if the data never arrives? These rules have nothing to test, so a separate alert is needed (14.7). A group with no data platform can start with one alert that fires when the expected file or load is late.",
+    "What if the checks slow the [[data-pipeline|pipeline]]? Run the expensive ones on a sample or less often, and keep the critical ones on every load."
+   ]
+  },
+  "when": {
+   "answer": "They fit every dataset that feeds a dashboard, invoice, model or decision, and are cheapest to add when the [[data-pipeline|pipeline]] is first built.",
+   "fit": [
+    "Data shown to customers on dashboards or invoices",
+    "Figures used in board or investor reports",
+    "Data used to train or feed AI models",
+    "Feeds from outside systems and vendors"
+   ],
+   "nofit": [
+    "One-off exploration that will not be shared",
+    "Data that is checked by hand by an expert before every use"
+   ],
+   "alternative": "For small or occasional datasets, a short checklist reviewed by a second person before publishing does the same job by hand."
+  },
+  "example": {
+   "answer": "A uniqueness rule caught a doubled bookings file before it doubled the numbers on Larkway's business customer dashboards.",
+   "story": [
+    "Scheduled rides for business gives each company a dashboard of its booked airport rides and spend so far this month. Data arrives each night from the booking service and refreshes the dashboards at 7am.",
+    "When the [[data-pipeline|pipeline]] was built, the data engineer wrote rules with the head of Larkway for Business: each booking ID appears once, every booking has a company, and the upfront price is between 15 and 400 dollars.",
+    "On a Tuesday the upstream export is retried after a network error, and the file arrives with every row twice. At 5:20am the uniqueness rule fails with 3,412 duplicate IDs. The run stops and the [[data-steward|steward]] gets an alert with the failing rows saved for review.",
+    "The dashboards keep showing Monday's figures. The [[data-steward|steward]] asks the booking team to resend the file, the rerun passes at 8:15am, and the dashboards refresh.",
+    "Without the check, every travel manager would have seen their monthly spend double overnight, and support would have spent the day answering worried calls."
+   ],
+   "timeline": [
+    {
+     "when": "Tues 4am",
+     "what": "Export retried, rows doubled"
+    },
+    {
+     "when": "Tues 5:20am",
+     "what": "Uniqueness rule fails, run stops"
+    },
+    {
+     "when": "Tues 7:30am",
+     "what": "Steward asks for a clean resend"
+    },
+    {
+     "when": "Tues 8:15am",
+     "what": "Rerun passes, dashboards refreshed"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "data-pipeline",
+    "term": "Data pipeline",
+    "def": "An automated series of steps that collects data, cleans it and loads it where it is used, usually on a schedule."
+   },
+   {
+    "slug": "pull-request",
+    "term": "Pull request",
+    "def": "A request to merge a set of changes into shared files. Teammates read it and approve it before it is merged."
+   },
+   {
+    "slug": "not-null",
+    "term": "Not null",
+    "def": "A rule that a value must always be present. A null is an empty value."
+   },
+   {
+    "slug": "severity",
+    "term": "Severity",
+    "def": "How seriously a failed rule is treated. In dbt, 'error' reports a failure and, with dbt build, skips the tables that depend on the failed one. 'warn' records the problem and lets everything continue."
+   },
+   {
+    "slug": "data-steward",
+    "term": "Data steward",
+    "def": "The person who looks after a dataset day to day, including fixing problems and answering questions about it."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Add data tests to your DAG (dbt Developer Hub)",
+    "url": "https://docs.getdbt.com/docs/build/data-tests"
+   },
+   {
+    "title": "Fivetran to become steward of Great Expectations and GX Core (Fivetran, May 2026)",
+    "url": "https://www.fivetran.com/press/fivetran-to-become-steward-of-the-great-expectations-open-source-community-and-gx-core-project"
+   },
+   {
+    "title": "Soda Core (GitHub)",
+    "url": "https://github.com/sodadata/soda-core"
+   }
+  ],
+  "source_note": "Drawn from dbt documentation, Fivetran's May 2026 announcement on GX Core and the Soda Core repository. Page dated 23 December 2026. Check current licenses before adopting GX Core or Soda Core."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Core text made neutral"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Limited to whether values are right; on time and complete moved to C196"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Reviewed: independent review of this round's changes applied"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Data lead",
+  "last_reviewed": "2026-12-25",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "de",
+  "works_with": [
+   "dl",
+   "dso"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Bad data found by users of a report",
+   "Checks that only test that the data arrived",
+   "Failed checks that do not stop the pipeline"
+  ],
+  "key_questions": [
+   "How would we know if this data was wrong today?",
+   "What happens when a check fails?"
+  ],
+  "signs": [
+   "Quality checks run on every load",
+   "Failed checks stop bad data spreading"
+  ],
+  "measure": "Data issues found by users rather than checks",
+  "depends_on": [
+   "C111"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "Which failures stop publication and which only warn. They stop anything that reaches customers, invoices or leaders."
+   },
+   {
+    "kind": "Setting",
+    "text": "Checks for missing values, duplicates and impossible numbers run on every load, before the table that reports read. If one fails, the last good version stays."
+   },
+   {
+    "kind": "People",
+    "text": "The dataset's owner says what counts as correct, and each rule has a named person who gets the alert."
+   },
+   {
+    "kind": "Setting",
+    "text": "Alerts carry counts, not records. Saved failing rows have the same access limits as the original and are deleted soon after."
+   },
+   {
+    "kind": "Routine",
+    "text": "A problem that no check caught leads to a new rule, and a rule that fails every day gets a decision: fix the data or fix the rule."
+   }
+  ],
+  "status": {
+   "have": "Data for customers, invoices and leaders is checked on every load before anyone sees it. A failure stops it and alerts a named person. Other shared data at least raises a warning.",
+   "partial": "There are checks, but they miss some important data, run after it is published, test only that it arrived, or fail without stopping it or alerting anyone.",
+   "missing": "Nothing checks the values, and wrong figures are found by the people who use them."
+  },
+  "proof": [
+   {
+    "look_at": "Planted errors",
+    "how": "On a test copy, load made-up rows with a missing value, a duplicate and an impossible number. Each is caught, publishing stops, and the right person gets the alert.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Who found it",
+    "how": "List the data problems from the past six months. Count those found by a check and those found by a user. Each one a user found led to a new or changed rule.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "All three planted errors stopped the test run. Of six problems this half, checks found five and a user found one, which now has its own rule.",
+  "small_team": "For small or occasional data, a second person can go through a short checklist before anything is published. The proof is then the dated checklists, and a planted error that the second person finds."
+ },
+ "see_also": [
+  {
+   "framework": "AWS Well-Architected DevOps Guidance",
+   "item": "Data testing",
+   "url": "https://docs.aws.amazon.com/wellarchitected/latest/devops-guidance/the-devops-sagas.html",
+   "match": "covered"
+  },
+  {
+   "framework": "DORA capability catalog",
+   "item": "Healthy data ecosystems",
+   "url": "https://dora.dev/capabilities",
+   "match": "covered"
+  }
+ ]
+}

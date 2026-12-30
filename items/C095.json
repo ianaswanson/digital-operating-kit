@@ -1,0 +1,483 @@
+{
+ "id": "C095",
+ "number": "6.15",
+ "previous_numbers": [],
+ "area": "Operations and SRE",
+ "name": "Capacity, scaling and load testing",
+ "what": "Find out how big a rush a service can take before customers do, and set how far it may grow by itself",
+ "needed_by": "Before first launch",
+ "owner_role": "Platform and operations lead",
+ "notes": "A small service with steady traffic can skip the load test",
+ "risk": {
+  "level": "Medium",
+  "text": "A launch, deadline or news story sends a crowd, and the service slows or fails exactly when most people need it."
+ },
+ "card": {
+  "story": "As a service owner, I want to know how big a crowd the service can take so that a launch day rush does not take it down.",
+  "description": "A load test sends pretend visitors at a copy of the service to find what gives way first. The team fixes that, then sets the service to add capacity when it is busy and drop it when it is quiet, up to a safe maximum.",
+  "common": [
+   "Automatic scaling in the hosting platform, for example AWS Auto Scaling, Azure Container Apps or Google Cloud Run",
+   "Kubernetes Horizontal Pod Autoscaler",
+   "Load testing sold as a service, by some hosting providers and tool vendors",
+   "Response time and load charts from the monitoring tool"
+  ],
+  "open_source": [
+   "Grafana k6 (AGPL 3.0): load tests written in JavaScript",
+   "Locust (MIT): load tests written in Python",
+   "Apache JMeter (Apache 2.0): load tests built in a desktop app"
+  ],
+  "decision": "Choose how big a rush to prepare for, and how far the service may grow by itself. The usual default is to set a minimum and a safe maximum for every service. If a crowd is likely, also estimate the busiest hour, add a margin and run one simple test on a full-size copy before launch. The tradeoff: a high maximum keeps people served but risks a surprise bill, while a low one protects the budget and can turn people away. A small service with steady traffic can skip the test, but still sets the maximum and relies on monitoring."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "6.15",
+  "name": "Capacity, scaling and load testing",
+  "what": {
+   "answer": "This means finding out how much traffic a service can take before it slows or fails, and setting it to grow and shrink with demand.",
+   "category": "It has two parts. A [[load-test|load test]] finds the limit. [[autoscaling|Autoscaling]], a setting in the hosting platform, adds and removes computing power. The test runs against staging (4.3), made full size for the day, and monitoring (6.2) shows what strains.",
+   "analogy": "It is like a venue that rehearses a sold-out night with a pretend crowd, then arranges extra staff for the real one.",
+   "analogy_breaks": "A venue's size is fixed by its walls. An online service can add copies of itself in seconds or minutes, until something else gives way, often the database."
+  },
+  "context": {
+   "center": "Capacity",
+   "boxes": [
+    {
+     "label": "Expected crowd",
+     "relation": "sets the target",
+     "side": "left"
+    },
+    {
+     "label": "Load test",
+     "relation": "finds the limit",
+     "side": "left"
+    },
+    {
+     "label": "Monitoring",
+     "relation": "shows what strains",
+     "side": "left"
+    },
+    {
+     "label": "Scaling rules",
+     "relation": "add and remove copies",
+     "side": "right"
+    },
+    {
+     "label": "Database",
+     "relation": "often gives way first",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, customers find the limit for you, on the busiest and most visible day.",
+   "paragraphs": [
+    "Most hours are ordinary. Then a launch email, a holiday weekend or one large customer sends many times the usual crowd in an hour. A service that is fine with 50 people at once may fail at 500, and the cause is rarely obvious. It may be a slow database query, a limit on connections, or an outside service that restricts how often you can call it.",
+    "A [[load-test|load test]] finds that limit early, on a copy, with nobody watching. [[autoscaling|Autoscaling]] then handles normal swings, so the team pays for extra capacity only when it is needed. Scaling cannot fix a slow database, though, and it needs testing too, because a rule nobody has tried may not work."
+   ],
+   "gains": [
+    "The team knows the number the service can take",
+    "The first thing to break is fixed before launch",
+    "Busy hours need no one at a keyboard",
+    "The business gets an honest answer about the big day"
+   ],
+   "costs": [
+    "A realistic test takes a day or two to write",
+    "Full-size tests use paid computing power",
+    "Extra capacity costs money, so someone has to set the limit"
+   ],
+   "before": "The launch email goes out at 9am, and the sign-up page is down by 9:05.",
+   "after": "A test two weeks earlier found the slow query, and the page stays fast all morning."
+  },
+  "who": {
+   "answer": "The platform lead runs the tests and sets the scaling, developers fix what breaks, and the business supplies the dates and the budget.",
+   "personas": [
+    {
+     "role": "Platform and operations lead",
+     "icon": "server",
+     "interaction": "runs the tests and sets the scaling rules",
+     "cares": "Finding the first thing that breaks, and why.",
+     "frequency": "Before each big event"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "writes the test and fixes slow parts",
+     "cares": "A clear pointer to what is slow.",
+     "frequency": "After each test"
+    },
+    {
+     "role": "Data lead",
+     "icon": "chart",
+     "interaction": "estimates the busiest hour",
+     "cares": "That the test looks like real use.",
+     "frequency": "Before each test"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "gives the dates and accepts the cost limit",
+     "cares": "That the big day works.",
+     "frequency": "Each launch"
+    },
+    {
+     "role": "Finance and budget",
+     "icon": "money",
+     "interaction": "sees the bill for extra capacity",
+     "cares": "Not paying for the busiest day all year.",
+     "frequency": "Monthly"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Estimate the busiest hour, set how far the service may grow, send the crowd at a full-size copy, then fix what gives way and test again.",
+   "zones": [
+    "Plan",
+    "Test on a copy",
+    "Live service"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "chart",
+     "title": "Estimate the rush",
+     "detail": "People at once, plus a margin"
+    },
+    {
+     "zone": 0,
+     "icon": "flag",
+     "title": "Set the pass mark",
+     "detail": "95% of pages under 2 seconds",
+     "arrow": "target"
+    },
+    {
+     "zone": 0,
+     "icon": "gear",
+     "title": "Set the scaling",
+     "detail": "A minimum and a maximum",
+     "arrow": "limits"
+    },
+    {
+     "zone": 1,
+     "icon": "cloud",
+     "title": "Send the crowd",
+     "detail": "100, then 500, then 2,000",
+     "arrow": "run"
+    },
+    {
+     "zone": 1,
+     "icon": "eye",
+     "title": "Watch it strain",
+     "detail": "Speed, errors, database, copies",
+     "arrow": "observe"
+    },
+    {
+     "zone": 1,
+     "icon": "bug",
+     "title": "Fix and rerun",
+     "detail": "Whatever gave way first",
+     "arrow": "fails"
+    },
+    {
+     "zone": 2,
+     "icon": "clock",
+     "title": "Keep checking",
+     "detail": "Small test before big releases",
+     "arrow": "passes"
+    }
+   ],
+   "walk": [
+    "The data lead estimates how many people will be active at the same moment. If 150 arrive a minute and each stays three minutes, that is 450 at once. The team adds a margin, often two or three times, because real people behave less predictably than a script.",
+    "They agree on a pass mark, such as 95 percent of pages loading in under two seconds. An average would hide the slow ones. The mark should be no looser than the reliability target (6.9).",
+    "They set [[autoscaling|autoscaling]] to add a [[replica|replica]], one more running copy, when load passes a set level. The maximum limits what extra copies cost and keeps them from using up the database's connections. Other charges need their own limits (5.9).",
+    "A developer scripts a typical visit with a tool such as [[k6|Grafana k6]], Locust or JMeter. It sends a growing crowd of pretend visitors at the copy, which needs the live service's size and a similar amount of made-up data.",
+    "The team watches speed, errors, the database, and whether copies start and stop as they should.",
+    "When something gives way, they fix it and run the test again. Afterward they shrink the copy, so it does not keep costing money.",
+    "A smaller test runs before big releases, so a slow change is caught early."
+   ],
+   "edge_cases": [
+    "What if everyone arrives at a known time? New copies take time to start, so raise the minimum beforehand.",
+    "What if the database is the limit? More copies of the app make it worse. The fix is usually a better query, an index, sharing connections between requests, or a larger database.",
+    "What could a test break? It can send real messages, run up charges or overload a vendor. Use stand-ins that answer at the vendor's real speed, since a vendor's test version often has lower limits. Check the vendor's live limit, and the hosting provider's rules on load tests.",
+    "What if more people come than the service can ever take? A waiting page lets them in a few at a time, instead of failing for everyone."
+   ]
+  },
+  "when": {
+   "answer": "Test before the first launch if a crowd is likely, then before each big event or big change.",
+   "fit": [
+    "Launches announced at a set time",
+    "Holiday peaks, deadlines and big events",
+    "Services whose traffic has grown since the last test",
+    "AI features, where each request is slow and costly"
+   ],
+   "nofit": [
+    "Internal tools with a few dozen steady users",
+    "Early prototypes whose design will change",
+    "Rented software, where capacity belongs in the contract"
+   ],
+   "alternative": "A small service with steady traffic can skip the test. It still sets a maximum, and monitoring warns when it gets close to full."
+  },
+  "example": {
+   "answer": "At Larkway, a load test before the business launch found a slow query that would have stalled booking at about 300 people.",
+   "story": [
+    "Larkway will open scheduled rides to all business customers at 9am on 2 March, with an email to 4,000 companies. Before that, only three pilot companies will have used it, for a few days.",
+    "The data lead expects up to 1,500 people in the first hour, with perhaps 700 on at once just after the email. The team tests 2,000, almost three times that. The platform lead sets a minimum of 2 copies and a maximum of 20, makes staging full size and fills it with a million made-up bookings. A developer's script signs up a company, asks for a price and books a ride.",
+    "At about 300 pretend visitors, pages go from one second to twelve. There are plenty of copies of the app, but the database is flat out. A query searches every past booking each time someone asks for a price. Adding an index, a kind of lookup list, fixes it.",
+    "The rerun holds 2,000, with 99.7 percent of booking requests done in two seconds, better than the 99.5 percent target. Copies start and stop by themselves. A second script, of people checking their rides, passes at three times the Monday 5am rush they expect. For launch morning, the minimum goes up to 10.",
+    "On 2 March, 1,100 people are on at the busiest moment. That beats the estimate but stays inside the margin, and booking stays fast."
+   ],
+   "timeline": [
+    {
+     "when": "2 February",
+     "what": "Busiest hour estimated"
+    },
+    {
+     "when": "10 February",
+     "what": "Test stalls at 300 people"
+    },
+    {
+     "when": "13 February",
+     "what": "Rerun holds 2,000"
+    },
+    {
+     "when": "2 March",
+     "what": "1,100 at once, stays fast"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "load-test",
+    "term": "Load test",
+    "def": "A test that sends many fake users or requests at a service at once to see how it behaves under heavy traffic and where it breaks."
+   },
+   {
+    "slug": "autoscaling",
+    "term": "Autoscaling",
+    "def": "Rules that make a hosting platform add or remove copies of an app automatically based on load, such as requests or CPU use."
+   },
+   {
+    "slug": "replica",
+    "term": "Replica",
+    "def": "One running copy of an app. More replicas share the traffic between them."
+   },
+   {
+    "slug": "k6",
+    "term": "Grafana k6",
+    "def": "A free, open source load testing tool from Grafana Labs where tests are written in JavaScript. Version 2 is current."
+   }
+  ],
+  "sources": [
+   {
+    "title": "k6 v2.0.0 release notes (Grafana Labs)",
+    "url": "https://grafana.com/docs/k6/latest/release-notes/v2.0.0/"
+   },
+   {
+    "title": "What is Locust? (Locust docs)",
+    "url": "https://docs.locust.io/en/stable/what-is-locust.html"
+   },
+   {
+    "title": "Horizontal Pod Autoscaling (Kubernetes)",
+    "url": "https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/"
+   },
+   {
+    "title": "Grafana k6 documentation",
+    "url": "https://grafana.com/docs/k6/latest/"
+   },
+   {
+    "title": "Rate limits (Stripe docs)",
+    "url": "https://docs.stripe.com/rate-limits"
+   },
+   {
+    "title": "Amazon EC2 testing policy (AWS)",
+    "url": "https://aws.amazon.com/ec2/testing/"
+   }
+  ],
+  "source_note": "Drawn from the Grafana k6, Locust and Kubernetes docs, read 23 December 2026, and Stripe's rate limits and the Amazon EC2 testing policy, read 24 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Absorbed C186 (13.10 Load and capacity testing)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Renamed from \"Capacity and scaling\", moved from the first 90 days to before first launch, and rewritten to cover both items"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: independent review of the merged page, ten findings applied"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Platform and operations lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Software only",
+  "travels": "Stays in software"
+ },
+ "roles": {
+  "does": "plat",
+  "works_with": [
+   "dev",
+   "dl",
+   "pl"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": [
+   "outside_users",
+   "charges"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "Limits nobody knows until they are hit",
+   "Testing at average load, not the busiest hour",
+   "Testing a small copy and trusting the number",
+   "Automatic scaling with no maximum",
+   "Load testing once, years ago"
+  ],
+  "key_questions": [
+   "What happens at three times our busiest hour?",
+   "What gives way first, and what limits do our providers set?",
+   "What is the most the service may grow to, and what would that cost?"
+  ],
+  "signs": [
+   "The team can name the limit and what causes it",
+   "A test runs before each launch, big event and big change",
+   "The service grows and shrinks by itself within set limits"
+  ],
+  "measure": "Room left above the busiest hour in the last test",
+  "depends_on": [
+   "C068",
+   "C082",
+   "C056"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Setting",
+    "text": "A minimum and a safe maximum for how far every service may grow by itself."
+   },
+   {
+    "kind": "Record",
+    "text": "What gives way first, the limits your providers set, and what running at the maximum would cost."
+   },
+   {
+    "kind": "Setting",
+    "text": "Monitoring warns the team when a service gets close to full."
+   },
+   {
+    "kind": "Routine",
+    "text": "If a crowd is likely, a load test before the launch, event or big change. It covers the estimated busiest hour plus a margin, on a full-size copy with made-up data."
+   },
+   {
+    "kind": "Written rule",
+    "text": "The pass mark for the test, and stand-ins for outside vendors so no real messages or charges go out."
+   }
+  ],
+  "status": {
+   "have": "Every service has a minimum, a safe maximum and a warning when it is close to full. Any service expecting a crowd has also passed a load test since its last big change, for its busiest hour plus a margin, on a full-size copy.",
+   "partial": "Some services have no minimum, maximum or warning, or one that expects a crowd was not tested since its last big change, was tested only at average load or on a small copy, or did not pass.",
+   "missing": "No service has limits set on purpose, and nobody knows how much traffic any of them can take."
+  },
+  "proof": [
+   {
+    "look_at": "Room to spare",
+    "how": "For each service, compare the busiest hour since the last check with its maximum and with its last load test, if it had one.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "The latest load test",
+    "how": "Read the result: how many visitors, the pass mark, and what gave way first. It ran on a full-size copy, after the last big change. Skip it for small, steady services.",
+    "when": "Before each launch, or every 6 months"
+   },
+   {
+    "look_at": "Growing and shrinking",
+    "how": "Look at the chart for a busy day. Copies were added as traffic rose, dropped later, and never passed the maximum.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "The busiest hour used 30 percent of our maximum. The May test passed at three times that hour, after we fixed a slow query that gave way first. Last Monday it grew from two copies to six and back."
+ },
+ "see_also": [
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "NFR Design",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "covered"
+  },
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "Performance Validation",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "covered"
+  },
+  {
+   "framework": "AWS Well-Architected DevOps Guidance",
+   "item": "Non-functional testing",
+   "url": "https://docs.aws.amazon.com/wellarchitected/latest/devops-guidance/the-devops-sagas.html",
+   "match": "covered"
+  },
+  {
+   "framework": "DORA capability catalog",
+   "item": "Flexible infrastructure",
+   "url": "https://dora.dev/capabilities",
+   "match": "covered"
+  },
+  {
+   "framework": "US Digital Services Playbook",
+   "item": "Automate testing and deployments",
+   "url": "https://playbook.usds.gov/",
+   "match": "covered"
+  },
+  {
+   "framework": "US Digital Services Playbook",
+   "item": "Deploy in a flexible hosting environment",
+   "url": "https://playbook.usds.gov/",
+   "match": "covered"
+  }
+ ]
+}

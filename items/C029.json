@@ -1,0 +1,454 @@
+{
+ "id": "C029",
+ "number": "2.15",
+ "previous_numbers": [],
+ "area": "Design and research",
+ "name": "Patterns for common tasks",
+ "what": "Use published, tested patterns first for steps every product shares, such as addresses, sign-in, payment, confirmation, dates and language choice; design our own only when research shows a need",
+ "needed_by": "First 90 days",
+ "owner_role": "Designer and researcher",
+ "notes": "Matters more in the public sector, where people cannot choose another provider and the same steps repeat across many services. The design system starting point (2.6) picks the parts; this item is about whole steps built from them",
+ "risk": {
+  "level": "Medium",
+  "text": "The team invents its own way to do common tasks and repeats usability and accessibility mistakes that tested patterns already solved."
+ },
+ "card": {
+  "story": "As a designer, I want tested patterns for common steps such as addresses, sign-in and payment so that I start from something proven, not a blank page.",
+  "description": "Patterns are tested solutions to common tasks, such as asking for an address or confirming a booking. The team uses a published pattern first and designs its own only when research shows a gap.",
+  "common": [
+   "Public sector libraries, open for anyone to read: GOV.UK Design System, US Web Design System (USWDS) and VA.gov Design System patterns",
+   "Company libraries, such as IBM's Carbon patterns",
+   "Ready-made sign-in and payment pages from the provider you already use"
+  ],
+  "open_source": [
+   "GOV.UK Frontend (MIT), working code for the parts GOV.UK patterns use",
+   "Carbon by IBM (Apache 2.0), components behind its patterns"
+  ],
+  "decision": "Choose, for each step in a flow, whether to reuse a published pattern, adapt one or design your own. The usual default is to reuse one from a public design system, and design a new one only when testing shows none works. Record any new or changed pattern in the shared library with its research. The tradeoff: borrowed patterns are tested and fast, but may need adapting to your users, local rules and languages."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "2.15",
+  "name": "Patterns for common tasks",
+  "what": {
+   "answer": "[[pattern|Patterns]] are tested, written-down solutions to common tasks, such as asking for an address or taking a payment, which a team reuses first and replaces only when [[user-research|research]] shows a gap.",
+   "category": "It is a practice of reuse, backed by published libraries. A [[component|component]] is a single part, such as a text field. A pattern is a whole step built from several parts, with advice on when to use it. Choosing which design system to build on is a separate item (2.6).",
+   "analogy": "It is like a cook using a well-tested recipe for a standard dish instead of improvising one each time.",
+   "analogy_breaks": "A recipe gives one result, while a pattern often offers options, such as how to take an address when some customers live abroad."
+  },
+  "context": {
+   "center": "Task patterns",
+   "boxes": [
+    {
+     "label": "Public libraries",
+     "relation": "tested starting point",
+     "side": "left"
+    },
+    {
+     "label": "User research",
+     "relation": "proves a gap",
+     "side": "left"
+    },
+    {
+     "label": "Shared components",
+     "relation": "build each pattern",
+     "side": "right"
+    },
+    {
+     "label": "Product screens",
+     "relation": "follow the patterns",
+     "side": "right"
+    },
+    {
+     "label": "Shared library",
+     "relation": "keeps your own",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without patterns, a team invents its own way to ask for addresses, dates and payments each time, and repeats mistakes that others have already solved.",
+   "paragraphs": [
+    "Most products ask for the same things: an address, a sign-in, a date, a payment. Each looks simple and hides traps. A form that splits names into first and last fails people whose names do not fit. An address form that insists on one postal code format turns away visitors. A sign-in box that blocks pasting stops [[password-manager|password managers]] from working.",
+    "Others have tested these steps with many people and published what works. Some of the best libraries come from government, and any company can read them. They matter even more in the public sector. People there cannot choose another provider, and they meet the same steps across many services."
+   ],
+   "gains": [
+    "Common steps start from something already tested",
+    "Research time goes to what is unique to your product",
+    "Every screen asks familiar questions in a familiar way"
+   ],
+   "costs": [
+    "Some patterns need adapting to your users or local rules",
+    "Your own patterns need testing and upkeep"
+   ],
+   "before": "Three forms ask for an address in three ways, and one rejects apartment numbers.",
+   "after": "Every form uses the same tested address step, adapted once."
+  },
+  "who": {
+   "answer": "Designers choose and adapt patterns, researchers test the gaps, developers build them from shared components, and customers meet them in every form.",
+   "personas": [
+    {
+     "role": "Designer and researcher",
+     "icon": "eye",
+     "interaction": "picks the pattern for each step and tests the gaps",
+     "cares": "Evidence before inventing something new.",
+     "frequency": "Every new flow"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "builds it from shared [[component|components]]",
+     "cares": "Parts that already exist.",
+     "frequency": "Every new flow"
+    },
+    {
+     "role": "Content designer",
+     "icon": "chat",
+     "interaction": "writes labels, hints and error messages",
+     "cares": "Words people understand the first time.",
+     "frequency": "Every new flow"
+    },
+    {
+     "role": "Business owner",
+     "icon": "building",
+     "interaction": "agrees on what the step must collect",
+     "cares": "More people finishing, fewer calls.",
+     "frequency": "Each release"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "people",
+     "interaction": "meet the same steps on every screen",
+     "cares": "Not having to think about the form.",
+     "frequency": "Every visit"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The designer breaks a flow into steps, looks up a published pattern for each, adapts the best fit, and designs a new one only when testing shows a gap.",
+   "zones": [
+    "Design",
+    "Pattern libraries",
+    "Research"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "List the steps",
+     "detail": "Sign in, address, date, confirm"
+    },
+    {
+     "zone": 1,
+     "icon": "search",
+     "title": "Search your own",
+     "detail": "Has the team solved it before?",
+     "arrow": "first"
+    },
+    {
+     "zone": 1,
+     "icon": "globe",
+     "title": "Search public ones",
+     "detail": "GOV.UK, USWDS, Carbon",
+     "arrow": "if missing"
+    },
+    {
+     "zone": 0,
+     "icon": "gear",
+     "title": "Adapt if needed",
+     "detail": "Change it, and note why",
+     "arrow": "fit"
+    },
+    {
+     "zone": 2,
+     "icon": "people",
+     "title": "Test with users",
+     "detail": "Five people try the step",
+     "arrow": "check"
+    },
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Record it",
+     "detail": "Pattern, reason, evidence",
+     "arrow": "works",
+     "person": "Library owner"
+    }
+   ],
+   "walk": [
+    "The designer names the task in each step, such as \"ask for an address\" or \"confirm the booking.\"",
+    "The team's own library comes first. If a product already has a good address step, a second one only confuses people.",
+    "Then the public libraries, read for the advice as well as the picture. For [[address-lookup|address lookup]], GOV.UK says to also let people type the address by hand, for example when it is abroad or missing from the list. For dates, it suggests a calendar only for days near today, and always with a box to type in. For sign-in, version 2.2 of the [[wcag|WCAG]] accessibility standard expects password managers and pasting to work, or another way in that needs no memory test. For payment, GOV.UK says to accept card numbers with or without spaces. A confirmation page gives a reference number, what happens next and how to get help.",
+    "The designer adapts only what the facts require, such as the time zone a pickup time is in, and writes down the change.",
+    "A few customers try the step, including people who use a [[screen-reader|screen reader]] or other assistive technology. A pattern that worked elsewhere can still fail in your flow.",
+    "New and changed patterns go in the shared library with the research, so the next team reuses them."
+   ],
+   "edge_cases": [
+    "What if two libraries disagree? Follow the one your users meet most often, or test both. Write down the reason.",
+    "What if only some pages are translated? The US Web Design System has a pattern for exactly this. Show each language's name in that language, at the top of the page, and link to one page that lists what is translated.",
+    "What if the sign-in or payment page comes from a provider? You still choose the settings and the words around it, so test it like your own."
+   ]
+  },
+  "when": {
+   "answer": "Look for a pattern whenever a flow contains a step that other products also have.",
+   "fit": [
+    "Forms that collect names, addresses, dates or documents",
+    "Sign-in, accounts and profiles",
+    "Paying, booking and confirming",
+    "Services in more than one language",
+    "Long applications split across several pages"
+   ],
+   "nofit": [
+    "The step that makes your product different",
+    "Dense internal tools for expert users",
+    "Marketing pages with no task to complete"
+   ],
+   "alternative": "For a task with no published pattern, design and test your own, then write it up in the same format."
+  },
+  "example": {
+   "answer": "Published patterns settled most of Larkway's booking form in a day, which left research time for the one step nobody else had solved.",
+   "story": [
+    "In December, Sam, the designer, breaks the booking form for scheduled rides into steps: sign in, office address, date and time, and confirmation. There is no card step, because companies pay by monthly invoice.",
+    "Sam's first sketch asks for the office address by dragging a pin on a map. The public address patterns point the other way: let people type, suggest matches, and offer a plain form when the address is not found. Sam changes the sketch, and the map becomes a second way to do it.",
+    "One step has no pattern. Many offices have several doors, and a driver needs the right one. Sam designs a short question, \"Which entrance?\", with a box for a note.",
+    "Both go into the first test with five office managers. All five enter an address without help. Shown the pin sketch for comparison, the person who uses a screen reader cannot place the pin at all. The entrance question confuses two people, so Sam rewords it and it works in the second round. It goes in Larkway's library as a new pattern.",
+    "Without the patterns, the team would have spent the test finding out that a pin is hard to place, and nobody would have looked at the doors."
+   ],
+   "timeline": [
+    {
+     "when": "Monday",
+     "what": "Form broken into four steps"
+    },
+    {
+     "when": "Tuesday",
+     "what": "Published patterns replace the pin"
+    },
+    {
+     "when": "Wednesday",
+     "what": "Five office managers test it"
+    },
+    {
+     "when": "Next week",
+     "what": "Entrance question works, goes in library"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "pattern",
+    "term": "Pattern",
+    "def": "A tested, documented way to handle a common task, such as asking for an address, usually built from several components."
+   },
+   {
+    "slug": "component",
+    "term": "Component",
+    "def": "One reusable piece of a screen, such as a button or a text field, built once and used in many places."
+   },
+   {
+    "slug": "user-research",
+    "term": "User research",
+    "def": "Studying how real people use or try to use a product, through interviews, observation or tests."
+   },
+   {
+    "slug": "password-manager",
+    "term": "Password manager",
+    "def": "A tool that stores a person's passwords and fills them in, so they do not have to remember or type them."
+   },
+   {
+    "slug": "address-lookup",
+    "term": "Address lookup",
+    "def": "A field that suggests full addresses as a person types part of one, such as a postal code or street."
+   },
+   {
+    "slug": "wcag",
+    "term": "WCAG",
+    "def": "Web Content Accessibility Guidelines, the international standard for making websites and apps usable by people with disabilities."
+   },
+   {
+    "slug": "screen-reader",
+    "term": "Screen reader",
+    "def": "Software that reads a screen aloud or sends it to a braille display, used by many blind people."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Addresses (GOV.UK Design System)",
+    "url": "https://design-system.service.gov.uk/patterns/addresses/"
+   },
+   {
+    "title": "Dates (GOV.UK Design System)",
+    "url": "https://design-system.service.gov.uk/patterns/dates/"
+   },
+   {
+    "title": "Confirmation pages (GOV.UK Design System)",
+    "url": "https://design-system.service.gov.uk/patterns/confirmation-pages/"
+   },
+   {
+    "title": "Payment card details (GOV.UK Design System)",
+    "url": "https://design-system.service.gov.uk/patterns/payment-card-details/"
+   },
+   {
+    "title": "Patterns (USWDS)",
+    "url": "https://designsystem.digital.gov/patterns/"
+   },
+   {
+    "title": "Understanding accessible authentication (W3C)",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-minimum.html"
+   }
+  ],
+  "source_note": "Drawn from the GOV.UK, USWDS, VA.gov and Carbon pattern libraries and W3C guidance, read 25 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Renamed from \"Patterns for common government flows\" to \"Patterns for common tasks\""
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Now applies to every group"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Rewritten for every group and set at Larkway; public sector libraries kept as examples"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Reviewed: independent review applied"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Designer and researcher",
+  "last_reviewed": "2026-12-25",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: reviewed text"
+ },
+ "roles": {
+  "does": "dr",
+  "works_with": [
+   "dev",
+   "dso",
+   "cd"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": [
+   "public_sector"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "Each team designs its own address, sign-in or payment step",
+   "Copying a pattern without checking accessibility or testing it with your own users",
+   "Patterns that ignore the law the service must follow"
+  ],
+  "key_questions": [
+   "Is there already a tested pattern for this step?",
+   "Has the pattern been tested with our users?"
+  ],
+  "signs": [
+   "Common steps use shared, tested patterns",
+   "New patterns are added to the shared set, with the research behind them"
+  ],
+  "measure": "Share of common steps built from shared patterns",
+  "depends_on": [
+   "C020"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "The order to look in: the team's own library first, then public ones. Design a new pattern only when testing shows that none works."
+   },
+   {
+    "kind": "Record",
+    "text": "A shared set of patterns. Each new or changed one is kept with the reason and the research behind it."
+   },
+   {
+    "kind": "Routine",
+    "text": "The team's own users try each pattern in the real flow, including people who use a screen reader or other assistive technology."
+   },
+   {
+    "kind": "Routine",
+    "text": "Each pattern is checked against local rules and languages before use. Sign-in and payment pages from a provider are tested too."
+   },
+   {
+    "kind": "People",
+    "text": "A library owner who adds new and changed patterns to the shared set."
+   }
+  ],
+  "status": {
+   "have": "Common steps start from a shared or published pattern, and the team's own users test it, including people who use assistive technology. New or changed patterns are recorded with their research.",
+   "partial": "Patterns are reused for some steps but not others, are copied without testing them with the team's own users, or are changed without a record.",
+   "missing": "Nobody looks for a tested pattern. Each designer invents the address, sign-in or payment step again."
+  },
+  "proof": [
+   {
+    "look_at": "One live flow",
+    "how": "List its common steps. Mark each as reused, adapted with a reason, or new with research. None is left unexplained.",
+    "when": "Every 6 months, a different flow each time"
+   },
+   {
+    "look_at": "One step, tried",
+    "how": "Ask someone who uses a screen reader to do one common step on a test copy, such as entering an address. They finish it without help.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Same step, twice",
+    "how": "Find two places that ask for the same thing, such as a date. They work the same way, or there is a reason.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "The sign-up flow has six common steps: four reused, one adapted and one new, all explained. A screen reader user entered an address without help. Two date fields differed, and we changed one to match."
+ },
+ "see_also": [
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "Refined Mockups",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "covered"
+  }
+ ]
+}

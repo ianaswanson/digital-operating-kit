@@ -1,0 +1,439 @@
+{
+ "id": "C086",
+ "number": "6.6",
+ "previous_numbers": [],
+ "area": "Operations and SRE",
+ "name": "Paging tool",
+ "what": "Something that wakes a person up; chat alone won't",
+ "needed_by": "Before first launch",
+ "owner_role": "Platform and operations lead",
+ "notes": "Review suggested combining into 6.5",
+ "risk": {
+  "level": "Medium",
+  "text": "Alerts land in a chat channel that nobody reads at 2am, so serious outages go unanswered."
+ },
+ "card": {
+  "story": "As a developer on call, I want a real paging tool that phones me and escalates so that a serious outage at 2 a.m. never sits unseen in a chat channel.",
+  "description": "A paging tool sends calls, texts and app alerts to whoever is on call and escalates if nobody responds. Chat messages alone do not wake anyone, so this closes that gap.",
+  "common": [
+   "PagerDuty",
+   "Jira Service Management on-call (Opsgenie shuts down in 2027)",
+   "incident.io"
+  ],
+  "open_source": [
+   "GoAlert (Apache 2.0, self-hosted on-call schedules, escalation, texts and calls)"
+  ],
+  "decision": "Choose how an urgent alert reaches a person: chat and email, texts from the monitoring tool, or a paging tool with schedules and escalation. The usual default is a paging tool as soon as any service has out-of-hours support, and a team channel plus a ticket queue when none does. Prefer one the organization already has, and check it is still sold. The tradeoff: a paging tool costs a fee per person and makes noisy alerts hurt more, but simple alerts cannot run a rotation or escalate."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "6.6",
+  "name": "Paging tool",
+  "what": {
+   "answer": "A paging tool is a service that takes an urgent alert, works out who is [[on-call|on call]] right now, and keeps calling, texting and pushing to their phone until someone [[acknowledge|acknowledges]] it, then moves on to the next person if they do not.",
+   "category": "It is a rented software service. Common ones are [[pagerduty|PagerDuty]], [[jsm|Jira Service Management]] (where Atlassian is moving Opsgenie customers) and [[incidentio|incident.io]]. It sits after alerting, which decides that something is wrong, and before the incident process, which decides what to do.",
+   "analogy": "It is like a hospital switchboard that knows which doctor is on duty tonight, rings their pager, and rings the senior doctor if nobody answers in five minutes.",
+   "analogy_breaks": "A switchboard operator can use judgment about who to try next, while a paging tool follows only the rules you wrote in advance."
+  },
+  "context": {
+   "center": "Paging tool",
+   "boxes": [
+    {
+     "label": "Monitoring alerts",
+     "relation": "send urgent alerts",
+     "side": "left"
+    },
+    {
+     "label": "On-call schedule",
+     "relation": "says who is up",
+     "side": "left"
+    },
+    {
+     "label": "Escalation policy",
+     "relation": "says who is next",
+     "side": "left"
+    },
+    {
+     "label": "On-call phone",
+     "relation": "rings until answered",
+     "side": "right"
+    },
+    {
+     "label": "Incident channel",
+     "relation": "opened for response",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without a paging tool, an urgent alert at 2am lands in an email inbox or a chat channel that nobody is reading, and stays there until morning.",
+   "paragraphs": [
+    "Email and chat are built to be ignored at night. Phones silence them. Even a plain text message sent straight from a monitoring tool is limited: it goes to one fixed number, it does not know whose turn it is, and it does not try anyone else if the first person sleeps through it.",
+    "A paging tool fills that gap. It keeps the [[on-call|on-call]] [[rotation|rotation]], overrides it when someone is sick, rings until there is an [[acknowledge|acknowledgment]], and follows an [[escalation-policy|escalation policy]] if there is none. It also records exactly who was told, when, and when they responded."
+   ],
+   "gains": [
+    "Urgent alerts reach a person even at night or on holidays",
+    "Automatic [[escalation-policy|escalation]] if the first person does not respond",
+    "Swaps and overrides without editing alert rules",
+    "A record of response times for reviews and pay"
+   ],
+   "costs": [
+    "A per-user monthly fee, and more for advanced features",
+    "Each person installs the app and tests that it can break through silent mode",
+    "A badly tuned alert now wakes someone, so noisy rules hurt more"
+   ],
+   "before": "The 2:10am outage alert is in a chat channel. The first person to see it is a support agent at 7am.",
+   "after": "The developer [[on-call|on call]] is phoned at 2:12am, and the backup is phoned at 2:22am when she does not answer."
+  },
+  "who": {
+   "answer": "The platform lead configures it, developers on the [[rotation|rotation]] carry it, the tech lead backs them up, and leadership and HR use its records to manage [[on-call|on-call]] fairly.",
+   "personas": [
+    {
+     "role": "Platform and operations lead",
+     "icon": "gear",
+     "interaction": "configures schedules, escalation and integrations",
+     "cares": "That no urgent alert can go unanswered.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "On-call responder",
+     "icon": "phone",
+     "interaction": "is paged and [[acknowledge|acknowledges]] through the app",
+     "cares": "Being reached only for real problems, and having a backup.",
+     "frequency": "Their on-call weeks"
+    },
+    {
+     "role": "Tech lead",
+     "icon": "people",
+     "interaction": "is the second step in the escalation",
+     "cares": "Knowing they will be called only if the first person misses it.",
+     "frequency": "Rarely"
+    },
+    {
+     "role": "IT executive",
+     "icon": "shield",
+     "interaction": "reviews [[on-call|on-call]] reports",
+     "cares": "That out-of-hours load is fair and matches what is paid.",
+     "frequency": "Quarterly"
+    },
+    {
+     "role": "Human resources",
+     "icon": "doc",
+     "interaction": "uses its records to confirm [[on-call|on-call]] pay",
+     "cares": "That pay matches the hours people actually carried.",
+     "frequency": "Monthly"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The monitoring tool sends the alert to the paging tool, which looks up who is [[on-call|on call]], notifies them by several channels, and escalates on a timer until someone [[acknowledge|acknowledges]].",
+   "zones": [
+    "Monitoring",
+    "Paging tool",
+    "Phones"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "alert",
+     "title": "Alert fires",
+     "detail": "Critical: bookings failing"
+    },
+    {
+     "zone": 0,
+     "icon": "gear",
+     "title": "Send to pager",
+     "detail": "Integration or webhook",
+     "arrow": "calls"
+    },
+    {
+     "zone": 1,
+     "icon": "list",
+     "title": "Find service",
+     "detail": "Service: business-booking",
+     "arrow": "receives"
+    },
+    {
+     "zone": 1,
+     "icon": "clock",
+     "title": "Check schedule",
+     "detail": "This week: developer A",
+     "arrow": "look up"
+    },
+    {
+     "zone": 2,
+     "icon": "phone",
+     "title": "Notify",
+     "detail": "Push, then SMS, then voice",
+     "arrow": "pages"
+    },
+    {
+     "zone": 1,
+     "icon": "flag",
+     "title": "Escalate",
+     "detail": "No ack in 10 min: tech lead",
+     "arrow": "if silent"
+    },
+    {
+     "zone": 2,
+     "icon": "check",
+     "title": "Acknowledge",
+     "detail": "Tap Ack: paging stops",
+     "arrow": "responds",
+     "person": "On-call acknowledges"
+    }
+   ],
+   "walk": [
+    "An alert fires in the monitoring tool on a problem customers can feel.",
+    "The alert is sent to the paging tool, using a built-in integration or a [[webhook|webhook]].",
+    "The tool matches the alert to a service, which tells it which team and which rules apply.",
+    "It checks the [[rotation|rotation]] to see who is [[on-call|on call]] right now, including any swap someone made for a dentist appointment.",
+    "It notifies that person by app push, text and phone call, in the order they chose, repeating until they respond.",
+    "If nobody [[acknowledge|acknowledges]] within the set time, the [[escalation-policy|escalation policy]] moves to the next person, usually the tech lead.",
+    "Once someone [[acknowledge|acknowledges]], paging stops and the tool records who took it and when. Many tools also open an incident channel at this point."
+   ],
+   "edge_cases": [
+    "What if the person's phone is on Do Not Disturb? The paging app is set up to break through it, and each new person tests this with a practice page.",
+    "What if the paging tool itself is down? Keep a simple backup: a second alert route that texts the tech lead directly.",
+    "What if the team still uses Opsgenie? Atlassian stopped selling it in June 2025 and plans to shut it down in 2027. Customers move to [[jsm|Jira Service Management]] or another tool, so checking a product is still sold is part of choosing one."
+   ]
+  },
+  "when": {
+   "answer": "It is needed for any service whose policy says a person must respond outside working hours or within minutes.",
+   "fit": [
+    "Tier 1 services with out-of-hours support",
+    "Busy weekends with a temporary [[on-call|on-call]] person",
+    "Teams with a rotating [[rotation|rotation]] and a backup",
+    "Anywhere response times must be shown later"
+   ],
+   "nofit": [
+    "Services supported only in business hours, where a ticket queue is enough",
+    "Low urgency alerts, which belong in email or chat"
+   ],
+   "alternative": "For business-hours-only services, alerts go to a team channel and a ticket queue, and support triages them in the morning."
+  },
+  "example": {
+   "answer": "During a conference weekend, the paging tool reached the backup person when the first was out of signal, and business bookings were back in 25 minutes.",
+   "story": [
+    "Larkway's conference weekend has temporary round-the-clock support (tier 1) for the business booking portal, so one developer is [[on-call|on call]] with the tech lead as backup. The platform lead adds both to a schedule in the paging tool and sends each a test page on Thursday.",
+    "At 4:50am on Saturday, the portal's ride list starts failing for the conference organizer. The alert fires and the paging tool pushes, texts and calls the developer [[on-call|on call]]. She is driving through a valley with no signal.",
+    "After ten minutes with no [[acknowledge|acknowledgment]], the [[escalation-policy|escalation policy]] calls the tech lead. He [[acknowledge|acknowledges]] at 5:01am, opens the [[runbook|runbook]], and restarts the stuck background job. The list loads by 5:15am.",
+    "The developer sees the missed pages when she parks and joins the incident channel. On Monday the tool's report shows the escalation and the response time, and the team adds a rule: [[on-call|on-call]] people stay within signal.",
+    "With a chat channel alone, nobody would have seen the alert until attendees started missing their airport rides."
+   ],
+   "timeline": [
+    {
+     "when": "Thursday",
+     "what": "Schedule set and test page sent"
+    },
+    {
+     "when": "Sat 4:50am",
+     "what": "Alert fires, developer paged"
+    },
+    {
+     "when": "Sat 5:00am",
+     "what": "No ack, escalates to tech lead"
+    },
+    {
+     "when": "Sat 5:01am",
+     "what": "Tech lead acknowledges"
+    },
+    {
+     "when": "Sat 5:15am",
+     "what": "Ride list working again"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "pagerduty",
+    "term": "PagerDuty",
+    "def": "A widely used paid service for on-call schedules, paging and incident response. It connects to most monitoring tools."
+   },
+   {
+    "slug": "jsm",
+    "term": "Jira Service Management",
+    "def": "Atlassian's service desk product, which now includes the on-call and alerting features from Opsgenie. Atlassian is moving all Opsgenie customers to it."
+   },
+   {
+    "slug": "incidentio",
+    "term": "incident.io",
+    "def": "A paid incident management service with on-call scheduling, paging through a mobile app, and incident channels in Slack or Microsoft Teams."
+   },
+   {
+    "slug": "on-call",
+    "term": "On call",
+    "def": "Being the named person who must respond to urgent alerts during a set period."
+   },
+   {
+    "slug": "rotation",
+    "term": "Rotation",
+    "def": "A rotating schedule that says who is on call each day or week. Also called a rotation or schedule."
+   },
+   {
+    "slug": "acknowledge",
+    "term": "Acknowledge",
+    "def": "To tell the paging tool you have seen an alert and are handling it. This stops further pages and records how long the response took."
+   },
+   {
+    "slug": "escalation-policy",
+    "term": "Escalation policy",
+    "def": "The rules for who gets paged next, and after how long, if the first person does not acknowledge.",
+    "example": "for example, on-call developer, then tech lead after 10 minutes, then the CTO after 20"
+   },
+   {
+    "slug": "webhook",
+    "term": "Webhook",
+    "def": "A web address one system calls to push a message to another system as soon as something happens."
+   },
+   {
+    "slug": "runbook",
+    "term": "Runbook",
+    "def": "A short written guide for handling one known problem: how to recognize it, what to check and what to do."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Opsgenie migration (Atlassian)",
+    "url": "https://www.atlassian.com/software/opsgenie/migration"
+   },
+   {
+    "title": "On-call (incident.io)",
+    "url": "https://incident.io/on-call"
+   },
+   {
+    "title": "PagerDuty pricing (PagerDuty)",
+    "url": "https://www.pagerduty.com/pricing/"
+   }
+  ],
+  "source_note": "Drawn from Atlassian's Opsgenie migration page and the incident.io and PagerDuty product pages, read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Platform and operations lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "Practice travels"
+ },
+ "roles": {
+  "does": "plat",
+  "works_with": [
+   "oc",
+   "tl"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Relying on chat notifications at night",
+   "Pages that reach someone who is off",
+   "No escalation if nobody answers"
+  ],
+  "key_questions": [
+   "If the on-call person does not answer, who is called next?",
+   "Does the tool call a phone?"
+  ],
+  "signs": [
+   "Pages reach the right person by phone",
+   "Unanswered pages escalate",
+   "Everyone on the rotation has answered a test page on their own phone"
+  ],
+  "measure": "Minutes to acknowledge a page",
+  "depends_on": [
+   "C085"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "How an urgent alert reaches a person. A paging tool is used wherever a service has out-of-hours support (6.5). Where none does, a team channel and a ticket queue are enough."
+   },
+   {
+    "kind": "Tool",
+    "text": "A paging tool that calls a phone, knows who is on duty and is still being sold."
+   },
+   {
+    "kind": "Setting",
+    "text": "If nobody answers in the set time, the page moves to the next named person."
+   },
+   {
+    "kind": "People",
+    "text": "Everyone on the rotation has the app set up on their own phone, able to break through Do Not Disturb."
+   },
+   {
+    "kind": "Setting",
+    "text": "A simple backup route, such as a text to the tech lead, in case the paging tool itself is down."
+   }
+  ],
+  "status": {
+   "have": "Every service with out-of-hours support pages the person on duty by phone, moves on if nobody answers, and has a backup route. If no service has it, alerts go to a team channel and a ticket queue someone checks each morning.",
+   "partial": "Urgent alerts reach a phone, but not for every out-of-hours service, or unanswered ones stop there, or there is no backup route. With no out-of-hours support, alerts arrive but nobody is named to check them.",
+   "missing": "Services have out-of-hours support, but all their alerts go only to chat or email, or nobody has chosen how an urgent alert reaches a person."
+  },
+  "proof": [
+   {
+    "look_at": "A test page each",
+    "how": "Send a practice page to everyone on the rotation, at an agreed time in the day. Each answers on their own phone. With no rotation, send a test alert and find its ticket.",
+    "when": "On joining, then every 6 months"
+   },
+   {
+    "look_at": "An unanswered page",
+    "how": "Send a practice page and let it ring. It moves to the next person after the set time.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Minutes to answer",
+    "how": "From the tool's record, list how long each real page took to be answered, and how many moved on.",
+    "when": "Monthly"
+   }
+  ],
+  "proof_example": "All five people answered the practice page on their own phones. The one left ringing moved to the tech lead after ten minutes. Last month's two real pages were answered in three and four minutes, and neither had to move on."
+ },
+ "see_also": []
+}

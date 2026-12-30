@@ -1,0 +1,444 @@
+{
+ "id": "C026",
+ "number": "2.12",
+ "previous_numbers": [],
+ "area": "Design and research",
+ "name": "Design tokens",
+ "what": "Colors, type and spacing defined once as code and used everywhere",
+ "needed_by": "First 90 days",
+ "owner_role": "Developer",
+ "notes": "Review suggested combining into 2.8",
+ "risk": {
+  "level": "Low",
+  "text": "Colors and spacing get copied by hand, drift between services, and a brand change means editing every app separately."
+ },
+ "card": {
+  "story": "As a developer, I want colors, type and spacing defined once as tokens so that changing a brand color updates every app and the design files together.",
+  "description": "Design tokens are named values, such as primary color or small spacing, stored in a file. Tools turn them into code and design-tool styles so both stay in sync.",
+  "common": [
+   "Design Tokens Community Group format",
+   "Variables or tokens in the design tool, for example Figma or Penpot",
+   "Tokens Studio for Figma (MIT plugin, paid Pro features)",
+   "USWDS design tokens"
+  ],
+  "open_source": [
+   "Style Dictionary (Apache 2.0) builds tokens into CSS, Sass and more",
+   "Terrazzo (MIT) token build tool for the community format"
+  ],
+  "decision": "The choice is whether the token file in code or the design tool is the source of truth. The usual default is one JSON file in the repository, in the Design Tokens Community Group format, with the pipeline generating web styles and design-tool variables from it. The tradeoff: code as the source keeps every change in review, but designers need a sync step."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "2.12",
+  "name": "Design tokens",
+  "what": {
+   "answer": "[[design-token|Design tokens]] are the team's colors, fonts and spacing written once as named values in a file, which tools then turn into code styles and design-tool styles so every app and every mockup use the same values.",
+   "category": "It is a practice and a file format. Since October 2025 there is a stable open standard, the [[dtcg|Design Tokens Community Group format]], and build tools such as [[style-dictionary|Style Dictionary]] or Terrazzo convert [[design-token|token]] files into code. [[design-token|Tokens]] sit underneath the design system: components use them, and the theme is built from them.",
+   "analogy": "It is like a paint company's color catalog: you order 'Harbor Teal' by name, and every store mixes the same paint.",
+   "analogy_breaks": "A paint catalog changes rarely and by hand, while a [[design-token|token]] file is code, so a change can be reviewed and then reach every app automatically."
+  },
+  "context": {
+   "center": "Design tokens",
+   "boxes": [
+    {
+     "label": "Brand values",
+     "relation": "set the colors",
+     "side": "left"
+    },
+    {
+     "label": "Token file in repo",
+     "relation": "stores them once",
+     "side": "left"
+    },
+    {
+     "label": "Token build tool",
+     "relation": "converts the file",
+     "side": "right"
+    },
+    {
+     "label": "Web and mobile apps",
+     "relation": "use the outputs",
+     "side": "right"
+    },
+    {
+     "label": "Design tool variables",
+     "relation": "use the same values",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without [[design-token|tokens]], colors and spacing are copied by hand into each app and design file, they drift apart, and a brand change means editing every service separately.",
+   "paragraphs": [
+    "A color value like #128692 means nothing to a reader. Pasted into fifty files, it also cannot be changed safely. Someone will miss a copy, or type a slightly different teal. The design file says one thing, the rider app another, the business booking portal a third.",
+    "A [[design-token|token]] gives the value a name, such as color.primary, and stores it in one file. Code and design tools read the name, not the raw value. Change the value once, run the build, and every place that uses color.primary updates together. The name also carries intent: color.text.error says what the color is for, not just what it looks like."
+   ],
+   "gains": [
+    "One edit updates every app and the design tool together",
+    "Designers and developers use the same names for the same choices",
+    "Accessibility checks can test the [[design-token|token]] pairs once instead of every screen",
+    "AI coding agents can read the [[design-token|token]] file and stop inventing values"
+   ],
+   "costs": [
+    "Someone has to set up and maintain the conversion step",
+    "Naming [[design-token|tokens]] well takes several rounds of discussion",
+    "Tools still differ in how fully they support the new standard"
+   ],
+   "before": "A brand refresh means searching three codebases and twelve design files for every shade of teal.",
+   "after": "A one-line change to color.primary updates the code and the design library in the same afternoon."
+  },
+  "who": {
+   "answer": "A developer or design technologist maintains the [[design-token|token]] file, designers and developers use the names every day, and customers see the result as consistent, readable screens.",
+   "personas": [
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "maintains the [[design-token|token]] file and the build step",
+     "cares": "That a change reaches every app without manual edits.",
+     "frequency": "Every token change"
+    },
+    {
+     "role": "Designer and researcher",
+     "icon": "eye",
+     "interaction": "picks the same names as [[figma-variables|variables]] in the design tool",
+     "cares": "That the colors they pick are the ones that ship.",
+     "frequency": "Daily"
+    },
+    {
+     "role": "Data lead",
+     "icon": "chart",
+     "interaction": "uses chart colors generated from the same file",
+     "cares": "Dashboards that match the apps.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "Communications and web",
+     "icon": "building",
+     "interaction": "approves changes to brand [[design-token|tokens]]",
+     "cares": "That the brand is applied correctly everywhere.",
+     "frequency": "When the brand changes"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "people",
+     "interaction": "never sees it but feels it when it fails",
+     "cares": "Text that is readable and buttons that look the same everywhere.",
+     "frequency": "Every visit"
+    }
+   ]
+  },
+  "how": {
+   "answer": "[[design-token|Tokens]] live in a [[json|JSON]] file in the team's repository; a [[pull-request|pull request]] changes a value, a build tool converts the file into web styles, mobile styles and design-tool [[figma-variables|variables]], and each app picks up the new package.",
+   "zones": [
+    "Repository",
+    "Build",
+    "Apps and design tool"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Token file",
+     "detail": "brand.tokens.json with $value"
+    },
+    {
+     "zone": 0,
+     "icon": "git",
+     "title": "Change a value",
+     "detail": "color.primary: #0A6670",
+     "arrow": "edit"
+    },
+    {
+     "zone": 0,
+     "icon": "eye",
+     "title": "Review the change",
+     "detail": "Contrast check in pull request",
+     "arrow": "pull request",
+     "person": "Reviewer approves"
+    },
+    {
+     "zone": 1,
+     "icon": "gear",
+     "title": "Convert",
+     "detail": "Build tool writes outputs",
+     "arrow": "merge"
+    },
+    {
+     "zone": 1,
+     "icon": "code",
+     "title": "Outputs",
+     "detail": "CSS, iOS, Android, chart theme",
+     "arrow": "writes"
+    },
+    {
+     "zone": 2,
+     "icon": "cloud",
+     "title": "Apps update",
+     "detail": "New package version installed",
+     "arrow": "publish"
+    },
+    {
+     "zone": 2,
+     "icon": "eye",
+     "title": "Design tool syncs",
+     "detail": "Variables updated in library",
+     "arrow": "sync"
+    }
+   ],
+   "walk": [
+    "The [[design-token|tokens]] live in one [[json|JSON]] file in the team's repository. In the standard format, each [[design-token|token]] has a $value and usually a $type, such as color or dimension. Most teams keep two layers: raw values such as teal.600, and purpose names such as color.primary that point to them. Screens use only the purpose names, so a theme can change without touching any screen.",
+    "A designer or developer changes a value, for example a darker primary teal, on a branch.",
+    "The [[pull-request|pull request]] runs an automated [[contrast|contrast]] check on key color pairs, and a reviewer approves the change.",
+    "After merging, a build tool such as [[style-dictionary|Style Dictionary]] reads the [[design-token|token]] file.",
+    "It writes the same values out in each format the team needs: [[css-variable|CSS variables]] for the web, style files for the iOS and Android apps, and a theme file for the dashboard tool.",
+    "The outputs are published as a new version of a shared package, and each app updates to it.",
+    "The design tool's [[figma-variables|variables]] are updated from the same file, using a plug-in such as [[tokens-studio|Tokens Studio]] or an import step, so mockups match the code."
+   ],
+   "edge_cases": [
+    "What if a [[design-token|token]] is renamed? Keep the old name as an [[alias|alias]] that points to the new one for a release or two, so apps do not break.",
+    "What if one product needs a different value, such as a business brand color? Add a separate theme set for it rather than editing the shared [[design-token|tokens]]."
+   ]
+  },
+  "when": {
+   "answer": "[[design-token|Tokens]] pay off once the same visual values appear in more than one app or in both code and design files.",
+   "fit": [
+    "Several apps sharing one look, such as a rider app, a driver app and a web portal",
+    "Teams keeping a design library and code components in step",
+    "Dashboards that should match the apps' colors",
+    "Planned support for themes, such as high [[contrast|contrast]] or dark mode"
+   ],
+   "nofit": [
+    "A single small app with a handful of colors",
+    "Vendor software whose styles cannot be set from outside",
+    "A prototype that will be thrown away"
+   ],
+   "alternative": "For one small app, teams keep their theme values in a single stylesheet of [[css-variable|CSS variables]], which is already a lightweight form of [[design-token|tokens]]."
+  },
+  "example": {
+   "answer": "One reviewed change to the [[design-token|token]] file darkened Larkway's primary teal for better [[contrast|contrast]] in the booking portal, dashboards and mockups the same day, and in both mobile apps at their next release.",
+   "story": [
+    "While building scheduled rides for business, the designer runs an accessibility check on the new booking portal. White text on Larkway's primary teal falls just short of the required [[contrast|contrast]] on some buttons. The communications lead approves a slightly darker teal.",
+    "A developer changes color.primary in the [[design-token|token]] file and opens a [[pull-request|pull request]]. The automated check shows the new pair passes. The designer reviews it and approves.",
+    "The build tool rebuilds the outputs: [[css-variable|CSS variables]] for the portal, style files for the two mobile apps, and the chart theme the data lead loads into the dashboards. The package goes out as a new minor version.",
+    "By the end of the day the portal shows the new teal, the mobile apps pick it up in their next release, and the data lead reloads the dashboard theme. The designer's [[figma-variables|variables]] update too, so new mockups use the same value.",
+    "Without [[design-token|tokens]], the team would have hunted for the old teal in every codebase, design file and dashboard, and some copies would have survived for months."
+   ],
+   "timeline": [
+    {
+     "when": "9am",
+     "what": "Contrast problem confirmed"
+    },
+    {
+     "when": "10am",
+     "what": "Token change opened as a pull request"
+    },
+    {
+     "when": "11am",
+     "what": "Check passes, change approved"
+    },
+    {
+     "when": "Noon",
+     "what": "Outputs rebuilt and package published"
+    },
+    {
+     "when": "4pm",
+     "what": "Portal, dashboards and mockups updated"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "design-token",
+    "term": "Design token",
+    "def": "A named value for a visual choice, such as a color, font size or spacing step, stored once and used everywhere.",
+    "example": "for example, color.primary set to a brand teal"
+   },
+   {
+    "slug": "dtcg",
+    "term": "Design Tokens Community Group format",
+    "def": "An open standard for writing token files in JSON, published by a W3C community group. Its first stable version, 2025.10, came out in October 2025."
+   },
+   {
+    "slug": "style-dictionary",
+    "term": "Style Dictionary",
+    "def": "A free, open source build tool that reads token files and writes them out as code for different platforms, such as CSS for the web or style files for iOS and Android."
+   },
+   {
+    "slug": "tokens-studio",
+    "term": "Tokens Studio",
+    "def": "A tool and Figma plug-in for managing design tokens and syncing them with a code repository."
+   },
+   {
+    "slug": "figma-variables",
+    "term": "Variables",
+    "def": "In design tools such as Figma or Penpot, named values for colors and sizes that design elements reference, much like tokens in code."
+   },
+   {
+    "slug": "css-variable",
+    "term": "CSS variable",
+    "def": "A named value in a web stylesheet, such as --color-primary, that other styles reference so it can be changed in one place."
+   },
+   {
+    "slug": "json",
+    "term": "JSON",
+    "def": "A simple text format for structured data, made of named fields and lists, that most programs can read."
+   },
+   {
+    "slug": "alias",
+    "term": "Alias",
+    "def": "A token that points to another token instead of holding its own value, so renaming or reorganizing does not break things."
+   },
+   {
+    "slug": "contrast",
+    "term": "Contrast",
+    "def": "How different two colors look in brightness. Accessibility rules set minimum contrast ratios so text stays readable."
+   },
+   {
+    "slug": "pull-request",
+    "term": "Pull request",
+    "def": "A request on a source host such as GitHub or GitLab to merge a set of changes into the main version of the files. Teammates review it before it is merged."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Design Tokens specification reaches first stable version (W3C Community Group)",
+    "url": "https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/"
+   },
+   {
+    "title": "Design Tokens Format Module 2025.10",
+    "url": "https://www.designtokens.org/tr/2025.10/format/"
+   }
+  ],
+  "source_note": "Drawn from the Design Tokens Community Group announcement and the 2025.10 format module, checked 24 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Developer",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "dev",
+  "works_with": [
+   "dr",
+   "comms"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": [
+   "many_products"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "Colors and spacing hard-coded in each product",
+   "Tokens that differ between design and code",
+   "Too many tokens to be useful"
+  ],
+  "key_questions": [
+   "If the brand color changed, how many places would we edit?",
+   "Do design files and code use the same names?"
+  ],
+  "signs": [
+   "Visual values come from one token source",
+   "A token change reaches every product"
+  ],
+  "measure": "Hard-coded color values found in code",
+  "depends_on": [
+   "C022"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "Which one is the source of truth: the token file in code or the design tool."
+   },
+   {
+    "kind": "Setting",
+    "text": "Colors, type and spacing as named values in that one source. Screens use names that describe a purpose, such as primary color, never raw values."
+   },
+   {
+    "kind": "Tool",
+    "text": "A build step that turns the source into the formats each app needs, and a sync that keeps code and design files the same."
+   },
+   {
+    "kind": "Setting",
+    "text": "Each change is reviewed, and an automated check tests the contrast of key color pairs."
+   },
+   {
+    "kind": "Written rule",
+    "text": "When a token is renamed, the old name keeps working for a release or two."
+   }
+  ],
+  "status": {
+   "have": "Colors, type and spacing come from one agreed source. Every app and design file uses it, and each change is reviewed and checked for contrast.",
+   "partial": "Tokens exist, but some apps or design files use other values, nobody has agreed which source wins, or changes go in without a review or a contrast check.",
+   "missing": "There are no tokens. Values are typed by hand in each app and design file."
+  },
+  "proof": [
+   {
+    "look_at": "A trial change",
+    "how": "On a test branch, change one color and run the build. The new value shows up in every output and in a copy of the design file. Then throw it away.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Typed-in colors",
+    "how": "Search the code for color values outside the token source. Count them and compare with the last count.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Five tokens",
+    "how": "Compare each one's name and value in the code and in the design tool.",
+    "when": "Every 12 months"
+   }
+  ],
+  "proof_example": "The trial color reached all three outputs and the design copy. Typed-in colors fell from 22 to 9. All five tokens matched.",
+  "small_team": "One small app can keep its values in a single stylesheet of named variables. Move to a token file when a second app needs them."
+ },
+ "see_also": []
+}

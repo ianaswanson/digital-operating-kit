@@ -1,0 +1,413 @@
+{
+ "id": "C109",
+ "number": "8.1",
+ "previous_numbers": [],
+ "area": "Data",
+ "name": "Data classification",
+ "what": "Public, internal, confidential, restricted, and what each allows",
+ "needed_by": "Before first launch",
+ "owner_role": "Data lead",
+ "notes": "",
+ "risk": {
+  "level": "High",
+  "text": "Nobody knows which data can go on a public dashboard or into an AI tool, so confidential data gets exposed."
+ },
+ "card": {
+  "story": "As a data engineer, I want every dataset labeled public, internal, confidential or restricted so that I know what I can share, publish or send to an AI tool.",
+  "description": "Data classification sorts information into levels by how harmful exposure would be. Each level comes with rules about storage, sharing, publication and AI use.",
+  "common": [
+   "A four-level scheme: public, internal, confidential, restricted",
+   "Government schemes, for example UK Government Security Classifications or US NIST FIPS 199 impact levels",
+   "Classification field in the data catalog",
+   "Sensitivity labels in office tools, for example Microsoft Purview or Google Workspace"
+  ],
+  "open_source": [],
+  "decision": "Choose whose classification scheme to use and how many levels it has. The usual default is to adopt the scheme the organization already has or, where there is none, write one with three or four levels, each with rules for storage, sharing, publishing and AI use. The level is recorded on every dataset in the catalog (8.8), with labels applied automatically where tools allow. The tradeoff: more levels allow finer rules, but people ignore a scheme they cannot remember."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "8.1",
+  "name": "Data classification",
+  "what": {
+   "answer": "Data classification sorts every dataset into a small number of levels, such as public, internal, confidential and restricted, by how much harm its exposure would cause, and gives each level clear rules for storage, sharing, publishing and AI use.",
+   "category": "It is a policy plus labels applied to data. It sits underneath many other rules: the AI use policy, data publishing and access controls all point back to a dataset's level.",
+   "analogy": "It is like the color bands on hospital wristbands: one glance tells staff how carefully to handle the patient, without reading the whole chart.",
+   "analogy_breaks": "A wristband stays on one patient, but data is copied and combined, and a mix of two internal datasets can become confidential."
+  },
+  "context": {
+   "center": "Data classification",
+   "boxes": [
+    {
+     "label": "Data lead",
+     "relation": "owns the scheme",
+     "side": "left"
+    },
+    {
+     "label": "Dataset owners",
+     "relation": "assign the level",
+     "side": "left"
+    },
+    {
+     "label": "Data catalog",
+     "relation": "shows the label",
+     "side": "right"
+    },
+    {
+     "label": "AI use policy",
+     "relation": "reads the level",
+     "side": "right"
+    },
+    {
+     "label": "Publishing job",
+     "relation": "only takes public",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, nobody knows which data can go on a public chart or into an AI tool, so confidential data gets exposed by people trying to be helpful.",
+   "paragraphs": [
+    "A data engineer is asked to publish a chart of the busiest airport pickup times. The raw table includes travelers' names, phone numbers and home pickup addresses. Can it feed a public chart? Can they paste a sample into an AI assistant to help clean it? Can they email it to a business customer? Without levels, each person answers these alone, and answers differ.",
+    "Classification turns those questions into a lookup. The table is confidential because it holds contact details and home addresses, so it stays inside. A derived version with only airport, hour and trip count is public. The rules for each level are written once and everyone follows the same ones."
+   ],
+   "gains": [
+    "Quick, consistent answers about sharing, publishing and AI use",
+    "Protection effort goes where it matters most",
+    "Labels travel with files and reports in tools that support them",
+    "A shared vocabulary with security, legal and privacy staff"
+   ],
+   "costs": [
+    "Every dataset needs someone to decide its level",
+    "Labels must be kept current as data changes",
+    "Over-classifying everything makes the levels meaningless"
+   ],
+   "before": "A table with travelers' phone numbers is uploaded to feed a public chart.",
+   "after": "The table's confidential label blocks the upload, and a public version without contact details is used instead."
+  },
+  "who": {
+   "answer": "The data lead owns the scheme, each dataset's owner assigns its level, and everyone who handles data follows the rules for that level.",
+   "personas": [
+    {
+     "role": "Data lead",
+     "icon": "database",
+     "interaction": "owns the levels and their rules",
+     "cares": "Few, clear levels people actually use.",
+     "frequency": "Reviewed yearly"
+    },
+    {
+     "role": "Data engineer",
+     "icon": "chart",
+     "interaction": "checks the level before sharing or publishing",
+     "cares": "A fast answer to 'can I share this?'",
+     "frequency": "Daily"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "builds storage and access to match the level",
+     "cares": "Knowing which controls each level needs.",
+     "frequency": "Each new service"
+    },
+    {
+     "role": "Records and privacy",
+     "icon": "doc",
+     "interaction": "aligns levels with privacy law and contracts",
+     "cares": "That 'confidential' covers what the law and customer contracts protect.",
+     "frequency": "A few times a year"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "person",
+     "interaction": "never sees it but feels it when it fails",
+     "cares": "That their phone number and home address are never public.",
+     "frequency": "Only when something goes wrong"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The team defines a few levels with rules, labels each dataset at creation, shows the label in the catalog and tools, and lets the label drive what is allowed.",
+   "zones": [
+    "Policy",
+    "Datasets",
+    "Tools"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "Define the levels",
+     "detail": "Four levels, public to restricted"
+    },
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Write the rules",
+     "detail": "Storage, sharing, publish, AI",
+     "arrow": "for each level"
+    },
+    {
+     "zone": 1,
+     "icon": "database",
+     "title": "New dataset",
+     "detail": "business_trips_raw",
+     "arrow": "when created"
+    },
+    {
+     "zone": 1,
+     "icon": "flag",
+     "title": "Assign a level",
+     "detail": "Confidential: has phone numbers",
+     "arrow": "label",
+     "person": "Owner decides"
+    },
+    {
+     "zone": 2,
+     "icon": "search",
+     "title": "Show the label",
+     "detail": "Catalog entry and file label",
+     "arrow": "record"
+    },
+    {
+     "zone": 2,
+     "icon": "lock",
+     "title": "Enforce the rule",
+     "detail": "Publish job skips non-public",
+     "arrow": "check"
+    },
+    {
+     "zone": 1,
+     "icon": "clock",
+     "title": "Review the level",
+     "detail": "Yearly, or when fields change",
+     "arrow": "on change"
+    }
+   ],
+   "walk": [
+    "The team agrees on a short set of levels. Three or four is common. In a typical set, public data can go to anyone. Internal data is for staff, such as a work schedule. Confidential data would harm people or the company if it leaked, such as customer contact details. Restricted data would do serious harm, such as passwords or health records, so only named people may open it. Governments often set their own scales: the UK uses OFFICIAL, SECRET and TOP SECRET, and the US standard FIPS 199 rates impact as low, moderate or high.",
+    "Each level gets rules: where the data may be stored, who may see it, whether it may be published, whether it may go into AI tools, and how it must be protected.",
+    "When someone creates or brings in a new dataset, it gets a level before anyone uses it.",
+    "The dataset's owner decides, using the most sensitive field as the guide. One column of phone numbers makes the whole table confidential, unless it is removed.",
+    "The level is recorded in the [[data-catalog|data catalog]]. Until there is one, a simple list of datasets in a shared file does the job. Where tools support it, the level is also attached as a [[sensitivity-label|sensitivity label]] that travels with files and reports.",
+    "Tools read the label. A publishing job only picks up public datasets. Access to restricted data needs approval.",
+    "Levels are reviewed when a dataset changes. Combining datasets can raise the level, an effect called [[aggregation|aggregation]]."
+   ],
+   "edge_cases": [
+    "What if nobody knows the level? Treat it as confidential until the owner decides.",
+    "What if a customer, regulator or member of the public asks for confidential data? The level guides handling. It does not decide what may be withheld. Legal counsel decides what is released, under privacy law such as the EU's GDPR or a US state privacy law and, for a public body, public records law.",
+    "What about AI output? It takes the level of the most sensitive data that went in.",
+    "What if the data has rules of its own, such as health, payment card, student or children's data? Those rules apply whatever level you choose (8.15)."
+   ]
+  },
+  "when": {
+   "answer": "It is needed before the team stores or shares any real data, and every later data rule depends on it.",
+   "fit": [
+    "Any dataset with personal, financial or security details",
+    "Data that might be published or shared with customers or partners",
+    "Data that staff might put into AI tools",
+    "Files, reports and dashboards, not just databases"
+   ],
+   "nofit": [
+    "Fake test data created for development",
+    "Data whose level another team has already set, which the team inherits"
+   ],
+   "alternative": "Where a parent company or security team already has a classification policy, the team adopts its levels and only writes a short page on how they apply to its own tools."
+  },
+  "example": {
+   "answer": "Classification let Larkway publish an airport rush hour chart in two days without exposing the business travelers behind it.",
+   "story": [
+    "The head of Larkway for Business wants a public chart of the busiest airport pickup hours, to show companies why booking ahead helps. The raw table of scheduled business trips holds each traveler's name, phone number, home pickup address, company and price.",
+    "The data engineer checks the [[data-catalog|data catalog]]. The raw table is labeled confidential because of the contact details and addresses. Confidential data may not be published or pasted into AI tools.",
+    "The data engineer builds a public version with only airport, hour of day and number of trips, drops any hour with fewer than ten trips so no single traveler stands out, and labels it public. The head of Larkway for Business, as the dataset's owner, approves the new level.",
+    "The publishing job picks up only the public version. The chart goes live the next day. When a business customer asks for the full trip list for every company, the data engineer knows to send the request to legal counsel.",
+    "Without classification, the first version of the chart could have been built straight from the raw table, and a debugging sample could have ended up in an AI chat."
+   ],
+   "timeline": [
+    {
+     "when": "Monday",
+     "what": "Chart requested by business owner"
+    },
+    {
+     "when": "Monday 2pm",
+     "what": "Raw table found to be confidential"
+    },
+    {
+     "when": "Tuesday",
+     "what": "Public version built and labeled"
+    },
+    {
+     "when": "Wednesday",
+     "what": "Chart published with public data only"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "data-catalog",
+    "term": "Data catalog",
+    "def": "A searchable inventory of datasets with descriptions, owners, levels and where each lives."
+   },
+   {
+    "slug": "sensitivity-label",
+    "term": "Sensitivity label",
+    "def": "A label attached to a file, email or report that can add markings or encryption. It usually stays with the file when the file is copied, but not with text pasted out of it or caught in a screenshot.",
+    "example": "for example Microsoft Purview labels or Google Workspace classification labels"
+   },
+   {
+    "slug": "aggregation",
+    "term": "Aggregation",
+    "def": "The effect where combining several less sensitive datasets produces something more sensitive, such as names joined to home locations and schedules."
+   }
+  ],
+  "sources": [
+   {
+    "title": "FIPS 199, Standards for Security Categorization (NIST CSRC)",
+    "url": "https://csrc.nist.gov/pubs/fips/199/final"
+   },
+   {
+    "title": "Learn about sensitivity labels (Microsoft Learn)",
+    "url": "https://learn.microsoft.com/en-us/purview/sensitivity-labels"
+   }
+  ],
+  "source_note": "Drawn from NIST FIPS 199, the UK Government Security Classifications policy on GOV.UK, and Microsoft Learn on sensitivity labels as one example of a labeling tool, read 24 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Profiles removed from the resources; facts to recheck that applied to one team dropped"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Pointed to 8.15 for data with its own rules"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Data lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "General practice",
+  "reach": "Technical teams",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "dl",
+  "works_with": [
+   "dso",
+   "rec",
+   "sec",
+   "de",
+   "dev"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Everything put at the top level, so the levels mean nothing",
+   "No classification, so personal data is handled like public data",
+   "Levels nobody can explain"
+  ],
+  "key_questions": [
+   "Which of our data is personal or sensitive?",
+   "Does each dataset have a level?",
+   "What does each level allow, including in AI tools?",
+   "Who can lower a level?"
+  ],
+  "signs": [
+   "Every dataset has a level",
+   "Handling rules follow the level"
+  ],
+  "measure": "Datasets without a classification",
+  "depends_on": [
+   "C111"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "Three or four levels, or the ones the organization already has. Each says where the data may be stored, who may see it, and whether it may be shared, published or put into an AI tool."
+   },
+   {
+    "kind": "Record",
+    "text": "The level of every dataset, shown in the catalog (8.8) or in a shared list until there is one."
+   },
+   {
+    "kind": "People",
+    "text": "An owner for each dataset who sets its level and approves any change. Until the owner decides, the data is treated as confidential."
+   },
+   {
+    "kind": "Setting",
+    "text": "Publishing takes only data marked public, and nobody opens restricted data without approval."
+   },
+   {
+    "kind": "Routine",
+    "text": "Levels are reviewed yearly, and whenever fields change or datasets are combined."
+   }
+  ],
+  "status": {
+   "have": "Every dataset has a level set by its owner. Each level has rules for storage, sharing, publishing and AI use, and people and tools follow them.",
+   "partial": "Levels exist, but some datasets have none, the rules leave out something such as AI use, or data is handled the same way whatever its level.",
+   "missing": "No levels are agreed, and each person decides alone what can be shared, published or put into an AI tool."
+  },
+  "proof": [
+   {
+    "look_at": "A blocked release",
+    "how": "Mark a made-up dataset confidential on a test copy and try to publish it. It is refused. If a person does the publishing, hand them the file and see whether they stop it.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "Ten datasets in use",
+    "how": "Pick them from the systems, not from the list. Each has a level that fits its most sensitive field. Read the field names, not the data.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "Three quick questions",
+    "how": "Ask three people whether a made-up dataset could go to a customer, a public chart or an AI tool. Compare their answers with the rules.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "The test release of a confidential file was refused. Nine of ten datasets had the right level, the tenth was raised to confidential, and all three people answered correctly."
+ },
+ "see_also": []
+}

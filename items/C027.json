@@ -1,0 +1,483 @@
+{
+ "id": "C027",
+ "number": "2.13",
+ "previous_numbers": [],
+ "area": "Design and research",
+ "name": "Shared component library in code",
+ "what": "One library of tested interface components in code, with plain must and must-not rules that people and AI agents both follow",
+ "needed_by": "First 90 days",
+ "owner_role": "Developer",
+ "notes": "Review suggested combining with 2.14, 2.11, 2.18",
+ "risk": {
+  "level": "Medium",
+  "text": "Developers and agents rebuild buttons and forms each time, often missing accessibility features that a shared component would include."
+ },
+ "card": {
+  "story": "As a developer, I want one library of tested components in code so that I can build a screen from parts that already work instead of writing my own.",
+  "description": "A library of ready-made, tested components in code, each with plain must and must-not usage rules. People and AI agents follow the same rules. The design tool holds matching parts, covered in 2.14.",
+  "common": [
+   "A public base library, such as Material UI, Radix, Carbon or USWDS",
+   "A private component package with version numbers",
+   "Links from design parts to their code, for example Figma Code Connect or a Storybook design add-on",
+   "Must and must-not rules in an agent instructions file such as AGENTS.md"
+  ],
+  "open_source": [
+   "Storybook (MIT) component documentation and testing",
+   "ReactUSWDS by Trussworks (Apache 2.0) React components",
+   "axe-core (MPL 2.0) accessibility checks on each component"
+  ],
+  "decision": "Choose whether to use an open base library directly or wrap it in a shared package of your own. The usual default is to use the base library directly in a single app, and a wrapped package once a second app appears, with code as the source of truth, each part documented with plain usage rules, and the design library updated on each release. The tradeoff: a shared package speeds every service but needs an owner and careful versioning."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "2.13",
+  "name": "Shared component library in code",
+  "what": {
+   "answer": "A shared component library is one set of ready-made interface [[component|components]] in code, tested once and used by every service, each with plain must and must-not rules that developers and [[ai-agent|AI agents]] follow.",
+   "category": "It is the working core of the design system: a code [[package|package]] and a set of usage rules. Tools such as [[storybook|Storybook]] show each part. The [[design-library|design library]] (2.14) mirrors it in the design tool, and links such as Figma's [[code-connect|Code Connect]] tie each drawn part to its code. It builds on [[design-token|design tokens]] and usually on an open base library such as Material UI or Radix.",
+   "analogy": "It is like a hardware store where every part on the shelf is tested, labeled and ready to fit, so nobody makes their own hinges.",
+   "analogy_breaks": "Store parts never change once bought, while a [[component|component]] can be updated, and every service using it gets the fix."
+  },
+  "context": {
+   "center": "Shared component library",
+   "boxes": [
+    {
+     "label": "Base library and theme",
+     "relation": "provide the base",
+     "side": "left"
+    },
+    {
+     "label": "Design tokens",
+     "relation": "set colors and spacing",
+     "side": "left"
+    },
+    {
+     "label": "Component workshop",
+     "relation": "shows each part",
+     "side": "right"
+    },
+    {
+     "label": "Design library",
+     "relation": "mirrors the code",
+     "side": "right"
+    },
+    {
+     "label": "AI coding agents",
+     "relation": "follow the rules",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without shared [[component|components]], developers and [[ai-agent|agents]] rebuild buttons and forms for each project, often missing the accessibility details that a tested shared part already includes.",
+   "paragraphs": [
+    "A date field looks simple. Done properly it needs a visible label, an error message tied to the field, keyboard support and sensible behavior on a phone. A developer rebuilding it under deadline will skip some of that. So will an [[ai-agent|AI agent]] asked to 'add a date field'. Each new copy is a new place for bugs.",
+    "A shared library solves this once. The team starts from tested base [[component|components]], wraps them in its own theme and publishes them as a [[package|package]]. Each part comes with short rules, such as 'must: one primary button per page' and 'must not: use an alert for marketing messages'. People and [[ai-agent|agents]] read the same rules."
+   ],
+   "gains": [
+    "Accessibility is built into each part once instead of every screen",
+    "Developers build screens faster from parts that already work",
+    "Fixes reach every service through a [[package|package]] update",
+    "[[ai-agent|Agents]] reuse real parts instead of inventing look-alikes"
+   ],
+   "costs": [
+    "Someone must own the library, and keeping the design tool in step takes ongoing work",
+    "Teams must sometimes wait for a part to be added or changed",
+    "A mistake in a shared part reaches every app that updates, so each release needs careful testing"
+   ],
+   "before": "Three apps each have their own date field, and only one works with a [[screen-reader|screen reader]].",
+   "after": "All three use the shared date field, which is tested for accessibility at every release. Each app still tests its own whole form."
+  },
+  "who": {
+   "answer": "A developer and the design lead maintain the library together, every designer and developer uses it, and riders and business customers feel it as forms that just work.",
+   "personas": [
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "builds and publishes the code [[component|components]]",
+     "cares": "Tested parts they can drop in without restyling.",
+     "frequency": "Daily"
+    },
+    {
+     "role": "Designer and researcher",
+     "icon": "eye",
+     "interaction": "uses the matching parts in the design tool",
+     "cares": "That every drawn part already exists in code.",
+     "frequency": "Daily"
+    },
+    {
+     "role": "Tech lead",
+     "icon": "shield",
+     "interaction": "approves new parts and the usage rules",
+     "cares": "That one good part exists, not three similar ones.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Developer",
+     "icon": "check",
+     "interaction": "as a second pair of eyes, tests each part for accessibility before release",
+     "cares": "That every part meets [[wcag|WCAG]] before it spreads.",
+     "frequency": "Every new part"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "people",
+     "interaction": "never sees it but feels it when it fails",
+     "cares": "Forms that work by keyboard, phone and [[screen-reader|screen reader]].",
+     "frequency": "Every visit"
+    }
+   ]
+  },
+  "how": {
+   "answer": "A new or changed part is built in code, documented in [[storybook|Storybook]] with its rules, tested for accessibility, published as a [[package|package]], then matched in the [[design-library|design library]] and taken up by each service.",
+   "zones": [
+    "Code library",
+    "Design tool",
+    "Services"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "code",
+     "title": "Build the part",
+     "detail": "Wraps the base date picker"
+    },
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Write the rules",
+     "detail": "Must and must-not in the docs",
+     "arrow": "document"
+    },
+    {
+     "zone": 0,
+     "icon": "eye",
+     "title": "Show in workshop",
+     "detail": "Every state, accessibility scan",
+     "arrow": "preview"
+    },
+    {
+     "zone": 0,
+     "icon": "check",
+     "title": "Accessibility test",
+     "detail": "Keyboard and screen reader",
+     "arrow": "test",
+     "person": "Reviewer signs off"
+    },
+    {
+     "zone": 0,
+     "icon": "git",
+     "title": "Publish package",
+     "detail": "components 2.3.0",
+     "arrow": "release"
+    },
+    {
+     "zone": 1,
+     "icon": "eye",
+     "title": "Mirror in design",
+     "detail": "Same name, same variants",
+     "arrow": "match"
+    },
+    {
+     "zone": 1,
+     "icon": "gear",
+     "title": "Link to design",
+     "detail": "Design part points to code",
+     "arrow": "link"
+    },
+    {
+     "zone": 2,
+     "icon": "cloud",
+     "title": "Services update",
+     "detail": "Package bump in each app",
+     "arrow": "install"
+    }
+   ],
+   "walk": [
+    "A developer builds the part in code on top of the base library's [[component|component]], using the team's [[design-token|design tokens]] for color and spacing.",
+    "They write short must and must-not rules for when and how to use it, in the part's documentation, where both people and [[ai-agent|agents]] can read them.",
+    "The part appears in [[storybook|Storybook]], a workshop site that shows every state, such as empty, filled, error and disabled, and runs an automated accessibility check.",
+    "A second developer tests the part with a keyboard and a [[screen-reader|screen reader]] before it is released.",
+    "The part ships in a new version of the shared [[package|component package]].",
+    "The design lead adds or updates the matching part in the [[design-library|design library]], with the same name and the same options.",
+    "A design-to-code link such as [[code-connect|Code Connect]] ties the design part to its code, so a developer inspecting a mockup sees the real code to use. The design tool's [[mcp-server|MCP server]], where it has one, passes the same link to [[ai-agent|AI agents]].",
+    "Each service updates the [[package|package]] and gets the new part or fix."
+   ],
+   "edge_cases": [
+    "What if a designer draws a part that does not exist in code? It is flagged in review and either built into the library or swapped for an existing part.",
+    "What if the base library releases a version that changes a [[component|component]]? The shared library is upgraded and tested once, then each app takes the new [[package|package]]."
+   ]
+  },
+  "when": {
+   "answer": "It fits as soon as two services, or two people, need the same kind of screen part.",
+   "fit": [
+    "Several customer-facing apps built by the same teams",
+    "Forms, alerts, navigation and other parts used everywhere",
+    "Teams using [[ai-agent|AI agents]] to build screens",
+    "Products that must meet [[wcag|WCAG]] under accessibility law such as the ADA or the European Accessibility Act"
+   ],
+   "nofit": [
+    "A single one-off campaign page",
+    "Vendor software with its own fixed interface",
+    "Very early experiments where the parts are still unknown"
+   ],
+   "alternative": "Very small teams often use an open base library's [[component|components]] directly, without their own wrapper [[package|package]], until a second app appears."
+  },
+  "example": {
+   "answer": "A shared address field, fixed once, gave three Larkway apps working error messages for [[screen-reader|screen reader]] users in a single [[package|package]] update.",
+   "story": [
+    "During testing of the new business booking portal for scheduled rides, a [[screen-reader|screen reader]] user cannot tell why the pickup address field was rejected. The error message is shown but not announced.",
+    "The developer traces the problem to the shared address [[component|component]], which the portal, the rider web app and the driver sign-up form all use. They fix how the error is tied to the field, add an example to the component workshop site, and a second developer confirms with a [[screen-reader|screen reader]] that it now works.",
+    "The fix ships in a new patch version of the [[package|component package]]. The three apps update the [[package|package]] in small [[pull-request|pull requests]] the same afternoon.",
+    "The designer updates the error state in the [[design-library|design library]] and its usage rules. The next time an [[ai-agent|AI agent]] builds a form, it reads those rules and uses the fixed [[component|component]] instead of writing its own field.",
+    "Without the shared library, the same bug would have existed in three hand-built fields, and only one would probably have been fixed."
+   ],
+   "timeline": [
+    {
+     "when": "Tuesday",
+     "what": "Screen reader user hits the error bug"
+    },
+    {
+     "when": "Wednesday",
+     "what": "Shared component fixed and tested"
+    },
+    {
+     "when": "Wednesday",
+     "what": "Patch version 2.3.1 published"
+    },
+    {
+     "when": "Thursday",
+     "what": "Three apps updated"
+    },
+    {
+     "when": "Friday",
+     "what": "Design library and rules updated"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "component",
+    "term": "Component",
+    "def": "One reusable piece of interface, such as a button, a text field or an alert, built once and used on many screens."
+   },
+   {
+    "slug": "storybook",
+    "term": "Storybook",
+    "def": "A free, open source tool that shows each component on its own, in every state, with its documentation and tests. Version 11 came out in December 2026."
+   },
+   {
+    "slug": "code-connect",
+    "term": "Code Connect",
+    "def": "A Figma feature that links a component in a design file to the matching component in code, so developers and AI tools see the real code to use. Other design tools offer similar links."
+   },
+   {
+    "slug": "design-library",
+    "term": "Design library",
+    "def": "A collection of reusable parts inside the design tool that match the parts in code."
+   },
+   {
+    "slug": "design-token",
+    "term": "Design token",
+    "def": "A named value for a visual choice, such as a color or spacing step, stored once and used everywhere."
+   },
+   {
+    "slug": "package",
+    "term": "Package",
+    "def": "A bundle of code with a name and version number that other projects install and update."
+   },
+   {
+    "slug": "mcp-server",
+    "term": "MCP server",
+    "def": "A connector that lets an AI agent read from or act on another tool, using the open Model Context Protocol."
+   },
+   {
+    "slug": "screen-reader",
+    "term": "Screen reader",
+    "def": "Software that reads a screen aloud for people who are blind or have low vision."
+   },
+   {
+    "slug": "wcag",
+    "term": "WCAG",
+    "def": "The Web Content Accessibility Guidelines, the international standard for accessible websites. Level AA is the usual legal target."
+   },
+   {
+    "slug": "pull-request",
+    "term": "Pull request",
+    "def": "A request on a source host such as GitHub or GitLab to merge a set of changes into the main version of the files, reviewed by teammates first."
+   },
+   {
+    "slug": "ai-agent",
+    "term": "AI agent",
+    "def": "An AI tool, such as Claude Code, that can read a project and write or change code on request."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Storybook 11 (Storybook blog)",
+    "url": "https://storybook.js.org/blog/storybook-11/"
+   },
+   {
+    "title": "Code Connect (Figma Help Center)",
+    "url": "https://help.figma.com/hc/en-us/articles/23920389749655-Code-Connect"
+   },
+   {
+    "title": "Get started with the Figma MCP server (Figma Help Center)",
+    "url": "https://help.figma.com/hc/en-us/articles/32132100833559-Get-started-with-the-Figma-MCP-server"
+   }
+  ],
+  "source_note": "Drawn from the Storybook blog and Figma's help center, checked 24 December 2026; matched to its new name on 25 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Renamed from \"Shared components, code and design\" to \"Shared component library in code\""
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Text matched to the new name: the code library here, the design-tool library in C028"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Reviewed: independent review of this round's changes applied"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Designer and researcher",
+  "last_reviewed": "2026-12-25",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Software only",
+  "travels": "Stays in software"
+ },
+ "roles": {
+  "does": "dev",
+  "works_with": [
+   "dr",
+   "tl"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": [
+   "many_products",
+   "many_teams"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "Copy-pasted components that drift",
+   "Developers and agents writing their own version of a shared part",
+   "No owner for shared components"
+  ],
+  "key_questions": [
+   "Which parts are shared, and where do we find them?",
+   "Who fixes a bug in a shared component?"
+  ],
+  "signs": [
+   "New screens are built from shared parts",
+   "Fixes ship once and reach every product",
+   "Every part has its rules and an accessibility test"
+  ],
+  "measure": "Share of screens built from shared components",
+  "depends_on": [
+   "C022",
+   "C026"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Tool",
+    "text": "One set of tested parts in code. A single app uses an open base library directly, and a shared package takes over once there is a second app."
+   },
+   {
+    "kind": "Written rule",
+    "text": "Plain must and must-not rules for every part, kept where people and AI agents both read them."
+   },
+   {
+    "kind": "Routine",
+    "text": "Each part gets an automated accessibility check, and a second person tries it by keyboard and with a screen reader before release."
+   },
+   {
+    "kind": "People",
+    "text": "A named owner who fixes shared parts and manages versions."
+   },
+   {
+    "kind": "Routine",
+    "text": "Each fix goes out as a new version that every service takes, and the design library (2.14) is updated to match."
+   }
+  ],
+  "status": {
+   "have": "New screens are built from one set of shared parts with a named owner. Every part has usage rules and an accessibility test, and a fix made once reaches every service.",
+   "partial": "There are shared parts, but some have no rules, test or owner, some services build their own copies, or fixes do not reach every service.",
+   "missing": "There are no shared parts, and every service builds its own buttons, fields and forms."
+  },
+  "proof": [
+   {
+    "look_at": "One recent fix",
+    "how": "Follow a fix from the library to each service. Every service is running a version that includes it.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Five recent screens",
+    "how": "Count the parts that come from the library and the parts written by hand. Each handmade part has a reason.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "One part, tried",
+    "how": "Use it by keyboard and with a screen reader, in every state. It behaves as its rules say.",
+    "when": "Every 3 months, a different part each time"
+   }
+  ],
+  "proof_example": "The date field fix had reached all three services. Five recent screens used 41 library parts and 2 handmade ones, both with a reason. The menu worked by keyboard and with a screen reader.",
+  "small_team": "With one app, use an open base library directly and write rules only for the parts you use. Make your own package when a second app appears."
+ },
+ "see_also": [
+  {
+   "framework": "GOV.UK Service Standard",
+   "item": "Use and contribute to open standards, common components and patterns",
+   "url": "https://www.gov.uk/service-manual/service-standard",
+   "match": "covered"
+  }
+ ]
+}

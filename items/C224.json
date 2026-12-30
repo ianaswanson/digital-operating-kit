@@ -1,0 +1,394 @@
+{
+ "id": "C224",
+ "number": "8.11",
+ "previous_numbers": [],
+ "area": "Data",
+ "name": "Personal data requests",
+ "what": "A way for people to see, correct, download or delete the personal data the service holds about them, answered within a set time and recorded",
+ "needed_by": "Before first launch",
+ "owner_role": "Data lead",
+ "notes": "",
+ "risk": {
+  "level": "High",
+  "text": "Requests go unanswered past legal deadlines, data is deleted from the database but kept in backups and other tools, and the organization faces complaints or fines."
+ },
+ "card": {
+  "story": "As a user, I want to see the data held about me and have it deleted if I ask, so that I stay in control of my information.",
+  "description": "People can ask, through the product or a form, to see, correct, export or delete their data. Each request is checked, logged and answered within the legal time, and deletion reaches every copy the team controls, including other tools and, on schedule, backups.",
+  "common": [
+   "A self-service \"download my data\" and \"delete my account\" option",
+   "A request form with identity checks",
+   "A request log with due dates",
+   "A checklist of every system holding personal data"
+  ],
+  "open_source": [
+   "Fides (Apache 2.0) privacy request handling"
+  ],
+  "decision": "Choose how much is self-service and how fast requests are answered. The usual default is self-service download and delete for the account holder, with a staffed form for anything else, answered within the shortest legal deadline that applies. The tradeoff: self-service costs build time but removes most of the manual work."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "name": "Personal data requests",
+  "what": {
+   "answer": "Personal data requests let people see, correct, download or delete the data a service holds that can be linked to them, such as their name, email or trip history, within a set time.",
+   "category": "It is a privacy process with product features. It builds on personal data handling (8.2), data classification (8.1) and retention rules (8.12). In a public body it is separate from public records requests (10.1), where anyone can ask for official records.",
+   "analogy": "It is like a bank letting you ask for every statement it holds on you, and closing the account properly when you leave.",
+   "analogy_breaks": "A bank's statements sit in one place; a digital service copies data into many tools, and a request has to reach them all."
+  },
+  "context": {
+   "center": "Data request",
+   "boxes": [
+    {
+     "label": "User",
+     "relation": "asks",
+     "side": "left"
+    },
+    {
+     "label": "Identity check",
+     "relation": "confirms it is them",
+     "side": "left"
+    },
+    {
+     "label": "Every system holding it",
+     "relation": "searched or cleared",
+     "side": "right"
+    },
+    {
+     "label": "Request log",
+     "relation": "proves it was done",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without a process, requests miss legal deadlines and deletion misses copies, leading to complaints and fines.",
+   "paragraphs": [
+    "A user emails asking for everything held about them. The email sits in a shared inbox, nobody knows who owns it, and a month passes. When someone finally acts, they search the main database and forget the support tool, the email service and the analytics events.",
+    "A defined process fixes this. Requests arrive through one route, the person's identity is checked, a log tracks the due date, and a checklist covers every system holding personal data. Self-service download and delete handle the common cases without staff."
+   ],
+   "gains": [
+    "Legal deadlines are met",
+    "Deletion reaches every copy the team controls",
+    "Trust: people can see what is held"
+   ],
+   "costs": [
+    "Building self-service export and deletion takes time",
+    "The list of systems must be kept current",
+    "Some data must be kept by law and cannot be deleted"
+   ],
+   "before": "A deletion request takes six weeks and misses the support tool.",
+   "after": "The user deletes their account in the app; a job clears every listed system within a week."
+  },
+  "who": {
+   "answer": "The data lead owns the process, records and legal set the rules, the support lead handles requests that arrive by email, and users make them.",
+   "personas": [
+    {
+     "role": "Data lead",
+     "icon": "database",
+     "interaction": "owns the process and the system list",
+     "cares": "Nothing missed.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Records and privacy",
+     "icon": "shield",
+     "interaction": "sets deadlines and what must be kept",
+     "cares": "Compliance with the law.",
+     "frequency": "Yearly, and for hard cases"
+    },
+    {
+     "role": "Support lead",
+     "icon": "chat",
+     "interaction": "routes requests that arrive elsewhere",
+     "cares": "A clear path to send them on.",
+     "frequency": "As they arrive"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "person",
+     "interaction": "asks for their data or deletion",
+     "cares": "A quick, complete answer.",
+     "frequency": "Rarely"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Requests come in through one route, identity is checked, every listed system is searched or cleared, and the request is logged until it is closed.",
+   "zones": [
+    "User",
+    "Team",
+    "Systems"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "person",
+     "title": "Make a request",
+     "detail": "In app or by form"
+    },
+    {
+     "zone": 1,
+     "icon": "key",
+     "title": "Check identity",
+     "detail": "Signed in, or verified",
+     "arrow": "verify"
+    },
+    {
+     "zone": 1,
+     "icon": "list",
+     "title": "Log with due date",
+     "detail": "Due date set by the law",
+     "arrow": "record"
+    },
+    {
+     "zone": 2,
+     "icon": "database",
+     "title": "Search or delete",
+     "detail": "Every system on the list",
+     "arrow": "act"
+    },
+    {
+     "zone": 0,
+     "icon": "mail",
+     "title": "Answer and close",
+     "detail": "Export sent or deletion done",
+     "arrow": "reply"
+    }
+   ],
+   "walk": [
+    "The user asks in the app, or through a form for anyone without an account.",
+    "The team confirms the request comes from the person the data is about. Someone with an account signs in again before a download or deletion, because a stolen session could otherwise take everything. Others confirm details already on file, such as by using a link sent to their registered email address. The check asks for no more than it needs, so not a passport copy by default.",
+    "The request is logged with its legal due date. The clock usually starts when the organization receives it, not when the right person sees it. Deadlines differ by law. For example, GDPR gives one month, California 45 calendar days, and Brazil 15 days for a full answer to an access request. GDPR and California allow more time if the person is told before the first deadline.",
+    "Every system on the personal data list is searched for an export, updated for a correction, or cleared for a deletion, except data the law says must be kept. Vendors and partners who were given the data are told about corrections and deletions so they can do the same.",
+    "Before an export goes out, it is checked for other people's details, such as a driver's phone number, and these are removed where needed. The user gets their export or confirmation by a secure route, and the log is closed with what was done."
+   ],
+   "edge_cases": [
+    "What about backups? Rules differ. California lets a business wait until a backup is restored or next used. European regulators have raised concerns about only waiting for backups to expire. Keep a list of deletions and run it again on any restored backup, or deleted people come back. Tell the user when backups expire.",
+    "What if some data must be kept, such as invoices, public records or data under a [[legal-hold|legal hold]]? Keep it, and delete it when the period ends. Tell the person what was refused and why, and how to complain, within the same deadline. Legal counsel agrees on the wording, above all for a [[legal-hold|legal hold]].",
+    "What if we hold the data for a business customer? The customer usually decides, not us. Pass the request on quickly and help them answer it, as the contract says.",
+    "What about other requests, such as to stop marketing or the sale of data? Many laws give these rights too. They can use the same route and log, but the deadline may be shorter and an identity check may not be needed."
+   ]
+  },
+  "when": {
+   "answer": "Before launch, for any service that holds personal data about customers, staff, job applicants or contractors, because in many countries all of them have these rights.",
+   "fit": [
+    "Consumer and business services with user accounts",
+    "Services operating under the EU's GDPR or US state privacy laws",
+    "Public services holding residents' data"
+   ],
+   "nofit": [
+    "Services that hold no personal data",
+    "Internal tools covered by the employer's own staff data process"
+   ],
+   "alternative": "Inside a larger organization, the records or privacy office may run requests centrally; the team still keeps its system list current."
+  },
+  "example": {
+   "answer": "Self-service deletion cleared a Larkway rider's data from five systems in a day.",
+   "story": [
+    "A rider decides to leave Larkway. They choose \"delete my account\" in the app's settings and sign in again to confirm it is them.",
+    "A job works through the list of systems that Wen, the data lead, keeps. It removes the rider's profile and saved places from the app's database, removes the saved card at the payments provider, clears their messages from the support tool, deletes their events from analytics and takes them off the email list.",
+    "Invoices are kept seven years for tax, as the privacy notice says, and backups expire within 35 days. The log records each step.",
+    "Before this, deletion requests went to a shared inbox and often missed the support tool."
+   ],
+   "timeline": [
+    {
+     "when": "Day 0",
+     "what": "Rider deletes account"
+    },
+    {
+     "when": "Day 1",
+     "what": "Five systems cleared"
+    },
+    {
+     "when": "Day 35",
+     "what": "Backups expire"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "legal-hold",
+    "term": "Legal hold",
+    "def": "An instruction to keep certain records, even past their normal deletion date, because of a lawsuit, investigation or audit."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Art. 12 GDPR: response times and identity checks",
+    "url": "https://gdpr-info.eu/art-12-gdpr/"
+   },
+   {
+    "title": "Report on the right to erasure, February 2026 (European Data Protection Board, PDF)",
+    "url": "https://www.edpb.europa.eu/system/files/documents/2026-02/edpb_cef-report_2025_right-to-erasure_en.pdf"
+   },
+   {
+    "title": "California Consumer Privacy Act (California Attorney General)",
+    "url": "https://oag.ca.gov/privacy/ccpa"
+   },
+   {
+    "title": "California regulation 7022: Requests to delete (Cornell Law School)",
+    "url": "https://www.law.cornell.edu/regulations/california/11-CCR-7022"
+   },
+   {
+    "title": "Brazil's data protection law, LGPD, in English (ANPD, PDF)",
+    "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/outros-documentos-e-publicacoes-institucionais/lei-lgpd-em-ingles-atualizada-pos-lei-no-15-352-2026.pdf/@@display-file/file"
+   }
+  ],
+  "source_note": "Drawn from GDPR Article 12, the European Data Protection Board's 2026 report on erasure, the California Attorney General, California regulation 7022 and Brazil's LGPD, read 24 December 2026. Deadlines and exceptions change; confirm for each country served."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-23",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Content written after the check against outside frameworks: US Digital Services Playbook play 11, EnterpriseReady GDPR"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Data lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": [
+   "Deadlines confirmed 29 December 2026: GDPR one month, California 45 calendar days, Brazil 15 days. Other US states vary. Recheck in December 2027, and when a new market is added"
+  ]
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "General practice",
+  "reach": "Any team",
+  "travels": "Practice travels"
+ },
+ "roles": {
+  "does": "dl",
+  "works_with": [
+   "rec",
+   "legal",
+   "sup"
+  ]
+ },
+ "fit": {
+  "applies_if": {
+   "any": [
+    "outside_users",
+    "staff_users"
+   ]
+  },
+  "matters_more": [
+   "charges",
+   "public_sector"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "Requests left in a shared inbox past the deadline",
+   "Deleting from the database but not from other tools or vendors",
+   "No check that the requester is the person",
+   "Restoring a backup without repeating the deletions",
+   "Sending an export that includes other people's details"
+  ],
+  "key_questions": [
+   "Where does a data request go, and when is it due?",
+   "Which systems hold this person's data?"
+  ],
+  "signs": [
+   "Requests are logged and answered on time",
+   "Deletion reaches every listed system"
+  ],
+  "measure": "Share of requests answered within the deadline",
+  "depends_on": [
+   "C110",
+   "C138"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Tool",
+    "text": "One route for requests to see, correct, download or delete data: self-service download and delete for account holders, a form handled by staff, or both. People without an account can use it too."
+   },
+   {
+    "kind": "Record",
+    "text": "A log of every request, with the date it arrived, the legal due date, what was done and when it closed."
+   },
+   {
+    "kind": "Record",
+    "text": "A list of every system and vendor that holds personal data. It says when backups expire, and deletions are repeated on any restored backup."
+   },
+   {
+    "kind": "Written rule",
+    "text": "Check that the requester is the right person, asking for no more than needed. Take other people's details out of an export and send it securely."
+   },
+   {
+    "kind": "People",
+    "text": "Legal counsel confirms the deadline for each place served, says what must be kept, and agrees on the wording of a refusal."
+   }
+  ],
+  "status": {
+   "have": "One route takes every request. The requester is checked, the answer goes out by the legal due date, and corrections and deletions reach every listed system, vendor and restored backup. Anything kept has a legal reason.",
+   "partial": "Part of this works, but requests can miss the due date, go unlogged or skip the identity check, or a correction or deletion misses some systems, vendors or backups.",
+   "missing": "There is no set route, log or list of systems, and a request depends on whoever opens it."
+  },
+  "proof": [
+   {
+    "look_at": "A made-up person",
+    "how": "Put a made-up person in every listed system. Ask for their data as a stranger, which is refused. Then, as that person, ask for a download, a correction and a deletion. The export holds only their data, and afterward no system does.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "The request log",
+    "how": "Count the requests and how many were answered by the due date. Read only the dates, not what people asked. If there were none, use the test request.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "A restored backup",
+    "how": "On a separate copy, restore a backup made before the test deletion. Run the list of deletions again, and check that the made-up person is gone. Then delete the copy.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "The stranger was refused, the export and correction were right, and the made-up person was cleared from all six systems in a day, and from a restored backup. All nine requests this quarter were answered on time.",
+  "small_team": "A form and a spreadsheet log can replace self-service. The identity check, the due date and the list of systems stay the same."
+ },
+ "see_also": [
+  {
+   "framework": "EnterpriseReady",
+   "item": "GDPR",
+   "url": "https://www.enterpriseready.io/",
+   "match": "covered"
+  },
+  {
+   "framework": "US Digital Services Playbook",
+   "item": "Manage security and privacy through reusable processes",
+   "url": "https://playbook.usds.gov/",
+   "match": "covered"
+  }
+ ]
+}

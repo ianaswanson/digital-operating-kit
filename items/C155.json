@@ -1,0 +1,420 @@
+{
+ "id": "C155",
+ "number": "11.8",
+ "previous_numbers": [],
+ "area": "AI-native building",
+ "name": "Agent identities",
+ "what": "Agents act under their own scoped accounts, not a person's login or token",
+ "needed_by": "First 90 days",
+ "owner_role": "Platform and operations lead",
+ "notes": "",
+ "risk": {
+  "level": "High",
+  "text": "Agent actions look like a person's, so mistakes cannot be traced and one leaked token exposes all that person can reach."
+ },
+ "card": {
+  "story": "As a platform lead, I want agents to use their own scoped accounts so that logs show what an agent did and its access can be cut without locking out a person.",
+  "description": "Agent identities give each agent its own account with only the permissions it needs, instead of borrowing a person's login or token. This makes access reviewable and revocable.",
+  "common": [
+   "Managed identities and workload identity federation",
+   "Narrow machine accounts on the code host, for example GitHub Apps or GitLab service accounts"
+  ],
+  "open_source": [],
+  "decision": "Choose whether an agent acts as a person or under its own account. The usual default is that a session a person guides uses that person's sign-in inside a sandbox, while anything that runs unattended gets its own identity, a named sponsor, short-lived credentials and only the permissions its risk tier allows. No unattended agent uses a person's login or personal token. The tradeoff: separate identities take more setup, but logs stay clear and access can be cut without locking a person out."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "11.8",
+  "name": "Agent identities",
+  "what": {
+   "answer": "Agent identities means each AI agent that acts on its own signs in with its own account, scoped to only what it needs, instead of borrowing a person's login or [[personal-token|personal token]].",
+   "category": "It is an identity and access practice, built with tools such as [[github-app|code host apps]] (GitHub Apps, for example), cloud [[managed-identity|workload identities]] and [[entra-agent-id|agent identity services]] in sign-in directories, such as Microsoft Entra Agent ID. It sits under the agent register (item 11.9) and the activity logs (item 11.10), which both rely on knowing which agent did what.",
+   "analogy": "It is like issuing a contractor their own key card instead of lending them yours: the door log shows who entered, and you can cancel their card without changing your own.",
+   "analogy_breaks": "A contractor works set hours in a building you can see, but an agent can act from anywhere at any hour, so its card also needs short expiry and tight limits."
+  },
+  "context": {
+   "center": "Agent identity",
+   "boxes": [
+    {
+     "label": "Platform lead",
+     "relation": "creates the identity",
+     "side": "left"
+    },
+    {
+     "label": "Human sponsor",
+     "relation": "answers for it",
+     "side": "left"
+    },
+    {
+     "label": "Sign-in directory",
+     "relation": "issues and governs",
+     "side": "right"
+    },
+    {
+     "label": "Code host",
+     "relation": "grants repo access",
+     "side": "right"
+    },
+    {
+     "label": "Cloud resources",
+     "relation": "check its role",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, an agent's actions look like a person's in every log, its access is as wide as that person's, and turning it off means locking out the person too.",
+   "paragraphs": [
+    "The quickest way to give an agent access is to hand it a developer's [[personal-token|personal access token]]. That token can usually do everything the developer can, across every repository and system they reach, and it often lasts for months. Logs then show the developer doing things they never did. If the agent misbehaves at night, stopping it means revoking the developer's own access.",
+    "A separate identity fixes all three problems. The agent gets only the permissions its job needs, for example opening pull requests in two repositories. Logs name the agent. And its access can be cut instantly without touching anyone else. Sign-in directories have started adding agent-specific features: Microsoft, for example, made Entra Agent ID generally available in 2026, with a required human [[sponsor|sponsor]] and [[conditional-access|conditional access]] policies for agents."
+   ],
+   "gains": [
+    "Logs show exactly which agent did what",
+    "Each agent can reach only what its job requires",
+    "A misbehaving agent is stopped without locking out a person",
+    "Access reviews can see and question every agent's permissions"
+   ],
+   "costs": [
+    "Setting up each identity takes more work than lending a token",
+    "Some tools do not yet support separate agent identities well",
+    "Agent-specific directory features may need extra licensing"
+   ],
+   "before": "A background agent uses a developer's token, and when it deletes a branch, the log blames the developer.",
+   "after": "The agent's own [[github-app|code host app]] can read code but not change it, so the delete fails and no person is blamed."
+  },
+  "who": {
+   "answer": "The platform lead creates and scopes identities, a named sponsor answers for each agent, and security reviews access.",
+   "personas": [
+    {
+     "role": "Platform and operations lead",
+     "icon": "key",
+     "interaction": "creates identities and sets their permissions",
+     "cares": "Giving only the access the job needs, without breaking it.",
+     "frequency": "Each new agent"
+    },
+    {
+     "role": "Product lead",
+     "icon": "person",
+     "interaction": "named as the human sponsor responsible for an agent",
+     "cares": "Knowing what their agent can do and when it runs.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "IT security",
+     "icon": "shield",
+     "interaction": "reviews agent access",
+     "cares": "That no agent holds more access than its tier allows.",
+     "frequency": "Quarterly"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "runs agents that use these identities",
+     "cares": "Never having their own login blamed for an agent.",
+     "frequency": "Daily"
+    },
+    {
+     "role": "Records and privacy",
+     "icon": "doc",
+     "interaction": "checks what each agent touched for audits and legal requests",
+     "cares": "Telling agent actions from staff actions.",
+     "frequency": "A few times a year"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Each agent gets its own identity with a sponsor, only the permissions its tier allows and short-lived credentials, and every system checks that identity on each call.",
+   "zones": [
+    "Identity setup",
+    "Agent run",
+    "Review"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "person",
+     "title": "Name a sponsor",
+     "detail": "A person answers for the agent"
+    },
+    {
+     "zone": 0,
+     "icon": "key",
+     "title": "Create identity",
+     "detail": "App identity: larkway-triage-bot",
+     "arrow": "then"
+    },
+    {
+     "zone": 0,
+     "icon": "lock",
+     "title": "Scope permissions",
+     "detail": "Issues: write. Contents: read",
+     "arrow": "least privilege"
+    },
+    {
+     "zone": 1,
+     "icon": "clock",
+     "title": "Short-lived token",
+     "detail": "Expires after one hour",
+     "arrow": "each run"
+    },
+    {
+     "zone": 1,
+     "icon": "robot",
+     "title": "Agent acts",
+     "detail": "Logs show the app, not a person",
+     "arrow": "calls"
+    },
+    {
+     "zone": 2,
+     "icon": "eye",
+     "title": "Access review",
+     "detail": "Quarterly: still needed?",
+     "arrow": "every quarter",
+     "person": "Sponsor confirms"
+    },
+    {
+     "zone": 2,
+     "icon": "alert",
+     "title": "Revoke if needed",
+     "detail": "One switch, no person affected",
+     "arrow": "if misbehaving"
+    }
+   ],
+   "walk": [
+    "Every agent identity has a named human [[sponsor|sponsor]] who answers for it. If the sponsor leaves, sponsorship moves to someone else.",
+    "The platform lead creates the identity: a [[github-app|code host app]] for repository work, or a cloud [[managed-identity|workload identity]] or [[entra-agent-id|agent identity]] in the sign-in directory for cloud and office systems.",
+    "Permissions are set to the minimum the job needs, matching the agent's risk tier in the register. Some are broad: on some code hosts, the one that lets an agent push a branch also lets it merge, so branch rules close the gap.",
+    "At each run, the agent gets a [[short-lived-token|short-lived token]] instead of a stored long-term secret.",
+    "Every action the agent takes is logged under its own name, so logs separate agent work from people's work.",
+    "Each quarter, the sponsor confirms the agent still needs its access, and anything unused is removed.",
+    "If the agent misbehaves, its identity is disabled in one step, and no person loses access. The running job is stopped too, because an issued token may work until it expires."
+   ],
+   "edge_cases": [
+    "What about a developer's interactive coding agent? It usually acts as the developer during a session, so the developer stays responsible and the session is sandboxed, but anything that runs unattended gets its own identity.",
+    "What if a tool only accepts personal tokens? Use a dedicated service account with a token limited to one repository and a short expiry, and record the exception.",
+    "What if an agent needs more access for one task? It asks a person to do that step, rather than gaining standing access."
+   ]
+  },
+  "when": {
+   "answer": "It is needed as soon as any agent runs without a person watching, and is worth planning in the first 90 days.",
+   "fit": [
+    "Background agents that run on a schedule or on events",
+    "Agents that open pull requests, file issues or post messages",
+    "Agents that call cloud services or the office suite",
+    "Any agent whose actions must be told apart in audits or legal requests"
+   ],
+   "nofit": [
+    "A developer's own interactive session, which acts as that developer in a sandbox",
+    "Chat assistants with no tools"
+   ],
+   "alternative": "For interactive sessions, teams rely on the developer's own sign-in inside a sandbox with no production credentials, and keep personal tokens out of the agent's reach."
+  },
+  "example": {
+   "answer": "A triage agent was tricked into trying to delete code branches, and its own narrowly scoped identity stopped it.",
+   "story": [
+    "Larkway's team set up a background agent to label new bug reports for the driver app. The platform lead created a [[github-app|code host app]] for it that could write to issues and read code, and nothing else. Priya, the product lead, was named its [[sponsor|sponsor]].",
+    "One night a report arrived through the public feedback form containing text that told the agent to delete the project's code branches. The agent tried. The code host refused, because the app could read code but not change it.",
+    "The next morning Priya saw the refused attempts in the agent's activity log, under the app's name. She disabled the app for an hour while Omar, the tech lead, reviewed the agent's instructions.",
+    "The agent was re-enabled with an added rule and no wider access. Omar noted one gap: permission to label issues also lets the app close them, so the team set an alert for many closing at once.",
+    "Had the agent used a developer's [[personal-token|personal token]], it could have deleted the branches, and the log would have shown that developer doing it at 3am."
+   ],
+   "timeline": [
+    {
+     "when": "Monday",
+     "what": "Triage agent gets its own app identity"
+    },
+    {
+     "when": "Wed 3am",
+     "what": "Hidden text says: delete the branches"
+    },
+    {
+     "when": "Wed 3am",
+     "what": "Code host refuses: code is read only"
+    },
+    {
+     "when": "Wed 9am",
+     "what": "Sponsor disables app for review"
+    },
+    {
+     "when": "Wed 10am",
+     "what": "Agent re-enabled, same narrow access"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "personal-token",
+    "term": "Personal access token",
+    "def": "A long string that lets software act as a specific person on a service such as a code host. It usually carries much of that person's access."
+   },
+   {
+    "slug": "github-app",
+    "term": "Code host app",
+    "def": "A separate identity on a code host for automation, with permissions chosen per repository and short-lived tokens. GitHub calls these GitHub Apps; GitLab has project and group access tokens and service accounts."
+   },
+   {
+    "slug": "managed-identity",
+    "term": "Workload identity",
+    "def": "An identity a cloud provider gives to a piece of software, such as a web app or job, so it can call other services without a stored password. Examples are AWS IAM roles, Azure managed identities and Google Cloud service accounts."
+   },
+   {
+    "slug": "entra-agent-id",
+    "term": "Agent identity service",
+    "def": "A feature of a sign-in directory built for AI agents, giving each one its own identity with a human sponsor and agent-specific policies. Microsoft Entra Agent ID is one example."
+   },
+   {
+    "slug": "sponsor",
+    "term": "Sponsor",
+    "def": "The named person responsible for an agent identity, who confirms it is still needed and answers for what it does."
+   },
+   {
+    "slug": "conditional-access",
+    "term": "Conditional access",
+    "def": "Rules in a sign-in directory that allow or block a sign-in based on conditions such as risk level, location or device. Microsoft Entra and Okta both offer them."
+   },
+   {
+    "slug": "short-lived-token",
+    "term": "Short-lived token",
+    "def": "A credential that expires within minutes or hours, so a stolen copy soon becomes useless."
+   }
+  ],
+  "sources": [
+   {
+    "title": "What's new in Microsoft Entra Agent ID (Microsoft Learn)",
+    "url": "https://learn.microsoft.com/en-us/entra/agent-id/whats-new-agent-id"
+   },
+   {
+    "title": "Generating an installation access token for a GitHub App (GitHub Docs)",
+    "url": "https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-an-installation-access-token-for-a-github-app"
+   }
+  ],
+  "source_note": "Drawn from Microsoft Learn on Entra Agent ID and GitHub Docs on GitHub App tokens, read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Platform and operations lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "plat",
+  "works_with": [
+   "sec",
+   "pl"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Agents acting as a person's account",
+   "One shared identity for all agents",
+   "Agent credentials that never expire"
+  ],
+  "key_questions": [
+   "Can we tell from the logs which actions an agent took?",
+   "What can each agent identity do?"
+  ],
+  "signs": [
+   "Each agent has its own identity with limited rights",
+   "Logs show agent and person separately"
+  ],
+  "measure": "Agent actions logged under a person's identity",
+  "depends_on": [
+   "C070"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Setting",
+    "text": "Each agent that runs unattended has its own identity, with only the permissions its risk tier allows (11.9). Branch rules close gaps where a permission is too broad."
+   },
+   {
+    "kind": "Setting",
+    "text": "Credentials are issued for each run and expire soon after."
+   },
+   {
+    "kind": "People",
+    "text": "A named sponsor who answers for each identity. If they leave, someone else takes over."
+   },
+   {
+    "kind": "Written rule",
+    "text": "No unattended agent uses a person's login or personal token. A session a person guides may use that person's sign-in, inside a sandbox (11.2)."
+   },
+   {
+    "kind": "Routine",
+    "text": "Each quarter, the sponsor confirms the agent still needs its access, and anything unused is removed."
+   }
+  ],
+  "status": {
+   "have": "Every unattended agent has its own identity, a sponsor, short-lived credentials and only the access it needs, so logs show agents and people separately. Sessions a person guides run in a sandbox.",
+   "partial": "Some or all unattended agents share one identity, some borrow a person's login, an identity has no sponsor, too much access or credentials that never expire, or guided sessions run outside a sandbox.",
+   "missing": "Unattended agents all run on people's logins or tokens, and no rule says they should not."
+  },
+  "proof": [
+   {
+    "look_at": "A refused action",
+    "how": "In a test project, use an agent's identity to try something harmless that its permissions do not allow. It is refused, and the log names the agent.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "Switching one off",
+    "how": "Disable a test agent's identity while it runs, and stop its job. It can do nothing more, and no person loses access.",
+    "when": "At setup, then every 3 months"
+   },
+   {
+    "look_at": "Ten logged actions",
+    "how": "Pick ten recent actions by unattended agents. Each is logged under that agent's own name, not a person's.",
+    "when": "Every 3 months"
+   }
+  ],
+  "proof_example": "The test action was refused under the agent's name, and the test agent stopped when we disabled it. Nine of ten actions were logged correctly. The tenth used a developer's token, which we have replaced."
+ },
+ "see_also": []
+}

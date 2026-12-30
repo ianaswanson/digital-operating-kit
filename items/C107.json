@@ -1,0 +1,432 @@
+{
+ "id": "C107",
+ "number": "7.11",
+ "previous_numbers": [],
+ "area": "Security and compliance",
+ "name": "Offboarding",
+ "what": "Access removed the day someone leaves, after what they owned (repos, agents, secrets, admin seats) is handed over",
+ "needed_by": "First 90 days",
+ "owner_role": "Platform and operations lead",
+ "notes": "",
+ "risk": {
+  "level": "High",
+  "text": "A departed person keeps working logins, or their repos, agents and secrets are left with nobody able to run them."
+ },
+ "card": {
+  "story": "As a platform lead, I want access removed the day someone leaves, after their repos, agents and secrets are handed over, so that nothing breaks and nothing stays open.",
+  "description": "Offboarding is a checklist: first transfer ownership of what the person ran, then remove their accounts, tokens and admin seats the same day and rotate shared secrets.",
+  "common": [
+   "Offboarding checklist triggered by the HR exit",
+   "Code host member removal and token review (GitHub, GitLab or Bitbucket)"
+  ],
+  "open_source": [],
+  "decision": "Choose when offboarding starts, and what must be handed over before access ends. The usual default is to start when notice is given: move repositories, agents, scheduled jobs and admin seats to new owners, then on the last day disable the account, remove code host membership and rotate any secret the person could see. For a sudden exit, remove access first and hand over from the inventory. The tradeoff: cutting access early is safer but can break jobs tied to the person, which team-owned resources and secrets prevent."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "7.11",
+  "name": "Offboarding",
+  "what": {
+   "answer": "Offboarding is the checklist run when someone leaves the team: first hand over everything they owned, then remove all their accounts, tokens and admin seats on their last day, and change any shared secrets they knew.",
+   "category": "It is a process tied to the HR exit date, partly automated with identity tools. It is the mirror of onboarding and sits next to [[access-review|access reviews]], which catch anything offboarding missed.",
+   "analogy": "It is like a shift handover in a hospital: the patient list is passed to a named person before the outgoing nurse leaves, and their badge stops working at the door.",
+   "analogy_breaks": "A nurse hands over a few patients, but a developer may own repositories, cloud resources, AI agents and secrets that nobody else knows exist."
+  },
+  "context": {
+   "center": "Offboarding",
+   "boxes": [
+    {
+     "label": "HR exit date",
+     "relation": "starts the clock",
+     "side": "left"
+    },
+    {
+     "label": "Leaving person",
+     "relation": "hands over work",
+     "side": "left"
+    },
+    {
+     "label": "Platform lead",
+     "relation": "runs the checklist",
+     "side": "left"
+    },
+    {
+     "label": "Identity provider",
+     "relation": "disables the account",
+     "side": "right"
+    },
+    {
+     "label": "Code host and cloud",
+     "relation": "remove access",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, a departed person keeps working logins, or their repositories, agents and secrets are left with nobody able to run them.",
+   "paragraphs": [
+    "There are two ways offboarding fails. The first is leaving doors open: the person's account on the code host stays in the organization, a token they created keeps working, or they still know the password to a shared admin account. Even with a friendly departure, that is a risk if their laptop or account is later compromised.",
+    "The second is cutting too fast. If their account is deleted before handover, the AI agent they set up stops running, the nightly data job owned by their account fails, and the domain renewal emails go to a dead inbox. On a small team, one person leaving can take a whole service with them. The checklist does the handover first and the removal second, both on a known date."
+   ],
+   "gains": [
+    "No working access remains after the last day",
+    "Services keep running because ownership moved first",
+    "Shared secrets are rotated, so old knowledge is useless",
+    "A dated record shows what was removed and when"
+   ],
+   "costs": [
+    "The handover takes time in the person's final weeks",
+    "Automating leaver steps in the identity tool can need a higher license tier",
+    "Rotating shared secrets can briefly disrupt services"
+   ],
+   "before": "A developer leaves, and three weeks later the nightly price data import fails because it ran under their account.",
+   "after": "The import moves to a team-owned identity before they go, and their access ends at 5pm on their last day."
+  },
+  "who": {
+   "answer": "The platform lead runs it, the leaving person and their manager do the handover, and HR and whoever runs the identity provider handle the central account.",
+   "personas": [
+    {
+     "role": "Platform and operations lead",
+     "icon": "shield",
+     "interaction": "runs the checklist and removes access",
+     "cares": "That nothing stays open and nothing breaks.",
+     "frequency": "Each departure"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "the leaving developer lists and hands over what they own",
+     "cares": "A clean handover so their work survives.",
+     "frequency": "Once"
+    },
+    {
+     "role": "Team manager",
+     "icon": "people",
+     "interaction": "approves the handover and new owners",
+     "cares": "That every piece of work has a new name on it.",
+     "frequency": "Each departure"
+    },
+    {
+     "role": "Human resources",
+     "icon": "building",
+     "interaction": "sets the exit date that starts the process",
+     "cares": "Accurate dates and a respectful exit.",
+     "frequency": "Each departure"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "person",
+     "interaction": "never sees it but feels it when it fails",
+     "cares": "That services keep working when staff change.",
+     "frequency": "Only when something breaks"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Starting from the exit date, the team inventories what the person owns, transfers it, then removes access everywhere on the last day and rotates shared secrets.",
+   "zones": [
+    "Before last day",
+    "Last day",
+    "After"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "flag",
+     "title": "Exit date set",
+     "detail": "HR enters the leave date"
+    },
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "List what they own",
+     "detail": "Repos, agents, jobs, secrets",
+     "arrow": "2 weeks out"
+    },
+    {
+     "zone": 0,
+     "icon": "people",
+     "title": "Transfer ownership",
+     "detail": "New owner named for each item",
+     "arrow": "hand over",
+     "person": "Manager approves"
+    },
+    {
+     "zone": 1,
+     "icon": "lock",
+     "title": "Disable account",
+     "detail": "Directory leaver workflow 5pm",
+     "arrow": "last day"
+    },
+    {
+     "zone": 1,
+     "icon": "git",
+     "title": "Remove from source",
+     "detail": "Org member and their tokens",
+     "arrow": "same day"
+    },
+    {
+     "zone": 1,
+     "icon": "key",
+     "title": "Rotate secrets",
+     "detail": "Shared keys renewed in vault",
+     "arrow": "same day"
+    },
+    {
+     "zone": 2,
+     "icon": "check",
+     "title": "Confirm and record",
+     "detail": "Checklist saved to the repo",
+     "arrow": "next day"
+    }
+   ],
+   "walk": [
+    "HR records the exit date. That date drives every later step, so the team is never surprised.",
+    "About two weeks before, the person and the platform lead list everything they own or run: [[repository|repositories]], scheduled data jobs, AI agents, cloud resources, [[secret|secrets]], admin seats on tools, and any account or token in their name.",
+    "Each item gets a new named owner. Jobs and agents that ran under the person's own account move to a [[workload-identity|workload identity]] owned by the team. Their manager approves the list.",
+    "On the last day, the [[identity-provider|identity provider]] disables the account. Some, such as Microsoft Entra ID or Okta, can run a [[lifecycle-workflow|leaver workflow]] that does this automatically, removes group memberships, ends sign-in sessions and emails the manager; others, such as Google Workspace, use an add-on or a script. Before licenses are removed, the leaver's mailbox and files are kept or moved as the retention schedule says (8.12), because some directories delete them a set number of days later.",
+    "The platform lead removes them from the organization on the code host, which also stops their [[personal-access-token|personal access tokens]] from reaching its repositories, and checks for outside collaborator access.",
+    "Any secret the person could see, such as a shared API key stored in a [[secrets-vault|secrets vault]], is replaced with a new one, so knowing the old value is no longer useful. The platform lead also removes access keys and SSH keys, local accounts in tools outside single sign-on and app connections the person approved, and collects or wipes the company laptop and phone.",
+    "The next day, the platform lead ticks off the checklist, saves it with the date, and checks that every handed-over job ran overnight."
+   ],
+   "edge_cases": [
+    "What if someone is let go or leaves suddenly? HR and the platform lead agree on the moment, access is removed then, and the handover is done from the inventory.",
+    "What if they move to another team in the company? It is a mover, not a leaver: team access is removed but the work account stays.",
+    "What if they were one of two owners on a critical account? A replacement second owner is added before they are removed.",
+    "What about their laptop and phone? They are returned and wiped. See Staff device security (7.15)."
+   ]
+  },
+  "when": {
+   "answer": "It is needed before the first person leaves or changes role, which on any team comes sooner than expected.",
+   "fit": [
+    "Staff leaving the company or moving teams",
+    "Contractors and consultants at the end of a project",
+    "Interns at the end of a placement",
+    "AI agents and service accounts being retired"
+   ],
+   "nofit": [
+    "Short leave, where access is kept",
+    "Guests who were never given accounts"
+   ],
+   "alternative": "Without identity automation, the same checklist is run by hand from an issue template, which is common on small teams."
+  },
+  "example": {
+   "answer": "A data engineer leaving Larkway handed over two data jobs and an AI agent before their last day, and nothing broke after they left.",
+   "story": [
+    "A second data engineer at Larkway, who works with Leo, accepts a job at another company and gives three weeks' notice. HR records the last day as Friday 27 March.",
+    "In the second week, they and the tech lead build the inventory. It includes the [[repository|repository]] for the price estimate pipeline behind scheduled rides for business, a nightly job that loads past airport trip prices, an AI agent that triages new data issues, and a shared API key for a mapping service.",
+    "The job and the agent ran under the data engineer's own account, so the platform team moves both to a [[workload-identity|workload identity]] owned by the team. The data lead becomes owner of the repository. The manager approves the list.",
+    "At 5pm on the last day the account is disabled, the data engineer is removed from the code host, and the mapping key is rotated. On Monday the price job has run, the agent is still triaging issues, and riders booking next week's airport trips still see upfront prices.",
+    "Without the checklist, the job and the agent would have failed the night the account was disabled, or kept running under a former employee's name."
+   ],
+   "timeline": [
+    {
+     "when": "6 March",
+     "what": "Notice given, exit date recorded"
+    },
+    {
+     "when": "16 March",
+     "what": "Inventory of owned items done"
+    },
+    {
+     "when": "20 March",
+     "what": "Job and agent moved to team identity"
+    },
+    {
+     "when": "27 March 5pm",
+     "what": "Account disabled, key rotated"
+    },
+    {
+     "when": "30 March",
+     "what": "Overnight jobs confirmed running"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "access-review",
+    "term": "Access review",
+    "def": "A scheduled check, often quarterly, where owners confirm that everyone with access to a system still needs it."
+   },
+   {
+    "slug": "repository",
+    "term": "Repository",
+    "def": "A folder of files tracked by Git that keeps every version and who changed it."
+   },
+   {
+    "slug": "secret",
+    "term": "Secret",
+    "def": "Any value that grants access, such as a password, API key or token. Secrets are usually kept in a vault, not in code."
+   },
+   {
+    "slug": "identity-provider",
+    "term": "Identity provider",
+    "def": "The service that holds staff accounts and groups and handles sign-in to other tools, for example Okta, Google Workspace or Microsoft Entra ID."
+   },
+   {
+    "slug": "lifecycle-workflow",
+    "term": "Leaver workflow",
+    "def": "A set of automatic tasks an identity provider runs when someone joins, moves or leaves, such as disabling the account or removing licenses, based on dates in their record."
+   },
+   {
+    "slug": "personal-access-token",
+    "term": "Personal access token",
+    "def": "A long string that works like a password for the code host, used by scripts and tools on a person's behalf."
+   },
+   {
+    "slug": "secrets-vault",
+    "term": "Secrets vault",
+    "def": "A service for storing secrets, keys and certificates, with access control and a log of who read what.",
+    "example": "for example AWS Secrets Manager, Azure Key Vault or HashiCorp Vault"
+   },
+   {
+    "slug": "workload-identity",
+    "term": "Workload identity",
+    "def": "An identity that a cloud platform gives to a program, such as a scheduled job, so it can sign in without a stored password and does not depend on one person's account."
+   }
+  ],
+  "sources": [
+   {
+    "title": "What are lifecycle workflows? (Microsoft Learn)",
+    "url": "https://learn.microsoft.com/en-us/entra/id-governance/what-are-lifecycle-workflows"
+   },
+   {
+    "title": "Roles in an organization (GitHub Docs)",
+    "url": "https://docs.github.com/en/organizations/managing-peoples-access-to-your-organization-with-roles/roles-in-an-organization"
+   }
+  ],
+  "source_note": "Drawn from Microsoft Learn on leaver workflows and GitHub Docs on organization roles, read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Pointer added to the new item C233 Staff device security"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Platform and operations lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "General practice",
+  "reach": "Any team",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "plat",
+  "works_with": [
+   "hr",
+   "tm"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Accounts left active for weeks after someone leaves",
+   "Forgetting tools outside single sign-on",
+   "Shared passwords not changed"
+  ],
+  "key_questions": [
+   "When someone leaves, is every access removed the same day?",
+   "Which tools are not behind single sign-on?"
+  ],
+  "signs": [
+   "Leavers lose all access on their last day",
+   "A checklist covers tools outside single sign-on"
+  ],
+  "measure": "Hours from leaving to last access removed",
+  "depends_on": [
+   "C070"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Routine",
+    "text": "When notice is given, human resources sends the exit date to the platform lead, and handover starts. This covers contractors, interns and people changing teams too."
+   },
+   {
+    "kind": "Record",
+    "text": "A list of what the person owns or runs: repositories, jobs, AI agents, secrets and admin seats. Each gets a new owner, and anything running under their own account moves to a team one."
+   },
+   {
+    "kind": "Written rule",
+    "text": "A last-day checklist: disable the account, end sessions, remove code host membership, tokens and keys, close tools outside single sign-on, change every secret they could see, and collect the laptop and phone."
+   },
+   {
+    "kind": "Written rule",
+    "text": "For a sudden exit, access goes first, at a moment agreed with human resources. Handover follows from the list."
+   },
+   {
+    "kind": "Written rule",
+    "text": "The leaver's mailbox and files are kept or moved as the retention schedule says (8.12), before any license is removed."
+   }
+  ],
+  "status": {
+   "have": "One checklist covers every tool, including those outside single sign-on, and is used for everyone who leaves. Their work gets a new owner, all access ends on the last day, and secrets they could see are changed.",
+   "partial": "Accounts get closed, but late or without a full checklist, so some tools, shared secrets, jobs or agents are missed.",
+   "missing": "There is no checklist, and access is removed only if someone remembers."
+  },
+  "proof": [
+   {
+    "look_at": "A practice leaver",
+    "how": "Give a test account everyday access, a token and a login outside single sign-on. Run the checklist on it, then try all three. Each is refused.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "Recent exits",
+    "how": "The platform lead compares each last day with the time the final access was removed, and shares only the hours, not names. If nobody left, use the practice leaver.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "Jobs without an owner",
+    "how": "List the owner of every repository, scheduled job, agent and admin seat. Each one is a current team member.",
+    "when": "Every 3 months"
+   }
+  ],
+  "proof_example": "The practice leaver was locked out of the main account and the token, but the design tool still worked, so it is now on the checklist. Both exits this quarter were finished within three hours.",
+  "small_team": "On a team of two, the person staying must already be able to get into everything (7.6). Run the same checklist by hand from a saved template."
+ },
+ "see_also": []
+}

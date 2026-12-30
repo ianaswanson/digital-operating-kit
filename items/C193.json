@@ -1,0 +1,406 @@
+{
+ "id": "C193",
+ "number": "14.4",
+ "previous_numbers": [],
+ "area": "Data engineering and platform",
+ "name": "Transformations as code",
+ "what": "Every cleaning and modeling step written as reviewed, tested, version-controlled code",
+ "needed_by": "Before first launch",
+ "owner_role": "Data engineer",
+ "notes": "Added 22 Dec 2026. Applies when the team runs its own data platform or lake.",
+ "risk": {
+  "level": "Medium",
+  "text": "Business logic hides in notebooks and report formulas, so nobody can review it, test it or explain a number."
+ },
+ "card": {
+  "story": "As an analyst, I want every cleaning and calculation step in reviewed, tested code so that I can explain and trust any number we publish.",
+  "description": "Transformations from raw to curated tables live as SQL or Python files in a repository, reviewed by pull request, tested on every change and documented next to the code.",
+  "common": [
+   "dbt v2 (free to use, but proprietary to Fivetran, which merged with dbt Labs in 2026)",
+   "Snowflake Dynamic Tables"
+  ],
+  "open_source": [
+   "dbt OSS and dbt Core v1 (Apache 2.0)",
+   "SQLMesh (Apache 2.0)",
+   "SQLFluff (MIT): SQL linter"
+  ],
+  "decision": "Choose where transformation logic lives and how it is checked. The usual default is SQL or Python files in the team's source control, using a tool such as dbt or SQLMesh or the warehouse's own SQL, with tests on keys and required columns run on every pull request, and no business logic in report formulas. The tradeoff: the team must learn Git workflows for SQL, which analysts often resist at first."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "14.4",
+  "name": "Transformations as code",
+  "what": {
+   "answer": "Transformations as code means every step that cleans, joins or calculates data is written as SQL or Python in a repository, reviewed by pull request and tested automatically before it runs in production.",
+   "category": "It is a practice, usually supported by a tool such as [[dbt|dbt]] or SQLMesh. It applies software engineering habits to the logic between raw and curated data. It sits between ingestion and reporting. What one row stands for, and how tables and columns are named, is settled in the data modeling standards (14.21).",
+   "analogy": "It is like a published recipe in a commercial kitchen: anyone can follow it, changes are tasted and approved, and every plate comes out the same.",
+   "analogy_breaks": "A cook can adjust a recipe by taste on the night, but a transformation change only reaches production after review and tests."
+  },
+  "context": {
+   "center": "Transformations",
+   "boxes": [
+    {
+     "label": "Raw layer",
+     "relation": "input",
+     "side": "left"
+    },
+    {
+     "label": "Code repository",
+     "relation": "holds the code",
+     "side": "left"
+    },
+    {
+     "label": "CI tests",
+     "relation": "check every change",
+     "side": "right"
+    },
+    {
+     "label": "Curated tables",
+     "relation": "output",
+     "side": "right"
+    },
+    {
+     "label": "Docs and lineage",
+     "relation": "generated from it",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, business logic hides in notebooks, spreadsheets and report formulas, so nobody can review it, test it or explain a number.",
+   "paragraphs": [
+    "In many companies the definition of 'active customer' or 'completed ride' lives inside a report formula one person wrote. When that person leaves, or two reports define it differently, nobody can say which is right or why.",
+    "Writing transformations as code puts every rule in one reviewed place. A [[pull-request|pull request]] shows exactly what changed. Tests check that keys are unique, required fields aren't empty and totals reconcile. Documentation and [[lineage|lineage]] are generated from the same code, so they stay current."
+   ],
+   "gains": [
+    "Every rule can be read, reviewed and explained",
+    "Changes are tested before they reach reports",
+    "History shows who changed a rule and why",
+    "Documentation stays in step with the logic"
+   ],
+   "costs": [
+    "Analysts must learn Git and pull requests",
+    "Small changes take a review step",
+    "Some quick spreadsheet fixes move into code"
+   ],
+   "before": "A report formula silently excludes refunded rides; another report doesn't.",
+   "after": "One reviewed model defines completed rides, with a test that refunded ones are excluded."
+  },
+  "who": {
+   "answer": "Data engineers and analysts write the code, the data lead reviews significant rules, and business owners use the results.",
+   "personas": [
+    {
+     "role": "Data engineer",
+     "icon": "code",
+     "interaction": "writes and tests transformation models",
+     "cares": "Fast feedback from tests.",
+     "frequency": "Daily"
+    },
+    {
+     "role": "Data lead",
+     "icon": "person",
+     "interaction": "approves changes to key definitions",
+     "cares": "That definitions match what the business agreed.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Finance and budget",
+     "icon": "money",
+     "interaction": "proposes and checks rule changes for revenue",
+     "cares": "Not being blocked for days, and getting the rule right.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "never sees the code but relies on its numbers",
+     "cares": "Being able to ask why a number changed.",
+     "frequency": "Monthly"
+    }
+   ]
+  },
+  "how": {
+   "answer": "An analyst changes a SQL model in a branch, opens a pull request, CI builds and tests it against development data, a reviewer approves, and the orchestrator runs it in production.",
+   "zones": [
+    "Developer",
+    "Source host",
+    "Data platform"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "code",
+     "title": "Edit a model",
+     "detail": "models/rides_completed.sql"
+    },
+    {
+     "zone": 0,
+     "icon": "check",
+     "title": "Add a test",
+     "detail": "unique, not_null, accepted_values",
+     "arrow": "cover"
+    },
+    {
+     "zone": 1,
+     "icon": "git",
+     "title": "Open pull request",
+     "detail": "Explains the rule change",
+     "arrow": "propose"
+    },
+    {
+     "zone": 1,
+     "icon": "gear",
+     "title": "CI builds",
+     "detail": "Runs models and tests in dev",
+     "arrow": "test"
+    },
+    {
+     "zone": 1,
+     "icon": "people",
+     "title": "Review",
+     "detail": "One approval, two for key rules",
+     "arrow": "review",
+     "person": "Reviewer approves"
+    },
+    {
+     "zone": 2,
+     "icon": "pipeline",
+     "title": "Deploy",
+     "detail": "Merged code runs nightly",
+     "arrow": "merge"
+    },
+    {
+     "zone": 2,
+     "icon": "doc",
+     "title": "Docs update",
+     "detail": "Lineage and definitions",
+     "arrow": "generate"
+    }
+   ],
+   "walk": [
+    "An analyst edits a SQL model in a branch, for example to exclude refunded rides from completed rides.",
+    "They add or update tests that prove the rule, such as 'no refunded status in this table'. In dbt, built-in tests such as unique and not_null cover the common checks.",
+    "They open a [[pull-request|pull request]] explaining why the rule changed.",
+    "CI (continuous integration) runs automatically on every proposed change. It builds the changed models and those that depend on them in the development area and runs the tests. For key tables it also compares the result with production, so the reviewer sees how many rows and totals would change.",
+    "A reviewer approves; changes to key definitions need the data lead too.",
+    "Once merged, the orchestrator runs the new code in production on its normal schedule.",
+    "Documentation and [[lineage|lineage]] are regenerated from the code."
+   ],
+   "edge_cases": [
+    "What if a test fails in production? Tables that depend on the failed one are not rebuilt, and the engineer is alerted. The failed table itself may already hold the bad rows, because tools such as [[dbt|dbt]] build first and test after. For key tables, build in a holding area, test, then swap the new version in.",
+    "What if a business team needs a quick fix today? Make a small pull request with a fast review, not an untracked edit.",
+    "What if logic must live in a report? Keep it to formatting; calculations belong in the model or in the shared metric definitions (14.15)."
+   ]
+  },
+  "when": {
+   "answer": "Use it for any transformation that feeds a shared or published dataset.",
+   "fit": [
+    "Logic behind curated or certified datasets",
+    "Definitions several reports share",
+    "Teams with more than one person editing logic",
+    "Numbers reported to the board, investors or customers"
+   ],
+   "nofit": [
+    "One-off exploration in a notebook",
+    "Throwaway analysis nobody else will reuse"
+   ],
+   "alternative": "Exploration can stay in notebooks, but anything that becomes recurring moves into the repository."
+  },
+  "example": {
+   "answer": "Moving the completed rides calculation into reviewed code ended a quarter of disagreement between two Larkway reports.",
+   "story": [
+    "The count of completed business rides in the board report was 2 percent lower than in the business team's dashboard. One report excluded fully refunded rides, the other didn't, and both formulas were buried in report files.",
+    "The data engineer wrote one model for completed rides in the repository, with the agreed rule for refunds and a test that totals reconcile with the payment records.",
+    "The pull request was reviewed by the data lead and by finance, who confirmed the rule matched how revenue is booked. The Head of Larkway for Business agreed it was the number she wanted to quote to customers.",
+    "Both reports now read the curated table. When the refund rule for driver no-shows changed the next year, the change was one reviewed pull request and every report updated overnight.",
+    "Without it, someone would have had to find and edit every report formula, and some would have been missed."
+   ],
+   "timeline": [
+    {
+     "when": "Q1",
+     "what": "Two reports differ by 2 percent"
+    },
+    {
+     "when": "Week 1",
+     "what": "One model with a reconcile test"
+    },
+    {
+     "when": "Week 2",
+     "what": "Finance approves the rule"
+    },
+    {
+     "when": "Q2",
+     "what": "Both reports read one table"
+    },
+    {
+     "when": "Next year",
+     "what": "Rule change is one pull request"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "dbt",
+    "term": "dbt",
+    "def": "A widely used tool for writing data transformations as SQL files with tests and documentation. Its open-source distribution is Apache 2.0; the full dbt v2 is free to use but proprietary to Fivetran, which merged with dbt Labs in 2026."
+   },
+   {
+    "slug": "pull-request",
+    "term": "Pull request",
+    "def": "A proposed change that others review and approve before it joins the main code."
+   },
+   {
+    "slug": "lineage",
+    "term": "Lineage",
+    "def": "A map showing which sources and steps each table or report is built from."
+   }
+  ],
+  "sources": [
+   {
+    "title": "dbt licensing (dbt Labs docs)",
+    "url": "https://docs.getdbt.com/docs/dbt-licensing.md"
+   },
+   {
+    "title": "Data tests (dbt docs)",
+    "url": "https://docs.getdbt.com/docs/build/data-tests"
+   }
+  ],
+  "source_note": "Drawn from the dbt Labs docs on licensing and data tests, read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-22",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Pointer added to data modeling standards (14.21)"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Data lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "de",
+  "works_with": [
+   "dl",
+   "fin"
+  ]
+ },
+ "fit": {
+  "applies_if": {
+   "any": [
+    "own_data_platform"
+   ]
+  },
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Transformations edited in a web console",
+   "No tests on transformations",
+   "Logic copied between reports"
+  ],
+  "key_questions": [
+   "Is every transformation in version control with tests?",
+   "Is shared logic written once?"
+  ],
+  "signs": [
+   "Transformations are code, reviewed and tested",
+   "Shared logic lives in one place"
+  ],
+  "measure": "Transformations without tests",
+  "depends_on": [
+   "C035"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Tool",
+    "text": "One repository that holds every transformation behind shared data, as query or script files, with its documentation beside it."
+   },
+   {
+    "kind": "Setting",
+    "text": "Every change goes through a pull request with an approval. Tests on keys and required columns run automatically and must pass. Only merged code runs in production."
+   },
+   {
+    "kind": "People",
+    "text": "A reviewer for every change, plus the data lead when a key definition changes."
+   },
+   {
+    "kind": "Written rule",
+    "text": "Shared logic is written once, in the repository or the shared metric definitions (14.15). Report formulas only handle formatting."
+   },
+   {
+    "kind": "Setting",
+    "text": "Key tables are built in a holding area, tested, then swapped in."
+   }
+  ],
+  "status": {
+   "have": "Every transformation behind shared data is code in the repository, reviewed and tested before it runs in production. No business logic is left in report formulas.",
+   "partial": "Some or all of the transformations are in the repository, but at least one skips review or tests, is edited straight in production, or has its logic in a report formula.",
+   "missing": "Cleaning and calculation steps live in notebooks, web consoles and report formulas. None are in a repository."
+  },
+  "proof": [
+   {
+    "look_at": "A bad change",
+    "how": "Open a pull request in which a test table made of invented rows repeats a key. The tests fail, and the change cannot be merged.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "Five live tables",
+    "how": "Pick five shared tables. The logic running in production matches the merged code, and the last change to each has an approval and passing tests.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "One number, traced",
+    "how": "Pick a number from a shared report and find the code that calculates it. The calculation is in one place, not in the report file.",
+    "when": "Every 3 months"
+   }
+  ],
+  "proof_example": "The repeated key blocked the merge. Four of five tables matched the merged code. The fifth had been edited by hand, so we put the edit through review. Completed orders traced to one file.",
+  "small_team": "One person working alone keeps the repository and the tests. For a change to a key number, ask someone who uses it, such as finance, to check the rule before it goes live. For other changes, ask someone outside the team to be the reviewer. Passing tests alone are not a review."
+ },
+ "see_also": []
+}

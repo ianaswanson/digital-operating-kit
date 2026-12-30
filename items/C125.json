@@ -1,0 +1,443 @@
+{
+ "id": "C125",
+ "number": "9.7",
+ "previous_numbers": [],
+ "area": "Running the team",
+ "name": "Onboarding guide",
+ "what": "A checklist and short guide that gets a new team member to shipping a small, real change in their first week",
+ "needed_by": "First 90 days",
+ "owner_role": "Team manager",
+ "notes": "",
+ "risk": {
+  "level": "Low",
+  "text": "New hires spend weeks finding their way before they can ship anything."
+ },
+ "card": {
+  "story": "As a new developer, I want a guide that gets me shipping a small change in my first week so that I become useful quickly and spot gaps in our setup.",
+  "description": "An onboarding guide covers accounts, access, tools, key services, a first starter task, and goals for the first 30, 60 and 90 days. Shipping a small real change early tests that the setup and docs actually work.",
+  "common": [
+   "Onboarding checklist in the team handbook",
+   "Dev containers, or a cloud development environment such as GitHub Codespaces or Coder",
+   "Starter tasks labeled in the work tracker",
+   "Buddy or pairing assignment",
+   "30, 60 and 90 day goals"
+  ],
+  "open_source": [
+   "Dev Containers spec and CLI (MIT)",
+   "Podman (Apache 2.0), container tool; an alternative to Docker Desktop, which larger companies and government must pay for"
+  ],
+  "decision": "Choose how much of a new person's first week is prepared for them and what counts as a finished start. The usual default is access requested before day one, a ready-made development environment, a buddy, and a small real change shipped by the end of the week, with the new hire fixing what the guide got wrong. Other roles get a task that suits their work. The tradeoff: this costs the buddy time and someone must keep the guide current, but without it each hire loses weeks."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "9.7",
+  "name": "Onboarding guide",
+  "what": {
+   "answer": "An onboarding guide is a checklist and short guide that takes a new team member from their first morning to shipping a small, real change to production within their first week.",
+   "category": "It is a process with a document behind it, usually one page in the [[team-handbook|team handbook]] plus a ready-made [[dev-container|dev container]] and a [[starter-task|starter task]]. It sits next to the company's HR onboarding, which covers pay and benefits, and covers the team-specific part: accounts, tools, services and how work flows.",
+   "analogy": "It is like the first shift for a new bus driver: a ride-along on a real route with a trainer, rather than a week of reading manuals.",
+   "analogy_breaks": "A bus route is the same every day, while a [[starter-task|starter task]] should be fresh and small each time so it tests the current setup, not last year's."
+  },
+  "context": {
+   "center": "Onboarding guide",
+   "boxes": [
+    {
+     "label": "New hire",
+     "relation": "follows the steps",
+     "side": "left"
+    },
+    {
+     "label": "Onboarding buddy",
+     "relation": "pairs and unblocks",
+     "side": "left"
+    },
+    {
+     "label": "IT and access",
+     "relation": "issues accounts",
+     "side": "right"
+    },
+    {
+     "label": "Source host",
+     "relation": "holds the starter task",
+     "side": "right"
+    },
+    {
+     "label": "Team handbook",
+     "relation": "explains the rules",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without a guide, a new hire spends weeks waiting for access and asking where things are, and the team never notices how broken its own setup is.",
+   "paragraphs": [
+    "Getting started on a software team takes many small steps: an account in the right organization on the source host, cloud access, a working laptop setup, access to the AI coding agents, the right chat channels, and knowing which services exist. Each step depends on someone remembering it. When nobody has written them down, a new person waits days for access and feels useless.",
+    "A guide lists every step in order with who does it. A [[starter-task|starter task]] that ends in a real deploy is the test. If the new person can ship it in a week, the setup and documentation work. If they cannot, the guide shows exactly where it broke, and the team fixes that step for the next person."
+   ],
+   "gains": [
+    "New people contribute in days instead of weeks",
+    "Access requests start before day one, so nobody waits",
+    "Each new hire tests the docs and finds broken steps",
+    "Buddies know what is expected of them"
+   ],
+   "costs": [
+    "Someone must keep the checklist current as tools change",
+    "A buddy loses some of their own time in the first week",
+    "A good [[starter-task|starter task]] must be found before each new person arrives"
+   ],
+   "before": "A new developer gets cloud access on day nine and ships nothing for a month.",
+   "after": "Access requests go out two weeks early, and the developer ships a text fix on day four."
+  },
+  "who": {
+   "answer": "The team manager owns the guide, the tech lead picks the first task, a buddy walks the new person through it, and IT and HR handle accounts and equipment.",
+   "personas": [
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "the new developer follows it from day one",
+     "cares": "Doing something useful quickly.",
+     "frequency": "First two weeks"
+    },
+    {
+     "role": "Tech lead",
+     "icon": "list",
+     "interaction": "picks the first task and fixes technical steps",
+     "cares": "That each hire leaves it better than they found it.",
+     "frequency": "Each new hire"
+    },
+    {
+     "role": "Platform and operations lead",
+     "icon": "key",
+     "interaction": "sets up accounts and permissions",
+     "cares": "Requests that name the right groups and an approver.",
+     "frequency": "Each new hire"
+    },
+    {
+     "role": "Team manager",
+     "icon": "building",
+     "interaction": "keeps the guide, requests access and agrees on the first goals",
+     "cares": "That the person is settled and useful in their first month.",
+     "frequency": "Each new hire"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "person",
+     "interaction": "never sees it but feels the fixes it ships",
+     "cares": "That bugs get fixed even when the team is growing.",
+     "frequency": "Without noticing"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Access is requested before the start date, a [[dev-container|dev container]] gives a working setup in minutes, and a buddy pairs on a small labeled [[issue|issue]] that the new person ships themselves.",
+   "zones": [
+    "Before day 1",
+    "First week",
+    "End of week"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "key",
+     "title": "Request access",
+     "detail": "Source, cloud, agents: 2 wks out",
+     "person": "Manager requests"
+    },
+    {
+     "zone": 0,
+     "icon": "flag",
+     "title": "Pick starter task",
+     "detail": "Label: good first issue",
+     "arrow": "prepare"
+    },
+    {
+     "zone": 1,
+     "icon": "person",
+     "title": "Meet the buddy",
+     "detail": "Day 1: tour of services",
+     "arrow": "day 1"
+    },
+    {
+     "zone": 1,
+     "icon": "laptop",
+     "title": "Open dev container",
+     "detail": "Built from devcontainer.json",
+     "arrow": "set up"
+    },
+    {
+     "zone": 1,
+     "icon": "doc",
+     "title": "Read the basics",
+     "detail": "Handbook, service overviews",
+     "arrow": "day 2"
+    },
+    {
+     "zone": 1,
+     "icon": "code",
+     "title": "Work the task",
+     "detail": "Pair with buddy, then solo",
+     "arrow": "day 3"
+    },
+    {
+     "zone": 2,
+     "icon": "git",
+     "title": "Ship to production",
+     "detail": "Normal review and deploy",
+     "arrow": "day 4 or 5"
+    },
+    {
+     "zone": 2,
+     "icon": "check",
+     "title": "Fix the guide",
+     "detail": "New hire edits broken steps",
+     "arrow": "feedback"
+    }
+   ],
+   "walk": [
+    "Two weeks before the start date, the manager requests the standard accounts: membership of the organization on the source host, cloud access groups, access to the AI coding agents, and chat channels. The request covers only what the first weeks need, and live customer data waits until security and privacy training is done.",
+    "The tech lead picks a small, real [[issue|issue]] and labels it good first issue. A text fix or a small bug works well.",
+    "On day one, the new person meets their buddy, who walks them through the team's services using the service overview pages.",
+    "They open the project in a [[cloud-dev-env|cloud development environment]] or on their laptop, which builds the [[dev-container|dev container]] from a file in the [[repository|repository]]. Tools and settings arrive already configured.",
+    "On day two, they read the [[team-handbook|team handbook]] pages on review rules and deploys, and the overview of each service.",
+    "They work the [[starter-task|starter task]], pairing with the buddy first, then alone.",
+    "They ship it through the normal [[pull-request|pull request]], review and deploy steps. No shortcuts, because the point is to test the real path.",
+    "Each step that confused them or failed gets fixed in the guide by the new person, in their first [[pull-request|pull request]] to the handbook. The manager then agrees goals for the first 30, 60 and 90 days and checks in at each point."
+   ],
+   "edge_cases": [
+    "What if access is not ready on day one? The buddy pairs on their own screen, and the guide records the delay so the next request goes out earlier.",
+    "What if the new person is a researcher or designer? Their [[starter-task|starter task]] fits their role, such as a small usability test, but it still ends with something real shipped or shared.",
+    "What if the deploy fails? That is useful. The team fixes the step, and the new person sees how incidents are handled."
+   ]
+  },
+  "when": {
+   "answer": "Write it before the first new hire arrives, and update it after every new hire, contractor or returning staff member.",
+   "fit": [
+    "Every new team member, including contractors",
+    "People moving in from another team in the company",
+    "Outside experts who need short-term access",
+    "Checking that the team's documentation actually works"
+   ],
+   "nofit": [
+    "Company-wide HR onboarding such as benefits and payroll, which HR runs",
+    "Deep training in a skill, which belongs in the [[training-plan|training plan]]",
+    "Visitors who need only read access to a dashboard"
+   ],
+   "alternative": "Short-term visitors get a one-page access note and a named contact instead of the full guide."
+  },
+  "example": {
+   "answer": "Larkway's second developer on the business team shipped a fix on day four and exposed two gaps in the setup, one of which the first developer had worked around without telling anyone.",
+   "story": [
+    "Before the second developer started in July, the manager sent the access requests from the guide. The tech lead labeled a small [[issue|issue]]: booking confirmation emails for scheduled rides left out the terminal when the pickup was at an airport with more than one.",
+    "On day one, the buddy walked through the team's services. The development environment opened in five minutes, but the database tool inside it failed. The first developer had installed it by hand months earlier and never mentioned it.",
+    "The new developer fixed the [[dev-container|dev container]] file as their first change, then paired on the email bug. On day four they shipped the fix through review and deploy. That afternoon, the emails told business travelers which terminal to wait at.",
+    "In their onboarding notes they flagged a second gap: the guide never mentioned how to request AI agent access, so they had waited two days. The tech lead added that step.",
+    "Without the guide and the [[starter-task|starter task]], the broken setup would have hit every future hire, and the agent access delay would have repeated."
+   ],
+   "timeline": [
+    {
+     "when": "2 weeks out",
+     "what": "Access requests sent"
+    },
+    {
+     "when": "Day 1",
+     "what": "Database tool failure found"
+    },
+    {
+     "when": "Day 2",
+     "what": "Dev container fix merged"
+    },
+    {
+     "when": "Day 4",
+     "what": "Terminal fix shipped to travelers"
+    },
+    {
+     "when": "Day 5",
+     "what": "Guide updated with agent access step"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "team-handbook",
+    "term": "Team handbook",
+    "def": "The team's written way of working: meetings, review rules, tools and norms, kept in version control."
+   },
+   {
+    "slug": "dev-container",
+    "term": "Dev container",
+    "def": "A ready-made development setup described in a file called devcontainer.json in the repository. Tools open it and get the same languages, tools and settings every time."
+   },
+   {
+    "slug": "cloud-dev-env",
+    "term": "Cloud development environment",
+    "def": "A service that runs a dev container on a cloud machine, so a developer can code in the browser or an editor without installing anything locally.",
+    "example": "for example GitHub Codespaces or Coder"
+   },
+   {
+    "slug": "starter-task",
+    "term": "Starter task",
+    "def": "A small, real piece of work chosen for a new person, sized to be finished and shipped in their first week."
+   },
+   {
+    "slug": "issue",
+    "term": "Issue",
+    "def": "A ticket describing one piece of work, such as a bug or a small feature. Labels like good first issue help people find suitable ones."
+   },
+   {
+    "slug": "repository",
+    "term": "Repository",
+    "def": "A folder of files tracked by Git that keeps every past version and who changed it."
+   },
+   {
+    "slug": "pull-request",
+    "term": "Pull request",
+    "def": "A request to merge a set of changes into the main version of the files. Teammates read it, comment and approve before it is merged."
+   },
+   {
+    "slug": "training-plan",
+    "term": "Training plan",
+    "def": "The written schedule of what each person will learn next, how, and with how much work time set aside."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Introduction to dev containers (GitHub Docs)",
+    "url": "https://docs.github.com/en/codespaces/setting-up-your-project-for-codespaces/adding-a-dev-container-configuration/introduction-to-dev-containers"
+   },
+   {
+    "title": "Encouraging helpful contributions with labels (GitHub Docs)",
+    "url": "https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/encouraging-helpful-contributions-to-your-project-with-labels"
+   }
+  ],
+  "source_note": "Drawn from GitHub Docs on dev containers and issue labels, as one example of a source host. Page dated 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Example's first bug changed to fit a July start"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Team manager",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "General practice",
+  "reach": "Any team",
+  "travels": "As code: reviewed text"
+ },
+ "roles": {
+  "does": "tm",
+  "works_with": [
+   "tl",
+   "plat",
+   "hr"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "New people left to find their own way",
+   "Access set up after they arrive",
+   "No first task to ship"
+  ],
+  "key_questions": [
+   "What will a new person ship in their first week?",
+   "Is all their access ready on day one?"
+  ],
+  "signs": [
+   "New starters have access on day one",
+   "They ship a small change in week one"
+  ],
+  "measure": "Days to a new starter's first shipped change",
+  "depends_on": [
+   "C039",
+   "C124"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Record",
+    "text": "A checklist for the time before day one, the first week, and the first 30, 60 and 90 days."
+   },
+   {
+    "kind": "People",
+    "text": "A named buddy for each new person, with time set aside for it."
+   },
+   {
+    "kind": "Setting",
+    "text": "A development environment that opens ready to use, or a setup that fits the person's role."
+   },
+   {
+    "kind": "Routine",
+    "text": "Access is requested two weeks before the start date, and a small real task is picked in advance."
+   },
+   {
+    "kind": "Routine",
+    "text": "The new person fixes whatever the guide got wrong."
+   }
+  ],
+  "status": {
+   "have": "The checklist exists, covers access, a buddy and a first task, and is used for every new person.",
+   "partial": "The checklist exists but skips a role, or access and first tasks are still sorted out after people arrive.",
+   "missing": "Each new person is helped in whatever way the team thinks of that week."
+  },
+  "proof": [
+   {
+    "look_at": "The last new starter",
+    "how": "Look up two dates: when their access worked, and when their first change or piece of work shipped.",
+    "when": "After each new starter"
+   },
+   {
+    "look_at": "Their fixes",
+    "how": "The guide's history shows at least one change made by that person.",
+    "when": "After each new starter"
+   }
+  ],
+  "proof_example": "The last starter had access on day one and shipped a text fix on day four. They corrected three steps in the guide.",
+  "small_team": "If nobody has joined lately, have a teammate follow the guide on a clean laptop and note where it fails."
+ },
+ "see_also": []
+}

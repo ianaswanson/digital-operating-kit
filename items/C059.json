@@ -1,0 +1,458 @@
+{
+ "id": "C059",
+ "number": "4.6",
+ "previous_numbers": [],
+ "area": "Delivery pipeline",
+ "name": "Secret scanning",
+ "what": "Blocks passwords and keys from reaching the repo",
+ "needed_by": "Before first launch",
+ "owner_role": "Tech lead",
+ "notes": "",
+ "risk": {
+  "level": "High",
+  "text": "Passwords and keys get committed to the repo, where attackers can find and use them to reach the organization's systems."
+ },
+ "card": {
+  "story": "As a developer, I want secret scanning that blocks keys before they are pushed so that a mistake never exposes our systems.",
+  "description": "Scanners look for passwords, API keys and tokens in code. Push protection stops a push containing one before it reaches the code host, and alerts flag any already in history.",
+  "common": [
+   "Push protection and secret scanning on the code host, for example GitHub Secret Protection or GitLab secret push protection (plan dependent)",
+   "Free secret scanning on public repos, on some hosts",
+   "Separate services, for example GitGuardian"
+  ],
+  "open_source": [
+   "Gitleaks (MIT): scans locally and in CI; now security patches only",
+   "Betterleaks (MIT): newer scanner from the creator of Gitleaks",
+   "TruffleHog (AGPL 3.0): checks whether found keys still work",
+   "pre-commit (MIT): runs a scanner before each commit"
+  ],
+  "decision": "Choose where to stop a leaked key: on the laptop, at the push, or by finding it afterward. The usual default is blocking at the push in every repo, a free scanner on laptops for people and agents, and a secrets store so there is little to leak. The tradeoff: push blocking on private repos is often a paid feature, while free laptop checks can be skipped."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "4.6",
+  "name": "Secret scanning",
+  "what": {
+   "answer": "Secret scanning automatically looks for passwords, [[api-key|API keys]] and tokens in code, blocks a push that contains one before it reaches the source host, and raises an alert for any already in the history.",
+   "category": "It is a security control run by tools. On GitHub it comes with [[secret-protection|GitHub Secret Protection]], whose key feature is [[push-protection|push protection]]; GitLab has a similar feature, secret [[push-protection|push protection]], on its Ultimate plan. Open source scanners such as [[gitleaks|Gitleaks]] and TruffleHog do the same on laptops and in [[ci|CI]]. It sits next to the [[key-vault|secrets store]], where secrets should live instead.",
+   "analogy": "It is like a mail room that x-rays outgoing parcels and stops any that contain the office keys.",
+   "analogy_breaks": "A stopped parcel is simply returned, but a secret that did get through must be treated as stolen and replaced, even if it is deleted at once."
+  },
+  "context": {
+   "center": "Secret scanning",
+   "boxes": [
+    {
+     "label": "Developer or agent",
+     "relation": "tries to push",
+     "side": "left"
+    },
+    {
+     "label": "Pre-commit hook",
+     "relation": "checks the laptop",
+     "side": "left"
+    },
+    {
+     "label": "Push protection",
+     "relation": "blocks the push",
+     "side": "left"
+    },
+    {
+     "label": "Secrets store",
+     "relation": "holds real secrets",
+     "side": "right"
+    },
+    {
+     "label": "Security team",
+     "relation": "gets alerts",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, a key pasted into code for a quick test ends up in Git history forever, where anyone with access, or the whole internet if the [[repository|repository]] is public, can use it.",
+   "paragraphs": [
+    "It happens to careful people. A developer pastes a database connection string into a settings file to debug something, and it gets committed. An AI agent, asked to make a test pass, writes a token straight into the code. Git keeps every version, so deleting the line later does not remove it. Attackers scan public code hosts for keys around the clock, and a leaked cloud key can be abused within minutes.",
+    "Secret scanning catches these at the moment of the mistake. [[push-protection|Push protection]] refuses the push and shows which line holds the secret, so it never reaches the source host. Scans of existing history find older leaks, so they can be replaced. The scanners know hundreds of formats from cloud and SaaS providers, plus patterns the team adds for its own systems."
+   ],
+   "gains": [
+    "Most leaks are stopped before they reach the source host",
+    "Old leaks in history are found and can be [[rotate|rotated]]",
+    "AI agents' mistakes are caught the same way as people's",
+    "Every bypass is recorded with a reason"
+   ],
+   "costs": [
+    "On GitHub, [[push-protection|push protection]] for private repositories needs a paid [[secret-protection|GitHub Secret Protection]] license",
+    "Some false alarms, such as sample keys in docs, need to be marked",
+    "A blocked push interrupts work until the secret is moved"
+   ],
+   "before": "A storage key sits in a public [[repository|repository]] for three weeks before anyone notices.",
+   "after": "The push is blocked in seconds, the developer moves the key to the [[key-vault|secrets store]], and nothing leaks."
+  },
+  "who": {
+   "answer": "The tech lead turns it on and tunes it, developers and agents are stopped by it, and security staff handle the alerts.",
+   "personas": [
+    {
+     "role": "Tech lead",
+     "icon": "gear",
+     "interaction": "enables scanning and adds custom patterns",
+     "cares": "Few false alarms, so people trust the blocks.",
+     "frequency": "A few times a year"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "gets blocked, or sees their AI agent blocked, and moves the secret to the [[key-vault|secrets store]]",
+     "cares": "A clear message saying which line and what to do.",
+     "frequency": "Rarely, if all goes well"
+    },
+    {
+     "role": "IT security",
+     "icon": "shield",
+     "interaction": "reviews alerts and bypasses",
+     "cares": "That every exposed secret is [[rotate|rotated]] quickly.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "never sees it but feels it when it fails",
+     "cares": "That business customers' payment details are never exposed by a leaked key.",
+     "frequency": "Only when something breaks"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Scanners compare every change against known secret formats at three points, on the laptop, at the push and across history, and either block the change or raise an alert.",
+   "zones": [
+    "Laptop",
+    "Source host push",
+    "Repository history"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "code",
+     "title": "Commit a change",
+     "detail": "settings.py with a token"
+    },
+    {
+     "zone": 0,
+     "icon": "search",
+     "title": "Pre-commit scan",
+     "detail": "gitleaks hook: 1 finding",
+     "arrow": "git commit"
+    },
+    {
+     "zone": 1,
+     "icon": "lock",
+     "title": "Push protection",
+     "detail": "Push blocked: cloud storage key",
+     "arrow": "git push"
+    },
+    {
+     "zone": 1,
+     "icon": "key",
+     "title": "Move the secret",
+     "detail": "Read from secrets store instead",
+     "arrow": "fix"
+    },
+    {
+     "zone": 1,
+     "icon": "check",
+     "title": "Push again",
+     "detail": "Clean push accepted",
+     "arrow": "retry"
+    },
+    {
+     "zone": 2,
+     "icon": "eye",
+     "title": "Scan history",
+     "detail": "Old commits and new patterns",
+     "arrow": "ongoing"
+    },
+    {
+     "zone": 2,
+     "icon": "alert",
+     "title": "Alert on a find",
+     "detail": "Rotate the key, then close",
+     "arrow": "if found",
+     "person": "Security reviews"
+    }
+   ],
+   "walk": [
+    "A developer, or an agent, commits a file that happens to contain a token.",
+    "If the [[repository|repository]] uses a [[pre-commit|pre-commit]] hook, [[gitleaks|Gitleaks]] scans the change on the laptop and stops the commit. This is the earliest catch, but it can be skipped.",
+    "At the push, the source host's [[push-protection|push protection]] scans again. It blocks the push and names the file, line and type of secret.",
+    "The developer removes the secret and changes the code to read it from the [[key-vault|secrets store]] at run time.",
+    "The clean push goes through.",
+    "Separately, the source host scans the full history, including when new secret types are added to its list.",
+    "Any find raises an alert. The response is to [[rotate|rotate]] the secret first, because a secret in history may already have been copied. Then someone checks the logs for signs it was used, and starts the incident process (6.7) if it was. Only then is the alert closed."
+   ],
+   "edge_cases": [
+    "What if the find is a fake key used in a test? The developer can bypass with the reason \"used in tests\". GitHub records the bypass, creates a closed alert and emails the admins.",
+    "What if the team wants a second person to approve bypasses? [[delegated-bypass|Delegated bypass]] lets only named reviewers approve them.",
+    "What if the team's plan lacks paid secret scanning? On GitHub, public repositories get scanning free, and pushes of secrets to public repositories are blocked by default. For private ones, [[gitleaks|Gitleaks]] in a [[pre-commit|pre-commit]] hook and in [[ci|CI]] covers much of the gap, though it cannot block a push at the server."
+   ]
+  },
+  "when": {
+   "answer": "Turn it on for every [[repository|repository]] before the first line of code is pushed.",
+   "fit": [
+    "Every [[repository|repository]], public or private",
+    "Repositories where AI agents commit code",
+    "Infrastructure and pipeline files, where cloud credentials are close by",
+    "Old repositories being opened to the public"
+   ],
+   "nofit": [
+    "It does not replace a [[key-vault|secrets store]]; it only catches mistakes",
+    "It cannot find secrets in formats it has never seen without custom patterns",
+    "Secrets outside the [[repository|repository]]: in chat, tickets, build logs, container images or code sent to the browser"
+   ],
+   "alternative": "For secrets outside code, such as in chat, the defense is a [[key-vault|secrets store]] and a rule that secrets are never shared any other way."
+  },
+  "example": {
+   "answer": "[[push-protection|Push protection]] stopped an AI agent from pushing a storage key into Larkway's business invoicing service, and a history scan found an older leak that was [[rotate|rotated]] the same day.",
+   "story": [
+    "Jess, a developer, asks an AI agent to fix a failing test in the monthly invoicing service for Larkway's business customers. The test needs storage access. The agent copies a storage key from Jess's local settings into the test file and tries to push.",
+    "[[push-protection|Push protection]] blocks it and names the line. Jess tells the agent to read the key from the [[key-vault|secrets store]] instead, and adds a rule to the agent instructions. The clean push goes through ten minutes later.",
+    "The same week, Omar, the tech lead, adds a custom pattern for the format of an internal reporting token. The history scan finds one in a commit from four months earlier.",
+    "The security reviewer has the token [[rotate|rotated]] that afternoon and checks the logs for misuse. There is none, and the alert is closed with a note.",
+    "Without scanning, the storage key would now be in Git history, and the old token would still be valid for anyone who had cloned the [[repository|repository]]."
+   ],
+   "timeline": [
+    {
+     "when": "Monday",
+     "what": "Agent push with a storage key blocked"
+    },
+    {
+     "when": "Monday",
+     "what": "Key moved to secrets store; clean push"
+    },
+    {
+     "when": "Wednesday",
+     "what": "Custom pattern added for internal tokens"
+    },
+    {
+     "when": "Wednesday",
+     "what": "History scan finds a 4-month-old token"
+    },
+    {
+     "when": "Wednesday pm",
+     "what": "Token rotated, logs checked, closed"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "api-key",
+    "term": "API key",
+    "def": "A long secret string that a program sends to prove it may use a service. Anyone who has it can act as that program."
+   },
+   {
+    "slug": "secret-protection",
+    "term": "GitHub Secret Protection",
+    "def": "GitHub's paid add-on for secret scanning and push protection on private repositories, sold separately from GitHub Code Security since 2025. It is available on GitHub Team and Enterprise plans."
+   },
+   {
+    "slug": "push-protection",
+    "term": "Push protection",
+    "def": "A source host feature that checks each push for secrets and refuses it if one is found, before the secret is stored. GitHub uses this name; GitLab calls its version secret push protection."
+   },
+   {
+    "slug": "gitleaks",
+    "term": "Gitleaks",
+    "def": "A free, open source, MIT-licensed tool that scans Git repositories and files for secrets, often run as a pre-commit hook. It now gets security patches only; its creator works on a successor called Betterleaks."
+   },
+   {
+    "slug": "ci",
+    "term": "CI",
+    "def": "Continuous integration: automated checks that run on every change pushed to the shared code."
+   },
+   {
+    "slug": "key-vault",
+    "term": "Secrets store",
+    "def": "A service for storing secrets, keys and certificates, such as HashiCorp Vault, AWS Secrets Manager or Azure Key Vault. Apps read secrets from it when they run, so secrets never sit in code."
+   },
+   {
+    "slug": "repository",
+    "term": "Repository",
+    "def": "A folder of files tracked by Git, kept on a source host such as GitHub, GitLab or Bitbucket, that keeps every past version and who changed it."
+   },
+   {
+    "slug": "pre-commit",
+    "term": "Pre-commit hook",
+    "def": "A check that runs automatically when someone makes a Git commit and stops the commit if it fails."
+   },
+   {
+    "slug": "rotate",
+    "term": "Rotate",
+    "def": "To replace a secret with a new one and switch off the old one, so a leaked copy stops working."
+   },
+   {
+    "slug": "delegated-bypass",
+    "term": "Delegated bypass",
+    "def": "A GitHub setting under which only named people can approve pushes that push protection blocked."
+   }
+  ],
+  "sources": [
+   {
+    "title": "About push protection (GitHub Docs)",
+    "url": "https://docs.github.com/en/code-security/concepts/secret-security/push-protection"
+   },
+   {
+    "title": "About GitHub Advanced Security (GitHub Docs)",
+    "url": "https://docs.github.com/en/get-started/learning-about-github/about-github-advanced-security"
+   },
+   {
+    "title": "Gitleaks (GitHub)",
+    "url": "https://github.com/gitleaks/gitleaks"
+   },
+   {
+    "title": "Secret push protection (GitLab Docs)",
+    "url": "https://docs.gitlab.com/user/application_security/secret_detection/secret_push_protection/"
+   },
+   {
+    "title": "About secret scanning (GitHub Docs)",
+    "url": "https://docs.github.com/en/code-security/concepts/secret-security/secret-scanning"
+   }
+  ],
+  "source_note": "Drawn from GitHub Docs on push protection and GitHub's security products, and the Gitleaks project, read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Core text made neutral"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Tech lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "tl",
+  "works_with": [
+   "sec",
+   "dev"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Secrets committed and then 'deleted', still in history",
+   "Scanning only on the main branch",
+   "Alerts ignored"
+  ],
+  "key_questions": [
+   "Would a committed key be blocked before it is pushed?",
+   "What do we do when one is found?"
+  ],
+  "signs": [
+   "Secret scanning blocks pushes with keys",
+   "Leaked keys are rotated within hours"
+  ],
+  "measure": "Hours from a leaked key to rotation",
+  "depends_on": [
+   "C035"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Setting",
+    "text": "Every repository, on every branch, blocks a push that contains a key. If your plan leaves that out, a scanner on every laptop and in the pipeline covers much of the gap until you can turn it on."
+   },
+   {
+    "kind": "Setting",
+    "text": "The full history is scanned too, and scanned again when new types of secret are added. Alerts go to a named person."
+   },
+   {
+    "kind": "Tool",
+    "text": "A secrets store (5.7) where code reads its keys, and a free scanner on laptops for people and agents."
+   },
+   {
+    "kind": "Written rule",
+    "text": "What to do with a find: replace the key first, check the logs for misuse, start the incident process (6.7) if it was used, and only then close the alert."
+   },
+   {
+    "kind": "Record",
+    "text": "Each time someone bypasses a block, with the reason."
+   }
+  ],
+  "status": {
+   "have": "Every repository blocks a push that contains a key. History is scanned, alerts have an owner, and leaked keys are replaced within hours.",
+   "partial": "Scanning is planned, covers only some repositories or only main, or runs on laptops and in the pipeline but cannot block a push. Or alerts sit unread, or leaked keys are deleted instead of replaced.",
+   "missing": "Nothing looks for keys in code, and nobody has agreed what to do when one turns up."
+  },
+  "proof": [
+   {
+    "look_at": "A blocked push",
+    "how": "In a private test repository with your normal settings, push a made-up key in a format the scanner knows. The push is refused. Never use a working key.",
+    "when": "At setup, then every 3 months"
+   },
+   {
+    "look_at": "Repositories covered",
+    "how": "Compare the full list of repositories with those where scanning is on. The two lists match.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "Hours to replacement",
+    "how": "For each alert, note the hours from the find to the new key. Share the count and the times, never the key.",
+    "when": "Monthly"
+   }
+  ],
+  "proof_example": "The made-up key was refused at the push. Scanning is on in all 14 repositories. Two alerts this quarter, both keys replaced within five hours."
+ },
+ "see_also": [
+  {
+   "framework": "Microsoft Engineering Fundamentals Checklist",
+   "item": "Source control",
+   "url": "https://microsoft.github.io/code-with-engineering-playbook/engineering-fundamentals-checklist/",
+   "match": "covered"
+  }
+ ]
+}

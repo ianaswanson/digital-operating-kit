@@ -1,0 +1,409 @@
+{
+ "id": "C202",
+ "number": "14.13",
+ "previous_numbers": [],
+ "area": "Data engineering and platform",
+ "name": "Retention and deletion in the lake",
+ "what": "Retention schedules and legal holds applied inside the lake, including copies and history",
+ "needed_by": "First 90 days",
+ "owner_role": "Data engineer",
+ "notes": "Added 22 Dec 2026. Applies when the team runs its own data platform or lake.",
+ "risk": {
+  "level": "High",
+  "text": "Records the schedule says to destroy live on in raw layers and old table versions, creating legal and breach exposure."
+ },
+ "card": {
+  "story": "As a records and privacy officer, I want retention rules applied inside the lake so that data we must destroy is really gone, including old copies.",
+  "description": "The organization's retention schedule and legal holds applied to lake tables, including raw copies and table history kept for time travel, with deletion that can be proven.",
+  "common": [
+   "Retention period recorded per dataset",
+   "Scheduled deletes plus table history clean-up",
+   "Legal hold flag that pauses deletion"
+  ],
+  "open_source": [
+   "Delta Lake (Apache 2.0): DELETE, then REORG with PURGE where deletion vectors are on, then VACUUM",
+   "Apache Iceberg (Apache 2.0): delete, rewrite data files where deletes are only marked, then expire snapshots"
+  ],
+  "decision": "Choose how each dataset is deleted and how long its history is kept. The usual default is a retention class per dataset in the catalog, a scheduled delete in every layer, then a clean-up that rewrites files and removes old versions, with a legal hold flag that pauses it. Include clones, storage versions and backups. The tradeoff: a shorter history window makes deletion provable sooner but limits how far back you can recover."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "14.13",
+  "name": "Retention and deletion in the lake",
+  "what": {
+   "answer": "Retention in the lake means applying the organization's records retention schedule and legal holds to every dataset, including raw copies and table history, and deleting data in a way that can be proven.",
+   "category": "It connects records retention (8.12) to the data platform. It relies on table format features such as delete and [[vacuum|VACUUM]], plus a [[legal-hold|legal hold]] flag that pauses deletion.",
+   "analogy": "It is like a shredding schedule for a filing room that also has photocopies in every drawer: shredding the original isn't enough if copies remain.",
+   "analogy_breaks": "Photocopies are visible, but a lake's old table versions are hidden files you only remove with a deliberate clean-up step."
+  },
+  "context": {
+   "center": "Lake retention",
+   "boxes": [
+    {
+     "label": "Retention schedule",
+     "relation": "sets periods",
+     "side": "left"
+    },
+    {
+     "label": "Legal holds",
+     "relation": "pause deletion",
+     "side": "left"
+    },
+    {
+     "label": "Raw and curated tables",
+     "relation": "rows deleted",
+     "side": "right"
+    },
+    {
+     "label": "Table history",
+     "relation": "old files removed",
+     "side": "right"
+    },
+    {
+     "label": "Records and privacy",
+     "relation": "sees proof",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, records the schedule says to destroy live on in raw layers and old table versions, creating legal and breach exposure.",
+   "paragraphs": [
+    "Lakes are built to keep things. The raw layer keeps everything as it arrived, and table formats keep old versions for [[time-travel|time travel]]. That is useful for recovery, but it means a rider's details deleted from a curated table may still exist in raw files and history.",
+    "Keeping personal data longer than needed is a risk: it stays exposed in a breach, and privacy law such as GDPR or a US state privacy law can require erasure once data is no longer needed or when a person asks. Applying the schedule in the lake means deleting rows in every layer, then running clean-up so old file versions go too, with a record of what was removed. In Delta Lake, for example, some tables only mark a row as deleted, so a purge command must rewrite those files first. [[vacuum|VACUUM]] then removes files the table no longer uses, past a window that defaults to seven days, and [[time-travel|time travel]] to those versions stops working. A [[legal-hold|legal hold]] pauses deletion for records tied to a claim or litigation."
+   ],
+   "gains": [
+    "The lake follows the same retention rules as other systems",
+    "Less personal data is exposed in a breach",
+    "Legal holds and erasure requests work in the lake too",
+    "Deletion can be shown to auditors"
+   ],
+   "costs": [
+    "Mapping every dataset to a retention class",
+    "Shorter history limits how far back you can recover",
+    "Scheduled deletes and clean-up to run and monitor"
+   ],
+   "before": "Rider phone numbers deleted from the trips table still sit in raw files from launch day.",
+   "after": "A monthly job deletes expired rows in every layer and clears old file versions."
+  },
+  "who": {
+   "answer": "Records and privacy staff set retention classes, the data lead maps datasets, engineers run deletion, and legal counsel sets holds.",
+   "personas": [
+    {
+     "role": "Records and privacy",
+     "icon": "doc",
+     "interaction": "maps record types to retention periods",
+     "cares": "Lake data following the schedule.",
+     "frequency": "Quarterly"
+    },
+    {
+     "role": "Data lead",
+     "icon": "shield",
+     "interaction": "assigns each dataset a retention class",
+     "cares": "No dataset without a class.",
+     "frequency": "Per new dataset"
+    },
+    {
+     "role": "Data engineer",
+     "icon": "pipeline",
+     "interaction": "runs deletes and history clean-up",
+     "cares": "Deletion that doesn't break pipelines.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "Legal counsel",
+     "icon": "building",
+     "interaction": "places and lifts legal holds",
+     "cares": "Held records never deleted.",
+     "frequency": "Rarely"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Each dataset gets a retention class; a scheduled job deletes expired rows across layers unless on hold, then removes old file versions and logs what was deleted.",
+   "zones": [
+    "Classify",
+    "Delete",
+    "Prove"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "Assign a class",
+     "detail": "Trip contact fields: 1 year"
+    },
+    {
+     "zone": 0,
+     "icon": "flag",
+     "title": "Check holds",
+     "detail": "Skip records on hold",
+     "arrow": "filter"
+    },
+    {
+     "zone": 1,
+     "icon": "gear",
+     "title": "Delete rows",
+     "detail": "Raw, cleaned and curated",
+     "arrow": "delete"
+    },
+    {
+     "zone": 1,
+     "icon": "database",
+     "title": "Clear history",
+     "detail": "Rewrite files, then VACUUM",
+     "arrow": "clean up"
+    },
+    {
+     "zone": 2,
+     "icon": "doc",
+     "title": "Log deletion",
+     "detail": "Dataset, period, row count",
+     "arrow": "record"
+    },
+    {
+     "zone": 2,
+     "icon": "check",
+     "title": "Report",
+     "detail": "Quarterly to privacy lead",
+     "arrow": "report"
+    }
+   ],
+   "walk": [
+    "Every dataset in the catalog gets a retention class from the records schedule, such as one year for the personal fields on trips.",
+    "Before deleting, the job skips any records under a [[legal-hold|legal hold]].",
+    "Expired data is removed from every layer, raw included, not just curated. Sometimes that means whole rows, such as chat messages; sometimes only the personal fields, such as the phone number on a trip.",
+    "Some tables only mark rows as deleted, so the job first rewrites the affected files without them. A [[vacuum|VACUUM]] step then removes the old files once they pass the history window, so the data can't be recovered by [[time-travel|time travel]]. The team also checks that storage versioning, clones and backups don't keep the files longer.",
+    "The job logs what it deleted: dataset, period and row count, not the data itself.",
+    "Each quarter, records and privacy staff get a summary showing deletion ran for every class."
+   ],
+   "edge_cases": [
+    "What if a reload or a restored backup brings deleted data back? Keep a list of deleted record IDs, with no other details, and apply it after every reload or restore. Periods past retention can't be rebuilt; record the gap.",
+    "What if a hold is lifted? Held records become eligible at the next scheduled run.",
+    "What if a copy was exported outside the lake? The export owner must delete it too; exports should be tracked."
+   ]
+  },
+  "when": {
+   "answer": "Set retention classes as each dataset arrives, and run deletion from the first month.",
+   "fit": [
+    "Personal data about riders, drivers or staff",
+    "Data covered by privacy law or customer contracts",
+    "Data with legal or tax retention terms",
+    "Raw layers that keep everything by default"
+   ],
+   "nofit": [
+    "Published open data meant to be kept permanently",
+    "Reference data with no personal content"
+   ],
+   "alternative": "For permanent datasets, record 'permanent' as the class so the decision is explicit."
+  },
+  "example": {
+   "answer": "A scheduled deletion job brought months of expired rider phone numbers and in-app chat messages in line with the schedule.",
+   "story": [
+    "During a privacy review, Larkway's privacy lead found trip data in the raw layer going back to launch, including rider phone numbers and in-app chat between riders and drivers, though the schedule said one year for trip contact fields and 90 days for chat.",
+    "The privacy lead confirmed the classes. The data engineer built a monthly job: skip held records, delete expired rows in all layers, rewrite the files that held them, then clear old file versions.",
+    "One trip was under a legal hold because of an insurance claim after a minor collision. The job skipped it and logged the skip.",
+    "The first run cleared contact details from 41,000 older trips and deleted 2 million expired chat messages. The privacy lead received a one-page summary.",
+    "Without it, a breach of the lake would have exposed months of phone numbers and messages Larkway had no reason to keep."
+   ],
+   "timeline": [
+    {
+     "when": "Review",
+     "what": "Old phone numbers found in raw"
+    },
+    {
+     "when": "Week 1",
+     "what": "Classes confirmed: 1 yr, 90 days"
+    },
+    {
+     "when": "Week 2",
+     "what": "Monthly job built, holds skipped"
+    },
+    {
+     "when": "First run",
+     "what": "Expired rows and chats removed"
+    },
+    {
+     "when": "Quarter",
+     "what": "Summary to the privacy lead"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "vacuum",
+    "term": "VACUUM",
+    "def": "A table maintenance command that permanently removes old file versions no longer part of the current table, after a retention window. It does not remove rows that are only marked as deleted inside a current file."
+   },
+   {
+    "slug": "legal-hold",
+    "term": "Legal hold",
+    "def": "An instruction to keep specific records, pausing normal deletion, because of litigation, a claim or an investigation."
+   },
+   {
+    "slug": "time-travel",
+    "term": "Time travel",
+    "def": "A table format feature that lets you query a table as it was at an earlier version, until old files are removed."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Table utility commands (Delta Lake docs)",
+    "url": "https://docs.delta.io/delta-utility/"
+   },
+   {
+    "title": "Art. 17 GDPR: Right to erasure (gdpr-info.eu)",
+    "url": "https://gdpr-info.eu/art-17-gdpr/"
+   },
+   {
+    "title": "What are deletion vectors? (Delta Lake docs)",
+    "url": "https://docs.delta.io/delta-deletion-vectors/"
+   }
+  ],
+  "source_note": "Drawn from the Delta Lake docs on VACUUM and table history and the text of GDPR Article 17, read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-22",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Core text made neutral"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Data lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Government",
+  "reach": "Technical teams",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "de",
+  "works_with": [
+   "rec",
+   "legal",
+   "dl"
+  ]
+ },
+ "fit": {
+  "applies_if": {
+   "any": [
+    "own_data_platform"
+   ]
+  },
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Keeping all data forever in the lake",
+   "Deleting in the source but not the lake",
+   "No way to delete one person's data"
+  ],
+  "key_questions": [
+   "Does the lake follow the same retention rules as the source?",
+   "Can we delete one person's data?"
+  ],
+  "signs": [
+   "Retention and deletion apply in the lake",
+   "Personal data requests reach the lake"
+  ],
+  "measure": "Data kept past its retention period in the lake",
+  "depends_on": [
+   "C138",
+   "C190"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Record",
+    "text": "A retention class in the catalog for every dataset, taken from the records schedule (8.12). Data kept for good is marked permanent."
+   },
+   {
+    "kind": "Setting",
+    "text": "A scheduled job that deletes expired rows or fields from every layer, then rewrites the files and removes old versions. The same steps delete one person's data on request (8.11)."
+   },
+   {
+    "kind": "Setting",
+    "text": "A legal hold flag, ordered and released by legal counsel, that makes the job skip those records."
+   },
+   {
+    "kind": "Setting",
+    "text": "Clones, stored versions and backups follow the same limits. After a reload or restore, a list of deleted record IDs is applied again."
+   },
+   {
+    "kind": "Record",
+    "text": "A log of each run with the dataset, period and row count, never the data itself. Privacy staff get a summary each quarter."
+   }
+  ],
+  "status": {
+   "have": "Every dataset has a retention class. Expired data, and one person's data on request, is deleted from all layers, old versions, copies and backups. Legal holds pause deletion, and every run is logged and reported to privacy staff.",
+   "partial": "Some datasets have a class or get deleted, but raw data, old versions, copies or backups live on, restored data is not deleted again, holds are not checked, or runs are not logged and reported.",
+   "missing": "The platform keeps everything. No dataset has a retention class, and nothing is deleted."
+  },
+  "proof": [
+   {
+    "look_at": "Two made-up records",
+    "how": "In a development copy with a short history window, add two expired made-up records, one on hold. Run the job and let the window pass. One is gone from every layer and old version, even after a restore. The held one remains.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "Overdue data",
+    "how": "For five datasets, count the rows or fields in each layer that are past the limit for their class. Look at the counts only, not the data. Each count is zero, apart from records on hold.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "The quarterly summary",
+    "how": "It shows a finished run for every retention class. Any class with no run has a reason and a date.",
+    "when": "Every 3 months"
+   }
+  ],
+  "proof_example": "The made-up record was gone from all layers and stayed gone after a restore. The held one remained. Four of five datasets were within their limit. The fifth had old raw files, which the job now covers."
+ },
+ "see_also": [
+  {
+   "framework": "AWS Well-Architected DevOps Guidance",
+   "item": "Data lifecycle management",
+   "url": "https://docs.aws.amazon.com/wellarchitected/latest/devops-guidance/the-devops-sagas.html",
+   "match": "covered"
+  }
+ ]
+}

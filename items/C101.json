@@ -1,0 +1,461 @@
+{
+ "id": "C101",
+ "number": "7.5",
+ "previous_numbers": [],
+ "area": "Security and compliance",
+ "name": "Breach reporting",
+ "what": "Who to tell and how fast after personal data is exposed, following the breach laws that apply",
+ "needed_by": "Before first launch",
+ "owner_role": "Tech lead",
+ "notes": "",
+ "risk": {
+  "level": "High",
+  "text": "A breach is handled by whoever happens to notice, a legal notice deadline is missed, and the organization faces fines and lost trust."
+ },
+ "card": {
+  "story": "As a product lead, I want to know exactly who to notify and by when after a data breach so that we meet the law and affected people are told promptly.",
+  "description": "This sets the steps after personal data is exposed: who inside the organization is told, who decides whether notice is required, and how affected people and regulators are told within the legal deadlines.",
+  "common": [
+   "NIST SP 800-61 Rev. 3",
+   "Prepared notification letter templates"
+  ],
+  "open_source": [],
+  "decision": "Choose whether to write your own breach procedure or plug into one your organization already has, and who decides on notice. The usual default is to use the existing procedure, or to write a short one if none exists: anyone can raise a possible breach, it reaches one named security contact within the hour, logs are kept, and legal decides on notices and deadlines. Rehearse it yearly. The tradeoff: raising every suspicion early brings false alarms, but waiting for certainty uses up legal deadlines already running."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "7.5",
+  "name": "Breach reporting",
+  "what": {
+   "answer": "Breach reporting is the agreed set of steps for when personal data may have been exposed: who on the team raises it, who in the company decides, and how affected people and regulators are told within the legal deadline.",
+   "category": "It is a written procedure, run by people, that sits inside the wider [[incident-process|incident process]]. It connects the team to security and legal staff, who make the legal calls. Guides such as NIST SP 800-61, a US government guide to handling security incidents, describe the response; the deadlines come from the privacy and [[breach-law|breach laws]] that apply.",
+   "analogy": "It is like a fire drill plan: everyone knows who pulls the alarm, who calls whom, and where to gather, before there is smoke.",
+   "analogy_breaks": "A fire is obvious, but a breach is often unclear for days, so the plan must cover the period of not knowing yet."
+  },
+  "context": {
+   "center": "Breach reporting",
+   "boxes": [
+    {
+     "label": "Team member",
+     "relation": "spots and raises it",
+     "side": "left"
+    },
+    {
+     "label": "Incident process",
+     "relation": "hands over to it",
+     "side": "left"
+    },
+    {
+     "label": "Legal counsel",
+     "relation": "decides on notice",
+     "side": "right"
+    },
+    {
+     "label": "Affected people",
+     "relation": "receive a letter",
+     "side": "right"
+    },
+    {
+     "label": "Regulators",
+     "relation": "notified if required",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, a breach is handled by whoever is around, a legal notice deadline slips, and the company faces legal and trust damage.",
+   "paragraphs": [
+    "Every US state, plus several territories, has a [[breach-law|breach notification law]] that says when people must be told their [[personal-information|personal information]] was exposed. Deadlines and thresholds vary by state. About 20 states set a fixed deadline of 30 to 60 days; most others say without unreasonable delay. Many states require notice to the state attorney general above a certain number of people. Where [[gdpr|GDPR]] applies, a company must tell its regulator without undue delay, and within 72 hours of becoming aware where it can. It must also record every breach, even when no notice is needed. Vendors that hold data for the company must tell it promptly. Some sectors add their own rules and clocks, such as health data, payment card data and companies listed on a stock exchange.",
+    "Those clocks start at discovery, not when someone finally escalates. A developer who notices a misconfigured storage folder on a Friday and mentions it on Tuesday has already used part of the window. The procedure makes the first hour simple and puts the legal judgment with the people who own it."
+   ],
+   "gains": [
+    "Everyone knows the first call to make, day or night",
+    "Legal deadlines are tracked from the moment of discovery",
+    "Evidence is kept, so the investigation can say what happened",
+    "Letters go out faster because templates already exist"
+   ],
+   "costs": [
+    "Writing the procedure needs time from security and legal staff",
+    "False alarms will be raised and must be handled calmly",
+    "The contact list must be kept current as people change roles"
+   ],
+   "before": "A developer finds exposed files, fixes them quietly and tells nobody.",
+   "after": "The developer fixes the exposure, raises it in minutes, and legal has the facts by the afternoon."
+  },
+  "who": {
+   "answer": "Anyone on the team can raise it, the tech lead coordinates the team's part, and security and legal staff decide whether and how to notify.",
+   "personas": [
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "spots the problem and raises it",
+     "cares": "Knowing it is safe and right to report a mistake.",
+     "frequency": "Rarely, but any day"
+    },
+    {
+     "role": "Tech lead",
+     "icon": "shield",
+     "interaction": "coordinates the team's response",
+     "cares": "That facts reach legal quickly and evidence is kept.",
+     "frequency": "Each suspected breach"
+    },
+    {
+     "role": "Legal counsel",
+     "icon": "building",
+     "interaction": "decides if notice is required",
+     "cares": "Meeting the law without over or under notifying.",
+     "frequency": "Each suspected breach"
+    },
+    {
+     "role": "Communications and web",
+     "icon": "chat",
+     "interaction": "writes the public message and letters",
+     "cares": "Clear, honest words that people understand.",
+     "frequency": "Only when notice is sent"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "person",
+     "interaction": "a notice letter",
+     "cares": "Learning what happened and what to do next.",
+     "frequency": "Hopefully never"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Someone raises a possible breach, the team contains it and records the facts, security and legal assess it, and if notice is required, letters and regulator notices go out within the deadline.",
+   "zones": [
+    "Team",
+    "Security and legal",
+    "Outside the company"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "alert",
+     "title": "Raise the alarm",
+     "detail": "Call security line, then post"
+    },
+    {
+     "zone": 0,
+     "icon": "lock",
+     "title": "Contain it",
+     "detail": "Make the bucket private again",
+     "arrow": "within the hour"
+    },
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Record the facts",
+     "detail": "What, when, how many, which fields",
+     "arrow": "same day"
+    },
+    {
+     "zone": 1,
+     "icon": "search",
+     "title": "Assess the breach",
+     "detail": "Which laws and people apply?",
+     "arrow": "hand over",
+     "person": "Security team"
+    },
+    {
+     "zone": 1,
+     "icon": "flag",
+     "title": "Decide on notice",
+     "detail": "Day 0 is the discovery date",
+     "arrow": "facts in",
+     "person": "Legal decides"
+    },
+    {
+     "zone": 2,
+     "icon": "mail",
+     "title": "Notify people",
+     "detail": "Letter within the legal deadline",
+     "arrow": "if required"
+    },
+    {
+     "zone": 2,
+     "icon": "building",
+     "title": "Notify regulators",
+     "detail": "Regulator or attorney general",
+     "arrow": "same time"
+    },
+    {
+     "zone": 0,
+     "icon": "check",
+     "title": "Review and fix",
+     "detail": "Blameless review in 2 weeks",
+     "arrow": "afterwards"
+    }
+   ],
+   "walk": [
+    "Whoever notices a possible exposure calls the agreed security contact straight away and posts in the team's incident channel. They do not wait to be sure.",
+    "The team stops the exposure if it safely can, for example by making a public storage bucket private again, without deleting anything that shows what happened.",
+    "The tech lead writes down the facts: what data, how many people, where they live, since when, and who could have seen it. Logs from the [[audit-trail|audit trail]] help answer who accessed what.",
+    "Security staff confirm what was exposed, whether it was [[encryption|encrypted]] and whether the key was safe. Legal counsel decides whether it counts as [[personal-information|personal information]] under each law.",
+    "Legal decides whether notice is required and which deadlines apply, which depends on where the affected people live. Many laws let a company skip notice if it reasonably decides harm is unlikely, but that decision must be written down and kept. Legal also checks contracts and insurance. Business customers' contracts often promise faster notice than the law, and a cyber insurer usually must be told at once and may choose the lawyers and investigators.",
+    "If notice is required, affected people get a letter that describes what happened, the date, the kind of data, and what they can do to protect themselves.",
+    "Regulators are told as each law requires: the data protection regulator under [[gdpr|GDPR]], or a state attorney general above that state's threshold.",
+    "Once things are calm, the team holds a [[blameless-review|blameless review]] and fixes the root cause so the same exposure cannot happen again. It also turns on download logging for sensitive storage if it was off."
+   ],
+   "edge_cases": [
+    "What if a vendor is breached? The vendor must tell the company, and the company's own clock then applies, so contracts set a short vendor deadline.",
+    "What if we are not sure anything was seen? The procedure says to raise it anyway. Legal decides; the team's job is to report quickly and keep evidence.",
+    "What if it happens on a weekend? The security contact is reachable at any time, and the clock does not pause.",
+    "What if the company is part of a larger organization? Teams inside one usually plug into its existing breach procedure instead of writing their own.",
+    "What if read logging was never turned on? Many storage services do not record downloads by default. Then nobody can show which files were seen, and legal usually has to assume all of them were."
+   ]
+  },
+  "when": {
+   "answer": "It must be ready before the first service holds any personal data, and it is used whenever data might have reached someone who should not have it.",
+   "fit": [
+    "Services that hold names with ID, account, payment or location details",
+    "Sign-in systems, because usernames with passwords often count as personal information",
+    "Data shared with vendors and contractors",
+    "Any exposed storage, leaked file or wrongly sent email"
+   ],
+   "nofit": [
+    "Outages and bugs that expose no data, which go through the normal incident process",
+    "Data that is already lawfully public"
+   ],
+   "alternative": "For incidents with no personal data involved, the team uses its standard [[incident-process|incident process]] and severity levels instead."
+  },
+  "example": {
+   "answer": "A misconfigured storage bucket exposed driver onboarding files, and the procedure got legal a full picture on day one and letters out in three weeks.",
+   "story": [
+    "Larkway's drivers upload a photo of their driver license when they sign up. On a Thursday afternoon a developer notices that a storage bucket holding those photos has been publicly readable for nine days.",
+    "The developer calls the security contact, posts in the incident channel and makes the bucket private. The tech lead pulls the storage access logs and records the facts: 412 files, 380 drivers, three downloads from unknown addresses.",
+    "Legal counsel confirms that names with driver license numbers are personal information under the breach laws of the states where those drivers live. Legal counsel works out the deadlines and finds that the number of drivers in one state is over its threshold for telling the state attorney general.",
+    "Communications adapts the pre-written letter template. Letters go out 19 days after discovery, with the attorney general told. The blameless review finds that a test setting was copied to production, and the team adds a check that blocks public storage buckets.",
+    "Without the procedure, the fix might have been made quietly. When the downloads later surfaced, Larkway would have missed its deadlines and had to explain why to drivers and regulators."
+   ],
+   "timeline": [
+    {
+     "when": "Day 0, 3pm",
+     "what": "Exposure found, raised and contained"
+    },
+    {
+     "when": "Day 0, 6pm",
+     "what": "Facts and logs handed to security"
+    },
+    {
+     "when": "Day 2",
+     "what": "Legal decides notice is required"
+    },
+    {
+     "when": "Day 19",
+     "what": "Letters sent, attorney general told"
+    },
+    {
+     "when": "Day 30",
+     "what": "Review done, public buckets blocked"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "incident-process",
+    "term": "Incident process",
+    "def": "The team's standard steps for handling anything that breaks or goes wrong in a live service: who leads, how people are told, and how it is closed."
+   },
+   {
+    "slug": "breach-law",
+    "term": "Breach notification law",
+    "def": "A law that says when and how an organization must tell people, and sometimes regulators, that their personal information was exposed. Every US state has one, and GDPR has its own rules in Europe."
+   },
+   {
+    "slug": "personal-information",
+    "term": "Personal information",
+    "def": "In breach laws, usually a person's name together with details such as a Social Security, driver license, passport or financial account number, health data, or a username with its password. Definitions vary by law.",
+    "example": "for example, a name and driver license number on an uploaded photo"
+   },
+   {
+    "slug": "audit-trail",
+    "term": "Audit trail",
+    "def": "A protected record of who viewed, changed, exported or deleted data, and when. It is kept separately from ordinary debugging logs."
+   },
+   {
+    "slug": "encryption",
+    "term": "Encryption",
+    "def": "Scrambling data so it can only be read with a key. Many breach laws do not count encrypted data as breached unless the key was exposed too."
+   },
+   {
+    "slug": "blameless-review",
+    "term": "Blameless review",
+    "def": "A meeting after an incident that looks for causes in systems and processes rather than blaming a person, so people keep reporting problems honestly."
+   },
+   {
+    "slug": "gdpr",
+    "term": "GDPR",
+    "def": "The General Data Protection Regulation, the European Union's main privacy law. It covers organizations that handle personal data of people in the EU."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Security Breach Notification Laws (NCSL)",
+    "url": "https://www.ncsl.org/technology-and-communication/security-breach-notification-laws"
+   },
+   {
+    "title": "Art. 33 GDPR, Notification of a personal data breach to the supervisory authority",
+    "url": "https://gdpr-info.eu/art-33-gdpr/"
+   },
+   {
+    "title": "SP 800-61 Rev. 3, Incident Response Recommendations (NIST CSRC)",
+    "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final"
+   },
+   {
+    "title": "Data Breach Notification Laws: A 50-State Survey (2026 Edition) (Privacy Rights Clearinghouse)",
+    "url": "https://privacyrights.org/resources-tools/reports/data-breach-notification-laws-50-state-survey-2026-edition"
+   }
+  ],
+  "source_note": "Drawn from NCSL's summary of US state breach laws, Privacy Rights Clearinghouse's 2026 50-state survey, GDPR Article 33 and NIST SP 800-61 Rev. 3 (April 2025), read 23 December 2026. Legal interpretation belongs to legal counsel."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Core text made neutral"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Tech lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Government",
+  "reach": "Any team",
+  "travels": "Human work"
+ },
+ "roles": {
+  "does": "tl",
+  "works_with": [
+   "sec",
+   "legal",
+   "comms",
+   "rec",
+   "dev"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": [
+   "public_sector",
+   "charges",
+   "regulated_data"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "Nobody knows who decides whether to report",
+   "Missing legal deadlines",
+   "Telling people too late or too vaguely"
+  ],
+  "key_questions": [
+   "Who decides, within which deadline, whether to report a breach?",
+   "Who tells affected people?"
+  ],
+  "signs": [
+   "The breach plan names decision-makers and deadlines",
+   "The plan is practiced"
+  ],
+  "measure": "Hours from discovery to a reporting decision",
+  "depends_on": [
+   "C087",
+   "C110",
+   "C103"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "Short steps of your own, or your organization's existing ones. Anyone raises a suspicion straight away, it reaches the security contact within the hour, and the exposure is stopped without deleting evidence."
+   },
+   {
+    "kind": "People",
+    "text": "One security contact who can be reached at any time, legal counsel who decides on notice, and a named person who tells the people affected."
+   },
+   {
+    "kind": "Record",
+    "text": "The deadlines that may apply: laws where affected people live, customer contracts, the insurer, and how fast vendors must tell you."
+   },
+   {
+    "kind": "Setting",
+    "text": "Logs that show who opened or downloaded personal data, switched on before they are needed."
+   },
+   {
+    "kind": "Routine",
+    "text": "A yearly rehearsal with security and legal, using ready letter templates. Every decision is written down, including a decision not to notify."
+   }
+  ],
+  "status": {
+   "have": "Everyone knows how to raise a possible breach. The steps name a security contact reachable at any time, who decides on notice, who tells the people affected and which deadlines apply, and logs show who opened personal data.",
+   "partial": "Steps exist, but they leave out who decides, who tells people, the deadlines or weekend cover, staff do not know them, or access to personal data is not logged.",
+   "missing": "There are no steps, and a breach would be handled by whoever happens to notice it."
+  },
+  "proof": [
+   {
+    "look_at": "A test call",
+    "how": "Agree on a test with the security contact but not the exact time. Call outside working hours, say it is a test, and note how long it takes to reach a person.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "A test download",
+    "how": "Put a made-up file in a store with the same settings as your personal data. Download it with a test account, then ask someone else to find who took it and when.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "A rehearsal",
+    "how": "Security, legal and the team work through a made-up exposure. Time how long it takes to reach a decision on notice, and list what was missing.",
+    "when": "Yearly"
+   }
+  ],
+  "proof_example": "The Saturday test call was answered in eight minutes, and the test download was found in the logs in ten. In the rehearsal, legal had enough facts to decide after five hours.",
+  "small_team": "One of you is the security contact and another is the backup. Choose an outside lawyer now and keep the number in the steps, because there is no legal team to call."
+ },
+ "see_also": [
+  {
+   "framework": "OWASP SAMM v2",
+   "item": "Incident Management",
+   "url": "https://owaspsamm.org/model/",
+   "match": "covered"
+  }
+ ]
+}

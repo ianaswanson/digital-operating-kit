@@ -1,0 +1,356 @@
+{
+ "id": "C151",
+ "number": "11.4",
+ "previous_numbers": [],
+ "area": "AI-native building",
+ "name": "Comprehension check",
+ "what": "Someone on the team can explain every change that merges",
+ "needed_by": "Before first launch",
+ "owner_role": "Tech lead",
+ "notes": "Guards against code nobody understands. Review suggested combining into 11.3",
+ "risk": {
+  "level": "Medium",
+  "text": "Code nobody on the team understands piles up, so the first serious bug takes days to diagnose."
+ },
+ "card": {
+  "story": "As a platform lead, I want someone on the team able to explain every merged change so that we never run code nobody understands.",
+  "description": "A comprehension check means the reviewer can say what the change does and why, not just that tests pass. It can be a checkbox in the pull request or a short walkthrough.",
+  "common": [
+   "Pull request template with an explain-it question",
+   "Short walkthroughs or pairing on agent changes",
+   "Required reviews on the code host (GitHub, GitLab or Bitbucket)",
+   "Architecture decision records"
+  ],
+  "open_source": [],
+  "decision": "The choice is how a person shows they understand a change before it merges. The usual default is a required pull request question that the reviewer, never the agent, answers in their own words: what changed, why, and what could break. It sits inside review by risk (11.3), not in a separate gate. The tradeoff: each review takes a few minutes longer, and an answer can be copied from the agent's summary unless someone spot-checks."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "11.4",
+  "name": "Comprehension check",
+  "what": {
+   "answer": "A comprehension check means that before a change merges, someone on the team can say in their own words what it does, why it is built that way, and what could go wrong, not just that the tests pass.",
+   "category": "It is a review practice, usually made visible with a question in the [[pull-request|pull request]] template or a short walkthrough. It sits inside review by risk (item 11.3) and guards against [[comprehension-debt|comprehension debt]].",
+   "analogy": "It is like a pilot reading back an air traffic instruction: saying it aloud proves it was understood, not just heard.",
+   "analogy_breaks": "A readback takes seconds and covers one instruction, but a code change can hide side effects, so the explanation must cover what else the change touches."
+  },
+  "context": {
+   "center": "Comprehension check",
+   "boxes": [
+    {
+     "label": "Coding agent",
+     "relation": "writes the change",
+     "side": "left"
+    },
+    {
+     "label": "Reviewer",
+     "relation": "explains it back",
+     "side": "left"
+    },
+    {
+     "label": "PR template",
+     "relation": "asks the question",
+     "side": "right"
+    },
+    {
+     "label": "Decision records",
+     "relation": "keep the why",
+     "side": "right"
+    },
+    {
+     "label": "Future maintainer",
+     "relation": "inherits the code",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, a team ends up running code that works but that nobody understands, so the first serious bug or security issue has no one who can fix it quickly.",
+   "paragraphs": [
+    "Addy Osmani, a software engineer and author, wrote in March 2026 about [[comprehension-debt|comprehension debt]], a term already in use: the growing gap between how much code a system has and how much of it any person truly understands. Unlike a shortcut the team knows it must fix later, it is invisible. Tests pass, the code looks clean, and the gap shows only when something breaks. He cites an Anthropic trial of 52 engineers learning a new library: those given AI help averaged 50 percent on a follow-up quiz, against 67 percent for those without.",
+    "A comprehension check is a small, deliberate habit against this. The reviewer writes two or three sentences explaining the change, or walks a teammate through it for five minutes. If they cannot, the change is not ready, however green the tests are. It also gives the team a written trail of why things were done, which helps the next person."
+   ],
+   "gains": [
+    "At least one person truly understands every change that ships",
+    "Risky side effects are found by explaining, not by outages",
+    "Knowledge spreads beyond the person who prompted the agent",
+    "Short written explanations become history for later maintainers"
+   ],
+   "costs": [
+    "Each review takes a few minutes longer",
+    "Large agent changes must be split up, which slows big tasks",
+    "It relies on honesty, since a checkbox can be ticked without thought"
+   ],
+   "before": "A data feed fails at 2am and nobody on call can say what the agent-written retry logic does.",
+   "after": "The pull request has a three-sentence explanation of the retry logic, and the fix takes ten minutes."
+  },
+  "who": {
+   "answer": "The tech lead sets the expectation, every reviewer does the check, and on-call staff and future maintainers depend on it.",
+   "personas": [
+    {
+     "role": "Tech lead",
+     "icon": "list",
+     "interaction": "sets the rule and spot-checks explanations",
+     "cares": "That explanations are real, not boilerplate.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "writes the explanation when reviewing",
+     "cares": "Changes small enough to explain in a few lines.",
+     "frequency": "Daily"
+    },
+    {
+     "role": "Data engineer",
+     "icon": "chart",
+     "interaction": "explains agent-written queries before they feed reports or models",
+     "cares": "That numbers customers and leaders see are correct.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "On-call responder",
+     "icon": "alert",
+     "interaction": "relies on someone understanding the code during incidents",
+     "cares": "Finding out quickly what a piece of code was meant to do.",
+     "frequency": "When something breaks"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "never sees it but feels it when it fails",
+     "cares": "That the team can fix their service fast.",
+     "frequency": "Only when something breaks"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The pull request template asks the reviewer to explain the change in their own words; if they cannot, they ask questions or request a smaller change before approving.",
+   "zones": [
+    "Pull request",
+    "Review",
+    "History"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "robot",
+     "title": "Agent opens PR",
+     "detail": "With its own summary of the change"
+    },
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Template question",
+     "detail": "In your words: what and why?",
+     "arrow": "opens"
+    },
+    {
+     "zone": 1,
+     "icon": "eye",
+     "title": "Read the diff",
+     "detail": "Not just the agent's summary",
+     "arrow": "review"
+    },
+    {
+     "zone": 1,
+     "icon": "chat",
+     "title": "Explain it back",
+     "detail": "2 to 3 sentences, plus one risk",
+     "arrow": "write",
+     "person": "Reviewer writes"
+    },
+    {
+     "zone": 1,
+     "icon": "alert",
+     "title": "Can't explain?",
+     "detail": "Ask, split, or reject",
+     "arrow": "if stuck"
+    },
+    {
+     "zone": 2,
+     "icon": "check",
+     "title": "Approve and merge",
+     "detail": "Explanation saved with the PR",
+     "arrow": "explained"
+    },
+    {
+     "zone": 2,
+     "icon": "list",
+     "title": "Record big choices",
+     "detail": "ADR for design decisions",
+     "arrow": "if needed"
+    }
+   ],
+   "walk": [
+    "The agent opens a [[pull-request|pull request]] with its own summary. That summary is useful but not proof of understanding.",
+    "The template includes a required question for the reviewer: in your own words, what does this change do and why this way?",
+    "The reviewer reads the actual code changes, not just the agent's summary.",
+    "They write two or three sentences, plus one thing that could go wrong. For bigger changes, a five-minute walkthrough with a teammate replaces the writing.",
+    "If they cannot explain it, they ask the agent or author questions, request a smaller change, or reject it.",
+    "Once explained, the change is approved and merged. The explanation stays on the pull request for later readers.",
+    "If the change makes a real design choice, it also gets a short [[adr|architecture decision record]]."
+   ],
+   "edge_cases": [
+    "What if the reviewer copies the agent's summary, or has an AI tool write the explanation? The tech lead's spot checks look for this by asking the reviewer one question aloud, such as what happens if this input is empty.",
+    "What about tiny changes like typo fixes? A one-line explanation is enough. The point is honesty, not length.",
+    "What if nobody on the team understands an area at all? That is a finding in itself, and the team plans time to learn it before changing it."
+   ]
+  },
+  "when": {
+   "answer": "It applies to every merged change from the first agent pull request, with depth scaled to risk.",
+   "fit": [
+    "Any agent-written code heading to a shared branch",
+    "Data queries and transformations that feed reports, invoices or models",
+    "Infrastructure and pipeline changes",
+    "Code in areas only one person knows"
+   ],
+   "nofit": [
+    "Throwaway prototypes that will be rebuilt",
+    "Generated files such as lock files, which are checked by tools instead"
+   ],
+   "alternative": "For generated files, teams rely on automated checks and review the change that produced them instead."
+  },
+  "example": {
+   "answer": "Explaining an agent-written change to a business invoice query showed it double-counted rides, and the error never reached a customer.",
+   "story": [
+    "At Larkway, Leo, a data engineer, asked an agent to speed up the query that adds up each business customer's scheduled rides for the monthly invoice. The new query ran in seconds instead of minutes, and the existing tests passed.",
+    "The reviewer, Wen, the data lead, started writing the explanation in the [[pull-request|pull request]]. To say why it was faster, she had to trace a new join, and realized it matched each ride to every cost center on the customer's account.",
+    "She could not honestly write that the totals were unchanged. A quick comparison showed some customers' invoices had grown by a third.",
+    "The agent fixed the join with her guidance, and she added a test comparing totals with last month's invoices. The faster query merged the next day with a correct explanation.",
+    "Without the check, the passing tests would have been enough. Inflated invoices would have gone to business customers, and Nadia, the head of Larkway for Business, would have spent weeks issuing credits."
+   ],
+   "timeline": [
+    {
+     "when": "Monday",
+     "what": "Agent submits faster invoice query"
+    },
+    {
+     "when": "Monday",
+     "what": "Tests pass on old test data"
+    },
+    {
+     "when": "Tuesday",
+     "what": "Explanation exposes double counting"
+    },
+    {
+     "when": "Tuesday",
+     "what": "Join fixed, totals test added"
+    },
+    {
+     "when": "Wednesday",
+     "what": "Correct query merged"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "pull-request",
+    "term": "Pull request",
+    "def": "A request on a code host such as GitHub, GitLab or Bitbucket to merge a set of changes, often shortened to PR. Reviewers read it and approve before it is merged."
+   },
+   {
+    "slug": "comprehension-debt",
+    "term": "Comprehension debt",
+    "def": "The gap between how much code a system has and how much of it any person on the team truly understands. Addy Osmani wrote about it widely in 2026."
+   },
+   {
+    "slug": "adr",
+    "term": "Architecture decision record",
+    "def": "A short document, often called an ADR, recording one technical decision, the options considered and why one was chosen."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Comprehension debt (Addy Osmani, March 2026)",
+    "url": "https://addyosmani.com/blog/comprehension-debt/"
+   },
+   {
+    "title": "Human in the loop theater (Thoughtworks Technology Radar)",
+    "url": "https://www.thoughtworks.com/radar/techniques/human-in-the-loop-theater"
+   }
+  ],
+  "source_note": "Drawn from Addy Osmani's essay on comprehension debt and the Thoughtworks Technology Radar of November 2026, read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "merged",
+  "date": "2026-12-24",
+  "reason": "The explain-it check happens inside the review of each agent change, not as a separate gate",
+  "replaced_by": [
+   "C150"
+  ],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Merged into C150 (11.3): The explain-it check happens inside the review of each agent change, not as a separate gate"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Tech lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "Practice travels"
+ },
+ "roles": {
+  "does": "tl",
+  "works_with": [
+   "dev"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Approving agent code the reviewer cannot explain",
+   "Long agent changes nobody reads fully",
+   "Trusting tests the agent also wrote"
+  ],
+  "key_questions": [
+   "Could the reviewer explain this change in their own words?",
+   "What would break if this were wrong?"
+  ],
+  "signs": [
+   "Reviewers explain agent changes before approving",
+   "Hard-to-explain changes are split or rewritten"
+  ],
+  "measure": "Share of spot-checked merged changes that a team member could explain",
+  "depends_on": [
+   "C150"
+  ]
+ },
+ "see_also": []
+}

@@ -1,0 +1,443 @@
+{
+ "id": "C043",
+ "number": "3.9",
+ "previous_numbers": [],
+ "area": "Engineering",
+ "name": "Technical strategy and stack",
+ "what": "A one-page note on what we optimize for, the approved stack, and how to ask for an exception",
+ "needed_by": "First 90 days",
+ "owner_role": "Tech lead",
+ "notes": "",
+ "risk": {
+  "level": "Medium",
+  "text": "Each project picks its own tools, leaving a sprawling stack that the team cannot support or secure."
+ },
+ "card": {
+  "story": "As a developer, I want a one-page technical strategy and approved stack so that I know what to build with and how to ask for an exception.",
+  "description": "A short document naming what the team optimizes for, such as simplicity or low running cost, the approved languages and services, and the route for proposing something new.",
+  "common": [
+   "Thoughtworks Technology Radar format",
+   "Decision records for exceptions"
+  ],
+  "open_source": [
+   "Build Your Own Radar (AGPL 3.0): self-hosted tech radar from a spreadsheet"
+  ],
+  "decision": "Choose how narrow the approved stack is and who can grant an exception. The usual default is one page naming one option per layer: language, web framework, database, hosting (from 5.3), pipeline tool and infrastructure tool. Anything else needs a short decision record approved by the tech lead, while prototypes may use any tool in a sandbox. The tradeoff: a small, deliberately boring stack is easier to support and secure, but some projects will fit it imperfectly."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "3.9",
+  "name": "Technical strategy and stack",
+  "what": {
+   "answer": "A technical strategy is a one-page note that says what the team optimizes for, which languages and cloud services are approved for new work, and how to ask for an exception.",
+   "category": "It is a short governance document owned by the tech lead or CTO. It sits above individual [[adr|decision records]], which explain single choices, and next to the company's security rules and any limits customers or the cloud provider set, which it must fit inside. It names the default database; who runs and upgrades it is databases and data services (5.21).",
+   "analogy": "It is like a town's building rules: most plans that follow them go straight ahead, some need a review, and the rules say how to ask for an exception.",
+   "analogy_breaks": "Building rules change slowly, but a technology list should be reviewed every few months because tools and prices change quickly."
+  },
+  "context": {
+   "center": "Technical strategy",
+   "boxes": [
+    {
+     "label": "Security rules",
+     "relation": "set outer limits",
+     "side": "left"
+    },
+    {
+     "label": "Tech lead",
+     "relation": "writes and updates it",
+     "side": "left"
+    },
+    {
+     "label": "Developers and agents",
+     "relation": "build within it",
+     "side": "right"
+    },
+    {
+     "label": "Decision records",
+     "relation": "log exceptions",
+     "side": "right"
+    },
+    {
+     "label": "Service template",
+     "relation": "puts it into code",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, each project picks its own languages and services, a small engineering group ends up supporting a dozen stacks, and nobody can say whether a new tool is allowed.",
+   "paragraphs": [
+    "Small teams often get into trouble by running too many different tools. One developer builds a service in Python on a managed app platform. Another picks Node on a container service. An AI agent suggests a database nobody else knows. Each choice is fine alone. Together they mean every on-call shift, security patch and handover covers more ground than three product teams can hold.",
+    "A short strategy turns most choices into defaults. It names two or three things the team values above others, such as easy on-call support or low running cost, so trade-offs have a tiebreaker. It lists approved tools in rings, from adopt to avoid. And it gives a simple route for exceptions, so a good new idea gets a hearing instead of being smuggled in."
+   ],
+   "gains": [
+    "New services start fast, because the default answers are known",
+    "Fewer stacks to patch, monitor and train people on",
+    "Exceptions are visible and recorded, not accidental",
+    "AI agents can be told the approved stack and stop suggesting others"
+   ],
+   "costs": [
+    "Some projects will fit the default stack imperfectly",
+    "The list goes stale unless someone reviews it on a schedule",
+    "Saying no to a popular tool can feel like friction"
+   ],
+   "before": "A service moves to another team and stalls, because it uses a framework nobody there knows.",
+   "after": "The service uses the approved stack, and the handover checklist already covers it."
+  },
+  "who": {
+   "answer": "The tech lead writes it with the engineers, IT security checks it fits the company's security rules, and every builder, human or agent, works within it.",
+   "personas": [
+    {
+     "role": "Tech lead",
+     "icon": "doc",
+     "interaction": "writes it and reviews it each quarter",
+     "cares": "Few enough choices that the team can support them well.",
+     "frequency": "Quarterly"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "builds within it and proposes exceptions",
+     "cares": "A fast, fair answer when the default does not fit.",
+     "frequency": "Each new service"
+    },
+    {
+     "role": "Data engineer",
+     "icon": "database",
+     "interaction": "uses the approved data tools and storage",
+     "cares": "That pipelines and reports use tools the data team knows.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "IT security",
+     "icon": "shield",
+     "interaction": "checks it against the security rules and approves it",
+     "cares": "That every approved tool can be patched and monitored.",
+     "frequency": "A few times a year"
+    },
+    {
+     "role": "Executive sponsor",
+     "icon": "money",
+     "interaction": "never sees it but feels it in predictable costs and staffing",
+     "cares": "That products outlast the people who built them, at a cost the company can plan for.",
+     "frequency": "At budget time"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The team writes its priorities and an approved tool list on one page, sorts tools into rings, and handles anything outside the list through a short [[adr|decision record]].",
+   "zones": [
+    "Team",
+    "Strategy page",
+    "Each project"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "flag",
+     "title": "Name priorities",
+     "detail": "On-call, cost, accessibility",
+     "person": "Team agrees"
+    },
+    {
+     "zone": 0,
+     "icon": "building",
+     "title": "Check outer limits",
+     "detail": "Security and customer rules",
+     "arrow": "fit within"
+    },
+    {
+     "zone": 1,
+     "icon": "list",
+     "title": "List the stack",
+     "detail": "Language, hosting, data, CI",
+     "arrow": "write"
+    },
+    {
+     "zone": 1,
+     "icon": "chart",
+     "title": "Sort into rings",
+     "detail": "Adopt, Trial, Assess, Caution",
+     "arrow": "rate"
+    },
+    {
+     "zone": 2,
+     "icon": "search",
+     "title": "Start a project",
+     "detail": "Default stack from the template",
+     "arrow": "use"
+    },
+    {
+     "zone": 2,
+     "icon": "doc",
+     "title": "Request exception",
+     "detail": "Decision record, 1 page",
+     "arrow": "if no fit",
+     "person": "Tech lead decides"
+    },
+    {
+     "zone": 1,
+     "icon": "clock",
+     "title": "Quarterly review",
+     "detail": "Move tools between rings",
+     "arrow": "every 3 months"
+    }
+   ],
+   "walk": [
+    "The team names what it optimizes for, in order. For example: easy on-call support, low running cost, accessible by default. Cloud providers' well-architected frameworks, such as Microsoft's with its five areas of reliability, security, cost, operations and performance, are a useful checklist of what to weigh.",
+    "The tech lead checks the outer limits first, such as security rules and what business customers' contracts require, so the strategy only narrows what is already allowed.",
+    "The page lists one default for each layer: language, web framework, hosting service, database, [[ci|pipeline]] tool.",
+    "Tools are sorted into rings, borrowing the shape of the Thoughtworks [[tech-radar|Technology Radar]]: adopt for defaults, trial for approved pilots, assess for things to watch, caution for things to avoid in new work.",
+    "A new project starts from the [[service-template|service template]], which already uses the default stack.",
+    "If the default does not fit, the developer writes a one-page [[adr|decision record]] saying why. The tech lead approves or declines it, and the record stays in the [[repository|repository]].",
+    "Each quarter the team reviews the rings. A trial that went well moves to adopt; a tool that caused pain moves to caution. For a tool in caution, the page names what replaces it and when existing services will move, or says plainly that they will stay."
+   ],
+   "edge_cases": [
+    "What if a customer contract or the security team requires a tool the engineers would not choose? The requirement wins. The strategy notes it and the reason.",
+    "What if an AI agent picks an unlisted library? Reviewers check against the list, and the agent instructions name the approved stack so it suggests those first.",
+    "What if a vendor product comes with its own stack? Buying software is a separate decision (1.22). The strategy covers what the team itself builds."
+   ]
+  },
+  "when": {
+   "answer": "It is most useful before the team's second service, when choices start to multiply.",
+   "fit": [
+    "A small team that will run several services for years",
+    "Services likely to be handed to another team later",
+    "Work done partly by AI agents that will suggest any tool they know",
+    "Budgets that need predictable cloud and license costs"
+   ],
+   "nofit": [
+    "A single prototype that will be thrown away",
+    "Research spikes whose purpose is to try something new",
+    "Software bought and run by a vendor"
+   ],
+   "alternative": "For spikes and prototypes, teams allow any tool inside a sandbox, on the rule that the code is rebuilt on the approved stack before launch."
+  },
+  "example": {
+   "answer": "The strategy settled a framework debate for the business booking portal in a day, and recorded one justified exception.",
+   "story": [
+    "The business team at Larkway needs a web portal where travel managers book and track scheduled rides for staff. A developer proposes a new web framework they used in a past job. An AI agent, asked for a plan, suggests a third option.",
+    "The strategy page answers most of it. The adopt ring names one framework and one hosting service, both already in the [[service-template|service template]]. The developer starts from the template and has a working page that afternoon.",
+    "One need does not fit. Business customers want each monthly invoice as a PDF with their cost centers split out. The developer writes a [[adr|decision record]] proposing a small, well-known PDF library from the trial ring. The tech lead approves it with a note to review in three months.",
+    "At the quarterly review the library has worked well, so it moves to adopt. The data engineer notes that a reporting tool in trial has not been used, and it moves to assess.",
+    "Without the strategy, the team would have argued for a week, and the portal would have ended up on a stack only one person understood."
+   ],
+   "timeline": [
+    {
+     "when": "Monday",
+     "what": "Framework debate starts"
+    },
+    {
+     "when": "Monday pm",
+     "what": "Template used, page working"
+    },
+    {
+     "when": "Wednesday",
+     "what": "Exception record for PDF invoices"
+    },
+    {
+     "when": "Thursday",
+     "what": "Exception approved by tech lead"
+    },
+    {
+     "when": "Next quarter",
+     "what": "Library moves from trial to adopt"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "adr",
+    "term": "Decision record",
+    "def": "A one-page note in the repository explaining one significant technical choice, the options and the reasons. Also called an architecture decision record, or ADR."
+   },
+   {
+    "slug": "ci",
+    "term": "Continuous integration",
+    "def": "Running automated checks, tests and builds on every change pushed to the source host. Often shortened to CI."
+   },
+   {
+    "slug": "tech-radar",
+    "term": "Technology Radar",
+    "def": "A twice-yearly report from the consultancy Thoughtworks that sorts tools into rings. Its free Build Your Own Radar tool draws the same picture from a team's own spreadsheet, using the rings Adopt, Trial, Assess and Caution."
+   },
+   {
+    "slug": "service-template",
+    "term": "Service template",
+    "def": "A starter repository that new projects copy, with the approved stack, pipeline and settings already in place."
+   },
+   {
+    "slug": "repository",
+    "term": "Repository",
+    "def": "A folder of files tracked by Git, on a source host such as GitHub or GitLab, that keeps every past version and who changed it."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Build Your Own Radar (Thoughtworks)",
+    "url": "https://www.thoughtworks.com/radar/byor"
+   },
+   {
+    "title": "Azure Well-Architected Framework pillars (Microsoft Learn)",
+    "url": "https://learn.microsoft.com/en-us/azure/well-architected/pillars"
+   }
+  ],
+  "source_note": "Drawn from Thoughtworks' Build Your Own Radar page and Microsoft's Well-Architected pillars, as used in the earlier page, dated 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Points to Databases and data services (5.21) for who runs and upgrades the database"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Points to 5.3 for the hosting choice"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Tech lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "Practice travels"
+ },
+ "roles": {
+  "does": "tl",
+  "works_with": [
+   "arch",
+   "dcio",
+   "dev",
+   "sec"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": [
+   "many_teams",
+   "many_products"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "Choosing new technology for every project",
+   "A strategy nobody has read",
+   "Following trends instead of team skills"
+  ],
+  "key_questions": [
+   "What stack do we use by default, and why?",
+   "What would make us choose differently?"
+  ],
+  "signs": [
+   "New services use the default stack unless a record says why not",
+   "The tool list is reviewed each quarter"
+  ],
+  "measure": "New services outside the default stack",
+  "depends_on": [
+   "C042"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "One page that says what the team optimizes for, in order, and names one approved option for each layer, from language and database to hosting and pipeline. It stays within security rules and customer contracts."
+   },
+   {
+    "kind": "Written rule",
+    "text": "How to ask for something else: a short decision record that the tech lead approves or declines. Prototypes may use any tool in a sandbox."
+   },
+   {
+    "kind": "Routine",
+    "text": "The team reviews the tool list each quarter and sorts tools into four groups: adopt, trial, assess and caution."
+   },
+   {
+    "kind": "Record",
+    "text": "For each tool in caution, what replaces it and when existing services move, or a plain statement that they stay."
+   }
+  ],
+  "status": {
+   "have": "The page names the priorities and an approved option for each layer. New services use it or have an approved record saying why not, and the list is reviewed each quarter.",
+   "partial": "There is a page or an informal default, but layers are missing, services differ with no record, or the list is not reviewed each quarter.",
+   "missing": "No stack is agreed, and each project picks its own tools."
+  },
+  "proof": [
+   {
+    "look_at": "New services against list",
+    "how": "For each service started in the past six months, compare its tools with the page. Every difference has an approved record.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "The quarterly review",
+    "how": "Look at what changed in the last two reviews. Each tool that moved has a reason beside it.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Asking a developer",
+    "how": "Ask someone who joined recently what the default database is and how to ask for a different one.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "Three services started since spring. Two use the default stack and one has an approved record for a document library. The last two reviews moved two tools, both with reasons, and our newest developer knew how to ask for an exception.",
+  "small_team": "One to three people can fit this on half a page. Ask someone outside the team to question any exception, since the person asking may also be the one approving."
+ },
+ "see_also": [
+  {
+   "framework": "DORA capability catalog",
+   "item": "Empowering teams to choose tools",
+   "url": "https://dora.dev/capabilities",
+   "match": "covered"
+  },
+  {
+   "framework": "GOV.UK Service Standard",
+   "item": "Choose the right tools and technology",
+   "url": "https://www.gov.uk/service-manual/service-standard",
+   "match": "covered"
+  },
+  {
+   "framework": "US Digital Services Playbook",
+   "item": "Choose a modern technology stack",
+   "url": "https://playbook.usds.gov/",
+   "match": "covered"
+  }
+ ]
+}

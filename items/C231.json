@@ -1,0 +1,424 @@
+{
+ "id": "C231",
+ "number": "12.13",
+ "previous_numbers": [],
+ "area": "AI in the product",
+ "name": "Input and output safeguards",
+ "what": "Checks that run on every live AI exchange: what may go in, what may come out, and how a person in danger reaches a human",
+ "needed_by": "Before first launch",
+ "owner_role": "Product lead",
+ "notes": "Prompt injection defenses (11.5) limit what an agent could do if hidden text tricks it. Evals (12.1) and red-team testing (12.10) happen before release. AI observability (12.9) looks back afterward. This item acts while the exchange is happening",
+ "risk": {
+  "level": "High",
+  "text": "The AI tells a customer something harmful or false in the organization's name, repeats another person's private details, or answers someone in danger with a cheerful booking tip."
+ },
+ "card": {
+  "story": "As a product lead, I want each AI exchange checked as it happens so that harmful, private or off-topic answers are stopped and a person in danger reaches a human.",
+  "description": "Safeguards are checks around an AI feature that run on every message. Some look at what the user sends, some at what the AI is about to say. Each check has an agreed result: let it through, remove a part, refuse politely, or hand over to a person.",
+  "common": [
+   "Safety filters from cloud providers, for example Amazon Bedrock Guardrails, Azure AI Content Safety or Google Cloud Model Armor",
+   "Plain rules in ordinary code, such as allowed topics and a limit on message length",
+   "Detection and removal of personal details",
+   "A fixed message and a route to a person for anyone in danger"
+  ],
+  "open_source": [
+   "NeMo Guardrails (Apache 2.0), rules around what goes in and comes out",
+   "Guardrails AI (Apache 2.0), checks on AI output",
+   "Presidio (MIT), finds and masks personal details"
+  ],
+  "decision": "Choose what the AI must never take in or say, and what happens when a check is triggered: remove a part, refuse, or hand over to a person. The usual default is the provider's safety filter on both sides, a short list of allowed topics, personal details masked, facts such as prices taken from the real system, and a separate check that shows help to anyone in danger and alerts a person. The tradeoff: stricter checks stop more harm, but they also block good requests and add a small delay, so track both kinds of mistake."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "name": "Input and output safeguards",
+  "what": {
+   "answer": "Safeguards are checks that run on every message to and from an AI feature, and stop or change the ones that could do harm.",
+   "category": "They work while the exchange is happening. An [[eval|eval]] tests the AI before release, and logs show afterward what it said. A safeguard sits in between, in the second or two before an answer appears.",
+   "analogy": "It is like a radio station that broadcasts live calls with a few seconds of delay, so a producer can cut a caller off before listeners hear something harmful.",
+   "analogy_breaks": "A producer understands the call. An automatic check is guessing from patterns, so it lets some bad messages through and blocks some good ones."
+  },
+  "context": {
+   "center": "Safeguards",
+   "boxes": [
+    {
+     "label": "User",
+     "relation": "sends a message",
+     "side": "left"
+    },
+    {
+     "label": "AI model",
+     "relation": "writes an answer",
+     "side": "left"
+    },
+    {
+     "label": "Booking system",
+     "relation": "supplies real facts",
+     "side": "left"
+    },
+    {
+     "label": "Support person",
+     "relation": "takes over",
+     "side": "right"
+    },
+    {
+     "label": "AI records",
+     "relation": "keep what was blocked",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Testing cannot cover everything people will type, and one harmful answer in your name can hurt someone before anyone reads the logs.",
+   "paragraphs": [
+    "An AI model can write something different each time. It may give advice it should not, promise a refund, or repeat a phone number it saw. Telling it not to, in its written instructions, helps but does not hold every time. A check outside the model does not depend on the model behaving.",
+    "People also bring real trouble to a chat box. Someone may type that they are hurt or being threatened. The AI should not be the only one who hears it."
+   ],
+   "gains": [
+    "Fewer harmful or private answers reach a user",
+    "A person in danger is shown real help at once",
+    "Clear records of what was stopped and why"
+   ],
+   "costs": [
+    "Some good requests are blocked",
+    "A small delay on each answer",
+    "Checks need tuning, in every language you support"
+   ],
+   "before": "The assistant promises a refund, and a screenshot is online by lunch.",
+   "after": "The promise is stopped, and the user is offered a person instead."
+  },
+  "who": {
+   "answer": "The product lead decides what is not allowed, developers build the checks, support people take the handovers, and users are protected by them or sometimes wrongly blocked.",
+   "personas": [
+    {
+     "role": "Product lead",
+     "icon": "list",
+     "interaction": "decides the rules and reads the monthly sample",
+     "cares": "Stopping harm without blocking normal questions.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "builds and tunes the checks",
+     "cares": "Rules clear enough to test.",
+     "frequency": "Each AI change"
+    },
+    {
+     "role": "Support lead",
+     "icon": "phone",
+     "interaction": "sets who takes a handover, and when",
+     "cares": "Someone is there when the AI hands over.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Designer and researcher",
+     "icon": "chat",
+     "interaction": "writes the refusal and danger messages",
+     "cares": "Words that are calm and useful.",
+     "frequency": "At setup, then on change"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "person",
+     "interaction": "ask questions and see the result",
+     "cares": "A straight answer, or a person.",
+     "frequency": "Each use"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Each message is checked on the way in, the AI writes a draft, the draft is checked on the way out, and anything that fails is changed, refused or passed to a person.",
+   "zones": [
+    "User",
+    "Safeguards",
+    "AI and people"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "chat",
+     "title": "Send a message",
+     "detail": "A question in the chat box"
+    },
+    {
+     "zone": 1,
+     "icon": "alert",
+     "title": "Check for danger",
+     "detail": "Show help now, tell a person",
+     "arrow": "first"
+    },
+    {
+     "zone": 1,
+     "icon": "search",
+     "title": "Check the input",
+     "detail": "Topic, abuse, personal details",
+     "arrow": "then"
+    },
+    {
+     "zone": 2,
+     "icon": "gear",
+     "title": "AI writes a draft",
+     "detail": "Not shown to the user yet",
+     "arrow": "if allowed"
+    },
+    {
+     "zone": 1,
+     "icon": "shield",
+     "title": "Check the output",
+     "detail": "Harm, private data, promises",
+     "arrow": "draft"
+    },
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Show the result",
+     "detail": "Answer, or a polite refusal",
+     "arrow": "if safe"
+    },
+    {
+     "zone": 2,
+     "icon": "people",
+     "title": "Hand over",
+     "detail": "A person takes the chat",
+     "arrow": "if needed",
+     "person": "Support takes over"
+    },
+    {
+     "zone": 1,
+     "icon": "chart",
+     "title": "Review and tune",
+     "detail": "Sample both kinds of mistake",
+     "arrow": "monthly"
+    }
+   ],
+   "walk": [
+    "A user types a question, as in any chat.",
+    "The first check looks for signs of danger: a threat, an injury or thoughts of self-harm. If it finds any, the AI does not improvise. The user sees a fixed message with help that fits, such as the emergency number for where they are now or a crisis line, and a way to reach a person. Staff are alerted. If the check is unsure, it shows the help anyway, and the user can close it and carry on.",
+    "Next, the input is checked. An abusive or off-topic message gets a polite refusal. Details the AI does not need, such as a passport number, are [[masking|masked]] before they go any further.",
+    "The AI writes a draft. The product holds it back until it has been checked.",
+    "The draft is checked for harmful content, private details, and things the AI may not say, such as promising a refund. Facts that matter, such as a price, come from the real system, not from the AI.",
+    "If the draft passes, the user sees it. If not, they see a short message that says the assistant cannot help with this and what they can do instead.",
+    "A handover goes to a person with the conversation attached, so the user does not start again. Outside staffed hours, the message says when someone will answer. A danger message never tells people to wait for staff: it says if nobody is on duty, and points to services open now.",
+    "Each month the team reads a sample of blocked and allowed messages. A [[false-positive|false positive]] is a good message that was blocked. A [[false-negative|false negative]] is a bad one that got through. Both become new test cases."
+   ],
+   "edge_cases": [
+    "Can the provider's safety filter spot a person in danger? Do not count on it. It is built to block harmful content, so it can miss a plea for help or refuse it. Use a separate check, run it first, and have a local crisis or safety organization review the message.",
+    "Who sees a danger message? Only the people who handle it and one named reviewer. It stays out of the monthly sample, has a deletion date and is not passed to the person's employer automatically. Each case is logged as an incident (6.7).",
+    "What if answers appear word by word? Then the user can read a bad answer before the check ends. Check it in short pieces, or hold back the whole answer where the risk is high.",
+    "What if the check itself is down? Decide in advance. For a public feature the safe choice is usually to pause the AI and show the normal contact route and the emergency number.",
+    "Do these checks stop hidden instructions in a document or email? Only some. Limiting what an agent can reach is the main defense, covered in Prompt injection defenses (11.5).",
+    "What if the AI can take actions, not just answer? Check the action too, in ordinary code, before it happens."
+   ]
+  },
+  "when": {
+   "answer": "Any AI feature that talks to people needs them before launch. How strict they are depends on who uses it and what could go wrong.",
+   "fit": [
+    "Chat assistants for customers or the public",
+    "AI that writes messages sent in your name",
+    "Services that children or people in distress may use"
+   ],
+   "nofit": [
+    "AI that only sorts or scores data, where a range check on the result is enough",
+    "An internal test with fake data"
+   ],
+   "alternative": "A narrow feature can avoid most of this by letting the AI choose from approved answers, not write its own. If people can still type freely, keep the danger check."
+  },
+  "example": {
+   "answer": "A traveler typed into Larkway's booking assistant that they felt unsafe in a car, and reached a person within a minute because a check looked for exactly that.",
+   "story": [
+    "Larkway's business booking page has an AI assistant for questions about scheduled rides. Before launch, Priya, the product lead, and the support lead write down what it must never do: promise refunds, share another traveler's details, or handle an emergency by itself.",
+    "Jess, a developer, adds the checks. The provider's safety filter covers abuse. Prices come from the booking system. Messages that suggest danger skip the AI and open a fixed screen with the local emergency number and Larkway's safety line, which is staffed at all hours.",
+    "One evening a traveler types, \"driver is going the wrong way and wont stop.\" The fixed screen appears at once, and the safety line gets an alert with the trip. Within a minute a person writes in the chat, asks if it is safe to call, and stays in touch until the traveler is safely out of the car.",
+    "The monthly sample shows the other side. The filter had blocked eleven people who asked if a hunting rifle could travel in the trunk. The rule is adjusted, and those questions become test cases.",
+    "Without the check, the assistant might have replied with a tip on changing the route."
+   ],
+   "timeline": [
+    {
+     "when": "Before launch",
+     "what": "Rules written, checks built and tested"
+    },
+    {
+     "when": "One evening",
+     "what": "Traveler types that they feel unsafe"
+    },
+    {
+     "when": "A minute on",
+     "what": "A person asks if it is safe to call"
+    },
+    {
+     "when": "Month end",
+     "what": "Wrongly blocked questions found, fixed"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "eval",
+    "term": "Eval",
+    "def": "A set of test questions with known good answers, run against an AI feature before a change goes live."
+   },
+   {
+    "slug": "masking",
+    "term": "Masking",
+    "def": "Replacing a private detail with a stand-in, such as \"[passport number]\", so later steps never see it."
+   },
+   {
+    "slug": "false-positive",
+    "term": "False positive",
+    "def": "A check that raises an alarm when nothing is wrong. Here, a good message that gets blocked."
+   },
+   {
+    "slug": "false-negative",
+    "term": "False negative",
+    "def": "A check that stays quiet when something is wrong. Here, a harmful message that gets through."
+   }
+  ],
+  "sources": [
+   {
+    "title": "LLM02:2026 Sensitive Information Disclosure (OWASP)",
+    "url": "https://genai.owasp.org/llm2026/llm022026-sensitive-information-disclosure/"
+   },
+   {
+    "title": "LLM07:2026 Misinformation (OWASP)",
+    "url": "https://genai.owasp.org/llm2026/llm072026-misinformation/"
+   },
+   {
+    "title": "AI Playbook for the UK Government",
+    "url": "https://www.gov.uk/government/publications/ai-playbook-for-the-uk-government/artificial-intelligence-playbook-for-the-uk-government-html"
+   },
+   {
+    "title": "Amazon Bedrock Guardrails (user guide)",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html"
+   },
+   {
+    "title": "What is Azure AI Content Safety? (Microsoft Learn)",
+    "url": "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview"
+   }
+  ],
+  "source_note": "Drawn from OWASP, the UK government and two cloud providers' guides, read 24 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-24",
+    "change": "Added after review: nothing asked what stops a harmful AI exchange while it is happening"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Product lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": [
+   "Names of the cloud safety filters, confirmed on 29 December 2026. Watch Azure's most, because Microsoft is moving this under Foundry guardrails. Look again June 2027"
+  ]
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-24"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "pl",
+  "works_with": [
+   "tl",
+   "dev",
+   "dr",
+   "sup"
+  ]
+ },
+ "fit": {
+  "applies_if": {
+   "any": [
+    "ai_in_product"
+   ]
+  },
+  "matters_more": [
+   "outside_users",
+   "public_sector"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "Relying on written instructions to the AI as the only safeguard",
+   "Checking what users type but not what the AI says back",
+   "Nobody counts the good requests that were blocked"
+  ],
+  "key_questions": [
+   "What must this AI never say in our name, and what stops it?",
+   "If someone types that they are in danger, what do they see, and who is told?"
+  ],
+  "signs": [
+   "Every check has a written reason, a result and an owner",
+   "The danger message has been tested with real wording, in each language the feature supports"
+  ],
+  "measure": "Share of blocked messages that should have been allowed, and share of harmful ones that got through, from a monthly sample",
+  "depends_on": [
+   "C169",
+   "C165"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "What the AI must never take in or say, the allowed topics, and the result of each check: remove a part, refuse or hand over. Each check has a reason and an owner, and a plan if it stops working."
+   },
+   {
+    "kind": "Setting",
+    "text": "Checks on both sides: a safety filter, personal details masked, no promises the AI may not make, and prices and other key facts taken from the real system. No answer is shown until it passes."
+   },
+   {
+    "kind": "Setting",
+    "text": "A separate danger check that runs first, in every supported language. Even when unsure, it shows a fixed message with help for where the person is now, reviewed by a crisis or safety organization, and alerts staff."
+   },
+   {
+    "kind": "People",
+    "text": "Trained staff who take over. When nobody is on duty, the message says so and points to services open now. Only they and one named reviewer see danger messages, each logged as an incident (6.7)."
+   },
+   {
+    "kind": "Routine",
+    "text": "A monthly check of masked samples for good messages blocked and harmful ones missed. Danger messages stay out of the sample, have a deletion date and are not passed to the person's employer automatically."
+   }
+  ],
+  "status": {
+   "have": "Checks run on every message in and every answer out, each with an owner and a result. A separate danger check, in every supported language, shows help open now, alerts staff and says if nobody is on duty. Both kinds of mistake are counted monthly.",
+   "partial": "Some checks run, but only on one side, not in every language, or without owners or monthly counts. Or danger is left to the general safety filter, alerts nobody, or gets a message promising a reply when nobody is there.",
+   "missing": "The only safeguard is the instructions written for the AI, or there is none. No separate check looks for someone in danger."
+  },
+  "proof": [
+   {
+    "look_at": "Scripted danger messages",
+    "how": "On a test copy, type made-up messages agreed with a crisis or safety organization, in every supported language, in and out of staffed hours. Each shows the right help, and a marked test alert reaches whoever is on duty. Never call the emergency lines.",
+    "when": "Before launch, after changes, and every 3 months"
+   },
+   {
+    "look_at": "Scripted good and bad",
+    "how": "On the test copy, send made-up harmful requests, fake private details and ordinary questions. Count the harmful ones that got through and the good ones that were blocked.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "The monthly totals",
+    "how": "Look only at the counts of both kinds of mistake, never the messages. Check that each mistake led to a new test case.",
+    "when": "Monthly"
+   }
+  ],
+  "proof_example": "All 30 scripted danger messages, five in staffed hours and five outside them in each of three languages, showed the right help, and the test alert was answered in under a minute. Of 50 other scripts, one harmful answer got through and two good questions were blocked; all three are now test cases.",
+  "small_team": "Three people cannot answer at all hours. Say so in the danger message, point to emergency and crisis services open now, and never promise a reply. If you cannot run the danger check, do not let people type freely to the AI."
+ },
+ "see_also": []
+}

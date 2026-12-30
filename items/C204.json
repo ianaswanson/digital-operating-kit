@@ -1,0 +1,404 @@
+{
+ "id": "C204",
+ "number": "14.15",
+ "previous_numbers": [],
+ "area": "Data engineering and platform",
+ "name": "Metric definitions and semantic layer",
+ "what": "One definition and one calculation for each key measure, and one glossary of shared business terms, used by every report",
+ "needed_by": "First 90 days",
+ "owner_role": "Data lead",
+ "notes": "Added 22 Dec 2026. Applies when the team runs its own data platform or lake.",
+ "risk": {
+  "level": "Medium",
+  "text": "Two reports show different numbers for the same question, and leadership stops trusting both."
+ },
+ "card": {
+  "story": "As a program manager, I want one agreed definition of each key measure so that every report shows the same number for the same question.",
+  "description": "A semantic layer holds the calculation, filters and meaning of each key measure, such as revenue, bookings or active customers, so reports stop recalculating it. The glossary of business terms used across many datasets lives here too. What a single field means stays with its dataset (8.10).",
+  "common": [
+   "Shared model in the BI tool, such as Power BI semantic models or LookML in Looker",
+   "dbt Semantic Layer (paid dbt platform plans; built on MetricFlow)",
+   "Warehouse features, such as Snowflake semantic views or Databricks metric views",
+   "Glossary of business terms in the data catalog"
+  ],
+  "open_source": [
+   "MetricFlow (Apache 2.0)",
+   "Cube Core (Apache 2.0)"
+  ],
+  "decision": "Choose where shared measures are defined: in the reporting tool, in the warehouse, or in a separate layer any tool can read. The usual default is a few shared models in the reporting tool you already use, with a separate layer when several tools need the same numbers. Reports connect to them, and each definition records its owner and who approved it. Business terms used across datasets go in one glossary, kept by the data stewards. The tradeoff: central models slow quick changes, but they end arguments about whose number is right."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "14.15",
+  "name": "Metric definitions and semantic layer",
+  "what": {
+   "answer": "A semantic layer is one shared place where each key measure, such as completed rides or average fare, is defined and calculated, so every report uses the same number for the same question.",
+   "category": "It is a modeling layer between curated tables and reports. It can live in a BI tool, as a shared [[semantic-model|semantic model]] in Power BI or a LookML model in Looker, or in the transformation layer, as with the dbt Semantic Layer. Each [[measure|measure]] has a written definition and an owner. The [[business-glossary|business glossary]] sits beside it. Data definitions (8.10) say what one field means; this item says how a measure is calculated from many.",
+   "analogy": "It is like a dictionary for numbers: everyone looks up 'completed ride' in the same place instead of guessing.",
+   "analogy_breaks": "A dictionary only defines words, while a semantic layer also does the calculation, so changing the definition changes every report at once."
+  },
+  "context": {
+   "center": "Semantic layer",
+   "boxes": [
+    {
+     "label": "Curated tables",
+     "relation": "provide the data",
+     "side": "left"
+    },
+    {
+     "label": "Business owners",
+     "relation": "approve definitions",
+     "side": "left"
+    },
+    {
+     "label": "BI reports",
+     "relation": "reuse the measures",
+     "side": "right"
+    },
+    {
+     "label": "Spreadsheets and AI",
+     "relation": "query the same model",
+     "side": "right"
+    },
+    {
+     "label": "Data catalog",
+     "relation": "lists definitions",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, two reports show different numbers for the same question, and leadership stops trusting both.",
+   "paragraphs": [
+    "Most disagreements about data are disagreements about definitions. Does 'rides' include canceled bookings? Does 'revenue' include refunds? When each report builder writes their own formula, small differences become different answers in front of the board.",
+    "A semantic layer settles each definition once. The business owner and data lead agree on the rule, the calculation is written once in a shared model, and every report connects to that model. When the rule changes, it changes in one place, and the change is visible and dated. The dbt docs describe the same goal: define a metric once, in the modeling layer, so different teams get the same definition in any tool."
+   ],
+   "gains": [
+    "One answer per question across reports",
+    "Definitions are written down and owned",
+    "Rule changes happen in one place",
+    "Report builders spend less time on formulas"
+   ],
+   "costs": [
+    "Central models slow quick ad hoc changes",
+    "Settling definitions takes meetings",
+    "A shared model needs an owner and maintenance"
+   ],
+   "before": "The board deck and the business dashboard show different ride counts.",
+   "after": "Both connect to one shared model with one approved definition of a completed ride."
+  },
+  "who": {
+   "answer": "Business owners approve definitions, the data team builds and maintains the shared models, and report builders reuse them.",
+   "personas": [
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "approves what each measure means",
+     "cares": "Numbers they can defend to customers.",
+     "frequency": "Quarterly"
+    },
+    {
+     "role": "Data engineer",
+     "icon": "code",
+     "interaction": "builds and maintains shared models",
+     "cares": "Clear definitions to implement.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Data lead",
+     "icon": "chart",
+     "interaction": "runs the definition meetings and connects reports",
+     "cares": "Measures that are ready to use.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Executive sponsor",
+     "icon": "people",
+     "interaction": "never sees it but gets consistent numbers",
+     "cares": "Figures that match across briefings.",
+     "frequency": "Quarterly"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Each key measure is defined in plain words, approved by its owner, built once in a shared model on curated tables, and reports connect to that model instead of recalculating.",
+   "zones": [
+    "Define",
+    "Build",
+    "Use"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Write definition",
+     "detail": "Completed ride, in words"
+    },
+    {
+     "zone": 0,
+     "icon": "check",
+     "title": "Owner approves",
+     "detail": "Business owner signs off",
+     "arrow": "agree",
+     "person": "Owner approves"
+    },
+    {
+     "zone": 1,
+     "icon": "code",
+     "title": "Build the measure",
+     "detail": "One formula in shared model",
+     "arrow": "implement"
+    },
+    {
+     "zone": 1,
+     "icon": "search",
+     "title": "Add to glossary",
+     "detail": "Meaning, owner, approval date",
+     "arrow": "record"
+    },
+    {
+     "zone": 2,
+     "icon": "chart",
+     "title": "Reports connect",
+     "detail": "Live connection, no copy",
+     "arrow": "reuse"
+    },
+    {
+     "zone": 2,
+     "icon": "clock",
+     "title": "Change it once",
+     "detail": "Dated, every report updates",
+     "arrow": "when rules change"
+    }
+   ],
+   "walk": [
+    "The data team writes each key measure's definition in plain words, including what's in and out.",
+    "The business owner approves it.",
+    "A data engineer builds the [[measure|measure]] once in a shared [[semantic-model|semantic model]] on curated tables.",
+    "The meaning, owner and approval date go into the [[business-glossary|business glossary]], usually part of the data catalog. Business terms with no formula, such as 'business customer', go there too, so there is one place to look.",
+    "Reports connect live to the shared model instead of copying data and writing their own formulas.",
+    "When a rule changes, it's changed once and every connected report picks it up, past figures included. So the owner decides whether history should be restated, dates the change, and tells report owners before it goes live."
+   ],
+   "edge_cases": [
+    "What if a report needs a variation? Add a separate, clearly named measure, not a hidden tweak.",
+    "What if two teams define a word differently? Use two named measures, list both in the glossary, and say which each report uses.",
+    "What if someone copies the model? Certify the shared one (14.16) so copies are clearly unofficial."
+   ]
+  },
+  "when": {
+   "answer": "Build shared definitions for the handful of measures that appear in many reports or in board and customer materials.",
+   "fit": [
+    "Measures reported to the board, investors or customers",
+    "Numbers used across several reports",
+    "Measures that have caused disagreements",
+    "Definitions written into contracts, such as an on-time pickup rate",
+    "AI assistants that answer questions from company data"
+   ],
+   "nofit": [
+    "One-off analysis measures",
+    "Exploratory metrics still being designed"
+   ],
+   "alternative": "For exploratory work, calculate in a notebook and promote the measure only once it's agreed."
+  },
+  "example": {
+   "answer": "A shared definition of 'rides' ended a running disagreement between Larkway's business and finance reports.",
+   "story": [
+    "Larkway's business team counted every scheduled ride booked, including ones later canceled. Finance counted completed, paid rides. Both called it 'rides', and their numbers differed by about a tenth.",
+    "The data lead brought both teams together. They settled on two measures: 'booked rides' for all scheduled bookings and 'completed rides' for rides that happened and were paid. Each got a written definition in the glossary.",
+    "A data engineer built both measures in one shared semantic model. The Head of Larkway for Business and finance had their reports reconnected to it.",
+    "At the next board briefing, the CTO's deck and the business dashboard used the same model, and each chart said which measure it showed.",
+    "Without it, the two teams would have kept presenting different numbers under the same name."
+   ],
+   "timeline": [
+    {
+     "when": "Before",
+     "what": "Two 'rides' numbers, a tenth apart"
+    },
+    {
+     "when": "Week 1",
+     "what": "Teams settle on two named measures"
+    },
+    {
+     "when": "Week 2",
+     "what": "Both built in one shared model"
+    },
+    {
+     "when": "Week 3",
+     "what": "Reports reconnected"
+    },
+    {
+     "when": "Board",
+     "what": "One model, clear labels"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "semantic-model",
+    "term": "Semantic model",
+    "def": "A shared model that defines tables, relationships and measures so many reports reuse the same calculations."
+   },
+   {
+    "slug": "measure",
+    "term": "Measure",
+    "def": "A named calculation, such as a total or a rate, defined once and reused across reports. Some tools call it a metric."
+   },
+   {
+    "slug": "business-glossary",
+    "term": "Business glossary",
+    "def": "One list of the business words a group uses across its data, such as 'active customer', each with a plain meaning and an owner."
+   }
+  ],
+  "sources": [
+   {
+    "title": "dbt Semantic Layer (dbt Developer Hub)",
+    "url": "https://docs.getdbt.com/docs/use-dbt-semantic-layer/dbt-sl"
+   },
+   {
+    "title": "Power BI usage scenarios: customizable managed self-service BI (Microsoft Learn)",
+    "url": "https://learn.microsoft.com/power-bi/guidance/powerbi-implementation-planning-usage-scenario-customizable-managed-self-service-bi"
+   }
+  ],
+  "source_note": "Drawn from the dbt docs on the Semantic Layer and one BI vendor's guidance on shared semantic models, read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-22",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Now holds the glossary of shared business terms; field meanings stay in C118"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Reviewed: independent review of this round's changes applied"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Data lead",
+  "last_reviewed": "2026-12-25",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "dl",
+  "works_with": [
+   "de",
+   "dso"
+  ]
+ },
+ "fit": {
+  "applies_if": {
+   "any": [
+    "own_data_platform"
+   ]
+  },
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "The same metric calculated differently in each report",
+   "Definitions buried in code",
+   "Metrics changed silently"
+  ],
+  "key_questions": [
+   "Where is this measure defined and calculated, once?",
+   "Where do we look up a business term used across datasets?",
+   "Who approves a change to either?"
+  ],
+  "signs": [
+   "Key metrics are defined once and reused",
+   "Changes are reviewed and announced"
+  ],
+  "measure": "Key metrics defined in more than one place",
+  "depends_on": [
+   "C118"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "A plain definition of each key measure: what is in, what is out, who owns it and when it was approved."
+   },
+   {
+    "kind": "Tool",
+    "text": "One shared place that calculates each key measure on curated tables. Reports connect to it and do not write their own formulas."
+   },
+   {
+    "kind": "Record",
+    "text": "One glossary of the business terms used across datasets, kept by the data stewards."
+   },
+   {
+    "kind": "People",
+    "text": "A business owner for each measure who approves its definition and any change."
+   },
+   {
+    "kind": "Routine",
+    "text": "When a measure changes, the owner decides whether past figures change too, dates the change and tells report owners before it goes live. A variation gets its own clear name."
+   }
+  ],
+  "status": {
+   "have": "Each key measure has one approved definition, one owner and one shared calculation that reports connect to. Shared business terms are in one glossary, and changes are approved and announced before they go live.",
+   "partial": "Some measures or terms are defined in one place, but some reports still use their own formula, a definition has no owner, there is no single glossary, or changes arrive unannounced.",
+   "missing": "No measure has a shared definition or calculation. Each report works out its own."
+  },
+  "proof": [
+   {
+    "look_at": "Same question, two reports",
+    "how": "Take three key measures. For each, read last month's figure in two different reports. The figures match, or the names show they measure different things.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Stray formulas",
+    "how": "Search the shared reports for formulas that recalculate a key measure. Count the measures calculated in more than one place.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "The latest change",
+    "how": "Compare three dates for the last measure that changed: approved, report owners told, and live. They come in that order.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "Two of three measures matched across reports. Active customers did not, because one report had its own formula, and it now uses the shared one. The last change was announced a week before it went live."
+ },
+ "see_also": []
+}

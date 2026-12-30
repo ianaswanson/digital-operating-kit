@@ -1,0 +1,508 @@
+{
+ "id": "C126",
+ "number": "9.8",
+ "previous_numbers": [],
+ "area": "Running the team",
+ "name": "Planning cycle and capacity split",
+ "what": "A regular rhythm for choosing work, a set share of time for fixes and platform work, and a rule for work that runs over",
+ "needed_by": "First 90 days",
+ "owner_role": "Delivery manager",
+ "notes": "Review suggested combining with 3.11",
+ "risk": {
+  "level": "Medium",
+  "text": "New requests crowd out fixes and upgrades until something breaks, priorities change every week, and late work drags on because nobody decides to stop it."
+ },
+ "card": {
+  "story": "As a product lead, I want fixed work cycles with time reserved for fixes and platform work so that maintenance never gets squeezed out by new features.",
+  "description": "Work runs in set cycles with a short cool-down between them. A fixed share of capacity goes to bugs and platform work, and work that runs over is stopped and re-pitched, not extended. Work is done in small batches, and the team limits how much is in progress at once so things finish rather than pile up.",
+  "common": [
+   "Shape Up (Basecamp) cycles and cool-down",
+   "Scrum sprints",
+   "Capacity allocation for maintenance",
+   "Cycle views in the work tracker, for example GitHub Projects, Jira or Linear"
+  ],
+  "open_source": [],
+  "decision": "Choose the rhythm (cycles of several weeks, sprints of a month or less, or continuous flow with a limit on work in progress), the share kept for fixes and platform work, and what happens to work that runs over. The usual default is a fixed cycle with about 20 percent kept back, and a fresh decision on anything unfinished. The tradeoff: longer cycles give focus but make new requests wait."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "9.8",
+  "name": "Planning cycle and capacity split",
+  "what": {
+   "answer": "A planning cycle is a fixed block of weeks in which the team commits to a set of work, followed by a short [[cool-down|cool-down]], with a set share of everyone's time always kept for fixes and platform work.",
+   "category": "It is a way of planning, not a tool. Common versions are [[shape-up|Shape Up]], Basecamp's method of six-week cycles, and [[scrum|Scrum]] sprints of a month or less. It sits between the [[intake|intake process]], which collects requests, and the work tracking board, which shows the work in flight.",
+   "analogy": "It is like a household budget with fixed bills: before choosing what to spend on this month, rent and repairs come off the top.",
+   "analogy_breaks": "Money left over in a budget can roll forward, but unused maintenance time in a cycle usually goes to the next most urgent fix, not saved."
+  },
+  "context": {
+   "center": "Planning cycle",
+   "boxes": [
+    {
+     "label": "Intake requests",
+     "relation": "feed the options",
+     "side": "left"
+    },
+    {
+     "label": "Product lead",
+     "relation": "shapes the pitches",
+     "side": "left"
+    },
+    {
+     "label": "Business owners",
+     "relation": "help choose bets",
+     "side": "left"
+    },
+    {
+     "label": "Work tracking board",
+     "relation": "shows the cycle",
+     "side": "right"
+    },
+    {
+     "label": "Platform backlog",
+     "relation": "gets fixed share",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without fixed cycles and a protected share, new feature requests crowd out maintenance until something breaks, and late projects drag on for months.",
+   "paragraphs": [
+    "A small team serving several parts of the business always has more requests than time. If every week is open for new priorities, the team switches constantly and finishes little. Bug fixes, upgrades and security patches feel less urgent than a sales deadline, so they slide until an outage forces them.",
+    "Cycles give a rhythm. The team commits to a few pieces of work for a fixed time and protects that time from new requests. A fixed share of capacity goes to fixes and platform work every cycle, so maintenance never depends on winning an argument. Work that does not finish is stopped and pitched again, instead of quietly extending."
+   ],
+   "gains": [
+    "Business partners know when the next chance to get work chosen comes",
+    "Maintenance and upgrades happen every cycle, not only after outages",
+    "Overruns are visible and decided on, not silent",
+    "The team gets regular breathing room in the [[cool-down|cool-down]]"
+   ],
+   "costs": [
+    "Urgent new requests may wait until the next cycle starts",
+    "Shaping work well enough to fit a cycle takes practice",
+    "Stopping unfinished work feels wasteful at first"
+   ],
+   "before": "A feature planned for three weeks is still open after four months, and two security updates were skipped.",
+   "after": "The feature was cut to fit six weeks and shipped, and 20 percent of each cycle went to updates."
+  },
+  "who": {
+   "answer": "The delivery manager runs the cycle, the product lead shapes the pitches, business owners help pick what goes in, and the whole team works inside it.",
+   "personas": [
+    {
+     "role": "Product lead",
+     "icon": "list",
+     "interaction": "shapes pitches and runs the choosing meeting",
+     "cares": "That chosen work fits the time and matters most.",
+     "frequency": "Every cycle"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "builds inside the cycle and uses the fixed share",
+     "cares": "Uninterrupted time and space to pay down fixes.",
+     "frequency": "Daily"
+    },
+    {
+     "role": "Tech lead",
+     "icon": "shield",
+     "interaction": "plans the fixed share for upgrades and patches",
+     "cares": "That maintenance never drops to zero.",
+     "frequency": "Every cycle"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "backs a pitch and helps choose what goes in",
+     "cares": "Knowing when their request will be considered.",
+     "frequency": "A few times a year"
+    },
+    {
+     "role": "Delivery manager",
+     "icon": "people",
+     "interaction": "runs the cycle and works out real capacity",
+     "cares": "A steady pace and work that finishes.",
+     "frequency": "Every cycle"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Before each cycle the team takes the fixed share off the top, picks shaped pieces of work to fill the rest, protects them for the cycle, then reviews and plans during the [[cool-down|cool-down]].",
+   "zones": [
+    "Cool-down",
+    "Cycle",
+    "Board"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Shape pitches",
+     "detail": "Problem, appetite, rough design"
+    },
+    {
+     "zone": 0,
+     "icon": "chart",
+     "title": "Set the split",
+     "detail": "e.g. 80 new, 20 fixes and platform",
+     "arrow": "capacity"
+    },
+    {
+     "zone": 0,
+     "icon": "flag",
+     "title": "Choose the bets",
+     "detail": "1 to 3 pitches for this cycle",
+     "arrow": "meet",
+     "person": "Owners and lead decide"
+    },
+    {
+     "zone": 2,
+     "icon": "list",
+     "title": "Load the board",
+     "detail": "Cycle field: Cycle 4",
+     "arrow": "commit"
+    },
+    {
+     "zone": 1,
+     "icon": "code",
+     "title": "Build",
+     "detail": "No new scope mid-cycle",
+     "arrow": "6 weeks"
+    },
+    {
+     "zone": 1,
+     "icon": "gear",
+     "title": "Fixed share work",
+     "detail": "Patches, upgrades, bug fixes",
+     "arrow": "in parallel"
+    },
+    {
+     "zone": 1,
+     "icon": "alert",
+     "title": "Circuit breaker",
+     "detail": "Not done? Stop and re-pitch",
+     "arrow": "cycle ends"
+    },
+    {
+     "zone": 0,
+     "icon": "people",
+     "title": "Review and rest",
+     "detail": "Retro, demo, small fixes",
+     "arrow": "2 weeks"
+    }
+   ],
+   "walk": [
+    "During the [[cool-down|cool-down]], the product lead writes short pitches. Each names the problem, the [[appetite|appetite]] (how much time it is worth) and a rough solution.",
+    "The delivery manager works out with the team the time it really has after leave, on-call, support and meetings. Then it sets the capacity split, for example 80 percent for chosen work and 20 percent for fixes and platform work. The numbers are a team choice; the point is a fixed share.",
+    "In a choosing meeting, the product lead and business owners pick one to three pitches for the next cycle. In [[shape-up|Shape Up]] this is called the betting table.",
+    "The chosen work goes on the board. Tools such as GitHub Projects, Jira or Linear have an [[iteration-field|iteration or cycle field]] that marks which cycle each item belongs to, and a break between cycles marks the [[cool-down|cool-down]].",
+    "The team builds for the length of the cycle, often six weeks in [[shape-up|Shape Up]]. It works in small batches with few things in progress at once, so work finishes. New requests wait for the next choosing meeting unless they are true emergencies.",
+    "Alongside the chosen work, the fixed share goes to patches, upgrades and bugs from the platform backlog.",
+    "At the end of the cycle, unfinished work stops. This [[circuit-breaker|circuit breaker]] forces a fresh decision: re-pitch it smaller, or drop it.",
+    "The [[cool-down|cool-down]], two weeks in [[shape-up|Shape Up]], holds the demo, the [[retrospective|retrospective]], small fixes and shaping for the next cycle."
+   ],
+   "edge_cases": [
+    "What if an outage happens mid-cycle? Emergencies always come first. The team notes what was displaced and reviews it at the next choosing meeting.",
+    "What if a customer contract or legal change has a fixed date? It goes into the next choosing meeting as a high-priority pitch with the deadline stated. A forecast (9.23) shows how much will fit before that date.",
+    "What if the fixed share is not needed one cycle? Teams usually spend it on the platform backlog rather than adding more feature work.",
+    "What if a deadline is close? The product lead can borrow the fixed share for one cycle, but it is written down and repaid in the next."
+   ]
+  },
+  "when": {
+   "answer": "It fits teams balancing new work for several customers with keeping existing services healthy.",
+   "fit": [
+    "A team serving several parts of the business at once",
+    "A team that runs the services it builds",
+    "Work that can be shaped into pieces of a few weeks",
+    "Teams that keep losing maintenance time to new requests"
+   ],
+   "nofit": [
+    "A pure support team whose work arrives as unplanned tickets",
+    "A single fixed-scope project with a contract deadline",
+    "The first two or three weeks of a new team still setting up"
+   ],
+   "alternative": "Support-heavy teams use [[kanban|Kanban]], pulling work continuously with a limit on how much is in progress at once."
+  },
+  "example": {
+   "answer": "Cycles and a fixed share kept a framework upgrade at Larkway on schedule while a reminders feature was cut to fit, rather than stretched.",
+   "story": [
+    "The head of Larkway for Business pitched a feature for scheduled rides: email and text reminders to travelers the night before an airport pickup. The product lead shaped it with a six-week [[appetite|appetite]]. The tech lead flagged that the booking service's web framework would leave support in four months.",
+    "At the choosing meeting, the reminder pitch won one of two slots. The upgrade went in the 20 percent fixed share, so it did not compete with the reminder for a slot.",
+    "In week five, the developers found that handling opt-outs for text messages needed more work than planned. At the end of the cycle the [[circuit-breaker|circuit breaker]] applied. The team shipped email reminders, which were done, and re-pitched text reminders for the next cycle with the opt-out work shaped in.",
+    "The framework upgrade finished in the same cycle through the fixed share. During the [[cool-down|cool-down]], the team demoed both and ran its [[retrospective|retrospective]].",
+    "Without cycles, the reminder work would have stretched on, and the upgrade would likely have waited until the framework was out of support."
+   ],
+   "timeline": [
+    {
+     "when": "Cool-down",
+     "what": "Reminder pitch and upgrade flagged"
+    },
+    {
+     "when": "Week 1",
+     "what": "Cycle starts; upgrade in fixed share"
+    },
+    {
+     "when": "Week 5",
+     "what": "Text opt-out work bigger than planned"
+    },
+    {
+     "when": "Week 6",
+     "what": "Email reminders ship; texts re-pitched"
+    },
+    {
+     "when": "Week 6",
+     "what": "Framework upgrade done"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "cool-down",
+    "term": "Cool-down",
+    "def": "A short break between cycles with no committed project work, used for fixes, review and planning the next cycle."
+   },
+   {
+    "slug": "shape-up",
+    "term": "Shape Up",
+    "def": "Basecamp's published method for product work: shaped pitches, six-week cycles, a two-week cool-down, and a betting table to choose what goes in."
+   },
+   {
+    "slug": "scrum",
+    "term": "Scrum",
+    "def": "A widely used framework where a team plans work in sprints of a month or less, meets daily, and reviews at the end of each sprint."
+   },
+   {
+    "slug": "intake",
+    "term": "Intake process",
+    "def": "The route by which requests for new work reach the team and are accepted, redirected or queued."
+   },
+   {
+    "slug": "appetite",
+    "term": "Appetite",
+    "def": "How much time a piece of work is worth to the team, set before work starts. It is a limit, not an estimate.",
+    "example": "for example, 'this is worth two weeks, no more'"
+   },
+   {
+    "slug": "iteration-field",
+    "term": "Iteration field",
+    "def": "A field in a work tracking tool that splits time into repeating blocks of a chosen length, such as sprints or cycles. Breaks can be inserted between blocks."
+   },
+   {
+    "slug": "circuit-breaker",
+    "term": "Circuit breaker",
+    "def": "A rule that unfinished work stops at the end of a cycle instead of being extended automatically. It must be chosen again to continue."
+   },
+   {
+    "slug": "retrospective",
+    "term": "Retrospective",
+    "def": "A regular team meeting to discuss what went well, what did not, and what to change."
+   },
+   {
+    "slug": "kanban",
+    "term": "Kanban",
+    "def": "A way of working where tasks move across a board in a continuous flow, with a cap on how many can be in progress at once."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Shape Up: Key concepts (Basecamp)",
+    "url": "https://basecamp.com/shapeup/3.7-conclusion"
+   },
+   {
+    "title": "About iteration fields (GitHub Docs)",
+    "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/understanding-fields/about-iteration-fields"
+   },
+   {
+    "title": "The Scrum Guide",
+    "url": "https://scrumguides.org/scrum-guide.html"
+   }
+  ],
+  "source_note": "Drawn from Basecamp's Shape Up book, GitHub Docs on iteration fields, as one example of a tracking tool, and the Scrum Guide, read 24 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Delivery manager now does this; added small batches and limits on work in progress (from DORA)"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Points to Delivery risks, dependencies and forecasts (9.23)"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Added what happens to the fixed share near a deadline (moved from C045)"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Reviewed: independent review of this round's changes applied"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Delivery manager",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Any team",
+  "travels": "Practice travels"
+ },
+ "roles": {
+  "does": "dm",
+  "works_with": [
+   "pl",
+   "tl",
+   "dso",
+   "dev"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": [
+   "many_teams"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "Plans that change every week",
+   "No time for maintenance, so debt grows",
+   "Too much work in progress at once"
+  ],
+  "key_questions": [
+   "How much of each cycle goes to maintenance?",
+   "How many things are in progress right now?"
+  ],
+  "signs": [
+   "Cycles finish what they start",
+   "A fixed share goes to maintenance"
+  ],
+  "measure": "Share of time actually spent on fixes and platform work, against the agreed split",
+  "depends_on": [
+   "C005"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "The rhythm the team works to, such as six-week cycles, two-week sprints, or steady flow with a limit on work in progress."
+   },
+   {
+    "kind": "Written rule",
+    "text": "The share of time kept for fixes and platform work, such as 20 percent."
+   },
+   {
+    "kind": "Written rule",
+    "text": "What happens to work that runs over: it stops, and the team decides again."
+   },
+   {
+    "kind": "Routine",
+    "text": "A choosing meeting before each cycle, with dates in the calendar."
+   }
+  ],
+  "status": {
+   "have": "The rhythm, the split and the rule for late work are written down. The next choosing meeting is booked or, with steady flow, the limit on work in progress is set.",
+   "partial": "The team has a rhythm but no kept share, or late work rolls on without a decision.",
+   "missing": "New work starts whenever someone asks."
+  },
+  "proof": [
+   {
+    "look_at": "Planned against finished",
+    "how": "For the last two cycles, list what was chosen and what was finished. Unfinished work has a recorded decision.",
+    "when": "After each cycle"
+   },
+   {
+    "look_at": "The real split",
+    "how": "Compare the share of time spent on fixes and platform work with the share agreed.",
+    "when": "Every quarter"
+   }
+  ],
+  "proof_example": "Last cycle: three pieces chosen, two finished, one dropped on purpose. Fixes took 18 percent against a planned 20.",
+  "small_team": "With steady flow there are no cycles to compare. Check how often the team went over its limit on work in progress."
+ },
+ "see_also": [
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "Delivery Planning",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "covered"
+  },
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "Team Formation",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "covered"
+  },
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "Units Generation",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "covered"
+  },
+  {
+   "framework": "DORA capability catalog",
+   "item": "Work in process limits",
+   "url": "https://dora.dev/capabilities",
+   "match": "covered"
+  },
+  {
+   "framework": "DORA capability catalog",
+   "item": "Working in small batches",
+   "url": "https://dora.dev/capabilities",
+   "match": "covered"
+  },
+  {
+   "framework": "GOV.UK Service Standard",
+   "item": "Use agile ways of working",
+   "url": "https://www.gov.uk/service-manual/service-standard",
+   "match": "covered"
+  },
+  {
+   "framework": "Microsoft Engineering Fundamentals Checklist",
+   "item": "Agile/Scrum",
+   "url": "https://microsoft.github.io/code-with-engineering-playbook/engineering-fundamentals-checklist/",
+   "match": "covered"
+  },
+  {
+   "framework": "US Digital Services Playbook",
+   "item": "Build the service using agile and iterative practices",
+   "url": "https://playbook.usds.gov/",
+   "match": "covered"
+  }
+ ]
+}

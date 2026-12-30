@@ -1,0 +1,511 @@
+{
+ "id": "C036",
+ "number": "3.2",
+ "previous_numbers": [],
+ "area": "Engineering",
+ "name": "Branching and review rules",
+ "what": "Every change reaches main on a short branch, through a pull request with one approval and passing checks; the code host blocks everything else, and emergency bypasses are logged",
+ "needed_by": "Before first launch",
+ "owner_role": "Tech lead",
+ "notes": "Keep the rules in the team handbook",
+ "risk": {
+  "level": "High",
+  "text": "Anyone, including an admin or an agent, can push straight to main. Bugs and security holes go live unreviewed, and nobody can tell who changed what or why."
+ },
+ "card": {
+  "story": "As a tech lead, I want every change to main reviewed and checked, and the code host to block the rest, so that nothing reaches production unseen.",
+  "description": "Work happens on short branches, merged to main through a pull request that a teammate approves once the checks pass. Settings on the code host enforce this. Only a named emergency group can bypass them, and the log records it.",
+  "common": [
+   "Branch rules on the code host, for example GitHub rulesets, GitLab protected branches or Bitbucket branch permissions (plan dependent)",
+   "A simple way of working, such as GitHub Flow (one branch and pull request per change) or trunk-based development (everyone merges to main at least daily)",
+   "A code owners file that names who must review which folders, with a rule that makes their approval required",
+   "A bypass list limited to an emergency team"
+  ],
+  "open_source": [
+   "commitlint (MIT): checks commit message format",
+   "pre-commit (MIT): runs local checks before each commit"
+  ],
+  "decision": "Choose how a change reaches main: how long branches may live, how many approvals it needs, and who may bypass the rules. The usual default is a short branch, merged by pull request within a day or two after one approval and passing checks. The code host enforces this in every repository, and a small emergency group can bypass it, with every bypass reviewed afterward. A lone developer keeps the checks, turns off the required approval, and finds an outside reviewer for risky changes. The tradeoff: enforced rules catch mistakes, but changes wait for a reviewer, and short branches need a way to hide unfinished work."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "3.2",
+  "name": "Branching and review rules",
+  "what": {
+   "answer": "Every change is made on a short-lived [[branch|branch]] and reaches [[main|main]], the shared version that ships, only through a [[pull-request|pull request]] with an approval and passing checks. The code host blocks everything else.",
+   "category": "It is a team agreement, plus the [[ruleset|branch rules]] that enforce it where the host and plan allow, such as GitHub rulesets, GitLab protected branches or Bitbucket branch permissions. It sits between the developer's laptop and the release pipeline (4.4), which ships whatever reaches main.",
+   "analogy": "It is like a two-key rule on a cash drawer. One person cannot open it alone, and if the manager overrides it, the log shows it.",
+   "analogy_breaks": "A drawer is opened now and then, while main may take many changes a day. So the changes have to stay small, or the second key becomes a queue."
+  },
+  "context": {
+   "center": "Rules on main",
+   "boxes": [
+    {
+     "label": "Developer or agent",
+     "relation": "opens a pull request",
+     "side": "left"
+    },
+    {
+     "label": "Reviewer",
+     "relation": "must approve",
+     "side": "left"
+    },
+    {
+     "label": "Automated checks",
+     "relation": "must pass",
+     "side": "left"
+    },
+    {
+     "label": "Emergency group",
+     "relation": "can bypass, logged",
+     "side": "right"
+    },
+    {
+     "label": "Release pipeline",
+     "relation": "ships what is on main",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without the rules, one tired push can put an unreviewed change in front of every customer. Without enforcement, the rules are only a promise.",
+   "paragraphs": [
+    "Main is the version that ships. If anyone can push to it, a quick fix at 6pm can take down the booking page. If branches live for weeks instead, merging them becomes a puzzle, and reviews get too big to read properly. So keep branches short, and have a second person read every change. Two common styles do this: GitHub Flow, with one branch and pull request per change, and trunk-based development, where everyone merges to main at least daily.",
+    "Most teams agree with that, then skip it under pressure. An AI agent may skip it simply because nothing stopped it. Settings on the code host make the agreement real: they refuse a direct push, and refuse a merge without an approval and passing checks. Emergencies still happen, so a short [[bypass-list|bypass list]] names who may override the rules, and each bypass is recorded."
+   ],
+   "gains": [
+    "A second person has seen every change on main",
+    "Small changes are easier to review and undo",
+    "Agents go through the same gate as people",
+    "Auditors get a record of approvals and bypasses"
+   ],
+   "costs": [
+    "Changes wait for a reviewer",
+    "Reviewing is real work that must be shared fairly",
+    "Rules that are too strict tempt people to widen the bypass list"
+   ],
+   "before": "A late fix pushed straight to main breaks ride booking, and nobody else saw it.",
+   "after": "The same fix waits twenty minutes, a check fails, and riders never see the bug."
+  },
+  "who": {
+   "answer": "The tech lead sets the rules, the platform lead turns them into settings, and everyone who changes code works through them.",
+   "personas": [
+    {
+     "role": "Tech lead",
+     "icon": "list",
+     "interaction": "sets the rules with the team",
+     "cares": "That review is real and quick.",
+     "frequency": "A few times a year"
+    },
+    {
+     "role": "Platform and operations lead",
+     "icon": "shield",
+     "interaction": "sets up the branch rules and reviews bypasses",
+     "cares": "That no path to production skips review.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "opens pull requests and reviews others' changes",
+     "cares": "Small changes and fast, useful reviews.",
+     "frequency": "Daily"
+    },
+    {
+     "role": "On-call responder",
+     "icon": "alert",
+     "interaction": "uses the bypass when production is down",
+     "cares": "A bypass that works at 2am.",
+     "frequency": "Rarely"
+    },
+    {
+     "role": "IT security",
+     "icon": "eye",
+     "interaction": "reads the record of approvals and bypasses",
+     "cares": "Proof that changes were reviewed.",
+     "frequency": "During audits"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Set the rules on the code host once. After that, every change takes the same path: branch, pull request, checks, approval, merge.",
+   "zones": [
+    "Settings",
+    "Pull request",
+    "Main branch"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "gear",
+     "title": "Set the rules",
+     "detail": "1 approval, checks, no force push",
+     "person": "Platform lead"
+    },
+    {
+     "zone": 0,
+     "icon": "people",
+     "title": "Name who bypasses",
+     "detail": "emergency-merge: 2 people",
+     "arrow": "limit"
+    },
+    {
+     "zone": 1,
+     "icon": "git",
+     "title": "Open pull request",
+     "detail": "fix/airport-fees, a day's work",
+     "arrow": "change"
+    },
+    {
+     "zone": 1,
+     "icon": "pipeline",
+     "title": "Checks run",
+     "detail": "Tests, security scan",
+     "arrow": "triggers"
+    },
+    {
+     "zone": 1,
+     "icon": "eye",
+     "title": "Review",
+     "detail": "Not the last person to push",
+     "arrow": "checks pass",
+     "person": "Teammate approves"
+    },
+    {
+     "zone": 2,
+     "icon": "check",
+     "title": "Merge to main",
+     "detail": "Branch deleted",
+     "arrow": "approved"
+    },
+    {
+     "zone": 2,
+     "icon": "search",
+     "title": "Review bypasses",
+     "detail": "Each one has a reason",
+     "arrow": "monthly"
+    }
+   ],
+   "walk": [
+    "The platform lead sets the [[ruleset|branch rules]] for main, for each repository or once for the whole organization. They require a pull request, one approval and passing checks. They cancel an approval when new changes arrive, refuse one from the last person to push, and block [[force-push|force pushes]] and deletion.",
+    "The bypass list holds a small, named emergency team. Limit it to pull requests if the host allows, so even an emergency fix leaves a record. Admins and agent accounts stay off it.",
+    "A developer, or an agent working for them, makes a small change on a branch and opens a pull request that says what changed, why and how to test it. Anyone who tries to push straight to main is refused.",
+    "Automated tests and scans run. The rules name each check, so one that never reports blocks the merge. A skipped one may count as passed, so test that.",
+    "A teammate reads the change, and approves it or asks for changes. The host may not know who asked an agent for a change, so the team agrees that person is never its only reviewer. Agent changes have more rules (11.3).",
+    "Once it is approved and passing, the change merges, the branch is deleted, and the release pipeline takes over.",
+    "Each month the platform lead opens the bypass record, called Rule Insights on GitHub, and checks that each one had a written reason. They also look for edits to the rules, since an admin who can edit a rule can switch it off."
+   ],
+   "edge_cases": [
+    "What if production is down and no reviewer is awake? Roll back first (4.5). If only a code change will fix it, someone on the emergency team merges with a bypass once the checks pass, and writes the reason. A teammate reviews it the next working day, or sooner.",
+    "What if there is only one developer? Nobody can approve their own change on most hosts, so they set required approvals to zero and keep the pull request and the checks. They find an outside reviewer for risky changes, such as sign-in, payments and data deletion. When a second person joins, they require an approval.",
+    "What if the feature takes weeks? Merge it in small pieces, switched off until it is ready (4.11).",
+    "Can small library updates merge without a person? Some teams allow it, as a written exception. The bot stays off the bypass list, and a narrow workflow approves only those updates, once every check passes.",
+    "Does it cost extra? Often. GitHub needs a paid plan for private repositories, and GitLab needs one to require an approval. Bitbucket without its Premium plan only warns, and still lets people merge."
+   ]
+  },
+  "when": {
+   "answer": "Set the rules before the first release from main, in every repository that ships something people rely on.",
+   "fit": [
+    "Code for customer-facing apps",
+    "Infrastructure and pipeline files, where one change affects everything",
+    "Data pipelines and shared queries that feed reports",
+    "Any repository where AI agents write code"
+   ],
+   "nofit": [
+    "A personal scratch repository",
+    "A solo prototype that will never ship",
+    "Archived repositories that no longer change"
+   ],
+   "alternative": "For low-risk repositories, such as documents only, teams often require passing checks and skip the approval."
+  },
+  "example": {
+   "answer": "At Larkway, a review caught wrong airport fees before launch, and a logged bypass got booking working again on a Saturday night.",
+   "story": [
+    "In February, a developer asks an AI agent to update the airport fees behind upfront prices. The agent first tries to push straight to main. The code host refuses, so it opens a pull request.",
+    "The tests pass, but the reviewer sees that the weekend fees are in the weekday column. The agent fixes it, the tests run again, and the change merges that morning. Business customers never see the wrong price.",
+    "Then, on the pilot's first Saturday night, booking fails. Jess, on call, tries rolling back, but the earlier version has the same fault. She finds a one-line cause. No reviewer answers at 11pm.",
+    "Jess is on the emergency team. Once the checks pass, she merges with a bypass and writes why: booking down, review tomorrow. Booking is back within an hour.",
+    "The full launch is on Monday, so Omar, the tech lead, reviews the fix on Sunday morning. It cured the symptom, but a date format bug sits behind it. A normal pull request closes that gap by the afternoon."
+   ],
+   "timeline": [
+    {
+     "when": "Sat 23:02",
+     "what": "Booking fails"
+    },
+    {
+     "when": "Sat 23:40",
+     "what": "Fix merged with a logged bypass"
+    },
+    {
+     "when": "Sat 23:55",
+     "what": "Booking is back"
+    },
+    {
+     "when": "Sun 9:30",
+     "what": "Review finds a deeper bug"
+    },
+    {
+     "when": "Sun 15:00",
+     "what": "Proper fix merged"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "branch",
+    "term": "Branch",
+    "def": "A separate line of work in Git where changes are made without affecting main until they are merged."
+   },
+   {
+    "slug": "main",
+    "term": "Main",
+    "def": "The primary branch of a repository, holding the version that gets tested and deployed."
+   },
+   {
+    "slug": "pull-request",
+    "term": "Pull request",
+    "def": "A request to merge a branch into main. Teammates read it, comment and approve it first. GitLab calls it a merge request."
+   },
+   {
+    "slug": "ruleset",
+    "term": "Branch rules",
+    "def": "Settings on the code host that protect a branch, such as requiring a pull request and an approval. GitHub calls them rulesets, GitLab protected branches, and Bitbucket branch permissions."
+   },
+   {
+    "slug": "bypass-list",
+    "term": "Bypass list",
+    "def": "The named people or teams allowed to override the branch rules, for example in an emergency. The host should record each override."
+   },
+   {
+    "slug": "force-push",
+    "term": "Force push",
+    "def": "Overwriting a branch's history on the source host. On main it can erase other people's work, so it is usually blocked."
+   }
+  ],
+  "sources": [
+   {
+    "title": "GitHub flow (GitHub Docs)",
+    "url": "https://docs.github.com/en/get-started/using-github/github-flow"
+   },
+   {
+    "title": "About rulesets (GitHub Docs)",
+    "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets"
+   },
+   {
+    "title": "Available rules for rulesets (GitHub Docs)",
+    "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets"
+   },
+   {
+    "title": "Managing rulesets for a repository (GitHub Docs)",
+    "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/managing-rulesets-for-a-repository"
+   },
+   {
+    "title": "Merge request approvals (GitLab Docs)",
+    "url": "https://docs.gitlab.com/user/project/merge_requests/approvals/"
+   },
+   {
+    "title": "Suggest or require checks before a merge (Bitbucket)",
+    "url": "https://support.atlassian.com/bitbucket-cloud/docs/suggest-or-require-checks-before-a-merge/"
+   },
+   {
+    "title": "Troubleshooting required status checks (GitHub Docs)",
+    "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/collaborating-on-repositories-with-code-quality-features/troubleshooting-required-status-checks"
+   }
+  ],
+  "source_note": "Drawn from GitHub Docs, read 23 and 25 December 2026, and the GitLab and Bitbucket docs, read 25 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added small batches (from DORA)"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Absorbed C055 (4.2 Rules on main)"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Rewritten to cover both items: the way of working and the settings that enforce it"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Reviewed: independent review of the merged page, ten findings applied"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (sample for kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Tech lead",
+  "last_reviewed": "2026-12-25",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "tl",
+  "works_with": [
+   "dev",
+   "plat"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Rules that exist only on paper, so anyone can still push to main",
+   "Checks that can be skipped",
+   "Admins and agents on the bypass list",
+   "Large pull requests that bundle unrelated changes",
+   "Approvals given in seconds, without reading the change",
+   "So many required reviewers that changes wait days"
+  ],
+  "key_questions": [
+   "Can anyone, including an admin or an agent, push to main without review?",
+   "Who can bypass or edit the rules, and would we notice?",
+   "How long does a change wait for review?",
+   "Who must approve a change to the riskiest code, such as payments and sign-in?"
+  ],
+  "signs": [
+   "A direct push to main is refused, and someone has tested it",
+   "Most changes are small and merge within a day of being opened",
+   "Bypasses are rare, logged and reviewed"
+  ],
+  "measure": "Hours from opening a pull request to merging it, and bypasses per month",
+  "depends_on": [
+   "C035",
+   "C054"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "One page the team can find. It says how long a branch may live, how many approvals a change needs, who must review the riskiest code, and what counts as an emergency."
+   },
+   {
+    "kind": "Setting",
+    "text": "Branch rules on main, in every repository that ships something. They require a pull request, an approval and passing checks, and they block force pushes and deletion."
+   },
+   {
+    "kind": "Setting",
+    "text": "New changes cancel an earlier approval, and the last person to push cannot be the one who approves."
+   },
+   {
+    "kind": "People",
+    "text": "A small, named emergency group. Nobody else can bypass the rules, including admins and agent accounts."
+   },
+   {
+    "kind": "Routine",
+    "text": "Once a month, a named person reads the bypass record and looks for edits to the rules."
+   }
+  ],
+  "status": {
+   "have": "The rules are on in every repository that ships something, and only the emergency group can bypass them.",
+   "partial": "The rules are agreed but not switched on, cover only some repositories, or can still be skipped by an admin.",
+   "missing": "No rules are agreed, and anyone who can change the code can push straight to main."
+  },
+  "proof": [
+   {
+    "look_at": "A refused push",
+    "how": "Try to push a harmless change straight to main, once as a developer and once as an admin. Keep the refusal message.",
+    "when": "At setup, then every 3 months"
+   },
+   {
+    "look_at": "Ten merged changes",
+    "how": "Pick ten from the last month. Each one shows passing checks and an approval from someone other than its author.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "The bypass record",
+    "how": "Each bypass has a name, a reason and a review afterward. An empty record is fine, once you know that bypasses are recorded.",
+    "when": "Monthly"
+   }
+  ],
+  "proof_example": "Direct push refused in every repository, as developer and admin. Ten of ten sampled changes had an approval. One bypass, reviewed the next day.",
+  "small_team": "A lone developer sets required approvals to zero and keeps everything else. The proof is then the refused push, passing checks on each change, and a note of who outside the team reviewed the risky ones."
+ },
+ "see_also": [
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "Practices Discovery",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "covered"
+  },
+  {
+   "framework": "AWS Well-Architected DevOps Guidance",
+   "item": "Code review",
+   "url": "https://docs.aws.amazon.com/wellarchitected/latest/devops-guidance/the-devops-sagas.html",
+   "match": "covered"
+  },
+  {
+   "framework": "DORA capability catalog",
+   "item": "Trunk-based development",
+   "url": "https://dora.dev/capabilities",
+   "match": "covered"
+  },
+  {
+   "framework": "DORA capability catalog",
+   "item": "Working in small batches",
+   "url": "https://dora.dev/capabilities",
+   "match": "covered"
+  },
+  {
+   "framework": "Microsoft Engineering Fundamentals Checklist",
+   "item": "Code reviews",
+   "url": "https://microsoft.github.io/code-with-engineering-playbook/engineering-fundamentals-checklist/",
+   "match": "covered"
+  },
+  {
+   "framework": "Microsoft Engineering Fundamentals Checklist",
+   "item": "Source control",
+   "url": "https://microsoft.github.io/code-with-engineering-playbook/engineering-fundamentals-checklist/",
+   "match": "covered"
+  },
+  {
+   "framework": "US Digital Services Playbook",
+   "item": "Build the service using agile and iterative practices",
+   "url": "https://playbook.usds.gov/",
+   "match": "covered"
+  }
+ ]
+}

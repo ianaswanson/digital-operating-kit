@@ -1,0 +1,522 @@
+{
+ "id": "C060",
+ "number": "4.7",
+ "previous_numbers": [],
+ "area": "Delivery pipeline",
+ "name": "Dependency and image scanning",
+ "what": "Libraries and container images are checked for known flaws and kept up to date, serious flaws stop a release, and runtimes are upgraded before support ends",
+ "needed_by": "Before first launch",
+ "owner_role": "Developer",
+ "notes": "How fast each kind of flaw must be fixed is a separate choice: 7.10",
+ "risk": {
+  "level": "High",
+  "text": "Known flaws in outside libraries and ready-made images stay in live services for months, giving attackers an easy, well-documented way in."
+ },
+ "card": {
+  "story": "As a developer, I want outside libraries and images checked and updated automatically so that we are not running code with known flaws or runtimes nobody supports.",
+  "description": "Tools compare every library and container image with public lists of known flaws. A bot opens the updates, someone tracks when each runtime loses support, the pipeline stops a release with a serious flaw that has a fix, and images already running are checked again as new flaws are published. A person approves each new package an AI agent adds.",
+  "common": [
+   "Update bots, for example Dependabot (GitHub) or Renovate (most hosts)",
+   "Checks on each pull request, for example GitHub dependency review (paid license for private repos) or Snyk",
+   "Image scanning built into the registry, for example Amazon ECR or Google Artifact Registry",
+   "endoflife.date for runtime support dates"
+  ],
+  "open_source": [
+   "Renovate (AGPL 3.0): configurable update pull requests",
+   "Trivy (Apache 2.0): scans dependencies and images",
+   "Grype (Apache 2.0): scans images",
+   "OSV-Scanner (Apache 2.0): checks dependencies against the OSV database"
+  ],
+  "decision": "Choose how updates get merged, and which findings stop a release. The usual default is a bot that opens weekly grouped updates for a person to merge, and a pipeline that stops on critical findings that already have a fix. Routine updates wait a few days, so a hijacked package is likely to be caught first; security fixes do not wait. A person approves each new package, including any an AI agent adds. Any exception has an owner and an end date. The tradeoff: stopping on every finding stalls releases, while a loose limit lets known flaws through. Merging small updates automatically saves time, but only if tests are good and the review rule (3.2) allows it."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "4.7",
+  "name": "Dependency and image scanning",
+  "what": {
+   "answer": "Dependency and image scanning checks every outside library and [[container-image|container image]] a team uses against public lists of known flaws, and helps get the fixed versions in.",
+   "category": "It is a security practice run by tools, part of looking after the [[supply-chain|software supply chain]]. An update bot watches libraries and base images, and a scanner checks what was built. Flaws in the team's own code are a separate check (4.8), and so is how fast each flaw must be fixed (7.10).",
+   "analogy": "It is like a recall service for a fleet of cars. When a maker announces a faulty part, you learn which of your cars have it and get the repair booked.",
+   "analogy_breaks": "Car recalls come a few times a year. New software flaws are published every day, so most of the work has to be automatic."
+  },
+  "context": {
+   "center": "Scanning",
+   "boxes": [
+    {
+     "label": "Public flaw lists",
+     "relation": "say what is unsafe",
+     "side": "left"
+    },
+    {
+     "label": "Libraries",
+     "relation": "are checked as code",
+     "side": "left"
+    },
+    {
+     "label": "Container images",
+     "relation": "are checked when built",
+     "side": "left"
+    },
+    {
+     "label": "Release pipeline",
+     "relation": "stops on serious flaws",
+     "side": "right"
+    },
+    {
+     "label": "Developer",
+     "relation": "merges the fixes",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, services keep running code with known flaws long after fixes exist, and the team finds out from an attacker or an auditor.",
+   "paragraphs": [
+    "Most of a typical service is code the team did not write. It pulls in hundreds of open source packages, many of them indirectly. If it ships as a [[container-image|container image]], it also carries a small operating system from a [[base-image|base image]] someone else made. Flaws in these are published every week, each with a public [[cve|CVE]] number. Fixes usually follow quickly. The danger is running the old version for months.",
+    "Checking once is not enough. An image that was clean in April can have a serious flaw in May without a line of code changing. So tools check when the code changes, when the image is built, and again while it is running."
+   ],
+   "gains": [
+    "Known flaws are fixed in days, not months",
+    "Serious ones are stopped before release",
+    "Updates stay small and tested",
+    "Runtime upgrades are planned before support ends"
+   ],
+   "costs": [
+    "A steady stream of updates to review",
+    "Scanners report many low-risk findings, and some have no fix yet",
+    "Major version updates can break things and need real work"
+   ],
+   "before": "An image built in January still runs in June with a flaw published in March, and nobody knows.",
+   "after": "The March flaw is flagged the next day, and the image is rebuilt with the fix."
+  },
+  "who": {
+   "answer": "The tech lead and platform lead set the rules, developers merge the fixes, security staff watch what stays open, and the service owner accepts any risk that must wait.",
+   "personas": [
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "reviews updates and fixes failed scans",
+     "cares": "Small updates and a scan that says what to change.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Tech lead",
+     "icon": "gear",
+     "interaction": "sets the update schedule and runtime plan",
+     "cares": "A flow of updates the team can keep up with.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "Platform and operations lead",
+     "icon": "cloud",
+     "interaction": "sets what stops a release and rebuilds images",
+     "cares": "That nothing critical goes live.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "IT security",
+     "icon": "shield",
+     "interaction": "reads open findings and exceptions",
+     "cares": "That every exception has an owner and an end date.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "accepts the risk when a fix must wait",
+     "cares": "Not reading about their service in a breach notice.",
+     "frequency": "A few times a year"
+    }
+   ]
+  },
+  "how": {
+   "answer": "A bot opens updates when fixes come out, a person approves anything new, the pipeline checks each build and stops on serious flaws, and images already running are checked again every day.",
+   "zones": [
+    "Code",
+    "Pipeline",
+    "Live service"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "alert",
+     "title": "Flaw published",
+     "detail": "Critical, in a web library"
+    },
+    {
+     "zone": 0,
+     "icon": "git",
+     "title": "Bot opens a fix",
+     "detail": "Moves to the patched version",
+     "arrow": "same day"
+    },
+    {
+     "zone": 1,
+     "icon": "check",
+     "title": "Tests and check",
+     "detail": "Any library with a known flaw?",
+     "arrow": "runs"
+    },
+    {
+     "zone": 1,
+     "icon": "search",
+     "title": "Scan the image",
+     "detail": "Every package inside it",
+     "arrow": "build"
+    },
+    {
+     "zone": 1,
+     "icon": "shield",
+     "title": "Pass or stop",
+     "detail": "Stop: critical, and has a fix",
+     "arrow": "findings"
+    },
+    {
+     "zone": 2,
+     "icon": "cloud",
+     "title": "Go live",
+     "detail": "The exact image that was scanned",
+     "arrow": "pass"
+    },
+    {
+     "zone": 2,
+     "icon": "clock",
+     "title": "Check again",
+     "detail": "New flaws in running images",
+     "arrow": "every day"
+    }
+   ],
+   "walk": [
+    "A flaw is published for a library the service uses, with a [[cve|CVE]] number and a severity.",
+    "The update bot, such as [[dependabot|Dependabot]] or [[renovate|Renovate]], opens a [[pull-request|pull request]] with the fixed version. Check that security updates are turned on, because some bots need a separate source of alerts. Routine updates come in weekly groups and wait a few days, because hijacked packages are often discovered in that time. Security fixes skip the wait.",
+    "The tests run, and a check flags any library with a known flaw, including one just added. A person also approves each new package, above all one an AI agent chose: is it real, looked after, and needed? Its license is checked too (3.13).",
+    "The pipeline builds the [[container-image|image]], and a scanner such as [[trivy|Trivy]] or Grype lists every package in it and looks each one up.",
+    "A critical finding that has a fix stops the release. Others are reported and do not block. A small, maintained [[base-image|base image]] keeps it short.",
+    "A developer merges, and the image that was scanned goes live.",
+    "With continuous scanning turned on, the [[container-registry|container registry]] checks stored images again as new flaws are published. When one matches, the team rebuilds. Many teams also rebuild every image weekly."
+   ],
+   "edge_cases": [
+    "What if there is no fix yet, or the update breaks something? Record an exception with a reason, an owner and an end date. The service owner accepts the risk in writing (7.10).",
+    "What if a running image stops being checked? Some registries stop checking images that have not been pushed, pulled or run for a set time, often 7 to 30 days. Look up the rule.",
+    "What if the scanner is attacked? In March 2026, attackers published a malicious [[trivy|Trivy]] release and moved the tags of its GitHub Action. Pin the action to a commit ID and the scanner to an exact version, keep both current, and give them few secrets (5.6).",
+    "What if an AI agent asks for a package that does not exist? It happens: in one study, the commercial models tested invented at least 5 percent of the package names they suggested, and an attacker can publish harmful code under such a name. A scanner may find nothing wrong, which is why a person checks first.",
+    "What about the language itself? Every few months, look up each runtime, such as Python or Node.js, on endoflife.date and plan the upgrade before security fixes end."
+   ]
+  },
+  "when": {
+   "answer": "Turn it on for every [[repository|repository]] that uses outside code, before the first release.",
+   "fit": [
+    "Every service built on open source packages",
+    "Every image the team builds or runs, including ones made by others",
+    "Data jobs and notebooks with outside packages",
+    "Long-running services that are rarely rebuilt"
+   ],
+   "nofit": [
+    "Software rented as a service, where the vendor patches",
+    "Flaws in the team's own code, which need code scanning (4.8)",
+    "Archived code that no longer runs anywhere"
+   ],
+   "alternative": "Teams that deploy without containers scan the package list instead, stop releases on that, and rely on the hosting platform to patch the operating system."
+  },
+  "example": {
+   "answer": "At Larkway, the daily check found a new flaw in a booking service that had passed its scan six weeks earlier, and the fix was live the same day.",
+   "story": [
+    "Larkway's booking API is built and scanned on 13 April. It passes and goes live.",
+    "On 27 May, a critical flaw is published in a compression library inside the [[base-image|base image]]. Nothing in Larkway's code has changed. The next morning, the daily check, which Larkway set to cover every running image, flags it.",
+    "The platform lead sees that a patched base image is out. A developer changes one line to use it. The tests and the new scan pass, and the fixed image is live by 3pm.",
+    "The same week, the tech lead does the quarterly runtime check. Python 3.11, used by the data jobs, loses security support in October 2027. The data engineer puts the upgrade in the plan for spring, with no rush.",
+    "With only a scan at build time, the flaw would have stayed until someone happened to rebuild. Larkway now rebuilds every running image weekly."
+   ],
+   "timeline": [
+    {
+     "when": "13 April",
+     "what": "Image passes and goes live"
+    },
+    {
+     "when": "27 May",
+     "what": "Flaw published in the base image"
+    },
+    {
+     "when": "28 May 8am",
+     "what": "Daily check flags it"
+    },
+    {
+     "when": "28 May 3pm",
+     "what": "Fixed image live"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "container-image",
+    "term": "Container image",
+    "def": "The packaged, read-only template a container starts from, including an operating system and the app's tools."
+   },
+   {
+    "slug": "base-image",
+    "term": "Base image",
+    "def": "The starting image an app is built on top of, usually a small operating system published by someone else. Most packages in an image come from it."
+   },
+   {
+    "slug": "cve",
+    "term": "CVE",
+    "def": "Common Vulnerabilities and Exposures: a public numbering system for known security flaws. Each flaw gets an ID like CVE-2026-33634."
+   },
+   {
+    "slug": "supply-chain",
+    "term": "Software supply chain",
+    "def": "All the outside code, tools and services that go into building and running your software."
+   },
+   {
+    "slug": "dependabot",
+    "term": "Dependabot",
+    "def": "GitHub's built-in tool that alerts on vulnerable dependencies and opens pull requests to update them. Settings live in .github/dependabot.yml."
+   },
+   {
+    "slug": "renovate",
+    "term": "Renovate",
+    "def": "An open source tool, licensed under AGPL-3.0, that opens dependency update pull requests on GitHub and other platforms. Mend hosts a GitHub app version."
+   },
+   {
+    "slug": "trivy",
+    "term": "Trivy",
+    "def": "A widely used open source scanner from Aqua Security for container images, files and infrastructure code."
+   },
+   {
+    "slug": "pull-request",
+    "term": "Pull request",
+    "def": "A request to merge a set of changes into the main code. Teammates read it, comment and approve before it is merged. GitLab calls it a merge request."
+   },
+   {
+    "slug": "container-registry",
+    "term": "Container registry",
+    "def": "A private store for container images, such as Amazon ECR, Google Artifact Registry, Azure Container Registry or GitHub Packages."
+   },
+   {
+    "slug": "repository",
+    "term": "Repository",
+    "def": "A folder of files tracked by Git, kept on a source host such as GitHub, GitLab or Bitbucket, that keeps every past version and who changed it."
+   }
+  ],
+  "sources": [
+   {
+    "title": "About Dependabot security updates (GitHub Docs)",
+    "url": "https://docs.github.com/en/code-security/concepts/supply-chain-security/dependabot-security-updates"
+   },
+   {
+    "title": "Renovate documentation",
+    "url": "https://docs.renovatebot.com/"
+   },
+   {
+    "title": "Python (endoflife.date)",
+    "url": "https://endoflife.date/python"
+   },
+   {
+    "title": "Trivy ecosystem supply chain compromise, GHSA-69fq-xp46-6x23 (GitHub)",
+    "url": "https://github.com/aquasecurity/trivy/security/advisories/GHSA-69fq-xp46-6x23"
+   },
+   {
+    "title": "Grype: a vulnerability scanner for container images and filesystems (Anchore, GitHub)",
+    "url": "https://github.com/anchore/grype"
+   },
+   {
+    "title": "Scan images for vulnerabilities, enhanced scanning (Amazon ECR)",
+    "url": "https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-scanning-enhanced.html"
+   },
+   {
+    "title": "Container scanning overview (Google Cloud Artifact Analysis)",
+    "url": "https://docs.cloud.google.com/artifact-analysis/docs/container-scanning-overview"
+   },
+   {
+    "title": "Vulnerability assessment for Azure (Microsoft Defender for Cloud)",
+    "url": "https://learn.microsoft.com/en-us/azure/defender-for-cloud/agentless-vulnerability-assessment-azure"
+   },
+   {
+    "title": "Scanning Amazon ECR container images (Amazon Inspector)",
+    "url": "https://docs.aws.amazon.com/inspector/latest/user/scanning-ecr.html"
+   },
+   {
+    "title": "We Have a Package for You! A Comprehensive Analysis of Package Hallucinations by Code Generating LLMs (arXiv)",
+    "url": "https://arxiv.org/abs/2406.10279"
+   }
+  ],
+  "source_note": "Drawn from GitHub Docs, the Renovate docs, the Trivy security advisory, the Grype project page, cloud registry docs and endoflife.date, read 23 and 24 December 2026, and a study of package names invented by AI models, read 25 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Absorbed C062 (4.9 Container image scanning)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Rewritten to cover image scanning in full, with which findings stop a release"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: independent review of the merged page, ten findings applied"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Added: a person approves each new package an AI agent adds; its license is 3.13"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Reviewed: independent review of this round's changes applied"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Tech lead",
+  "last_reviewed": "2026-12-25",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Software only",
+  "travels": "Stays in software"
+ },
+ "roles": {
+  "does": "dev",
+  "works_with": [
+   "tl",
+   "plat",
+   "sec"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Hundreds of alerts that nobody sorts",
+   "Builds with no lock file (the list of exact versions), so versions change silently",
+   "New releases, or packages an AI agent picked, installed before anyone has checked them",
+   "Images scanned but never rebuilt"
+  ],
+  "key_questions": [
+   "Which findings stop a release, and who can make an exception?",
+   "How many critical findings are open, and for how long?",
+   "When did we last rebuild the images we are running?",
+   "Who approves a new package, including one an AI agent adds?"
+  ],
+  "signs": [
+   "Updates arrive and merge in small, regular steps",
+   "Running images are rebuilt on a schedule",
+   "Every open exception has an owner and an end date"
+  ],
+  "measure": "Days critical findings stay open in live services",
+  "depends_on": [
+   "C054"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Tool",
+    "text": "A bot that opens updates. Routine ones come in weekly groups after a few days' wait. Security fixes come at once."
+   },
+   {
+    "kind": "Setting",
+    "text": "The pipeline checks every library and image, and stops a release on a critical flaw that has a fix. A lock file fixes the exact versions."
+   },
+   {
+    "kind": "Setting",
+    "text": "What is already live is checked again as new flaws are published, and running images are rebuilt on a schedule."
+   },
+   {
+    "kind": "People",
+    "text": "Someone who approves each new package, including any an AI agent picks."
+   },
+   {
+    "kind": "Record",
+    "text": "Every exception, with a reason, an owner and an end date. Beside it, the date each runtime loses support."
+   }
+  ],
+  "status": {
+   "have": "Updates merge regularly, critical flaws with a fix stop a release, and live services are rechecked. A person approves each new package, exceptions have an owner and end date, and runtime support dates are tracked.",
+   "partial": "Some of this is agreed or running, but alerts pile up, nothing stops a release, live services are not rechecked, new packages go unapproved, exceptions never end, or nobody tracks runtimes.",
+   "missing": "Nobody checks outside libraries or images, and there is no rule about what may be added."
+  },
+  "proof": [
+   {
+    "look_at": "A stopped build",
+    "how": "On a practice branch, pick an old version of a library with a published critical flaw and a fix. The pipeline stops it. Never deploy it, and delete the branch.",
+    "when": "At setup, then every 3 months"
+   },
+   {
+    "look_at": "Open critical findings",
+    "how": "Count the days each has been open in a live service. Any past its fix date has an exception that has not run out.",
+    "when": "Monthly"
+   },
+   {
+    "look_at": "Five newest packages",
+    "how": "Find who approved each one, and check that the approval came before the merge.",
+    "when": "Every 3 months"
+   }
+  ],
+  "proof_example": "The practice build was stopped. One critical finding is open, for four days, with an exception that ends on Friday. Four of the five newest packages had an approval, and the fifth was checked and kept."
+ },
+ "see_also": [
+  {
+   "framework": "AWS Well-Architected DevOps Guidance",
+   "item": "Software component management",
+   "url": "https://docs.aws.amazon.com/wellarchitected/latest/devops-guidance/the-devops-sagas.html",
+   "match": "covered"
+  },
+  {
+   "framework": "DORA capability catalog",
+   "item": "Code maintainability",
+   "url": "https://dora.dev/capabilities",
+   "match": "covered"
+  },
+  {
+   "framework": "OWASP SAMM v2",
+   "item": "Environment Management",
+   "url": "https://owaspsamm.org/model/",
+   "match": "covered"
+  },
+  {
+   "framework": "OWASP SAMM v2",
+   "item": "Secure Build",
+   "url": "https://owaspsamm.org/model/",
+   "match": "covered"
+  }
+ ]
+}

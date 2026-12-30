@@ -1,0 +1,446 @@
+{
+ "id": "C114",
+ "number": "8.6",
+ "previous_numbers": [],
+ "area": "Data",
+ "name": "Analytics platform",
+ "what": "Where data is stored and analyzed, such as a data warehouse and a reporting tool",
+ "needed_by": "First 90 days",
+ "owner_role": "Data lead",
+ "notes": "",
+ "risk": {
+  "level": "Medium",
+  "text": "Each data person builds on their own tools, so work is duplicated, hard to share and costly to unwind later."
+ },
+ "card": {
+  "story": "As a data engineer, I want one agreed platform to store and analyze data so that I'm not stitching together spreadsheets and copies from five places.",
+  "description": "The analytics platform is where cleaned data is stored and where reports and analysis are built. Choosing one keeps access, cost and governance in one place.",
+  "common": [
+   "PostgreSQL for small analytics workloads",
+   "A cloud warehouse (for example Snowflake, BigQuery, Databricks, Microsoft Fabric)",
+   "A reporting tool (for example Metabase, Power BI, Looker)",
+   "Transformations as code, for example with dbt or SQLMesh"
+  ],
+  "open_source": [
+   "PostgreSQL (PostgreSQL License), small warehouse",
+   "dbt OSS or dbt Core v1 (Apache 2.0; the default dbt v2 is proprietary), transformations in git",
+   "DuckDB (MIT), local and agent analysis",
+   "Apache Superset (Apache 2.0), dashboards"
+  ],
+  "decision": "Choose between a platform the organization already has, a managed database with a reporting tool, and a larger cloud warehouse. The usual default is the existing platform if it meets the need or, for modest data with none in place, a managed database, moving up when it is outgrown. Either way, choose storage and reporting together and keep transformations as code in Git. The tradeoff: one integrated platform is simpler to run, but it ties you to its prices and makes leaving slow."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "8.6",
+  "name": "Analytics platform",
+  "what": {
+   "answer": "An analytics platform is the one agreed place where the team stores cleaned data and builds analysis, reports and dashboards on it, instead of each person working from their own copies.",
+   "category": "It is a product choice: a cloud [[data-warehouse|data warehouse]] or lakehouse such as Snowflake, Google BigQuery, Databricks or Microsoft Fabric, usually with a reporting tool such as Power BI, Tableau or Looker on top. It sits between the systems that produce data and the people and dashboards that use it.",
+   "analogy": "It is like a shared, well-organized library replacing a dozen people's home bookshelves: one catalog, one lending policy, one place to look.",
+   "analogy_breaks": "A library holds finished books, but a data platform also runs the work that cleans and combines the data, and charges for the computing it uses."
+  },
+  "context": {
+   "center": "Analytics platform",
+   "boxes": [
+    {
+     "label": "Source systems",
+     "relation": "send raw data",
+     "side": "left"
+    },
+    {
+     "label": "Data pipelines",
+     "relation": "clean and load",
+     "side": "left"
+    },
+    {
+     "label": "Data team",
+     "relation": "query and model",
+     "side": "right"
+    },
+    {
+     "label": "Reporting tool",
+     "relation": "shows the results",
+     "side": "right"
+    },
+    {
+     "label": "AI price model",
+     "relation": "trains on clean data",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without one, each data person builds on their own tools, so work is duplicated, hard to share, inconsistent and costly to unwind later.",
+   "paragraphs": [
+    "On a new team, the first analysis often lives in a spreadsheet on someone's laptop, the second in a personal cloud database, and the third in a notebook, a file that mixes code and results, that nobody else can run. Each has its own copy of the same source data, cleaned slightly differently. When two reports give different totals for last month's airport trips, nobody can say which is right.",
+    "An agreed platform puts the data in one place with one set of permissions, one bill and one way to schedule work. Analysts build on each other's tables instead of starting over. It is also a long-lived choice. Moving years of [[data-pipeline|pipelines]] and reports to a different platform later can take months, so the team chooses deliberately."
+   ],
+   "gains": [
+    "One copy of each cleaned dataset that everyone builds on",
+    "Access, [[data-classification|classification]] and audit handled in one place",
+    "Scheduled [[data-pipeline|pipelines]] instead of manual refreshes",
+    "Costs visible on one bill"
+   ],
+   "costs": [
+    "Cloud platforms charge for computing and storage, and bills can surprise",
+    "Choosing well takes weeks of trials and conversations with architecture and finance",
+    "Switching later is slow and expensive"
+   ],
+   "before": "Two people report different airport trip totals from their own copies of the same data.",
+   "after": "Both reports read one cleaned table, and the totals match."
+  },
+  "who": {
+   "answer": "The data lead chooses and runs it with the CTO's sign-off, data staff build on it daily, and business staff use what it produces.",
+   "personas": [
+    {
+     "role": "Data lead",
+     "icon": "database",
+     "interaction": "chooses and administers the platform",
+     "cares": "A fit for the team's skills, existing tools and the budget.",
+     "frequency": "Daily"
+    },
+    {
+     "role": "Data engineer",
+     "icon": "chart",
+     "interaction": "builds [[data-pipeline|pipelines]], models and reports on it",
+     "cares": "Fast queries and tables others can trust.",
+     "frequency": "Daily"
+    },
+    {
+     "role": "Platform and operations lead",
+     "icon": "shield",
+     "interaction": "sets up networking, sign-in and cost alerts",
+     "cares": "That it follows the same security rules as everything else.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "Finance and budget",
+     "icon": "money",
+     "interaction": "approves the spend and watches the bill",
+     "cares": "No surprise charges at month end.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "reads the dashboards built on it",
+     "cares": "Reports that are current and agree with each other.",
+     "frequency": "Weekly"
+    }
+   ]
+  },
+  "how": {
+   "answer": "[[data-pipeline|Pipelines]] load raw data from source systems into the platform's storage, transformations turn it into clean tables in layers, and reports and models read from the clean layer.",
+   "zones": [
+    "Sources",
+    "Platform",
+    "Use"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "server",
+     "title": "Source systems",
+     "detail": "Bookings, trips, payments"
+    },
+    {
+     "zone": 1,
+     "icon": "pipeline",
+     "title": "Load raw data",
+     "detail": "Nightly copy into raw layer",
+     "arrow": "ingest"
+    },
+    {
+     "zone": 1,
+     "icon": "check",
+     "title": "Clean and test",
+     "detail": "Quality checks, fix types",
+     "arrow": "transform"
+    },
+    {
+     "zone": 1,
+     "icon": "database",
+     "title": "Model for use",
+     "detail": "fact_trips, dim_company",
+     "arrow": "model"
+    },
+    {
+     "zone": 2,
+     "icon": "chart",
+     "title": "Reports",
+     "detail": "Dashboards on the clean layer",
+     "arrow": "read"
+    },
+    {
+     "zone": 2,
+     "icon": "robot",
+     "title": "Model training",
+     "detail": "Price model reads ready tables",
+     "arrow": "train"
+    },
+    {
+     "zone": 1,
+     "icon": "money",
+     "title": "Watch the cost",
+     "detail": "Budget alert at 80 percent",
+     "arrow": "monitor",
+     "person": "Data lead reviews"
+    }
+   ],
+   "walk": [
+    "Data starts in the systems that run the business: the booking service, trip records, payments and support tools.",
+    "A [[data-pipeline|pipeline]] copies raw data into the platform on a schedule, with values unchanged, so there is an original to go back to. Personal fields nobody needs are left out at this point. The raw copy has tight access and a set lifetime, and deletion requests have to reach it too.",
+    "Transformations clean it: fix types, remove duplicates, apply quality checks. Many teams use a layered layout often called [[medallion|medallion]] layers: raw, cleaned, and ready for use.",
+    "The ready layer is shaped for analysis, often as a [[star-schema|star schema]] of fact and dimension tables. Teams build it with dbt, a tool that turns raw tables into clean ones using reviewed code, or with the platform's built-in tools.",
+    "Reports in the reporting tool read from the ready layer, so every report uses the same numbers.",
+    "AI models and data shared with customers are produced from the same tables, filtered by [[data-classification|classification]].",
+    "The data lead watches spending. Many platforms bill for [[compute|compute]] by the second or hour, plus storage. Some charge by how much data each query reads, which is the default for BigQuery. Some sell a fixed amount of [[compute|compute]] by reservation."
+   ],
+   "edge_cases": [
+    "What if the company already has a platform, or someone prefers another tool? The existing platform is usually the right start, if it meets the team's needs. Personal tools are fine for exploring, but shared work and reported numbers come from the platform.",
+    "What if costs spike? Budget alerts catch it, and the usual cause is a query or refresh running far more often than needed.",
+    "Who can see what? Putting data from many systems in one place means one careless grant can expose all of it. Access is given by role and by [[data-classification|classification]] level, not to everyone with a login."
+   ]
+  },
+  "when": {
+   "answer": "It is needed once more than one person works with the same data, or as soon as anything is reported from data on a schedule.",
+   "fit": [
+    "Data combined from several systems",
+    "Dashboards refreshed daily or more often",
+    "Data used to train AI models",
+    "Datasets too large for spreadsheets"
+   ],
+   "nofit": [
+    "A single small spreadsheet used by one person",
+    "Live transactional data a service needs in real time, which belongs in the service's own database"
+   ],
+   "alternative": "Small teams with modest data often start with a managed PostgreSQL database plus dbt and a reporting tool such as Metabase, and move to a larger platform when they outgrow it."
+  },
+  "example": {
+   "answer": "Moving to one platform ended a month of disagreeing totals in Larkway's business reports and cut a weekly manual refresh to zero.",
+   "story": [
+    "The data lead and data engineer inherit three reports on business airport trips: one for the head of Larkway for Business, one for finance's monthly invoices, and one the product lead built. Each is built from a different export, cleaned by hand in spreadsheets, and refreshed every Monday. They rarely agree.",
+    "After a two-week trial of two platforms, the data lead chooses one and the CTO signs off. The data engineer loads nightly booking and trip data into a raw layer, then builds a cleaned layer with quality checks and a ready table of trips by company, airport and day.",
+    "All three reports are rebuilt on the same ready table, and the AI price model trains from it too. The totals now match. The Monday refresh disappears, because the [[data-pipeline|pipeline]] runs every night.",
+    "The data lead sets a budget alert. A month after the [[data-pipeline|pipeline]] goes live, it fires when a dashboard refreshes every five minutes by mistake. The fix takes a minute.",
+    "Without a shared platform, the team would have kept three versions of the truth, sent invoices that disagreed with the dashboards, and spent every Monday copying files."
+   ],
+   "timeline": [
+    {
+     "when": "Week 1",
+     "what": "Three reports, three different totals"
+    },
+    {
+     "when": "Week 3",
+     "what": "Platform chosen, CTO signs off"
+    },
+    {
+     "when": "Week 6",
+     "what": "Nightly pipeline and ready table live"
+    },
+    {
+     "when": "Week 7",
+     "what": "All reports rebuilt on one table"
+    },
+    {
+     "when": "Week 10",
+     "what": "Budget alert catches a runaway refresh"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "data-warehouse",
+    "term": "Data warehouse",
+    "def": "A database built for analysis across large amounts of data, rather than for running an app. A lakehouse is a variant that keeps data as files in cheap storage and queries them like tables."
+   },
+   {
+    "slug": "data-pipeline",
+    "term": "Data pipeline",
+    "def": "An automated series of steps that collects data, cleans it and loads it where it is used, usually on a schedule."
+   },
+   {
+    "slug": "medallion",
+    "term": "Medallion layers",
+    "def": "A common way to organize a data platform in three layers, often called bronze (raw), silver (cleaned) and gold (ready for use)."
+   },
+   {
+    "slug": "star-schema",
+    "term": "Star schema",
+    "def": "A table layout for analysis with one central table of measurements, called a fact table, linked to tables that describe them, called dimension tables.",
+    "example": "for example, trips linked to company, airport and date"
+   },
+   {
+    "slug": "data-classification",
+    "term": "Classification",
+    "def": "Sorting data into levels, such as public and confidential, with rules for each, including what may be shared."
+   },
+   {
+    "slug": "compute",
+    "term": "Compute",
+    "def": "The processing power a platform uses to run queries and jobs. It is usually the largest part of the bill, and it grows with how often and how much you query."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Snowflake key concepts and architecture (Snowflake docs)",
+    "url": "https://docs.snowflake.com/en/user-guide/intro-key-concepts"
+   },
+   {
+    "title": "Understanding compute cost (Snowflake docs)",
+    "url": "https://docs.snowflake.com/en/user-guide/cost-understanding-compute"
+   },
+   {
+    "title": "BigQuery pricing (Google Cloud)",
+    "url": "https://cloud.google.com/bigquery/pricing"
+   },
+   {
+    "title": "What is Microsoft Fabric? (Microsoft Learn)",
+    "url": "https://learn.microsoft.com/en-us/fabric/fundamentals/microsoft-fabric-overview"
+   },
+   {
+    "title": "Medallion lakehouse architecture (Microsoft Learn, Azure Databricks)",
+    "url": "https://learn.microsoft.com/en-us/azure/databricks/lakehouse/medallion"
+   }
+  ],
+  "source_note": "Drawn from Snowflake's documentation, Google Cloud's BigQuery pricing page and Microsoft Learn on Fabric and medallion layers, as examples of the category, read 24 December 2026. Product names and pricing models change often; confirm before choosing."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Core text made neutral"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Data lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "dl",
+  "works_with": [
+   "de",
+   "plat",
+   "arch",
+   "sec",
+   "fin"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": [
+   "own_data_platform"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "Every team running its own analytics setup",
+   "Analysts working from spreadsheets copied out of production",
+   "A platform nobody can get access to"
+  ],
+  "key_questions": [
+   "Where does analysis happen, and who can use it?",
+   "Is data there current and governed?",
+   "What personal data is copied there, and when is it deleted?",
+   "Who watches the bill?"
+  ],
+  "signs": [
+   "Analysts use one shared, governed platform",
+   "Access is quick for approved users"
+  ],
+  "measure": "Days to get analytics access",
+  "depends_on": [
+   "C109"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Tool",
+    "text": "One agreed place to store cleaned data and build reports. It can be a platform the organization has, a managed database with a reporting tool, or a larger warehouse."
+   },
+   {
+    "kind": "Written rule",
+    "text": "Shared work and reported numbers come from the platform, built with reviewed code. Personal tools are for exploring only."
+   },
+   {
+    "kind": "Setting",
+    "text": "Access follows a person's role and the data's level (8.1), with a clear way to ask for it."
+   },
+   {
+    "kind": "Setting",
+    "text": "Personal fields nobody needs are left out. Raw copies have tight access and a deletion date, and personal data requests (8.11) reach them."
+   },
+   {
+    "kind": "People",
+    "text": "A data lead who watches the spending and gets the budget alert."
+   }
+  ],
+  "status": {
+   "have": "Shared reports come from one agreed platform, built with reviewed code. Access follows role and data level, raw copies have a deletion date, and someone watches the spending.",
+   "partial": "There is a platform, but some shared reports are built elsewhere, anyone with a login sees everything, raw copies never expire, or nobody watches the bill.",
+   "missing": "No platform is agreed, and people build reports from their own copies and exports."
+  },
+  "proof": [
+   {
+    "look_at": "Five shared reports",
+    "how": "Trace each report back to its source. All five read from the platform's cleaned tables, and two that show the same total agree.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "An access test",
+    "how": "Put made-up confidential data in a test table. Try to open it with a test account that should see it and one that should not.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Waiting for access",
+    "how": "For the last five approved requests, count the days from asking to getting in.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "Four of five reports read from the platform, and the fifth moves over in May. The wrong test account was refused, and approved access took one to three days."
+ },
+ "see_also": []
+}

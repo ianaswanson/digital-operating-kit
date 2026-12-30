@@ -1,0 +1,409 @@
+{
+ "id": "C209",
+ "number": "14.20",
+ "previous_numbers": [],
+ "area": "Data engineering and platform",
+ "name": "Data science practices",
+ "what": "Standards for notebooks, experiments and analytic models: version control, reproducibility and review",
+ "needed_by": "First year",
+ "owner_role": "Data lead",
+ "notes": "Added 22 Dec 2026. Applies when the team runs its own data platform or lake.",
+ "risk": {
+  "level": "Medium",
+  "text": "Forecasts and models can't be reproduced or checked, so a wrong model quietly drives a decision."
+ },
+ "card": {
+  "story": "As a data scientist, I want notebooks, experiments and models kept reproducible so that anyone can rerun and check a forecast before it drives a decision.",
+  "description": "Standards for analytic work beyond reporting: notebooks in version control, recorded experiments, data snapshots, reviewed models and a register of models in use.",
+  "common": [
+   "Notebooks under Git with review",
+   "Experiment tracking (for example MLflow, Apache 2.0)",
+   "Recorded data snapshots per model",
+   "A second reviewer for any model used in a decision"
+  ],
+  "open_source": [
+   "MLflow (Apache 2.0)",
+   "Jupyter (BSD 3-Clause)",
+   "DVC (Apache 2.0): versioning data and models"
+  ],
+  "decision": "Choose how much rigor an analysis needs before anyone acts on it. The usual default is light tracking for exploration and full practice for any model used in a decision: notebooks in Git, an experiment tracker recording the data snapshot, parameters and results, and a review by a second person. Models in use are registered with an owner. The tradeoff: this slows exploration a little and takes a reviewer's time, but results can be checked and rerun."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "14.20",
+  "name": "Data science practices",
+  "what": {
+   "answer": "Data science practices are the standards for analytic work beyond reporting, such as forecasts and models: notebooks in version control, recorded experiments, data snapshots, review and a register of models in use.",
+   "category": "It is the data science counterpart to transformations as code. Tools include notebooks, [[experiment-tracking|experiment tracking]] such as MLflow or Weights and Biases, and a [[model-registry|model registry]]. It applies to analytic models used for decisions, while AI features inside products are covered by area 12.",
+   "analogy": "It is like a lab notebook in a research lab: every experiment is written down so someone else can repeat it and check the result.",
+   "analogy_breaks": "A lab notebook is written by hand, but experiment tracking records parameters and results automatically as the code runs."
+  },
+  "context": {
+   "center": "Data science work",
+   "boxes": [
+    {
+     "label": "Curated data",
+     "relation": "snapshot used",
+     "side": "left"
+    },
+    {
+     "label": "Notebooks in Git",
+     "relation": "code reviewed",
+     "side": "left"
+    },
+    {
+     "label": "Experiment tracking",
+     "relation": "records each run",
+     "side": "right"
+    },
+    {
+     "label": "Model registry",
+     "relation": "versions in use",
+     "side": "right"
+    },
+    {
+     "label": "Decision makers",
+     "relation": "rely on results",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, forecasts and models can't be reproduced or checked, so a wrong model can quietly drive a decision.",
+   "paragraphs": [
+    "A demand forecast or a customer churn model often starts as a notebook on one person's laptop. It runs once, produces a chart, and goes into a budget. Months later nobody can say which data it used, which settings, or whether it still holds.",
+    "Basic practices make that work checkable. Notebooks live in Git. Each run records its data snapshot, parameters and results through [[experiment-tracking|experiment tracking]]. A second person reviews any model used in a decision. Models in use are listed in a [[model-registry|model registry]] with their owner, so they can be rerun or retired. Google's Rules of Machine Learning make a related point: know how fast a model goes stale, and watch for silent failures such as out-of-date input tables."
+   ],
+   "gains": [
+    "Results can be reproduced and checked",
+    "Reviews catch errors before decisions",
+    "Models in use have owners",
+    "Work survives staff changes"
+   ],
+   "costs": [
+    "A little slower to explore",
+    "Analysts must learn Git and tracking tools",
+    "Review takes a second person's time"
+   ],
+   "before": "A budget uses a forecast nobody can rerun after its author leaves.",
+   "after": "The forecast reruns from Git with the recorded data snapshot and settings."
+  },
+  "who": {
+   "answer": "The data lead and analysts build models, a second person reviews them, and finance and leaders use the results.",
+   "personas": [
+    {
+     "role": "Data lead",
+     "icon": "code",
+     "interaction": "builds models in tracked notebooks and keeps the register",
+     "cares": "Freedom to explore, then a clear path to use, with every model owned.",
+     "frequency": "Daily"
+    },
+    {
+     "role": "Data engineer",
+     "icon": "check",
+     "interaction": "reviews models used in decisions",
+     "cares": "Seeing data, method and results together.",
+     "frequency": "Per model"
+    },
+    {
+     "role": "Finance and budget",
+     "icon": "money",
+     "interaction": "uses forecasts in planning",
+     "cares": "Knowing how reliable the forecast is.",
+     "frequency": "Quarterly"
+    },
+    {
+     "role": "Executive sponsor",
+     "icon": "person",
+     "interaction": "approves budgets built on the forecasts",
+     "cares": "Not funding growth that isn't coming.",
+     "frequency": "Annually"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Work happens in Git-backed notebooks on a recorded data snapshot; each run is tracked; models used in decisions are reviewed and registered with an owner.",
+   "zones": [
+    "Explore",
+    "Check",
+    "Use"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "database",
+     "title": "Snapshot data",
+     "detail": "Curated table, dated version"
+    },
+    {
+     "zone": 0,
+     "icon": "code",
+     "title": "Notebook in Git",
+     "detail": "forecast_airport_rides.ipynb",
+     "arrow": "build"
+    },
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "Track each run",
+     "detail": "Parameters, metrics, data",
+     "arrow": "record"
+    },
+    {
+     "zone": 1,
+     "icon": "people",
+     "title": "Review",
+     "detail": "Second person checks",
+     "arrow": "submit",
+     "person": "Reviewer approves"
+    },
+    {
+     "zone": 1,
+     "icon": "check",
+     "title": "Register model",
+     "detail": "Owner, version, purpose",
+     "arrow": "register"
+    },
+    {
+     "zone": 2,
+     "icon": "chart",
+     "title": "Use in decision",
+     "detail": "With stated accuracy",
+     "arrow": "publish"
+    },
+    {
+     "zone": 2,
+     "icon": "clock",
+     "title": "Recheck yearly",
+     "detail": "Still accurate?",
+     "arrow": "every year"
+    }
+   ],
+   "walk": [
+    "The work starts from a dated snapshot of curated data, kept as a copy or a tagged version for as long as the model is in use. [[time-travel|Time travel]] alone is not enough, because clean-up removes old versions. Personal data in the copy follows the retention rules (14.13).",
+    "The notebook lives in Git, not just on a laptop.",
+    "[[experiment-tracking|Experiment tracking]] records each run's parameters, data version and results.",
+    "Before a model informs a decision, a second person reviews the data, method and results. They check that it beats a simple baseline, such as repeating last year's figure, on data held back from building it (a holdout test).",
+    "The model is registered with its owner, version and purpose in a [[model-registry|model registry]].",
+    "Results are shared with a plain statement of how accurate the model has been.",
+    "The owner compares predictions with what really happened as results come in, monthly for a forecast like this one. At least once a year they decide whether the model still holds or should be retired."
+   ],
+   "edge_cases": [
+    "What if it's quick exploration? Track it lightly; review applies only before results drive a decision.",
+    "What if the model uses personal data or scores people, such as drivers or customers? Apply access rules and the privacy review first, test for results that are unfair to any group, and keep a person responsible for the decision (12.2, 12.5). Some laws, such as Article 22 of the GDPR and California's privacy rules, limit or regulate decisions made without a person.",
+    "What if the model becomes part of the product, like an AI price estimate shown to customers? It moves under area 12's AI practices."
+   ]
+  },
+  "when": {
+   "answer": "Apply these practices to any analysis or model whose results will inform a decision.",
+   "fit": [
+    "Forecasts for budgets and planning",
+    "Models that score or rank customers or drivers",
+    "Analysis presented to leadership or the board",
+    "Work likely to be rerun"
+   ],
+   "nofit": [
+    "Quick, throwaway exploration",
+    "Simple descriptive reports"
+   ],
+   "alternative": "Descriptive reporting belongs in curated tables and the semantic layer, not in notebooks."
+  },
+  "example": {
+   "answer": "Tracked, reviewed forecasting caught an error before Larkway's airport ride forecast went into the budget.",
+   "story": [
+    "Larkway's data lead built a one-year forecast of scheduled airport rides, used to set next year's budget for driver incentives. It lived in a notebook in Git and used a dated snapshot of the curated rides table.",
+    "[[experiment-tracking|Experiment tracking]] recorded every run. The best model looked very accurate. Because it would set a budget, it still went to a second person for review.",
+    "The reviewing data engineer saw that the snapshot included one week of rides that a data incident had since shown to be counted twice. Rerunning on the corrected snapshot lowered forecast growth from 9 to 6 percent.",
+    "The corrected model was registered with its owner and stated accuracy. Finance used the 6 percent figure.",
+    "Without tracking and review, the budget would have paid incentives for driver supply to meet demand that wasn't coming."
+   ],
+   "timeline": [
+    {
+     "when": "Week 1",
+     "what": "Forecast built on dated snapshot"
+    },
+    {
+     "when": "Week 2",
+     "what": "Runs tracked, best model chosen"
+    },
+    {
+     "when": "Week 3",
+     "what": "Review finds double-counted week"
+    },
+    {
+     "when": "Week 3",
+     "what": "Rerun: growth 9% to 6%"
+    },
+    {
+     "when": "Budget",
+     "what": "Registered model used"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "experiment-tracking",
+    "term": "Experiment tracking",
+    "def": "Automatically recording each model run's data, settings and results so it can be compared and repeated.",
+    "example": "MLflow, an open source option, or a cloud platform's built-in experiments"
+   },
+   {
+    "slug": "model-registry",
+    "term": "Model registry",
+    "def": "A list of models in use, with versions, owners and purpose, so they can be rerun, reviewed or retired."
+   },
+   {
+    "slug": "time-travel",
+    "term": "Time travel",
+    "def": "A table format feature that lets you query a table as it was at an earlier version, until old files are removed."
+   }
+  ],
+  "sources": [
+   {
+    "title": "MLflow Tracking (MLflow documentation)",
+    "url": "https://mlflow.org/docs/latest/ml/tracking/"
+   },
+   {
+    "title": "Rules of Machine Learning (Google for Developers)",
+    "url": "https://developers.google.com/machine-learning/guides/rules-of-ml"
+   },
+   {
+    "title": "Art. 22 GDPR: Automated individual decision-making (gdpr-info.eu)",
+    "url": "https://gdpr-info.eu/art-22-gdpr/"
+   }
+  ],
+  "source_note": "Drawn from the MLflow documentation and Google's Rules of Machine Learning guide, read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-22",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Data lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 3: first year",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "Practice travels"
+ },
+ "roles": {
+  "does": "dl",
+  "works_with": [
+   "de"
+  ]
+ },
+ "fit": {
+  "applies_if": {
+   "any": [
+    "own_data_platform"
+   ]
+  },
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Models built without a baseline or holdout",
+   "Models running with nobody reviewing them",
+   "No record of how a model was built"
+  ],
+  "key_questions": [
+   "What simple baseline does this model beat?",
+   "Who reviews it before it drives decisions?"
+  ],
+  "signs": [
+   "Models have baselines, holdout tests and review",
+   "Model decisions are documented"
+  ],
+  "measure": "Models in use without a review",
+  "depends_on": [
+   "C035",
+   "C190"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Tool",
+    "text": "Notebooks in version control, and a tracker that records the data snapshot, parameters and results of each run. Quick exploration needs only light tracking. Personal data in a snapshot follows the retention rules (14.13)."
+   },
+   {
+    "kind": "Written rule",
+    "text": "A model that informs a decision is reviewed first by a second person. They check the data, the method, and that it beats a simple baseline on data held back from building it."
+   },
+   {
+    "kind": "Record",
+    "text": "A register of models in use, with the owner, version, purpose and how accurate each has been."
+   },
+   {
+    "kind": "Written rule",
+    "text": "Models that use personal data or score people get a privacy review first and a test for unfair results. A person stays responsible for the decision (12.2)."
+   },
+   {
+    "kind": "Routine",
+    "text": "The owner compares predictions with real results as they come in, and decides at least yearly whether to keep or retire the model."
+   }
+  ],
+  "status": {
+   "have": "Every model used in a decision has saved code and data, a second-person review against a simple baseline, and a registered owner who rechecks it yearly. Models using personal data or scoring people also have a privacy review, a fairness test and a responsible person.",
+   "partial": "Some models are tracked, reviewed or registered, but at least one used in a decision lacks saved data, a review, a baseline, an owner or a recheck, or skipped the checks that protect people.",
+   "missing": "Models inform decisions from someone's own notebook, with no record of how they were built and no review."
+  },
+  "proof": [
+   {
+    "look_at": "A model, rerun",
+    "how": "Someone other than the author reruns one registered model from its saved data and code. The result matches the one on record.",
+    "when": "Every 6 months, a different model each time"
+   },
+   {
+    "look_at": "Decisions against the register",
+    "how": "Ask the people who set budgets and plans which forecasts or models they used. Each one is in the register, with a review dated before the decision.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Forecast against reality",
+    "how": "For each model in use, compare its predictions with what happened. The error is close to the accuracy stated in the register.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "A colleague reran the demand forecast and got the same figure. Three of four models used in planning had been reviewed. The fourth is on hold until its review. The forecast was off by 4 percent against a stated 5.",
+  "small_team": "A lone analyst still needs a second reader before a model drives a decision. Ask someone outside the team who can follow the method, and keep the register as a short list."
+ },
+ "see_also": []
+}

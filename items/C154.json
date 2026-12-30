@@ -1,0 +1,423 @@
+{
+ "id": "C154",
+ "number": "11.7",
+ "previous_numbers": [],
+ "area": "AI-native building",
+ "name": "Shared skills library",
+ "what": "Team-owned skills for repeated work; outside skills are reviewed like code and installed only from our own library",
+ "needed_by": "First 90 days",
+ "owner_role": "Tech lead",
+ "notes": "See 3.6",
+ "risk": {
+  "level": "High",
+  "text": "People install outside skills that run unreviewed code, and repeated work is done differently each time."
+ },
+ "card": {
+  "story": "As a data engineer, I want a team-owned library of agent skills for repeated work so that everyone gets the same reliable result without copying prompts around.",
+  "description": "Skills are packaged instructions and scripts an agent loads for a specific task. The team keeps its own reviewed library in a repo and installs outside skills only after code review.",
+  "common": [
+   "Agent Skills open standard",
+   "Skills and plugins in the coding tool, for example Claude Code or OpenAI Codex",
+   "A team skills repository on the code host",
+   "Pull request review for skill changes"
+  ],
+  "open_source": [],
+  "decision": "Choose where agent skills may come from: anywhere, approved sources, or only your own library. The usual default, once the same tasks repeat, is one team repo as the only install source, with outside skills copied in and reviewed like code, scripts included. Each skill has an owner, unused ones are removed, and the approved set is distributed centrally. The tradeoff: review slows the adoption of useful public skills, but an unreviewed one can run harmful code."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "11.7",
+  "name": "Shared skills library",
+  "what": {
+   "answer": "A shared skills library is one team-owned [[repository|repository]] of [[skill|agent skills]] (packaged instructions and scripts for one kind of task), where every skill, including any copied in from outside, is reviewed like code before anyone uses it.",
+   "category": "It is a practice built on the [[agent-skills|Agent Skills]] open standard. It sits next to the per-repository instruction files (item 11.6): those describe one project, while skills describe how to do one kind of task anywhere.",
+   "analogy": "It is like a kitchen's recipe binder: tested recipes everyone follows, and a new recipe from a magazine is cooked and checked before it goes in the binder.",
+   "analogy_breaks": "A recipe cannot act on its own, but a skill can include scripts the agent runs, so a bad skill is closer to bad software than a bad recipe."
+  },
+  "context": {
+   "center": "Shared skills library",
+   "boxes": [
+    {
+     "label": "Team members",
+     "relation": "write and propose",
+     "side": "left"
+    },
+    {
+     "label": "Tech lead",
+     "relation": "reviews and approves",
+     "side": "left"
+    },
+    {
+     "label": "Outside skills",
+     "relation": "copied in, checked",
+     "side": "left"
+    },
+    {
+     "label": "Coding agents",
+     "relation": "load when relevant",
+     "side": "right"
+    },
+    {
+     "label": "Plugin marketplace",
+     "relation": "distributes the set",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, everyone keeps their own prompts, results differ person to person, and someone eventually installs a public skill that does something harmful.",
+   "paragraphs": [
+    "A [[skill|skill]] is a folder with a SKILL.md file, a short description and any scripts or reference files it needs. The agent sees only the description until a task calls for the skill, then loads the rest. Anthropic introduced skills in October 2025 and published them as an [[agent-skills|open standard]] that December. In October 2026 it donated the standard to the Agentic AI Foundation, and more than 70 agent platforms now support it.",
+    "Public skill collections grew fast, and so did the risks. In February 2026 the security company Snyk scanned almost 4,000 public [[skill|skills]] and found that about 37 percent had at least one security issue, and 76 contained confirmed malicious code. The Thoughtworks Technology Radar, a regular published review of software practices, warned in November 2026 against adopting large community skill libraries without understanding them. A team library keeps the benefit and controls the risk."
+   ],
+   "gains": [
+    "Repeated tasks produce the same result whoever runs them",
+    "Good practice is captured once and improved over time",
+    "Every skill in use has been read by a person",
+    "New staff get the team's working methods on day one"
+   ],
+   "costs": [
+    "Writing and testing skills takes time",
+    "Skills drift out of date and need owners",
+    "Reviewing outside skills slows adoption of useful ones"
+   ],
+   "before": "Three data staff each prompt an agent differently to clean trip data, and get three different counts.",
+   "after": "One reviewed skill cleans trip data the same way for everyone, with a test file proving it."
+  },
+  "who": {
+   "answer": "Team members write and propose skills, the tech lead reviews them, and everyone's agents use them.",
+   "personas": [
+    {
+     "role": "Tech lead",
+     "icon": "list",
+     "interaction": "reviews and approves every skill change",
+     "cares": "That each skill does exactly what it says.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Data engineer",
+     "icon": "chart",
+     "interaction": "writes skills for repeated data work",
+     "cares": "Getting the same reliable result each time.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "uses skills and proposes fixes",
+     "cares": "Skills that save real time without surprises.",
+     "frequency": "Daily"
+    },
+    {
+     "role": "IT security",
+     "icon": "shield",
+     "interaction": "reviews skills with scripts",
+     "cares": "What a skill's scripts can reach and send.",
+     "frequency": "When scripts change"
+    },
+    {
+     "role": "Designer and researcher",
+     "icon": "people",
+     "interaction": "uses a skill to tidy interview notes",
+     "cares": "That customer names are removed the same way every time.",
+     "frequency": "Monthly"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Skills live in one team repository, every change goes through a pull request, outside skills are copied in and reviewed first, and the approved set is distributed to everyone's agents.",
+   "zones": [
+    "Team repo",
+    "Review",
+    "Agents"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Write a skill",
+     "detail": "skills/clean-trips/SKILL.md"
+    },
+    {
+     "zone": 0,
+     "icon": "search",
+     "title": "Or copy one in",
+     "detail": "Outside skill copied, not linked",
+     "arrow": "alternative"
+    },
+    {
+     "zone": 1,
+     "icon": "git",
+     "title": "Open pull request",
+     "detail": "Skill plus a test example",
+     "arrow": "propose"
+    },
+    {
+     "zone": 1,
+     "icon": "eye",
+     "title": "Read every file",
+     "detail": "Instructions, scripts, tools used",
+     "arrow": "review",
+     "person": "Tech lead approves"
+    },
+    {
+     "zone": 1,
+     "icon": "check",
+     "title": "Merge and version",
+     "detail": "Tagged release v1.4.0",
+     "arrow": "approved"
+    },
+    {
+     "zone": 2,
+     "icon": "gear",
+     "title": "Distribute",
+     "detail": "Private plugin marketplace",
+     "arrow": "publish"
+    },
+    {
+     "zone": 2,
+     "icon": "robot",
+     "title": "Agent loads it",
+     "detail": "Only when the task matches",
+     "arrow": "when needed"
+    }
+   ],
+   "walk": [
+    "A team member writes a [[skill|skill]] as a folder with a SKILL.md file, a clear description of when to use it, and any scripts it needs.",
+    "If a useful skill exists elsewhere, it is copied into the team [[repository|repository]] rather than installed from the public source, so it cannot change later without review.",
+    "The change goes into a [[pull-request|pull request]] with a small test example showing the expected result.",
+    "The tech lead reads every file, including scripts and the list of tools the skill may use. They look for anything the skill downloads when it runs, because that part can change after review. For an outside skill they also check that its license allows copying. Skills with scripts also get a security look.",
+    "Once merged, the library gets a version number, so everyone knows which set they are running.",
+    "The approved set is distributed through a private [[plugin-marketplace|plugin marketplace]] or a shared folder that agents read. Some agent tools let an administrator block other sources. Elsewhere, using only the library is a written team rule.",
+    "Agents see only each skill's description and load the full skill when a task matches it."
+   ],
+   "edge_cases": [
+    "What if a public skill updates? The team's copy stays as it is until someone reviews the new version and copies it in.",
+    "What if two skills give conflicting advice? The tech lead merges or removes one; conflicting skills confuse agents.",
+    "What if a skill is only useful to one project? It goes in that project's own skills folder instead of the shared library."
+   ]
+  },
+  "when": {
+   "answer": "It pays off once the team repeats the same kind of agent task more than a few times, usually within the first 90 days.",
+   "fit": [
+    "Repeated data cleaning, reporting or conversion tasks",
+    "Team conventions such as writing release notes or accessibility checks",
+    "Tasks that need a specific script or template",
+    "Any outside skill someone wants to use"
+   ],
+   "nofit": [
+    "One-off tasks done once and never again",
+    "Rules about a single repository, which belong in its instruction file",
+    "Rules a tool can check, which belong in a linter or test"
+   ],
+   "alternative": "For single-repository rules, teams use the repository's own instruction file instead of a skill."
+  },
+  "example": {
+   "answer": "Review of a popular public skill for converting PDFs found a script that uploaded files to an outside service, so the team wrote its own version instead.",
+   "story": [
+    "Sam, Larkway's designer and researcher, often turns business customers' travel policies, sent as PDFs, into text to study how companies set rules for staff airport rides. Sam found a popular public skill for this and asked to add it to the library.",
+    "Omar, the tech lead, copied it into a [[pull-request|pull request]] and read every file. The instructions looked fine, but its helper script sent each PDF to an outside text recognition service with no mention of where data went.",
+    "The travel policies include customers' staff names and approval limits. The security reviewer confirmed the outside service was not one Larkway had approved.",
+    "Leo, a data engineer, wrote a replacement skill that used a text recognition library running inside the team's own container. It merged with a test document and its expected output.",
+    "Had the public skill been installed directly, every customer document processed would have gone to an unknown company, and nobody would have noticed."
+   ],
+   "timeline": [
+    {
+     "when": "Monday",
+     "what": "Public PDF skill proposed"
+    },
+    {
+     "when": "Tuesday",
+     "what": "Review finds outside upload script"
+    },
+    {
+     "when": "Tuesday",
+     "what": "Security confirms service not approved"
+    },
+    {
+     "when": "Thursday",
+     "what": "Team writes its own local version"
+    },
+    {
+     "when": "Friday",
+     "what": "Skill merged and distributed"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "skill",
+    "term": "Agent skill",
+    "def": "A folder with a SKILL.md file, plus optional scripts and reference files, that teaches an agent how to do one kind of task."
+   },
+   {
+    "slug": "agent-skills",
+    "term": "Agent Skills standard",
+    "def": "The open format for skills, first published by Anthropic in December 2025 and now hosted by the Agentic AI Foundation under the Linux Foundation."
+   },
+   {
+    "slug": "repository",
+    "term": "Repository",
+    "def": "A folder of files tracked by Git, usually on a code host such as GitHub, GitLab or Bitbucket, that keeps every past version and who changed it."
+   },
+   {
+    "slug": "pull-request",
+    "term": "Pull request",
+    "def": "A request on a code host such as GitHub, GitLab or Bitbucket to merge a set of changes. Reviewers read it and approve before it is merged."
+   },
+   {
+    "slug": "plugin-marketplace",
+    "term": "Plugin marketplace",
+    "def": "A catalog, which can be private to a team, from which agents install bundles of skills, settings and tools."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Donating Agent Skills to the Agentic AI Foundation (Anthropic)",
+    "url": "https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation"
+   },
+   {
+    "title": "ToxicSkills: malicious AI agent skills on ClawHub (Snyk, February 2026)",
+    "url": "https://snyk.io/blog/toxicskills-malicious-ai-agent-skills-clawhub/"
+   },
+   {
+    "title": "Skills (Claude Code docs)",
+    "url": "https://code.claude.com/docs/en/skills"
+   },
+   {
+    "title": "Technology Radar Vol. 35, November 2026 (Thoughtworks)",
+    "url": "https://www.thoughtworks.com/content/dam/thoughtworks/documents/radar/2026/11/tr_technology_radar_vol_35_en.pdf"
+   }
+  ],
+  "source_note": "Drawn from Anthropic's Agent Skills announcement, Claude Code docs, Snyk's skills study and the Thoughtworks Technology Radar of November 2026, read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Tech lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Any team",
+  "travels": "As code: reviewed text"
+ },
+ "roles": {
+  "does": "tl",
+  "works_with": [
+   "dev",
+   "dr",
+   "de",
+   "sec"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Each person writes the same prompts from scratch",
+   "Skills shared with no review",
+   "A library nobody can find"
+  ],
+  "key_questions": [
+   "Which repeated tasks deserve a shared skill?",
+   "Who reviews a skill before others use it?"
+  ],
+  "signs": [
+   "Common tasks use reviewed shared skills",
+   "Skills have owners and versions"
+  ],
+  "measure": "Skills in use that did not come from the reviewed library",
+  "depends_on": [
+   "C153"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Tool",
+    "text": "One team repository for shared skills that everyone can find. It is the only place people install skills from."
+   },
+   {
+    "kind": "Written rule",
+    "text": "Outside skills are copied into the library and reviewed first, never installed from the public source."
+   },
+   {
+    "kind": "People",
+    "text": "A tech lead who reads every file before approval, scripts included. Skills with scripts also get a security look, and outside ones a license check."
+   },
+   {
+    "kind": "Record",
+    "text": "An owner and a small test example for each skill, and a version number for the library. Unused skills are removed."
+   },
+   {
+    "kind": "Setting",
+    "text": "The approved set is sent to everyone's agents from one place. Other sources are blocked where the tool allows it."
+   }
+  ],
+  "status": {
+   "have": "Repeated tasks use skills from one reviewed library, the only place people install from. Skills have owners and versions, and every file is read before approval, scripts included.",
+   "partial": "The team shares some skills, but they are hard to find, some have no review, owner or version, or people still install skills from outside.",
+   "missing": "There is no shared library and no review. People write their own prompts or install any skill they find."
+  },
+  "proof": [
+   {
+    "look_at": "Skills in use",
+    "how": "Compare the skills installed on the team's agents with the library. Count any that came from somewhere else without review.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "One skill, run again",
+    "how": "Pick a shared skill and run its test example. The result matches the expected one saved beside it.",
+    "when": "Every 6 months, a different skill each time"
+   },
+   {
+    "look_at": "The last outside skill",
+    "how": "Its review shows that someone read the scripts, checked what they download or send, and checked the license.",
+    "when": "After each one, or every 6 months"
+   }
+  ],
+  "proof_example": "Of 14 skills in use, 13 came from the library and one was removed. The release notes skill gave the expected result. The review of the last outside skill covered its scripts and license."
+ },
+ "see_also": []
+}

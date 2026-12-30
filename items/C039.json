@@ -1,0 +1,472 @@
+{
+ "id": "C039",
+ "number": "3.5",
+ "previous_numbers": [],
+ "area": "Engineering",
+ "name": "Dev environment",
+ "what": "A ready-made container so everyone codes in the same setup",
+ "needed_by": "First 90 days",
+ "owner_role": "Tech lead",
+ "notes": "",
+ "risk": {
+  "level": "Low",
+  "text": "Hours are lost to 'works on my machine' problems, and onboarding a new person takes days instead of minutes."
+ },
+ "card": {
+  "story": "As a developer, I want a ready-made dev container so that a new teammate or AI agent can code in the same setup within minutes.",
+  "description": "A container definition in the repo describes tools, versions and settings. Editors and cloud workspaces start an identical environment from it, ending \"works on my machine\" problems.",
+  "common": [
+   "Dev Containers specification",
+   "Cloud development environments, for example GitHub Codespaces or Coder",
+   "Editors that open dev containers, for example VS Code or JetBrains IDEs",
+   "Docker Desktop (paid license for larger organizations and government) or Podman Desktop"
+  ],
+  "open_source": [
+   "Podman and Podman Desktop (Apache 2.0): container runtime without a Docker license",
+   "Dev Container CLI (MIT): builds the same container in CI"
+  ],
+  "decision": "Choose where development containers run: on each laptop or in a hosted cloud workspace. The usual default is one definition file per repo, on an approved base image with tool versions pinned, that works in both places and for AI agents, with hosted workspaces for laptops that cannot cope. Heavy data work fits a managed notebook better. The tradeoff: hosted workspaces are easiest but bill by use and keep code in a vendor's cloud, while local ones need container software on every machine."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "3.5",
+  "name": "Dev environment",
+  "what": {
+   "answer": "A shared dev environment gives every developer and AI agent the same tools, versions and settings to code in, using a ready-made [[container|container]] described in a file in the [[repository|repository]].",
+   "category": "It is a practice backed by an open standard, the [[dev-container|Development Container]] specification, and the file it defines, [[devcontainer-json|devcontainer.json]]. It sits between a person's laptop and the team's code, next to the [[pipeline|pipeline]], which can build from the same definition.",
+   "analogy": "It is like a fully stocked rental workshop: everyone walks into the same room with the same tools on the same hooks, whoever booked it.",
+   "analogy_breaks": "A workshop is a place you visit, but a [[dev-container|dev container]] is rebuilt from a text file in minutes, so a broken one is thrown away rather than repaired."
+  },
+  "context": {
+   "center": "Dev container",
+   "boxes": [
+    {
+     "label": "Repository",
+     "relation": "holds the definition",
+     "side": "left"
+    },
+    {
+     "label": "Developer laptop",
+     "relation": "runs it locally",
+     "side": "left"
+    },
+    {
+     "label": "Cloud dev workspace",
+     "relation": "runs it in the cloud",
+     "side": "right"
+    },
+    {
+     "label": "AI coding agent",
+     "relation": "works inside it",
+     "side": "right"
+    },
+    {
+     "label": "CI pipeline",
+     "relation": "builds the same way",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, each laptop has a slightly different set of tools, so code that works for one person fails for the next, and a new teammate loses days to setup.",
+   "paragraphs": [
+    "A typical service needs a language runtime, a database client, the cloud provider's command line tool, code-checking tools and a few scripts. Installed by hand, they drift apart. One person has Python 3.12, another 3.14. A test passes on one laptop and fails on another, and an afternoon goes to finding out why. That is the classic \"works on my machine\" problem.",
+    "A [[dev-container|dev container]] moves the setup into a file in the [[repository|repository]]. The editor reads [[devcontainer-json|devcontainer.json]], starts a [[container|container]] from it and opens the code inside. Changing a tool version becomes a reviewed [[pull-request|pull request]], and the next person who opens the project gets the change."
+   ],
+   "gains": [
+    "A new teammate can run the tests on day one",
+    "Everyone, including AI agents, uses the same tool versions",
+    "Tool upgrades are reviewed and recorded like code",
+    "A broken setup is rebuilt in minutes instead of debugged"
+   ],
+   "costs": [
+    "Running [[container|containers]] on a laptop needs extra software, such as [[docker-desktop|Docker Desktop]] or Podman, and a fair amount of memory",
+    "Someone must keep the definition current as tools change",
+    "Hosted cloud workspaces such as [[codespaces|GitHub Codespaces]] are billed by how long they run and how much they store"
+   ],
+   "before": "A new data engineer spends three days installing tools and still cannot run the tests.",
+   "after": "The data engineer opens the project, waits five minutes, and runs the tests before lunch."
+  },
+  "who": {
+   "answer": "The tech lead writes and maintains the definition, developers and data staff work inside it every day, and others benefit from faster, more predictable work.",
+   "personas": [
+    {
+     "role": "Tech lead",
+     "icon": "gear",
+     "interaction": "builds and updates the definition file",
+     "cares": "That one change reaches everyone without a setup guide.",
+     "frequency": "A few times a month"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "codes inside it every day",
+     "cares": "That tests behave the same here as in the [[pipeline|pipeline]].",
+     "frequency": "Daily"
+    },
+    {
+     "role": "Data engineer",
+     "icon": "chart",
+     "interaction": "uses it for notebooks and data scripts",
+     "cares": "Not losing a week to installing Python packages.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Delivery manager",
+     "icon": "clock",
+     "interaction": "plans on new people being ready on day one",
+     "cares": "That a new joiner can pick up work in their first week.",
+     "frequency": "When someone joins"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "never sees it but feels it when it fails",
+     "cares": "That a new hire is contributing in week one, not month one.",
+     "frequency": "When the team grows"
+    }
+   ]
+  },
+  "how": {
+   "answer": "A file in the [[repository|repository]] names a starting [[container-image|image]] and the tools to add, and an editor or cloud service builds a [[container|container]] from it and opens the code inside.",
+   "zones": [
+    "Repository",
+    "Laptop or cloud",
+    "Container"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Write definition",
+     "detail": ".devcontainer/devcontainer.json"
+    },
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "Add features",
+     "detail": "Cloud CLI, Node 24, Python 3.13",
+     "arrow": "extend"
+    },
+    {
+     "zone": 0,
+     "icon": "git",
+     "title": "Review and merge",
+     "detail": "Pull request: pin Python 3.13",
+     "arrow": "propose",
+     "person": "Teammate approves"
+    },
+    {
+     "zone": 1,
+     "icon": "laptop",
+     "title": "Open the project",
+     "detail": "Reopen in Container, or Codespace",
+     "arrow": "clone"
+    },
+    {
+     "zone": 2,
+     "icon": "server",
+     "title": "Build container",
+     "detail": "Image plus features, about 5 min",
+     "arrow": "builds"
+    },
+    {
+     "zone": 2,
+     "icon": "gear",
+     "title": "Run setup script",
+     "detail": "postCreateCommand: npm ci",
+     "arrow": "then"
+    },
+    {
+     "zone": 2,
+     "icon": "check",
+     "title": "Code and test",
+     "detail": "Same setup as the team",
+     "arrow": "ready"
+    }
+   ],
+   "walk": [
+    "The tech lead adds a [[devcontainer-json|devcontainer.json]] file in a .devcontainer folder. It names a base [[container-image|image]] published by the [[dev-container|dev container]] project.",
+    "They add [[dev-container-feature|features]], small packaged installers, for the cloud provider's command line tool and the right language versions, instead of writing install scripts. The definition can also start a local database filled with made-up test data, so nobody needs to connect to a live one.",
+    "The file goes through a [[pull-request|pull request]] like any code, so a teammate checks the version choices.",
+    "A developer opens the project in an editor that supports [[dev-container|dev containers]], such as VS Code or a JetBrains IDE, and picks Reopen in [[container|Container]], or starts a cloud workspace such as a [[codespaces|codespace]] in the browser.",
+    "The editor builds the [[container|container]] from the [[container-image|image]] and [[dev-container-feature|features]]. The first build takes a few minutes. Later starts reuse it.",
+    "A setup command in the file installs the project's libraries, so nobody has to remember that step.",
+    "The developer, or an AI agent, now works in the same setup as everyone else. If the [[pipeline|pipeline]] builds from the same file, test results match there too. A [[container|container]] alone does not safely confine an agent; see Agent sandboxing and permissions (11.2)."
+   ],
+   "edge_cases": [
+    "What if a laptop cannot run [[container|containers]] well? The same file starts a cloud workspace such as [[codespaces|Codespaces]], billed to the company with a spending limit.",
+    "What if someone installs an extra tool by hand inside the [[container|container]]? It disappears at the next rebuild. Anything worth keeping goes into the file.",
+    "What if the software that runs [[container|containers]] needs a paid license? [[docker-desktop|Docker Desktop]] requires a paid subscription for larger companies and for government bodies of any size, so some teams use the free, open source Podman Desktop instead."
+   ]
+  },
+  "when": {
+   "answer": "It pays off as soon as more than one person, or any AI agent, works on the same code.",
+   "fit": [
+    "Services with several tools and exact version needs",
+    "Teams that onboard new people or contractors often",
+    "Projects where AI agents run tests and commands",
+    "Workshops where everyone must start from the same setup"
+   ],
+   "nofit": [
+    "Work done only in a vendor's web screens, such as configuring a SaaS tool",
+    "Desktop tools that need direct access to hardware",
+    "Very large data work that needs more memory than a laptop [[container|container]] gets"
+   ],
+   "alternative": "For heavy data work, teams use a managed cloud notebook or analytics workspace instead of a laptop [[container|container]]."
+  },
+  "example": {
+   "answer": "A contract developer joined scheduled rides for business a month before launch and ran the full test suite on their first morning.",
+   "story": [
+    "Larkway wants scheduled rides for business ready before its first business customer goes live. A new contract developer starts in early February, a month before launch.",
+    "The tech lead had set up a [[dev-container|dev container]] in January. The new developer clones the [[repository|repository]], opens it in their editor and accepts the prompt to reopen in a [[container|container]]. Six minutes later the tests run and pass.",
+    "In March the team moves from Python 3.12 to 3.13. The tech lead changes one line in [[devcontainer-json|devcontainer.json]] through a [[pull-request|pull request]]. The next morning everyone's editor offers a rebuild, and the AI agent's sessions pick up the same version.",
+    "The data engineer, on an older laptop, struggles with memory while working on the price estimate model. They open the same project in a cloud workspace instead and get the identical setup in the browser.",
+    "Without the shared definition, the new developer would have followed a setup wiki that was two versions out of date, and the version upgrade would have meant six separate laptop fixes."
+   ],
+   "timeline": [
+    {
+     "when": "January",
+     "what": "Dev container added to the repo"
+    },
+    {
+     "when": "3 Feb 9am",
+     "what": "New developer clones the project"
+    },
+    {
+     "when": "3 Feb 9:06",
+     "what": "Tests run and pass"
+    },
+    {
+     "when": "March",
+     "what": "Python upgraded with a one-line change"
+    },
+    {
+     "when": "April",
+     "what": "Data engineer moves to a cloud workspace"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "container",
+    "term": "Container",
+    "def": "A packaged, isolated space on a computer that holds an application and the exact tools it needs, so it runs the same anywhere."
+   },
+   {
+    "slug": "container-image",
+    "term": "Container image",
+    "def": "The read-only template a container starts from. It lists the operating system and tools inside.",
+    "example": "for example, a published Python image"
+   },
+   {
+    "slug": "repository",
+    "term": "Repository",
+    "def": "A folder of files tracked by Git, on a source host such as GitHub or GitLab, that keeps every past version and who changed it."
+   },
+   {
+    "slug": "dev-container",
+    "term": "Dev container",
+    "def": "A container set up for writing code, with editors, tools and settings included. The open Development Container specification at containers.dev defines how to describe one."
+   },
+   {
+    "slug": "devcontainer-json",
+    "term": "devcontainer.json",
+    "def": "The file, usually in a .devcontainer folder, that describes a dev container: its image, added tools, editor extensions and setup commands."
+   },
+   {
+    "slug": "dev-container-feature",
+    "term": "Dev container feature",
+    "def": "A small, shareable installer that adds one tool to a dev container by name, so nobody writes the install steps by hand.",
+    "example": "for example, a feature that adds a cloud provider's command line tool"
+   },
+   {
+    "slug": "codespaces",
+    "term": "Cloud dev workspace",
+    "def": "A service that runs a dev container on a cloud computer and opens it in a browser or editor. GitHub Codespaces is hosted by GitHub and billed by use, with a spending limit the company can set. Coder is one a company runs on its own servers or cloud account."
+   },
+   {
+    "slug": "pull-request",
+    "term": "Pull request",
+    "def": "A request on a source host such as GitHub or GitLab to merge a set of changes. Teammates read it, comment and approve before it is merged."
+   },
+   {
+    "slug": "pipeline",
+    "term": "Pipeline",
+    "def": "An automated sequence of steps, such as testing and deploying, that runs when code changes, for example in GitHub Actions or GitLab CI."
+   },
+   {
+    "slug": "docker-desktop",
+    "term": "Docker Desktop",
+    "def": "A popular app that runs containers on a laptop. It is free for personal use and for businesses with fewer than 250 employees and less than $10 million in yearly revenue. Larger companies and government bodies need a paid subscription."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Development Containers (containers.dev)",
+    "url": "https://containers.dev/"
+   },
+   {
+    "title": "GitHub Codespaces overview (GitHub Docs)",
+    "url": "https://docs.github.com/en/codespaces/about-codespaces/what-are-codespaces"
+   },
+   {
+    "title": "Docker Desktop license agreement (Docker Docs)",
+    "url": "https://docs.docker.com/subscription-billing/desktop-license/"
+   },
+   {
+    "title": "Python end of life dates (endoflife.date)",
+    "url": "https://endoflife.date/python"
+   }
+  ],
+  "source_note": "Drawn from the Development Container specification site, GitHub Docs, Docker's license page and endoflife.date, as used in the earlier page, dated 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Tech lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Software only",
+  "travels": "Stays in software"
+ },
+ "roles": {
+  "does": "tl",
+  "works_with": [
+   "dev"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Setup takes days and lives in one person's head",
+   "Works on my machine, fails elsewhere",
+   "Developers test against production data"
+  ],
+  "key_questions": [
+   "How long does it take a new person to run the service?",
+   "Can tests run locally?",
+   "How do developers get the test passwords and keys they need?"
+  ],
+  "signs": [
+   "A new person runs the service within an hour",
+   "Local setup uses test data only"
+  ],
+  "measure": "Hours from laptop to running service",
+  "depends_on": [
+   "C038"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Setting",
+    "text": "One environment file in each shared repository. It pins the tool versions and starts from an approved base image."
+   },
+   {
+    "kind": "Written rule",
+    "text": "Where people run it: on laptops, in a hosted workspace, or either. Heavy data work may use a managed notebook instead."
+   },
+   {
+    "kind": "Routine",
+    "text": "Changes to the environment go through a pull request, so everyone gets the same update."
+   },
+   {
+    "kind": "Setting",
+    "text": "Local work uses made-up test data, never the live database."
+   },
+   {
+    "kind": "Written rule",
+    "text": "How developers get the test passwords and keys they need, without passing them around in chat."
+   }
+  ],
+  "status": {
+   "have": "People and agents work on shared code in an environment built from a reviewed file with pinned versions. Heavy data work may use a managed notebook. It uses test data only, and a new person can run the service within an hour.",
+   "partial": "A shared setup exists, but some repositories lack it, versions are not pinned, it takes a new person more than an hour, or live data is used.",
+   "missing": "Everyone sets up their own machine by hand, from memory or a written page."
+  },
+  "proof": [
+   {
+    "look_at": "A fresh start",
+    "how": "Someone saves their work, deletes their environment and builds it again from the file, then runs the tests. Time it from start to a running service.",
+    "when": "Every 12 months, and with each new person"
+   },
+   {
+    "look_at": "The data it uses",
+    "how": "Look at which database a fresh environment connects to. It holds made-up data, and no live password is in the files.",
+    "when": "Every 12 months"
+   }
+  ],
+  "proof_example": "Our newest developer had the service running and tests passing in 35 minutes. The environment connects to a local database of made-up bookings, and no live password was in the files.",
+  "small_team": "A lone developer still gains from this if an AI agent or a contractor will work on the code. Test it by building the environment once on a clean machine."
+ },
+ "see_also": [
+  {
+   "framework": "AWS Well-Architected DevOps Guidance",
+   "item": "Local development",
+   "url": "https://docs.aws.amazon.com/wellarchitected/latest/devops-guidance/the-devops-sagas.html",
+   "match": "covered"
+  },
+  {
+   "framework": "CNCF Platforms white paper and Platform Engineering Maturity Model",
+   "item": "Development environments",
+   "url": "https://tag-app-delivery.cncf.io/whitepapers/platforms/",
+   "match": "covered"
+  },
+  {
+   "framework": "Microsoft Engineering Fundamentals Checklist",
+   "item": "Developer experience",
+   "url": "https://microsoft.github.io/code-with-engineering-playbook/engineering-fundamentals-checklist/",
+   "match": "covered"
+  },
+  {
+   "framework": "US Digital Services Playbook",
+   "item": "Choose a modern technology stack",
+   "url": "https://playbook.usds.gov/",
+   "match": "covered"
+  }
+ ]
+}

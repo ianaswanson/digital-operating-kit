@@ -1,0 +1,502 @@
+{
+ "id": "C052",
+ "number": "3.18",
+ "previous_numbers": [],
+ "area": "Engineering",
+ "name": "Design review for new services",
+ "what": "A short written design, reviewed before building starts, covering what the service stores, who signs in, what it connects to and the main tradeoffs; and a separate, regular critique of the screens",
+ "needed_by": "Before first launch",
+ "owner_role": "Tech lead",
+ "notes": "",
+ "risk": {
+  "level": "Medium",
+  "text": "Problems with data, sign-in or integration surface after weeks of building, when they are expensive to fix, and security and other reviewers see the design for the first time at launch."
+ },
+ "card": {
+  "story": "As a developer, I want a short design reviewed before I build a new service so that problems with data, sign-in or integration are found while they are cheap to fix.",
+  "description": "A two to five page design doc for any new service or major change: context, goals, the design, alternatives, and security, privacy and accessibility concerns. Reviewed by the team, by security and, for larger services, by an architect from outside the team. Screens get their own regular design critique while they are unfinished.",
+  "common": [
+   "Google-style design doc template",
+   "Pull request review of a Markdown design doc",
+   "A regular design critique, for example an hour every two weeks"
+  ],
+  "open_source": [
+   "MADR (MIT, CC0): template for recording the decisions a review produces",
+   "Structurizr (Apache 2.0): diagrams as code to include in the design"
+  ],
+  "decision": "Choose which work needs a written design before building, who must approve it, and how often the team critiques screens. The usual default is a short design doc for any new service, new data store or new outside connection, reviewed as a pull request within about three working days, while small changes skip it. Designs that hold sensitive data also wait for security or privacy approval. Screens go to a design critique every week or two, which gives feedback and approves nothing. The tradeoff: a few days' delay up front avoids rebuilding later, but a long template or a wide trigger makes people route around the review."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "3.18",
+  "name": "Design review for new services",
+  "what": {
+   "answer": "A design review is a check of a short written plan for a new service, done by the team before anyone starts building, so problems with data, sign-in or connections are found while they are cheap to fix.",
+   "category": "It is a practice built around one document, the [[design-doc|design doc]]. It sits after [[intake|intake]], which decides whether to do the work, and before building. In a larger organization it can also feed a central architecture approval. It covers how the service works. How the screens look and read gets a separate, regular [[design-critique|design critique]].",
+   "analogy": "It is like a plan check before a building permit: a reviewer reads the drawings before the foundation is poured.",
+   "analogy_breaks": "A plan check is a pass or fail inspection by an outside office, while a design review is a conversation among colleagues that usually improves the plan rather than blocking it."
+  },
+  "context": {
+   "center": "Design review",
+   "boxes": [
+    {
+     "label": "Request intake",
+     "relation": "approves the work",
+     "side": "left"
+    },
+    {
+     "label": "Developer",
+     "relation": "writes the design",
+     "side": "left"
+    },
+    {
+     "label": "Tech lead",
+     "relation": "chairs the review",
+     "side": "right"
+    },
+    {
+     "label": "Security and privacy",
+     "relation": "read the same doc",
+     "side": "right"
+    },
+    {
+     "label": "Building starts",
+     "relation": "after approval",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, the team discovers after weeks of building that the data model, sign-in approach or integration does not work, when changing it costs far more.",
+   "paragraphs": [
+    "Most expensive mistakes in software are design mistakes, not coding mistakes. Storing personal data in the wrong place, choosing a sign-in approach the company cannot support, or depending on a system that cannot take the load are all cheap to fix on paper and expensive to fix in code.",
+    "AI coding agents make building faster, which makes this more important, not less. An agent can produce a working service in an afternoon. If the design behind it is wrong, all of that code is thrown away. A short written design also gives security, privacy and data staff something to read before launch instead of after."
+   ],
+   "gains": [
+    "Design problems are found when they cost hours, not weeks",
+    "Security, privacy and accessibility are considered before code exists",
+    "Security and privacy reviewers see the plan early, with no surprises at launch",
+    "The [[design-doc|design doc]] becomes the start of the service's documentation"
+   ],
+   "costs": [
+    "A few days between approval and building",
+    "Writing takes time some people would rather spend coding",
+    "A heavy template makes people route around the process"
+   ],
+   "before": "A month into building, security points out that the service stores riders' home addresses in a place nobody approved.",
+   "after": "Security raises the same point in the review, and the design changes before any code is written."
+  },
+  "who": {
+   "answer": "A developer writes the design, the [[tech-lead|tech lead]] chairs the review, colleagues and security comment, and the business owner confirms it meets the need. The designer runs the separate [[design-critique|design critique]] of screens.",
+   "personas": [
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "writes the [[design-doc|design doc]]",
+     "cares": "Getting useful feedback quickly, then building.",
+     "frequency": "Each new service"
+    },
+    {
+     "role": "Tech lead",
+     "icon": "person",
+     "interaction": "chairs the review and approves",
+     "cares": "That the design fits the stack and the reference architecture.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "IT security",
+     "icon": "shield",
+     "interaction": "reviews data, sign-in and access",
+     "cares": "That personal data and access are handled correctly.",
+     "frequency": "Each review"
+    },
+    {
+     "role": "Data lead",
+     "icon": "database",
+     "interaction": "checks what data is stored and why",
+     "cares": "That data is reused, not copied, and kept only as long as needed.",
+     "frequency": "Each review"
+    },
+    {
+     "role": "Service owner",
+     "icon": "people",
+     "interaction": "confirms the goals section",
+     "cares": "That the service solves their actual problem.",
+     "frequency": "Each new service"
+    }
+   ]
+  },
+  "how": {
+   "answer": "A developer writes a short [[design-doc|design doc]] in the [[repository|repository]], the team reviews it as a [[pull-request|pull request]], and merging it means approval to build.",
+   "zones": [
+    "Developer",
+    "Source host",
+    "Reviewers"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Write the design",
+     "detail": "docs/design/scheduled-rides.md"
+    },
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "Fill the template",
+     "detail": "Goals, design, options, risks",
+     "arrow": "cover"
+    },
+    {
+     "zone": 1,
+     "icon": "git",
+     "title": "Open pull request",
+     "detail": "Label: design-review",
+     "arrow": "propose"
+    },
+    {
+     "zone": 2,
+     "icon": "chat",
+     "title": "Comment",
+     "detail": "3 working days to respond",
+     "arrow": "request review",
+     "person": "Team comments"
+    },
+    {
+     "zone": 0,
+     "icon": "gear",
+     "title": "Revise",
+     "detail": "Answer each comment",
+     "arrow": "feedback"
+    },
+    {
+     "zone": 2,
+     "icon": "check",
+     "title": "Approve",
+     "detail": "All comments settled",
+     "arrow": "re-review",
+     "person": "Tech lead approves"
+    },
+    {
+     "zone": 1,
+     "icon": "flag",
+     "title": "Merge and build",
+     "detail": "Decisions become records",
+     "arrow": "merge"
+    }
+   ],
+   "walk": [
+    "The developer writes a [[design-doc|design doc]] in Markdown inside the service's [[repository|repository]], usually two to five pages.",
+    "The template covers context and scope, goals and non-goals, the design itself with a diagram, alternatives considered, and security, privacy and accessibility concerns. It also says how the service will be run: what happens when something it depends on fails, how the team will know, and what it will cost each month. New services also get a threat modeling session (7.8), which asks how someone could attack the design.",
+    "The developer opens a [[pull-request|pull request]] with the doc and asks for review.",
+    "The other developers, a data person, security and, for larger services, an architect from outside the team comment within an agreed time.",
+    "The developer answers each comment, changing the design or explaining why not.",
+    "The [[tech-lead|tech lead]] approves when the open questions are settled. If they wrote the design, the named backup approves it.",
+    "Merging the doc means approval to build. Significant choices from the review are copied into [[adr|decision records]]."
+   ],
+   "edge_cases": [
+    "What if the change is small? Bug fixes and small features skip design review. The trigger is a new service, a new data store or a new outside connection.",
+    "What if reviewers never respond? After the agreed time the [[tech-lead|tech lead]] can approve without them, and the [[pull-request|pull request]] notes who was asked. The exception is security or privacy review of a design that holds sensitive data: that approval is chased or escalated, never assumed.",
+    "What if the design changes a lot while building? The doc is updated in a later [[pull-request|pull request]], so it stays true.",
+    "What if an outside service the design relies on goes down? The design says what users get then. See When something you depend on fails (3.21).",
+    "When do the screens get reviewed? In the [[design-critique|design critique]]. Every week or two, a designer shows unfinished screens and says what they should achieve. Colleagues from support, development and product say where the design meets those goals and where it does not. The designer decides what to change. In a team of three, half an hour around one screen is enough."
+   ]
+  },
+  "when": {
+   "answer": "Use it before any new service, new data store or new connection to another system, and skip it for ordinary changes.",
+   "fit": [
+    "A new public service or internal tool",
+    "Anything that stores personal or sensitive data",
+    "A new connection to another internal system or an outside vendor",
+    "Work that needs an architecture or security sign-off"
+   ],
+   "nofit": [
+    "Bug fixes and small features inside an existing service",
+    "Throwaway prototypes and research spikes",
+    "Changes fully covered by an existing approved design"
+   ],
+   "alternative": "For small changes, the [[pull-request|pull request]] description and normal code review carry the design thinking."
+  },
+  "example": {
+   "answer": "A design review for Larkway's scheduled business rides caught a privacy problem before any code was written.",
+   "story": [
+    "Larkway is building scheduled rides for business: companies book airport rides for their staff up to seven days ahead, at an upfront price, on one monthly invoice. The head of Larkway for Business wants a booking service that company travel managers can use. A developer writes a three-page [[design-doc|design doc]]: travel managers enter each traveler's name, phone number and home address, and a nightly job prepares the next day's bookings.",
+    "In review, the security reviewer asks why every traveler's home address is stored for good when it is needed only for the trip itself. The data engineer points out that saved pickup places already exist in the rider app's data. The head of Larkway for Business confirms that travel managers must be able to book for staff who have never used Larkway.",
+    "The developer revises the design to store a pickup point per booking, delete it once the time for disputing the invoice has passed, reuse saved places when the traveler already has an account, and allow guest travelers. The [[tech-lead|tech lead]] approves on day four.",
+    "Building takes two weeks. When the CTO's architecture check comes before launch, the reviewer has already read the design and signs off in one meeting. The booking screens go through the team's critique every two weeks. In one session, a support agent points out that nobody can tell which time zone the pickup time uses.",
+    "Without the review, the service would have launched keeping home addresses it did not need, and the privacy fix would have meant a rebuild and a data clean-up."
+   ],
+   "timeline": [
+    {
+     "when": "Monday",
+     "what": "Design doc pull request opened"
+    },
+    {
+     "when": "Wednesday",
+     "what": "Security flags stored home addresses"
+    },
+    {
+     "when": "Thursday",
+     "what": "Design revised, tech lead approves"
+    },
+    {
+     "when": "Two weeks",
+     "what": "Service built from the design"
+    },
+    {
+     "when": "Review day",
+     "what": "Architecture check passes in one meeting"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "adr",
+    "term": "Decision record",
+    "def": "A one-page note in the repository explaining one significant technical choice, the options and the reasons. Also called an architecture decision record, or ADR."
+   },
+   {
+    "slug": "design-doc",
+    "term": "Design doc",
+    "def": "A short written plan for a piece of software: what it is for, how it will work, what else was considered, and the risks.",
+    "example": "a three-page Markdown file for a new reminder service"
+   },
+   {
+    "slug": "intake",
+    "term": "Intake",
+    "def": "The single front door where people ask the team for work and requests are approved or declined."
+   },
+   {
+    "slug": "pull-request",
+    "term": "Pull request",
+    "def": "A proposed change that others review and approve before it joins the main code. GitHub and Bitbucket call it a pull request; GitLab calls it a merge request."
+   },
+   {
+    "slug": "repository",
+    "term": "Repository",
+    "def": "A folder of files tracked by Git, kept on a source host such as GitHub, GitLab or Bitbucket, that keeps every past version and who changed it."
+   },
+   {
+    "slug": "tech-lead",
+    "term": "Tech lead",
+    "def": "The one named person who owns the team's technical direction and settles design disagreements."
+   },
+   {
+    "slug": "design-critique",
+    "term": "Design critique",
+    "def": "A regular group conversation about an unfinished design, judged against its goals. It gives feedback and does not approve anything."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Design Docs at Google (Industrial Empathy)",
+    "url": "https://www.industrialempathy.com/posts/design-docs-at-google/"
+   },
+   {
+    "title": "Architectural Decision Records (adr.github.io)",
+    "url": "https://adr.github.io/"
+   },
+   {
+    "title": "Design Critiques: Encourage a Positive Culture to Improve Products (Nielsen Norman Group)",
+    "url": "https://www.nngroup.com/articles/design-critiques/"
+   }
+  ],
+  "source_note": "Drawn from Malte Ubl's write-up of design docs at Google and the ADR community site, read 23 December 2026, and Nielsen Norman Group on design critiques, read 25 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-21",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Core text made neutral"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Pointer added to the new item C230 When something you depend on fails"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Added a regular design critique, separate from the technical review"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Reviewed: independent review of this round's changes applied"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Tech lead",
+  "last_reviewed": "2026-12-25",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "Practice travels"
+ },
+ "roles": {
+  "does": "tl",
+  "works_with": [
+   "arch",
+   "sec",
+   "dev",
+   "dl",
+   "dso",
+   "dr"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": [
+   "many_teams"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "Reviews that block for weeks",
+   "Reviews too late to change anything",
+   "No review, so problems reach production",
+   "Screens shown to colleagues only when they are finished"
+  ],
+  "key_questions": [
+   "Which changes need a design review?",
+   "How long does a review take?",
+   "When do colleagues see unfinished screens?"
+  ],
+  "signs": [
+   "Reviews happen before building starts",
+   "Most reviews finish within a week",
+   "A design critique happens on a set day"
+  ],
+  "measure": "Days from review request to decision",
+  "depends_on": [
+   "C051"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "What needs a written design first: a new service, a new data store or a new outside connection. Small changes skip it."
+   },
+   {
+    "kind": "Tool",
+    "text": "A short template covering goals, the design, alternatives, security, privacy, accessibility, running cost, and what happens when something it relies on fails."
+   },
+   {
+    "kind": "Routine",
+    "text": "The design is reviewed as a pull request within an agreed time, before building starts. The tech lead approves it, or the backup if the lead wrote it."
+   },
+   {
+    "kind": "People",
+    "text": "Security or privacy must approve any design that holds sensitive data. New services also get a threat modeling session (7.8). Silence never counts as approval."
+   },
+   {
+    "kind": "Routine",
+    "text": "A design critique of unfinished screens every week or two, on a set day."
+   }
+  ],
+  "status": {
+   "have": "Every new service, data store or outside connection has an approved design before building starts, decided within the agreed time, with security or privacy approval if it holds sensitive data. Unfinished screens get a regular critique.",
+   "partial": "Some of this happens, but designs are skipped or reviewed after building starts, reviews run past the agreed time, security or privacy approval is assumed, or there is no regular critique of screens.",
+   "missing": "Nobody reviews designs or unfinished screens. Colleagues first see the work when it is built."
+  },
+  "proof": [
+   {
+    "look_at": "Approved before building",
+    "how": "For each new service, data store or connection in the past six months, compare the approval date with the first code. Approval came first.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Sensitive data designs",
+    "how": "For each design that holds sensitive data, find a named security or privacy approval.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Days to a decision",
+    "how": "Count the days from each review request to its decision, and the design critiques held against those planned.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "All five designs were approved before any code, in three to six days. Both designs with sensitive data had a named security approval. We held 11 of 12 planned critiques.",
+  "small_team": "One to three people write a page or two and ask an outside developer to read it. Half an hour around one screen is enough for the critique."
+ },
+ "see_also": [
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "Domain Design",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "partial"
+  },
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "Feasibility & Constraints",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "covered"
+  },
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "NFR Design",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "covered"
+  },
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "Rule: reviewer agents check documents and design",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "partial"
+  },
+  {
+   "framework": "Microsoft Engineering Fundamentals Checklist",
+   "item": "Design reviews",
+   "url": "https://microsoft.github.io/code-with-engineering-playbook/engineering-fundamentals-checklist/",
+   "match": "covered"
+  },
+  {
+   "framework": "OWASP SAMM v2",
+   "item": "Architecture Assessment",
+   "url": "https://owaspsamm.org/model/",
+   "match": "covered"
+  },
+  {
+   "framework": "OWASP SAMM v2",
+   "item": "Secure Architecture",
+   "url": "https://owaspsamm.org/model/",
+   "match": "covered"
+  }
+ ]
+}

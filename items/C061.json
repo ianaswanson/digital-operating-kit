@@ -1,0 +1,490 @@
+{
+ "id": "C061",
+ "number": "4.8",
+ "previous_numbers": [],
+ "area": "Delivery pipeline",
+ "name": "Code security scanning",
+ "what": "Automated checks for insecure code patterns",
+ "needed_by": "Before first launch",
+ "owner_role": "Developer",
+ "notes": "",
+ "risk": {
+  "level": "High",
+  "text": "Common flaws, such as user input reaching a database query unchecked, ship unnoticed, especially in fast AI-written code."
+ },
+ "card": {
+  "story": "As a developer, I want automated code security scanning so that insecure patterns like SQL injection are flagged in my pull request before review.",
+  "description": "Static analysis reads source code for common security mistakes and comments on the pull request with the problem and a suggested fix. It runs on every change.",
+  "common": [
+   "GitHub Code Security (CodeQL and Copilot Autofix)",
+   "CodeQL free on public repos",
+   "Semgrep AppSec Platform",
+   "SonarQube Cloud"
+  ],
+  "open_source": [
+   "Semgrep Community Edition (LGPL 2.1): rule-based code scanning",
+   "SonarQube Community Build (LGPL 3.0 core; bundled analyzers are source-available since November 2024): quality and basic security rules",
+   "Bandit (Apache 2.0): Python security checks"
+  ],
+  "decision": "Choose which scanner reads your code and which findings block a merge. The usual default is the code host's built-in scanning where the plan includes it, or an open source scanner in the pipeline where it does not, blocking only new high-severity findings at first. Tighten the rule as the noise drops. The tradeoff: strict blocking stops more flaws, but starting strict buries developers in false positives and teaches them to dismiss findings."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "4.8",
+  "name": "Code security scanning",
+  "what": {
+   "answer": "Code security scanning is an automated check that reads the team's own source code on every [[pull-request|pull request]] and flags patterns that attackers commonly exploit, such as [[sql-injection|SQL injection]], before a person reviews or merges the change.",
+   "category": "It is a practice carried out by a [[sast|static analysis]] tool such as [[codeql|CodeQL]] or [[semgrep|Semgrep]]. It runs in the [[pipeline|pipeline]] next to the tests and style checks, and it looks only at code the team wrote. Checking third-party libraries is a separate job (4.7), and so is checking for leaked passwords (4.6).",
+   "analogy": "It is like a building inspector who reads the blueprints before construction and circles the places where the wiring is known to start fires.",
+   "analogy_breaks": "An inspector understands the whole building, but a scanner only knows the patterns in its rule set, so it misses design flaws and sometimes circles wiring that is actually safe."
+  },
+  "context": {
+   "center": "Code security scanning",
+   "boxes": [
+    {
+     "label": "Developer",
+     "relation": "writes the code",
+     "side": "left"
+    },
+    {
+     "label": "AI coding agent",
+     "relation": "also writes code",
+     "side": "left"
+    },
+    {
+     "label": "Pull request",
+     "relation": "triggers each scan",
+     "side": "left"
+    },
+    {
+     "label": "Rule set",
+     "relation": "defines what to flag",
+     "side": "right"
+    },
+    {
+     "label": "Reviewer",
+     "relation": "reads the findings",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, common security mistakes in the team's own code reach production unnoticed, because reviewers are busy reading for logic and rarely trace where every piece of user input ends up.",
+   "paragraphs": [
+    "Most web attacks still use a short list of old mistakes. A search box passes text straight into a database query. A form echoes input back into a page without cleaning it. A file path is built from something the user typed. Each mistake is a few characters long and easy to miss in a 300-line change, especially one written quickly by a person or an AI coding agent.",
+    "A scanner traces how data moves through the code, from where it enters (a web request) to where it is used (a query, a page, a file). When untrusted input reaches a risky spot with no cleaning step in between, it posts a comment on the exact line of the [[pull-request|pull request]], explains the risk and often suggests a fix."
+   ],
+   "gains": [
+    "Common flaws are caught in minutes, while the author still remembers the code",
+    "Reviewers get a second pair of eyes that never gets tired",
+    "Code written by AI agents gets the same check as code written by people",
+    "Findings leave a record that auditors and security staff can read later"
+   ],
+   "costs": [
+    "Some findings are [[false-positive|false positives]] that someone must read and dismiss",
+    "Scans add a few minutes to each [[pipeline|pipeline]] run",
+    "Some hosts charge to scan private repositories, such as [[github-code-security|GitHub Code Security]]. Others, such as GitLab, include a basic version, and free scanners need their own setup"
+   ],
+   "before": "A search feature ships with a query built from raw user text, and nobody notices until a security researcher emails the team.",
+   "after": "The scanner comments on line 42 of the [[pull-request|pull request]], the developer switches to a safe query, and the fix is merged the same afternoon."
+  },
+  "who": {
+   "answer": "Developers act on the findings, the tech lead chooses the rules and the blocking threshold, and everyone else benefits without seeing it.",
+   "personas": [
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "reads and fixes findings on their own [[pull-request|pull requests]]",
+     "cares": "That findings are real and come with a clear fix.",
+     "frequency": "Every pull request"
+    },
+    {
+     "role": "Tech lead",
+     "icon": "gear",
+     "interaction": "configures the tool, the rule set and what blocks a merge",
+     "cares": "That serious issues block merges and noise stays low.",
+     "frequency": "Monthly tuning"
+    },
+    {
+     "role": "IT security",
+     "icon": "shield",
+     "interaction": "reviews open alerts and dismissed findings",
+     "cares": "That dismissals have a written reason.",
+     "frequency": "Quarterly"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "never sees it but feels it when it fails",
+     "cares": "That business customers' trip and staff data is not exposed.",
+     "frequency": "Only when something breaks"
+    }
+   ]
+  },
+  "how": {
+   "answer": "On each [[pull-request|pull request]], the scanner builds a model of the code, runs its security rules against it, and posts any matches as comments that can block the merge.",
+   "zones": [
+    "Laptop",
+    "Source host",
+    "Reviewer"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "code",
+     "title": "Write the change",
+     "detail": "search.py: trip search filter"
+    },
+    {
+     "zone": 1,
+     "icon": "git",
+     "title": "Open pull request",
+     "detail": "Branch: trip-search-filter",
+     "arrow": "push"
+    },
+    {
+     "zone": 1,
+     "icon": "pipeline",
+     "title": "Scan starts",
+     "detail": "CodeQL or Semgrep, Python",
+     "arrow": "triggers"
+    },
+    {
+     "zone": 1,
+     "icon": "search",
+     "title": "Trace the data",
+     "detail": "From web request to SQL query",
+     "arrow": "builds model"
+    },
+    {
+     "zone": 1,
+     "icon": "alert",
+     "title": "Post a finding",
+     "detail": "High: SQL query built from input",
+     "arrow": "match found"
+    },
+    {
+     "zone": 0,
+     "icon": "code",
+     "title": "Fix and push",
+     "detail": "Use a parameterized query",
+     "arrow": "developer reads"
+    },
+    {
+     "zone": 1,
+     "icon": "check",
+     "title": "Rescan passes",
+     "detail": "Alert closes automatically",
+     "arrow": "re-runs"
+    },
+    {
+     "zone": 2,
+     "icon": "eye",
+     "title": "Review and merge",
+     "detail": "Required check is green",
+     "arrow": "ready",
+     "person": "Reviewer approves"
+    }
+   ],
+   "walk": [
+    "A developer adds a filter to the trip history page that lets travel managers search by traveler name.",
+    "They push the branch and open a [[pull-request|pull request]].",
+    "The [[pipeline|pipeline]] starts a scan, for example with [[codeql|CodeQL]]. Its default setup picks the languages and rules automatically.",
+    "The scanner follows the name text from the incoming web request through the code to where it is used.",
+    "It finds the text pasted directly into a database query, which allows [[sql-injection|SQL injection]], and posts a high-severity comment on that line.",
+    "The developer switches to a [[parameterized-query|parameterized query]], which keeps user text separate from the query itself, and pushes again.",
+    "The scan runs again, finds nothing, and closes the alert.",
+    "With the security check green, a teammate reviews the logic and approves the merge."
+   ],
+   "edge_cases": [
+    "What if the finding is wrong? The developer dismisses it as a [[false-positive|false positive]] and writes why, and the security reviewer can see every dismissal.",
+    "What if there are hundreds of old findings? Teams usually block only on new findings in changed code and clear the backlog over time.",
+    "What if the language is not supported? The team adds a second tool that covers it, since most source hosts accept results from other tools in the [[sarif|SARIF]] format."
+   ]
+  },
+  "when": {
+   "answer": "It fits any code the team writes and runs, and matters most for public forms, APIs and anything that touches personal data.",
+   "fit": [
+    "Web apps and APIs that accept input from customers",
+    "Code produced quickly or by AI coding agents",
+    "Services that handle personal or payment data",
+    "Repositories where many people contribute"
+   ],
+   "nofit": [
+    "Software the team rents and does not have the source for",
+    "Repos with only infrastructure or [[pipeline|pipeline]] files, which need a configuration scanner such as Trivy or Checkov instead",
+    "Finding flaws in business logic or access rules, such as one company seeing another company's trips, which need tests and human review"
+   ],
+   "alternative": "For logic and design flaws, teams rely on [[threat-modeling|threat modeling]] and human review, and for rented software they rely on the vendor's security review."
+  },
+  "example": {
+   "answer": "The scanner caught a [[sql-injection|SQL injection]] flaw in Larkway's new trip search for business customers before launch, and the fix took one afternoon.",
+   "story": [
+    "Nadia, who runs Larkway for Business, wants travel managers to search their company's past trips by traveler name before the first big customer goes live. Jess, a developer, asks an AI coding agent to draft the search endpoint and opens a [[pull-request|pull request]] with the result.",
+    "Within four minutes, [[codeql|CodeQL]] posts a high-severity finding. The traveler name typed by the user flows straight into the database query. A crafted search could read other companies' trips, including staff names and pickup addresses.",
+    "Jess replaces the code with a [[parameterized-query|parameterized query]] and adds a test with a malicious-looking search string. The rescan is clean, Omar, the tech lead, reviews the logic, and the change is merged.",
+    "Later that month, the scanner flags a second case in a reporting script that Leo, the data engineer, wrote. Leo checks it, finds the input comes only from a fixed internal list, and dismisses it as a [[false-positive|false positive]] with that reason recorded.",
+    "Without the scan, the flaw would have shipped. It might have been found by a researcher, by an attacker, or by a customer's security review after trip data had already leaked."
+   ],
+   "timeline": [
+    {
+     "when": "Mon 10am",
+     "what": "Agent drafts the trip search"
+    },
+    {
+     "when": "Mon 10:04am",
+     "what": "Scanner flags SQL injection"
+    },
+    {
+     "when": "Mon 2pm",
+     "what": "Fix and test pushed, scan clean"
+    },
+    {
+     "when": "Tue 9am",
+     "what": "Reviewed and merged"
+    },
+    {
+     "when": "Launch day",
+     "what": "First business customer goes live"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "pull-request",
+    "term": "Pull request",
+    "def": "A request to merge a set of changes into the main code. Teammates and automated checks review it before it is merged. GitLab calls it a merge request."
+   },
+   {
+    "slug": "pipeline",
+    "term": "Pipeline",
+    "def": "An automated sequence of steps that runs when code changes, such as building, testing and scanning, run by a CI service such as GitHub Actions or GitLab CI/CD."
+   },
+   {
+    "slug": "sast",
+    "term": "Static analysis (SAST)",
+    "def": "Checking source code for problems by reading it, without running the program. SAST stands for static application security testing."
+   },
+   {
+    "slug": "codeql",
+    "term": "CodeQL",
+    "def": "GitHub's code analysis engine. It turns code into a database and runs security queries against it. It is free for public repositories."
+   },
+   {
+    "slug": "semgrep",
+    "term": "Semgrep",
+    "def": "A widely used scanner whose rules look like the code they match. Its Community Edition engine is open source under the LGPL 2.1 license, while its maintained rule library has its own, more limited license."
+   },
+   {
+    "slug": "github-code-security",
+    "term": "GitHub Code Security",
+    "def": "GitHub's paid product that adds code scanning, including CodeQL and Copilot Autofix, to private repositories. It used to be part of GitHub Advanced Security."
+   },
+   {
+    "slug": "sql-injection",
+    "term": "SQL injection",
+    "def": "An attack where text typed by a user is treated as part of a database command, letting the attacker read or change data.",
+    "example": "for example, a search for ' OR 1=1 -- that returns every row"
+   },
+   {
+    "slug": "parameterized-query",
+    "term": "Parameterized query",
+    "def": "A database query where user input is passed as a separate value, never pasted into the command text, so it cannot change what the command does."
+   },
+   {
+    "slug": "false-positive",
+    "term": "False positive",
+    "def": "A finding that looks like a problem to the tool but is safe in practice. Someone has to read it and dismiss it."
+   },
+   {
+    "slug": "sarif",
+    "term": "SARIF",
+    "def": "An open file format for the results of code analysis tools. GitHub, GitLab and many other tools can display findings from any tool that writes it."
+   },
+   {
+    "slug": "threat-modeling",
+    "term": "Threat modeling",
+    "def": "A structured conversation about how a system could be attacked or misused, held before or during design rather than after the code is written."
+   }
+  ],
+  "sources": [
+   {
+    "title": "About code scanning (GitHub Docs)",
+    "url": "https://docs.github.com/en/code-security/concepts/code-scanning/code-scanning"
+   },
+   {
+    "title": "Licensing (Semgrep Docs)",
+    "url": "https://docs.semgrep.dev/licensing"
+   },
+   {
+    "title": "Static application security testing (GitLab Docs)",
+    "url": "https://docs.gitlab.com/user/application_security/sast/"
+   },
+   {
+    "title": "SARIF reports (GitLab Docs)",
+    "url": "https://docs.gitlab.com/user/application_security/detect/sarif/"
+   }
+  ],
+  "source_note": "Drawn from GitHub Docs on code scanning and Semgrep's licensing page, read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Tech lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Software only",
+  "travels": "Stays in software"
+ },
+ "roles": {
+  "does": "dev",
+  "works_with": [
+   "sec",
+   "tl"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": [
+   "outside_users"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "Findings nobody reads",
+   "Too many false positives, so the tool is muted",
+   "Scanning only before release"
+  ],
+  "key_questions": [
+   "Who looks at code scanning findings, and how fast?",
+   "Are false positives tuned out?"
+  ],
+  "signs": [
+   "Scanning runs on every change",
+   "High findings are fixed before merge"
+  ],
+  "measure": "Open high-severity code findings",
+  "depends_on": [
+   "C054"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Setting",
+    "text": "A scanner reads every change, in every repository with code the team wrote, and covers each language in use."
+   },
+   {
+    "kind": "Setting",
+    "text": "A new high-severity finding blocks the merge. The rule gets stricter as false alarms drop."
+   },
+   {
+    "kind": "People",
+    "text": "A named person who follows the findings and can see every dismissal."
+   },
+   {
+    "kind": "Written rule",
+    "text": "A finding is dismissed only with a written reason. Old findings are cleared over time."
+   },
+   {
+    "kind": "Written rule",
+    "text": "What the scanner cannot judge, such as who may see whose records, goes to human review and threat modeling (7.8)."
+   }
+  ],
+  "status": {
+   "have": "All the code the team writes is scanned on every change. New high-severity findings block the merge, and a named person follows findings and dismissals.",
+   "partial": "A scanner is chosen but not on, runs on only some code or only before release, or blocks nothing. Or findings are dismissed with no reason, or nobody follows them.",
+   "missing": "No tool looks for insecure code and none is planned. Catching it depends on a reviewer noticing."
+  },
+  "proof": [
+   {
+    "look_at": "A planted flaw",
+    "how": "On a practice branch, build a database query straight from typed text. The scanner flags it as high and blocks the merge. Close it without merging.",
+    "when": "At setup, then every 6 months"
+   },
+   {
+    "look_at": "Dismissed findings",
+    "how": "Read the last ten, or all if there are fewer. Each has a reason that a second person agrees with.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Open high findings",
+    "how": "Count them and note how old each one is. The number is falling or zero.",
+    "when": "Monthly"
+   }
+  ],
+  "proof_example": "The planted flaw was blocked in four minutes. Nine of ten dismissals held up, and we reopened the tenth. Open high findings fell from six to two."
+ },
+ "see_also": [
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "Build and Test",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "covered"
+  },
+  {
+   "framework": "AWS Well-Architected DevOps Guidance",
+   "item": "Security testing",
+   "url": "https://docs.aws.amazon.com/wellarchitected/latest/devops-guidance/the-devops-sagas.html",
+   "match": "covered"
+  },
+  {
+   "framework": "CNCF Platforms white paper and Platform Engineering Maturity Model",
+   "item": "Security services",
+   "url": "https://tag-app-delivery.cncf.io/whitepapers/platforms/",
+   "match": "covered"
+  },
+  {
+   "framework": "DORA capability catalog",
+   "item": "Pervasive security",
+   "url": "https://dora.dev/capabilities",
+   "match": "covered"
+  },
+  {
+   "framework": "OWASP SAMM v2",
+   "item": "Security Testing",
+   "url": "https://owaspsamm.org/model/",
+   "match": "covered"
+  }
+ ]
+}

@@ -1,0 +1,435 @@
+{
+ "id": "C073",
+ "number": "5.8",
+ "previous_numbers": [],
+ "area": "Cloud platform",
+ "name": "Container registry",
+ "what": "Where container images (packaged copies of an app, ready to run) are kept, and who can add to them",
+ "needed_by": "Before first launch",
+ "owner_role": "Platform and operations lead",
+ "notes": "",
+ "risk": {
+  "level": "Medium",
+  "text": "Images come from unknown or tampered sources, so the team cannot be sure what is actually running in production."
+ },
+ "card": {
+  "story": "As a platform lead, I want built images kept in one private registry that only the pipeline can add to so that we only ever deploy images our own pipeline produced.",
+  "description": "A container registry is a private store for container images, the packaged copies of an app that the pipeline builds. Tight rules on who can add an image, and hosting that accepts images only from this store, keep unknown images out. Signing, which adds proof, comes later (4.13).",
+  "common": [
+   "Private container registry (for example Amazon ECR, Google Artifact Registry, Azure Container Registry or GitHub Container Registry)",
+   "Push rights for the pipeline only, read rights for people",
+   "Approved copies of public base images",
+   "Tags that cannot be overwritten, and clean-up rules for old images"
+  ],
+  "open_source": [
+   "Harbor (Apache 2.0, a registry the team runs itself)",
+   "Trivy (Apache 2.0, image vulnerability scanning)"
+  ],
+  "decision": "Choose where images are kept and who can add to them. The usual default for teams that run containers is one private registry, usually the one that comes with the hosting provider or code host, where only the pipeline can push and people can only read. Teams that deploy code without containers can skip it. The tradeoff: a locked registry means even an urgent fix goes through the pipeline, but an open one lets anyone replace what is running. Signing can wait for the first year, unless strict customers ask for it sooner (4.13)."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "5.8",
+  "name": "Container registry",
+  "what": {
+   "answer": "A container registry is the team's private store for the [[container-image|container images]] its [[pipeline|pipeline]] builds, with rules on who can add to it and who can only take from it.",
+   "category": "It is a service, such as Amazon ECR, Google Artifact Registry, Azure Container Registry or [[ghcr|GitHub Container Registry]]. It sits between the build and the hosting target (5.3), and it is where image scanning (4.7) keeps checking stored images. Signing images, to prove where they came from, is a later step with its own page (4.13).",
+   "analogy": "It is like a pharmacy's locked stockroom: one delivery door, a short list of people who can put things on the shelves, and a label on every box.",
+   "analogy_breaks": "A box leaves the stockroom once, while the same image can be copied out and run a thousand times."
+  },
+  "context": {
+   "center": "Container registry",
+   "boxes": [
+    {
+     "label": "Build pipeline",
+     "relation": "is the only one to push",
+     "side": "left"
+    },
+    {
+     "label": "Public base images",
+     "relation": "are copied in",
+     "side": "left"
+    },
+    {
+     "label": "Image scanner",
+     "relation": "rechecks stored images",
+     "side": "left"
+    },
+    {
+     "label": "Hosting platform",
+     "relation": "pulls images",
+     "side": "right"
+    },
+    {
+     "label": "Platform lead",
+     "relation": "sets access and rules",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, images come from public sources, laptops or personal accounts, anyone with access can overwrite a tag, and nobody is sure what is running in production.",
+   "paragraphs": [
+    "A tag such as booking-api:latest is just a label, and labels can be moved. If several people can push to the registry, or if the [[pipeline|pipeline]] pulls a [[base-image|base image]] from a public site that is later tampered with, the running service may not be what anyone reviewed. Public registries can also limit downloads. Docker Hub, for example, caps them for people who are not signed in or are on a free personal account, which can stall a busy deploy.",
+    "A private registry with tight access closes most of these gaps. Only the pipeline can push, people can only pull, and the hosting platform runs images from this registry and nowhere else. Production tags are locked, so version 2.0.1 always means the same thing."
+   ],
+   "gains": [
+    "Only the team's pipeline can add images",
+    "Each running image has a known version and a known home",
+    "Production tags cannot be overwritten",
+    "Deploys do not depend on a public site being up"
+   ],
+   "costs": [
+    "Even a small fix has to go through the pipeline",
+    "Access rules need checking when people and pipelines change",
+    "Stored images cost money, so old ones need a clean-up rule"
+   ],
+   "before": "Someone pushes a hand-built image over the production tag to test a fix, and nobody can say which code is running.",
+   "after": "Only the pipeline can push, production runs images from one registry, and the hand-built image never gets near it."
+  },
+  "who": {
+   "answer": "The platform lead runs the registry, the pipeline does the pushing, developers pull for local testing, and security checks who has access.",
+   "personas": [
+    {
+     "role": "Platform and operations lead",
+     "icon": "shield",
+     "interaction": "sets access, tag and clean-up rules",
+     "cares": "That only pipeline images run in production.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "pulls images to reproduce bugs locally",
+     "cares": "That the image they pull is exactly what is in production.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "IT security",
+     "icon": "eye",
+     "interaction": "checks who can push, and where running images came from",
+     "cares": "A short list of ways in.",
+     "frequency": "Quarterly"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "never sees it but feels it when it fails",
+     "cares": "That the driver assignment tool runs the version that was tested.",
+     "frequency": "Only when something breaks"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The [[pipeline|pipeline]] pushes each image to the private registry under its own identity, the release tag is locked, and the host pulls that exact image and accepts no other source.",
+   "zones": [
+    "Pipeline",
+    "Registry",
+    "Hosting"
+   ],
+   "steps": [
+    {
+     "zone": 1,
+     "icon": "shield",
+     "title": "Set who can push",
+     "detail": "Pipeline: push. People: read"
+    },
+    {
+     "zone": 0,
+     "icon": "pipeline",
+     "title": "Build the image",
+     "detail": "driver-assign:2.0.1",
+     "arrow": "on merge"
+    },
+    {
+     "zone": 1,
+     "icon": "database",
+     "title": "Push",
+     "detail": "With the pipeline identity",
+     "arrow": "push"
+    },
+    {
+     "zone": 1,
+     "icon": "lock",
+     "title": "Lock the tag",
+     "detail": "2.0.1 cannot be overwritten",
+     "arrow": "release"
+    },
+    {
+     "zone": 2,
+     "icon": "cloud",
+     "title": "Deploy by digest",
+     "detail": "Platform pulls sha256:...",
+     "arrow": "pull"
+    },
+    {
+     "zone": 1,
+     "icon": "clock",
+     "title": "Clean up old",
+     "detail": "Delete untagged after 30 days",
+     "arrow": "nightly"
+    }
+   ],
+   "walk": [
+    "The platform lead gives push rights to the pipeline and read rights to people and the hosting platform. Any shared admin account is turned off.",
+    "The [[pipeline|pipeline]] builds the tool that assigns drivers to scheduled business rides as a [[container-image|container image]].",
+    "It pushes the image with its own short-lived identity (5.6), so there is no registry password to leak.",
+    "The release tag is locked, a setting many registries call immutable, so nobody can put a different image under the same name.",
+    "The host pulls the image by its [[digest|digest]], so it runs exactly what was pushed. A hosting rule, or a check in the deploy step where the host has no such rule, accepts images from this registry only.",
+    "A scheduled clean-up removes old, untagged images to keep storage costs down. It skips any image still running and the last few releases, which are needed to roll back."
+   ],
+   "edge_cases": [
+    "What if a customer or regulator wants proof of where each image came from? Bring signing forward from the first year (4.13). Locked access says who may add an image; a signature lets anyone check it afterward.",
+    "What if the team uses its code host's registry? [[ghcr|GitHub Container Registry]] and GitLab's registry work too. Check who gets push rights by default, because it may be anyone who can change the repository.",
+    "What if a public [[base-image|base image]] is needed? Teams copy approved ones into their own registry and build from those copies, rather than pulling from public sites at build time.",
+    "What if two registries already exist? Pick one, move the images still in use, and turn off pushing to the other."
+   ]
+  },
+  "when": {
+   "answer": "A private registry fits as soon as the team builds its first container image.",
+   "fit": [
+    "Every image built by the team's pipelines",
+    "Approved copies of public [[base-image|base images]]",
+    "Production images that must be traceable to a release",
+    "Images shared between environments, built once and promoted"
+   ],
+   "nofit": [
+    "Apps deployed as code, not as containers",
+    "Rented software the vendor hosts",
+    "Personal experiments, which can use a sandbox registry"
+   ],
+   "alternative": "For apps deployed as code to a platform service, the build package is stored by the [[pipeline|pipeline]] or the platform instead, and the same question applies: who can add one?"
+  },
+  "example": {
+   "answer": "One locked registry stopped a hand-built test image from replacing Larkway's driver assignment tool in production.",
+   "story": [
+    "Larkway's scheduled rides for business rely on a tool that assigns a driver to each booked airport ride the evening before. A bug appears where some rides are assigned to drivers in the wrong city.",
+    "A developer builds a quick test image on a laptop to try a fix. The developer stores it in a personal registry and, by mistake, points the production deploy at it. Production is set to run images from Larkway's registry only, so the deploy is refused. The image cannot be pushed to Larkway's registry from a laptop either, because only the [[pipeline|pipeline]] can.",
+    "The developer instead sends the fix through a [[pull-request|pull request]]. The pipeline builds, scans and pushes the new image, and it deploys normally that afternoon.",
+    "At the quarterly review, the security reviewer looks at who can push. One old pipeline from a finished project still can, and its access is removed.",
+    "Without these rules, the untested laptop image would have gone live, and nobody could have said later which code was running that day."
+   ],
+   "timeline": [
+    {
+     "when": "Tue 7am",
+     "what": "Wrong-city assignment bug reported"
+    },
+    {
+     "when": "Tue 10am",
+     "what": "Laptop image refused"
+    },
+    {
+     "when": "Tue 1pm",
+     "what": "Fix merged and built by the pipeline"
+    },
+    {
+     "when": "Tue 2pm",
+     "what": "New image deployed"
+    },
+    {
+     "when": "Quarter end",
+     "what": "Old push access removed"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "container-image",
+    "term": "Container image",
+    "def": "A packaged bundle of an app plus everything it needs to run. Hosts download it from a registry and run it."
+   },
+   {
+    "slug": "pipeline",
+    "term": "Pipeline",
+    "def": "An automated sequence of steps that runs when code changes, such as building, testing and deploying, run by a CI service such as GitHub Actions or GitLab CI/CD."
+   },
+   {
+    "slug": "ghcr",
+    "term": "GitHub Container Registry",
+    "def": "GitHub's registry for container images, stored next to the repositories that build them."
+   },
+   {
+    "slug": "digest",
+    "term": "Digest",
+    "def": "A long fingerprint computed from an image's exact contents. Unlike a tag, it cannot be moved to point at a different image."
+   },
+   {
+    "slug": "pull-request",
+    "term": "Pull request",
+    "def": "A request to merge a set of changes into the main code. Reviewers approve it before it is merged. GitLab calls it a merge request."
+   },
+   {
+    "slug": "base-image",
+    "term": "Base image",
+    "def": "A ready-made starting image, such as a small Linux system with a programming language installed, that a team builds its own image on top of."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Preventing image tags from being overwritten in Amazon ECR (AWS)",
+    "url": "https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-tag-mutability.html"
+   },
+   {
+    "title": "Automate the cleanup of images by using lifecycle policies in Amazon ECR (AWS)",
+    "url": "https://docs.aws.amazon.com/AmazonECR/latest/userguide/LifecyclePolicies.html"
+   },
+   {
+    "title": "Configure cleanup policies (Google Cloud Artifact Registry)",
+    "url": "https://docs.cloud.google.com/artifact-registry/docs/repositories/cleanup-policy"
+   },
+   {
+    "title": "Working with the Container registry (GitHub Docs)",
+    "url": "https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry"
+   },
+   {
+    "title": "Docker Hub pull usage and limits (Docker Docs)",
+    "url": "https://docs.docker.com/docker-hub/usage/pulls/"
+   }
+  ],
+  "source_note": "Drawn from Amazon ECR, Google Artifact Registry, GitHub and Docker documentation, read 25 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Limited to where images are kept and who can add to them; signing left to 4.13"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Reviewed: independent review of this round's changes applied"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Platform and operations lead",
+  "last_reviewed": "2026-12-25",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Software only",
+  "travels": "Stays in software"
+ },
+ "roles": {
+  "does": "plat",
+  "works_with": [
+   "sec"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Images pushed from laptops",
+   "Several registries with no list",
+   "Public images pulled straight into production",
+   "A shared registry password that everyone knows"
+  ],
+  "key_questions": [
+   "Where do production images come from?",
+   "Who can push to the registry, and when did we last check?",
+   "Would production run an image from anywhere else?"
+  ],
+  "signs": [
+   "Only the pipeline pushes to the registry",
+   "One private registry is used",
+   "Production tags cannot be overwritten"
+  ],
+  "measure": "Images pushed outside the pipeline",
+  "depends_on": [
+   "C071"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Tool",
+    "text": "One private registry for every container image the team runs."
+   },
+   {
+    "kind": "Setting",
+    "text": "Only the pipeline can add images, using its own identity. People can only read, and any shared admin account is off."
+   },
+   {
+    "kind": "Setting",
+    "text": "Release tags cannot be overwritten, and production runs images from this registry only."
+   },
+   {
+    "kind": "Written rule",
+    "text": "Builds start from approved copies of public base images kept in the registry, never straight from a public site."
+   },
+   {
+    "kind": "Routine",
+    "text": "A scheduled clean-up of old images that skips anything running and the last few releases, plus a regular look at who can push."
+   }
+  ],
+  "status": {
+   "have": "All images come from one private registry that only the pipeline can add to, and are built on approved base images. Release tags are locked, and production accepts nothing else. A team without containers lets only its pipeline add build packages.",
+   "partial": "Some control exists, but people can add images or build packages by hand, tags can be replaced, builds pull straight from public sites, several registries are in use, or production would run an image from somewhere else.",
+   "missing": "Images or build packages come from laptops or public sites, and nobody controls who can add one."
+  },
+  "proof": [
+   {
+    "look_at": "Two refused attempts",
+    "how": "Push a harmless test image from a laptop. Then, in staging, try to run an image from a different registry. Both are refused. Without containers, try to add a build package by hand instead.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Who can push",
+    "how": "List every identity with push rights. Each one is a pipeline still in use.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "What is running",
+    "how": "Match each image running in production to the pipeline run that built it.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "Both attempts were refused. Five pipelines can push, and one from a finished project was removed. All nine production images matched a pipeline run."
+ },
+ "see_also": [
+  {
+   "framework": "CNCF Platforms white paper and Platform Engineering Maturity Model",
+   "item": "Artifact storage",
+   "url": "https://tag-app-delivery.cncf.io/whitepapers/platforms/",
+   "match": "covered"
+  }
+ ]
+}

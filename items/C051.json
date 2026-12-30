@@ -1,0 +1,426 @@
+{
+ "id": "C051",
+ "number": "3.17",
+ "previous_numbers": [],
+ "area": "Engineering",
+ "name": "Tech lead and architecture owner",
+ "what": "One named person who owns the technical direction, settles design disagreements and approves exceptions to the stack",
+ "needed_by": "Before first launch",
+ "owner_role": "IT executive",
+ "notes": "Added 21 Dec 2026. Other items (3.9, 3.8, 3.18) assume this role exists. Includes approving new major libraries.",
+ "risk": {
+  "level": "Medium",
+  "text": "Design disagreements drag on or are settled by whoever is loudest, and nobody can say yes or no to a new tool, so the stack drifts."
+ },
+ "card": {
+  "story": "As a developer, I want one named tech lead who owns technical direction so that design disagreements and stack exceptions get a clear, timely answer.",
+  "description": "A role, not a title. One person sets the technical direction, keeps the strategy and reference architecture current, approves exceptions and new major libraries, and is the tie-breaker when the team disagrees.",
+  "common": [
+   "UK Government Digital and Data framework: technical architect role",
+   "Decision records with a named approver",
+   "CODEOWNERS on architecture docs",
+   "Staff engineer or tech lead role description"
+  ],
+  "open_source": [],
+  "decision": "Choose who holds the technical direction and what they decide alone. The usual default is one developer named as tech lead with a written remit: approves stack exceptions and new major libraries, chairs design review and keeps the reference architecture current. Where a central architecture group has approval rights, the remit says which decisions go to it. The tradeoff: one person gives quick, consistent answers but can become a bottleneck, so set an answer time, such as two days, and a named backup."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "3.17",
+  "name": "Tech lead and architecture owner",
+  "what": {
+   "answer": "A tech lead is the one named person who owns a team's technical direction, settles design disagreements and says yes or no to exceptions from the approved stack.",
+   "category": "It is a role, usually held by a senior developer alongside their normal work, not a separate job. It sits next to the [[technical-strategy|technical strategy]], which the tech lead writes, and to [[design-review|design review]], which the tech lead chairs.",
+   "analogy": "It is like the head chef in a small kitchen: everyone cooks, but one person decides the menu and settles arguments about a dish.",
+   "analogy_breaks": "A head chef is usually the cooks' boss, while a tech lead often does not manage the other developers and leads by argument and record."
+  },
+  "context": {
+   "center": "Tech lead",
+   "boxes": [
+    {
+     "label": "CTO",
+     "relation": "names the role",
+     "side": "left"
+    },
+    {
+     "label": "Security advisers",
+     "relation": "advise and approve",
+     "side": "left"
+    },
+    {
+     "label": "Developers and agents",
+     "relation": "build to its calls",
+     "side": "right"
+    },
+    {
+     "label": "Decision records",
+     "relation": "record each call",
+     "side": "right"
+    },
+    {
+     "label": "Stack and architecture",
+     "relation": "kept current by it",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without a named owner, design disagreements drag on or are settled by whoever pushes hardest, and nobody can give a clear answer on whether a new tool or library is allowed.",
+   "paragraphs": [
+    "Several other items on the list quietly assume someone is in charge. The [[technical-strategy|technical strategy]] says exceptions need approval. [[design-review|Design review]] needs a chair. The [[reference-architecture|reference architecture]] needs someone to keep it current. On a team of a few developers, if that person is not named, the work falls between them and nothing is decided.",
+    "AI coding agents make this sharper. An agent will happily add a new package or suggest a different database in the middle of a task. Someone has to decide whether that is acceptable, and the answer has to be quick and consistent, or every [[pull-request|pull request]] becomes a debate."
+   ],
+   "gains": [
+    "Technical disagreements end with a clear, recorded decision",
+    "One place to ask whether a new library or service is allowed",
+    "The strategy, [[reference-architecture|reference architecture]] and starter template stay current because someone owns them",
+    "Security, the CTO and other teams have one technical contact for the team"
+   ],
+   "costs": [
+    "One person can become a bottleneck if answers are slow",
+    "The role takes time away from building",
+    "It can feel like a hierarchy on a small, flat team"
+   ],
+   "before": "Two developers disagree about a database for three weeks, and the project stalls.",
+   "after": "The tech lead hears both sides on Tuesday, decides on Wednesday, and writes a [[adr|decision record]]."
+  },
+  "who": {
+   "answer": "The CTO names the tech lead, the developers and data people work to their calls, and other teams and IT security treat them as the team's technical voice.",
+   "personas": [
+    {
+     "role": "Tech lead",
+     "icon": "person",
+     "interaction": "holds the role and makes the calls",
+     "cares": "Fast, consistent decisions that the team can support for years.",
+     "frequency": "Daily"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "asks for decisions and proposes exceptions",
+     "cares": "A fair hearing and a quick answer.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Data engineer",
+     "icon": "database",
+     "interaction": "brings data platform choices for a decision",
+     "cares": "That data tools are judged with the same rules as app tools.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "IT security",
+     "icon": "shield",
+     "interaction": "raises security rules the tech lead must work within",
+     "cares": "One accountable person for the team's technical choices.",
+     "frequency": "A few times a year"
+    },
+    {
+     "role": "IT executive",
+     "icon": "money",
+     "interaction": "as CTO, names the role and backs its decisions",
+     "cares": "That technical choices outlast the people who made them.",
+     "frequency": "Quarterly"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The CTO names the tech lead and writes a short remit, and the tech lead then decides on requests, records each decision and reviews the remit once a year.",
+   "zones": [
+    "Leadership",
+    "Tech lead",
+    "Repository"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "person",
+     "title": "Name the role",
+     "detail": "One developer, one backup",
+     "person": "CTO names"
+    },
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Write the remit",
+     "detail": "Stack, libraries, reviews",
+     "arrow": "define"
+    },
+    {
+     "zone": 1,
+     "icon": "chat",
+     "title": "Request arrives",
+     "detail": "New library or design dispute",
+     "arrow": "hand over"
+    },
+    {
+     "zone": 1,
+     "icon": "search",
+     "title": "Hear both sides",
+     "detail": "Options, costs, risks",
+     "arrow": "weigh"
+    },
+    {
+     "zone": 1,
+     "icon": "check",
+     "title": "Decide",
+     "detail": "Answer within 2 working days",
+     "arrow": "decide",
+     "person": "Tech lead decides"
+    },
+    {
+     "zone": 2,
+     "icon": "git",
+     "title": "Record it",
+     "detail": "docs/decisions/0012.md",
+     "arrow": "write"
+    },
+    {
+     "zone": 0,
+     "icon": "clock",
+     "title": "Yearly review",
+     "detail": "Keep, rotate or change remit",
+     "arrow": "every year"
+    }
+   ],
+   "walk": [
+    "The CTO names one developer as tech lead for each product team and another person as backup, so decisions do not stop during leave. Where there are several teams, one person, such as the CTO or a lead architect, also owns the choices the teams share.",
+    "A one-page remit says what the role decides: exceptions to the approved stack, new major libraries, the [[reference-architecture|reference architecture]], and chairing [[design-review|design review]].",
+    "A request arrives: a developer wants a new library, an agent added an unfamiliar package, or two people disagree about a design.",
+    "The tech lead hears the options and what each costs to run, secure and hand over.",
+    "The tech lead decides within an agreed time, such as two working days, so the role does not become a bottleneck.",
+    "The decision goes into a [[adr|decision record]] in the [[repository|repository]], so the reasoning outlasts the conversation.",
+    "Once a year leadership reviews whether the role, the remit or the person should change."
+   ],
+   "edge_cases": [
+    "What if the tech lead is on leave? The named backup decides, using the same remit.",
+    "What if a developer disagrees with a decision? They can ask for it to be revisited with new evidence. If the answer changes, a new [[adr|decision record]] replaces the old one, which stays readable.",
+    "What if the CTO or the security team disagrees? Company-wide rules win, and the tech lead records the requirement and the reason."
+   ]
+  },
+  "when": {
+   "answer": "It matters from the first technical choice, and it becomes essential once the team runs more than one service.",
+   "fit": [
+    "Any team with more than one developer",
+    "Teams using AI agents that add packages and suggest new tools",
+    "Services that will be handed to another team later",
+    "Work that must pass outside architecture approvals"
+   ],
+   "nofit": [
+    "A one-person team, where the developer already decides",
+    "A team building only on a vendor's platform with no custom code"
+   ],
+   "alternative": "Very small teams sometimes decide by consensus with a written rule for ties, such as the person who will be on call for it decides."
+  },
+  "example": {
+   "answer": "A named tech lead ended a database dispute for the scheduled rides booking service in two days and left a record the CTO could read.",
+   "story": [
+    "The business team is building the booking service for scheduled rides for business. One developer wants PostgreSQL, the approved default. The other wants a document database, which stores each record as a flexible file instead of fixed columns, because each business customer's booking rules, such as approved airports and spending limits, vary a lot.",
+    "Before the role existed, a similar argument on an earlier project ran for three weeks. This time the tech lead asks each developer for a half-page case and what each choice would cost to run and hand over.",
+    "On day two the tech lead decides on PostgreSQL, storing the variable booking rules in a flexible column. The [[adr|decision record]] notes the other option and why it was not chosen.",
+    "A month later the CTO, reviewing the service before the first customer goes live, reads the record and signs off without a meeting. The data engineer finds the reporting queries easy because the data sits in the approved database.",
+    "Without the role, the team would have argued again, or each developer would have quietly built half the service their own way."
+   ],
+   "timeline": [
+    {
+     "when": "Monday",
+     "what": "Database disagreement raised"
+    },
+    {
+     "when": "Monday pm",
+     "what": "Each side writes a half page"
+    },
+    {
+     "when": "Tuesday",
+     "what": "Tech lead decides PostgreSQL"
+    },
+    {
+     "when": "Tuesday pm",
+     "what": "Decision record merged"
+    },
+    {
+     "when": "Next month",
+     "what": "CTO signs off from the record"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "adr",
+    "term": "Decision record",
+    "def": "A one-page note in the repository explaining one significant technical choice, the options and the reasons. Also called an architecture decision record, or ADR."
+   },
+   {
+    "slug": "design-review",
+    "term": "Design review",
+    "def": "A check of a short written design by the team before building starts, so problems are found while they are cheap to fix."
+   },
+   {
+    "slug": "pull-request",
+    "term": "Pull request",
+    "def": "A proposed change on a source host such as GitHub or GitLab that others review and approve before it joins the main code."
+   },
+   {
+    "slug": "reference-architecture",
+    "term": "Reference architecture",
+    "def": "A standard diagram and note showing how the team's services are usually built and connected."
+   },
+   {
+    "slug": "repository",
+    "term": "Repository",
+    "def": "A folder of files tracked by Git, on a source host such as GitHub or GitLab, that keeps every past version and who changed it."
+   },
+   {
+    "slug": "technical-strategy",
+    "term": "Technical strategy",
+    "def": "A one-page note naming what the team optimizes for, the approved languages and services, and how to ask for an exception."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Technical architect (UK Government Digital and Data Profession Capability Framework)",
+    "url": "https://understand-digital-data-roles-skills.service.gov.uk/role/technical-architect/"
+   },
+   {
+    "title": "Solving technical architecture challenges in 4 steps (GDS Technology blog)",
+    "url": "https://technology.blog.gov.uk/2020/04/14/solving-technical-architecture-challenges-in-4-steps/"
+   }
+  ],
+  "source_note": "Drawn from the UK Government Digital and Data Capability Framework and the GDS Technology blog, as used in the earlier page, dated 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-21",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "IT executive",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "Practice travels"
+ },
+ "roles": {
+  "does": "dcio",
+  "works_with": [
+   "tl",
+   "arch"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": [
+   "many_teams"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "Nobody owns technical decisions, so they drift",
+   "The tech lead decides everything alone",
+   "Architecture owned by someone outside the team"
+  ],
+  "key_questions": [
+   "Who settles a technical disagreement?",
+   "Who keeps the overall design coherent?"
+  ],
+  "signs": [
+   "Technical disputes are settled within days",
+   "The tech lead reviews major designs"
+  ],
+  "measure": "Days a technical dispute stays open",
+  "depends_on": []
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "People",
+    "text": "One named tech lead for each team, usually a developer on it, and a named backup. Where there are several teams, one person also owns the choices they share."
+   },
+   {
+    "kind": "Written rule",
+    "text": "A one-page remit. The role approves exceptions to the stack and new major libraries, chairs design review, keeps the reference architecture current and settles disagreements."
+   },
+   {
+    "kind": "Written rule",
+    "text": "An agreed time to answer a request, and which decisions go to a central architecture group, if there is one."
+   },
+   {
+    "kind": "Record",
+    "text": "A decision record for each ruling, with the options heard and the reason."
+   },
+   {
+    "kind": "Routine",
+    "text": "Leadership reviews the role, the remit and the person once a year."
+   }
+  ],
+  "status": {
+   "have": "A named tech lead, or the backup, answers within the agreed time. Their written remit is known to the team, and each ruling is recorded with its reasons.",
+   "partial": "Someone leads in practice or by name, but there is no written remit, backup or answer time, answers often come late, or rulings are not recorded.",
+   "missing": "Nobody leads, by name or in practice. Technical disagreements drag on or go to whoever is loudest."
+  },
+  "proof": [
+   {
+    "look_at": "Time to an answer",
+    "how": "List the requests and disagreements from the past three months. Compare the date each was raised and settled with the agreed answer time.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "Rulings on record",
+    "how": "For each of those, find the decision record. It shows the options and the reason, not only the answer.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "Asking the team",
+    "how": "Ask everyone who settles a technical disagreement, and who does so when that person is away. The answers match the remit.",
+    "when": "Every 3 months"
+   }
+  ],
+  "proof_example": "Six requests came in, and five were answered within two working days. The sixth took four because the backup was not told. All six have a record, and everyone named the same lead and backup.",
+  "small_team": "One developer already decides, so name an outside person to question the costly choices. Two or three can decide together. With a written rule for ties, such as the person who will be on call for it decides, and a record of each ruling, that counts as Have it."
+ },
+ "see_also": [
+  {
+   "framework": "DORA capability catalog",
+   "item": "Empowering teams to choose tools",
+   "url": "https://dora.dev/capabilities",
+   "match": "covered"
+  }
+ ]
+}

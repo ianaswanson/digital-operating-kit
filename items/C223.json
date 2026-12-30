@@ -1,0 +1,418 @@
+{
+ "id": "C223",
+ "number": "5.19",
+ "previous_numbers": [],
+ "area": "Cloud platform",
+ "name": "Data residency and hosting options",
+ "what": "Knowing and telling customers where their data is stored and processed, choosing the first region on purpose, and later offering a choice of region where customers need it",
+ "needed_by": "Before first launch",
+ "owner_role": "Platform and operations lead",
+ "notes": "",
+ "risk": {
+  "level": "Medium",
+  "text": "Customers in regulated sectors or other countries cannot buy, and the team cannot answer where a customer's data actually lives, including copies in backups, logs and AI providers."
+ },
+ "card": {
+  "story": "As a customer's compliance lead, I want to know which country our data is stored in, and to choose it if we must, so that we meet our own rules.",
+  "description": "Two things come before launch: a list of every place customer data goes, including backups, logs and outside services such as AI providers, and a deliberate choice of the first region. Offering customers a choice of region, or a separate instance, comes later, when a real customer needs it.",
+  "common": [
+   "A published list of data locations and of the outside services that handle customer data (sub-processors)",
+   "A first region chosen for its laws, distance to users and services on offer",
+   "Data processing agreements that name the locations",
+   "Later: more than one region, or a separate instance for a customer who needs one"
+  ],
+  "open_source": [
+   "OpenTofu (MPL 2.0) to repeat the same setup in another region"
+  ],
+  "decision": "Choose the first region, and when to offer customers a choice. The usual default is one region, picked before launch for where most customers are and what their rules allow, with a published list of every place data goes. Region choice or separate instances wait for a real deal that needs them. The tradeoff: the list costs an afternoon and the first region is hard to change later, while each extra region adds running cost and operations work for good."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "name": "Data residency and hosting options",
+  "what": {
+   "answer": "Data residency is knowing, and telling customers, where their data is stored and processed, starting from a [[region|region]] the team chose on purpose.",
+   "category": "It is a hosting and contract decision. The first region is picked along with the hosting provider (5.3). The list draws on the tool register (9.11), backups (5.10) and AI vendor terms (12.7).",
+   "analogy": "It is like a storage company telling you which warehouse your boxes are in, and letting you pick one in your own city.",
+   "analogy_breaks": "Boxes sit in one place; data is copied into backups, logs and other services, and every copy counts."
+  },
+  "context": {
+   "center": "Data location",
+   "boxes": [
+    {
+     "label": "Main database",
+     "relation": "sits in one region",
+     "side": "left"
+    },
+    {
+     "label": "Backups and logs",
+     "relation": "hold copies too",
+     "side": "left"
+    },
+    {
+     "label": "Sub-processors",
+     "relation": "process data for us",
+     "side": "right"
+    },
+    {
+     "label": "Customer contract",
+     "relation": "names the locations",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, customers with residency rules cannot buy, and the team cannot answer where a customer's data really is.",
+   "paragraphs": [
+    "A hospital group, a European company or a public body asks where its data will be stored. The honest answer is \"mostly in one US region, but logs go to a monitoring service, emails go through another, and AI prompts go to a model provider\". If the team has never listed this, it cannot answer at all.",
+    "Two cheap steps before launch prevent this. Listing every place customer data goes, and publishing it, answers most questions. Choosing the first [[region|region]] on purpose matters because moving a live database later means copying it, switching over and telling customers. Offering a choice of region can wait. When a real customer needs it, the same setup can run in a second region, or as a separate instance, built from the same infrastructure code (5.11)."
+   ],
+   "gains": [
+    "Customers with residency rules can buy",
+    "Security questionnaires are answered quickly",
+    "The team knows every copy of customer data"
+   ],
+   "costs": [
+    "Each region adds running cost and operations work",
+    "Some third-party services only run in some regions",
+    "The list must be kept current"
+   ],
+   "before": "A prospect asks where its data lives; the answer takes two weeks.",
+   "after": "The team sends its published location and [[sub-processor|sub-processor]] list the same day."
+  },
+  "who": {
+   "answer": "The platform lead keeps the list and runs the region, the tech lead helps choose it, legal puts locations in contracts, and customers' compliance teams rely on it.",
+   "personas": [
+    {
+     "role": "Platform and operations lead",
+     "icon": "cloud",
+     "interaction": "keeps the location list and runs regions",
+     "cares": "An accurate list.",
+     "frequency": "Quarterly"
+    },
+    {
+     "role": "Tech lead",
+     "icon": "code",
+     "interaction": "helps choose the first region and keeps setups the same",
+     "cares": "One setup, not one per customer.",
+     "frequency": "Before launch, then per region"
+    },
+    {
+     "role": "Legal counsel",
+     "icon": "doc",
+     "interaction": "puts locations in contracts",
+     "cares": "Promises the team can keep.",
+     "frequency": "Per contract"
+    },
+    {
+     "role": "Customer's compliance lead",
+     "icon": "building",
+     "interaction": "checks it before buying",
+     "cares": "Meeting their own rules.",
+     "frequency": "Before buying, then yearly"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Before launch, list every place customer data goes, choose the first region and publish both. Later, when a customer needs it, run the same setup in their region from the same code.",
+   "zones": [
+    "Team",
+    "Hosting",
+    "Customer"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "List locations",
+     "detail": "Database, backups, logs, AI"
+    },
+    {
+     "zone": 1,
+     "icon": "flag",
+     "title": "Pick first region",
+     "detail": "Customers, laws, services",
+     "arrow": "then",
+     "person": "Tech lead agrees"
+    },
+    {
+     "zone": 0,
+     "icon": "globe",
+     "title": "Publish it",
+     "detail": "Sub-processor page",
+     "arrow": "share"
+    },
+    {
+     "zone": 2,
+     "icon": "doc",
+     "title": "Put in contract",
+     "detail": "Locations named",
+     "arrow": "agree on"
+    },
+    {
+     "zone": 0,
+     "icon": "clock",
+     "title": "Review quarterly",
+     "detail": "New tools change the list",
+     "arrow": "keep current"
+    },
+    {
+     "zone": 1,
+     "icon": "cloud",
+     "title": "Add a region",
+     "detail": "Same code, new region",
+     "arrow": "only if needed"
+    }
+   ],
+   "walk": [
+    "The platform lead lists every place customer data is stored or processed, including backups, logs and third-party services.",
+    "The team picks its first [[region|region]] with the hosting provider: near most users, allowed by the rules customers must follow, and offering the services the team needs. Backups stay where those rules allow. A guardrail can block every other region (5.13).",
+    "The list is published as a [[sub-processor|sub-processor]] and data location page.",
+    "Contracts name the locations, and customers are told before they change.",
+    "The list is reviewed each quarter, because adding a new tool can add a new location.",
+    "Later, when a customer needs another region, the same setup is built there from the infrastructure code. Backups, logs and support tools for that customer must stay in the region too, and the product must send each customer to the right one."
+   ],
+   "edge_cases": [
+    "What if a first customer already has a strict rule? Let that rule choose the first region. It costs little on day one and a great deal a year later.",
+    "What about AI providers? Check which regions they process in, and whether prompts are stored; some offer regional processing on higher plans.",
+    "What about support staff in other countries viewing data? It can count even if nothing is copied. EU guidance, for example, treats viewing by a separate company outside the European Economic Area as a data transfer, so include it in the list. A provider's home country may also claim legal access, so ask legal counsel before promising that data never leaves."
+   ]
+  },
+  "when": {
+   "answer": "Make the list and choose the first region before launch. Add region choice later, when a real deal needs it.",
+   "fit": [
+    "Any product about to hold its first customer data",
+    "Software sold to regulated sectors",
+    "Customers in more than one country",
+    "Products using third-party AI services"
+   ],
+   "nofit": [
+    "Internal tools inside one organization",
+    "Products holding no customer data"
+   ],
+   "alternative": "Inside a larger organization, central IT usually sets where data may live, and the team follows its rules."
+  },
+  "example": {
+   "answer": "A location list made before launch won Larkway a European customer without building a new region.",
+   "story": [
+    "When work starts in late November, the platform lead and the tech lead check where the new booking service should keep its data. They choose the US region that already holds Larkway's trip data, close to its riders and customers. In December they write down every other place trip data goes, and the list is published before the pilot.",
+    "After launch, a European company with staff who travel to the US wants Larkway for Business. Its compliance team asks the head of Larkway for Business where trip data is stored.",
+    "The answer is the published list, sent the same day: database and backups in one US region, monitoring and email services named, AI prompts not stored by the provider.",
+    "The customer accepts it with a [[data-processing-agreement|data processing agreement]] and, because the data leaves Europe, a valid legal basis for the transfer, such as standard contractual clauses, which legal counsel confirms. A second customer later needs EU hosting, so the platform team builds an EU region from the same code.",
+    "Without the list, the first deal would have stalled on a question nobody at Larkway could answer."
+   ],
+   "timeline": [
+    {
+     "when": "November",
+     "what": "Region checked and confirmed"
+    },
+    {
+     "when": "December",
+     "what": "Location list made"
+    },
+    {
+     "when": "After launch",
+     "what": "Customer asks; list sent same day"
+    },
+    {
+     "when": "Month 6",
+     "what": "EU region built for a second customer"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "region",
+    "term": "Region",
+    "def": "A geographic area where a hosting provider runs data centers, such as US East or Europe West. Data stored in a region stays in it unless copied elsewhere."
+   },
+   {
+    "slug": "sub-processor",
+    "term": "Sub-processor",
+    "def": "An outside service that handles customers' data on the team's behalf, such as an email sender, a monitoring tool or an AI provider."
+   },
+   {
+    "slug": "data-processing-agreement",
+    "term": "Data processing agreement",
+    "def": "A contract that says how a supplier may handle a customer's personal data, often called a DPA. It usually names the sub-processors and locations."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Deployment Options (EnterpriseReady)",
+    "url": "https://www.enterpriseready.io/features/deployment-options/"
+   },
+   {
+    "title": "International data transfers (European Data Protection Board)",
+    "url": "https://www.edpb.europa.eu/sme/be-compliant/international-data-transfers_en"
+   },
+   {
+    "title": "Guidelines 05/2021 on international transfers (European Data Protection Board)",
+    "url": "https://www.edpb.europa.eu/system/files/documents/2023-02/edpb_guidelines_05-2021_interplay_between_the_application_of_art3-chapter_v_of_the_gdpr_v2_en_0.pdf"
+   }
+  ],
+  "source_note": "Drawn from EnterpriseReady and the European Data Protection Board, read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-23",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Content written after the check against outside frameworks: EnterpriseReady deployment options"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Due date moved from \"First year\" to \"Before first launch\""
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Due before launch: the location list and the first region come first, customer region choice later"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Reviewed: independent review of this round's changes applied"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Platform and operations lead",
+  "last_reviewed": "2026-12-25",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Technical teams",
+  "travels": "Stays in software"
+ },
+ "roles": {
+  "does": "plat",
+  "works_with": [
+   "legal",
+   "tl",
+   "sec"
+  ]
+ },
+ "fit": {
+  "applies_if": {
+   "all": [
+    "outside_users"
+   ],
+   "any": [
+    "charges",
+    "software_is_product",
+    "public_sector"
+   ]
+  },
+  "matters_more": [
+   "charges",
+   "public_sector",
+   "regulated_data"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "Not knowing where every copy of customer data is",
+   "Promising a region in a contract that the team cannot deliver",
+   "Forgetting logs and AI providers",
+   "Taking the default region without asking whether customers can accept it"
+  ],
+  "key_questions": [
+   "Where is each customer's data stored and processed, including copies?",
+   "Who is told before that changes?",
+   "Why did we choose our first region, and what would make us add another?"
+  ],
+  "signs": [
+   "A current location and sub-processor list is published",
+   "Contracts match the list"
+  ],
+  "measure": "Days since the location list was last checked",
+  "depends_on": [
+   "C068",
+   "C129"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Record",
+    "text": "A published list of every place customer data is stored, processed or viewed. It includes backups, logs, support staff in other countries, and outside services such as AI providers."
+   },
+   {
+    "kind": "Written rule",
+    "text": "Why the first region was chosen, and what would make the team add another."
+   },
+   {
+    "kind": "Written rule",
+    "text": "Contracts name the same locations as the list, and customers are told before a location changes."
+   },
+   {
+    "kind": "Setting",
+    "text": "Data and its backups stay in the approved region. Where the platform allows it, other regions are blocked (5.13)."
+   },
+   {
+    "kind": "Routine",
+    "text": "A review of the list each quarter, and whenever a new tool will handle customer data (9.11)."
+   }
+  ],
+  "status": {
+   "have": "The first region was chosen for a recorded reason. A complete list of data locations, copies included, is published and reviewed each quarter. Contracts match it, and customers are told before it changes.",
+   "partial": "Part of this exists, but the list is unpublished, out of date or missing copies and outside services, contracts say something different, customers are not told of changes, or nobody can say why the region was chosen.",
+   "missing": "Nobody has listed where customer data goes, and the region was whatever the provider offered first."
+  },
+  "proof": [
+   {
+    "look_at": "One made-up record",
+    "how": "In staging, create a made-up customer and follow the record through the database, backups, logs and outside services. Every place it reaches is on the list.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "The list",
+    "how": "Compare it with the tool register and with the regions in use in the cloud accounts.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "Recent contracts",
+    "how": "Someone who already handles contracts compares the locations in the three newest with the list.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "The made-up record reached seven places, and six were on the list. The error tracking tool was missing and has been added. All three contracts matched the updated list."
+ },
+ "see_also": [
+  {
+   "framework": "EnterpriseReady",
+   "item": "Deployment Options",
+   "url": "https://www.enterpriseready.io/",
+   "match": "partial"
+  }
+ ]
+}

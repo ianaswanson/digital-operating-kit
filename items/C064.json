@@ -1,0 +1,459 @@
+{
+ "id": "C064",
+ "number": "4.11",
+ "previous_numbers": [],
+ "area": "Delivery pipeline",
+ "name": "Feature flags",
+ "what": "Turn features on or off without a new release, starting with a simple on or off setting",
+ "needed_by": "First 90 days",
+ "owner_role": "Developer",
+ "notes": "",
+ "risk": {
+  "level": "Low",
+  "text": "Every change is all or nothing, so risky features cannot be switched off quickly without a full new release."
+ },
+ "card": {
+  "story": "As a developer, I want feature flags so that I can ship code switched off, test it with a few users and turn it off instantly if it misbehaves.",
+  "description": "A flag is a setting the code checks while running to decide whether a feature is on. Flags separate deploying code from releasing it to users and give a fast off switch. A simple on or off setting is enough at first; turning a feature on for a share of users can come later.",
+  "common": [
+   "An on or off setting in the app's database, or in a configuration file the app rereads while running",
+   "Hosted flag services, for example LaunchDarkly, ConfigCat or PostHog",
+   "Owner and removal date for every flag"
+  ],
+  "open_source": [
+   "OpenFeature (Apache 2.0): vendor-neutral flag API",
+   "Unleash (AGPL 3.0 since version 8; official Docker images stay Apache 2.0): self-hosted flag service",
+   "Flagsmith (BSD 3): self-hosted flags",
+   "GrowthBook (MIT core): flags and experiments"
+  ],
+  "decision": "Choose where flags live: a setting in your own app, the hosting platform's flags, or a dedicated flag service. The usual default in the first 90 days is a simple on or off setting that can change without a deploy, with an owner and a removal date for each flag. Keep the check behind a thin wrapper or an open standard such as OpenFeature, so a service can replace it later. The tradeoff: a dedicated service adds targeting and experiments but costs money and becomes a dependency, and with any option forgotten flags become hidden debt."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "4.11",
+  "name": "Feature flags",
+  "what": {
+   "answer": "A feature flag is an on or off setting, stored outside the code, that the app checks while running, so the team can ship a feature switched off and turn it on later without a new release.",
+   "category": "It is a practice that can start very small: one on or off setting in the app's database, or in a configuration file it rereads while running. Later, a flag service such as Unleash, LaunchDarkly or Flagsmith, or a cloud's [[app-configuration|configuration service]], adds rules about who sees what, often reached through the open standard [[openfeature|OpenFeature]]. It sits between the release [[pipeline|pipeline]] and the people using the app, and it separates deploying code from releasing a feature.",
+   "analogy": "It is like a light switch wired in during construction: the fixture is installed and tested, but it stays dark until someone flips the switch, and it can be flipped off again in a second.",
+   "analogy_breaks": "A light switch is on or off for everyone in the room, but a flag can be on for 10 percent of users, for one group, or only during certain hours."
+  },
+  "context": {
+   "center": "Feature flags",
+   "boxes": [
+    {
+     "label": "Developer",
+     "relation": "wraps new code",
+     "side": "left"
+    },
+    {
+     "label": "Release pipeline",
+     "relation": "deploys it switched off",
+     "side": "left"
+    },
+    {
+     "label": "Setting or service",
+     "relation": "stores the switches",
+     "side": "right"
+    },
+    {
+     "label": "Product lead",
+     "relation": "decides who sees it",
+     "side": "right"
+    },
+    {
+     "label": "Riders and customers",
+     "relation": "see the result",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, every new feature goes live for everyone the moment it is deployed, and the only way to undo a bad one is an urgent rollback or a new release.",
+   "paragraphs": [
+    "Teams that ship often hit a timing problem. The code is ready on Tuesday, but the business wants it live on the first of the month, after support staff are trained. Holding it back means long-lived branches that are painful to merge (3.2). Releasing it early means customers see it before staff are ready.",
+    "A flag solves both. The code is merged and deployed, wrapped in a check such as 'if the flag NewBookingForm is on, show the new form.' The flag starts off. On launch day someone turns it on. If errors climb, turning it off takes seconds and needs no deploy."
+   ],
+   "gains": [
+    "Code merges to main daily instead of waiting on long branches",
+    "Launch timing is a business decision, not a deploy decision",
+    "A misbehaving feature can be switched off in seconds"
+   ],
+   "costs": [
+    "Every flag must be tested both ways",
+    "Old flags pile up as [[flag-debt|flag debt]] unless someone removes them",
+    "A flag service is one more thing the app depends on"
+   ],
+   "before": "A new booking form goes live by accident a week before support training, and the team rushes out a rollback.",
+   "after": "The form sits in production switched off, and the product lead turns it on the morning after training."
+  },
+  "who": {
+   "answer": "Developers add flags in code, the product lead decides when and for whom they turn on, and customers only see the result.",
+   "personas": [
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "wraps new code in a flag check and removes it later",
+     "cares": "That both paths are tested and the flag is cleaned up.",
+     "frequency": "Most features"
+    },
+    {
+     "role": "Product lead",
+     "icon": "flag",
+     "interaction": "turns flags on for groups and percentages",
+     "cares": "Launching on the business's schedule.",
+     "frequency": "Every launch"
+    },
+    {
+     "role": "Platform and operations lead",
+     "icon": "gear",
+     "interaction": "runs the flag service and its access rules",
+     "cares": "That only the right people can flip production flags, and every flip is logged so responders can see it.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "approves the launch date and sees the change go live",
+     "cares": "That support staff are trained before customers see the new form.",
+     "frequency": "A few times a year"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The code asks whether a flag is on, a setting or a flag service answers, and the code shows the old or new path. The steps show the fuller version, with a gradual rollout.",
+   "zones": [
+    "Code",
+    "Flag setting or service",
+    "Users"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "code",
+     "title": "Wrap the feature",
+     "detail": "if flag NewBookingForm is on"
+    },
+    {
+     "zone": 0,
+     "icon": "pipeline",
+     "title": "Deploy, flag off",
+     "detail": "Default: off if service fails",
+     "arrow": "merge"
+    },
+    {
+     "zone": 1,
+     "icon": "people",
+     "title": "On for testers",
+     "detail": "Targeting: group LarkwayStaff",
+     "arrow": "after training",
+     "person": "Product lead flips"
+    },
+    {
+     "zone": 1,
+     "icon": "chart",
+     "title": "On for 10 percent",
+     "detail": "Rollout percentage: 10",
+     "arrow": "looks good"
+    },
+    {
+     "zone": 2,
+     "icon": "eye",
+     "title": "Watch errors",
+     "detail": "Dashboard split by flag state",
+     "arrow": "monitor"
+    },
+    {
+     "zone": 1,
+     "icon": "check",
+     "title": "On for everyone",
+     "detail": "Rollout percentage: 100",
+     "arrow": "stable"
+    },
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "Remove the flag",
+     "detail": "Delete old form and the check",
+     "arrow": "two weeks later"
+    }
+   ],
+   "walk": [
+    "A developer writes the new booking form and wraps it in a check against a flag called NewBookingForm. The old form stays as the other path.",
+    "The code is merged and deployed with the flag off. The code is set to treat the flag as off if the flag service cannot be reached.",
+    "After support training, the product lead turns the flag on for Larkway's own staff only, using a [[targeting-filter|targeting filter]].",
+    "Once staff are happy, the flag is turned on for 10 percent of business customers. This is a [[percentage-rollout|percentage rollout]].",
+    "The team watches error rates and completion rates, split by who saw which form.",
+    "With no problems after a few days, the rollout goes to 100 percent.",
+    "Two weeks later a developer deletes the old form and the flag check, so the flag does not become [[flag-debt|flag debt]]."
+   ],
+   "edge_cases": [
+    "What if the new form breaks at 10 percent? The product lead turns the flag off, everyone gets the old form within seconds, and developers fix it without a rollback.",
+    "What if all you have is one on or off setting? That covers hiding unfinished work, timing a launch and switching off a bad feature. Try it first on staging or with staff accounts. Move to a flag service when you need to reach a share of users or many flags at once.",
+    "What if the flag service is down? The app uses the default written in code, which should be the safe, old behavior.",
+    "What if the new feature also changes the database? Turning a flag off cannot undo data already written, so database changes still follow the safe steps in 4.5."
+   ]
+  },
+  "when": {
+   "answer": "Set up a simple on or off flag in the first 90 days, or before launch if you merge unfinished work (3.2) or need an off switch for AI (12.4). Use flags for features whose launch date, audience or risk differs from the deploy schedule.",
+   "fit": [
+    "Launches tied to a training date or a public announcement",
+    "Unfinished work merged early and kept switched off (3.2)",
+    "Risky changes to busy services, and new AI model versions (12.6), released to a few users first",
+    "Comparing two versions of a page in an [[ab-test|A/B test]] (1.19)",
+    "A standing kill switch for a feature that depends on an outside service"
+   ],
+   "nofit": [
+    "Small fixes and copy changes that are safe to ship directly",
+    "Security fixes, which should go live at once instead of waiting behind a flag",
+    "Access control: a hidden feature can still be found, so the server must check permission itself",
+    "Long-term settings such as support hours, which belong in normal configuration"
+   ],
+   "alternative": "For small, low-risk changes, teams rely on automated tests and a quick rollback (4.5) instead."
+  },
+  "example": {
+   "answer": "A flag let Larkway hold its new business booking form until support staff were trained, and switch it off within a minute when an invoicing problem appeared.",
+   "story": [
+    "The head of Larkway for Business wants a redesigned booking form for scheduled airport rides live in May, but only after the business support team is trained on 5 May. The developers finish the form in late April.",
+    "The form is merged and deployed with its flag off. Travel managers keep seeing the old form. On 6 May the product lead turns the flag on for Larkway staff, who book test rides all morning.",
+    "On 8 May the flag goes to 10 percent of business customers. An hour later the dashboard shows that bookings from the new form are missing from the monthly invoice preview. The product lead turns the flag off. Within a minute every customer is back on the old form, and no deploy was needed.",
+    "A developer finds a missing field in the request to the invoicing service, fixes it and deploys. The developer also repairs the bookings made during that hour. The rollout restarts at 10 percent on 11 May and reaches 100 percent on 14 May. The old form and the flag are removed on 28 May.",
+    "Without the flag, the new form would have gone live for everyone before training, and the bug would have needed an urgent rollback."
+   ],
+   "timeline": [
+    {
+     "when": "22 April",
+     "what": "Form deployed with flag off"
+    },
+    {
+     "when": "6 May",
+     "what": "On for Larkway staff only"
+    },
+    {
+     "when": "8 May",
+     "what": "10 percent, invoice bug, flag off"
+    },
+    {
+     "when": "14 May",
+     "what": "On for all business customers"
+    },
+    {
+     "when": "28 May",
+     "what": "Old form and flag removed"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "pipeline",
+    "term": "Pipeline",
+    "def": "An automated sequence of steps that runs when code changes, such as testing and deploying, run by a CI service such as GitHub Actions or GitLab CI/CD."
+   },
+   {
+    "slug": "app-configuration",
+    "term": "Configuration service",
+    "def": "A cloud service that stores app settings and feature flags in one place, so they can change without a deploy. Examples are AWS AppConfig and Azure App Configuration."
+   },
+   {
+    "slug": "openfeature",
+    "term": "OpenFeature",
+    "def": "An open standard and set of code libraries for checking feature flags, so the app's code does not depend on one vendor. It is an incubating project of the Cloud Native Computing Foundation."
+   },
+   {
+    "slug": "targeting-filter",
+    "term": "Targeting filter",
+    "def": "A flag rule that turns a feature on for named users or groups.",
+    "example": "for example, only Larkway's own staff"
+   },
+   {
+    "slug": "percentage-rollout",
+    "term": "Percentage rollout",
+    "def": "Turning a flag on for a share of users, picked consistently so the same person sees the same version each visit, then raising the share over time."
+   },
+   {
+    "slug": "flag-debt",
+    "term": "Flag debt",
+    "def": "Old flags left in the code after their feature is fully launched. Each one adds a path nobody tests any more."
+   },
+   {
+    "slug": "ab-test",
+    "term": "A/B test",
+    "def": "An experiment that shows two versions of a page to different groups of users and compares how each performs."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Feature Toggles (aka Feature Flags) (Pete Hodgson, martinfowler.com)",
+    "url": "https://martinfowler.com/articles/feature-toggles.html"
+   },
+   {
+    "title": "OpenFeature introduction",
+    "url": "https://openfeature.dev/docs/reference/intro"
+   }
+  ],
+  "source_note": "Drawn from Pete Hodgson's feature toggles article and the OpenFeature documentation, read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added gradual rollouts (from AWS DevOps Guidance)"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Due date moved from \"First year\" to \"First 90 days\""
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Due in the first 90 days: says a simple on or off setting is enough at first"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Reviewed: independent review of this round's changes applied"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Tech lead",
+  "last_reviewed": "2026-12-25",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Software only",
+  "travels": "Stays in software"
+ },
+ "roles": {
+  "does": "dev",
+  "works_with": [
+   "pl",
+   "plat",
+   "dso"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": [
+   "many_teams",
+   "outside_users"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "Flags left in the code for years, with no owner",
+   "Too many flags to reason about",
+   "Production flags flipped with no record",
+   "Buying a flag service before the first flag exists"
+  ],
+  "key_questions": [
+   "Who can flip a production flag, and is each flip logged where responders look?",
+   "What happens if the flag service is down?",
+   "Which flags can we remove now?",
+   "Who owns each flag?"
+  ],
+  "signs": [
+   "Flags have owners and removal dates",
+   "Old flags are removed each cycle"
+  ],
+  "measure": "Flags older than 90 days",
+  "depends_on": [
+   "C057"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Setting",
+    "text": "An on or off setting, kept outside the code, that changes without a deploy. If the app cannot read it, the app uses the safe, old behavior."
+   },
+   {
+    "kind": "Written rule",
+    "text": "Who may flip a flag in production. A hidden feature still checks permission on the server, because a flag does not control access."
+   },
+   {
+    "kind": "Record",
+    "text": "A list of flags, each with an owner and a removal date."
+   },
+   {
+    "kind": "Record",
+    "text": "Every production flip, with the name and time, kept where responders look."
+   },
+   {
+    "kind": "Routine",
+    "text": "Old flags are removed from the code each cycle."
+   }
+  ],
+  "status": {
+   "have": "The people named to do it can turn a feature off without a release, and each flip is recorded. If a flag cannot be read, the app stays safe. Every flag has an owner and a removal date, and old ones are removed.",
+   "partial": "Rules are agreed but there is no flag yet. Or flags exist, but changing one needs a deploy, anyone can flip them, flips leave no record, the app breaks without them, or some lack an owner or removal date or pile up.",
+   "missing": "The code has no flags and nobody has agreed how to use them. Switching off a feature takes a new release."
+  },
+  "proof": [
+   {
+    "look_at": "A flip in staging",
+    "how": "Turn a feature off without a deploy, and time it. Then make the setting unreadable. The app falls back to the old behavior.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "The flag list",
+    "how": "Compare it with the flags in the code. Count those with no owner and those older than 90 days.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "Last five flips",
+    "how": "For each production flip, the record shows who did it and when.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "The feature went off in staging in under a minute, and the old form showed when the setting could not be read. We have seven flags. One was older than 90 days, and it is now gone."
+ },
+ "see_also": [
+  {
+   "framework": "AWS Well-Architected DevOps Guidance",
+   "item": "Advanced deployment strategies",
+   "url": "https://docs.aws.amazon.com/wellarchitected/latest/devops-guidance/the-devops-sagas.html",
+   "match": "covered"
+  },
+  {
+   "framework": "DORA capability catalog",
+   "item": "Working in small batches",
+   "url": "https://dora.dev/capabilities",
+   "match": "covered"
+  }
+ ]
+}

@@ -1,0 +1,477 @@
+{
+ "id": "C088",
+ "number": "6.8",
+ "previous_numbers": [],
+ "area": "Operations and SRE",
+ "name": "Support desk and escalation",
+ "what": "One place where questions and problems arrive, each with an owner, a priority and a reply time, a clear rule for when the team is brought in, and a weekly look that turns repeat problems into fixes",
+ "needed_by": "Before first launch",
+ "owner_role": "Support lead",
+ "notes": "",
+ "risk": {
+  "level": "Medium",
+  "text": "Questions arrive in personal inboxes and chat, some are never answered, developers are interrupted all day, and repeat problems never get fixed."
+ },
+ "card": {
+  "story": "As a user with a problem, I want one obvious place to ask and a stated time to hear back so that I am not left guessing or chasing developers.",
+  "description": "Every request becomes a ticket with an owner, a priority and a reply time. The desk answers what it can and passes the rest to the team by agreed rules. A weekly review turns repeat problems into backlog items or help pages.",
+  "common": [
+   "A help desk tool, for example Zendesk, Freshdesk, Help Scout or Jira Service Management",
+   "A shared inbox, for a very small team",
+   "Two tiers: the desk first, the product team second",
+   "Saved replies and help articles for common questions"
+  ],
+  "open_source": [
+   "Zammad (AGPL v3) help desk",
+   "Chatwoot (MIT core) customer messaging",
+   "FreeScout (AGPL v3) shared inbox"
+  ],
+  "decision": "Choose where requests land, who answers first, and when the team is brought in. The usual default is one front door: the organization's existing service desk if it has one, otherwise a shared support address with a named person on a rotation. The product team is second, with agreed priorities, stated reply times and a short weekly review of repeat problems. The tradeoff: a desk protects the team's time and nothing gets lost, but it is one more tool to run, someone must write the help articles, and hard questions take an extra step."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "6.8",
+  "name": "Support desk and escalation",
+  "what": {
+   "answer": "A support desk is the one place questions and problems arrive, and escalation is the agreed rule for passing on what the desk cannot solve.",
+   "category": "It is a practice plus a tool. It sits between help pages, which let people help themselves, and the incident process, which takes over when something is broken for many people. Larger organizations often use [[tiered-support|tiered support]], alongside practices from [[itil|ITIL]].",
+   "analogy": "It is like a hospital front desk and triage nurse: many visitors are helped at the desk, and the rest are sorted by urgency before a specialist sees them.",
+   "analogy_breaks": "A triage desk deals with one patient at a time. A support desk also spots that twenty people have the same complaint, so its cause can be fixed."
+  },
+  "context": {
+   "center": "Support desk",
+   "boxes": [
+    {
+     "label": "Customers and staff",
+     "relation": "ask for help",
+     "side": "left"
+    },
+    {
+     "label": "Help articles",
+     "relation": "answer easy ones",
+     "side": "left"
+    },
+    {
+     "label": "Product team",
+     "relation": "takes hard tickets",
+     "side": "right"
+    },
+    {
+     "label": "On-call",
+     "relation": "takes outages",
+     "side": "right"
+    },
+    {
+     "label": "Backlog",
+     "relation": "gets the patterns",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without one front door, questions land with whoever people know, some are never answered, and nobody sees which problems keep coming back.",
+   "paragraphs": [
+    "In a small team, support often starts as \"message the developer\". Soon each developer gets five messages a day: a forgotten password, a real bug, a feature idea, the same confusing screen for the fourth time. Urgent things wait behind trivial ones. One person's vacation means a week of silence.",
+    "A shared [[help-desk|help desk]] turns every request into a [[ticket|ticket]] with an owner. The desk solves what it can, often with a [[saved-reply|saved reply]]. The rest reach the team with a priority and a [[response-time|response time]]. Once a week someone groups the tickets by cause and sends the biggest causes to the backlog, which ITIL calls [[problem-management|problem management]]."
+   ],
+   "gains": [
+    "No question is lost, and people know when they will hear back",
+    "Developers are interrupted only by problems that need them",
+    "Urgent reports are seen first",
+    "Repeat problems become fixes instead of repeat tickets"
+   ],
+   "costs": [
+    "Someone must cover the desk every working day",
+    "A help desk tool, often priced per person who answers",
+    "Help articles must be written and kept current",
+    "People used to messaging developers must be redirected, politely"
+   ],
+   "before": "A customer emails a developer who has left, and waits two weeks.",
+   "after": "The support address creates a ticket, and the person on duty replies the same afternoon."
+  },
+  "who": {
+   "answer": "The support lead runs the desk (part time, on a small team), developers take the tickets it cannot solve, on-call takes outages, and the product lead turns patterns into fixes.",
+   "personas": [
+    {
+     "role": "Support lead",
+     "icon": "phone",
+     "interaction": "runs the desk, its schedule and the saved replies",
+     "cares": "A real answer to every question, on time.",
+     "frequency": "Daily"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "works passed-on tickets; on a small team, also takes a day on the desk",
+     "cares": "Enough detail to reproduce the problem.",
+     "frequency": "Daily"
+    },
+    {
+     "role": "Product lead",
+     "icon": "flag",
+     "interaction": "runs the weekly review",
+     "cares": "That repeat problems turn into real fixes.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "On-call responder",
+     "icon": "alert",
+     "interaction": "takes tickets that point to an outage",
+     "cares": "Hearing early when many users hit one error.",
+     "frequency": "When something breaks"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "person",
+     "interaction": "ask for help in one place",
+     "cares": "A clear answer and a known time to hear back.",
+     "frequency": "Now and then"
+    }
+   ]
+  },
+  "how": {
+   "answer": "A request becomes a ticket, is solved at the desk or passed to the team with a priority, and is reviewed each week with others like it.",
+   "zones": [
+    "Support desk",
+    "Product team",
+    "Weekly review"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "mail",
+     "title": "Request arrives",
+     "detail": "Form, chat, email or phone"
+    },
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Desk tries first",
+     "detail": "Saved reply or help article",
+     "arrow": "ticket",
+     "person": "Person on duty"
+    },
+    {
+     "zone": 0,
+     "icon": "flag",
+     "title": "Set priority",
+     "detail": "P1 to P4, from an agreed table",
+     "arrow": "if not solved"
+    },
+    {
+     "zone": 1,
+     "icon": "alert",
+     "title": "Urgent? Page",
+     "detail": "Or the same error from several",
+     "arrow": "if P1 or P2"
+    },
+    {
+     "zone": 1,
+     "icon": "code",
+     "title": "Team resolves",
+     "detail": "P3: first reply in one day",
+     "arrow": "if P3 or P4"
+    },
+    {
+     "zone": 2,
+     "icon": "search",
+     "title": "Group by cause",
+     "detail": "Every Friday, 20 minutes",
+     "arrow": "closed tickets"
+    },
+    {
+     "zone": 2,
+     "icon": "git",
+     "title": "Fix the cause",
+     "detail": "Backlog item or help page",
+     "arrow": "biggest first"
+    }
+   ],
+   "walk": [
+    "Someone asks for help in the app, by chat, email or phone, or in person. Every route becomes a [[ticket|ticket]] in the [[help-desk|help desk]], with an owner and a time to reply by. The clock runs only in the desk's open hours unless you promise otherwise.",
+    "The person on the [[rotation|rotation]] that day answers it, using a [[saved-reply|saved reply]] where one fits. Before changing an account or sharing its details, they confirm who is asking, because attackers pose as locked-out users.",
+    "If the desk cannot solve it, they set a priority from an agreed table, often the same levels used for incidents. P1 means a whole service is down or data is exposed. P2 means a main task fails for some people. P3 has a [[workaround|workaround]]. P4 is cosmetic.",
+    "For P1 or P2, or when several people report the same error, they page on-call and the incident process takes over.",
+    "Everything else goes to the team's queue, with what the person was doing, what happened and when. A developer replies within the [[response-time|response time]] for that priority and fixes the problem or records a workaround. The desk keeps the person informed.",
+    "Each week the product lead and support lead group the tickets by cause. Four tickets about one confusing screen are one problem, not four.",
+    "The biggest causes become backlog items linked to their tickets, or a clearer help page."
+   ],
+   "edge_cases": [
+    "What if the team sits inside a larger organization with its own service desk? That desk is the front door and the team is the second tier. Agree on what the desk needs to know before launch.",
+    "What if someone is in danger, or threatens staff? Follow a written safety rule: the emergency number or safety line first, then the support lead.",
+    "What if someone reports an accessibility barrier? It goes to the service owner the same day. See Accessibility law: scope, statement and complaints (2.22).",
+    "What if a ticket is really a feature request? Move it to the backlog, close the ticket and tell the person where it went.",
+    "What if nobody is on duty? An automatic reply gives the expected time and says what to do in an emergency."
+   ]
+  },
+  "when": {
+   "answer": "Agree on it before the first service has users outside the team, and grow it as users and products grow.",
+   "fit": [
+    "Any tool customers or staff use daily",
+    "Paying customers who expect replies",
+    "Small teams, where interruptions really hurt",
+    "A service handed to another team to look after"
+   ],
+   "nofit": [
+    "A pilot with a handful of testers who talk to the team directly",
+    "Tools used only by the team that built them"
+   ],
+   "alternative": "A small pilot can use one shared inbox or feedback form, then move to the full route at launch."
+  },
+  "example": {
+   "answer": "Larkway's weekly ticket review found one hard-to-find field behind a third of business tickets, in time to fix it before the first invoices.",
+   "story": [
+    "Questions from business customers used to land in the inboxes of Nadia, who runs Larkway for Business, and her sales team. Before scheduled rides launch, the support lead moves them to Larkway's one support desk, where riders and drivers already write. Business accounts are promised a first reply within four hours, and Priya, the product lead, writes five help articles.",
+    "In the first three weeks after 2 March, 60 business tickets arrive. The desk solves 38. Twenty-two go to the team. One is a P2: some travel managers cannot invite colleagues to their company account. The desk pages on-call. Jess, the developer on duty, starts within the hour and fixes it that afternoon.",
+    "The first two Friday reviews show a few questions about invoices. By the third, on 20 March, the pattern is clear. Twenty of the 60 ask the same thing: where to add the purchase order number that a client's finance team needs on the invoice.",
+    "Sam, the designer, moves the field to the first page of account settings, and it ships before the first invoices go out on 1 April. Over the next three weeks, 29 tickets arrive, and two are about purchase orders.",
+    "In separate inboxes, those 20 questions would have been answered one by one, and nobody would have seen the pattern."
+   ],
+   "timeline": [
+    {
+     "when": "Before launch",
+     "what": "Business questions move to one desk"
+    },
+    {
+     "when": "Week 2",
+     "what": "Invite bug fixed the same day"
+    },
+    {
+     "when": "20 March",
+     "what": "Review finds 20 tickets, one cause"
+    },
+    {
+     "when": "1 April",
+     "what": "Invoices go out, field already moved"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "tiered-support",
+    "term": "Tiered support",
+    "def": "A way of organizing help so simple questions are answered first by a support desk and only harder ones move up to specialists, such as the development team."
+   },
+   {
+    "slug": "itil",
+    "term": "ITIL",
+    "def": "A widely used set of IT service management practices. Version 5 came out in 2026, and version 4 is still in use. Many help desks base their processes on it."
+   },
+   {
+    "slug": "help-desk",
+    "term": "Help desk",
+    "def": "A tool that collects support requests from forms, email, chat and phone into one shared list, such as Zendesk, Help Scout or Zammad."
+   },
+   {
+    "slug": "ticket",
+    "term": "Ticket",
+    "def": "One support request, with an owner, a status and a history of every reply."
+   },
+   {
+    "slug": "saved-reply",
+    "term": "Saved reply",
+    "def": "A written answer to a common question, kept in the help desk so anyone on the rotation can send it."
+   },
+   {
+    "slug": "rotation",
+    "term": "Rotation",
+    "def": "A schedule that says who is on duty each day or week."
+   },
+   {
+    "slug": "response-time",
+    "term": "Response time",
+    "def": "The promised time to a first reply. The desk has one for every request, and the team has one for each priority.",
+    "example": "for example, 15 minutes for P1, 1 hour for P2, 2 working days for P4"
+   },
+   {
+    "slug": "workaround",
+    "term": "Workaround",
+    "def": "A way to reduce or avoid a problem's effect without a full fix, recorded so the support desk can share it."
+   },
+   {
+    "slug": "problem-management",
+    "term": "Problem management",
+    "def": "The ITIL practice of finding and removing the underlying cause of repeated incidents, instead of fixing each one as it comes."
+   }
+  ],
+  "sources": [
+   {
+    "title": "IT support levels (Atlassian)",
+    "url": "https://www.atlassian.com/incident-management/incident-response/support-levels"
+   },
+   {
+    "title": "Problem management (Atlassian)",
+    "url": "https://www.atlassian.com/itsm/problem-management"
+   },
+   {
+    "title": "Zammad documentation",
+    "url": "https://docs.zammad.org/en/latest/"
+   }
+  ],
+  "source_note": "Drawn from Atlassian's guides to support tiers and problem management and from help desk product documentation, read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Core text made neutral"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Absorbed C215 (6.17 Customer support desk)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Renamed from \"Support model\" and rewritten to cover both items; owner is now the support lead"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed independently after the merge: priorities now match the severity scale (13.11)"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Support lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": [
+   "PeopleCert plans to sunset all ITIL 4 modules on 31 December 2027. Check in December 2027 that the date holds, then update the glossary"
+  ]
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "General practice",
+  "reach": "Any team",
+  "travels": "Practice travels"
+ },
+ "roles": {
+  "does": "sup",
+  "works_with": [
+   "pl",
+   "oc",
+   "dev",
+   "dr",
+   "res"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": [
+   "outside_users",
+   "charges",
+   "many_products"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "Users go straight to the developers they know",
+   "No stated reply time",
+   "The same question answered a hundred times, never fixed",
+   "Account access reset without checking who is asking",
+   "Tickets bounced between teams"
+  ],
+  "key_questions": [
+   "Where do people ask for help today, and who answers first?",
+   "When does the desk hand over to the team, and to on-call?",
+   "What are the top five reasons people ask?"
+  ],
+  "signs": [
+   "The desk resolves most requests without the team",
+   "Every request gets a reply within the stated time",
+   "The top reasons for tickets turn into fixes"
+  ],
+  "measure": "Share of tickets answered within the stated time",
+  "depends_on": [
+   "C019"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Tool",
+    "text": "One front door for questions and problems. Each request becomes a ticket with an owner, a priority and a time to reply by."
+   },
+   {
+    "kind": "People",
+    "text": "A named person on duty who answers first, on a rotation or at the organization's own service desk."
+   },
+   {
+    "kind": "Written rule",
+    "text": "When the desk passes a ticket to the team and when it pages the person on call, using an agreed priority table."
+   },
+   {
+    "kind": "Written rule",
+    "text": "How to confirm who is asking before changing an account or sharing its details, and what to do first if someone is in danger."
+   },
+   {
+    "kind": "Routine",
+    "text": "A short weekly look that groups tickets by cause and turns the biggest causes into fixes or help pages."
+   }
+  ],
+  "status": {
+   "have": "All requests land in one place with an owner, a priority and a stated reply time. Rules for handing over, checking identity and danger are in use, and a weekly review turns repeat problems into fixes.",
+   "partial": "There is a place to ask or a person named to answer, but some requests go around it, tickets lack an owner, priority or reply time, repeat problems are not reviewed, or the rules for handover, identity or danger are missing.",
+   "missing": "Requests arrive in personal inboxes and chats, and nobody is named to answer them."
+  },
+  "proof": [
+   {
+    "look_at": "Replies on time",
+    "how": "Count last month's tickets and how many got a first reply within the stated time. Use the counts, not the messages.",
+    "when": "Monthly"
+   },
+   {
+    "look_at": "A practice request",
+    "how": "Tell the support lead, then have a colleague ask for access to a test account they cannot prove is theirs. The desk replies in time and does not give access.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Top reasons to ask",
+    "how": "Take the five biggest causes from the last check. Each has a fix or a help page, and see whether fewer people asked afterward.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "Last month 46 of 50 tickets got a first reply on time. The desk refused the practice request and asked for proof. Four of the top five causes are fixed, and tickets about those four fell by half.",
+  "small_team": "Use one shared inbox with a named person each day, instead of a help desk tool. Keep the stated reply time, the identity check and the weekly look."
+ },
+ "see_also": [
+  {
+   "framework": "EnterpriseReady",
+   "item": "SLA and Support",
+   "url": "https://www.enterpriseready.io/",
+   "match": "covered"
+  }
+ ]
+}

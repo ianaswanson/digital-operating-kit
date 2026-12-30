@@ -1,0 +1,465 @@
+{
+ "id": "C184",
+ "number": "13.8",
+ "previous_numbers": [],
+ "area": "Quality",
+ "name": "Launch readiness review",
+ "what": "One short checklist per service before go-live: monitoring, runbook, support route, security, privacy, accessibility, rollback, backups, expected load, owner and comms sign-off",
+ "needed_by": "Before first launch",
+ "owner_role": "Product lead",
+ "notes": "Review suggested combining with 10.8",
+ "risk": {
+  "level": "Medium",
+  "text": "A service goes live with gaps nobody owned, such as no alerts, no support route or a failed accessibility check, and the first users find them."
+ },
+ "card": {
+  "story": "As a product lead, I want one short checklist before each go-live so that monitoring, runbook, support, security, accessibility and owner are all in place.",
+  "description": "A launch readiness review walks through a standard checklist before a service goes live. Each item has an owner and a yes or no, including communications sign-off.",
+  "common": [
+   "Production readiness checklist",
+   "GOV.UK Service Standard as a reference",
+   "Launch review template in the work tracker, for example GitHub, GitLab or Jira"
+  ],
+  "open_source": [],
+  "decision": "Choose how deep the review goes and who makes the final call. The usual default is one checklist per launch, a named owner and a yes or no on each line, a one-hour meeting a week before, and the business owner deciding go or no-go. The tradeoff: a longer list catches more but gets skimmed, so many teams scale it to the service's risk."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "13.8",
+  "name": "Launch readiness review",
+  "what": {
+   "answer": "A launch readiness review is a short meeting before a service goes live, where the team walks a standard checklist and every item gets a named owner and a clear yes or no.",
+   "category": "It is a process, also called a production readiness review. It sits at the end of building a service, just before the first public deploy, and checks work done earlier: monitoring, the [[runbook|runbook]], support, security and accessibility.",
+   "analogy": "It is like a pilot's preflight checklist: the crew already knows how to fly, and the list exists so that nothing obvious is skipped under time pressure.",
+   "analogy_breaks": "A preflight checklist is the same every flight, but a launch checklist is pruned and updated after each launch based on what went wrong."
+  },
+  "context": {
+   "center": "Launch readiness review",
+   "boxes": [
+    {
+     "label": "Monitoring",
+     "relation": "proves alerts work",
+     "side": "left"
+    },
+    {
+     "label": "Runbook",
+     "relation": "explains the fixes",
+     "side": "left"
+    },
+    {
+     "label": "Support team",
+     "relation": "answers customers",
+     "side": "left"
+    },
+    {
+     "label": "Business owner",
+     "relation": "gives the go",
+     "side": "right"
+    },
+    {
+     "label": "Communications",
+     "relation": "approves the message",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, services go live with gaps nobody owned: no alert when the site fails, no one to answer customers' questions, or a form a [[screen-reader|screen reader]] cannot use.",
+   "paragraphs": [
+    "Launch pressure focuses everyone on features. The quieter pieces slip. Who gets the alert at 2am? Where do customers send complaints? Does the booking form work with a keyboard alone? Has communications approved the announcement? Each piece is somebody's job, but nobody checks them all together until something breaks in public.",
+    "Google's Site Reliability Engineering book describes a team of about five engineers that, by its own estimate, took over 1,500 launches through a checklist in three and a half years. It warns that every question must earn its place, ideally because a past launch went wrong without it."
+   ],
+   "gains": [
+    "Gaps show up a week before launch, not the morning after",
+    "Every item has a name next to it, so nothing is left to 'someone'",
+    "The business owner and communications sign off in one place",
+    "The filled-in checklist records what was true on launch day"
+   ],
+   "costs": [
+    "About an hour of meeting per launch, plus preparation",
+    "The list grows into a form people skim unless someone prunes it",
+    "A 'no' can delay a date someone already announced"
+   ],
+   "before": "The new feature launches Monday, and on Tuesday the team learns nobody was watching the support inbox.",
+   "after": "The support inbox owner was named two weeks ago, and Monday's questions are answered by noon."
+  },
+  "who": {
+   "answer": "The product lead runs it, developers and owners answer their items, the business owner decides, and customers feel the result.",
+   "personas": [
+    {
+     "role": "Product lead",
+     "icon": "list",
+     "interaction": "runs the review and keeps the checklist current",
+     "cares": "That every item has an owner and an honest answer.",
+     "frequency": "Every launch"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "answers the monitoring, security and [[rollback|rollback]] items",
+     "cares": "That the [[rollback|rollback]] was actually tried, not just written down.",
+     "frequency": "Every launch"
+    },
+    {
+     "role": "Service owner",
+     "icon": "building",
+     "interaction": "gives the final go or no-go",
+     "cares": "That staff know what changes for customers and who answers them.",
+     "frequency": "Each service they own"
+    },
+    {
+     "role": "Communications and web",
+     "icon": "chat",
+     "interaction": "signs off on the announcement and help text",
+     "cares": "That the public message matches what actually launches.",
+     "frequency": "Every public launch"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "person",
+     "interaction": "never sees it but feels it when it fails",
+     "cares": "Booking a ride quickly, on any device, without a phone call.",
+     "frequency": "Every booking"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The checklist lives as an [[issue-template|issue template]] in the team's work tracker: the team opens a copy two weeks out, owners fill in their items with evidence, a short meeting works through the gaps, and the business owner gives a go or no-go.",
+   "zones": [
+    "Work tracker",
+    "Review meeting",
+    "Production"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "Open launch issue",
+     "detail": "From template launch-review.md"
+    },
+    {
+     "zone": 0,
+     "icon": "person",
+     "title": "Assign owners",
+     "detail": "One name per checklist item",
+     "arrow": "2 weeks out"
+    },
+    {
+     "zone": 0,
+     "icon": "check",
+     "title": "Owners fill in",
+     "detail": "Link dashboard, runbook, test",
+     "arrow": "add evidence"
+    },
+    {
+     "zone": 1,
+     "icon": "people",
+     "title": "Review meeting",
+     "detail": "60 minutes, 1 week before launch",
+     "arrow": "1 week out"
+    },
+    {
+     "zone": 1,
+     "icon": "alert",
+     "title": "Resolve the gaps",
+     "detail": "Each 'no' gets an owner and date",
+     "arrow": "gaps found"
+    },
+    {
+     "zone": 1,
+     "icon": "flag",
+     "title": "Go or no-go",
+     "detail": "Business owner decides",
+     "arrow": "gaps settled",
+     "person": "Owner signs off"
+    },
+    {
+     "zone": 2,
+     "icon": "cloud",
+     "title": "Soft launch",
+     "detail": "Pilot customers, then everyone",
+     "arrow": "go"
+    },
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Close the issue",
+     "detail": "Note one change for next time",
+     "arrow": "after 2 weeks"
+    }
+   ],
+   "walk": [
+    "Two weeks before launch, the product lead opens an issue from the team's [[issue-template|issue template]]. It covers monitoring and alerts, [[runbook|runbook]], support route, security and privacy, accessibility, tested backups, expected load, service owner, the AI use list if there is AI (12.8), [[rollback|rollback]] plan and communications sign-off. The team has seen the list since building began, because a security review can take longer than two weeks.",
+    "Each item gets one person's name. A shared name like 'the developers' does not count.",
+    "Owners answer yes or no and link proof: a dashboard, a test alert that reached a phone, the [[runbook|runbook]] page, an accessibility test against [[wcag|WCAG]].",
+    "A week before launch, the team meets for an hour and talks only about the items that are not yet yes.",
+    "Every no gets a fix, an owner and a date. Some are fixed before launch; others are accepted as known risks and written down.",
+    "The business owner reads the list and decides go or no-go. Communications confirms the announcement in the same meeting.",
+    "The feature opens to a few friendly customers first, then to everyone. This [[soft-launch|soft launch]] catches problems with a forgiving audience. A [[feature-flag|feature flag]] lets the team turn the new part off without a redeploy.",
+    "Two weeks after launch, the team closes the issue and changes one checklist item based on what they learned."
+   ],
+   "edge_cases": [
+    "What if an item is still no on launch day? Items agreed in advance, such as a serious security hole, always block a launch. For others, the business owner delays, or launches with the gap written down, an owner and a fix date. Security, privacy and legal gaps also need agreement from the person responsible for that risk.",
+    "What if an item does not apply? It is marked not applicable with a one-line reason, so readers know it was considered and not forgotten.",
+    "What if the change is tiny, like new wording on a page? Routine changes skip the review."
+   ]
+  },
+  "when": {
+   "answer": "It fits new services and big changes to existing ones, not every deploy.",
+   "fit": [
+    "A new customer-facing service or major feature",
+    "Moving an existing service to a new platform",
+    "Anything that adds a new support route or collects new personal data",
+    "Launches tied to a public announcement or a fixed date"
+   ],
+   "nofit": [
+    "Routine weekly updates to a service already live",
+    "Internal prototypes with a handful of staff users",
+    "Emergency fixes, which follow the [[incident-process|incident process]] instead"
+   ],
+   "alternative": "Routine deploys rely on automated tests and normal code review instead of a meeting."
+  },
+  "example": {
+   "answer": "A launch review before scheduled business rides opened found a keyboard problem and an unstaffed support inbox, and both were fixed in time.",
+   "story": [
+    "The head of Larkway for Business wants scheduled rides open to all company customers on 2 March, with an announcement email that morning.",
+    "Two weeks out, the product lead opens the launch issue. Most items fill in quickly. Two do not. The accessibility check finds that the passenger list on the booking page cannot be filled in with a keyboard alone, which fails [[wcag|WCAG]]. And nobody has said who answers business customers' emails at weekends, when many airport trips happen.",
+    "At the review meeting, a developer takes the keyboard fix with a date of 24 February. The business owner names two support staff for the inbox. Communications asks for the help page link to go in the announcement.",
+    "With both gaps closed, the business owner gives the go and three pilot companies try it for a few days. On 2 March it opens to everyone. At 10am an alert fires on slow invoice previews. The [[runbook|runbook]]'s first step, adding a server, fixes it in minutes.",
+    "Without the review, the keyboard problem would most likely have surfaced as a launch-day complaint from a travel manager using a [[screen-reader|screen reader]]."
+   ],
+   "timeline": [
+    {
+     "when": "16 Feb",
+     "what": "Launch issue opened, owners assigned"
+    },
+    {
+     "when": "20 Feb",
+     "what": "Accessibility check fails passenger list"
+    },
+    {
+     "when": "23 Feb",
+     "what": "Review meeting: two gaps, two owners"
+    },
+    {
+     "when": "24 Feb",
+     "what": "Keyboard fix merged and retested"
+    },
+    {
+     "when": "2 March",
+     "what": "Feature opens to all after the pilot"
+    },
+    {
+     "when": "2 March 10am",
+     "what": "Slow previews fixed from the runbook"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "runbook",
+    "term": "Runbook",
+    "def": "A short written guide for running a service: how to tell it is broken, and the first steps to fix it. Written so someone who did not build the service can follow it at 2am."
+   },
+   {
+    "slug": "issue-template",
+    "term": "Issue template",
+    "def": "A ready-made issue in a work tracker with standard headings or checkboxes. Each new issue made from it starts with the same list.",
+    "example": "for example, a launch-review template with one checkbox per checklist item"
+   },
+   {
+    "slug": "rollback",
+    "term": "Rollback",
+    "def": "Putting the previous working version back after a release causes problems. A tested rollback is one the team has actually done, not just planned."
+   },
+   {
+    "slug": "wcag",
+    "term": "WCAG",
+    "def": "The Web Content Accessibility Guidelines, the international standard for accessible web pages. The usual target is level AA: a U.S. rule for state and local government names it, and the standard behind the EU law on public sector websites is built largely on it."
+   },
+   {
+    "slug": "feature-flag",
+    "term": "Feature flag",
+    "def": "A switch in the code that turns a feature on or off for some or all users without deploying again."
+   },
+   {
+    "slug": "screen-reader",
+    "term": "Screen reader",
+    "def": "Software that reads a page aloud for people who are blind or have low vision. Users move through the page with the keyboard instead of a mouse."
+   },
+   {
+    "slug": "soft-launch",
+    "term": "Soft launch",
+    "def": "Opening a service to a small, known group first, such as staff or a few pilot customers, before announcing it to everyone."
+   },
+   {
+    "slug": "incident-process",
+    "term": "Incident process",
+    "def": "The team's agreed steps for when a live service is broken: who leads, who fixes, who tells customers, and how the review afterward happens."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Reliable Product Launches at Scale (Google SRE book)",
+    "url": "https://sre.google/sre-book/reliable-product-launches/"
+   },
+   {
+    "title": "Launch Checklist (Google SRE book, appendix)",
+    "url": "https://sre.google/sre-book/launch-checklist/"
+   },
+   {
+    "title": "Fact sheet: web and mobile app accessibility rule for state and local governments (ADA.gov)",
+    "url": "https://www.ada.gov/resources/2024-03-08-web-rule/"
+   },
+   {
+    "title": "Web accessibility directive: standards and harmonisation (European Commission)",
+    "url": "https://digital-strategy.ec.europa.eu/en/policies/web-accessibility-directive-standards-and-harmonisation"
+   }
+  ],
+  "source_note": "Drawn from Google's Site Reliability Engineering book chapter and appendix on launches, read 23 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Checklist now includes the AI use list entry (C172)"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Product lead",
+  "last_reviewed": "2026-12-24",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Any team",
+  "travels": "Practice travels"
+ },
+ "roles": {
+  "does": "pl",
+  "works_with": [
+   "sec",
+   "sup",
+   "comms",
+   "dso",
+   "dev"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Launch readiness decided by deadline, not checklist",
+   "Checklist ticked without evidence",
+   "No go or no-go decision"
+  ],
+  "key_questions": [
+   "Are monitoring, runbooks, support and rollback ready?",
+   "Who decides we are ready?"
+  ],
+  "signs": [
+   "A readiness checklist is completed and signed",
+   "Launches meet it"
+  ],
+  "measure": "Launch items open at go-live",
+  "depends_on": [
+   "C058",
+   "C090",
+   "C097"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Record",
+    "text": "One checklist: monitoring, runbook, support route, security, privacy, accessibility, rollback, tested backups, expected load, service owner and communications sign-off. If the service uses AI, add the AI use list (12.8)."
+   },
+   {
+    "kind": "People",
+    "text": "One name on each line, and a business owner who decides go or no-go."
+   },
+   {
+    "kind": "Routine",
+    "text": "The list opens two weeks before launch. A one-hour meeting a week before covers only the lines that are not yet yes."
+   },
+   {
+    "kind": "Written rule",
+    "text": "Which gaps always stop a launch, such as a serious security hole. Other gaps need an owner and a date. Security, privacy and legal gaps also need a yes from whoever is responsible for that risk."
+   },
+   {
+    "kind": "Written rule",
+    "text": "Which launches need the review: new services and big changes, not routine updates."
+   }
+  ],
+  "status": {
+   "have": "Every new service or big change goes through the full checklist. Each line has one owner, an answer and evidence, risky gaps are agreed by the person responsible, and the business owner records go or no-go.",
+   "partial": "A checklist exists, but it leaves out areas such as privacy or accessibility, some launches skip it, lines have no owner or evidence, risky gaps go through without the right person's yes, or nobody records the decision.",
+   "missing": "The date decides. No list says what must be ready, and nobody is asked for a go or no-go."
+  },
+  "proof": [
+   {
+    "look_at": "Evidence behind yes",
+    "how": "For the latest launch, follow three lines marked yes. The runbook opens, a test alert reaches a phone, the support inbox gets an answer.",
+    "when": "After each launch, or every 6 months"
+   },
+   {
+    "look_at": "Gaps at launch",
+    "how": "List the lines still open on launch day. Each had an owner and a date, and was closed on time.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "The first two weeks",
+    "how": "List problems users found first. Decide whether a line on the checklist should change.",
+    "when": "Two weeks after each launch"
+   }
+  ],
+  "proof_example": "All three yes answers held up, and the test alert reached a phone in a minute. Two lines were open on launch day, and both closed that week. We added a line about weekend support.",
+  "small_team": "Keep the same list. One person may own several lines, but the business owner still makes the go or no-go decision."
+ },
+ "see_also": [
+  {
+   "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
+   "item": "Deployment Execution",
+   "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "covered"
+  }
+ ]
+}

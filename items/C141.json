@@ -1,0 +1,460 @@
+{
+ "id": "C141",
+ "number": "10.5",
+ "previous_numbers": [],
+ "area": "Government obligations",
+ "name": "Change management with central IT",
+ "what": "A one-page guide that tells a developer, for each change, whether the team's own pipeline is enough or central IT must approve, with the emergency path and the change freeze dates",
+ "needed_by": "Before first launch",
+ "owner_role": "Tech lead",
+ "notes": "Review suggested combining into 10.4",
+ "risk": {
+  "level": "Medium",
+  "text": "Changes either wait needlessly for central approval or skip it and clash with other systems."
+ },
+ "card": {
+  "story": "As a developer, I want a clear guide for each change so that I know whether my pipeline is enough, what to do in an emergency and when changes are frozen.",
+  "description": "The guide sorts each change onto one of three paths: ship through the team's pipeline, ask central IT first, or get a fast approval for an emergency and file the full record after. It also lists the freeze dates when only emergency changes go in. It works within the yearly agreement with central IT (10.4).",
+  "common": [
+   "ITIL change enablement",
+   "Change requests in the IT service tool, for example ServiceNow or Jira Service Management",
+   "Deployment approvals on the code host (GitHub, GitLab)",
+   "A shared calendar of change freezes"
+  ],
+  "open_source": [],
+  "decision": "Choose the questions that sort each change, who can approve an emergency at any hour, and when changes are frozen. The usual default is a one-page guide: changes inside the team's own services ship through the pipeline, changes to shared networks, identity or firewalls need central IT's approval, a named person, with a backup, approves emergencies, and freeze dates sit on a shared calendar. The tradeoff: a wider pipeline path ships faster but shows fewer risky changes to the people who own shared systems."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "10.5",
+  "name": "Change management with central IT",
+  "what": {
+   "answer": "Change management with central IT is a one-page guide that tells a developer, for any change, whether the team's own [[pipeline|pipeline]] is enough, whether central IT must approve first, and what to do in an emergency or a [[change-freeze|change freeze]].",
+   "category": "It is a process with a decision guide at its heart. Leaders set the limits once a year in the agreement with central IT (10.4); this guide applies them to each change. It sits between the team's [[pull-request|pull request]] flow and central IT's [[ticketing|ticketing system]].",
+   "analogy": "It is like a hospital's rule on which procedures a nurse may do alone and which need a doctor's sign-off: written down so nobody has to guess at 2am.",
+   "analogy_breaks": "Medical rules rarely change, but this guide is updated whenever a change category causes trouble or proves safe."
+  },
+  "context": {
+   "center": "Change decision guide",
+   "boxes": [
+    {
+     "label": "Developer",
+     "relation": "classifies the change",
+     "side": "left"
+    },
+    {
+     "label": "Pull request",
+     "relation": "records the decision",
+     "side": "left"
+    },
+    {
+     "label": "Team pipeline",
+     "relation": "ships routine changes",
+     "side": "right"
+    },
+    {
+     "label": "Change ticket",
+     "relation": "requests approval",
+     "side": "right"
+    },
+    {
+     "label": "Change board",
+     "relation": "approves the rest",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without a clear rule, developers guess: some file tickets for trivial fixes and wait, others skip approval for changes that touch shared systems and cause outages.",
+   "paragraphs": [
+    "The common framework for IT change, called [[itil|ITIL]], sorts changes into three kinds. A [[standard-change|standard change]] is already approved as a type. A [[normal-change|normal change]] is assessed on its own. An [[emergency-change|emergency change]] fixes something broken right now and gets a fast-track approval.",
+    "The categories are only useful if a developer can apply them in a minute. So the team turns them into a short guide with plain questions. Does this change touch only our own services? Does it change shared identity, network or firewall settings? Does it change what data we collect? The answers point to one of the three paths."
+   ],
+   "gains": [
+    "Developers know the path in a minute instead of asking around",
+    "Changes to shared systems reliably reach the people who own them",
+    "Emergency fixes have a fast path everyone knows, instead of an argument",
+    "Nobody ships a risky change on the busiest day of the year"
+   ],
+   "costs": [
+    "The guide needs updating as the team's systems grow",
+    "Some changes sit on a boundary and still need a judgment call",
+    "Filing [[normal-change|normal changes]] adds days to those releases"
+   ],
+   "before": "A developer changes a [[sso|single sign-on]] setting through the pipeline and locks staff out of three systems.",
+   "after": "The guide flags identity changes, a ticket goes to central IT, and the change is scheduled with the identity staff."
+  },
+  "who": {
+   "answer": "Developers use the guide on every change, central IT approves the changes it flags, and the tech lead keeps it current.",
+   "personas": [
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "uses the guide on every change",
+     "cares": "Knowing the path fast without asking.",
+     "frequency": "Daily"
+    },
+    {
+     "role": "Platform and operations lead",
+     "icon": "pipeline",
+     "interaction": "builds the guide's questions into the [[pull-request|pull request]] template",
+     "cares": "That the decision is recorded, not remembered.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "IT architecture and governance",
+     "icon": "list",
+     "interaction": "central IT's change manager handles the tickets the guide sends",
+     "cares": "Getting only the changes that truly need the board.",
+     "frequency": "Weekly"
+    },
+    {
+     "role": "Tech lead",
+     "icon": "gear",
+     "interaction": "owns the guide and settles disputes",
+     "cares": "That speed and safety stay in balance.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "Service owner",
+     "icon": "person",
+     "interaction": "never sees it but feels it when it fails",
+     "cares": "That a change elsewhere does not lock permit counter staff out.",
+     "frequency": "Only when something breaks"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Each [[pull-request|pull request]] answers a few questions; the answers and the freeze calendar decide whether it ships through the pipeline, waits for approval, or takes the emergency path.",
+   "zones": [
+    "Pull request",
+    "Central IT",
+    "Production"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "Answer questions",
+     "detail": "Shared systems? Data? Freeze on?"
+    },
+    {
+     "zone": 0,
+     "icon": "flag",
+     "title": "Label the change",
+     "detail": "change:standard or change:normal",
+     "arrow": "decides"
+    },
+    {
+     "zone": 0,
+     "icon": "eye",
+     "title": "Peer review",
+     "detail": "Reviewer checks the label too",
+     "arrow": "then",
+     "person": "Reviewer agrees"
+    },
+    {
+     "zone": 1,
+     "icon": "doc",
+     "title": "Open a ticket",
+     "detail": "Normal changes only, with plan",
+     "arrow": "if normal"
+    },
+    {
+     "zone": 1,
+     "icon": "check",
+     "title": "Board approves",
+     "detail": "Date and time window agreed",
+     "arrow": "weekly",
+     "person": "Change board"
+    },
+    {
+     "zone": 2,
+     "icon": "pipeline",
+     "title": "Pipeline deploys",
+     "detail": "Normal waits for ticket approval",
+     "arrow": "approved"
+    },
+    {
+     "zone": 2,
+     "icon": "alert",
+     "title": "Or: emergency path",
+     "detail": "Fast approval, record in 24h",
+     "arrow": "if outage"
+    }
+   ],
+   "walk": [
+    "The [[pull-request|pull request]] template asks three or four plain questions, such as whether the change touches shared identity or network settings. It links to the calendar of [[change-freeze|change freezes]]. The tech lead and central IT set those dates together, after asking service owners about their busiest days.",
+    "The developer adds a label for the change type based on the answers.",
+    "The reviewer checks the code and also checks that the label is right.",
+    "A [[normal-change|normal change]] gets a [[ticketing|ticket]] in central IT's system, with the plan and a way to undo it.",
+    "The change board approves it and sets a time window, often outside business hours and never inside a freeze.",
+    "The [[pipeline|pipeline]] reads the label and refuses to deploy a normal change until the ticket is approved.",
+    "For an outage, the [[emergency-change|emergency change]] path gets approval from a named emergency approver, often by phone, and the full ticket is filed within an agreed time. Some organizations allow approval after the fact for set cases; the guide says which."
+   ],
+   "edge_cases": [
+    "What if a developer labels a change wrongly? The reviewer is the first check, and the team's regular review of incidents is the second.",
+    "What if central IT never answers the ticket? The guide names an escalation contact and a waiting limit.",
+    "What if it is unclear which path applies? Pick the safer one and add the case to the guide afterward."
+   ]
+  },
+  "when": {
+   "answer": "It is needed from the first production release and is used on every change after that.",
+   "fit": [
+    "Any change heading to production",
+    "Changes that touch shared identity, network, firewall or data platforms",
+    "Fixes made during an outage",
+    "Changes that alter what personal data is collected",
+    "Changes planned near a [[change-freeze|change freeze]], such as year-end or a filing deadline, when only emergency changes go in"
+   ],
+   "nofit": [
+    "Work that stays in a developer's own branch or test environment",
+    "Settings in rented software that the vendor changes itself",
+    "Content edits made in a content system by staff authors"
+   ],
+   "alternative": "For content and vendor-run software, the owning office's own publishing or vendor process applies instead of the team's guide."
+  },
+  "example": {
+   "answer": "The guide sent a sign-in change to central IT instead of straight to production, and a one-day freeze kept it away from the permit counter's busiest day.",
+   "story": [
+    "Dev, a developer on the City of Alder Falls digital services team, needed to add a new sign-in option so contractors could apply for permits on behalf of businesses. The change touched the city's shared [[sso|single sign-on]] settings, not just the team's own service.",
+    "The [[pull-request|pull request]] template asked whether the change touched shared identity. Dev answered yes and labeled it a [[normal-change|normal change]]. The reviewer agreed.",
+    "A [[ticketing|ticket]] went to central IT. Staff at the permit counter used the same sign-in settings, and Monday was the deadline for a busy round of business license renewals, so it was on the calendar as a [[change-freeze|freeze]] day. The change was scheduled for Tuesday morning with central IT's identity staff on hand.",
+    "The change went out on Tuesday with no disruption. On Friday someone had merged the [[pull-request|pull request]] early by mistake, and the [[pipeline|pipeline]] refused to deploy it because the ticket was not yet approved. Carlos, the permits manager, never had to hear about it.",
+    "Without the guide, Dev would likely have shipped the change on Friday through the pipeline, as with every other release, and counter staff could have lost sign-in on renewal day."
+   ],
+   "timeline": [
+    {
+     "when": "Thursday",
+     "what": "Pull request labeled a normal change"
+    },
+    {
+     "when": "Thursday",
+     "what": "Ticket opened with central IT"
+    },
+    {
+     "when": "Friday",
+     "what": "Pipeline blocks an early deploy"
+    },
+    {
+     "when": "Monday",
+     "what": "Freeze day: renewals run undisturbed"
+    },
+    {
+     "when": "Tuesday 7am",
+     "what": "Change ships in agreed window"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "pipeline",
+    "term": "Pipeline",
+    "def": "An automated sequence of checks and deploy steps that runs every time code changes, for example in GitHub Actions, GitLab CI or Jenkins."
+   },
+   {
+    "slug": "pull-request",
+    "term": "Pull request",
+    "def": "A request on a code host such as GitHub, GitLab or Bitbucket to merge a set of changes. Teammates and automated checks review it before it is merged."
+   },
+   {
+    "slug": "ticketing",
+    "term": "Ticketing system",
+    "def": "The software central IT uses to track requests and changes, such as ServiceNow, Jira Service Management or Freshservice. Each request is called a ticket."
+   },
+   {
+    "slug": "itil",
+    "term": "ITIL",
+    "def": "A widely used framework of IT service practices, owned by PeopleCert; version 5 came out in 2026. Many central IT offices use its terms for change, incident and request."
+   },
+   {
+    "slug": "standard-change",
+    "term": "Standard change",
+    "def": "A low-risk, repeatable change approved in advance as a type, so each instance needs no separate approval."
+   },
+   {
+    "slug": "normal-change",
+    "term": "Normal change",
+    "def": "A change that is neither pre-approved nor an emergency, so it is assessed and approved on its own."
+   },
+   {
+    "slug": "emergency-change",
+    "term": "Emergency change",
+    "def": "A change needed right away to restore service or close a security hole. It gets a fast approval and is documented afterward."
+   },
+   {
+    "slug": "sso",
+    "term": "Single sign-on",
+    "def": "One shared login that lets staff use many systems without signing in to each one separately."
+   },
+   {
+    "slug": "change-freeze",
+    "term": "Change freeze",
+    "def": "A set period when only emergency changes may go live, because a failure then would hurt more than usual.",
+    "example": "for example, the week a yearly renewal deadline falls"
+   }
+  ],
+  "sources": [
+   {
+    "title": "Change types (ServiceNow documentation)",
+    "url": "https://www.servicenow.com/docs/r/it-service-management/change-management/change-types.html"
+   },
+   {
+    "title": "IT change management types (Atlassian)",
+    "url": "https://www.atlassian.com/itsm/change-management/types"
+   },
+   {
+    "title": "Capabilities: Streamlining change approval (DORA)",
+    "url": "https://dora.dev/capabilities/streamlining-change-approval/"
+   }
+  ],
+  "source_note": "Drawn from ServiceNow and Atlassian change type definitions and DORA's change approval research, read 23 December 2026; narrowed to the guide for each change on 25 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-17",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Core text made neutral"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Added practice notes (anti-patterns, key questions, signs, measure, depends on) and outside references"
+   },
+   {
+    "date": "2026-12-23",
+    "change": "Explainer rewritten for any group (Larkway or Alder Falls example)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Fixes from the expert review (fact, expert and editor checks, independently verified)"
+   },
+   {
+    "date": "2026-12-24",
+    "change": "Reviewed: expert review of every area, then the site-wide stage"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Narrowed to the guide for each change, the emergency path and freezes; the standing agreement stays in C140"
+   },
+   {
+    "date": "2026-12-25",
+    "change": "Reviewed: independent review of this round's changes applied"
+   },
+   {
+    "date": "2026-12-28",
+    "change": "Added setup guidance (kit step 6)"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "IT executive",
+  "last_reviewed": "2026-12-25",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "General practice",
+  "reach": "Any team",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "does": "tl",
+  "works_with": [
+   "arch",
+   "plat",
+   "dev"
+  ]
+ },
+ "fit": {
+  "applies_if": {
+   "any": [
+    "parent_org"
+   ]
+  },
+  "matters_more": []
+ },
+ "practice": {
+  "anti_patterns": [
+   "Changes blocked waiting for a weekly board",
+   "Going around the change process",
+   "Different rules for every team"
+  ],
+  "key_questions": [
+   "Which path does this change take, and who says so?",
+   "Who can approve an emergency change at night?",
+   "When are changes frozen, and where is that written?"
+  ],
+  "signs": [
+   "A developer can name the right path in a minute",
+   "Emergency changes are recorded within the set time",
+   "Nothing but emergency changes goes in during a freeze"
+  ],
+  "measure": "Days changes wait for central approval",
+  "depends_on": [
+   "C057",
+   "C140"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "A one-page guide with three paths: ship through the team's pipeline, ask central IT first, or use the emergency path. Three or four plain questions sort each change."
+   },
+   {
+    "kind": "Setting",
+    "text": "The pull request asks those questions, and the pipeline refuses a change that needs central approval until its ticket is approved."
+   },
+   {
+    "kind": "People",
+    "text": "A named emergency approver and a backup, reachable at any hour. The guide also names who to go to when a ticket is stuck, and after how long."
+   },
+   {
+    "kind": "Record",
+    "text": "A shared calendar of freeze dates, set with central IT after asking service owners about their busiest days."
+   },
+   {
+    "kind": "Routine",
+    "text": "After an emergency, the full record is filed within the agreed time."
+   }
+  ],
+  "status": {
+   "have": "Every change is sorted by the guide before it ships. Shared systems wait for central approval, emergencies have a reachable approver and a full record afterward, and only emergencies go in during a freeze.",
+   "partial": "There is a guide or an agreed habit, but some changes skip it, no emergency approver or backup is named, emergencies go unrecorded, or freeze dates are missing or ignored.",
+   "missing": "There is no guide, and each developer guesses or asks around whether central IT must approve."
+  },
+  "proof": [
+   {
+    "look_at": "A refused release",
+    "how": "On a test service, mark a harmless change as needing central approval, with no approved ticket. Try to release it. The pipeline refuses.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "A practice call",
+    "how": "Tell the emergency approvers that a practice call is coming that week. Call after hours, first the approver, then the backup. Note who answers and how fast.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Ten recent changes",
+    "how": "Compare what each one touched with the path it took and with the freeze dates. Any emergency has a full record, filed on time.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "The test release was refused. The approver missed the practice call and the backup answered in three minutes. Nine of ten changes took the right path, and the tenth led to a clearer question."
+ },
+ "see_also": []
+}
