@@ -1,6 +1,6 @@
 # Digital Operating Kit
 
-A free kit for deciding how your digital team will work. It lists 240 things a group needs to build, run, govern and staff digital products, in 14 areas, and the decision each one asks you to make.
+A free kit for deciding how your digital team will work. It lists 239 things a group needs to build, run, govern and staff digital products, in 14 areas, and the decision each one asks you to make.
 
 Use it for a whole company or one part of one. You tell it what kind of group you are, and it shows which capabilities apply to you.
 
