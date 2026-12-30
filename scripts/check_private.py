@@ -20,7 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 GENERAL = [
-    ('an email address', r'[\w.+-]+@(?!example\.|users\.noreply\.github\.com|noreply\.github\.com|anthropic\.com)[\w-]+(?:\.[\w-]+)*\.(?:com|org|net|gov|edu|io|us|uk)\b'),
+    ('an email address', r'(?<![\w.+-])(?!noreply@github\.com(?![\w.-]))[\w.+-]+@(?!example\.|users\.noreply\.github\.com|noreply\.github\.com|anthropic\.com)[\w-]+(?:\.[\w-]+)*\.(?:com|org|net|gov|edu|io|us|uk)\b'),
     ('a home folder path', r'/(?:Users|home)/(?!runner\b)[a-z][\w.-]+/'),
     ('a password manager reference', r'\bop://\w'),
     ('a private key', r'-----BEGIN [A-Z ]*PRIVATE KEY-----'),
