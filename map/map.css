@@ -23,13 +23,48 @@ h1{font-size:36px;line-height:1.15;font-weight:800;margin:0 0 6px;letter-spacing
 .state p{margin:0;color:var(--k-quiet)} .state .dot{font-size:14px} #chips{display:flex;flex-wrap:wrap;gap:8px}
 #chips button{min-height:32px;border:0;border-radius:16px;padding:4px 12px;background:var(--k-soft);font-size:14px;font-weight:600;cursor:pointer}
 #chips button:hover{background:var(--k-line)} #chips .all{background:none;color:var(--k-link);text-decoration:underline}
+/* how it is arranged */
+.views{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;padding-top:16px}
+.seg{display:flex;background:var(--k-soft);border-radius:12px;padding:3px} .seg button{border:0;background:none;border-radius:9px;min-height:44px;padding:0 16px;font-weight:600;cursor:pointer}
+.seg button:hover{background:var(--k-line)} .seg button[aria-pressed=true]{background:var(--k-ink);color:var(--k-card)}
+.pickone{display:flex;align-items:center;gap:8px;color:var(--k-quiet);font-size:15px} .pickone select{height:44px;border:1px solid var(--k-edge);border-radius:10px;padding:0 10px;background:var(--k-card);color:var(--k-ink)}
+#over{margin-bottom:20px} #over:empty{display:none} .say{margin:0 0 14px;font-size:15px;max-width:90ch}
+#over button{border:0;text-align:left;cursor:pointer}
+.sqs{display:flex;flex-wrap:wrap;gap:3px} .sqs i{width:11px;height:11px;border-radius:2px;background:var(--k-edge);opacity:.45} .sqs .r{background:var(--k-risk);opacity:1}
+.word{background:var(--k-t1);border-radius:6px;padding:5px 4px;text-align:center;font-size:13px;font-weight:700;line-height:1.2;display:grid;place-items:center} .word.gap{background:none;border:1.5px dashed var(--k-edge);font-weight:400;color:var(--k-quiet)}
+/* the path: eight steps, a line back to the start, and what holds all the time */
+.ruler,.path{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px} .ruler{margin-bottom:6px}
+.b{display:flex;flex-direction:column;background:var(--k-card)} .b b{font-size:18px;line-height:1.2;font-weight:800} .b small{font-size:13px;line-height:1.3;color:var(--k-quiet);margin-top:3px} .b .n{font-size:14px;font-weight:600;margin:6px 0}
+.path .b{background:var(--k-step);padding:14px 16px 16px 24px;margin-right:-10px;clip-path:polygon(0 0,calc(100% - 13px) 0,100% 50%,calc(100% - 13px) 100%,0 100%,13px 50%)} .path small{min-height:3.9em}
+.path .b:first-child{padding-left:14px;clip-path:polygon(0 0,calc(100% - 13px) 0,100% 50%,calc(100% - 13px) 100%,0 100%)} .path .b:last-child{margin-right:0}
+.b:hover b{text-decoration:underline;text-underline-offset:3px} .path .b:focus-visible{outline:0} .path .b:focus-visible b{outline:3px solid var(--k-accent);outline-offset:3px}
+.b[aria-pressed=true]{background:var(--k-ink);color:var(--k-card)} .b[aria-pressed=true] small{color:inherit} .b[aria-pressed=true] i{background:var(--k-card)} .b[aria-pressed=true] .r{background:color-mix(in srgb,var(--k-risk) 78%,var(--k-card))}
+.back{display:flex;align-items:center;gap:10px;margin:8px 0 14px;font-size:14px;color:var(--k-quiet)} .back:before,.back:after{content:"";flex:1;height:9px;border:solid var(--k-edge);border-width:0 0 2px 2px;border-radius:0 0 0 8px} .back:after{border-width:0 2px 2px 0;border-radius:0 0 8px 0}
+#over h2{font-size:18px;font-weight:800;margin:0 0 8px} #over h2 span{font-weight:400;color:var(--k-quiet);font-size:15px}
+.base{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px} .base .b{padding:12px 14px 14px;border-bottom:5px solid var(--k-edge)}
+/* steps by team: the picked team is dark, what it relies on is blue, what relies on it is gold */
+.scroll{overflow-x:auto} .bp{display:grid;grid-template-columns:clamp(104px,13vw,170px) minmax(0,1fr) minmax(0,1.18fr) repeat(6,minmax(0,1fr)) minmax(0,1.2fr);gap:3px;min-width:880px} .bp>*{min-width:0}
+.bp .h{font-weight:800;font-size:clamp(12.5px,1.5vw,16px);background:var(--k-step);padding:8px 5px;letter-spacing:-.02em;border-radius:6px 6px 0 0} .bp .h.u{background:var(--k-soft)}
+.bp .word{padding:5px 2px;font-size:clamp(11.5px,1.3vw,13px);letter-spacing:-.02em} .bp button,.bp .z{background:var(--k-card);padding:8px 7px;min-height:52px} .bp button{display:flex;flex-direction:column;gap:2px} .bp button:hover{box-shadow:inset 0 0 0 1.5px var(--k-edge)} .bp :focus-visible{outline-offset:-3px}
+.bp .t{position:sticky;left:0;z-index:1;font-weight:800;font-size:clamp(14px,1.5vw,16px);line-height:1.2;border-radius:8px 0 0 8px} .bp .t small{font-weight:400;font-size:13px;color:var(--k-quiet)}
+.bp .mine,.bp .mine:hover{box-shadow:inset 0 0 0 1.5px var(--k-ink)} .bp .on{background:var(--k-ink);color:var(--k-card)} .bp .on small{color:inherit}
+.bp i{width:10px;height:10px} .bp .mine i{opacity:1;background:var(--k-ink)} .bp .on i{opacity:1;background:var(--k-card)}
+i.in,i.out{flex:none;opacity:1!important;background:var(--k-link)!important} i.out{background:var(--k-gold)!important} i.in.out{background:linear-gradient(135deg,var(--k-link) 50%,var(--k-gold) 50%)!important}
+#pick{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;margin:0 0 14px} #pick h2{margin:0;font-size:24px;line-height:1.2} #pick p{margin:0;color:var(--k-quiet)} #pick .txt{min-height:32px}
+.lane{min-width:0;display:grid;gap:10px;align-content:start} .lane>h2{display:flex;gap:9px;align-items:center;margin:0;font-size:18px;line-height:1.3} .lane>h2 i{width:13px;height:13px;border-radius:3px;background:var(--k-ink)} .lane>p{margin:0;color:var(--k-quiet)}
+.nt{display:block;font-size:13px;color:var(--k-quiet);font-weight:400} .it.sel .nt{color:inherit}
+.tag{display:none;justify-self:start;background:var(--k-card);border-radius:6px;padding:1px 8px;font-size:13px;font-weight:700;margin-bottom:3px} .tag,.at,.ac{grid-column:-2} .ah:has(.tag) .an{grid-row:span 3}
+@media(max-width:1100px){.path .b{padding:12px 11px 14px 18px} .path .b:first-child{padding-left:10px} .path small{display:none} .path b{font-size:clamp(12.5px,1.6vw,16px)} .path .n{font-size:13px} .path i{width:9px;height:9px}}
+/* too narrow for eight arrows: the cards below say the same, so only they show */
+@media(max-width:860px){.strip{display:none} .tag{display:block} #over.p:not(:has(.say)){display:none}}
 /* the map */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px;align-items:start}
 .area{background:var(--k-card);border:1px solid var(--k-line);border-radius:14px;overflow:hidden;scroll-margin-top:76px}
 .area h2{margin:0;font-size:inherit}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px} 
 .ah{width:100%;display:grid;grid-template-columns:auto 1fr;gap:0 10px;align-items:center;text-align:left;border:0;padding:12px 14px;background:var(--tint);cursor:pointer}
 .an{grid-row:span 2;width:30px;height:30px;line-height:30px;border-radius:50%;background:var(--k-ink);color:var(--k-card);text-align:center;font-weight:800;font-size:14px}
-.at{font-size:18px;font-weight:800;line-height:1.25} .ac{font-size:14px;color:var(--k-quiet)}
+.ah.plain{grid-template-columns:1fr} .at{font-size:18px;font-weight:800;line-height:1.25} .ac{font-size:14px;color:var(--k-quiet)}
 .ah:focus-visible,.it:focus-visible{outline-offset:-3px}
 .ah{padding-right:40px;position:relative} .ah:after{content:"";position:absolute;right:18px;top:50%;width:9px;height:9px;border:solid var(--k-ink);border-width:0 2px 2px 0;transform:translateY(-70%) rotate(45deg)}
 .area:not(.shut) .ah:after{transform:translateY(-30%) rotate(225deg)} body.active .ah:after{display:none}
@@ -69,6 +104,7 @@ summary{cursor:pointer;font-weight:800;padding:12px 0} .hint{margin:0 0 14px;fon
 #pb details{border-top:1px solid var(--k-line);margin-top:20px} #pb details h3:first-of-type{margin-top:4px}
 @media(max-width:700px){
 .intro,.tools .in,main{padding-left:16px;padding-right:16px} .intro{padding-top:18px} h1{font-size:28px} .intro p{font-size:16px}
+.seg{display:grid;grid-template-columns:1fr 1fr;width:100%} .seg button{padding:0 8px} .pickone{width:100%} .pickone select{flex:1;min-width:0} .grid.three{grid-template-columns:minmax(0,1fr);gap:26px}
 .tools .in{flex-wrap:wrap;gap:8px} .find{flex:1 0 100%;max-width:none} .tb{flex:1 1 0} #bfilter{flex:0 0 auto}
 .grid{gap:10px} .it{min-height:44px;align-items:center} .area{scroll-margin-top:128px}
 .sheet,#panel{width:100vw}}
@@ -77,7 +113,8 @@ summary{cursor:pointer;font-weight:800;padding:12px 0} .hint{margin:0 0 14px;fon
 .intro,main{max-width:none;padding-left:0;padding-right:0} main{padding-bottom:0} .intro{padding-top:0;padding-bottom:0} h1{font-size:26px} .intro p{font-size:14px} .key{margin:4px 0;font-size:12px;max-width:none}
 /* says what the list was narrowed to; nothing to say when it was not */
 .state{min-height:0;padding:0 0 4px;font-size:12px} body:not(.narrowed) .state{display:none} #chips button{min-height:0;padding:1px 8px;font-size:12px;border:1px solid var(--k-line)} #chips .all{display:none}
-.area.shut ul{display:block} .grid{display:block;columns:3;column-gap:12px;margin-top:8px;padding:0 1px} .area{break-inside:auto;-webkit-box-decoration-break:clone;box-decoration-break:clone;margin-bottom:10px;border-radius:8px}
+.grid .nt{font-size:10px} #pick{margin:4px 0 0} #pick h2,.lane>h2{font-size:15px} #pick p{font-size:12px} #pick .txt{display:none} .lane{display:block} .lane>h2{margin-bottom:5px}
+.area.shut ul{display:block} .grid,.grid.three{display:block;columns:3;column-gap:12px;margin-top:8px;padding:0 1px} .area{break-inside:auto;-webkit-box-decoration-break:clone;box-decoration-break:clone;margin-bottom:10px;border-radius:8px}
 .ah{padding:6px 10px;break-inside:avoid;break-after:avoid} .area h2{break-after:avoid} .an{width:24px;height:24px;line-height:24px;font-size:12px} .at{font-size:14px} .ac{font-size:11px}
 .area ul{padding:3px 0} .area li{break-inside:avoid} .it{min-height:0;padding:2px 10px;gap:7px;font-size:11.5px;align-items:flex-start} .it.sel{background:none;color:inherit} .no{width:30px;font-size:11px}
 .box{display:inline-block;flex:none;width:12px;height:12px;margin-top:1px;border:1.5px solid var(--k-ink);border-radius:3px} .it .hr{width:8px;height:8px;margin-top:4px}}

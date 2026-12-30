@@ -1,5 +1,5 @@
-"""The capability map (site/index.html): every item in its area, one search box, two panels (team type, filters)
-and a detail panel. Layout is plain HTML so it fits any screen; colors come from the tokens in theme/theme.css."""
+"""The capability map (site/index.html): every item, arranged by path, team, subject or who decides, with one search box,
+two panels (team type, filters) and a detail panel. The page is built arranged by subject; map.js moves the rows. Layout is plain HTML so it fits any screen; colors come from the tokens in theme/theme.css."""
 import html, json, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
@@ -13,11 +13,20 @@ def load(name):
 
 F, RISK, C, PROFD = load('inventory.json'), load('risk.json'), load('cards.json'), load('fit.json')
 IROLES, LENS, PRAC, JIDX = load('item-roles.json'), load('lens.json'), load('practice.json'), load('journey-index.json')
-from lib.items import load_roles, role_id, role_text
-ROLEDEF = load_roles()
-AREAS = ['Product', 'Design and research', 'Engineering', 'Delivery pipeline', 'Cloud platform', 'Operations and SRE',
-         'Security and compliance', 'Data', 'Running the team', 'Government obligations', 'AI-native building',
-         'AI in the product', 'Quality', 'Data engineering and platform']
+from lib.items import load_roles, role_id, role_text, by_id, AREAS, STEPS, ALWAYS, TEAMS
+ROLEDEF, ITEMS = load_roles(), by_id()
+# The same eight steps in the words of four well-known models: [word, how many steps it covers]. An empty word is a step the model leaves out.
+WORDS = {
+    'devops': ['DevOps', [['Plan', 3], ['Code, build', 1], ['Test', 1], ['Release, deploy', 1], ['Operate', 1], ['Monitor', 1]],
+               'DevOps is about one change going round quickly. It has one word, plan, for the first three steps, and seven for the last five.'],
+    'sdlc': ['SDLC', [['Formation', 1], ['Requirements', 1], ['Design', 1], ['Construct', 1], ['Test', 1], ['Release', 1], ['Post implementation', 2]],
+             'SDLC, the software development life cycle, is about one project from start to handover. It matches the path almost step for step, but is usually drawn running once instead of looping.'],
+    'pdp': ['Product development', [['Framing', 1], ['Insights, focus', 1], ['Ideation, prototype, plan', 1], ['Deliver', 3], ['', 1], ['Evaluate', 1]],
+            'Product development is about one idea. It has six words for the first three steps, one word, deliver, for the next three, and nothing for running the service.'],
+    'dd': ['Double Diamond', [['Discover, define', 2], ['Develop', 1], ['Deliver', 3], ['', 2]],
+           'The Double Diamond is a design and research model. It learns about people first, then chooses which problem to solve, and it stops at delivery.']}
+for w in WORDS.values():
+    assert sum(n for _, n in w[1]) == len(STEPS), w[0] + ' must cover every step'
 TINT = [0, 1, 2, 3, 4, 3, 4, 1, 0, 3, 2, 1, 4, 3]
 esc = lambda s: html.escape(str(s), quote=True)
 # under the heading "Team type" the workshop's prefix is noise: "Software group: many products" reads "Many products"
@@ -32,7 +41,9 @@ for i, a in enumerate(AREAS):
         c, ir, L = C.get(nid, {}), IROLES[nid], LENS.get(nid, {})
         who = [ir['decides'], ir['does'], ir['approves']]
         high = RISK[nid]['level'] == 'High'
-        data[pid] = {"nid": nid, "name": r['Capability'], "area": a, "story": c.get('story', ''),
+        it = ITEMS[pid]
+        data[pid] = {"nid": nid, "name": r['Capability'], "area": a, "step": it['step'], "team": [ROLEDEF[role_id(ir[k])]['team'] for k in ('does', 'decides')],
+                     "deps": it['practice']['depends_on'], "story": c.get('story', ''),
                      "desc": c.get('description', r['What it means']), "tools": c.get('common', c.get('examples', [])),
                      "oss": c.get('open_source'), "decision": c.get('decision', ''), "risk": RISK[nid]['risk'], "level": RISK[nid]['level'],
                      "steps": [[x["n"], x["id"]] for x in JIDX.get(nid, [])], "lens": L, "fit": PROFD['item_fit'].get(nid, {}),
@@ -69,13 +80,14 @@ FIELDS = {
     '%LENS%': radios('comes_from', 'Where it comes from', LV['comes_from']) + radios('reach', 'Who else could use it', LV['reach']) + radios('travels', 'How it carries over to other work', LV['travels']),
 }
 js = lambda o: json.dumps(o, ensure_ascii=False).replace('</', '<\\/')
-FIELDS['%DATA%'] = js({'items': data, 'roles': {k: r['name'] for k, r in ROLEDEF.items()}, 'traits': {t['id']: t['short'] for t in PROFD['traits']},
+FIELDS['%WORDS%'] = ''.join(f'<option value="{k}">{esc(w[0])}</option>' for k, w in WORDS.items())
+FIELDS['%DATA%'] = js({'items': data, 'areas': AREAS, 'steps': list(STEPS.items()), 'always': list(ALWAYS.items()), 'teams': TEAMS, 'words': WORDS, 'roles': {k: r['name'] for k, r in ROLEDEF.items()}, 'traits': {t['id']: t['short'] for t in PROFD['traits']},
                        'presets': {p['id']: {'name': team(p['name']), 'traits': [t for t, v in p['traits'].items() if v]} for p in PROFD['presets']}})
 page = (ROOT / 'map/map.html').read_text()
 page = page.replace('/*%CSS%*/', (ROOT / 'map/map.css').read_text()).replace('/*%JS%*/', (ROOT / 'map/map.js').read_text())
 for k, v in FIELDS.items():
     page = page.replace(k, str(v))
 (ROOT / 'site/index.html').write_text(page)
-print('map', len(data), 'items', len(areas), 'areas')
+print('map', len(data), 'items', len(areas), 'areas', sum(d['step'] in STEPS for d in data.values()), 'on the path')
 
 import apply as _theme; _theme.run()
