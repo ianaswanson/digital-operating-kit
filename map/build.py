@@ -50,7 +50,7 @@ for i, a in enumerate(AREAS):
                      "who": [role_text(v, ROLEDEF) for v in who], "note": ir.get('note', ''), "lead": [role_id(v) for v in who if v], "ww": ir['works_with']}
         rows.append(f'<li><button type="button" class="it" id="i-{pid}" data-id="{pid}"><span class="box"></span><span class="no">{nid}</span>'
                     f'<span class="nm">{esc(r["Capability"])}</span>'
-                    '<span class="sr more"></span></button></li>')
+                    '<span class="sr more"></span><span class="sr hands"></span></button></li>')
     areas.append(f'<section class="area t{TINT[i]}" id="area-{i + 1}"><h2><button type="button" class="ah" aria-expanded="true"><span class="an">{i + 1}</span>'
                  f'<span class="at">{esc(a)}</span><span class="ac" data-all="{len(items)} items">{len(items)} items</span></button></h2><ul>{"".join(rows)}</ul></section>')
 
