@@ -5,7 +5,7 @@ Every example and the journey use these facts. Check here before writing a date,
 ## The company
 - A ride-hailing app in its second year: about 40 staff, three product teams, nineteen services. Brand color: teal.
 - The project is Scheduled rides for business. A company books airport rides for its staff up to seven days ahead, at an upfront price, on one monthly invoice.
-- Three small first wins shipped before it (C003). It is not the first win itself.
+- Three small first wins shipped before it (C005): a business sign-up page, a sales report and a cleaned airport pickup dataset. It is not a first win itself.
 
 ## The cast
 | Name | Role | Pronoun |
