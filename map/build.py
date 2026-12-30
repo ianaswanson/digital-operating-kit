@@ -40,7 +40,6 @@ for i, a in enumerate(AREAS):
         nid, pid = r['NID'], r['ID']
         c, ir, L = C.get(nid, {}), IROLES[nid], LENS.get(nid, {})
         who = [ir['decides'], ir['does'], ir['approves']]
-        high = RISK[nid]['level'] == 'High'
         it = ITEMS[pid]
         data[pid] = {"nid": nid, "name": r['Capability'], "area": a, "step": it['step'], "team": [ROLEDEF[role_id(ir[k])]['team'] for k in ('does', 'decides')],
                      "deps": it['practice']['depends_on'], "story": c.get('story', ''),
@@ -50,11 +49,10 @@ for i, a in enumerate(AREAS):
                      "anti": PRAC.get(nid, {}).get('anti_patterns', []), "ask": PRAC.get(nid, {}).get('key_questions', []),
                      "who": [role_text(v, ROLEDEF) for v in who], "note": ir.get('note', ''), "lead": [role_id(v) for v in who if v], "ww": ir['works_with']}
         rows.append(f'<li><button type="button" class="it" id="i-{pid}" data-id="{pid}"><span class="box"></span><span class="no">{nid}</span>'
-                    f'<span class="nm">{esc(r["Capability"])}</span>' + ('<span class="hr" title="High risk if missing"><span class="sr">, high risk if missing</span></span>' if high else '')
-                    + '<span class="sr more"></span></button></li>')
-    hi = sum(RISK[r['NID']]['level'] == 'High' for r in items)
+                    f'<span class="nm">{esc(r["Capability"])}</span>'
+                    '<span class="sr more"></span></button></li>')
     areas.append(f'<section class="area t{TINT[i]}" id="area-{i + 1}"><h2><button type="button" class="ah" aria-expanded="true"><span class="an">{i + 1}</span>'
-                 f'<span class="at">{esc(a)}</span><span class="ac" data-all="{len(items)} items, {hi} high risk">{len(items)} items, {hi} high risk</span></button></h2><ul>{"".join(rows)}</ul></section>')
+                 f'<span class="at">{esc(a)}</span><span class="ac" data-all="{len(items)} items">{len(items)} items</span></button></h2><ul>{"".join(rows)}</ul></section>')
 
 from lib.items import LENS as LV
 MEANS = {'Software': 'Born in software development.', 'General practice': 'Born in general management.', 'Government': 'Born in public-sector law and duty.',

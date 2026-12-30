@@ -2,7 +2,7 @@ const $=id=>document.getElementById(id),all=(s,r=document)=>[...r.querySelectorA
 const LENS=['comes_from','reach','travels'],D=K.items,ids=Object.keys(D),SAVE='kit-map-filters',ALL='All the time';
 const home=all('.area'),li={};all('.it').forEach(b=>li[b.dataset.id]=b.parentElement);
 const PATH=K.steps.map(s=>s[0]),VIEWS=['path','team','subject','role'];
-const blank=()=>({q:'',preset:'',traits:null,risk:false,role:'',help:false,comes_from:'',reach:'',travels:''});
+const blank=()=>({q:'',preset:'',traits:null,risk:'',role:'',help:false,comes_from:'',reach:'',travels:''});
 /* how it is arranged. pick is the step or team picked, at is one step inside that team */
 const plan=()=>({view:'path',pick:'',at:'',row:0,words:''});
 let S={...blank(),...plan()},sel=null,cur=null,ok=new Set(),laid='';
@@ -29,7 +29,7 @@ const ups={};ids.forEach(id=>D[id].deps.forEach(b=>(ups[b]=ups[b]||[]).push(id))
 /* one card of rows. rows are the page's own list items, moved here; copies are used where an item can show twice */
 function card(title,nodes,o){const s=el('section','area '+(o.tint||'t0')),h=el('h2'),b=el('button','ah'+(o.no?'':' plain'));b.type='button';
   if(o.no)b.append(el('span','an',o.no));if(o.tag)b.append(el('span','tag',o.tag));b.append(el('span','at',title),el('span','ac'));h.append(b);const u=el('ul');u.append(...nodes);s.append(h,u);
-  const n=nodes.length,hi=nodes.filter(x=>D[x.firstElementChild.dataset.id].level==='High').length;b.lastChild.dataset.all=n+(n===1?' item, ':' items, ')+hi+' high risk';s.classList.toggle('shut',small.matches);return s;}
+  const n=nodes.length;b.lastChild.dataset.all=n+(n===1?' item':' items');s.classList.toggle('shut',small.matches);return s;}
 function word(i){if(!S.words)return '';let n=0;for(const [w,c] of K.words[S.words][1]){n+=c;if(i<n)return w||'No word for this';}}
 function some(a){const n=a.map(id=>D[id].name);return n.slice(0,3).join('; ')+(n.length>3?', and '+(n.length-3)+' more':'');}
 function noted(node,t){if(t)node.querySelector('.nm').append(el('span','nt',t));return node;}
@@ -65,8 +65,8 @@ function over(){const o=$('over'),had=o.contains(document.activeElement)&&docume
   if(!ok.size)return;
   if(S.words&&(S.view==='path'||S.view==='team'))o.append(el('p','say',K.words[S.words][2]));
   const press=(b,key,on,f)=>{b.type='button';b.dataset.f=key;b.setAttribute('aria-pressed',on);b.onclick=()=>{f();draw();};};
-  if(S.view==='path'){const strip=el('div','strip'),box=([n,say])=>{const mine=ids.filter(id=>D[id].step===n),x=mine.filter(id=>ok.has(id)),hi=x.filter(id=>D[id].level==='High'),b=el('button','b');
-      press(b,n,S.pick===n,()=>S.pick=S.pick===n?'':n);b.disabled=!x.length;b.append(el('b','',n),el('small','',say),el('span','n',many(x,mine.length)+', '+hi.length+' high risk'),squares([...hi,...x.filter(id=>!hi.includes(id))],id=>D[id].level==='High'?'r':''));return b;};
+  if(S.view==='path'){const strip=el('div','strip'),box=([n,say])=>{const mine=ids.filter(id=>D[id].step===n),x=mine.filter(id=>ok.has(id)),b=el('button','b');
+      press(b,n,S.pick===n,()=>S.pick=S.pick===n?'':n);b.disabled=!x.length;b.append(el('b','',n),el('small','',say),el('span','n',many(x,mine.length)),squares(x,()=>''));return b;};
     if(S.words){const r=el('div','ruler');ruler(r);strip.append(r);}
     const p=el('div','path'),u=el('div','base'),h=el('h2','','Underneath, all the time ');p.append(...K.steps.map(box));u.append(...K.always.map(box));h.append(el('span','','true whether or not any work is moving'));
     strip.append(p,el('div','back','What you learn decides what you choose next'),h,u);o.append(strip);
@@ -90,7 +90,7 @@ function settle(){if(S.view==='path'){S.at='';if(!ids.some(id=>ok.has(id)&&D[id]
 function draw(){
   const T=S.traits?new Set(S.traits):null,q=S.q.trim().toLowerCase(),more=new Set();let off=0;ok=new Set();
   ids.forEach(id=>{const d=D[id],fits=!T||needs(d.fit,T);if(!fits)off++;
-    if(fits&&(!S.risk||d.level==='High')&&role(d)&&LENS.every(k=>!S[k]||d.lens[k]===S[k])&&finds(id,q)){ok.add(id);if(T&&(d.fit.matters_more||[]).some(t=>T.has(t)))more.add(id);}});
+    if(fits&&(!S.risk||d.level===S.risk)&&role(d)&&LENS.every(k=>!S[k]||d.lens[k]===S[k])&&finds(id,q)){ok.add(id);if(T&&(d.fit.matters_more||[]).some(t=>T.has(t)))more.add(id);}});
   settle();const now=[S.view,S.pick,S.at,S.row,S.words].join('|');if(now!==laid){arrange();laid=now;}
   all('#grid .it').forEach(b=>{const id=b.dataset.id,w=b.dataset.with;b.parentElement.hidden=!ok.has(id)||(w&&!w.split(',').some(x=>ok.has(x)));b.classList.toggle('up',more.has(id));b.querySelector('.more').textContent=more.has(id)?', matters more for your team':'';});
   const up=more.size;
@@ -117,7 +117,7 @@ function pack(){const g=$('grid'),as=all('.area:not([hidden])');if(small.matches
 addEventListener('resize',pack);if(document.fonts)document.fonts.ready.then(pack);
 function chips(T){const box=$('chips');box.textContent='';const add=(t,f)=>{const b=el('button','',t+' \u00d7');b.type='button';b.setAttribute('aria-label','Remove: '+t);b.onclick=()=>{f();sync();draw();};box.append(b);};
   if(T)add(S.preset?K.presets[S.preset].name:'Custom team type',()=>{S.preset='';S.traits=null;});
-  if(S.risk)add('High risk',()=>S.risk=false);
+  if(S.risk)add(S.risk+' risk if missing',()=>S.risk='');
   if(S.role)add(K.roles[S.role]+(S.help?', including helping':''),()=>{S.role='';S.help=false;});
   LENS.forEach(k=>{if(S[k])add(S[k],()=>S[k]='');});
   if(box.children.length>1){const b=el('button','all','Clear all');b.type='button';b.onclick=clearAll;box.append(b);}}
@@ -126,7 +126,7 @@ function clearAll(){S={...blank(),...keep()};sync();draw();}
 /* controls */
 function sync(){if($('q').value!==S.q)$('q').value=S.q;all('[name=preset]').forEach(r=>r.checked=S.traits&&!S.preset?false:r.value===S.preset);
   all('[name=trait]').forEach(c=>c.checked=!!S.traits&&S.traits.includes(c.value));if(S.traits&&!S.preset)$('traits').open=true;
-  $('frisk').checked=S.risk;$('frole').value=S.role;$('fhelp').checked=S.help;$('fhelp').disabled=!S.role;
+  $('frisk').value=S.risk;$('frole').value=S.role;$('fhelp').checked=S.help;$('fhelp').disabled=!S.role;
   LENS.forEach(k=>all('[name='+k+']').forEach(r=>r.checked=r.value===S[k]));if(LENS.some(k=>S[k]))$('lens').open=true;$('row').value=S.row;$('words').value=S.words;}
 all('#view button').forEach(b=>b.addEventListener('click',()=>{if(S.view===b.dataset.k)return;S.view=b.dataset.k;S.pick=S.at='';draw();}));
 $('row').addEventListener('change',e=>{S.row=+e.target.value;draw();});
@@ -136,7 +136,7 @@ $('q').addEventListener('input',e=>{S.q=e.target.value;draw();});
 all('[name=preset]').forEach(r=>r.addEventListener('change',()=>{preset(r.value);sync();draw();}));
 all('[name=trait]').forEach(c=>c.addEventListener('change',()=>{const t=all('[name=trait]:checked').map(x=>x.value);S.traits=t.length?t:null;
   const key=a=>[...a].sort().join();S.preset=t.length?Object.keys(K.presets).find(p=>key(K.presets[p].traits)===key(t))||'':'';sync();draw();}));
-$('frisk').addEventListener('change',e=>{S.risk=e.target.checked;draw();});
+$('frisk').addEventListener('change',e=>{S.risk=e.target.value;draw();});
 $('frole').addEventListener('change',e=>{S.role=e.target.value;if(!S.role)S.help=false;sync();draw();});
 $('fhelp').addEventListener('change',e=>{S.help=e.target.checked;draw();});
 LENS.forEach(k=>all('[name='+k+']').forEach(r=>r.addEventListener('change',()=>{S[k]=r.value;draw();})));
@@ -158,7 +158,7 @@ function open(id,focus,b){const d=D[id];if(!d)return;sel=id;cur=b||rowOf(id);mar
     else if(m.length)p.append(el('p','why','Matters more for your team because of: '+m.map(t=>K.traits[t]).join(', ')+'.'));}
   p.append(el('p','',d.desc));
   if(d.decision){const x=el('div','dec');section(x,'The decision to make',d.decision);p.append(x);}
-  p.append(el('h3','','If it is missing'));const lv=el('p','lv');if(d.level==='High')lv.append(el('span','hr'));lv.append(d.level+' risk');p.append(lv,el('p','',d.risk));
+  p.append(el('h3','','If it is missing'));p.append(el('p','lv',d.level+' risk'),el('p','',d.risk));
   [['Who decides?',d.who[0]],['Who does the work?',d.who[1]+(d.note?'. '+d.note:'')],['Who gives approval?',d.who[2]]].forEach(([t,v])=>section(p,t,v));
   section(p,'Who helps',d.ww.map(w=>K.roles[w]).join(', '));
   section(p,'Common tools and practices',d.tools);
@@ -178,7 +178,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sel&&!document.quer
 
 /* start: a link can name a group (?group=), an arrangement (?view=), a subject (#area-3) or an item (#C052); otherwise keep what this tab had */
 (function(){const url=new URLSearchParams(location.search),g=url.get('group'),v=url.get('view'),h=location.hash.slice(1);
-  if(g&&K.presets[g])preset(g);else{try{const s=JSON.parse(sessionStorage.getItem(SAVE)||'null');if(s)S={...blank(),...plan(),...s};if(!K.words[S.words])S.words='';S.row=S.row?1:0;if(S.preset&&!K.presets[S.preset])preset('');}catch(e){}}
+  if(g&&K.presets[g])preset(g);else{try{const s=JSON.parse(sessionStorage.getItem(SAVE)||'null');if(s)S={...blank(),...plan(),...s};if(!K.words[S.words])S.words='';if(!['High','Medium','Low'].includes(S.risk))S.risk='';S.row=S.row?1:0;if(S.preset&&!K.presets[S.preset])preset('');}catch(e){}}
   if(VIEWS.includes(v)&&v!==S.view){S.view=v;S.pick=S.at='';}if(!VIEWS.includes(S.view))S.view='path';if(/^area-\d+$/.test(h))S.view='subject';
   if(D[h]&&S.view==='team'){S.pick=team(h);S.at='';}if(D[h]&&S.view==='path')S.pick='';
   fold(small.matches);sync();draw();const a=$(h);if(a&&a.classList.contains('area')){a.classList.remove('shut');said();pack();a.scrollIntoView();}
