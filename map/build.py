@@ -13,7 +13,7 @@ def load(name):
 
 F, RISK, C, PROFD = load('inventory.json'), load('risk.json'), load('cards.json'), load('fit.json')
 IROLES, LENS, PRAC, JIDX = load('item-roles.json'), load('lens.json'), load('practice.json'), load('journey-index.json')
-from lib.items import load_roles, role_id, role_text, by_id, AREAS, STEPS, ALWAYS, TEAMS
+from lib.items import load_roles, role_id, role_text, by_id, AREAS, STEPS, ALWAYS, TEAMS, IMPORTANCE
 ROLEDEF, ITEMS = load_roles(), by_id()
 # The same eight steps in the words of four well-known models: [word, how many steps it covers]. An empty word is a step the model leaves out.
 WORDS = {
@@ -44,7 +44,7 @@ for i, a in enumerate(AREAS):
         data[pid] = {"nid": nid, "name": r['Capability'], "area": a, "step": it['step'], "team": [ROLEDEF[role_id(ir[k])]['team'] for k in ('does', 'decides')],
                      "deps": it['practice']['depends_on'], "story": c.get('story', ''),
                      "desc": c.get('description', r['What it means']), "tools": c.get('common', c.get('examples', [])),
-                     "oss": c.get('open_source'), "decision": c.get('decision', ''), "risk": RISK[nid]['risk'], "level": RISK[nid]['level'],
+                     "oss": c.get('open_source'), "decision": c.get('decision', ''), "risk": RISK[nid]['risk'], "imp": it['importance'],
                      "steps": [[x["n"], x["id"]] for x in JIDX.get(nid, [])], "lens": L, "fit": PROFD['item_fit'].get(nid, {}),
                      "anti": PRAC.get(nid, {}).get('anti_patterns', []), "ask": PRAC.get(nid, {}).get('key_questions', []),
                      "who": [role_text(v, ROLEDEF) for v in who], "note": ir.get('note', ''), "lead": [role_id(v) for v in who if v], "ww": ir['works_with']}
@@ -78,8 +78,10 @@ FIELDS = {
     '%LENS%': radios('comes_from', 'Where it comes from', LV['comes_from']) + radios('reach', 'Who else could use it', LV['reach']) + radios('travels', 'How it carries over to other work', LV['travels']),
 }
 js = lambda o: json.dumps(o, ensure_ascii=False).replace('</', '<\\/')
+many = lambda v: sum(d['imp'] == v for d in data.values())
+FIELDS['%IMPORTANCE%'] = ''.join(f'<label class="opt"><input type="checkbox" name="imp" value="{k}"><span><b>{k}</b> <i>{many(k)}</i><small>{esc(v)}</small></span></label>' for k, v in IMPORTANCE.items())
 FIELDS['%WORDS%'] = ''.join(f'<option value="{k}">{esc(w[0])}</option>' for k, w in WORDS.items())
-FIELDS['%DATA%'] = js({'items': data, 'areas': AREAS, 'steps': list(STEPS.items()), 'always': list(ALWAYS.items()), 'teams': TEAMS, 'words': WORDS, 'roles': {k: r['name'] for k, r in ROLEDEF.items()}, 'traits': {t['id']: t['short'] for t in PROFD['traits']},
+FIELDS['%DATA%'] = js({'items': data, 'areas': AREAS, 'steps': list(STEPS.items()), 'always': list(ALWAYS.items()), 'teams': TEAMS, 'words': WORDS, 'importance': IMPORTANCE, 'roles': {k: r['name'] for k, r in ROLEDEF.items()}, 'traits': {t['id']: t['short'] for t in PROFD['traits']},
                        'presets': {p['id']: {'name': team(p['name']), 'traits': [t for t, v in p['traits'].items() if v]} for p in PROFD['presets']}})
 page = (ROOT / 'map/map.html').read_text()
 page = page.replace('/*%CSS%*/', (ROOT / 'map/map.css').read_text()).replace('/*%JS%*/', (ROOT / 'map/map.js').read_text())

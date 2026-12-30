@@ -99,6 +99,21 @@ Two tests:
 
 The risk text must show the harm that earns the level. Changing a level can move the item in or out of the workshop, and a High item needs proof at least every 3 months.
 
+## Importance
+
+`importance` answers one question: if a group cannot put everything in place, what comes first? Take the levels in order and stop at the first that fits.
+
+1. **Essential**: needed before the first launch, and a lot rests on it. Leave it undone and many other capabilities cannot be decided or done properly. It is what the others stand on, not one serious safeguard among several. Keep it to about 25 to 30.
+2. **Important**: a gap could directly cause serious harm that is hard to undo, as High is described in "Risk levels".
+3. **Useful**: a gap costs real time, money or trust, but the group can recover.
+4. **Extra**: without it, work is slower or messier, and few people outside the team would notice.
+
+How many items name it in Builds on is a hint, not the answer: those links are only the ones someone wrote down.
+
+Risk and importance are different. Risk says how bad a gap could get, and sets how often proof is checked and what the workshop decides in the room. Importance says what to do first. A High risk item is always Essential or Important, and `check_items.py` checks that.
+
+The map shows importance in the side panel and as a filter. It does not mark or count it on the map itself, so that no level takes over the picture.
+
 ## Setup guidance
 
 `setup` says what being set up looks like and what proof to expect. Every active item has it since 28 December 2026. Write it for any new or merged item; an item without it shows no section. `check_items.py` checks the shape.

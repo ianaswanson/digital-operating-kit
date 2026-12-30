@@ -100,7 +100,7 @@ def main():
     if a.cmd == 'add':
         tmpl = active(items)[0]
         d = blank_like(tmpl, next_id(items), a.name)
-        d.update({'step': 'TODO', 'what': 'TODO', 'notes': '', 'needed_by': 'First 90 days', 'owner_role': 'TODO',
+        d.update({'step': 'TODO', 'importance': 'TODO', 'what': 'TODO', 'notes': '', 'needed_by': 'First 90 days', 'owner_role': 'TODO',
                   'risk': {'level': 'Medium', 'text': 'TODO'},
                   'card': {k: ('TODO' if isinstance(v, str) else []) for k, v in tmpl['card'].items()}})
         d['lifecycle']['history'] = [{'date': TODAY, 'change': 'Added to the inventory'}]

@@ -14,6 +14,7 @@ Fields
   owner_role      the name of the role that decides (the role inside roles.decides)
   notes           free text
   risk            {level: High|Medium|Low, text}; what each level means: "Risk levels" in docs/CHANGING.md
+  importance      what comes first if a group cannot do everything: one of IMPORTANCE (the rule: "Importance" in docs/CHANGING.md)
   card            {story, description, examples, common, open_source, decision}
   explainer       explainer page content (see explainers/SCHEMA.md), without nid/name
   lifecycle       {status: active|merged|split|retired, date, reason, replaced_by: [ids], history: [{date, change}]}
@@ -50,6 +51,9 @@ TEAMS = ['Product', 'Design and research', 'Engineering', 'Operations', 'Securit
 STATUSES = {'active', 'merged', 'split', 'retired'}
 NEEDED = {'Before first launch', 'First 90 days', 'First year'}
 LEVELS = {'High', 'Medium', 'Low'}
+# Most important first, with what each level means. Shown in the map's side panel and filter, never as marks on the map
+IMPORTANCE = {'Essential': 'Needed before launch, and a lot rests on it.', 'Important': 'A gap could cause serious harm that is hard to undo.',
+              'Useful': 'A gap costs time, money or trust, but you recover.', 'Extra': 'Without it, work is a bit slower or messier.'}
 SETUP_KINDS = {'Written rule', 'Setting', 'People', 'Routine', 'Tool', 'Record'}
 LENS = {'comes_from': ['Software', 'General practice', 'Government'],
         'reach': ['Any team', 'Technical teams', 'Software only'],
