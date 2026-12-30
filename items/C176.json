@@ -6,7 +6,7 @@
  "name": "Agent-ready services",
  "what": "Services usable by people's own AI agents through clean APIs",
  "needed_by": "First year",
- "owner_role": "Developer",
+ "owner_role": "Product lead",
  "notes": "Watch list: early idea, revisit yearly",
  "risk": {
   "level": "Medium",
@@ -87,12 +87,19 @@
    "after": "The assistant reads pickup zones from a published endpoint and gives today's."
   },
   "who": {
-   "answer": "The tech lead keeps it on the watch list, developers would build it, security approves what outside agents may call, and customers with AI assistants are the users.",
+   "answer": "The product lead decides how far to open up, the tech lead tracks the standards, developers build it, the security lead approves what outside agents may call, and customers with AI assistants are the users.",
    "personas": [
+    {
+     "role": "Product lead",
+     "icon": "flag",
+     "interaction": "decides each year to build more, wait or drop the idea",
+     "cares": "Meeting real demand, not a trend.",
+     "frequency": "Yearly"
+    },
     {
      "role": "Tech lead",
      "icon": "eye",
-     "interaction": "reviews the idea yearly against current standards",
+     "interaction": "reports on current standards for the yearly review",
      "cares": "Not building too early or too late.",
      "frequency": "Yearly"
     },
@@ -104,7 +111,7 @@
      "frequency": "If and when it starts"
     },
     {
-     "role": "IT security",
+     "role": "Security lead",
      "icon": "shield",
      "interaction": "approves what outside agents may call",
      "cares": "No outside agent able to book, pay or change records.",
@@ -174,7 +181,7 @@
      "title": "Review yearly",
      "detail": "Watch list: build, wait or drop",
      "arrow": "each year",
-     "person": "Tech lead"
+     "person": "Product lead"
     }
    ],
    "walk": [
@@ -184,7 +191,7 @@
     "Optionally, a thin [[mcp|MCP]] server wraps that API, so AI assistants that speak MCP see it as a set of tools. Several gateway products can now do this from an existing API.",
     "A short [[llms-txt|llms.txt]] file on the website tells AI agents where the API and documentation are.",
     "A customer's assistant calls the endpoint and gets the answer from the source instead of guessing from a web page.",
-    "Each year the tech lead checks where standards, identity rules and customer use have got to, and decides whether to build more, wait, or drop the idea."
+    "Each year the tech lead checks where standards, identity rules and customer use have got to, and the product lead decides whether to build more, wait, or drop the idea."
    ],
    "edge_cases": [
     "What about booking or paying through an agent? A customer can sign in and grant limited access, but consent to each purchase and who pays for mistakes need clear rules first.",
@@ -210,8 +217,8 @@
    "answer": "At Larkway, the yearly review led the team to publish one read-only airport pickup zone endpoint and keep everything else on the watch list.",
    "story": [
     "At the yearly watch-list review, Larkway's tech lead brings three facts: support chats increasingly mention customers' own AI assistants, the pickup zone lookup already has an internal API, and the company's gateway can expose an API as an [[mcp|MCP]] server.",
-    "The team decides on one small step. A developer publishes the pickup zone API as read-only with an [[openapi|OpenAPI]] file, puts it behind the gateway with a rate limit, and adds an [[llms-txt|llms.txt]] file pointing to it.",
-    "IT security approves it because it returns only public airport information and changes nothing.",
+    "The product lead decides on one small step. A developer publishes the pickup zone API as read-only with an [[openapi|OpenAPI]] file, puts it behind the gateway with a rate limit, and adds an [[llms-txt|llms.txt]] file pointing to it.",
+    "The security lead approves it because it returns only public airport information and changes nothing.",
     "Letting a company's travel assistant book scheduled rides through an agent is discussed and left on the watch list. A customer could sign in and give the agent limited access. But nobody can yet say how Larkway would show that a person agreed to a particular booking, or who pays if the agent books the wrong day.",
     "Without the watch list, the idea would either have been forgotten or built too far, too early, around standards that may still change."
    ],
@@ -305,11 +312,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "Tech lead",
+  "owner": "Product lead",
   "last_reviewed": "2026-12-24",
   "review_every_months": 6,
   "facts_to_recheck": []
@@ -326,7 +337,9 @@
   "travels": "Stays in software"
  },
  "roles": {
+  "decides": "pl",
   "does": "dev",
+  "approves": "",
   "works_with": [
    "tl",
    "sec"
@@ -376,7 +389,7 @@
    },
    {
     "kind": "Routine",
-    "text": "Once a year, the tech lead looks at standards, identity rules and customer use, and decides to build more, wait or drop the idea."
+    "text": "Once a year, the product lead and tech lead look at standards, identity rules and customer use, and the product lead decides to build more, wait or drop the idea."
    }
   ],
   "status": {

@@ -8,17 +8,17 @@
  "name": "Long-term ownership",
  "what": "Who maintains a service after launch, and after its builder leaves",
  "needed_by": "Before first launch",
- "owner_role": "IT executive",
+ "owner_role": "Technology executive",
  "notes": "Review suggested combining into 1.1",
  "risk": {
   "level": "High",
   "text": "Launched services go unpatched and decay once their builder moves on, until one breaks and nobody can fix it."
  },
  "card": {
-  "story": "As a service owner, I want a named owner for each service after launch so that it keeps working after the person who built it leaves.",
+  "story": "As a business owner, I want a named owner for each service after launch so that it keeps working after the person who built it leaves.",
   "description": "Long-term ownership names who maintains, patches and funds a service once it is live. It covers handover when the builder leaves and when a service should be retired.",
   "common": [
-   "Service ownership register",
+   "Business ownership register",
    "CODEOWNERS files on the code host (GitHub, GitLab)",
    "Handover pack and runbook",
    "Service retirement plan"
@@ -33,13 +33,13 @@
   "nid": "1.21",
   "name": "Long-term ownership",
   "what": {
-   "answer": "Long-term ownership means every live service has a named team and person responsible for maintaining, patching and funding it, written down where anyone can find it, and kept current when people leave.",
+   "answer": "Long-term ownership means every live service has a named team and person who maintain, patch and fund it, written down where anyone can find it, and kept current when people leave.",
    "category": "It is a practice backed by a record, usually a [[service-register|service register]] or [[software-catalog|software catalog]]. It sits after launch, next to the [[handover-pack|handover pack]] and the [[runbook|runbook]], and it connects the team to the business owner who asked for the service.",
    "analogy": "It is like a vehicle fleet register: every truck has an assigned unit, a maintenance schedule and a budget line, and a truck with no owner is pulled off the road.",
    "analogy_breaks": "A truck wears out visibly, but software decays silently as libraries age and security holes are found, so an unowned service can look fine until it fails."
   },
   "context": {
-   "center": "Service ownership",
+   "center": "Business ownership",
    "boxes": [
     {
      "label": "Business owner",
@@ -48,7 +48,7 @@
     },
     {
      "label": "Product lead",
-     "relation": "decides its future",
+     "relation": "keeps entries current",
      "side": "left"
     },
     {
@@ -90,12 +90,12 @@
    "after": "The register names the owner, the alert reaches her, and the fix is in by the afternoon."
   },
   "who": {
-   "answer": "The IT executive sets the rule, the product lead keeps each service's entry current, and the business owner funds and relies on what it protects.",
+   "answer": "The technology executive decides the rule, the product lead keeps each service's entry current, and the business owner funds and relies on what it protects.",
    "personas": [
     {
-     "role": "IT executive",
+     "role": "Technology executive",
      "icon": "building",
-     "interaction": "sets the rule that nothing launches without an owner",
+     "interaction": "decides the rule that nothing launches without an owner",
      "cares": "That the team's portfolio does not grow past what it can maintain.",
      "frequency": "Quarterly"
     },
@@ -114,7 +114,7 @@
      "frequency": "Weekly"
     },
     {
-     "role": "Service owner",
+     "role": "Business owner",
      "icon": "money",
      "interaction": "agrees to fund upkeep",
      "cares": "Knowing the yearly cost before saying yes to a new service.",
@@ -349,11 +349,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "IT executive",
+  "owner": "Technology executive",
   "last_reviewed": "2026-12-24",
   "review_every_months": 6,
   "facts_to_recheck": []
@@ -370,10 +374,11 @@
   "travels": "Human work"
  },
  "roles": {
-  "does": "dcio",
+  "decides": "te",
+  "does": "pl",
+  "approves": "",
   "works_with": [
-   "dso",
-   "pl"
+   "bo"
   ]
  },
  "fit": {

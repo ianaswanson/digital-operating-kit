@@ -6,14 +6,14 @@
  "name": "Databases and data services",
  "what": "Which main database the product uses, who upgrades it, how it stays up, and when to add a cache, a queue or file storage",
  "needed_by": "Before first launch",
- "owner_role": "Platform and operations lead",
+ "owner_role": "Tech lead",
  "notes": "The technical strategy (3.9) names the default stack and the hosting target (5.3) says where the code runs. This item covers the services that hold the data. Copies you can restore from are in backups (5.10)",
  "risk": {
   "level": "High",
   "text": "The one database everything depends on runs an old version that no longer gets security fixes, or stops with nothing ready to take its place, and the whole product stops with it."
  },
  "card": {
-  "story": "As a platform and operations lead, I want one main database with a named owner, a second copy ready to take over and a plan for upgrades so that a broken server or an old version does not stop the product.",
+  "story": "As a platform lead, I want one main database with a named owner, a second copy ready to take over and a plan for upgrades so that a broken server or an old version does not stop the product.",
   "description": "Most products need one main database, and changing it later is slow and costly. This item settles which one, who runs and upgrades it, and what happens when its server fails. It also sets the test for adding something beside it: a cache, a queue or file storage.",
   "common": [
    "Managed databases from a large cloud provider (for example Amazon RDS, Google Cloud SQL, Azure Database for PostgreSQL)",
@@ -88,12 +88,12 @@
    "after": "One database with a named owner, a standby, a weekly update hour and a date for the next big upgrade."
   },
   "who": {
-   "answer": "The platform lead runs it, the tech lead agrees on the choice, developers use it all day, and the business feels it first when it stops.",
+   "answer": "The tech lead decides which database to use and what may be added, the platform lead looks after it, developers use it all day, and the business feels it first when it stops.",
    "personas": [
     {
-     "role": "Platform and operations lead",
+     "role": "Platform lead",
      "icon": "database",
-     "interaction": "owns it, plans upgrades and tests the standby",
+     "interaction": "looks after it, plans upgrades and tests the standby",
      "cares": "No surprises from the one thing everything needs.",
      "frequency": "Monthly"
     },
@@ -112,7 +112,7 @@
      "frequency": "Daily"
     },
     {
-     "role": "Finance and budget",
+     "role": "Finance",
      "icon": "money",
      "interaction": "approves the cost of the standby",
      "cares": "What the extra money buys.",
@@ -147,7 +147,7 @@
      "title": "Name who runs it",
      "detail": "Provider: servers. You: the rest",
      "arrow": "then",
-     "person": "Platform lead owns it"
+     "person": "Platform lead runs it"
     },
     {
      "zone": 1,
@@ -218,7 +218,7 @@
   "example": {
    "answer": "At Larkway, practicing a database failure in January showed that the app would not reconnect by itself, so a real switch in June passed unnoticed.",
    "story": [
-    "By December the tech lead has settled that the booking service will use PostgreSQL. The platform lead has to settle everything around it. The team picks a managed service and pays for a [[standby|standby]] in a second data center. The head of Larkway for Business agrees: a company that cannot book for an afternoon may not come back.",
+    "By December the tech lead has settled that the booking service will use PostgreSQL. The platform lead does the work of setting it up and keeping it healthy. The team picks a managed service and pays for a [[standby|standby]] in a second data center. The head of Larkway for Business agrees: a company that cannot book for an afternoon may not come back.",
     "Next is the [[maintenance-window|maintenance window]]. Sunday night looks quietest, but nobody is on call then. The platform lead picks Wednesday from 3am to 4am, when few people book and on-call has started.",
     "In January the platform lead forces a [[failover|failover]] in staging. The database is back in just over a minute. The booking service still fails 14 minutes later, because it keeps using connections to the server that is gone. A developer makes it drop dead connections and try again. The second practice recovers with no one touching it.",
     "In February a load test finds slow price searches, and a developer suggests a [[cache|cache]]. An index fixes the search, so the team adds nothing. In April, when invoices are automated, the PDF files do go to [[file-storage|file storage]].",
@@ -340,11 +340,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "Platform and operations lead",
+  "owner": "Tech lead",
   "last_reviewed": "2026-12-25",
   "review_every_months": 6,
   "facts_to_recheck": [
@@ -363,9 +367,10 @@
   "travels": "Stays in software"
  },
  "roles": {
+  "decides": "tl",
   "does": "plat",
+  "approves": "",
   "works_with": [
-   "tl",
    "dev"
   ]
  },

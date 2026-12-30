@@ -85,7 +85,7 @@
    "after": "The guide flags identity changes, a ticket goes to central IT, and the change is scheduled with the identity staff."
   },
   "who": {
-   "answer": "Developers use the guide on every change, central IT approves the changes it flags, and the tech lead keeps it current.",
+   "answer": "The tech lead decides how changes are sorted and writes the guide, central IT approves the guide and the changes it flags, and developers use it on every change.",
    "personas": [
     {
      "role": "Developer",
@@ -95,28 +95,28 @@
      "frequency": "Daily"
     },
     {
-     "role": "Platform and operations lead",
+     "role": "Platform lead",
      "icon": "pipeline",
      "interaction": "builds the guide's questions into the [[pull-request|pull request]] template",
      "cares": "That the decision is recorded, not remembered.",
      "frequency": "Weekly"
     },
     {
-     "role": "IT architecture and governance",
+     "role": "Central IT",
      "icon": "list",
-     "interaction": "central IT's change manager handles the tickets the guide sends",
+     "interaction": "approves the guide, and its change manager handles the tickets",
      "cares": "Getting only the changes that truly need the board.",
      "frequency": "Weekly"
     },
     {
      "role": "Tech lead",
      "icon": "gear",
-     "interaction": "owns the guide and settles disputes",
+     "interaction": "decides how changes are sorted, writes the guide and settles disputes",
      "cares": "That speed and safety stay in balance.",
      "frequency": "Monthly"
     },
     {
-     "role": "Service owner",
+     "role": "Business owner",
      "icon": "person",
      "interaction": "never sees it but feels it when it fails",
      "cares": "That a change elsewhere does not lock permit counter staff out.",
@@ -184,7 +184,7 @@
     }
    ],
    "walk": [
-    "The [[pull-request|pull request]] template asks three or four plain questions, such as whether the change touches shared identity or network settings. It links to the calendar of [[change-freeze|change freezes]]. The tech lead and central IT set those dates together, after asking service owners about their busiest days.",
+    "The [[pull-request|pull request]] template asks three or four plain questions, such as whether the change touches shared identity or network settings. It links to the calendar of [[change-freeze|change freezes]]. The tech lead and central IT set those dates together, after asking business owners about their busiest days.",
     "The developer adds a label for the change type based on the answers.",
     "The reviewer checks the code and also checks that the label is right.",
     "A [[normal-change|normal change]] gets a [[ticketing|ticket]] in central IT's system, with the plan and a way to undo it.",
@@ -351,11 +351,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "IT executive",
+  "owner": "Tech lead",
   "last_reviewed": "2026-12-25",
   "review_every_months": 6,
   "facts_to_recheck": []
@@ -372,9 +376,10 @@
   "travels": "As code: machine-enforced"
  },
  "roles": {
+  "decides": "tl",
   "does": "tl",
+  "approves": "cit",
   "works_with": [
-   "arch",
    "plat",
    "dev"
   ]
@@ -425,7 +430,7 @@
    },
    {
     "kind": "Record",
-    "text": "A shared calendar of freeze dates, set with central IT after asking service owners about their busiest days."
+    "text": "A shared calendar of freeze dates, set with central IT after asking business owners about their busiest days."
    },
    {
     "kind": "Routine",

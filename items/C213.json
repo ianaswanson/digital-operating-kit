@@ -6,7 +6,7 @@
  "name": "Billing and payments",
  "what": "Taking payments, running subscriptions, sending invoices and receipts, handling refunds, cancellations, failed cards and sales tax or VAT, through a payment provider so card details never touch your servers",
  "needed_by": "Before first launch",
- "owner_role": "Tech lead",
+ "owner_role": "Business owner",
  "notes": "",
  "risk": {
   "level": "High",
@@ -87,8 +87,15 @@
    "after": "The provider retries the card, emails the customer, and the product limits access after the last failed try."
   },
   "who": {
-   "answer": "The tech lead builds the connection, finance reconciles the money (checks that every payment matches a customer), legal and finance settle tax, and customers pay and fix their own cards.",
+   "answer": "The business owner decides who the seller is, the tech lead builds the connection, finance approves the choice and reconciles the money (checks that every payment matches a customer), legal counsel advises on tax, and customers pay and fix their own cards.",
    "personas": [
+    {
+     "role": "Business owner",
+     "icon": "building",
+     "interaction": "decides who the legal seller is and which provider to use",
+     "cares": "Getting paid without taking on card and tax risk.",
+     "frequency": "At setup, then yearly"
+    },
     {
      "role": "Tech lead",
      "icon": "code",
@@ -97,16 +104,16 @@
      "frequency": "At setup, then per change"
     },
     {
-     "role": "Finance and budget",
+     "role": "Finance",
      "icon": "money",
-     "interaction": "reconciles payments, refunds and payouts",
+     "interaction": "approves the choice, and reconciles payments, refunds and payouts",
      "cares": "That every dollar is accounted for.",
      "frequency": "Monthly"
     },
     {
      "role": "Legal counsel",
      "icon": "doc",
-     "interaction": "works out with finance who the legal seller is and where tax is due",
+     "interaction": "advises on who the legal seller is and where tax is due",
      "cares": "That the company is not breaking tax rules.",
      "frequency": "At setup, then yearly"
     },
@@ -210,7 +217,7 @@
    "answer": "Using a [[hosted-checkout|hosted checkout]] and listening for [[webhook|webhooks]] meant a failed card was handled without anyone at Larkway chasing it.",
    "story": [
     "Larkway is about to sell its Business plan, which lets companies book scheduled airport rides and pay once a month. The tech lead connects the [[payment-provider|payment provider]]'s [[hosted-checkout|hosted checkout]], so Larkway never sees a card number.",
-    "Finance and the tax adviser decide that Larkway is the seller and uses the provider's tax tool. A [[merchant-of-record|merchant of record]] is not an option, because the ones they looked at accept only digital products and Larkway sells rides.",
+    "On the tax adviser's advice, the Head of Larkway for Business decides that Larkway is the seller. Finance approves, and Larkway uses the provider's tax tool. A [[merchant-of-record|merchant of record]] is not an option, because the ones they looked at accept only digital products and Larkway sells rides.",
     "In the third month, one company's card expires. The provider retries it three times over two weeks and emails that company's travel manager, who updates the card after the second email. Nobody at Larkway has to do anything.",
     "At year end, finance matches every payment and refund to a company from the provider's reports.",
     "Had the team built its own card form, it would have taken on the card security duties itself, and the expired card would have needed someone to notice."
@@ -322,11 +329,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "Tech lead",
+  "owner": "Business owner",
   "last_reviewed": "2026-12-24",
   "review_every_months": 6,
   "facts_to_recheck": [
@@ -345,9 +356,10 @@
   "travels": "Practice travels"
  },
  "roles": {
+  "decides": "bo",
   "does": "tl",
+  "approves": "fin",
   "works_with": [
-   "fin",
    "legal",
    "sec"
   ]
@@ -387,7 +399,7 @@
   "in_place": [
    {
     "kind": "Written rule",
-    "text": "Who the seller is: you, with a payment provider and a tax tool, or a merchant of record. Finance and a tax adviser agree on it, and on where sales tax is due."
+    "text": "Who the seller is: you, with a payment provider and a tax tool, or a merchant of record. The business owner decides it with a tax adviser, and finance approves it, along with where sales tax is due."
    },
    {
     "kind": "Tool",

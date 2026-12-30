@@ -6,7 +6,7 @@
  "name": "Independent tests for agent code",
  "what": "Tests for agent-written code are written or checked by someone other than that agent",
  "needed_by": "Before first launch",
- "owner_role": "Developer",
+ "owner_role": "Tech lead",
  "notes": "Stops an agent grading its own homework",
  "risk": {
   "level": "High",
@@ -88,12 +88,12 @@
    "after": "Tests written from the business owner's criteria fail on the agent's first attempt, and the mistake is found that day."
   },
   "who": {
-   "answer": "The platform lead sets the rule, developers arrange the separation, reviewers watch test changes, and the business owner gets rules that match what was agreed.",
+   "answer": "The tech lead decides who tests agent code, developers write the tests or arrange the separation, reviewers watch test changes, and the business owner gets rules that match what was agreed.",
    "personas": [
     {
-     "role": "Platform and operations lead",
+     "role": "Platform lead",
      "icon": "shield",
-     "interaction": "sets the rule in the agent instructions and standard",
+     "interaction": "sets up the checks that block changes to agreed tests",
      "cares": "That no agent grades its own homework.",
      "frequency": "A few times a year"
     },
@@ -107,7 +107,7 @@
     {
      "role": "Tech lead",
      "icon": "eye",
-     "interaction": "reads the test changes first, then approves the code",
+     "interaction": "decides the rule, reads the test changes first, then approves the code",
      "cares": "Any test deleted, skipped or loosened.",
      "frequency": "Every agent pull request"
     },
@@ -119,7 +119,7 @@
      "frequency": "Every feature"
     },
     {
-     "role": "Service owner",
+     "role": "Business owner",
      "icon": "building",
      "interaction": "relies on rules built as they were agreed",
      "cares": "That spending limits and invoices match each customer's contract.",
@@ -329,6 +329,10 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
@@ -350,9 +354,10 @@
   "travels": "Stays in software"
  },
  "roles": {
+  "decides": "tl",
   "does": "dev",
+  "approves": "",
   "works_with": [
-   "tl",
    "plat",
    "pl"
   ]

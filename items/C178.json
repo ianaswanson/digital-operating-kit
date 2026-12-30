@@ -85,7 +85,7 @@
    "after": "This week's quality owner tries it on a phone, notes what they checked, and approves the release."
   },
   "who": {
-   "answer": "One team member holds the role each release, developers own the automated tests, a tester or quality engineer, if there is one, coaches the owner and explores the risky parts, and the business owner relies on the sign-off.",
+   "answer": "The tech lead decides who can say no to a release and sets up the rotation. One team member, often a developer, is the quality owner for each release, developers write the automated tests, a tester or quality engineer, if there is one, coaches the owner, and the business owner relies on the result.",
    "personas": [
     {
      "role": "Data engineer",
@@ -97,14 +97,14 @@
     {
      "role": "Developer",
      "icon": "code",
-     "interaction": "builds the change and its automated tests",
+     "interaction": "builds the change and its tests, and takes turns as quality owner",
      "cares": "That review feedback arrives before release day, not on it.",
      "frequency": "Daily"
     },
     {
      "role": "Tech lead",
      "icon": "shield",
-     "interaction": "configures the approval rules and the rotation",
+     "interaction": "decides the approval rules and sets up the rotation",
      "cares": "That nobody approves their own work.",
      "frequency": "A few times a year"
     },
@@ -116,7 +116,7 @@
      "frequency": "Every piece of work"
     },
     {
-     "role": "Service owner",
+     "role": "Business owner",
      "icon": "building",
      "interaction": "never sees it but feels it when it fails",
      "cares": "That new business prices show correctly the morning they start.",
@@ -184,7 +184,7 @@
     }
    ],
    "walk": [
-    "The team agrees on a rotation. Each week one person, developer or not, is the quality owner. They join early, asking what could go wrong when work is planned, not only at the end. Designers and data staff often catch different problems from developers.",
+    "The tech lead sets up a rotation with the team. Each week one person, developer or not, is the quality owner. They join early, asking what could go wrong when work is planned, not only at the end. Designers and data staff often catch different problems from developers.",
     "A change merges only after its automated tests pass. Those tests stay the developers' job; the owner does not rewrite them.",
     "The [[deployment-pipeline|deployment pipeline]] puts the exact build into [[staging|staging]] so the owner tests what will actually ship.",
     "The owner gets a notification. They check the change against its [[acceptance-criteria|acceptance criteria]], try it on a phone, and spend a few minutes of [[exploratory-testing|exploratory testing]] looking for anything odd.",
@@ -329,6 +329,10 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
@@ -350,9 +354,11 @@
   "travels": "Practice travels"
  },
  "roles": {
-  "does": "tl",
+  "decides": "tl",
+  "does": "pick:dev",
+  "approves": "",
+  "note": "The quality owner for that release. It can rotate.",
   "works_with": [
-   "dev",
    "pl",
    "qa"
   ]

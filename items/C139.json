@@ -8,7 +8,7 @@
  "name": "Accessibility law: scope, statement and complaints",
  "what": "A short list of the accessibility laws and contract terms that apply to each service, a public accessibility statement, and a named person who answers complaints",
  "needed_by": "Before first launch",
- "owner_role": "Service owner",
+ "owner_role": "Business owner",
  "notes": "The level to meet is set in 2.2 and testing is in 2.3. This item covers the legal part",
  "risk": {
   "level": "High",
@@ -24,7 +24,7 @@
    "A written complaint procedure with reply times"
   ],
   "open_source": [],
-  "decision": "Choose who confirms which laws apply, who owns the statement, and how fast complaints get an answer. The usual default is that legal counsel confirms the list before launch and each year, and the service owner publishes one statement per service, reviews it at each big release and answers reports within a few working days. The tradeoff: a statement that names real gaps helps customers and shows good faith, but it puts those gaps in public, so each one needs a workaround and a fix date, and some laws also require telling an authority."
+  "decision": "Choose who confirms which laws apply, who owns the statement, and how fast complaints get an answer. The usual default is that legal counsel confirms the list before launch and each year, and the business owner publishes one statement per service, reviews it at each big release and answers reports within a few working days. The tradeoff: a statement that names real gaps helps customers and shows good faith, but it puts those gaps in public, so each one needs a workaround and a fix date, and some laws also require telling an authority."
  },
  "explainer": {
   "setting": "neutral",
@@ -32,7 +32,7 @@
   "name": "Accessibility law: scope, statement and complaints",
   "what": {
    "answer": "This is the legal side of accessibility: knowing which laws apply to your service, publishing an [[accessibility-statement|accessibility statement]], and answering people who report a barrier.",
-   "category": "It is a legal and customer care duty, owned by whoever owns the service. It sits next to two other items. The level to meet is chosen in Accessibility standard (WCAG) (2.2), and the checks are done in Accessibility and device testing (2.3).",
+   "category": "It is a legal and customer care duty, looked after by the business owner of the service. It sits next to two other items. The level to meet is chosen in Accessibility standard (WCAG) (2.2), and the checks are done in Accessibility and device testing (2.3).",
    "analogy": "It is like the notice by a building entrance that says where the ramp is, which elevator is out of order and who to call.",
    "analogy_breaks": "A building has one address and one set of rules. An online service can be used from many places, each with its own law."
   },
@@ -87,24 +87,24 @@
    "after": "The customer writes to the address in the statement and gets a readable copy the same day."
   },
   "who": {
-   "answer": "The service owner publishes the statement and answers for complaints, legal counsel confirms the laws, and the designer supplies the test results.",
+   "answer": "The business owner decides who answers reports and how fast, and writes and publishes the statement. Legal counsel confirms the laws and approves the statement, and the designer supplies the test results.",
    "personas": [
     {
-     "role": "Service owner",
+     "role": "Business owner",
      "icon": "person",
-     "interaction": "publishes the statement and owns replies",
+     "interaction": "decides who answers reports and how fast, and publishes the statement",
      "cares": "No surprises, and no report left waiting.",
      "frequency": "Each release"
     },
     {
      "role": "Legal counsel",
      "icon": "building",
-     "interaction": "confirms which laws and contracts apply",
+     "interaction": "confirms which laws and contracts apply, and approves the statement",
      "cares": "That every public claim is true.",
      "frequency": "Before launch, then yearly"
     },
     {
-     "role": "Designer and researcher",
+     "role": "Designer",
      "icon": "eye",
      "interaction": "lists the known gaps from testing",
      "cares": "That gaps get fixed, not only listed.",
@@ -127,7 +127,7 @@
    ]
   },
   "how": {
-   "answer": "Legal counsel lists the laws, the service owner publishes a statement built from real test results, and every report gets a reply, a workaround and a fix.",
+   "answer": "Legal counsel lists the laws, the business owner publishes a statement built from real test results, and every report gets a reply, a workaround and a fix.",
    "zones": [
     "Find out",
     "Publish",
@@ -168,7 +168,7 @@
      "title": "Publish it",
      "detail": "Footer link and app store page",
      "arrow": "approve",
-     "person": "Service owner"
+     "person": "Legal counsel approves"
     },
     {
      "zone": 2,
@@ -186,11 +186,11 @@
     }
    ],
    "walk": [
-    "The service owner writes down what decides the law: where customers are, whether they are consumers, businesses or the public, how big the organization is, and what contracts promise.",
+    "The business owner writes down what decides the law: where customers are, whether they are consumers, businesses or the public, how big the organization is, and what contracts promise.",
     "Legal counsel turns that into one dated page: each law or contract, what it asks for, and which services it covers. It is checked each year and before entering a new market.",
     "The designer lists the known gaps from the latest tests, measured against the level chosen in Accessibility standard (WCAG) (2.2).",
-    "The service owner writes the [[accessibility-statement|accessibility statement]]: the standard used, each known gap with a workaround and a fix date, how to report a problem, how fast to expect a reply, where to complain if that does not help, and the date. Where a law sets the wording, that wording is used.",
-    "Legal counsel reads it, the service owner approves it, and it goes live with the service, linked from every page and from the app store listing.",
+    "The business owner writes the [[accessibility-statement|accessibility statement]]: the standard used, each known gap with a workaround and a fix date, how to report a problem, how fast to expect a reply, where to complain if that does not help, and the date. Where a law sets the wording, that wording is used.",
+    "Legal counsel approves it, the business owner publishes it, and it goes live with the service, linked from every page and from the app store listing.",
     "Each report goes to a named person, the same day if it arrives by phone or the general problem form. The customer gets a reply in the promised time and, where possible, another way to do the task that day.",
     "The barrier goes on the backlog with a date. Once it is fixed, the team tells the customer and updates the statement."
    ],
@@ -368,11 +368,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "Service owner",
+  "owner": "Business owner",
   "last_reviewed": "2026-12-24",
   "review_every_months": 6,
   "facts_to_recheck": [
@@ -395,12 +399,15 @@
   "travels": "Human work"
  },
  "roles": {
-  "does": "dso",
+  "decides": "bo",
+  "does": "pick:bo",
+  "approves": "legal",
+  "note": "One person publishes the statement and answers complaints.",
   "works_with": [
-   "legal",
-   "dr",
+   "ds",
    "sup",
-   "pl"
+   "pl",
+   "ax"
   ]
  },
  "fit": {
@@ -442,7 +449,7 @@
    },
    {
     "kind": "People",
-    "text": "A service owner who approves the statement, and a named person who answers reports."
+    "text": "A business owner who writes and publishes the statement, legal counsel who approves it, and a named person who answers reports."
    },
    {
     "kind": "Written rule",

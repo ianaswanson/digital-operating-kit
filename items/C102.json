@@ -6,7 +6,7 @@
  "name": "Two owners and emergency access",
  "what": "Every critical account (code host, cloud, billing, domains, identity, app stores, paging, AI admin) has two owners, a team mailbox and a tested emergency login",
  "needed_by": "Before first launch",
- "owner_role": "Platform and operations lead",
+ "owner_role": "Security lead",
  "notes": "",
  "risk": {
   "level": "High",
@@ -85,12 +85,12 @@
    "after": "The second owner adds the contractor in two minutes, and the [[shared-mailbox|team mailbox]] gets the confirmation."
   },
   "who": {
-   "answer": "The platform lead keeps the list, two people per account hold the keys, IT security holds the deepest [[emergency-access-account|emergency logins]], and finance co-owns billing.",
+   "answer": "The security lead decides how many owners and emergency logins there are and watches for their use. The platform lead keeps the list and sets up the [[emergency-access-account|emergency logins]], two people per account hold the keys, and finance co-owns billing.",
    "personas": [
     {
-     "role": "Platform and operations lead",
+     "role": "Platform lead",
      "icon": "shield",
-     "interaction": "keeps the owner list and runs the quarterly test",
+     "interaction": "keeps the owner list, sets up the emergency logins and runs the quarterly test",
      "cares": "That every critical account has two owners who can actually sign in.",
      "frequency": "Quarterly, and at every staff change"
     },
@@ -102,21 +102,21 @@
      "frequency": "Rarely, but it matters on the bad day"
     },
     {
-     "role": "IT security",
+     "role": "Security lead",
      "icon": "key",
-     "interaction": "configures the [[emergency-access-account|emergency accounts]] and watches their alert",
+     "interaction": "decides the rule and watches the [[emergency-access-account|emergency accounts']] alert",
      "cares": "That [[emergency-access-account|emergency logins]] are used only in real emergencies.",
      "frequency": "Every alert, and every 90 days"
     },
     {
-     "role": "Finance and budget",
+     "role": "Finance",
      "icon": "money",
      "interaction": "co-owns the cloud and domain billing",
      "cares": "That invoices and card changes never stall on one person.",
      "frequency": "Monthly"
     },
     {
-     "role": "Service owner",
+     "role": "Business owner",
      "icon": "building",
      "interaction": "never sees it but feels it when it fails",
      "cares": "That the business portal's web address never lapses.",
@@ -159,7 +159,7 @@
      "title": "Create break-glass",
      "detail": "2 accounts outside normal rules",
      "arrow": "in identity",
-     "person": "IT security"
+     "person": "Platform lead creates"
     },
     {
      "zone": 2,
@@ -195,7 +195,7 @@
     "The platform lead lists every account whose loss would stop work: the code host, cloud accounts and their top-level logins, billing, the [[identity-provider|identity provider]]'s top admin, the [[domain-registrar|domain registrar]] and DNS host, the [[password-manager|password manager]], mobile app store developer accounts, paging and AI tool admin consoles. For an app, include who can reach its signing keys (4.14).",
     "Each account gets a second named owner. On GitHub, for example, that means two people with the [[organization-owner|organization owner]] role.",
     "Recovery and billing email points to a [[shared-mailbox|team mailbox]], not a personal inbox, so password resets and renewal notices reach whoever is working. Domains are registered in the organization's legal name, with transfer lock on (5.14).",
-    "IT security creates two [[emergency-access-account|emergency access accounts]] in the [[identity-provider|identity provider]] and the cloud account. They are kept out of sign-in rules that could block them and do not depend on any one outside system.",
+    "The platform lead creates two [[emergency-access-account|emergency access accounts]] in the [[identity-provider|identity provider]] and the cloud account. They are kept out of sign-in rules that could block them and do not depend on any one outside system.",
     "Each account signs in with a [[passkey|passkey]] on a hardware key. The keys sit in two safes in different places, and only named people know the combinations.",
     "Any sign-in to an [[emergency-access-account|emergency account]] sends a top-priority alert to administrators, so drills, real uses and misuse are all seen.",
     "At least every 90 days, two people open a safe, sign in, perform one admin task and log the result. They also confirm who may open the safes.",
@@ -204,7 +204,7 @@
    "edge_cases": [
     "What if an [[emergency-access-account|emergency account]] is used and nobody expected it? The alert goes out, the sign-in logs are kept, and the team reviews whether it was a drill, a real emergency or misuse.",
     "What if a vendor allows only one owner? The login belongs to the [[shared-mailbox|team mailbox]], it is stored in a shared [[password-manager|password manager]] vault that two people can open, and the exception goes on the list.",
-    "What if both owners leave at once? That is the case the [[emergency-access-account|emergency accounts]] cover, and why the quarterly test matters."
+    "What if both owners leave at once? The [[emergency-access-account|emergency accounts]] cover that case."
    ]
   },
   "when": {
@@ -220,7 +220,7 @@
     "Low-stakes tools a person could recreate in an hour",
     "Systems a parent organization's central IT already manages with its own emergency process"
    ],
-   "alternative": "For low-stakes tools, teams sign in through the organization's [[sso|single sign-on]], so IT security can restore access without a separate [[emergency-access-account|emergency login]]."
+   "alternative": "For low-stakes tools, teams sign in through the organization's [[sso|single sign-on]], so the platform lead can restore access without a separate [[emergency-access-account|emergency login]]."
   },
   "example": {
    "answer": "A broken sign-in rule locked every admin out of the cloud console the evening before a busy conference weekend, and an [[emergency-access-account|emergency account]] fixed it in ten minutes.",
@@ -355,11 +355,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "Platform and operations lead",
+  "owner": "Security lead",
   "last_reviewed": "2026-12-24",
   "review_every_months": 6,
   "facts_to_recheck": []
@@ -376,9 +380,10 @@
   "travels": "As code: machine-enforced"
  },
  "roles": {
+  "decides": "sec",
   "does": "plat",
+  "approves": "",
   "works_with": [
-   "sec",
    "fin",
    "dev"
   ]

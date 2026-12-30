@@ -6,7 +6,7 @@
  "name": "Backfills and reprocessing",
  "what": "A safe, repeatable way to reload history when logic changes or a feed was missing",
  "needed_by": "First 90 days",
- "owner_role": "Data engineer",
+ "owner_role": "Data lead",
  "notes": "Added 22 Dec 2026. Applies when the team runs its own data platform or lake.",
  "risk": {
   "level": "Medium",
@@ -88,7 +88,7 @@
    "after": "Rerunning March replaces March and leaves other months untouched."
   },
   "who": {
-   "answer": "Data engineers design for it and run backfills, the data lead approves large ones, and business owners are told when history changes.",
+   "answer": "The data lead decides when past numbers change, data engineers design for it and run backfills, and business owners are told when history changes.",
    "personas": [
     {
      "role": "Data engineer",
@@ -100,7 +100,7 @@
     {
      "role": "Data lead",
      "icon": "person",
-     "interaction": "approves backfills that change published numbers",
+     "interaction": "decides if a rule applies to the past, and approves backfills of published numbers",
      "cares": "No silent changes to reported figures.",
      "frequency": "When needed"
     },
@@ -112,7 +112,7 @@
      "frequency": "When needed"
     },
     {
-     "role": "Service owner",
+     "role": "Business owner",
      "icon": "building",
      "interaction": "is told when reported history changes",
      "cares": "Not being surprised in front of a customer.",
@@ -289,6 +289,10 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
@@ -310,10 +314,10 @@
   "travels": "As code: machine-enforced"
  },
  "roles": {
+  "decides": "dl",
   "does": "de",
-  "works_with": [
-   "dl"
-  ]
+  "approves": "",
+  "works_with": []
  },
  "fit": {
   "applies_if": {

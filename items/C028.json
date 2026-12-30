@@ -6,7 +6,7 @@
  "name": "Design library for designers",
  "what": "The same components in the design tool, kept in step with the code",
  "needed_by": "First 90 days",
- "owner_role": "Designer and researcher",
+ "owner_role": "Designer",
  "notes": "Review suggested combining into 2.13",
  "risk": {
   "level": "Low",
@@ -87,17 +87,17 @@
    "after": "The designer uses the [[design-library|library]]'s side navigation, which the developer already has in code."
   },
   "who": {
-   "answer": "The design lead maintains it, every designer uses it, and developers rely on it matching the code.",
+   "answer": "One designer decides how the library is kept and maintains it, every designer uses it, and developers rely on it matching the code.",
    "personas": [
     {
-     "role": "Designer and researcher",
+     "role": "Designer",
      "icon": "person",
-     "interaction": "as design lead, builds, updates and publishes the [[design-library|library]]",
+     "interaction": "decides how the [[design-library|library]] is kept, and builds, updates and publishes it",
      "cares": "That the [[design-library|library]] never drifts from the code.",
      "frequency": "Every component release"
     },
     {
-     "role": "Designer and researcher",
+     "role": "Designer",
      "icon": "eye",
      "interaction": "as a contract or new designer, uses the parts in every [[mockup|mockup]]",
      "cares": "Finding the right part quickly with the right options.",
@@ -111,7 +111,7 @@
      "frequency": "Every handoff"
     },
     {
-     "role": "Service owner",
+     "role": "Business owner",
      "icon": "building",
      "interaction": "never sees it but feels it when it fails",
      "cares": "That approved designs get built as shown.",
@@ -120,7 +120,7 @@
    ]
   },
   "how": {
-   "answer": "The design lead starts from a [[design-kit|design kit]], applies the brand [[variables|variables]], publishes it as a [[design-library|team library]], and republishes with notes each time the code library releases a change.",
+   "answer": "The designer starts from a [[design-kit|design kit]], applies the brand [[variables|variables]], publishes it as a [[design-library|team library]], and republishes with notes each time the code library releases a change.",
    "zones": [
     "Design library file",
     "Designers' files",
@@ -153,7 +153,7 @@
      "title": "Publish library",
      "detail": "Release notes: v2.3",
      "arrow": "publish",
-     "person": "Design lead"
+     "person": "Designer publishes"
     },
     {
      "zone": 1,
@@ -178,13 +178,13 @@
     }
    ],
    "walk": [
-    "The design lead copies the [[design-kit|design kit]] that the team's base [[component|component]] library publishes, or builds a first file by hand if there is none.",
+    "The designer copies the [[design-kit|design kit]] that the team's base [[component|component]] library publishes, or builds a first file by hand if there is none.",
     "They swap the default colors and fonts for the brand's, using [[variables|variables]] that come from the same [[design-token|design tokens]] as the code.",
     "Every part gets the same name and the same options as its code version, so designers and developers talk about the same thing.",
     "The file is published as a [[design-library|team library]], with short release notes saying what changed.",
     "Designers see an update notice in their own files and accept it, which swaps in the new versions of parts they used.",
     "When the code library releases a new version, for example a new error state, the [[design-library|design library]] needs the same change.",
-    "Each release, the design lead checks the two libraries against each other. A design-to-code link such as Figma's [[code-connect|Code Connect]], where available, ties each design part to its code so gaps are easy to spot."
+    "Each release, the designer checks the two libraries against each other. A design-to-code link such as Figma's [[code-connect|Code Connect]], where available, ties each design part to its code so gaps are easy to spot."
    ],
    "edge_cases": [
     "What if a designer needs a part that is not in the [[design-library|library]]? They mark it as a proposal in their file and raise it with the design system owner, rather than adding it to the [[design-library|library]] themselves.",
@@ -337,11 +337,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "Designer and researcher",
+  "owner": "Designer",
   "last_reviewed": "2026-12-24",
   "review_every_months": 6,
   "facts_to_recheck": []
@@ -358,7 +362,9 @@
   "travels": "Practice travels"
  },
  "roles": {
-  "does": "dr",
+  "decides": "ds",
+  "does": "ds",
+  "approves": "",
   "works_with": [
    "dev"
   ]

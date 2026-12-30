@@ -88,12 +88,12 @@
    "after": "Every service follows the same diagram, so the on-call developer knows where to look."
   },
   "who": {
-   "answer": "The tech lead owns it, developers build from it, the platform lead keeps it in step with the cloud setup, and security reviews it.",
+   "answer": "The tech lead decides the standard shape and draws it, developers build from it, the platform lead keeps it in step with the cloud setup, and the security lead approves it.",
    "personas": [
     {
      "role": "Tech lead",
      "icon": "person",
-     "interaction": "owns and updates it",
+     "interaction": "decides the shape and keeps it up to date",
      "cares": "One shape the team can secure and support.",
      "frequency": "Quarterly"
     },
@@ -105,21 +105,21 @@
      "frequency": "Each new service"
     },
     {
-     "role": "Platform and operations lead",
+     "role": "Platform lead",
      "icon": "cloud",
      "interaction": "keeps it matched to the cloud setup",
      "cares": "That the diagram matches what is deployed.",
      "frequency": "Monthly"
     },
     {
-     "role": "IT security",
+     "role": "Security lead",
      "icon": "shield",
      "interaction": "reviews and approves the standard shape",
      "cares": "That services follow the company's security and network rules.",
      "frequency": "Once a year"
     },
     {
-     "role": "Service owner",
+     "role": "Business owner",
      "icon": "people",
      "interaction": "never sees it but feels it in faster delivery",
      "cares": "Services that arrive sooner and break less.",
@@ -189,7 +189,7 @@
     "The tech lead starts from a published baseline, such as the reference web application designs in the AWS, Azure or Google Cloud architecture centers, rather than inventing a shape.",
     "The baseline is trimmed. A small team may not need every network component a large enterprise uses, and each removal is recorded with the reason.",
     "The shape is drawn as a [[c4|C4]] container diagram, which shows the main parts of a service, not software containers. It uses [[diagrams-as-code|diagrams as code]], so the picture lives in the [[repository|repository]] and changes through [[pull-request|pull requests]].",
-    "Security reviews the standard shape once, so later services do not repeat that part. Each service still needs its own check of the data it holds and who may see what, because the picture cannot show that.",
+    "The security lead reviews and approves the standard shape once, so later services do not repeat that part. Each service still needs its own check of the data it holds and who may see what, because the picture cannot show that.",
     "The [[service-template|service template]] is updated to contain the same parts. For example, sign-in goes through the company's identity provider, the system that holds staff accounts; passwords and keys sit in a secrets store; and logs go to one monitoring tool.",
     "A new service copies the shape. Its [[design-review|design review]] only discusses where it differs.",
     "Each quarter the tech lead checks that the diagram, the template and what is actually deployed still match."
@@ -334,6 +334,10 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
@@ -355,12 +359,13 @@
   "travels": "As code: reviewed text"
  },
  "roles": {
+  "decides": "tl",
   "does": "tl",
+  "approves": "sec",
   "works_with": [
-   "arch",
+   "cit",
    "plat",
-   "dev",
-   "sec"
+   "dev"
   ]
  },
  "fit": {

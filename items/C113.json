@@ -6,7 +6,7 @@
  "name": "Data quality checks",
  "what": "Rules that test whether the values in data are right, and stop bad data before people rely on it",
  "needed_by": "First 90 days",
- "owner_role": "Data engineer",
+ "owner_role": "Data lead",
  "notes": "",
  "risk": {
   "level": "Medium",
@@ -88,7 +88,7 @@
    "after": "A uniqueness rule fails at 5am, the load is held, and the dashboards stay correct."
   },
   "who": {
-   "answer": "Data engineers write and run the checks, the [[data-steward|data steward]] responds to failures, and business staff and customers rely on the results.",
+   "answer": "The data lead decides which checks stop publication, data engineers write the checks and keep them working, the [[data-steward|data steward]] responds to failures, and business staff and customers rely on the results.",
    "personas": [
     {
      "role": "Data engineer",
@@ -100,7 +100,7 @@
     {
      "role": "Data lead",
      "icon": "database",
-     "interaction": "sets which datasets must have checks",
+     "interaction": "decides which checks stop publication and which only warn",
      "cares": "That every customer-facing dataset is guarded.",
      "frequency": "Monthly"
     },
@@ -112,7 +112,7 @@
      "frequency": "When something slips through"
     },
     {
-     "role": "Service owner",
+     "role": "Business owner",
      "icon": "building",
      "interaction": "helps decide what 'correct' means",
      "cares": "That numbers match what the business sees.",
@@ -189,7 +189,7 @@
     "Rules go through a [[pull-request|pull request]], and the dataset's owner decides what counts as correct, such as the realistic range of an airport fare.",
     "The [[data-pipeline|pipeline]] loads new data on its schedule.",
     "The checks run against the new data. Common types are [[not-null|not null]], unique, accepted values, valid references to other tables, and ranges. Totals can also be compared with another record of the same thing, such as fares against payments. Besides dbt, GX Core and Soda Core are common tools for this.",
-    "Each rule has a [[severity|severity]]. An error stops the tables that depend on the failed one from being built. A warning lets everything continue but records the issue.",
+    "The data lead gives each rule a [[severity|severity]]: error or warning. An error stops the tables that depend on the failed one from being built. A warning lets everything continue but records the issue.",
     "On failure, the [[data-steward|data steward]] gets an alert. Many tools can save the failing rows to a table, so the [[data-steward|steward]] sees exactly which records broke the rule. That table may hold personal data, so it needs the same access limits as the original and a short life. Alerts carry counts, not the rows themselves.",
     "If everything passes, the dashboard or report is refreshed. If not, the last good version stays in place. This works only if the checks run on a separate copy, or on a table that comes before the one the dashboard reads. Testing a table after it has been overwritten finds the problem but does not stop it."
    ],
@@ -326,6 +326,10 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
@@ -347,10 +351,11 @@
   "travels": "As code: machine-enforced"
  },
  "roles": {
+  "decides": "dl",
   "does": "de",
+  "approves": "",
   "works_with": [
-   "dl",
-   "dso"
+   "bo"
   ]
  },
  "fit": {

@@ -105,7 +105,7 @@ def main():
                   'card': {k: ('TODO' if isinstance(v, str) else []) for k, v in tmpl['card'].items()}})
         d['lifecycle']['history'] = [{'date': TODAY, 'change': 'Added to the inventory'}]
         d['stewardship'].update({'owner': 'TODO', 'facts_to_recheck': ['New item: write card, risk and explainer']})
-        d['roles'] = {'does': 'TODO', 'works_with': []}
+        d['roles'] = {'decides': 'TODO', 'does': 'TODO', 'approves': '', 'works_with': []}
         d['see_also'] = []  # filled from the crosswalk by refresh_see_also.py
         d['practice'] = {k: ('TODO' if isinstance(v, str) else []) for k, v in d['practice'].items()}
         d['fit'] = {'applies_if': {}, 'matters_more': []}

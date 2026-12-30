@@ -6,7 +6,7 @@
  "name": "Data definitions",
  "what": "What each field in a dataset means, its units and where it comes from, kept with the dataset",
  "needed_by": "First 90 days",
- "owner_role": "Data engineer",
+ "owner_role": "Data lead",
  "notes": "",
  "risk": {
   "level": "Medium",
@@ -87,7 +87,7 @@
    "after": "The field's definition says completed rides, and both reports use it."
   },
   "who": {
-   "answer": "Data stewards write and maintain the definitions, business staff approve what each field means, and anyone reading a report or dataset relies on them.",
+   "answer": "The data lead decides where definitions live, the data engineer writes and maintains them as steward, business staff approve what each field means, and anyone reading a report or dataset relies on them.",
    "personas": [
     {
      "role": "Data engineer",
@@ -99,12 +99,12 @@
     {
      "role": "Data lead",
      "icon": "chart",
-     "interaction": "reads definitions before using a field",
+     "interaction": "decides where definitions live, and reads them before using a field",
      "cares": "Not reporting a wrong number by misreading a column.",
      "frequency": "Daily"
     },
     {
-     "role": "Service owner",
+     "role": "Business owner",
      "icon": "building",
      "interaction": "approves what a field means to the business",
      "cares": "That definitions match how staff talk about the work.",
@@ -321,11 +321,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "Data engineer",
+  "owner": "Data lead",
   "last_reviewed": "2026-12-25",
   "review_every_months": 6,
   "facts_to_recheck": []
@@ -342,11 +346,12 @@
   "travels": "As code: machine-enforced"
  },
  "roles": {
+  "decides": "dl",
   "does": "de",
+  "approves": "",
   "works_with": [
-   "dso",
-   "pl",
-   "dl"
+   "bo",
+   "pl"
   ]
  },
  "fit": {

@@ -6,7 +6,7 @@
  "name": "Postmortems",
  "what": "Blameless review after every serious incident, with tracked action items",
  "needed_by": "First 90 days",
- "owner_role": "Product lead",
+ "owner_role": "Tech lead",
  "notes": "Keep the template with the incident process",
  "risk": {
   "level": "Medium",
@@ -58,7 +58,7 @@
      "side": "right"
     },
     {
-     "label": "Service owner",
+     "label": "Business owner",
      "relation": "reads the summary",
      "side": "right"
     }
@@ -85,27 +85,27 @@
    "after": "The review finds the job had no alert, adds one, and the item is closed in two weeks."
   },
   "who": {
-   "answer": "The product lead owns the practice, one responder writes each review with the others, and leaders read the summaries and protect time for the fixes.",
+   "answer": "The tech lead decides which incidents get a review, someone who responded writes it with the others, the product lead makes room for the fixes, and leaders read the summaries.",
    "personas": [
     {
-     "role": "Product lead",
-     "icon": "flag",
-     "interaction": "runs the review meeting and tracks [[action-item|action items]]",
-     "cares": "That [[action-item|action items]] actually get done.",
+     "role": "Tech lead",
+     "icon": "people",
+     "interaction": "decides which incidents get a review, and checks the causes go deep enough",
+     "cares": "That fixes address the system, not just the symptom.",
      "frequency": "After each serious incident"
     },
     {
      "role": "Developer",
      "icon": "code",
-     "interaction": "writes the timeline and analysis",
+     "interaction": "writes the review, as someone who responded, and follows its [[action-item|action items]]",
      "cares": "Being able to say what went wrong without fear.",
      "frequency": "A few times a year"
     },
     {
-     "role": "Tech lead",
-     "icon": "people",
-     "interaction": "checks the causes go deep enough",
-     "cares": "That fixes address the system, not just the symptom.",
+     "role": "Product lead",
+     "icon": "flag",
+     "interaction": "makes room in the plan for the [[action-item|action items]]",
+     "cares": "That [[action-item|action items]] actually get done.",
      "frequency": "After each serious incident"
     },
     {
@@ -129,7 +129,8 @@
      "zone": 0,
      "icon": "flag",
      "title": "Decide to review",
-     "detail": "SEV1, SEV2, or data lost"
+     "detail": "SEV1, SEV2, or data lost",
+     "person": "Tech lead decides"
     },
     {
      "zone": 0,
@@ -176,13 +177,13 @@
     }
    ],
    "walk": [
-    "The team decides in advance which incidents get a review: for example any SEV1 or SEV2, any data loss, and any time monitoring missed a problem that a customer reported.",
-    "The [[incident-lead|incident lead]] names one owner to coordinate it. PagerDuty's guide notes the owner is not the person who \"caused\" it.",
+    "The tech lead decides in advance which incidents get a review: for example any SEV1 or SEV2, any data loss, and any time monitoring missed a problem that a customer reported.",
+    "The [[incident-lead|incident lead]] names one owner, someone who responded, to write it. PagerDuty's guide notes the owner is not the person who \"caused\" it.",
     "The owner builds a timeline from the incident channel, alerts and logs, with times.",
     "They draft the document: impact on customers, timeline, [[contributing-factor|contributing factors]], what went well, and proposed fixes. Language stays [[blameless|blameless]]: \"the deploy step allowed\" rather than \"a developer forgot.\"",
     "The responders meet within a few days, while memories are fresh. The tech lead asks whether the causes go deep enough. PagerDuty's own target is 3 days for its worst incidents and 5 business days for the next level.",
     "Each agreed fix becomes an [[action-item|action item]] in the issue tracker, such as Jira, Linear or GitHub Issues, with an owner and a due date.",
-    "The product lead checks open items weekly. The postmortem is not finished until they are all closed."
+    "The owner checks open items weekly, and the product lead makes room for them in the plan. The postmortem is not finished until they are all closed."
    ],
    "edge_cases": [
     "What if the incident involved personal data? Write the review with security, privacy and legal staff, because a regulator or court may later ask for it, and keep sensitive details in a restricted version.",
@@ -207,7 +208,7 @@
    "answer": "A [[blameless|blameless]] review of a lost day of business booking changes found three system gaps, and fixing them meant the same mistake could not lose data again.",
    "story": [
     "A database setting change on Larkway's business bookings database accidentally turns off automatic backups, and nobody notices. The next day a cleanup script, run by hand, overwrites part of the database, and the standby copies the damage at once. The newest backup is a day old, so one day of booking changes is lost. Support staff rebuild most of them from confirmation emails sent to travel managers.",
-    "The developer who changed the setting expects to be blamed. Instead the [[incident-lead|incident lead]] names the platform lead as postmortem owner, and the draft asks why a single setting change could turn off backups without anyone noticing.",
+    "The developer who changed the setting expects to be blamed. Instead the [[incident-lead|incident lead]] names the platform lead, who helped restore the data, as postmortem owner, and the draft asks why a single setting change could turn off backups without anyone noticing.",
     "The review meeting finds three [[contributing-factor|contributing factors]]. The setting and the script were both run by hand on the live database, with no review. There was no alert for backups stopping. And nobody had tested a restore in months.",
     "Three [[action-item|action items]] are filed: move database settings and scripts into reviewed code, add a backup health alert, and schedule a quarterly restore drill. All three are closed within six weeks. The developer who made the change leads the first drill.",
     "With a blame-focused review, the outcome would have been \"be more careful,\" and the next hand change could have done the same thing."
@@ -312,11 +313,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "Product lead",
+  "owner": "Tech lead",
   "last_reviewed": "2026-12-24",
   "review_every_months": 6,
   "facts_to_recheck": []
@@ -333,10 +338,12 @@
   "travels": "Practice travels"
  },
  "roles": {
-  "does": "pl",
+  "decides": "tl",
+  "does": "pick:dev",
+  "approves": "",
+  "note": "Someone who responded, but never the person whose change set it off.",
   "works_with": [
-   "dev",
-   "tl"
+   "pl"
   ]
  },
  "fit": {

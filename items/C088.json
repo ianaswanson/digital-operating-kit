@@ -90,12 +90,12 @@
    "after": "The support address creates a ticket, and the person on duty replies the same afternoon."
   },
   "who": {
-   "answer": "The support lead runs the desk (part time, on a small team), developers take the tickets it cannot solve, on-call takes outages, and the product lead turns patterns into fixes.",
+   "answer": "The support lead decides how the desk works and does the work of running it (part time, on a small team). Developers take the tickets it cannot solve, on-call takes outages, and the product lead puts fixes for repeat problems into the plan.",
    "personas": [
     {
      "role": "Support lead",
      "icon": "phone",
-     "interaction": "runs the desk, its schedule and the saved replies",
+     "interaction": "runs the desk, its schedule, the saved replies and the weekly review",
      "cares": "A real answer to every question, on time.",
      "frequency": "Daily"
     },
@@ -109,12 +109,12 @@
     {
      "role": "Product lead",
      "icon": "flag",
-     "interaction": "runs the weekly review",
+     "interaction": "joins the weekly review and plans the fixes",
      "cares": "That repeat problems turn into real fixes.",
      "frequency": "Weekly"
     },
     {
-     "role": "On-call responder",
+     "role": "Person on call",
      "icon": "alert",
      "interaction": "takes tickets that point to an outage",
      "cares": "Hearing early when many users hit one error.",
@@ -193,13 +193,13 @@
     "If the desk cannot solve it, they set a priority from an agreed table, often the same levels used for incidents. P1 means a whole service is down or data is exposed. P2 means a main task fails for some people. P3 has a [[workaround|workaround]]. P4 is cosmetic.",
     "For P1 or P2, or when several people report the same error, they page on-call and the incident process takes over.",
     "Everything else goes to the team's queue, with what the person was doing, what happened and when. A developer replies within the [[response-time|response time]] for that priority and fixes the problem or records a workaround. The desk keeps the person informed.",
-    "Each week the product lead and support lead group the tickets by cause. Four tickets about one confusing screen are one problem, not four.",
+    "Each week the support lead groups the tickets by cause and goes through them with the product lead. Four tickets about one confusing screen are one problem, not four.",
     "The biggest causes become backlog items linked to their tickets, or a clearer help page."
    ],
    "edge_cases": [
     "What if the team sits inside a larger organization with its own service desk? That desk is the front door and the team is the second tier. Agree on what the desk needs to know before launch.",
     "What if someone is in danger, or threatens staff? Follow a written safety rule: the emergency number or safety line first, then the support lead.",
-    "What if someone reports an accessibility barrier? It goes to the service owner the same day. See Accessibility law: scope, statement and complaints (2.22).",
+    "What if someone reports an accessibility barrier? It goes to the business owner the same day. See Accessibility law: scope, statement and complaints (2.22).",
     "What if a ticket is really a feature request? Move it to the backlog, close the ticket and tell the person where it went.",
     "What if nobody is on duty? An automatic reply gives the expected time and says what to do in an emergency."
    ]
@@ -355,6 +355,10 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
@@ -378,13 +382,13 @@
   "travels": "Practice travels"
  },
  "roles": {
+  "decides": "sup",
   "does": "sup",
+  "approves": "",
   "works_with": [
    "pl",
-   "oc",
    "dev",
-   "dr",
-   "res"
+   "ds"
   ]
  },
  "fit": {

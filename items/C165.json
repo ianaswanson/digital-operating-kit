@@ -89,12 +89,12 @@
    "after": "The same change fails two critical eval cases in the pull request and never ships."
   },
   "who": {
-   "answer": "Product leads and subject experts write the cases, developers wire them into the pipeline, and customers feel the result.",
+   "answer": "The product lead decides the pass mark and writes the cases with subject experts, developers wire them into the pipeline, and customers feel the result.",
    "personas": [
     {
      "role": "Product lead",
      "icon": "flag",
-     "interaction": "owns the suite and the pass bar",
+     "interaction": "decides the pass mark and writes cases with the experts",
      "cares": "That quality is defined before launch.",
      "frequency": "Every release"
     },
@@ -211,7 +211,7 @@
   "example": {
    "answer": "At Larkway, the eval suite caught a prompt change that would have told business bookers that unaccompanied teenagers could ride.",
    "story": [
-    "Larkway's business booking page has an AI assistant that answers travel bookers' questions about scheduled rides. The support lead wrote 120 eval cases, 15 marked critical, including several about who may ride alone, luggage and cancellation fees.",
+    "Larkway's business booking page has an AI assistant that answers travel bookers' questions about scheduled rides. The product lead and the support lead wrote 120 eval cases, 15 marked critical, including several about who may ride alone, luggage and cancellation fees.",
     "A developer shortens the assistant's prompt, the written instructions it follows, to cut cost. The answers read well in a quick manual check.",
     "The [[pipeline|pipeline]] runs the suite on the [[pull-request|pull request]]. Overall the score is 96 percent, above the bar, but two critical cases fail: the assistant now says a 15-year-old can ride alone if the company booked the trip. Larkway's policy says riders must be adults. The merge is blocked.",
     "The developer restores the rider rules section of the prompt, keeps the other cuts, and the suite passes. The cost saving mostly survives.",
@@ -321,6 +321,10 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
@@ -342,7 +346,9 @@
   "travels": "As code: machine-enforced"
  },
  "roles": {
+  "decides": "pl",
   "does": "pl",
+  "approves": "",
   "works_with": [
    "dev",
    "sup"

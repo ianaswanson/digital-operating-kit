@@ -5,14 +5,15 @@ The group's own decisions and proof (the OWN columns) stay in the sheet: no comm
 into items/, or fills them in. The columns are found by their header, so they can be moved; do not rename them.
 
   python3 scripts/sync_sheet.py pull inventory.xlsx [--write]
-                                                       report what the sheet would change; with --write, copy "Is it set up?", Phase, "How sure are we?", the three lens columns, Does and Works with, from the sheet into items/
+                                                       report what the sheet would change; with --write, copy "Is it set up?", Phase, "How sure are we?", the three lens columns, from the sheet into items/
                                                        and list any reference cells someone edited in the sheet
-                                                       (those are reported, not imported: change them in items/)
+                                                       (those are reported, not imported: change them in items/).
+                                                       The role columns are reference cells too
   python3 scripts/sync_sheet.py rows  out.csv          write the sheet rows from items/ (for new or changed items,
                                                        or to rebuild the sheet), in the sheet's column order
 
 Always update the sheet from items/ before a --write pull. Otherwise an old sheet copies old
-values (roles, lens) back over newer ones in items/.
+values (lens) back over newer ones in items/.
 
 Get inventory.xlsx from the sheet's own download, or ask Claude to export it.
 """
@@ -20,13 +21,13 @@ import csv, datetime, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from lib.items import load_all, active, save, load_roles, load_traits, fit_text
+from lib.items import load_all, active, save, load_roles, load_traits, fit_text, role_text
 
 COLS = ['Area', 'Capability', 'Decision to make', 'Our decision', 'Decided by', 'Date decided', 'Is it set up?',
-        'One thing to measure', 'How we know it works', 'Last checked', 'Phase', 'Risk level', 'Does (role)',
+        'One thing to measure', 'How we know it works', 'Last checked', 'Phase', 'Risk level', 'Who decides', 'Who does the work', 'Who gives approval',
         # from here on: one collapsed group in the sheet
         'How sure are we?', 'What it means', 'Risk if missing', 'Notes', 'Number', 'Item ID (permanent)', 'Comes from', 'Reaches', 'Travels as',
-        'Works with (roles)', 'Applies only if', 'Matters more when',
+        'Who helps', 'Applies only if', 'Matters more when',
         'Watch out for', 'Questions to ask', 'Signs it is working', 'Builds on', 'Outside frameworks']
 OWN = ['Our decision', 'Decided by', 'Date decided', 'How we know it works', 'Last checked']   # the group's own answers and proof: never copied into items/
 ASSESS = {'Is it set up?': 'status', 'Phase': 'phase', 'How sure are we?': 'how_we_know'}
@@ -53,7 +54,11 @@ def see_text(d):
     return '; '.join(f'{k}: {", ".join(v)}' for k, v in g.items())
 
 
+ROLES = load_roles()
 REF.update(PRACTICE)
+REF.update({c: (lambda d, k=k: role_text(d['roles'][k], ROLES) or None) for c, k in
+            {'Who decides': 'decides', 'Who does the work': 'does', 'Who gives approval': 'approves'}.items()})
+REF['Who helps'] = lambda d: ', '.join(ROLES[x]['name'] for x in d['roles']['works_with']) or None
 
 
 def clean(v):
@@ -95,25 +100,6 @@ def pull(path, write=False):
                 if d['lens'].get(k) != v:
                     d['lifecycle']['history'].append({'date': today, 'change': f'Lens {k} changed in the sheet: {d["lens"].get(k)} to {v}'})
             d['lens'].update(lens); dirty = True
-        # roles: the team may change who does an item, and who it works with, in the sheet
-        BYNAME = {r['name']: k for k, r in load_roles().items()}
-        if 'Does (role)' in col and clean(r[col['Does (role)']]):
-            nm = clean(r[col['Does (role)']])
-            if nm not in BYNAME:
-                unknown.append(f'{cid}: unknown role {nm!r} in Does')
-            elif BYNAME[nm] != d['roles']['does']:
-                d['lifecycle']['history'].append({'date': today, 'change': f'Does changed in the sheet: {d["owner_role"]} to {nm}'})
-                d['roles']['does'] = BYNAME[nm]; d['owner_role'] = nm; dirty = True
-        if 'Works with (roles)' in col:
-            names = [x.strip() for x in (clean(r[col['Works with (roles)']]) or '').split(',') if x.strip()]
-            bad = [x for x in names if x not in BYNAME]
-            if bad:
-                unknown.append(f'{cid}: unknown roles {bad} in Works with')
-            else:
-                ids_ = [BYNAME[x] for x in names if BYNAME[x] != d['roles']['does']]
-                if ids_ != d['roles']['works_with']:
-                    d['lifecycle']['history'].append({'date': today, 'change': 'Works with changed in the sheet'})
-                    d['roles']['works_with'] = ids_; dirty = True
         if dirty:
             changed += 1
             if write:
@@ -144,8 +130,7 @@ def rows(out):
             v = {c: f(d) for c, f in REF.items()}
             v.update({c: a.get(k) for c, k in ASSESS.items()})
             v.update({c: d['lens'][k] for c, k in LENSCOL.items()})
-            v.update({'Does (role)': d['owner_role'], 'Notes': d['notes'], 'Number': "'" + d['number'], 'Item ID (permanent)': d['id'],
-                      'Works with (roles)': ', '.join(load_roles()[x]['name'] for x in d['roles']['works_with'])})
+            v.update({'Notes': d['notes'], 'Number': "'" + d['number'], 'Item ID (permanent)': d['id']})
             w.writerow([v.get(c) or '' for c in COLS])   # the OWN columns stay blank
     print('wrote', out)
 

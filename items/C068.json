@@ -6,7 +6,7 @@
  "name": "Hosting provider and target",
  "what": "Which hosting provider the team builds on, where apps run on it by default (a platform service, managed containers or functions), and how the team would leave",
  "needed_by": "Before first launch",
- "owner_role": "Platform and operations lead",
+ "owner_role": "Platform lead",
  "notes": "",
  "risk": {
   "level": "Medium",
@@ -88,17 +88,17 @@
    "after": "All three run on the same host, deployed the same way, and any team member can ship a fix."
   },
   "who": {
-   "answer": "The platform lead or tech lead compares the options, an IT executive approves the provider, developers deploy onto it, and riders and customers use the result.",
+   "answer": "The platform lead compares the options and decides, the technology executive approves the provider, developers deploy onto it, and riders and customers use the result.",
    "personas": [
     {
-     "role": "Platform and operations lead",
+     "role": "Platform lead",
      "icon": "server",
-     "interaction": "compares providers and writes the recipe",
+     "interaction": "compares providers, decides and writes the recipe",
      "cares": "Fewer kinds of thing to run and secure.",
      "frequency": "Once, then reviewed yearly"
     },
     {
-     "role": "IT executive",
+     "role": "Technology executive",
      "icon": "building",
      "interaction": "approves the provider and the spend",
      "cares": "A choice the organization can afford and could undo.",
@@ -112,7 +112,7 @@
      "frequency": "Every new service"
     },
     {
-     "role": "Service owner",
+     "role": "Business owner",
      "icon": "building",
      "interaction": "never sees it but feels it when it fails",
      "cares": "That the booking portal stays up when a big customer launches.",
@@ -147,7 +147,7 @@
      "title": "Write the choice",
      "detail": "Provider, target, first region",
      "arrow": "decide",
-     "person": "IT executive agrees"
+     "person": "Executive approves"
     },
     {
      "zone": 0,
@@ -188,7 +188,7 @@
    "walk": [
     "The platform lead lists what matters: what the team can already run, where data may sit (5.19), what the services do, and what it can spend.",
     "Two or three options are compared on the same questions. Deploying one test page, in a trial account with no real data that is closed afterward, shows more than a feature list.",
-    "The choice goes in a short decision record (3.8): the provider, the default [[hosting-target|hosting target]], the first region and when an exception is allowed. An IT executive approves it.",
+    "The choice goes in a short decision record (3.8): the provider, the default [[hosting-target|hosting target]], the first region and when an exception is allowed. The technology executive approves it.",
     "The team adds an [[exit-note|exit note]]: how to get the data out, which parts are standard and could move as they are, which would need rebuilding, and roughly how long it would take.",
     "The default becomes a [[service-template|service template]] (3.12) with the deploy, logging and monitoring setup already in place.",
     "A new service starts from the template. The [[pipeline|pipeline]] builds it once, tests it and deploys that same build.",
@@ -220,8 +220,8 @@
    "answer": "Staying on one provider and one default host let Larkway have its business booking portal running in staging in two days, and any developer could fix it later.",
    "story": [
     "The head of Larkway for Business needs a web portal where travel managers book airport rides for their staff. A developer suggests hosting it on a newer platform he likes.",
-    "The tech lead spends an afternoon comparing it with the provider Larkway already uses, on the same questions. The new one deploys faster, but it would mean a second bill, a second set of security settings, and trip data in one more place. The portal stays on the default: managed containers with the current provider, in the region that already holds trip data. The CTO agrees the same day.",
-    "The tech lead updates the [[exit-note|exit note]]. The apps are standard [[container-image|containers]] and could move in weeks. The database exports in a common format. The message queue is the provider's own and would need rebuilding.",
+    "The platform lead spends an afternoon comparing it with the provider Larkway already uses, on the same questions. The new one deploys faster, but it would mean a second bill, a second set of security settings, and trip data in one more place. The portal stays on the default: managed containers with the current provider, in the region that already holds trip data. The CTO approves the same day.",
+    "The platform lead updates the [[exit-note|exit note]]. The apps are standard [[container-image|containers]] and could move in weeks. The database exports in a common format. The message queue is the provider's own and would need rebuilding.",
     "A developer starts from the [[service-template|service template]] and has a first version in staging in two days. The data engineer adds a nightly job on the same host. On launch morning the host starts with ten [[replica|copies]] and has room to grow to 20.",
     "A month later a different developer, who did not build the portal, ships a fix in an hour. On its own platform, the fix would have waited for one person."
    ],
@@ -378,11 +378,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "Platform and operations lead",
+  "owner": "Platform lead",
   "last_reviewed": "2026-12-25",
   "review_every_months": 6,
   "facts_to_recheck": []
@@ -399,7 +403,9 @@
   "travels": "Stays in software"
  },
  "roles": {
+  "decides": "plat",
   "does": "plat",
+  "approves": "te",
   "works_with": [
    "dev"
   ]
@@ -433,7 +439,7 @@
   "in_place": [
    {
     "kind": "Record",
-    "text": "A short decision record: the provider, the default place to run code, the first region, the options compared, and who may approve an exception. An IT executive has approved it."
+    "text": "A short decision record: the provider, the default place to run code, the first region, the options compared, and who may approve an exception. The technology executive has approved it."
    },
    {
     "kind": "Record",

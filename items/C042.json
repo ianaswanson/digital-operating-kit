@@ -88,19 +88,19 @@
    "after": "A developer finds the record in five minutes, reads the rejected option, and moves on."
   },
   "who": {
-   "answer": "The tech lead usually writes records, the team reviews them, and anyone who joins or audits later reads them.",
+   "answer": "The tech lead decides which choices need a record, whoever drove the choice writes it, often the tech lead, the team reviews it, and anyone who joins or audits later reads it.",
    "personas": [
     {
      "role": "Tech lead",
      "icon": "doc",
-     "interaction": "drafts records and marks them accepted",
+     "interaction": "decides which choices need a record, drafts many of them and marks them accepted",
      "cares": "That the reasoning, not just the outcome, is written down.",
      "frequency": "A few times a month"
     },
     {
      "role": "Developer",
      "icon": "code",
-     "interaction": "reviews drafts and reads past records",
+     "interaction": "writes up choices they drove, reviews drafts and reads past records",
      "cares": "Knowing which constraints are deliberate before changing them.",
      "frequency": "Weekly"
     },
@@ -112,14 +112,14 @@
      "frequency": "Each major decision"
     },
     {
-     "role": "IT architecture and governance",
+     "role": "Central IT",
      "icon": "building",
      "interaction": "reads it in architecture review; at a company this size, often the CTO",
      "cares": "A clear record of options and risks.",
      "frequency": "A few times a year"
     },
     {
-     "role": "Finance and budget",
+     "role": "Finance",
      "icon": "money",
      "interaction": "never sees it but relies on what it protects",
      "cares": "That the history behind every invoice can be shown when a customer disputes it.",
@@ -187,7 +187,7 @@
     {
      "zone": 2,
      "icon": "clock",
-     "title": "Supersede if needed",
+     "title": "Replace if needed",
      "detail": "0012 supersedes 0007",
      "arrow": "if it changes"
     }
@@ -328,6 +328,10 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
@@ -349,7 +353,10 @@
   "travels": "As code: reviewed text"
  },
  "roles": {
-  "does": "tl",
+  "decides": "tl",
+  "does": "pick:tl",
+  "approves": "",
+  "note": "Whoever drove the decision writes it up.",
   "works_with": [
    "dev",
    "pl"

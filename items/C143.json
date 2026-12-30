@@ -41,7 +41,7 @@
    "boxes": [
     {
      "label": "Product lead",
-     "relation": "drafts it",
+     "relation": "decides what it covers",
      "side": "left"
     },
     {
@@ -86,12 +86,12 @@
    "after": "The notice names a cookie-free analytics tool, and the team can show it stores no IP addresses."
   },
   "who": {
-   "answer": "The product lead drafts it, legal counsel approves it, developers keep the service matching it, and customers rely on it.",
+   "answer": "The product lead decides what the notice and the terms cover, a content designer writes them, legal counsel approves them, developers keep the service matching them, and customers rely on them.",
    "personas": [
     {
      "role": "Product lead",
      "icon": "list",
-     "interaction": "drafts the notice and keeps it current",
+     "interaction": "decides what the notice covers and when it must change",
      "cares": "That the words match what the site actually does.",
      "frequency": "Every new form or tool"
     },
@@ -105,16 +105,16 @@
     {
      "role": "Legal counsel",
      "icon": "building",
-     "interaction": "reviews the wording",
+     "interaction": "approves the notice and the terms",
      "cares": "That the notice meets the privacy laws that apply and promises nothing the service does not do.",
      "frequency": "Each new service"
     },
     {
-     "role": "Records and privacy",
+     "role": "Content designer",
      "icon": "doc",
-     "interaction": "advises on retention and disclosure",
-     "cares": "That retention periods match the retention schedule.",
-     "frequency": "A few times a year"
+     "interaction": "writes the notice and the terms in plain language",
+     "cares": "That a customer understands them on the first read.",
+     "frequency": "Each new service or change"
     },
     {
      "role": "Users and customers",
@@ -151,7 +151,8 @@
      "icon": "doc",
      "title": "Draft it plainly",
      "detail": "What, why, who sees, how long",
-     "arrow": "write"
+     "arrow": "write",
+     "person": "Content designer"
     },
     {
      "zone": 1,
@@ -179,8 +180,8 @@
    "walk": [
     "The team lists every form field, [[cookie|cookie]], third-party script and server log the service creates. This list is called a [[data-inventory|data inventory]].",
     "They remove anything they do not need. Data never collected cannot leak or be requested.",
-    "The product lead writes the notice in plain language: what is collected, why, who sees it, how long it is kept, and how people can use their rights under [[privacy-law|privacy law]].",
-    "Legal counsel reviews the wording, especially any promise about who can see the data. Alongside it, legal counsel drafts or approves the terms of use: what users may and may not do, what the service promises, and how an account is closed. In the US, a government's rules for public posts must not depend on the poster's views, which legal counsel checks.",
+    "The content designer writes the notice in plain language: what is collected, why, who sees it, how long it is kept, and how people can use their rights under [[privacy-law|privacy law]].",
+    "Legal counsel reviews the wording, especially any promise about who can see the data. Alongside it, legal counsel approves the terms of use: what users may and may not do, what the service promises, and how an account is closed. In the US, a government's rules for public posts must not depend on the poster's views, which legal counsel checks.",
     "The notice goes live in the site footer, and every form links to it near the submit button.",
     "The [[pull-request|pull request]] template asks whether a change collects new data, so the notice and [[data-inventory|data inventory]] are updated together with the code."
    ],
@@ -208,8 +209,8 @@
    "answer": "Writing the notice for Larkway's business booking pages showed the team it was sending visitor data to an advertising company, and it switched tools.",
    "story": [
     "Larkway's team built web pages where business customers book scheduled airport rides for their staff. Jess, a developer, had added a popular free [[analytics|analytics]] script early on, out of habit.",
-    "When Priya, the product lead, drafted the notice, the [[data-inventory|data inventory]] showed the script set [[cookie|cookies]] and shared visitor data with an advertising company. The notice would have had to say so plainly, and in some markets Larkway would have had to ask first (8.14).",
-    "The team replaced it with a cookie-free tool that does not store IP addresses and counts visitors with a daily identifier that cannot follow them across days. They also dropped an optional trip reason field for passengers that nobody used.",
+    "When Sam, the designer, drafted the notice, the [[data-inventory|data inventory]] showed the script set [[cookie|cookies]] and shared visitor data with an advertising company. The notice would have had to say so plainly, and in some markets Larkway would have had to ask first (8.14).",
+    "Priya, the product lead, decided to replace it with a cookie-free tool that does not store IP addresses and counts visitors with a daily identifier that cannot follow them across days. She also dropped an optional trip reason field for passengers that nobody used.",
     "Legal counsel approved a notice that explained how pickup addresses and flight times are used to price rides and plan drivers, who in the customer's company can see each trip, and how long trip records are kept. It also approved terms of use setting how business accounts may book, change and cancel rides.",
     "Without the notice step, nobody would have looked closely at the script, and the first person to notice might have been a business customer's own privacy team."
    ],
@@ -337,6 +338,10 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
@@ -358,10 +363,11 @@
   "travels": "As code: reviewed text"
  },
  "roles": {
-  "does": "pl",
+  "decides": "pl",
+  "does": "cd",
+  "approves": "legal",
   "works_with": [
-   "legal",
-   "rec",
+   "priv",
    "dev"
   ]
  },

@@ -6,7 +6,7 @@
  "name": "AI risk assessment",
  "what": "Each AI use is screened for impact on people before it ships, and its fairness test is repeated on a schedule after launch",
  "needed_by": "Before first launch",
- "owner_role": "Product lead",
+ "owner_role": "Technology executive",
  "notes": "",
  "risk": {
   "level": "High",
@@ -47,7 +47,7 @@
     },
     {
      "label": "Executive sponsor",
-     "relation": "signs off the tier",
+     "relation": "approves each launch",
      "side": "left"
     },
     {
@@ -83,8 +83,15 @@
    "after": "The assessment flags it as higher risk, and a fairness test on past trips runs before launch."
   },
   "who": {
-   "answer": "The product lead writes it with business and data staff, the CTO approves the tier, and customers are the people it protects.",
+   "answer": "The technology executive decides how AI uses are sorted by risk and who can say no. The product lead fills in each assessment with business and data staff, the executive sponsor approves each launch, and customers are the people it protects.",
    "personas": [
+    {
+     "role": "Technology executive",
+     "icon": "flag",
+     "interaction": "decides the risk levels, the controls for each and who can say no",
+     "cares": "One rule for every AI use.",
+     "frequency": "Yearly, and when rules change"
+    },
     {
      "role": "Product lead",
      "icon": "doc",
@@ -93,7 +100,7 @@
      "frequency": "Each AI use"
     },
     {
-     "role": "Service owner",
+     "role": "Business owner",
      "icon": "building",
      "interaction": "explains how decisions affect customers",
      "cares": "Fair prices for every business customer.",
@@ -109,7 +116,7 @@
     {
      "role": "Executive sponsor",
      "icon": "shield",
-     "interaction": "approves the tier and the controls",
+     "interaction": "approves or stops each launch",
      "cares": "That high-risk uses get real oversight.",
      "frequency": "Each AI use"
     }
@@ -161,9 +168,9 @@
      "zone": 2,
      "icon": "shield",
      "title": "Approve",
-     "detail": "Signed tier and controls",
+     "detail": "Launch and its controls",
      "arrow": "results",
-     "person": "Sponsor signs"
+     "person": "Sponsor approves"
     },
     {
      "zone": 2,
@@ -176,10 +183,10 @@
    "walk": [
     "The product lead writes a page: what the AI is for, who uses it, what data it reads and what it decides.",
     "With the business owner, they list who could be affected, including people who never touch the tool, such as drivers whose pay depends on the price.",
-    "A few yes or no questions set the [[risk-tier|risk tier]]: does it affect rights, money or safety, does it use sensitive data, is it used directly by customers?",
+    "A few yes or no questions, chosen by the technology executive, set the [[risk-tier|risk tier]]: does it affect rights, money or safety, does it use sensitive data, is it used directly by customers?",
     "Each tier has required controls. A high tier might require [[human-in-the-loop|human review]], [[red-teaming|red-team testing]], a fact sheet and monthly monitoring.",
     "The team runs the tests the tier requires, such as accuracy on real past cases and a fairness check across groups, with pass or fail gates set in advance.",
-    "For a high tier, someone who did not build the feature, such as legal counsel or the privacy officer, checks the assessment first. The CTO then signs off the tier and the controls, or stops the launch, and the use is added to the AI inventory.",
+    "For a high tier, someone who did not build the feature, such as legal counsel or the privacy lead, checks the assessment first. The executive sponsor then approves the launch with its controls, or stops it, and the use is added to the AI inventory.",
     "After launch, the fairness test runs again on a schedule set by the tier, such as every month or quarter, on real results and against the same gate. Results can drift even if nobody touches the model. The data comes from AI observability (12.9). The whole form is repeated after a major change, a serious incident or a run of complaints, and at least yearly."
    ],
    "edge_cases": [
@@ -209,7 +216,7 @@
     "For Scheduled rides for business, the data lead's team builds a model that estimates the upfront price of a ride up to seven days ahead. The demo is impressive.",
     "The product lead and the head of Larkway for Business fill in the assessment. The model sets what customers pay and what drivers earn, so it screens as high tier. The required controls include a fairness test, [[human-in-the-loop|human review]] of high prices, and [[red-teaming|red-team testing]].",
     "The data lead runs the model on last year's trips, where the real costs are known. It prices pickups from a few lower-income neighborhoods noticeably higher than trips of the same length, mostly because those areas had fewer drivers at night in the training data. That fails the agreed fairness gate.",
-    "Taking the neighborhood out of the inputs is not enough, because time and demand carry the same pattern. So the team adds more night trips from those areas to the training data and caps how far a shortage of drivers can raise a price. The fairness test, run again area by area, now passes, and the data lead will repeat it every month after launch. The CTO approves, and the use goes into the inventory with its fact sheet.",
+    "Taking the neighborhood out of the inputs is not enough, because time and demand carry the same pattern. So the team adds more night trips from those areas to the training data and caps how far a shortage of drivers can raise a price. The fairness test, run again area by area, now passes, and the data lead will repeat it every month after launch. The CTO, who is the sponsor, approves the launch, and the use goes into the inventory with its fact sheet.",
     "Without the assessment, some companies would have quietly been charged more because of where their staff live."
    ],
    "timeline": [
@@ -314,11 +321,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "IT executive",
+  "owner": "Technology executive",
   "last_reviewed": "2026-12-25",
   "review_every_months": 6,
   "facts_to_recheck": []
@@ -335,12 +346,14 @@
   "travels": "As code: reviewed text"
  },
  "roles": {
+  "decides": "te",
   "does": "pl",
+  "approves": "",
   "works_with": [
    "dl",
-   "rec",
+   "priv",
    "legal",
-   "dso",
+   "bo",
    "sp"
   ]
  },

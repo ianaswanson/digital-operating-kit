@@ -10,7 +10,7 @@ function needs(f,T){const a=(f&&f.applies_if)||{};return !(a.all||[]).some(t=>!T
 function needText(f){const a=(f&&f.applies_if)||{},n=t=>K.traits[t];return [(a.all||[]).map(n).join(' and '),(a.any||[]).map(n).join(' or ')].filter(Boolean).join(', plus ');}
 const text={};for(const id in D){const d=D[id];text[id]=[d.name,d.desc,d.area,...d.tools,...(d.oss||[])].join(' ').toLowerCase();}
 function finds(id,q){if(!q)return true;const n=D[id].nid;if(/^\d+\.$/.test(q))return n.startsWith(q);if(/^\d+(\.\d+)?$/.test(q))return n===q||(!q.includes('.')&&n.startsWith(q+'.'));return q.split(/\s+/).every(w=>text[id].includes(w));}
-function role(d){return !S.role||d.does===S.role||(S.help&&d.ww.includes(S.role));}
+function role(d){return !S.role||d.lead.includes(S.role)||(S.help&&d.ww.includes(S.role));}
 
 /* on a phone the areas start folded; on a wider screen they start open */
 function fold(shut){all('.area').forEach(a=>a.classList.toggle('shut',shut));}
@@ -82,7 +82,8 @@ function open(id,focus){const d=D[id];if(!d)return;if(sel)$('i-'+sel).classList.
   p.append(el('p','',d.desc));
   if(d.decision){const x=el('div','dec');section(x,'The decision to make',d.decision);p.append(x);}
   p.append(el('h3','','If it is missing'));const lv=el('p','lv');if(d.level==='High')lv.append(el('span','hr'));lv.append(d.level+' risk');p.append(lv,el('p','',d.risk));
-  if(d.does){p.append(el('h3','','Who does it'),el('p','',K.roles[d.does]+(d.ww.length?', with '+d.ww.map(w=>K.roles[w]).join(', '):'')));}
+  [['Who decides?',d.who[0]],['Who does the work?',d.who[1]+(d.note?'. '+d.note:'')],['Who gives approval?',d.who[2]]].forEach(([t,v])=>section(p,t,v));
+  section(p,'Who helps',d.ww.map(w=>K.roles[w]).join(', '));
   section(p,'Common tools and practices',d.tools);
   if(d.oss)section(p,'Open source options',d.oss.length?d.oss:'None common for this item.');
   const m=el('details');m.append(el('summary','','More about it'));section(m,'User story',d.story);section(m,'Questions to ask',d.ask);section(m,'Watch out for',d.anti);

@@ -6,7 +6,7 @@
  "name": "Feature flags",
  "what": "Turn features on or off without a new release, starting with a simple on or off setting",
  "needed_by": "First 90 days",
- "owner_role": "Developer",
+ "owner_role": "Tech lead",
  "notes": "",
  "risk": {
   "level": "Low",
@@ -88,7 +88,7 @@
    "after": "The form sits in production switched off, and the product lead turns it on the morning after training."
   },
   "who": {
-   "answer": "Developers add flags in code, the product lead decides when and for whom they turn on, and customers only see the result.",
+   "answer": "The tech lead decides where flags live, developers add them in code and remove them later, the product lead decides when and for whom each one turns on, and customers only see the result.",
    "personas": [
     {
      "role": "Developer",
@@ -98,6 +98,13 @@
      "frequency": "Most features"
     },
     {
+     "role": "Tech lead",
+     "icon": "gear",
+     "interaction": "decides where flags live and checks old ones are removed",
+     "cares": "Few flags, each with an owner and an end date.",
+     "frequency": "Monthly"
+    },
+    {
      "role": "Product lead",
      "icon": "flag",
      "interaction": "turns flags on for groups and percentages",
@@ -105,14 +112,14 @@
      "frequency": "Every launch"
     },
     {
-     "role": "Platform and operations lead",
+     "role": "Platform lead",
      "icon": "gear",
      "interaction": "runs the flag service and its access rules",
      "cares": "That only the right people can flip production flags, and every flip is logged so responders can see it.",
      "frequency": "Monthly"
     },
     {
-     "role": "Service owner",
+     "role": "Business owner",
      "icon": "building",
      "interaction": "approves the launch date and sees the change go live",
      "cares": "That support staff are trained before customers see the new form.",
@@ -338,6 +345,10 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
@@ -359,11 +370,13 @@
   "travels": "Stays in software"
  },
  "roles": {
+  "decides": "tl",
   "does": "dev",
+  "approves": "",
   "works_with": [
    "pl",
    "plat",
-   "dso"
+   "bo"
   ]
  },
  "fit": {

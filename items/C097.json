@@ -6,7 +6,7 @@
  "name": "Security baseline and review",
  "what": "Each service checked against OWASP ASVS (Level 2 with sign-in or personal data, otherwise Level 1) and reviewed by security staff before launch, with one list of accepted risks, each with an owner and a review date",
  "needed_by": "Before first launch",
- "owner_role": "Tech lead",
+ "owner_role": "Security lead",
  "notes": "",
  "risk": {
   "level": "High",
@@ -89,12 +89,12 @@
    "after": "The access control check is on the checklist from day one, an automated test covers it, and the review passes."
   },
   "who": {
-   "answer": "The tech lead owns the baseline and the accepted risk list, developers work through the checklist, security staff review it, and the service owner approves each risk left open.",
+   "answer": "The security lead decides the standard and how strict each level is. The tech lead does the work of tracking the checklist and the accepted risk list, developers build to it, and the business owner approves each risk left open.",
    "personas": [
     {
      "role": "Tech lead",
      "icon": "shield",
-     "interaction": "sets the level, tracks the checklist and keeps the risk list",
+     "interaction": "applies the level, tracks the checklist and keeps the risk list",
      "cares": "That nothing reaches customers with a known, preventable gap.",
      "frequency": "Each new service"
     },
@@ -106,14 +106,14 @@
      "frequency": "Throughout a build"
     },
     {
-     "role": "IT security",
+     "role": "Security lead",
      "icon": "eye",
-     "interaction": "reviews results before launch",
+     "interaction": "decides the standard and levels, and reviews results before launch",
      "cares": "Evidence, not promises, for each requirement.",
      "frequency": "Before each launch"
     },
     {
-     "role": "Service owner",
+     "role": "Business owner",
      "icon": "building",
      "interaction": "approves each accepted risk",
      "cares": "That business customers' data does not end up in the news.",
@@ -140,7 +140,8 @@
      "icon": "flag",
      "title": "Pick the level",
      "detail": "ASVS Level 2",
-     "arrow": "decides"
+     "arrow": "decides",
+     "person": "Security lead decides"
     },
     {
      "zone": 0,
@@ -196,7 +197,7 @@
    ],
    "walk": [
     "The team lists what data the service holds. Names, addresses, emails or payment details count as [[personal-data|personal data]]. Card numbers also bring a separate rulebook, [[pci-dss|PCI DSS]], so most teams keep them out by using a payment provider's hosted form (1.18).",
-    "Data decides the [[asvs-level|level]]. A public marketing page with no accounts might be Level 1; a business booking portal with staff names and travel plans is Level 2.",
+    "The security lead's rule ties the [[asvs-level|level]] to the data. A public marketing page with no accounts might be Level 1; a business booking portal with staff names and travel plans is Level 2.",
     "The tech lead copies the relevant [[asvs|ASVS]] requirements into a checklist file in the service's repository, so it is versioned with the code.",
     "Tools check what they can on every [[pull-request|pull request]]: a code scanner such as [[codeql|CodeQL]] or Semgrep looks for risky code patterns, a dependency scanner such as Dependabot or Renovate flags vulnerable libraries, and secret scanning blocks passwords and keys.",
     "A [[cspm|cloud posture tool]] checks cloud settings, such as storage left open to the public, against a security benchmark.",
@@ -228,7 +229,7 @@
   "example": {
    "answer": "Building the business booking portal to ASVS Level 2 from the start meant the security review found two small issues instead of a launch-blocking one.",
    "story": [
-    "Larkway plans a business portal where travel managers book rides for their staff, with names, phone numbers and flight details. The tech lead classifies it as holding [[personal-data|personal data]] and sets [[asvs|ASVS]] Level 2.",
+    "Larkway plans a business portal where travel managers book rides for their staff, with names, phone numbers and flight details. The tech lead classifies it as holding [[personal-data|personal data]], which under the security lead's rule means [[asvs|ASVS]] Level 2.",
     "The developers work from the checklist. One requirement says users must only reach records they are allowed to see. A developer writes an automated test that signs in as one company's travel manager and tries to open another company's booking. It fails, as it should, and runs on every [[pull-request|pull request]].",
     "During building, [[codeql|CodeQL]] flags an export handler that trusts a file name from the browser. The developer fixes it the same day. The [[cspm|cloud posture tool]] points out a storage bucket for invoice files open to the public, and the platform team closes it that afternoon.",
     "A week before launch, a security reviewer walks the checklist with the tech lead. They find two minor issues: session timeout is too long, and one error page shows a version number. Both are fixed in a day.",
@@ -366,11 +367,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "Tech lead",
+  "owner": "Security lead",
   "last_reviewed": "2026-12-25",
   "review_every_months": 6,
   "facts_to_recheck": []
@@ -387,9 +392,10 @@
   "travels": "As code: machine-enforced"
  },
  "roles": {
+  "decides": "sec",
   "does": "tl",
+  "approves": "",
   "works_with": [
-   "sec",
    "plat",
    "dev"
   ]

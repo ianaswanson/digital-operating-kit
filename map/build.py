@@ -13,7 +13,8 @@ def load(name):
 
 F, RISK, C, PROFD = load('inventory.json'), load('risk.json'), load('cards.json'), load('fit.json')
 IROLES, LENS, PRAC, JIDX = load('item-roles.json'), load('lens.json'), load('practice.json'), load('journey-index.json')
-ROLEDEF = {r['id']: r for r in json.load(open(ROOT / 'roles/roles.json'))['roles']}
+from lib.items import load_roles, role_id, role_text
+ROLEDEF = load_roles()
 AREAS = ['Product', 'Design and research', 'Engineering', 'Delivery pipeline', 'Cloud platform', 'Operations and SRE',
          'Security and compliance', 'Data', 'Running the team', 'Government obligations', 'AI-native building',
          'AI in the product', 'Quality', 'Data engineering and platform']
@@ -28,15 +29,15 @@ for i, a in enumerate(AREAS):
     rows = []
     for r in items:
         nid, pid = r['NID'], r['ID']
-        c, ir, L = C.get(nid, {}), IROLES.get(nid, {'does': '', 'works_with': []}), LENS.get(nid, {})
-        ww = [w for w in ir['works_with'] if w in ROLEDEF]
+        c, ir, L = C.get(nid, {}), IROLES[nid], LENS.get(nid, {})
+        who = [ir['decides'], ir['does'], ir['approves']]
         high = RISK[nid]['level'] == 'High'
         data[pid] = {"nid": nid, "name": r['Capability'], "area": a, "story": c.get('story', ''),
                      "desc": c.get('description', r['What it means']), "tools": c.get('common', c.get('examples', [])),
                      "oss": c.get('open_source'), "decision": c.get('decision', ''), "risk": RISK[nid]['risk'], "level": RISK[nid]['level'],
                      "steps": [[x["n"], x["id"]] for x in JIDX.get(nid, [])], "lens": L, "fit": PROFD['item_fit'].get(nid, {}),
                      "anti": PRAC.get(nid, {}).get('anti_patterns', []), "ask": PRAC.get(nid, {}).get('key_questions', []),
-                     "does": ir['does'], "ww": ww}
+                     "who": [role_text(v, ROLEDEF) for v in who], "note": ir.get('note', ''), "lead": [role_id(v) for v in who if v], "ww": ir['works_with']}
         rows.append(f'<li><button type="button" class="it" id="i-{pid}" data-id="{pid}"><span class="box"></span><span class="no">{nid}</span>'
                     f'<span class="nm">{esc(r["Capability"])}</span>' + ('<span class="hr" title="High risk if missing"><span class="sr">, high risk if missing</span></span>' if high else '')
                     + '<span class="sr more"></span></button></li>')

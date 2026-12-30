@@ -6,7 +6,7 @@
  "name": "Penetration testing",
  "what": "An outside test of public services",
  "needed_by": "First year",
- "owner_role": "Tech lead",
+ "owner_role": "Security lead",
  "notes": "",
  "risk": {
   "level": "Medium",
@@ -88,7 +88,7 @@
    "after": "A tester finds the same flaw weeks before launch, and it is fixed and retested."
   },
   "who": {
-   "answer": "The tech lead scopes and manages the test, an outside firm runs it, developers fix the findings, and the business owner accepts any risk left open.",
+   "answer": "The security lead decides which services are tested and how often, the tech lead manages each test, an outside firm carries it out, developers fix the findings, and the business owner accepts any risk left open.",
    "personas": [
     {
      "role": "Tech lead",
@@ -98,9 +98,9 @@
      "frequency": "Once or twice a year"
     },
     {
-     "role": "IT security",
+     "role": "Security lead",
      "icon": "bug",
-     "interaction": "approves scope and rules, and is the contact who can stop the test",
+     "interaction": "decides which services are tested, approves each scope and can stop a test",
      "cares": "That the tester stays in scope and real data is not touched.",
      "frequency": "Each test"
     },
@@ -119,7 +119,7 @@
      "frequency": "Each test"
     },
     {
-     "role": "Service owner",
+     "role": "Business owner",
      "icon": "building",
      "interaction": "approves the launch and accepted risks",
      "cares": "Knowing the service is safe enough to open.",
@@ -340,11 +340,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "Tech lead",
+  "owner": "Security lead",
   "last_reviewed": "2026-12-24",
   "review_every_months": 6,
   "facts_to_recheck": []
@@ -361,12 +365,13 @@
   "travels": "Stays in software"
  },
  "roles": {
+  "decides": "sec",
   "does": "tl",
+  "approves": "",
   "works_with": [
-   "sec",
    "proc",
    "dev",
-   "dso"
+   "bo"
   ]
  },
  "fit": {
@@ -415,11 +420,11 @@
    },
    {
     "kind": "Record",
-    "text": "An issue for each finding, with a deadline by severity (7.10), then a retest. Anything left open is accepted by the service owner (7.1)."
+    "text": "An issue for each finding, with a deadline by severity (7.10), then a retest. Anything left open is accepted by the business owner (7.1)."
    }
   ],
   "status": {
-   "have": "Every public service with personal data has had an independent test within the past year and since its last major change. Findings are fixed on schedule and retested, or accepted by the service owner.",
+   "have": "Every public service with personal data has had an independent test within the past year and since its last major change. Findings are fixed on schedule and retested, or accepted by the business owner.",
    "partial": "A test is booked or has been done, but it is over a year old, missed a service or a major change, or left findings open past their deadline.",
    "missing": "No outsider has tested your public services, and no test is planned."
   },

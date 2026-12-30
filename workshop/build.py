@@ -10,14 +10,14 @@ import collections, html, json, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from lib.items import active, load_roles, load_traits
+from lib.items import active, load_roles, load_traits, role_id, role_text
 
 FOUNDATION = 5          # this many others build on it
 MINUTES = 6             # average for one decision with a draft already written
 DAY1, DAY2 = 255, 75    # minutes of deciding at each table: day 1, then the start of day 2
 DAY2_LONG = 165         # day 2 of the three-day plan: the whole morning, less a break
 TOGETHER = 'C085'       # the decision everybody makes together at 9:30 on day 1
-TECH = {'tl', 'plat', 'dev', 'de', 'qa', 'oc'}   # roles that sit at the technology table
+TECH = {'tl', 'plat', 'sec', 'dev', 'de', 'qa'}   # roles that sit at the technology table
 
 E = html.escape
 items, ROLES, T = active(), load_roles(), load_traits()
@@ -38,7 +38,7 @@ def tier(d):
 
 
 def table(d):
-    return 'tech' if d['roles']['does'] in TECH else 'product'
+    return 'tech' if role_id(d['roles']['decides']) in TECH else 'product'
 
 
 groups = {p['name']: {k for k, v in p['traits'].items() if v} for p in T['presets']}
@@ -60,8 +60,9 @@ DATA = []
 for d in items:
     a, b = split(d['card']['decision'])
     DATA.append({'id': d['id'], 'n': d['number'], 'name': d['name'], 'area': d['area'], 'risk': d['risk']['level'], 'if': d['fit']['applies_if'],
-                 'tier': tier(d), 'table': table(d), 'role': ROLES[d['roles']['does']]['name'],
-                 'with': [ROLES[r]['name'] for r in d['roles']['works_with']], 'a': a, 'b': b})
+                 'tier': tier(d), 'table': table(d), 'role': d['owner_role'], 'who': [role_text(d['roles'][k], ROLES) for k in ('decides', 'does', 'approves')],
+                 'with': sorted({ROLES[role_id(r)]['name'] for r in [d['roles']['does'], d['roles']['approves'], *d['roles']['works_with']] if r} - {d['owner_role']}),
+                 'help': [ROLES[r]['name'] for r in d['roles']['works_with']], 'a': a, 'b': b})
 PAIR = [{k: p[k] for k in ('a', 'b', 'question', 'clash')} for p in PAIRS]
 
 
@@ -81,7 +82,7 @@ BEFORE = [
         'Get your own copy of the inventory sheet from whoever gave you this guide, and keep it where your group keeps its records. Your answers never go back into the kit.',
         'Add a tab to it called "First ten fixes", with five columns: capability, who, by when, first step, done.',
         'Read the names in the second and third lists. Move up to five into the room if they are live questions for you, such as pricing, or rules that central IT sets.',
-        'Invite the people listed under "Who needs to be there", and give each one the decisions their role owns. The lists can show one role at a time.']),
+        'Invite the people listed under "Who needs to be there", and give each one the decisions their role makes. The lists can show one role at a time.']),
     ('In those two weeks', [
         'Each owner drafts an answer in the sheet, under "Our decision". One or two sentences is enough: the usual default, or what they would do instead and why.',
         'Allow about ten minutes for each, so 25 decisions take about four hours. The choice and the usual default are on this page. Open the full page only if you are unsure.',
@@ -131,7 +132,7 @@ AFTER = [
 ]
 STUCK = [
     ('Nobody drafted anything', 'Read the usual default aloud and ask who objects. No objection means it is decided.'),
-    ('Two people cannot agree', 'At ten minutes, stop. The person whose role owns it decides, and writes down what would change their mind. If it is the sponsor\'s call, park it for the sponsor.'),
+    ('Two people cannot agree', 'At ten minutes, stop. The person whose role decides makes the call, and writes down what would change their mind. If it is the sponsor\'s call, park it for the sponsor.'),
     ('"It depends"', 'Ask what it depends on, and write that down as the rule: this for payments, that for everything else.'),
     ('It does not apply to us', 'Leave "Our decision" blank. Under Notes, write "Does not apply to us" and the reason. Look at it again at the three-month review.'),
     ('Another group decides this', 'Write who decides, what they provide and who your contact is. That is your decision. If you do not know, park it and ask them.'),
@@ -192,8 +193,8 @@ const link=d=>{const a=el('a','',d.n+' '+d.name);a.href='explain/'+d.id+'.html';
 const on=()=>new Set(boxes.filter(b=>b.checked).map(b=>b.value));
 const applies=(d,s)=>(d.if.all||[]).every(t=>s.has(t))&&(!(d.if.any||[]).length||d.if.any.some(t=>s.has(t)));
 const hours=m=>{const h=Math.round(m/30)/2;return h+(h===1?' hour':' hours')};
-function card(d){const x=el('details','d'),s=el('summary');s.append(el('b','',d.n+' '+d.name),document.createTextNode(' '));if(d.risk==='High')s.append(el('span','hi','High risk'));s.append(el('div','',d.a),el('div','q','Owned by: '+d.role));
- x.append(s);if(d.b)x.append(el('p','',d.b));const f=el('p'),fa=link(d);fa.textContent='Read the full page';fa.setAttribute('aria-label','Read the full page on '+d.name);f.append(fa);x.append(el('p','q','Works with: '+(d.with.join(', ')||'nobody else')),f);return x}
+function card(d){const x=el('details','d'),s=el('summary');s.append(el('b','',d.n+' '+d.name),document.createTextNode(' '));if(d.risk==='High')s.append(el('span','hi','High risk'));s.append(el('div','',d.a),el('div','q','Who decides? '+d.who[0]));
+ x.append(s);if(d.b)x.append(el('p','',d.b));const f=el('p'),fa=link(d);fa.textContent='Read the full page';fa.setAttribute('aria-label','Read the full page on '+d.name);f.append(fa);x.append(el('p','q','Who does the work? '+d.who[1]));if(d.who[2])x.append(el('p','q','Who gives approval? '+d.who[2]));if(d.help.length)x.append(el('p','q','Who helps: '+d.help.join(', ')));x.append(f);return x}
 function fill(id,list){const b=$(id);b.textContent='';let a='';for(const d of list){if(d.area!==a){a=d.area;b.append(el('h4','area',a))}b.append(card(d))}if(!list.length)b.append(el('p','q','None for this role.'))}
 function draw(){const s=on(),mine=ITEMS.filter(d=>applies(d,s)),room=mine.filter(d=>d.tier==='room'),def=mine.filter(d=>d.tier==='default'),later=mine.filter(d=>d.tier==='later');
  $('nroom').textContent=room.length;$('ndef').textContent=def.length;$('nlater').textContent=later.length;
@@ -237,10 +238,10 @@ page = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name
 <p id="fit"></p>
 
 <h2 id="who-h">2. Who needs to be there</h2>
-<p>Each decision belongs to one role. A role is not a job: one person can hold several. See <a href="roles.html">what each role does</a>. In a small company, the IT executive is usually the founder or the head of technology.</p>
-<p><b>If nobody holds a role,</b> that is the first gap you have found. Name a stand-in before the workshop, someone who knows the subject. If the role owns more than ten decisions, share them between two people. The lead answers only if nobody else can.</p>
-<table><thead><tr><th>Role</th><th>Decisions they own</th><th>Table</th></tr></thead><tbody id="who"></tbody></table>
-<p><b>On call for part of it,</b> with the number of decisions they help with: <span id="call"></span></p>
+<p>Each decision names who decides. That is one role, or the team with one role leading it. A role is not a job: one person can hold several. The card also says who does the work afterward and, on a few, who gives approval. An approver can stop a choice but does not pick the answer, so bring them in before it is final. See <a href="roles.html">what each role does</a>. In a small company, the technology executive is usually the founder or the head of technology.</p>
+<p><b>If nobody holds a role,</b> that is the first gap you have found. Name a stand-in before the workshop, someone who knows the subject. If the role has more than ten decisions, share them between two people. The lead answers only if nobody else can.</p>
+<table><thead><tr><th>Role</th><th>Decisions they make</th><th>Table</th></tr></thead><tbody id="who"></tbody></table>
+<p><b>On call for part of it,</b> with the number of decisions they do the work for, approve or help with: <span id="call"></span></p>
 <p><b>The executive sponsor</b> opens day 1 and comes back for the last hour of day 2.</p>
 
 <h2 id="before">3. Before the workshop</h2>

@@ -6,7 +6,7 @@
  "name": "Fine-grained access and masking",
  "what": "Access by dataset, row and column; sensitive fields masked; access granted to roles, not to named people",
  "needed_by": "Before first launch",
- "owner_role": "Platform and operations lead",
+ "owner_role": "Data lead",
  "notes": "Added 22 Dec 2026. Applies when the team runs its own data platform or lake.",
  "risk": {
   "level": "High",
@@ -87,17 +87,17 @@
    "after": "Only support sees phone numbers, for its own region; analysts see trips by area."
   },
   "who": {
-   "answer": "Privacy staff and the data lead decide the rules, the platform lead implements them, and the quarterly access review checks them.",
+   "answer": "The data lead decides which roles see what, the privacy lead approves the rules, the platform lead builds them, and the quarterly access review checks them.",
    "personas": [
     {
-     "role": "Records and privacy",
+     "role": "Privacy lead",
      "icon": "shield",
-     "interaction": "decides who may see which fields",
+     "interaction": "approves who may see which fields",
      "cares": "Least access that still lets work happen.",
      "frequency": "Monthly"
     },
     {
-     "role": "Platform and operations lead",
+     "role": "Platform lead",
      "icon": "lock",
      "interaction": "builds roles and rules",
      "cares": "Rules that behave the same in every tool.",
@@ -106,9 +106,9 @@
     {
      "role": "Data lead",
      "icon": "chart",
-     "interaction": "works within the access each role gives",
-     "cares": "A quick way to request more when justified.",
-     "frequency": "Daily"
+     "interaction": "decides the roles and what each one can see",
+     "cares": "Analysts who can work without seeing more than they need.",
+     "frequency": "Per new dataset"
     },
     {
      "role": "Users and customers",
@@ -177,7 +177,7 @@
     }
    ],
    "walk": [
-    "Privacy staff classify fields, marking phone numbers and pickup addresses as confidential.",
+    "The data lead classifies fields, marking phone numbers and pickup addresses as confidential, and the privacy lead approves the rules.",
     "Each kind of user becomes a role, backed by a group in the sign-in directory, such as Okta, Google Workspace or Microsoft Entra ID, rather than named people.",
     "The raw layer is limited to engineers.",
     "[[cls|Column-level security]] or [[masking|masking]] hides confidential columns from roles that don't need them. The rule runs at query time, on every query.",
@@ -209,7 +209,7 @@
    "answer": "Column and row rules let scheduled ride analytics go ahead without exposing riders' phone numbers.",
    "story": [
     "Larkway's data lead wanted scheduled business rides in the lake for analysis, but the table included riders' phone numbers and pickup addresses, often their homes.",
-    "Privacy staff agreed on three roles: support could see phone numbers for its own region, analysts could see rides without phone or street address, and engineers could reach raw data.",
+    "The data lead proposed three roles, and the privacy lead approved them: support could see phone numbers for its own region, analysts could see rides without phone or street address, and engineers could reach raw data.",
     "The platform lead built the roles as directory groups, masked the two columns for analysts and added a region filter for support. They tested each role with sample queries.",
     "Analysts built their dashboards on areas and dates. The rows were still treated as personal data, because a pattern of trips can point to one person even without a name. In the quarterly review, one support agent who had moved to sales was still in the group and was removed.",
     "Without fine-grained rules, every analyst would have had riders' phone numbers and home addresses, and the privacy review would have blocked the project."
@@ -304,6 +304,10 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
@@ -325,11 +329,11 @@
   "travels": "As code: machine-enforced"
  },
  "roles": {
+  "decides": "dl",
   "does": "plat",
+  "approves": "priv",
   "works_with": [
-   "sec",
-   "rec",
-   "dl"
+   "sec"
   ]
  },
  "fit": {
@@ -363,7 +367,7 @@
   "in_place": [
    {
     "kind": "Written rule",
-    "text": "Which fields are personal or confidential, and which roles may see them, decided with privacy staff."
+    "text": "Which fields are personal or confidential, and which roles may see them, decided by the data lead and approved by the privacy lead."
    },
    {
     "kind": "Setting",

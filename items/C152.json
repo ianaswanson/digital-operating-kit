@@ -86,7 +86,7 @@
    "after": "The summarizing agent has no email or web access, so the instruction fails harmlessly."
   },
   "who": {
-   "answer": "The tech lead checks every agent design against the rule, the security team approves it, and developers build within it.",
+   "answer": "The tech lead decides which ability each agent gives up, the security lead approves each design, and developers build within it.",
    "personas": [
     {
      "role": "Tech lead",
@@ -103,14 +103,14 @@
      "frequency": "Weekly"
     },
     {
-     "role": "IT security",
+     "role": "Security lead",
      "icon": "shield",
      "interaction": "reviews designs and tests attacks",
      "cares": "Evidence the design holds, not promises.",
      "frequency": "Each new agent or tool"
     },
     {
-     "role": "Platform and operations lead",
+     "role": "Platform lead",
      "icon": "pipeline",
      "interaction": "enforces outbound network limits",
      "cares": "That egress rules match what designs assume.",
@@ -327,6 +327,10 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
@@ -348,7 +352,9 @@
   "travels": "As code: machine-enforced"
  },
  "roles": {
+  "decides": "tl",
   "does": "tl",
+  "approves": "",
   "works_with": [
    "sec",
    "dev",

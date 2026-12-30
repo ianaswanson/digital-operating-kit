@@ -6,7 +6,7 @@
  "name": "Data residency and hosting options",
  "what": "Knowing and telling customers where their data is stored and processed, choosing the first region on purpose, and later offering a choice of region where customers need it",
  "needed_by": "Before first launch",
- "owner_role": "Platform and operations lead",
+ "owner_role": "Product lead",
  "notes": "",
  "risk": {
   "level": "Medium",
@@ -80,10 +80,17 @@
    "after": "The team sends its published location and [[sub-processor|sub-processor]] list the same day."
   },
   "who": {
-   "answer": "The platform lead keeps the list and runs the region, the tech lead helps choose it, legal puts locations in contracts, and customers' compliance teams rely on it.",
+   "answer": "The product lead decides the first region and when customers get a choice, the platform lead keeps the list and runs the region, the tech lead gives advice, legal puts locations in contracts, and customers' compliance teams rely on it.",
    "personas": [
     {
-     "role": "Platform and operations lead",
+     "role": "Product lead",
+     "icon": "flag",
+     "interaction": "decides the first region, and when to offer a choice",
+     "cares": "A region most customers can accept.",
+     "frequency": "Before launch, then per request"
+    },
+    {
+     "role": "Platform lead",
      "icon": "cloud",
      "interaction": "keeps the location list and runs regions",
      "cares": "An accurate list.",
@@ -92,7 +99,7 @@
     {
      "role": "Tech lead",
      "icon": "code",
-     "interaction": "helps choose the first region and keeps setups the same",
+     "interaction": "advises on the first region and keeps setups the same",
      "cares": "One setup, not one per customer.",
      "frequency": "Before launch, then per region"
     },
@@ -132,7 +139,7 @@
      "title": "Pick first region",
      "detail": "Customers, laws, services",
      "arrow": "then",
-     "person": "Tech lead agrees"
+     "person": "Product lead decides"
     },
     {
      "zone": 0,
@@ -165,7 +172,7 @@
    ],
    "walk": [
     "The platform lead lists every place customer data is stored or processed, including backups, logs and third-party services.",
-    "The team picks its first [[region|region]] with the hosting provider: near most users, allowed by the rules customers must follow, and offering the services the team needs. Backups stay where those rules allow. A guardrail can block every other region (5.13).",
+    "The product lead picks the first [[region|region]] when the hosting provider is chosen (5.3): near most users, allowed by the rules customers must follow, and offering the services the team needs. Backups stay where those rules allow. A guardrail can block every other region (5.13).",
     "The list is published as a [[sub-processor|sub-processor]] and data location page.",
     "Contracts name the locations, and customers are told before they change.",
     "The list is reviewed each quarter, because adding a new tool can add a new location.",
@@ -194,7 +201,7 @@
   "example": {
    "answer": "A location list made before launch won Larkway a European customer without building a new region.",
    "story": [
-    "When work starts in late November, the platform lead and the tech lead check where the new booking service should keep its data. They choose the US region that already holds Larkway's trip data, close to its riders and customers. In December they write down every other place trip data goes, and the list is published before the pilot.",
+    "When work starts in late November, the platform lead and the tech lead check where the new booking service could keep its data. On their advice, the product lead chooses the US region that already holds Larkway's trip data, close to its riders and customers. In December they write down every other place trip data goes, and the list is published before the pilot.",
     "After launch, a European company with staff who travel to the US wants Larkway for Business. Its compliance team asks the head of Larkway for Business where trip data is stored.",
     "The answer is the published list, sent the same day: database and backups in one US region, monitoring and email services named, AI prompts not stored by the provider.",
     "The customer accepts it with a [[data-processing-agreement|data processing agreement]] and, because the data leaves Europe, a valid legal basis for the transfer, such as standard contractual clauses, which legal counsel confirms. A second customer later needs EU hosting, so the platform team builds an EU region from the same code.",
@@ -293,11 +300,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "Platform and operations lead",
+  "owner": "Product lead",
   "last_reviewed": "2026-12-25",
   "review_every_months": 6,
   "facts_to_recheck": []
@@ -314,7 +325,9 @@
   "travels": "Stays in software"
  },
  "roles": {
+  "decides": "pl",
   "does": "plat",
+  "approves": "",
   "works_with": [
    "legal",
    "tl",

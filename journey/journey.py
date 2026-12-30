@@ -10,7 +10,7 @@ without being told. It is not a real company, and nothing here describes any rea
 
 CAST = [
     ("Priya", "Product lead", "Owns scope and the final say on what ships"),
-    ("Sam", "Designer and researcher", "Runs research, prototypes and usability tests"),
+    ("Sam", "Designer and user researcher", "Runs research, prototypes and usability tests"),
     ("Omar", "Tech lead", "Owns the design of the service and settles technical disputes"),
     ("Jess", "Developer", "Builds the booking and billing services, mostly with agents"),
     ("Wen", "Data lead", "Owns data quality, analytics and the AI evals"),

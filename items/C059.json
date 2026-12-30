@@ -89,7 +89,7 @@
    "after": "The push is blocked in seconds, the developer moves the key to the [[key-vault|secrets store]], and nothing leaks."
   },
   "who": {
-   "answer": "The tech lead turns it on and tunes it, developers and agents are stopped by it, and security staff handle the alerts.",
+   "answer": "The tech lead decides where leaked keys are stopped, turns scanning on and tunes it. Developers and agents are stopped by it, and the security lead follows the alerts.",
    "personas": [
     {
      "role": "Tech lead",
@@ -106,14 +106,14 @@
      "frequency": "Rarely, if all goes well"
     },
     {
-     "role": "IT security",
+     "role": "Security lead",
      "icon": "shield",
      "interaction": "reviews alerts and bypasses",
      "cares": "That every exposed secret is [[rotate|rotated]] quickly.",
      "frequency": "Weekly"
     },
     {
-     "role": "Service owner",
+     "role": "Business owner",
      "icon": "building",
      "interaction": "never sees it but feels it when it fails",
      "cares": "That business customers' payment details are never exposed by a leaked key.",
@@ -350,6 +350,10 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
@@ -371,7 +375,9 @@
   "travels": "As code: machine-enforced"
  },
  "roles": {
+  "decides": "tl",
   "does": "tl",
+  "approves": "",
   "works_with": [
    "sec",
    "dev"

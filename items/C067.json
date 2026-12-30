@@ -6,7 +6,7 @@
  "name": "Separate accounts per environment",
  "what": "Separate cloud accounts, or projects, for development, staging and production, so a mistake in one cannot reach another",
  "needed_by": "Before first launch",
- "owner_role": "Platform and operations lead",
+ "owner_role": "Platform lead",
  "notes": "",
  "risk": {
   "level": "High",
@@ -85,10 +85,10 @@
    "after": "The same script runs in the dev account, where its identity cannot even see the production database."
   },
   "who": {
-   "answer": "The platform lead designs the split, developers work mostly in dev, approvers gate production, and the business owner sees only production.",
+   "answer": "The platform lead decides how environments are split and builds them, developers work mostly in dev, the tech lead approves each production deploy, and the business owner sees only production.",
    "personas": [
     {
-     "role": "Platform and operations lead",
+     "role": "Platform lead",
      "icon": "cloud",
      "interaction": "designs the environments and who can reach each",
      "cares": "That production access stays tight.",
@@ -109,7 +109,7 @@
      "frequency": "Every release"
     },
     {
-     "role": "Service owner",
+     "role": "Business owner",
      "icon": "building",
      "interaction": "uses only production and tries new features in staging when asked",
      "cares": "That tests never show up on the live booking page.",
@@ -310,11 +310,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "Platform and operations lead",
+  "owner": "Platform lead",
   "last_reviewed": "2026-12-24",
   "review_every_months": 6,
   "facts_to_recheck": []
@@ -331,7 +335,9 @@
   "travels": "As code: machine-enforced"
  },
  "roles": {
+  "decides": "plat",
   "does": "plat",
+  "approves": "",
   "works_with": [
    "dev",
    "tl"

@@ -69,7 +69,7 @@
    "paragraphs": [
     "On a small new team, everyone helps with everything. That is good until a real decision is needed. Should a new feature launch with invoices sent by hand or wait for automated invoicing? The designer thinks wait. A developer thinks launch. The business partner messages both and gets two answers. Nobody is wrong, but nobody is sure who decides.",
     "Writing roles down fixes this without adding hierarchy. It says who leads product, who leads design, who is the tech lead, who leads data and who runs the platform, and which calls each makes. It also shows gaps. If nobody leads delivery or security, the page makes that visible, which matters most on a small team where one person often holds several roles.",
-    "Security needs a name even when there is no security team. Many pages in this map say \"ask IT security\", and a small group may have nobody by that title. The group has three choices: hire someone, share someone from a parent company, or pay for part of an outside specialist's time. A part-time or shared person is a good answer. So is a current team member who coordinates the work and calls in an expert when needed. What matters is that one named person keeps the list of security work moving and is the first call when something looks wrong."
+    "Security needs a name even when there is no security team. Many pages in this map name a security lead, and a small group may have nobody in that role. The group has three choices: hire someone, share someone from a parent company, or pay for part of an outside specialist's time. A part-time or shared person is a good answer. So is a current team member who coordinates the work and calls in an expert when needed. What matters is that one named person keeps the list of security work moving and is the first call when something looks wrong."
    ],
    "gains": [
     "Faster decisions, because the decider is known",
@@ -86,13 +86,13 @@
    "after": "The roles page says the product lead decides launch dates, and the partner asks once."
   },
   "who": {
-   "answer": "The team manager runs the workshop, the team agrees on the roles together, the executive sponsor approves them, each lead holds their area, and partners use the page to find the right person.",
+   "answer": "The team decides the roles together, the team manager leads the workshop and keeps the page, the executive sponsor approves it, each lead holds their area, and partners use the page to find the right person.",
    "personas": [
     {
      "role": "Executive sponsor",
      "icon": "flag",
      "interaction": "approves the roles and settles disputes",
-     "cares": "Clear accountability without micromanaging.",
+     "cares": "Clear roles without micromanaging.",
      "frequency": "At setup and twice a year"
     },
     {
@@ -112,12 +112,12 @@
     {
      "role": "Team manager",
      "icon": "people",
-     "interaction": "runs the workshop and keeps the page current",
+     "interaction": "leads the workshop and keeps the page current",
      "cares": "That every area has a lead and a backup.",
      "frequency": "At setup and twice a year"
     },
     {
-     "role": "Service owner",
+     "role": "Business owner",
      "icon": "building",
      "interaction": "uses it to find the one person to ask on each topic",
      "cares": "Getting one clear answer.",
@@ -149,7 +149,7 @@
     {
      "zone": 0,
      "icon": "people",
-     "title": "Assign lead, backup",
+     "title": "Name lead, backup",
      "detail": "One name each, never 'everyone'",
      "arrow": "assign"
     },
@@ -157,7 +157,7 @@
      "zone": 0,
      "icon": "check",
      "title": "Approve the page",
-     "detail": "Sponsor signs off",
+     "detail": "One page, one lead per area",
      "arrow": "agree",
      "person": "Sponsor approves"
     },
@@ -185,7 +185,7 @@
    ],
    "walk": [
     "In a short workshop run by the team manager, the team lists its areas of work. A common set for a product team is product, design and research, technical, data and platform. Some teams add delivery, the role that keeps work flowing. The GOV.UK Service Manual, a widely used guide, lists seven roles a service team must have and six more it may need, which a small team covers by doubling up.",
-    "They list the real decisions that come up, such as who sets priorities, who approves a launch, who chooses a technology, who signs off a data release.",
+    "They list the real decisions that come up, such as who sets priorities, who approves a launch, who chooses a technology, who approves a data release.",
     "Each area gets one lead and one backup by name. On a small team, someone may lead two areas. Security gets a name too, even if that person is shared or part-time. A chart such as [[raci|RACI]] or [[daci|DACI]] shows, for each decision, who decides and who is consulted.",
     "The executive sponsor approves the page, which gives the leads standing with the rest of the company.",
     "The page goes in the team handbook, where partners and new hires can find it.",
@@ -217,7 +217,7 @@
    "answer": "A one-page roles agreement ended a stalled debate over Larkway's business launch and showed that nobody owned review of high AI price estimates.",
    "story": [
     "Two months into building scheduled rides for business, a debate about launching with invoices sent by hand has run for two weeks. The head of Larkway for Business has heard different things from three people.",
-    "The CTO, as sponsor, asks for a roles page. In a ninety-minute session, the team lists five areas and twelve common decisions. The product lead is named as deciding launch dates, after consulting the tech lead on risk and the designer and researcher on usability.",
+    "The CTO, as sponsor, asks for a roles page. In a ninety-minute session led by the team manager, the team lists five areas and twelve common decisions. The product lead is named as deciding launch dates, after consulting the tech lead on risk and the designer and researcher on usability.",
     "The product lead hears both sides the next day and decides to launch with invoices sent by hand and automated invoicing six weeks later. The decision goes in the log, and the business owner gets one answer.",
     "The session also showed that nobody owned the person who reviews high AI price estimates before a customer sees them. The data lead takes it on, with the head of Larkway for Business as backup, and the CTO notes it as a role to staff properly.",
     "Without the page, the launch debate would have dragged on and the review gap would have stayed hidden until a wrong price reached a customer."
@@ -311,6 +311,10 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
@@ -332,12 +336,13 @@
   "travels": "As code: reviewed text"
  },
  "roles": {
+  "decides": "team:tm",
   "does": "tm",
+  "approves": "sp",
   "works_with": [
-   "sp",
    "pl",
    "tl",
-   "dso",
+   "bo",
    "sec"
   ]
  },
@@ -350,7 +355,7 @@
    "Two people both think they own the same thing",
    "Roles written once and never updated",
    "No backup named for a role, so nobody covers when someone is away",
-   "\"IT security\" written in a plan when nobody holds that job"
+   "\"Security lead\" written in a plan when nobody holds that role"
   ],
   "key_questions": [
    "Who does this, and who helps?",

@@ -6,7 +6,7 @@
  "name": "Service retirement",
  "what": "How a service is shut down, archived and its data handled when it's no longer needed",
  "needed_by": "First year",
- "owner_role": "Product lead",
+ "owner_role": "Business owner",
  "notes": "",
  "risk": {
   "level": "High",
@@ -22,7 +22,7 @@
   "open_source": [
    "OpenTofu (MPL 2.0) destroys infrastructure defined as code"
   ],
-  "decision": "Choose what happens to a service's users, data, code and cloud resources when it ends, and when you plan for it. The usual default is a checklist drafted at launch: notice to users, redirects, a data plan agreed with whoever handles records and privacy, code archived, and resources deleted after a short switched-off period. The tradeoff: keeping more preserves records and makes a mistake easier to undo, but it can keep costs and personal data alive longer than allowed."
+  "decision": "Choose what happens to a service's users, data, code and cloud resources when it ends, and when you plan for it. The usual default is a checklist drafted at launch: notice to users, redirects, a data plan approved by the records lead, code archived, and resources deleted after a short switched-off period. The tradeoff: keeping more preserves records and makes a mistake easier to undo, but it can keep costs and personal data alive longer than allowed."
  },
  "explainer": {
   "setting": "neutral",
@@ -43,8 +43,8 @@
      "side": "left"
     },
     {
-     "label": "Records and privacy",
-     "relation": "applies retention",
+     "label": "Records lead",
+     "relation": "approves the plan",
      "side": "left"
     },
     {
@@ -78,25 +78,25 @@
    ],
    "costs": [
     "Retirement takes weeks of work that no one celebrates",
-    "Records decisions need time from the records and privacy lead"
+    "Records decisions need time from the records lead"
    ],
    "before": "A two-year-old pilot sign-up site still runs on an old framework, holding customers' email addresses no one needs.",
    "after": "The site was retired with notice, its data handled under the schedule, and its address now points to the new business service."
   },
   "who": {
-   "answer": "The business owner decides, the product lead runs the checklist, developers do the technical steps, and the records and privacy lead approves the data plan.",
+   "answer": "The business owner decides, the product lead does the work through the checklist, developers do the technical steps, and the records lead approves the data plan.",
    "personas": [
     {
-     "role": "Service owner",
+     "role": "Business owner",
      "icon": "building",
-     "interaction": "as the [[business-owner|business owner]], decides to retire and approves the date",
+     "interaction": "decides to retire the service and sets the date",
      "cares": "That users are not stranded.",
      "frequency": "Once per service"
     },
     {
      "role": "Product lead",
      "icon": "list",
-     "interaction": "runs the retirement checklist",
+     "interaction": "works through the retirement checklist and writes the data plan",
      "cares": "That every step has an owner and a date.",
      "frequency": "Each retirement"
     },
@@ -108,16 +108,16 @@
      "frequency": "Each retirement"
     },
     {
-     "role": "Records and privacy",
+     "role": "Records lead",
      "icon": "doc",
-     "interaction": "signs off the data plan",
+     "interaction": "approves the data plan",
      "cares": "That records meet their retention period before destruction.",
      "frequency": "Each retirement"
     }
    ]
   },
   "how": {
-   "answer": "The team opens a retirement checklist, gives users notice, agrees on a data plan with the records and privacy lead, sets [[redirect|redirects]], turns the service off, handles data as agreed, archives the code and deletes the cloud resources.",
+   "answer": "The team opens a retirement checklist, gives users notice, gets a data plan approved by the records lead, sets [[redirect|redirects]], turns the service off, handles data as agreed, archives the code and deletes the cloud resources.",
    "zones": [
     "Plan",
     "Shut down",
@@ -144,7 +144,7 @@
      "title": "Agree data plan",
      "detail": "Each record type: keep or destroy",
      "arrow": "in parallel",
-     "person": "Records lead signs"
+     "person": "Records lead approves"
     },
     {
      "zone": 1,
@@ -185,7 +185,7 @@
    "walk": [
     "The business owner records why the service is retiring and when. In a group with many services, the yearly portfolio review (1.23) often makes that call.",
     "Users get notice: what is changing, what to do instead, what happens to their data and how to download it first. For paying customers, the team checks contracts for notice periods, refunds and data return. People who use phone or in-person routes are told through those routes too.",
-    "In parallel, the records and privacy lead goes through each type of data in the service and decides, using the [[retention-schedule|retention schedule]], what must be kept and for how long and what may be destroyed.",
+    "In parallel, the product lead lists each type of data in the service and, using the [[retention-schedule|retention schedule]], what must be kept and for how long and what may be destroyed. The records lead approves the plan.",
     "On the retirement date, developers point the old web address to the replacement or an explanation page with a [[redirect|redirect]], and keep it in place for at least a year.",
     "Records that must be kept are exported and moved to the organization's approved records store, not left in a database nobody watches.",
     "The team closes open issues, updates the README to say the service is retired, and archives the [[repository|repository]] in the source host, such as GitHub, GitLab or Bitbucket, which makes it read-only.",
@@ -218,7 +218,7 @@
    "story": [
     "In its first year, Larkway ran a small pilot for company accounts on a separate sign-up site. Scheduled rides for business now replaces it. The email booking desk is a separate case: its rides moved to the new service at launch (4.15). The old site is still live and holds a year of company contacts, staff email addresses and signed pilot agreements.",
     "The Head of Larkway for Business, as business owner, sets a retirement date 60 days out. The product lead opens the checklist. Pilot customers get an email and a banner pointing to the new service, and their account managers tell them in person.",
-    "The records and privacy lead reviews the data. Signed agreements must be kept for a set period under Larkway's schedule; old staff email addresses from the pilot can be destroyed. The developer exports the agreements to the approved records store and gets written sign-off.",
+    "The records lead reviews the data. Signed agreements must be kept for a set period under Larkway's schedule; old staff email addresses from the pilot can be destroyed. The developer exports the agreements to the approved records store and gets written approval.",
     "On the date, the old address [[redirect|redirects]] to the new service and the [[repository|repository]] is archived. Two weeks later, with nothing broken, the developer deletes the site's cloud resources, keys and old address records. A forgotten test database turns up among the resources, still holding a copy of the data.",
     "Without the checklist, the test database would have kept customers' personal details indefinitely, outside any retention control."
    ],
@@ -229,7 +229,7 @@
     },
     {
      "when": "Day 20",
-     "what": "Data plan signed by records"
+     "what": "Records lead approves data plan"
     },
     {
      "when": "Day 60",
@@ -334,11 +334,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "Product lead",
+  "owner": "Business owner",
   "last_reviewed": "2026-12-24",
   "review_every_months": 6,
   "facts_to_recheck": []
@@ -355,10 +359,10 @@
   "travels": "Practice travels"
  },
  "roles": {
+  "decides": "bo",
   "does": "pl",
+  "approves": "rec",
   "works_with": [
-   "rec",
-   "dso",
    "dev"
   ]
  },
@@ -398,7 +402,7 @@
    },
    {
     "kind": "People",
-    "text": "A business owner who records why and when a service ends, and a records and privacy lead who agrees on the data plan."
+    "text": "A business owner who records why and when a service ends, and a records lead who approves the data plan."
    },
    {
     "kind": "Written rule",
@@ -414,8 +418,8 @@
    }
   ],
   "status": {
-   "have": "A checklist covers every live service. Any service being retired is on schedule, with an owner, notice to its users and a data plan agreed with whoever handles records and privacy. After shutdown, the data plan is followed and nothing is left live by mistake.",
-   "partial": "Some or all services have no checklist or it skips a part. Or a service is still running past its retirement date, is ending without an owner, user notice or an agreed data plan, or left keys, data or accounts behind.",
+   "have": "A checklist covers every live service. Any service being retired is on schedule, with an owner, notice to its users and a data plan approved by the records lead. After shutdown, the data plan is followed and nothing is left live by mistake.",
+   "partial": "Some or all services have no checklist or it skips a part. Or a service is still running past its retirement date, is ending without an owner, user notice or an approved data plan, or left keys, data or accounts behind.",
    "missing": "There is no checklist or habit for ending a service. Old ones stay on, or are switched off with no plan."
   },
   "proof": [
@@ -431,7 +435,7 @@
    },
    {
     "look_at": "Data plan followed",
-    "how": "The records and privacy lead confirms, yes or no, that the last retired service's data was kept or destroyed as planned. If none since the last check, they review one live service's data plan.",
+    "how": "The records lead confirms, yes or no, that the last retired service's data was kept or destroyed as planned. If none since the last check, they review one live service's data plan.",
     "when": "Every 3 months"
    }
   ],

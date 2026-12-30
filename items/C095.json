@@ -6,14 +6,14 @@
  "name": "Capacity, scaling and load testing",
  "what": "Find out how big a rush a service can take before customers do, and set how far it may grow by itself",
  "needed_by": "Before first launch",
- "owner_role": "Platform and operations lead",
+ "owner_role": "Platform lead",
  "notes": "A small service with steady traffic can skip the load test",
  "risk": {
   "level": "Medium",
   "text": "A launch, deadline or news story sends a crowd, and the service slows or fails exactly when most people need it."
  },
  "card": {
-  "story": "As a service owner, I want to know how big a crowd the service can take so that a launch day rush does not take it down.",
+  "story": "As a business owner, I want to know how big a crowd the service can take so that a launch day rush does not take it down.",
   "description": "A load test sends pretend visitors at a copy of the service to find what gives way first. The team fixes that, then sets the service to add capacity when it is busy and drop it when it is quiet, up to a safe maximum.",
   "common": [
    "Automatic scaling in the hosting platform, for example AWS Auto Scaling, Azure Container Apps or Google Cloud Run",
@@ -89,10 +89,10 @@
    "after": "A test two weeks earlier found the slow query, and the page stays fast all morning."
   },
   "who": {
-   "answer": "The platform lead runs the tests and sets the scaling, developers fix what breaks, and the business supplies the dates and the budget.",
+   "answer": "The platform lead decides how big a rush to prepare for, runs the tests and sets the scaling. Developers fix what breaks, and the business supplies the dates and the budget.",
    "personas": [
     {
-     "role": "Platform and operations lead",
+     "role": "Platform lead",
      "icon": "server",
      "interaction": "runs the tests and sets the scaling rules",
      "cares": "Finding the first thing that breaks, and why.",
@@ -113,14 +113,14 @@
      "frequency": "Before each test"
     },
     {
-     "role": "Service owner",
+     "role": "Business owner",
      "icon": "building",
      "interaction": "gives the dates and accepts the cost limit",
      "cares": "That the big day works.",
      "frequency": "Each launch"
     },
     {
-     "role": "Finance and budget",
+     "role": "Finance",
      "icon": "money",
      "interaction": "sees the bill for extra capacity",
      "cares": "Not paying for the busiest day all year.",
@@ -335,11 +335,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "Platform and operations lead",
+  "owner": "Platform lead",
   "last_reviewed": "2026-12-24",
   "review_every_months": 6,
   "facts_to_recheck": []
@@ -356,7 +360,9 @@
   "travels": "Stays in software"
  },
  "roles": {
+  "decides": "plat",
   "does": "plat",
+  "approves": "",
   "works_with": [
    "dev",
    "dl",

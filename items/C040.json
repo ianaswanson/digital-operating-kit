@@ -87,12 +87,12 @@
    "after": "The Tuesday update fails one [[eval|eval]] task, and the tech lead pins the old model while the rule is reworded."
   },
   "who": {
-   "answer": "The tech lead owns the setup, everyone who uses an agent works inside it, and security relies on its limits.",
+   "answer": "The tech lead decides the rules and builds the setup, the security lead approves the limits, and everyone who uses an agent works inside it.",
    "personas": [
     {
      "role": "Tech lead",
      "icon": "gear",
-     "interaction": "builds the setup and reviews every change to it",
+     "interaction": "decides the rules, builds the setup and reviews every change to it",
      "cares": "That a rule written once is followed everywhere.",
      "frequency": "Weekly"
     },
@@ -104,21 +104,21 @@
      "frequency": "Daily"
     },
     {
-     "role": "Designer and researcher",
+     "role": "Designer",
      "icon": "eye",
      "interaction": "uses agents for prototypes under the same rules",
      "cares": "That a prototype agent cannot reach real data.",
      "frequency": "Weekly"
     },
     {
-     "role": "IT security",
+     "role": "Security lead",
      "icon": "shield",
      "interaction": "approves the guardrails and reads the [[eval|eval]] results",
      "cares": "Proof that blocked actions stay blocked after updates.",
      "frequency": "Each model change"
     },
     {
-     "role": "Records and privacy",
+     "role": "Privacy lead",
      "icon": "doc",
      "interaction": "never sees it but relies on it when asked what an agent did",
      "cares": "That agents never copy rider data where it should not go.",
@@ -193,7 +193,7 @@
     }
    ],
    "walk": [
-    "The tech lead sorts the team's agent rules into two lists: advice, which goes in each repo's instruction file (11.6), and limits that must never be broken.",
+    "The tech lead sorts the team's agent rules into two lists: advice, which goes in each repo's instruction file (11.6), and limits that must never be broken. The security lead approves the limits.",
     "Permission settings say what an agent may do alone, what it must ask about, and what it may never do.",
     "A [[hook|hook]] is a small script that runs before an action. One here refuses any edit under the infrastructure folder.",
     "Changes to the setup go through a [[pull-request|pull request]], because they change how every agent behaves.",
@@ -352,6 +352,10 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
@@ -373,10 +377,11 @@
   "travels": "As code: reviewed text"
  },
  "roles": {
+  "decides": "tl",
   "does": "tl",
+  "approves": "sec",
   "works_with": [
-   "dev",
-   "sec"
+   "dev"
   ]
  },
  "fit": {

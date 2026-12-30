@@ -6,7 +6,7 @@
  "name": "End-to-end journey tests",
  "what": "Automated tests of the three or four journeys that matter most to users",
  "needed_by": "First 90 days",
- "owner_role": "Developer",
+ "owner_role": "Product lead",
  "notes": "",
  "risk": {
   "level": "Medium",
@@ -62,7 +62,7 @@
      "side": "right"
     },
     {
-     "label": "On-call responder",
+     "label": "Person on call",
      "relation": "gets the failure",
      "side": "right"
     }
@@ -89,38 +89,38 @@
    "after": "The booking journey test fails on the pull request, and the change is fixed before merge."
   },
   "who": {
-   "answer": "The tech lead owns the suite, developers and agents keep it working, with a tester's help where there is one, and the product lead decides which journeys count.",
+   "answer": "The product lead decides which journeys count, developers and agents write the tests and keep them working, with a tester's help where there is one, and the tech lead checks that the suite stays small and reliable.",
    "personas": [
     {
      "role": "Tech lead",
      "icon": "shield",
-     "interaction": "owns the suite and keeps it small and reliable",
+     "interaction": "checks that the suite stays small and reliable",
      "cares": "That a red result always means something real.",
      "frequency": "Weekly"
     },
     {
      "role": "Developer",
      "icon": "code",
-     "interaction": "updates tests when pages change",
+     "interaction": "writes the tests and updates them when pages change",
      "cares": "Clear failure traces that point at the broken step.",
      "frequency": "Every change to a journey"
     },
     {
      "role": "Product lead",
      "icon": "list",
-     "interaction": "chooses the three or four journeys",
+     "interaction": "decides which three or four journeys to test",
      "cares": "That the tests cover what matters to customers.",
      "frequency": "A few times a year"
     },
     {
-     "role": "On-call responder",
+     "role": "Person on call",
      "icon": "alert",
      "interaction": "gets alerted when a scheduled run fails",
      "cares": "Knowing before customers do.",
      "frequency": "Only when something breaks"
     },
     {
-     "role": "Service owner",
+     "role": "Business owner",
      "icon": "building",
      "interaction": "never sees it but feels it when it fails",
      "cares": "That business customers can book airport rides.",
@@ -347,11 +347,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "Tech lead",
+  "owner": "Product lead",
   "last_reviewed": "2026-12-25",
   "review_every_months": 6,
   "facts_to_recheck": []
@@ -368,9 +372,10 @@
   "travels": "Stays in software"
  },
  "roles": {
+  "decides": "pl",
   "does": "dev",
+  "approves": "",
   "works_with": [
-   "pl",
    "tl",
    "qa"
   ]

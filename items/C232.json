@@ -6,14 +6,14 @@
  "name": "Email sending and domain protection",
  "what": "How the product sends email so that it arrives, and how others are stopped from sending email in your name",
  "needed_by": "Before first launch",
- "owner_role": "Platform and operations lead",
+ "owner_role": "Platform lead",
  "notes": "Domains and certificates (5.14) covers the web address. This item covers email sent from it. The same questions apply to text messages and push notices",
  "risk": {
   "level": "High",
   "text": "Password resets and receipts land in spam, so customers cannot get in or think they were not charged, and a criminal sends fake invoices from what looks like your address."
  },
  "card": {
-  "story": "As a platform and operations lead, I want our email to arrive and nobody else to send as us so that customers get their receipts and password resets and can trust them.",
+  "story": "As a platform lead, I want our email to arrive and nobody else to send as us so that customers get their receipts and password resets and can trust them.",
   "description": "Products send receipts, password resets, reminders and news. Mail providers check whether each message really comes from the name it claims, and put the rest in spam or refuse it. This item sets up those proofs, picks a sending service and watches for messages that do not arrive.",
   "common": [
    "An email sending service, for example Amazon SES, Mailgun, Postmark or SendGrid",
@@ -89,10 +89,10 @@
    "after": "Resets arrive in seconds, and a rise in returned mail alerts the team."
   },
   "who": {
-   "answer": "The platform lead owns the records and the sending service, developers send through it, communications uses it for news, and customers rely on what arrives.",
+   "answer": "The platform lead decides which service sends the email and how strict the policy is, and looks after the records. Developers send through it, communications uses it for news, and customers rely on what arrives.",
    "personas": [
     {
-     "role": "Platform and operations lead",
+     "role": "Platform lead",
      "icon": "shield",
      "interaction": "sets up the records and reads the reports",
      "cares": "That no real sender is blocked.",
@@ -315,11 +315,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "Platform and operations lead",
+  "owner": "Platform lead",
   "last_reviewed": "2026-12-24",
   "review_every_months": 6,
   "facts_to_recheck": [
@@ -338,7 +342,9 @@
   "travels": "As code: machine-enforced"
  },
  "roles": {
+  "decides": "plat",
   "does": "plat",
+  "approves": "",
   "works_with": [
    "dev",
    "pl",

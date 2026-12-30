@@ -6,7 +6,7 @@
  "name": "Funding model",
  "what": "How a project is paid for: team capacity, chargeback, or project budget",
  "needed_by": "First 90 days",
- "owner_role": "IT executive",
+ "owner_role": "Technology executive",
  "notes": "Governance decision for leadership",
  "risk": {
   "level": "Medium",
@@ -29,7 +29,7 @@
   "name": "Funding model",
   "what": {
    "answer": "A funding model is the agreement on how the team's work is paid for: from a standing team budget, charged back to the departments that ask, or funded as separate projects.",
-   "category": "It is a finance and governance decision, made by leadership with the budget office. It sits under the prioritization rules, because it decides which requests come with money, and next to [[running-cost|running cost per service]], which supplies the numbers.",
+   "category": "It is a finance and governance decision, made by the technology executive and approved by finance. It sits under the prioritization rules, because it decides which requests come with money, and next to [[running-cost|running cost per service]], which supplies the numbers.",
    "analogy": "It is like choosing between a gym membership, pay per class and a personal trainer contract: each changes how often people come and what they ask for.",
    "analogy_breaks": "A gym only cares about revenue, while a team inside a city government must also show that public money goes where the elected body intended."
   },
@@ -37,13 +37,13 @@
    "center": "Funding model",
    "boxes": [
     {
-     "label": "Budget office",
-     "relation": "sets the rules",
+     "label": "Finance",
+     "relation": "approves it",
      "side": "left"
     },
     {
-     "label": "Executive sponsor",
-     "relation": "negotiates it",
+     "label": "Technology executive",
+     "relation": "decides the model",
      "side": "left"
     },
     {
@@ -83,17 +83,17 @@
    "after": "The service moves onto the team's standing budget at launch, with its running cost shown each month."
   },
   "who": {
-   "answer": "IT leadership and the budget office decide, the product lead works within it, and departments feel it every time they ask for help.",
+   "answer": "The technology executive decides the model and writes the policy, finance approves it, the product lead works within it, and departments feel it every time they ask for help.",
    "personas": [
     {
-     "role": "IT executive",
+     "role": "Technology executive",
      "icon": "flag",
-     "interaction": "proposes the model and argues for it in budget season",
+     "interaction": "decides the model, writes the policy and argues for it in budget season",
      "cares": "Stable funding for services after launch.",
      "frequency": "Yearly, plus big requests"
     },
     {
-     "role": "Finance and budget",
+     "role": "Finance",
      "icon": "money",
      "interaction": "approves the model and checks it fits finance rules",
      "cares": "Costs that can be traced to the right fund.",
@@ -107,7 +107,7 @@
      "frequency": "Each new request"
     },
     {
-     "role": "Service owner",
+     "role": "Business owner",
      "icon": "building",
      "interaction": "pays for or asks for work under it",
      "cares": "Predictable costs for their own budget.",
@@ -116,7 +116,7 @@
    ]
   },
   "how": {
-   "answer": "Leadership picks a base model and exceptions, writes them on one page, the team tags every cost to a service, and each request is sorted into team capacity, chargeback or a separate project.",
+   "answer": "The technology executive picks a base model and exceptions and writes them on one page, finance approves it, the team tags every cost to a service, and each request is sorted into team capacity, chargeback or a separate project.",
    "zones": [
     "Leadership",
     "Team",
@@ -135,7 +135,7 @@
      "title": "Write the policy",
      "detail": "One page, base plus exceptions",
      "arrow": "choose",
-     "person": "Leadership approves"
+     "person": "Finance approves"
     },
     {
      "zone": 1,
@@ -167,8 +167,8 @@
     }
    ],
    "walk": [
-    "IT leadership compares the three models with the budget office, including what the organization's finance rules allow.",
-    "They write a one-page policy. A common shape: a standing budget for the team's capacity, chargeback for large single-department builds, and project funding for grant-backed work.",
+    "The technology executive compares the three models with finance, including what the organization's finance rules allow.",
+    "The technology executive writes a one-page policy, and finance approves it. A common shape: a standing budget for the team's capacity, chargeback for large single-department builds, and project funding for grant-backed work.",
     "Developers attach a [[tag|tag]] to every cloud resource and license, naming the service it belongs to, so each service's [[running-cost|running cost]] can be added up. Cloud providers such as AWS, Google Cloud and Azure all support this.",
     "Each new request is sorted. Small and shared work uses team capacity. Large work for one department is billed or needs a project budget.",
     "Each month, departments get a [[showback|showback]] report of what their services cost, even if they are not billed. Some models then bill those amounts.",
@@ -199,7 +199,7 @@
    "answer": "At the City of Alder Falls, an agreed funding model kept a grant-funded online license service alive after its grant ended.",
    "story": [
     "An 18-month grant pays the City of Alder Falls digital services team to build online applications for short-term rental licenses, part of its permits and licensing service. The grant covers the build and the first six months of hosting, and nothing after that.",
-    "Under the team's one-page policy, grant-funded services must have a named source of running costs before the grant is accepted. Maya, the product lead, raises it at the start. Carlos, the permits manager and service owner, agrees with the central IT office that the service moves onto the team's standing budget when the grant ends, with costs shown monthly to the permits office.",
+    "Under the team's one-page policy, grant-funded services must have a named source of running costs before the grant is accepted. Maya, the product lead, raises it at the start. Carlos, the permits manager and business owner, agrees with the central IT office that the service moves onto the team's standing budget when the grant ends, with costs shown monthly to the permits office.",
     "Dev, the developer, tags every cloud resource for the service with its name. The monthly [[showback|showback]] shows hosting at a modest sum and an AI step that summarizes each application for reviewers costing more than expected.",
     "Maya uses the [[showback|showback]] numbers to cap the AI step, which lowers its monthly cost. When the grant ends three months later, the license service keeps running without a gap.",
     "Without the policy, the service would have gone dark the month the grant ended, and rental owners would have found out from a broken application page."
@@ -300,11 +300,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "IT executive",
+  "owner": "Technology executive",
   "last_reviewed": "2026-12-24",
   "review_every_months": 6,
   "facts_to_recheck": []
@@ -321,9 +325,10 @@
   "travels": "Human work"
  },
  "roles": {
-  "does": "dcio",
+  "decides": "te",
+  "does": "te",
+  "approves": "fin",
   "works_with": [
-   "fin",
    "sp",
    "pl"
   ]
@@ -362,7 +367,7 @@
   "in_place": [
    {
     "kind": "Written rule",
-    "text": "A one-page policy, checked with finance. It says which work uses the team's standing budget, which is charged back to a department and which needs project money."
+    "text": "A one-page policy, approved by finance. It says which work uses the team's standing budget, which is charged back to a department and which needs project money."
    },
    {
     "kind": "Written rule",
@@ -382,8 +387,8 @@
    }
   ],
   "status": {
-   "have": "The policy is written, agreed with finance and reviewed each budget cycle. Every new request has a known payer, every live service has money for its running costs, and departments see what their services cost.",
-   "partial": "There is a way of paying for work, but it is not written or finance has not agreed, it is not reviewed each budget cycle, some requests or live services have no payer, or departments cannot see their costs.",
+   "have": "The policy is written, approved by finance and reviewed each budget cycle. Every new request has a known payer, every live service has money for its running costs, and departments see what their services cost.",
+   "partial": "There is a way of paying for work, but it is not written or finance has not approved it, it is not reviewed each budget cycle, some requests or live services have no payer, or departments cannot see their costs.",
    "missing": "Nobody has agreed how work is paid for, and the money question comes up partway through each project."
   },
   "proof": [

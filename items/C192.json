@@ -6,7 +6,7 @@
  "name": "Orchestration and scheduling",
  "what": "One tool that runs every pipeline in order, retries failures and shows what ran",
  "needed_by": "First 90 days",
- "owner_role": "Data engineer",
+ "owner_role": "Data lead",
  "notes": "Added 22 Dec 2026. Applies when the team runs its own data platform or lake.",
  "risk": {
   "level": "Medium",
@@ -87,8 +87,15 @@
    "after": "The report refreshes only after the load and transformation succeed."
   },
   "who": {
-   "answer": "Data engineers build and watch the pipelines, the on-call person acts on its alerts, and business owners see whether data is ready.",
+   "answer": "The data lead decides which scheduler the team uses, data engineers build and watch the pipelines, the person on call acts on its alerts, and business owners see whether data is ready.",
    "personas": [
+    {
+     "role": "Data lead",
+     "icon": "person",
+     "interaction": "decides which scheduler to use and how failures are handled",
+     "cares": "Every job in one place.",
+     "frequency": "Yearly"
+    },
     {
      "role": "Data engineer",
      "icon": "gear",
@@ -97,21 +104,21 @@
      "frequency": "Daily"
     },
     {
-     "role": "On-call responder",
+     "role": "Person on call",
      "icon": "alert",
      "interaction": "responds to its failure alerts",
      "cares": "Alerts that say which step failed.",
      "frequency": "When alerted"
     },
     {
-     "role": "Platform and operations lead",
+     "role": "Platform lead",
      "icon": "cloud",
      "interaction": "runs the orchestrator itself",
      "cares": "One tool, not three.",
      "frequency": "Monthly"
     },
     {
-     "role": "Service owner",
+     "role": "Business owner",
      "icon": "building",
      "interaction": "never sees it but relies on complete dashboards",
      "cares": "Knowing before a meeting if data is late.",
@@ -184,7 +191,7 @@
     "Tests run on the results before anything is published.",
     "Report refreshes run last, and only if the tests pass.",
     "Every step's status and duration go into the [[run-history|run history]].",
-    "If a step still fails after its retries, the on-call responder gets an alert naming the step."
+    "If a step still fails after its retries, the person on call gets an alert naming the step."
    ],
    "edge_cases": [
     "What if one feed is late? Steps that depend on it wait; others continue.",
@@ -212,7 +219,7 @@
     "Every Monday, Larkway's business rides dashboard showed bookings down by half. The weekend trip load was slower, so the 6am refresh ran before it finished, and the Head of Larkway for Business started her week with a scare.",
     "The data engineer rebuilt the work as one pipeline: load trips, transform, test, then refresh the report. The refresh now waits for the earlier steps.",
     "On the first Monday the load took until 6:40. The refresh ran at 6:45 with complete data.",
-    "Two weeks later the trips database was down for maintenance. The load failed, both retries failed, and the on-call responder was alerted. The dashboard kept showing the last complete data with a note rather than a false drop.",
+    "Two weeks later the trips database was down for maintenance. The load failed, both retries failed, and the person on call was alerted. The dashboard kept showing the last complete data with a note rather than a false drop.",
     "Without orchestration, the business team would have kept discounting Monday numbers, and eventually stopped trusting the dashboard altogether."
    ],
    "timeline": [
@@ -292,6 +299,10 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
@@ -313,10 +324,12 @@
   "travels": "As code: machine-enforced"
  },
  "roles": {
+  "decides": "dl",
   "does": "de",
+  "approves": "",
   "works_with": [
    "plat",
-   "oc"
+   "dev"
   ]
  },
  "fit": {

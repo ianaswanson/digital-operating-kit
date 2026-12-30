@@ -39,7 +39,7 @@
    "boxes": [
     {
      "label": "Data lead",
-     "relation": "owns the scheme",
+     "relation": "sets the levels",
      "side": "left"
     },
     {
@@ -85,12 +85,12 @@
    "after": "The table's confidential label blocks the upload, and a public version without contact details is used instead."
   },
   "who": {
-   "answer": "The data lead owns the scheme, each dataset's owner assigns its level, and everyone who handles data follows the rules for that level.",
+   "answer": "The data lead decides the levels and their rules, each dataset's owner assigns its level, and everyone who handles data follows the rules for that level.",
    "personas": [
     {
      "role": "Data lead",
      "icon": "database",
-     "interaction": "owns the levels and their rules",
+     "interaction": "decides the levels and writes their rules",
      "cares": "Few, clear levels people actually use.",
      "frequency": "Reviewed yearly"
     },
@@ -109,7 +109,7 @@
      "frequency": "Each new service"
     },
     {
-     "role": "Records and privacy",
+     "role": "Privacy lead",
      "icon": "doc",
      "interaction": "aligns levels with privacy law and contracts",
      "cares": "That 'confidential' covers what the law and customer contracts protect.",
@@ -183,7 +183,7 @@
     }
    ],
    "walk": [
-    "The team agrees on a short set of levels. Three or four is common. In a typical set, public data can go to anyone. Internal data is for staff, such as a work schedule. Confidential data would harm people or the company if it leaked, such as customer contact details. Restricted data would do serious harm, such as passwords or health records, so only named people may open it. Governments often set their own scales: the UK uses OFFICIAL, SECRET and TOP SECRET, and the US standard FIPS 199 rates impact as low, moderate or high.",
+    "The data lead decides on a short set of levels. Three or four is common. In a typical set, public data can go to anyone. Internal data is for staff, such as a work schedule. Confidential data would harm people or the company if it leaked, such as customer contact details. Restricted data would do serious harm, such as passwords or health records, so only named people may open it. Governments often set their own scales: the UK uses OFFICIAL, SECRET and TOP SECRET, and the US standard FIPS 199 rates impact as low, moderate or high.",
     "Each level gets rules: where the data may be stored, who may see it, whether it may be published, whether it may go into AI tools, and how it must be protected.",
     "When someone creates or brings in a new dataset, it gets a level before anyone uses it.",
     "The dataset's owner decides, using the most sensitive field as the guide. One column of phone numbers makes the whole table confidential, unless it is removed.",
@@ -307,6 +307,10 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
@@ -328,10 +332,12 @@
   "travels": "As code: machine-enforced"
  },
  "roles": {
+  "decides": "dl",
   "does": "dl",
+  "approves": "",
   "works_with": [
-   "dso",
-   "rec",
+   "bo",
+   "priv",
    "sec",
    "de",
    "dev"

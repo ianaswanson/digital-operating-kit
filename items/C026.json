@@ -6,7 +6,7 @@
  "name": "Design tokens",
  "what": "Colors, type and spacing defined once as code and used everywhere",
  "needed_by": "First 90 days",
- "owner_role": "Developer",
+ "owner_role": "Tech lead",
  "notes": "Review suggested combining into 2.8",
  "risk": {
   "level": "Low",
@@ -88,8 +88,15 @@
    "after": "A one-line change to color.primary updates the code and the design library in the same afternoon."
   },
   "who": {
-   "answer": "A developer or design technologist maintains the [[design-token|token]] file, designers and developers use the names every day, and customers see the result as consistent, readable screens.",
+   "answer": "The tech lead decides which source wins, a developer maintains the [[design-token|token]] file, designers and developers use the names every day, and customers see the result as consistent, readable screens.",
    "personas": [
+    {
+     "role": "Tech lead",
+     "icon": "shield",
+     "interaction": "decides whether the code or the design tool is the source of truth",
+     "cares": "One place to look when two values disagree.",
+     "frequency": "Once, then at big changes"
+    },
     {
      "role": "Developer",
      "icon": "code",
@@ -98,21 +105,14 @@
      "frequency": "Every token change"
     },
     {
-     "role": "Designer and researcher",
+     "role": "Designer",
      "icon": "eye",
      "interaction": "picks the same names as [[figma-variables|variables]] in the design tool",
      "cares": "That the colors they pick are the ones that ship.",
      "frequency": "Daily"
     },
     {
-     "role": "Data lead",
-     "icon": "chart",
-     "interaction": "uses chart colors generated from the same file",
-     "cares": "Dashboards that match the apps.",
-     "frequency": "Monthly"
-    },
-    {
-     "role": "Communications and web",
+     "role": "Communications",
      "icon": "building",
      "interaction": "approves changes to brand [[design-token|tokens]]",
      "cares": "That the brand is applied correctly everywhere.",
@@ -340,11 +340,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "Developer",
+  "owner": "Tech lead",
   "last_reviewed": "2026-12-24",
   "review_every_months": 6,
   "facts_to_recheck": []
@@ -361,9 +365,11 @@
   "travels": "As code: machine-enforced"
  },
  "roles": {
+  "decides": "tl",
   "does": "dev",
+  "approves": "",
   "works_with": [
-   "dr",
+   "ds",
    "comms"
   ]
  },

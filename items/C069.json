@@ -6,7 +6,7 @@
  "name": "Network, firewall and abuse protection",
  "what": "Who can reach the apps, plus rate limits, a web firewall and bot rules in front of public forms and APIs",
  "needed_by": "Before first launch",
- "owner_role": "Platform and operations lead",
+ "owner_role": "Platform lead",
  "notes": "",
  "risk": {
   "level": "High",
@@ -88,17 +88,17 @@
    "after": "The rate limit blocks the script after 100 requests in a minute, and real sign-ups keep flowing."
   },
   "who": {
-   "answer": "The platform lead and security set up the controls, developers design apps to work behind them, and customers only notice if a rule blocks them.",
+   "answer": "The platform lead decides where abuse is stopped and sets up the controls, the security lead checks them, developers design apps to work behind them, and customers only notice if a rule blocks them.",
    "personas": [
     {
-     "role": "Platform and operations lead",
+     "role": "Platform lead",
      "icon": "shield",
      "interaction": "configures the firewall, rate limits and network rules",
      "cares": "That attacks are blocked without blocking real customers.",
      "frequency": "Weekly review"
     },
     {
-     "role": "IT security",
+     "role": "Security lead",
      "icon": "shield",
      "interaction": "reviews firewall rules and blocked-traffic logs",
      "cares": "That new services follow the company's network design.",
@@ -323,11 +323,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "Platform and operations lead",
+  "owner": "Platform lead",
   "last_reviewed": "2026-12-24",
   "review_every_months": 6,
   "facts_to_recheck": []
@@ -344,7 +348,9 @@
   "travels": "As code: machine-enforced"
  },
  "roles": {
+  "decides": "plat",
   "does": "plat",
+  "approves": "",
   "works_with": [
    "sec",
    "dev"

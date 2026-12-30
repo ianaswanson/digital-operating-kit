@@ -6,7 +6,7 @@
  "name": "Shared component library in code",
  "what": "One library of tested interface components in code, with plain must and must-not rules that people and AI agents both follow",
  "needed_by": "First 90 days",
- "owner_role": "Developer",
+ "owner_role": "Tech lead",
  "notes": "Review suggested combining with 2.14, 2.11, 2.18",
  "risk": {
   "level": "Medium",
@@ -89,7 +89,7 @@
    "after": "All three use the shared date field, which is tested for accessibility at every release. Each app still tests its own whole form."
   },
   "who": {
-   "answer": "A developer and the design lead maintain the library together, every designer and developer uses it, and riders and business customers feel it as forms that just work.",
+   "answer": "The tech lead decides how parts are shared, a developer builds and publishes the library, the designer keeps the design tool in step, and riders and business customers feel it as forms that just work.",
    "personas": [
     {
      "role": "Developer",
@@ -99,16 +99,16 @@
      "frequency": "Daily"
     },
     {
-     "role": "Designer and researcher",
+     "role": "Designer",
      "icon": "eye",
-     "interaction": "uses the matching parts in the design tool",
+     "interaction": "keeps the matching parts in the design tool in step",
      "cares": "That every drawn part already exists in code.",
      "frequency": "Daily"
     },
     {
      "role": "Tech lead",
      "icon": "shield",
-     "interaction": "approves new parts and the usage rules",
+     "interaction": "decides how parts are shared, and approves new parts and the usage rules",
      "cares": "That one good part exists, not three similar ones.",
      "frequency": "Weekly"
     },
@@ -162,7 +162,7 @@
      "title": "Accessibility test",
      "detail": "Keyboard and screen reader",
      "arrow": "test",
-     "person": "Reviewer signs off"
+     "person": "Reviewer approves"
     },
     {
      "zone": 0,
@@ -199,7 +199,7 @@
     "The part appears in [[storybook|Storybook]], a workshop site that shows every state, such as empty, filled, error and disabled, and runs an automated accessibility check.",
     "A second developer tests the part with a keyboard and a [[screen-reader|screen reader]] before it is released.",
     "The part ships in a new version of the shared [[package|component package]].",
-    "The design lead adds or updates the matching part in the [[design-library|design library]], with the same name and the same options.",
+    "The designer adds or updates the matching part in the [[design-library|design library]], with the same name and the same options.",
     "A design-to-code link such as [[code-connect|Code Connect]] ties the design part to its code, so a developer inspecting a mockup sees the real code to use. The design tool's [[mcp-server|MCP server]], where it has one, passes the same link to [[ai-agent|AI agents]].",
     "Each service updates the [[package|package]] and gets the new part or fix."
    ],
@@ -369,11 +369,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "Designer and researcher",
+  "owner": "Tech lead",
   "last_reviewed": "2026-12-25",
   "review_every_months": 6,
   "facts_to_recheck": []
@@ -390,10 +394,12 @@
   "travels": "Stays in software"
  },
  "roles": {
+  "decides": "tl",
   "does": "dev",
+  "approves": "",
   "works_with": [
-   "dr",
-   "tl"
+   "ds",
+   "ax"
   ]
  },
  "fit": {

@@ -85,12 +85,12 @@
    "after": "Overnight checks run on a small model, and the top model is kept for design and hard bugs."
   },
   "who": {
-   "answer": "The tech lead writes the guide, developers and data staff follow it daily, privacy approves the data rules, and the CTO sees the effect in the bill.",
+   "answer": "The tech lead decides which model is the default for each task and writes the guide, the privacy lead approves the data rules, developers and data staff follow it daily, and the CTO sees the effect in the bill.",
    "personas": [
     {
      "role": "Tech lead",
      "icon": "doc",
-     "interaction": "writes and updates the guide",
+     "interaction": "decides the defaults, and writes and updates the guide",
      "cares": "Good results at a sensible cost.",
      "frequency": "Each quarter or new model"
     },
@@ -109,7 +109,7 @@
      "frequency": "Weekly"
     },
     {
-     "role": "Records and privacy",
+     "role": "Privacy lead",
      "icon": "shield",
      "interaction": "approves which models may see which data",
      "cares": "That customer data only reaches approved hosting.",
@@ -177,7 +177,7 @@
    ],
    "walk": [
     "The tech lead lists common tasks and puts each in a tier: routine (short summaries, sorting, simple lookups), everyday coding, and the hardest work (design, tricky bugs, security review). Jobs an ordinary tool does exactly, such as formatting, need no model at all.",
-    "The privacy owner adds which models are approved for which data, for example that customer records only go to models reached through the company's own approved provider account.",
+    "The privacy lead adds which models are approved for which data, for example that customer records only go to models reached through the company's own approved provider account.",
     "The agent tool's shared settings name the default model and effort level, so everyone starts from the guide's choice. Effort controls how long a model reasons before it answers, and more effort costs more. Anthropic's guidance for Claude Code, for example, is to use a strong model for most coding and complex work, and a cheaper one for lighter, well-defined tasks.",
     "[[subagent|Subagents]] that do simple, repeated jobs get a small model written into their settings file.",
     "For customer-facing apps, a [[model-router|model router]] can pick a model for each request. Some routers have a balanced mode that looks for the cheapest model within a small quality margin of the best.",
@@ -209,7 +209,7 @@
     "Larkway's data team runs a nightly agent that reads new business customer sign-ups and checks that each has a billing contact, a company address and agreed payment terms. It ran on the team's default model, the most capable and most expensive one.",
     "At the monthly review, the spend report grouped by model shows this one job is a large share of the data team's AI spend. The tech lead points to the guide: completeness checks are a routine task.",
     "The data engineer changes the agent's settings to a small model and runs it for a week alongside the old version. Both catch the same missing billing contacts. The small model finishes faster.",
-    "The privacy owner confirms the small model is reached through the same approved provider account, so the data rule is unchanged. The team switches over for good.",
+    "The privacy lead confirms the small model is reached through the same approved provider account, so the data rule is unchanged. The team switches over for good.",
     "Without the guide, the job would have kept running on the top model because nobody had a reason to question the default."
    ],
    "timeline": [
@@ -290,6 +290,10 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
@@ -311,11 +315,12 @@
   "travels": "As code: machine-enforced"
  },
  "roles": {
+  "decides": "tl",
   "does": "tl",
+  "approves": "priv",
   "works_with": [
-   "dcio",
-   "dev",
-   "rec"
+   "te",
+   "dev"
   ]
  },
  "fit": {
@@ -349,7 +354,7 @@
    },
    {
     "kind": "Written rule",
-    "text": "Which models may be used with which data, approved by the privacy owner."
+    "text": "Which models may be used with which data, approved by the privacy lead."
    },
    {
     "kind": "Setting",

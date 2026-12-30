@@ -6,7 +6,7 @@
  "name": "Data incidents and on-call",
  "what": "Who responds when a pipeline fails or bad data is published, how users are told, and how it is fixed",
  "needed_by": "First 90 days",
- "owner_role": "On-call responder",
+ "owner_role": "Data lead",
  "notes": "Added 22 Dec 2026. Applies when the team runs its own data platform or lake.",
  "risk": {
   "level": "Medium",
@@ -47,7 +47,7 @@
      "side": "left"
     },
     {
-     "label": "On-call responder",
+     "label": "Person on call",
      "relation": "leads the response",
      "side": "right"
     },
@@ -67,7 +67,7 @@
    "answer": "Without a clear process, bad data stays published because nobody owns the fix, and other teams stop trusting the platform.",
    "paragraphs": [
     "Data problems often surface as a question in a meeting: 'Why does this number look odd?' If nobody owns the answer, the report stays wrong for days while people message each other, and some decisions get made on it.",
-    "Treating data problems as incidents gives them an owner and a clock. Google's Site Reliability Engineering book advises declaring an incident early, for example when users can see the problem or when an hour of analysis has not solved it. The on-call responder confirms the problem, marks affected reports as under review, fixes or rolls back the data, and tells users what to discard. A short blameless [[postmortem|postmortem]] turns the cause into a check or a fix so it doesn't happen again."
+    "Treating data problems as incidents gives them an owner and a clock. Google's Site Reliability Engineering book advises declaring an incident early, for example when users can see the problem or when an hour of analysis has not solved it. The person on call confirms the problem, marks affected reports as under review, fixes or rolls back the data, and tells users what to discard. A short blameless [[postmortem|postmortem]] turns the cause into a check or a fix so it doesn't happen again."
    ],
    "gains": [
     "Bad data is pulled or flagged quickly",
@@ -84,24 +84,31 @@
    "after": "The dataset is flagged within an hour and fixed the same day, with a note to users."
   },
   "who": {
-   "answer": "The on-call responder leads, the data lead decides on user communication, and dataset owners and users are kept informed.",
+   "answer": "The data lead decides how data incidents are handled and who is told. The person on call for data, often a data engineer, leads each response, and dataset owners and users are kept informed.",
    "personas": [
     {
-     "role": "On-call responder",
+     "role": "Person on call",
      "icon": "alert",
      "interaction": "confirms, contains and fixes the problem",
      "cares": "A clear runbook and authority to pull data.",
      "frequency": "When alerted"
     },
     {
+     "role": "Data engineer",
+     "icon": "database",
+     "interaction": "is usually the one on call for data, and repairs the pipeline",
+     "cares": "Fixing the cause, not just the number.",
+     "frequency": "When on call"
+    },
+    {
      "role": "Data lead",
      "icon": "person",
-     "interaction": "decides who to tell and what to say",
+     "interaction": "decides the process, who to tell and what to say",
      "cares": "Honest, early communication.",
      "frequency": "Per incident"
     },
     {
-     "role": "Service owner",
+     "role": "Business owner",
      "icon": "building",
      "interaction": "is told what to stop using",
      "cares": "Not making decisions on bad numbers.",
@@ -117,7 +124,7 @@
    ]
   },
   "how": {
-   "answer": "An alert or report opens an incident; the on-call responder rates it, flags affected datasets, fixes or rolls back, tells users, and a postmortem follows for serious cases.",
+   "answer": "An alert or report opens an incident; the person on call rates it, flags affected datasets, fixes or rolls back, tells users, and a postmortem follows for serious cases.",
    "zones": [
     "Detect",
     "Respond",
@@ -176,7 +183,7 @@
    ],
    "walk": [
     "Monitoring fires, or a user reports a number that looks wrong.",
-    "The on-call responder rates it on the shared [[severity-scale|severity scale]], based on who uses the data and how widely.",
+    "The person on call rates it on the shared [[severity-scale|severity scale]], based on who uses the data and how widely.",
     "Affected datasets and reports get a visible 'under review' note. Known users are told straight away what looks wrong and when the next update will come, so nobody relies on the data while the fix is under way.",
     "The responder fixes the cause and reruns, or restores the last good version of the table.",
     "Once it is fixed, users who saw the bad data get a closing note: what was wrong, for which period, and what to redo.",
@@ -207,7 +214,7 @@
    "answer": "A data incident process limited the damage when a dataset double-counted scheduled airport bookings.",
    "story": [
     "On a Tuesday, Larkway's Head of Larkway for Business asked why scheduled airport bookings for the coming weekend had doubled overnight. Support routed the question to the data team.",
-    "The on-call responder, the data engineer that week, confirmed a pipeline had loaded Monday's file twice. Each day's file lists every upcoming booking and reports read the latest one, so every booking was counted twice. He rated it Sev 3 because three internal reports used it, and flagged the dataset as under review. The data lead told the three report owners to wait.",
+    "The person on call, the data engineer that week, confirmed a pipeline had loaded Monday's file twice. Each day's file lists every upcoming booking and reports read the latest one, so every booking was counted twice. He rated it Sev 3 because three internal reports used it, and flagged the dataset as under review. The data lead told the three report owners to wait.",
     "He restored the previous version of the table, fixed the load to replace rather than append, and reran Monday. By noon the numbers were right.",
     "The data lead then messaged the three report owners again: Monday's figures were doubled, now corrected, so recheck anything exported that morning. A Sev 3 needs no full [[postmortem|postmortem]], but the team noted the cause and added a duplicate-file check that Friday.",
     "Without the process, the business team might have assumed demand had surged and paid drivers extra incentives to cover a weekend rush that was never coming."
@@ -288,11 +295,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "On-call responder",
+  "owner": "Data lead",
   "last_reviewed": "2026-12-24",
   "review_every_months": 6,
   "facts_to_recheck": []
@@ -309,11 +320,13 @@
   "travels": "Practice travels"
  },
  "roles": {
-  "does": "oc",
+  "decides": "dl",
+  "does": "pick:de",
+  "approves": "",
+  "note": "Whoever is on call for data.",
   "works_with": [
-   "de",
-   "dl",
-   "dso",
+   "dev",
+   "bo",
    "sup"
   ]
  },

@@ -6,7 +6,7 @@
  "name": "Tech lead and architecture owner",
  "what": "One named person who owns the technical direction, settles design disagreements and approves exceptions to the stack",
  "needed_by": "Before first launch",
- "owner_role": "IT executive",
+ "owner_role": "Technology executive",
  "notes": "Added 21 Dec 2026. Other items (3.9, 3.8, 3.18) assume this role exists. Includes approving new major libraries.",
  "risk": {
   "level": "Medium",
@@ -85,7 +85,7 @@
    "after": "The tech lead hears both sides on Tuesday, decides on Wednesday, and writes a [[adr|decision record]]."
   },
   "who": {
-   "answer": "The CTO names the tech lead, the developers and data people work to their calls, and other teams and IT security treat them as the team's technical voice.",
+   "answer": "The technology executive, often the CTO, names the tech lead and decides what the role covers, the tech lead makes the calls, the developers and data people work to them, and other teams and the security lead treat them as the team's technical voice.",
    "personas": [
     {
      "role": "Tech lead",
@@ -109,23 +109,23 @@
      "frequency": "Monthly"
     },
     {
-     "role": "IT security",
+     "role": "Security lead",
      "icon": "shield",
      "interaction": "raises security rules the tech lead must work within",
-     "cares": "One accountable person for the team's technical choices.",
+     "cares": "One named person for the team's technical choices.",
      "frequency": "A few times a year"
     },
     {
-     "role": "IT executive",
+     "role": "Technology executive",
      "icon": "money",
-     "interaction": "as CTO, names the role and backs its decisions",
+     "interaction": "as CTO, names the role, decides what it covers and backs its decisions",
      "cares": "That technical choices outlast the people who made them.",
      "frequency": "Quarterly"
     }
    ]
   },
   "how": {
-   "answer": "The CTO names the tech lead and writes a short remit, and the tech lead then decides on requests, records each decision and reviews the remit once a year.",
+   "answer": "The CTO names the tech lead and decides what the role covers, and the tech lead then writes that down in a short remit, decides on requests, records each decision and reviews the remit with leadership once a year.",
    "zones": [
     "Leadership",
     "Tech lead",
@@ -218,7 +218,7 @@
     "The business team is building the booking service for scheduled rides for business. One developer wants PostgreSQL, the approved default. The other wants a document database, which stores each record as a flexible file instead of fixed columns, because each business customer's booking rules, such as approved airports and spending limits, vary a lot.",
     "Before the role existed, a similar argument on an earlier project ran for three weeks. This time the tech lead asks each developer for a half-page case and what each choice would cost to run and hand over.",
     "On day two the tech lead decides on PostgreSQL, storing the variable booking rules in a flexible column. The [[adr|decision record]] notes the other option and why it was not chosen.",
-    "A month later the CTO, reviewing the service before the first customer goes live, reads the record and signs off without a meeting. The data engineer finds the reporting queries easy because the data sits in the approved database.",
+    "A month later the CTO, reviewing the service before the first customer goes live, reads the record and approves it without a meeting. The data engineer finds the reporting queries easy because the data sits in the approved database.",
     "Without the role, the team would have argued again, or each developer would have quietly built half the service their own way."
    ],
    "timeline": [
@@ -240,7 +240,7 @@
     },
     {
      "when": "Next month",
-     "what": "CTO signs off from the record"
+     "what": "CTO approves from the record"
     }
    ]
   },
@@ -317,11 +317,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "IT executive",
+  "owner": "Technology executive",
   "last_reviewed": "2026-12-24",
   "review_every_months": 6,
   "facts_to_recheck": []
@@ -338,10 +342,11 @@
   "travels": "Practice travels"
  },
  "roles": {
-  "does": "dcio",
+  "decides": "te",
+  "does": "tl",
+  "approves": "",
   "works_with": [
-   "tl",
-   "arch"
+   "cit"
   ]
  },
  "fit": {

@@ -6,7 +6,7 @@
  "name": "Reference and master data",
  "what": "One maintained source for shared lists and core records, such as customers, products, locations and standard codes",
  "needed_by": "First 90 days",
- "owner_role": "Data engineer",
+ "owner_role": "Data lead",
  "notes": "Added 22 Dec 2026. Applies when the team runs its own data platform or lake.",
  "risk": {
   "level": "Medium",
@@ -85,10 +85,10 @@
    "after": "Every dataset joins to one customer table with stable IDs."
   },
   "who": {
-   "answer": "Each list has a business owner, data engineers maintain the tables and mappings, and everyone else joins to them.",
+   "answer": "The data lead decides how shared lists are kept, each list has a business owner who approves changes, data engineers maintain the tables and mappings, and everyone else joins to them.",
    "personas": [
     {
-     "role": "Service owner",
+     "role": "Business owner",
      "icon": "person",
      "interaction": "owns the business customer list and approves changes",
      "cares": "That changes are dated and visible.",
@@ -104,12 +104,12 @@
     {
      "role": "Data lead",
      "icon": "chart",
-     "interaction": "joins every dataset to the lists",
+     "interaction": "decides which lists to keep and how",
      "cares": "Not building lookup tables again.",
-     "frequency": "Daily"
+     "frequency": "Quarterly"
     },
     {
-     "role": "Finance and budget",
+     "role": "Finance",
      "icon": "money",
      "interaction": "uses the customer list for invoicing reports",
      "cares": "One invoice line per customer, not three.",
@@ -280,11 +280,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "Data engineer",
+  "owner": "Data lead",
   "last_reviewed": "2026-12-24",
   "review_every_months": 6,
   "facts_to_recheck": []
@@ -301,10 +305,11 @@
   "travels": "As code: machine-enforced"
  },
  "roles": {
+  "decides": "dl",
   "does": "de",
+  "approves": "",
   "works_with": [
-   "dso",
-   "dl"
+   "bo"
   ]
  },
  "fit": {

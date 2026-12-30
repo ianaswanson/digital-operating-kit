@@ -6,7 +6,7 @@
  "name": "AI vendor terms",
  "what": "Contracts say your users' data is not used for training, how long it is kept, where it goes, how breaches are reported, and who owns the output",
  "needed_by": "Before first launch",
- "owner_role": "IT executive",
+ "owner_role": "Technology executive",
  "notes": "",
  "risk": {
   "level": "High",
@@ -47,8 +47,8 @@
      "side": "left"
     },
     {
-     "label": "IT executive",
-     "relation": "owns the decision",
+     "label": "Technology executive",
+     "relation": "makes the decision",
      "side": "left"
     },
     {
@@ -84,14 +84,21 @@
    "after": "The team uses a provider whose reviewed terms bar training, set retention and keep data in a chosen region."
   },
   "who": {
-   "answer": "The CTO owns the decision, procurement and legal do the review, and developers build only on approved terms.",
+   "answer": "The technology executive decides which AI providers may receive data. Whoever wants the service, often the product lead, starts the review, legal counsel and procurement help, and developers build only on approved terms.",
    "personas": [
     {
-     "role": "IT executive",
+     "role": "Technology executive",
      "icon": "shield",
-     "interaction": "approves which AI providers may be used",
+     "interaction": "decides which AI providers may be used",
      "cares": "Protecting customer data and the company's reputation.",
      "frequency": "Each new provider"
+    },
+    {
+     "role": "Product lead",
+     "icon": "list",
+     "interaction": "starts the review and lists the data the feature will send",
+     "cares": "An answer before building starts.",
+     "frequency": "Each new AI service"
     },
     {
      "role": "Legal counsel",
@@ -164,7 +171,7 @@
      "title": "Approve and record",
      "detail": "Approved: service, tier, region",
      "arrow": "sign",
-     "person": "Executive approves"
+     "person": "Executive decides"
     },
     {
      "zone": 0,
@@ -175,12 +182,12 @@
     }
    ],
    "walk": [
-    "The developer and product lead list what data the feature will send, for example ride records that contain riders' names and pickup addresses.",
+    "Whoever wants the service starts the review. Here the product lead, with a developer, lists what data the feature will send, for example ride records that contain riders' names and pickup addresses.",
     "They read the provider's product terms and its [[dpa|data processing addendum]]. Most business terms say prompts and responses are not used to train models unless you agree.",
     "They check a short clause list: no training on customer data, how long prompts and outputs are kept, which country or region handles them, which other companies receive them, and how fast a breach is reported. Then the output: who owns it, and who pays if someone says it copies their work. Anthropic, OpenAI and Google each promise an [[indemnity|indemnity]] for that, but not on every plan or service, so check that yours is covered.",
     "They check [[abuse-monitoring|abuse monitoring]]: whether flagged prompts are stored, and who may read them. These options change. Microsoft, for example, will stop offering its option to switch off that storage for models first released from 15 January 2027.",
     "Where defaults fall short, legal counsel asks for changes, such as a shorter retention period or a named storage region.",
-    "The CTO approves the service, the tier and the region, and the decision is written where developers will find it.",
+    "The technology executive decides on the service, the tier and the region, and the decision is written where developers will find it.",
     "Terms are rechecked at each renewal and whenever the provider announces changes."
    ],
    "edge_cases": [
@@ -208,8 +215,8 @@
    "answer": "At Larkway, a terms review before the price estimator launched led the team to a different service tier that processes data in one region.",
    "story": [
     "The price model for Scheduled rides for business sends each booking's pickup address, flight time and company name to an AI provider. Pickup addresses are often staff home addresses, which is personal data under privacy law.",
-    "The developer finds that the quickest option is a [[global-processing|global processing]] tier, which the provider's terms say may process data in any region where the model runs. The terms bar training, and stored data stays in one region. But processing anywhere does not match what Larkway promises its business customers.",
-    "The CTO, legal counsel and the developer meet. They choose a [[regional-processing|regional processing]] tier, where the terms keep processing inside one named region, and confirm the breach notice clause and the [[abuse-monitoring|abuse monitoring]] retention.",
+    "The product lead starts a review, and the developer finds that the quickest option is a [[global-processing|global processing]] tier, which the provider's terms say may process data in any region where the model runs. The terms bar training, and stored data stays in one region. But processing anywhere does not match what Larkway promises its business customers.",
+    "The CTO, legal counsel, the product lead and the developer meet. The CTO chooses a [[regional-processing|regional processing]] tier, where the terms keep processing inside one named region, and legal counsel confirms the breach notice clause and the [[abuse-monitoring|abuse monitoring]] retention.",
     "The approval is written in the team's AI services list with the tier and region. The feature's fact sheet for business customers uses the same wording.",
     "Without the review, staff home addresses would have been processed in whatever region was fastest that day."
    ],
@@ -336,11 +343,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "IT executive",
+  "owner": "Technology executive",
   "last_reviewed": "2026-12-25",
   "review_every_months": 6,
   "facts_to_recheck": []
@@ -357,7 +368,10 @@
   "travels": "Human work"
  },
  "roles": {
-  "does": "dcio",
+  "decides": "te",
+  "does": "pick:pl",
+  "approves": "",
+  "note": "Whoever wants the AI service starts the review.",
   "works_with": [
    "proc",
    "legal"
@@ -408,7 +422,7 @@
    },
    {
     "kind": "People",
-    "text": "Legal counsel to ask for changes where terms fall short, and an executive who approves each service."
+    "text": "Legal counsel to ask for changes where terms fall short, and a technology executive who decides on each service."
    },
    {
     "kind": "Routine",

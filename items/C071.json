@@ -6,7 +6,7 @@
  "name": "Pipeline identity and hardening",
  "what": "The pipeline deploys without stored passwords, runs with the least permission it needs, and workflow changes need a person's review",
  "needed_by": "Before first launch",
- "owner_role": "Platform and operations lead",
+ "owner_role": "Platform lead",
  "notes": "Agents can edit workflow files, so treat them as high risk",
  "risk": {
   "level": "High",
@@ -90,10 +90,10 @@
    "after": "Each deploy gets access that expires within about an hour, and only if it runs from main in the production environment."
   },
   "who": {
-   "answer": "The platform lead sets it up, reviewers guard workflow changes, developers and agents work within it, and auditors rely on its record.",
+   "answer": "The platform lead decides the rules and sets it up, reviewers guard workflow changes, developers and agents work within it, and auditors rely on its record.",
    "personas": [
     {
-     "role": "Platform and operations lead",
+     "role": "Platform lead",
      "icon": "shield",
      "interaction": "sets up federation, permissions and review rules",
      "cares": "That no standing secret can reach production.",
@@ -114,14 +114,14 @@
      "frequency": "When a workflow change needs review"
     },
     {
-     "role": "IT security",
+     "role": "Security lead",
      "icon": "eye",
      "interaction": "reads who approved each workflow change",
      "cares": "Proof that production deploys follow reviewed code.",
      "frequency": "Quarterly"
     },
     {
-     "role": "Finance and budget",
+     "role": "Finance",
      "icon": "doc",
      "interaction": "never sees it but relies on its audit trail",
      "cares": "That changes to production are traceable to a person for audits.",
@@ -198,7 +198,7 @@
    ],
    "edge_cases": [
     "What if someone opens a pull request from a fork? Its jobs cannot match the production federated credential and get no production secrets, unless the workflow uses a trigger that hands secrets to outside changes, such as pull_request_target on GitHub.",
-    "What if a pinned action has a security fix? An update bot such as Dependabot or Renovate can propose the new SHA as a pull request, which goes through the same review.",
+    "What if a pinned action has a security fix? An update bot such as Dependabot or Renovate can propose the new SHA, and that change is reviewed too.",
     "How do we know the settings stay in place? [[scorecard|OpenSSF Scorecard]] runs as an action and reports on pinning, token permissions and branch rules over time."
    ]
   },
@@ -350,11 +350,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "Platform and operations lead",
+  "owner": "Platform lead",
   "last_reviewed": "2026-12-24",
   "review_every_months": 6,
   "facts_to_recheck": []
@@ -371,7 +375,9 @@
   "travels": "As code: machine-enforced"
  },
  "roles": {
+  "decides": "plat",
   "does": "plat",
+  "approves": "",
   "works_with": [
    "sec",
    "dev",

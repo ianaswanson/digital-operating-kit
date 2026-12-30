@@ -6,7 +6,7 @@
  "name": "Infrastructure as code",
  "what": "Cloud resources described in text files, built by a tool such as Terraform or OpenTofu, and reviewed like any other change",
  "needed_by": "Before first launch",
- "owner_role": "Platform and operations lead",
+ "owner_role": "Platform lead",
  "notes": "",
  "risk": {
   "level": "Medium",
@@ -87,19 +87,19 @@
    "after": "A reviewer reads a six-line change, approves it, and test and production are built the same way."
   },
   "who": {
-   "answer": "Developers write the files, a second person reviews every change, and everyone else relies on the result without seeing it.",
+   "answer": "The platform lead decides which tool to use and does the setup, developers propose changes to the files, a second person reviews every change, and everyone else relies on the result without seeing it.",
    "personas": [
     {
      "role": "Developer",
      "icon": "code",
-     "interaction": "writes and changes the files",
+     "interaction": "proposes changes to the files",
      "cares": "That a change does exactly what the preview said it would.",
      "frequency": "Weekly"
     },
     {
-     "role": "Platform and operations lead",
+     "role": "Platform lead",
      "icon": "shield",
-     "interaction": "configures the [[pipeline|pipeline]] and approves production changes",
+     "interaction": "chooses the tool, sets up the files and [[pipeline|pipeline]], and approves production changes",
      "cares": "That nobody changes production outside the files.",
      "frequency": "Every production change"
     },
@@ -111,14 +111,14 @@
      "frequency": "Monthly"
     },
     {
-     "role": "IT security",
+     "role": "Security lead",
      "icon": "eye",
      "interaction": "reads the change history during audits",
      "cares": "Proof of who changed what, when, and who approved it.",
      "frequency": "A few times a year"
     },
     {
-     "role": "Service owner",
+     "role": "Business owner",
      "icon": "building",
      "interaction": "never sees it but feels it when it fails",
      "cares": "That the business booking site is back quickly after an outage.",
@@ -368,11 +368,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "Platform and operations lead",
+  "owner": "Platform lead",
   "last_reviewed": "2026-12-24",
   "review_every_months": 6,
   "facts_to_recheck": []
@@ -389,10 +393,12 @@
   "travels": "As code: machine-enforced"
  },
  "roles": {
+  "decides": "plat",
   "does": "plat",
+  "approves": "",
   "works_with": [
    "dev",
-   "arch"
+   "cit"
   ]
  },
  "fit": {

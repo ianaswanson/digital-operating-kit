@@ -6,7 +6,7 @@
  "name": "Design system starting point",
  "what": "Decide whether to build on the organization's brand, a public design system, or both",
  "needed_by": "Before first launch",
- "owner_role": "Designer and researcher",
+ "owner_role": "Designer",
  "notes": "Review suggested combining into 2.8",
  "risk": {
   "level": "Low",
@@ -90,12 +90,12 @@
    "after": "Every new screen starts from the [[public-design-system|public design system]]'s parts dressed in the brand's colors, and nobody asks which to use."
   },
   "who": {
-   "answer": "The design lead runs the comparison, developers and the communications office weigh in, and an approver signs the written decision.",
+   "answer": "The designer compares the options and decides, developers and the communications team weigh in, and the executive sponsor approves the written decision.",
    "personas": [
     {
-     "role": "Designer and researcher",
+     "role": "Designer",
      "icon": "person",
-     "interaction": "as design lead, runs the comparison and writes the decision",
+     "interaction": "compares the options, decides and writes the decision",
      "cares": "A foundation that is accessible, tested and quick to design with.",
      "frequency": "Once, then reviewed yearly"
     },
@@ -107,16 +107,16 @@
      "frequency": "During the comparison"
     },
     {
-     "role": "Communications and web",
+     "role": "Communications",
      "icon": "building",
-     "interaction": "approves how the brand is applied",
+     "interaction": "confirms how the brand is applied",
      "cares": "That customer services still look and sound like the company.",
      "frequency": "At the decision, then for brand changes"
     },
     {
      "role": "Executive sponsor",
      "icon": "flag",
-     "interaction": "signs off on the written decision",
+     "interaction": "approves the written decision",
      "cares": "That the choice is written down and will not be relitigated each project.",
      "frequency": "Once"
     },
@@ -130,7 +130,7 @@
    ]
   },
   "how": {
-   "answer": "The design lead lists the options, scores each against agreed criteria, builds one sample screen in the strongest options, collects sign-off, and records the choice in the team's [[repository|repository]].",
+   "answer": "The designer lists the options, scores each against agreed criteria, builds one sample screen in the strongest options, picks one, gets the executive sponsor's approval, and records the choice in the team's [[repository|repository]].",
    "zones": [
     "Shared notes",
     "Sandbox code",
@@ -178,7 +178,7 @@
      "title": "Decide",
      "detail": "Blend: public parts, brand look",
      "arrow": "agree",
-     "person": "Approver signs off"
+     "person": "Sponsor approves"
     },
     {
      "zone": 3,
@@ -189,13 +189,13 @@
     }
    ],
    "walk": [
-    "The design lead writes down the realistic options. They are usually the [[brand-guidelines|brand guidelines]] alone, a [[public-design-system|public design system]] alone, or the public system's [[component|components]] styled with the brand's look. Government teams often look at a government system such as the US Web Design System or the GOV.UK Design System.",
+    "The designer writes down the realistic options. They are usually the [[brand-guidelines|brand guidelines]] alone, a [[public-design-system|public design system]] alone, or the public system's [[component|components]] styled with the brand's look. Government teams often look at a government system such as the US Web Design System or the GOV.UK Design System.",
     "The team agrees on what matters before comparing: accessibility against [[wcag|WCAG]], custom work needed, brand fit, whether it works with the team's framework and covers phone apps, who keeps it up to date, and what the license allows. Some public systems share their code but not their logo or fonts.",
     "A developer builds the same small screen, such as a booking form, in each serious option. A real screen exposes gaps that a feature list hides.",
     "The team checks each test screen with a keyboard and a [[screen-reader|screen reader]], because an option that fails here creates legal and rework risk.",
     "Design, development and the communications team look at the screens side by side and talk through the scores.",
-    "An approver, often the team's leader, signs off on one option. The communications team confirms how the brand's colors, logo and fonts will be applied.",
-    "The design lead writes a short [[decision-record|decision record]] in the team's [[repository|repository]]. It states the choice, the reasons and what would make the team revisit it."
+    "The designer picks one option, and the executive sponsor approves it. The communications team confirms how the brand's colors, logo and fonts will be applied.",
+    "The designer writes a short [[decision-record|decision record]] in the team's [[repository|repository]]. It states the choice, the reasons and what would make the team revisit it."
    ],
    "edge_cases": [
     "What if the [[brand-guidelines|brand guidelines]] and the [[public-design-system|public design system]] disagree, for example on a font? The [[decision-record|decision record]] says which wins and where the exception lives.",
@@ -220,9 +220,9 @@
   "example": {
    "answer": "At Larkway, the team compared three foundations using one booking form, chose a [[public-design-system|public design system]] styled with Larkway's look, and rebuilt two diverging [[prototype|prototypes]] in a day instead of redoing finished screens later.",
    "story": [
-    "In its first year, Larkway plans its first online booking form. The design lead notices that one designer is sketching in Larkway's brand colors with custom fields while a developer has already installed a [[public-design-system|public design system]]. They are about to build two different things.",
-    "The design lead calls a two-week comparison. The developer builds the booking form three ways: brand styles only, the plain public system, and the public system dressed in Larkway's colors and fonts. All three are tested with a keyboard and a [[screen-reader|screen reader]].",
-    "The brand-only version needs custom date pickers and error messages that fail several accessibility checks against [[wcag|WCAG]]. The plain public system passes but looks like someone else's app. The blend passes and looks like Larkway. The communications lead approves how the logo and colors are applied, and the CTO signs the decision.",
+    "In its first year, Larkway plans its first online booking form. The designer notices that a contract designer is sketching in Larkway's brand colors with custom fields while a developer has already installed a [[public-design-system|public design system]]. They are about to build two different things.",
+    "The designer calls a two-week comparison. The developer builds the booking form three ways: brand styles only, the plain public system, and the public system dressed in Larkway's colors and fonts. All three are tested with a keyboard and a [[screen-reader|screen reader]].",
+    "The brand-only version needs custom date pickers and error messages that fail several accessibility checks against [[wcag|WCAG]]. The plain public system passes but looks like someone else's app. The blend passes and looks like Larkway. The designer picks the blend, the communications lead confirms how the logo and colors are applied, and the CTO approves the decision.",
     "The [[decision-record|decision record]] goes into the team's [[repository|repository]]. The next week, both [[prototype|prototypes]] are rebuilt from the same foundation in a day. Later work on tokens and the shared design library starts from that record, and so does scheduled rides for business when its turn comes.",
     "Without the decision, the booking form would likely have launched with custom fields that failed accessibility checks, and the next service would have started the same argument again."
    ],
@@ -363,11 +363,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "Designer and researcher",
+  "owner": "Designer",
   "last_reviewed": "2026-12-24",
   "review_every_months": 6,
   "facts_to_recheck": []
@@ -384,11 +388,12 @@
   "travels": "Practice travels"
  },
  "roles": {
-  "does": "dr",
+  "decides": "ds",
+  "does": "ds",
+  "approves": "sp",
   "works_with": [
    "comms",
-   "dev",
-   "sp"
+   "dev"
   ]
  },
  "fit": {
@@ -427,7 +432,7 @@
    },
    {
     "kind": "People",
-    "text": "An approver who signed off, and a communications team that confirmed how the brand's colors, logo and fonts are used."
+    "text": "An executive sponsor who approved the choice, and a communications team that confirmed how the brand's colors, logo and fonts are used."
    },
    {
     "kind": "Written rule",
@@ -435,8 +440,8 @@
    }
   ],
   "status": {
-   "have": "One starting point is chosen, tested for accessibility, signed off and written down, and new screens are built on it or have an agreed exception.",
-   "partial": "The team has a preferred starting point, but it is not tested, signed off or written down, or some new screens are built on something else with no exception.",
+   "have": "One starting point is chosen, tested for accessibility, approved and written down, and new screens are built on it or have an agreed exception.",
+   "partial": "The team has a preferred starting point, but it is not tested, approved or written down, or some new screens are built on something else with no exception.",
    "missing": "Nothing is chosen, and each designer or developer starts from a different place."
   },
   "proof": [

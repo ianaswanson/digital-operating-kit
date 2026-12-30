@@ -14,7 +14,7 @@
  },
  "card": {
   "story": "As a product lead, I want every dataset to have a named owner and steward so that I know who can approve its use and who fixes it when it's wrong.",
-  "description": "The owner is accountable for a dataset and decides how it is used. The steward handles day-to-day quality and questions. Both are recorded in the catalog.",
+  "description": "The owner answers for a dataset and decides how it is used. The steward handles day-to-day quality and questions. Both are recorded in the catalog.",
   "common": [
    "DAMA DMBOK data governance roles",
    "Owner and steward fields in the data catalog",
@@ -22,14 +22,14 @@
    "Data governance working group"
   ],
   "open_source": [],
-  "decision": "Choose who is accountable for each dataset. The usual default is an owner who leads the part of the business the data describes, and a steward on or near the data team who handles quality and questions, both recorded in the catalog, or in a shared list until there is one. No dataset is published or shared without them. The tradeoff: business leaders may resist the role, so keep it to decisions about use, level and retirement, not daily work."
+  "decision": "Choose who owns each dataset. The usual default is an owner who leads the part of the business the data describes, and a steward on or near the data team who handles quality and questions, both recorded in the catalog, or in a shared list until there is one. No dataset is published or shared without them. The tradeoff: business leaders may resist the role, so keep it to decisions about use, level and retirement, not daily work."
  },
  "explainer": {
   "setting": "neutral",
   "nid": "8.3",
   "name": "Data ownership",
   "what": {
-   "answer": "Data ownership means every dataset has two named people: an owner who is accountable for it and decides how it may be used, and a [[data-steward|steward]] who looks after its quality and answers questions day to day.",
+   "answer": "Data ownership means every dataset has two named people: an owner who answers for it and decides how it may be used, and a [[data-steward|steward]] who looks after its quality and answers questions day to day.",
    "category": "It is a governance practice: names written against each dataset, usually in the [[data-catalog|data catalog]]. It sits next to [[data-classification|data classification]], which the owner decides, and data quality checks, which alert the [[data-steward|steward]].",
    "analogy": "It is like a building having both a landlord who sets the rules and budget and a caretaker who walks it daily and fixes the broken door.",
    "analogy_breaks": "A building sits in one place, but a dataset is copied into many systems, and the owner must say which copy is the real one."
@@ -39,7 +39,7 @@
    "boxes": [
     {
      "label": "Business owner",
-     "relation": "accountable for it",
+     "relation": "owns the data",
      "side": "left"
     },
     {
@@ -85,17 +85,17 @@
    "after": "The [[data-steward|steward]] gets a quality alert in a day, and the owner decides how to explain the gap."
   },
   "who": {
-   "answer": "The data lead sets up the practice, business staff own their datasets, data staff act as [[data-steward|stewards]], and everyone who uses data relies on the names.",
+   "answer": "The data lead decides who owns each dataset and keeps the names current, business staff own their datasets, data staff act as [[data-steward|stewards]], and everyone who uses data relies on the names.",
    "personas": [
     {
      "role": "Data lead",
      "icon": "database",
-     "interaction": "builds the practice and keeps names current",
+     "interaction": "decides who owns what and keeps names current",
      "cares": "That no important dataset is unowned.",
      "frequency": "Quarterly check"
     },
     {
-     "role": "Service owner",
+     "role": "Business owner",
      "icon": "building",
      "interaction": "owns a business dataset and approves uses",
      "cares": "That the numbers are used fairly and correctly.",
@@ -116,16 +116,16 @@
      "frequency": "Weekly"
     },
     {
-     "role": "Records and privacy",
+     "role": "Records lead",
      "icon": "doc",
-     "interaction": "works with owners on retention",
-     "cares": "That each dataset with personal data has an accountable person.",
+     "interaction": "works with owners on how long data is kept",
+     "cares": "That each dataset has someone who can say when it may be deleted.",
      "frequency": "Yearly"
     }
    ]
   },
   "how": {
-   "answer": "The team lists its datasets, agrees on an owner and [[data-steward|steward]] for each, records them in the catalog, and routes access requests and problems to those names.",
+   "answer": "The data lead lists the team's datasets, names an owner and [[data-steward|steward]] for each, records them in the catalog, and routes access requests and problems to those names.",
    "zones": [
     "Setup",
     "Catalog",
@@ -184,7 +184,7 @@
    ],
    "walk": [
     "The data lead lists the team's datasets, starting with the ones used most or holding sensitive data. A long tail can wait.",
-    "Each dataset gets an owner, usually in the part of the business the data describes, and a [[data-steward|steward]], usually someone on the data team. One person can steward many datasets.",
+    "The data lead names an owner for each dataset, usually in the part of the business the data describes, and a [[data-steward|steward]], usually someone on the data team. One person can steward many datasets.",
     "The team writes down who decides what, often as a [[raci|RACI]] chart. For example, the owner approves new uses and the level; the [[data-steward|steward]] approves fixes and documentation changes.",
     "Both names go into the [[data-catalog|data catalog]] entry, along with the dataset's level and description. Catalogs such as DataHub, OpenMetadata or Atlan have a built-in place for owners. DataHub also has a steward type; elsewhere the [[data-steward|steward]] can be listed as a second owner.",
     "Requests to use a dataset go to its owner. The owner can say yes, no, or yes with conditions.",
@@ -311,6 +311,10 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
@@ -332,9 +336,11 @@
   "travels": "As code: reviewed text"
  },
  "roles": {
+  "decides": "dl",
   "does": "dl",
+  "approves": "",
   "works_with": [
-   "dso",
+   "bo",
    "de",
    "rec"
   ]

@@ -6,7 +6,7 @@
  "name": "Agent activity logs",
  "what": "Usage, cost and tool approvals from every agent session go to an organization-held collector nobody can switch off",
  "needed_by": "First 90 days",
- "owner_role": "Platform and operations lead",
+ "owner_role": "Platform lead",
  "notes": "For public bodies, these logs may also be public records, see 10.1",
  "risk": {
   "level": "Medium",
@@ -58,7 +58,7 @@
      "side": "right"
     },
     {
-     "label": "Records and privacy",
+     "label": "Records lead",
      "relation": "answers requests",
      "side": "right"
     }
@@ -85,33 +85,33 @@
    "after": "A daily chart shows one background agent looping overnight, and it is fixed the next morning."
   },
   "who": {
-   "answer": "The platform lead builds and locks the export, the tech lead and finance use the data, and records and security staff rely on it.",
+   "answer": "The platform lead decides what is recorded and builds and locks the export, the tech lead and finance use the data, and the records and security leads rely on it.",
    "personas": [
     {
-     "role": "Platform and operations lead",
+     "role": "Platform lead",
      "icon": "pipeline",
-     "interaction": "sets up export and locks it in managed settings",
+     "interaction": "decides what is recorded, sets up the export and locks it in managed settings",
      "cares": "That every session reports, with no gaps.",
      "frequency": "Monthly"
     },
     {
-     "role": "Finance and budget",
+     "role": "Finance",
      "icon": "money",
      "interaction": "reads the spend report by project",
      "cares": "That agent costs stay inside the budget.",
      "frequency": "Weekly"
     },
     {
-     "role": "IT security",
+     "role": "Security lead",
      "icon": "shield",
      "interaction": "searches logs during incidents",
      "cares": "Seeing which tools ran and who approved them.",
      "frequency": "When something happens"
     },
     {
-     "role": "Records and privacy",
+     "role": "Records lead",
      "icon": "doc",
-     "interaction": "sets retention and answers requests",
+     "interaction": "agrees how long logs are kept and answers requests",
      "cares": "Keeping what the law requires, and no more.",
      "frequency": "A few times a year"
     },
@@ -186,7 +186,7 @@
     "Each agent session sends cost, [[token|token]] counts, session counts and every tool decision, accepted or rejected, with the reason. Each record names the agent and the person or schedule that started it.",
     "The data goes to a collector the organization runs, using the standard [[otlp|OTLP]] protocol, not to a vendor's dashboard alone.",
     "The collector can remove fields the team chose not to keep, such as passwords in commands. Prompt text stays off unless there is an approved reason. Tool details, which show the actual commands, are decided separately, because an incident review usually needs them.",
-    "Records go into the [[log-analytics|log store]], with a retention period set with records and privacy staff.",
+    "Records go into the [[log-analytics|log store]], with a retention period agreed with the records lead and the privacy lead.",
     "Dashboards show spend by project and agent, and how often risky actions were approved or denied.",
     "Alerts fire on unusual patterns, such as one agent's daily spend crossing a set limit."
    ],
@@ -329,11 +329,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "Platform and operations lead",
+  "owner": "Platform lead",
   "last_reviewed": "2026-12-24",
   "review_every_months": 6,
   "facts_to_recheck": []
@@ -350,7 +354,9 @@
   "travels": "As code: machine-enforced"
  },
  "roles": {
+  "decides": "plat",
   "does": "plat",
+  "approves": "",
   "works_with": [
    "sec",
    "rec"
@@ -391,7 +397,7 @@
    },
    {
     "kind": "Written rule",
-    "text": "What is recorded and how long it is kept, agreed with records and privacy staff. Prompt text stays off unless there is an approved reason."
+    "text": "What is recorded and how long it is kept, agreed with the records lead and the privacy lead. Prompt text stays off unless there is an approved reason."
    },
    {
     "kind": "People",

@@ -6,7 +6,7 @@
  "name": "Personal data handling",
  "what": "What personal data a service collects, why, and how it's protected",
  "needed_by": "Before first launch",
- "owner_role": "Data lead",
+ "owner_role": "Privacy lead",
  "notes": "",
  "risk": {
   "level": "High",
@@ -42,7 +42,7 @@
     },
     {
      "label": "Data lead",
-     "relation": "owns the record",
+     "relation": "keeps the record",
      "side": "left"
     },
     {
@@ -56,8 +56,8 @@
      "side": "right"
     },
     {
-     "label": "Legal counsel",
-     "relation": "reviews risky uses",
+     "label": "Privacy lead",
+     "relation": "decides what is allowed",
      "side": "right"
     }
    ]
@@ -83,10 +83,10 @@
    "after": "The field is cut at design, and the booking stores a name, phone, pickup address and flight only."
   },
   "who": {
-   "answer": "Designers and researchers question each field, the data lead keeps the record, developers build the protections, and legal counsel reviews the riskier cases.",
+   "answer": "The privacy lead decides how much [[personal-data|personal data]] is collected and how strictly it is checked, the data lead keeps the record, designers question each field, developers build the protections, and legal counsel reviews the riskier cases.",
    "personas": [
     {
-     "role": "Designer and researcher",
+     "role": "Designer",
      "icon": "people",
      "interaction": "challenges each field on the form",
      "cares": "Asking people only for what is needed.",
@@ -95,7 +95,7 @@
     {
      "role": "Data lead",
      "icon": "database",
-     "interaction": "owns the record for each service",
+     "interaction": "keeps the record for each service",
      "cares": "A complete, current list of [[personal-data|personal data]] held.",
      "frequency": "Each new service"
     },
@@ -107,11 +107,11 @@
      "frequency": "Each new service"
     },
     {
-     "role": "Legal counsel",
-     "icon": "building",
-     "interaction": "reviews sensitive or unusual uses",
-     "cares": "A valid legal reason for each kind of data collected.",
-     "frequency": "A few times a year"
+     "role": "Privacy lead",
+     "icon": "shield",
+     "interaction": "decides what may be collected and how it is checked",
+     "cares": "A clear purpose, and a legal reason where one is needed, for each field.",
+     "frequency": "Each new service or change"
     },
     {
      "role": "Users and customers",
@@ -149,7 +149,7 @@
      "title": "Cut the unneeded",
      "detail": "Date of birth: removed",
      "arrow": "challenge",
-     "person": "Researcher asks why"
+     "person": "Privacy lead decides"
     },
     {
      "zone": 0,
@@ -183,14 +183,14 @@
    "walk": [
     "The team lists every piece of [[personal-data|personal data]] the service will collect, including hidden ones such as IP addresses in logs and location from the app.",
     "Each field gets a purpose. If nobody can say what a field is for, that is a sign it should go. Under laws such as GDPR, each use also needs a legal ground, for example that the person agreed or that the booking cannot be made without it. Both are checked again before any new use. How to ask people to agree is covered separately (8.14).",
-    "The designer and researcher challenges each field with the business staff who asked for it. Fields that are 'nice to have' are removed. Sometimes a less sensitive version works, such as a postcode instead of a full address.",
+    "The designer challenges each field with the business staff who asked for it, and the privacy lead decides. Fields that are 'nice to have' are removed. Sometimes a less sensitive version works, such as a postcode instead of a full address.",
     "The team sets the [[data-classification|classification]] level and how long the data is kept, using the company's retention schedule. Some kinds carry stricter rules in many countries, such as health data, fingerprints, face scans and data about children, and in some places precise location. Those go to legal counsel early (8.15).",
     "Developers limit who can see the data by role, store it [[encryption|encrypted]], and keep it out of test environments.",
     "A plain-language notice on the form says what is collected, why, who sees it, how long it is kept and how to ask for a copy or deletion.",
     "A scheduled job deletes records when their retention period ends, unless a legal hold applies, meaning an order to keep records for a lawsuit, investigation or audit. The record is updated whenever fields change, and the [[pia|privacy impact assessment]] when a change adds risk."
    ],
    "edge_cases": [
-    "What if the business insists on a field? Write down the purpose and who approved it. If no purpose can be stated, do not collect it. If the purpose is disputed or risky, ask legal counsel.",
+    "What if the business insists on a field? The privacy lead decides, and the purpose is written down. If no purpose can be stated, do not collect it. If the purpose is disputed or risky, ask legal counsel.",
     "What if the data is needed for analysis later? Keep totals that identify nobody. Records with only the names removed can often be linked back to a person, so still treat them as [[personal-data|personal data]].",
     "What if a vendor's tool handles or collects the data? List it in the record, check its settings, and have data protection terms in the contract before any data flows. Ask which country the data goes to."
    ]
@@ -213,7 +213,7 @@
    "answer": "A review of Larkway's new business traveler form cut it from twelve personal fields to six and set a deletion date for the rest.",
    "story": [
     "For scheduled rides for business, a company's travel booker enters details for each staff member who needs an airport ride. The first draft of the form asks for twelve personal fields, including date of birth, employee ID, home address, job title, a photo and a passport number.",
-    "The designer and researcher walks the list with the head of Larkway for Business. The photo was meant to help drivers spot travelers, but the driver app already shows a name and the driver can call. The passport number and date of birth have no stated purpose, and a second phone number and a personal email only repeat the work ones, so all five go. Job title and employee ID become one optional cost center field for the monthly invoice, and the home address becomes a pickup address. Six fields are left.",
+    "The designer and researcher walks the list with the head of Larkway for Business and the privacy lead, who decides what stays. The photo was meant to help drivers spot travelers, but the driver app already shows a name and the driver can call. The passport number and date of birth have no stated purpose, and a second phone number and a personal email only repeat the work ones, so all five go. Job title and employee ID become one optional cost center field for the monthly invoice, and the home address becomes a pickup address. Six fields are left.",
     "The data lead records the six remaining fields, their purposes, and a one-year retention period. The developer limits traveler details to the company's own bookers and the assigned driver, hides the pickup address from the driver once the trip ends, and adds a monthly deletion job.",
     "The form's notice explains each field in a sentence. Because the booker enters other people's details, each traveler also gets the notice in their first ride message. In testing, travel bookers finish the form faster.",
     "Without the review, Larkway would have held passport numbers, birth dates and photos for every business traveler, with no plan to ever delete them."
@@ -321,11 +321,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "Data lead",
+  "owner": "Privacy lead",
   "last_reviewed": "2026-12-24",
   "review_every_months": 6,
   "facts_to_recheck": []
@@ -342,11 +346,12 @@
   "travels": "As code: machine-enforced"
  },
  "roles": {
+  "decides": "priv",
   "does": "dl",
+  "approves": "",
   "works_with": [
-   "dr",
+   "ds",
    "dev",
-   "rec",
    "legal"
   ]
  },
@@ -385,7 +390,7 @@
    },
    {
     "kind": "Written rule",
-    "text": "No field without a written purpose, checked at design time and on every change. Legal counsel or privacy staff say when a fuller assessment is needed and which kinds of data carry stricter rules."
+    "text": "No field without a written purpose, checked at design time and on every change. The privacy lead says when a fuller assessment is needed, with help from legal counsel, and which kinds of data carry stricter rules."
    },
    {
     "kind": "Setting",

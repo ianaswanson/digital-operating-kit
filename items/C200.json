@@ -6,14 +6,14 @@
  "name": "Data platform cost control",
  "what": "Budgets, capacity sizing and alerts for storage and compute, reviewed monthly",
  "needed_by": "Before first launch",
- "owner_role": "Platform and operations lead",
+ "owner_role": "Platform lead",
  "notes": "Added 22 Dec 2026. Applies when the team runs its own data platform or lake.",
  "risk": {
   "level": "Medium",
   "text": "A query that scans a whole table every few minutes, or a forgotten job, runs all month and uses up the platform budget."
  },
  "card": {
-  "story": "As a platform and operations lead, I want budgets, limits and alerts on data platform spend so that a forgotten job can't use up the year's budget.",
+  "story": "As a platform lead, I want budgets, limits and alerts on data platform spend so that a forgotten job can't use up the year's budget.",
   "description": "Sizing the platform's compute capacity, setting budgets and alerts, pausing what isn't used, and reviewing the biggest jobs and queries monthly.",
   "common": [
    "Auto-suspend for idle compute",
@@ -84,12 +84,12 @@
    "after": "The monthly review spots it in the top consumers list and it is switched off."
   },
   "who": {
-   "answer": "The platform lead watches usage, engineers fix expensive jobs, and finance and the CTO review spend.",
+   "answer": "The platform lead decides the budget and limits and watches usage, engineers fix expensive jobs, and finance and the CTO review spend.",
    "personas": [
     {
-     "role": "Platform and operations lead",
+     "role": "Platform lead",
      "icon": "cloud",
-     "interaction": "sizes compute and watches usage",
+     "interaction": "decides the limits, sizes compute and watches usage",
      "cares": "No throttling during working hours.",
      "frequency": "Weekly"
     },
@@ -101,14 +101,14 @@
      "frequency": "Monthly"
     },
     {
-     "role": "Finance and budget",
+     "role": "Finance",
      "icon": "money",
      "interaction": "reviews monthly spend",
      "cares": "Predictable costs and clear value.",
      "frequency": "Monthly"
     },
     {
-     "role": "Service owner",
+     "role": "Business owner",
      "icon": "people",
      "interaction": "feels it when the platform is slow",
      "cares": "Dashboards that open quickly.",
@@ -147,7 +147,7 @@
     {
      "zone": 1,
      "icon": "clock",
-     "title": "Schedule heavy jobs",
+     "title": "Move heavy jobs",
      "detail": "Overnight, off-peak",
      "arrow": "shift"
     },
@@ -294,11 +294,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "Platform and operations lead",
+  "owner": "Platform lead",
   "last_reviewed": "2026-12-24",
   "review_every_months": 6,
   "facts_to_recheck": []
@@ -315,7 +319,9 @@
   "travels": "As code: machine-enforced"
  },
  "roles": {
+  "decides": "plat",
   "does": "plat",
+  "approves": "",
   "works_with": [
    "fin",
    "de"

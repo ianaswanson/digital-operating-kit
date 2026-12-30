@@ -90,7 +90,7 @@
    "after": "Both reports read one cleaned table, and the totals match."
   },
   "who": {
-   "answer": "The data lead chooses and runs it with the CTO's sign-off, data staff build on it daily, and business staff use what it produces.",
+   "answer": "The data lead chooses the platform and looks after it, the technology executive approves the choice, data staff build on it daily, and business staff use what it produces.",
    "personas": [
     {
      "role": "Data lead",
@@ -107,21 +107,21 @@
      "frequency": "Daily"
     },
     {
-     "role": "Platform and operations lead",
+     "role": "Platform lead",
      "icon": "shield",
      "interaction": "sets up networking, sign-in and cost alerts",
      "cares": "That it follows the same security rules as everything else.",
      "frequency": "Monthly"
     },
     {
-     "role": "Finance and budget",
-     "icon": "money",
-     "interaction": "approves the spend and watches the bill",
-     "cares": "No surprise charges at month end.",
-     "frequency": "Monthly"
+     "role": "Technology executive",
+     "icon": "building",
+     "interaction": "approves the choice of platform",
+     "cares": "One platform that fits the systems and budget already in place.",
+     "frequency": "At the choice, then yearly"
     },
     {
-     "role": "Service owner",
+     "role": "Business owner",
      "icon": "building",
      "interaction": "reads the dashboards built on it",
      "cares": "Reports that are current and agree with each other.",
@@ -220,7 +220,7 @@
    "answer": "Moving to one platform ended a month of disagreeing totals in Larkway's business reports and cut a weekly manual refresh to zero.",
    "story": [
     "The data lead and data engineer inherit three reports on business airport trips: one for the head of Larkway for Business, one for finance's monthly invoices, and one the product lead built. Each is built from a different export, cleaned by hand in spreadsheets, and refreshed every Monday. They rarely agree.",
-    "After a two-week trial of two platforms, the data lead chooses one and the CTO signs off. The data engineer loads nightly booking and trip data into a raw layer, then builds a cleaned layer with quality checks and a ready table of trips by company, airport and day.",
+    "After a two-week trial of two platforms, the data lead chooses one and the CTO approves it. The data engineer loads nightly booking and trip data into a raw layer, then builds a cleaned layer with quality checks and a ready table of trips by company, airport and day.",
     "All three reports are rebuilt on the same ready table, and the AI price model trains from it too. The totals now match. The Monday refresh disappears, because the [[data-pipeline|pipeline]] runs every night.",
     "The data lead sets a budget alert. A month after the [[data-pipeline|pipeline]] goes live, it fires when a dashboard refreshes every five minutes by mistake. The fix takes a minute.",
     "Without a shared platform, the team would have kept three versions of the truth, sent invoices that disagreed with the dashboards, and spent every Monday copying files."
@@ -232,7 +232,7 @@
     },
     {
      "when": "Week 3",
-     "what": "Platform chosen, CTO signs off"
+     "what": "Platform chosen, CTO approves"
     },
     {
      "when": "Week 6",
@@ -338,6 +338,10 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
@@ -359,11 +363,13 @@
   "travels": "As code: machine-enforced"
  },
  "roles": {
+  "decides": "dl",
   "does": "dl",
+  "approves": "te",
   "works_with": [
    "de",
    "plat",
-   "arch",
+   "cit",
    "sec",
    "fin"
   ]

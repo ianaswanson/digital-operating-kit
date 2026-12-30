@@ -6,7 +6,7 @@
  "name": "Naming and tagging",
  "what": "Consistent names and tags so every resource has an owner and cost center",
  "needed_by": "Before first launch",
- "owner_role": "Platform and operations lead",
+ "owner_role": "Platform lead",
  "notes": "",
  "risk": {
   "level": "Low",
@@ -85,10 +85,10 @@
    "after": "The alert names st-bizreceipts-prod-uswest-001, tagged owner=platform-lead, and the responder knows where to look in seconds."
   },
   "who": {
-   "answer": "The platform lead writes the convention, infrastructure files apply it, and responders and finance staff depend on it.",
+   "answer": "The platform lead decides the convention and keeps it working, infrastructure files apply it, and responders and finance staff depend on it.",
    "personas": [
     {
-     "role": "Platform and operations lead",
+     "role": "Platform lead",
      "icon": "list",
      "interaction": "writes the convention and the policy that enforces tags",
      "cares": "That every resource has an owner and a cost center.",
@@ -102,14 +102,14 @@
      "frequency": "Per new resource"
     },
     {
-     "role": "On-call responder",
+     "role": "Person on call",
      "icon": "alert",
      "interaction": "uses names and tags to find what broke and who owns it",
      "cares": "Knowing what a resource is during an incident.",
      "frequency": "Each incident"
     },
     {
-     "role": "Finance and budget",
+     "role": "Finance",
      "icon": "money",
      "interaction": "groups the bill by cost center tag",
      "cares": "That costs land on the right budget line.",
@@ -210,7 +210,7 @@
     "At the end of the first quarter, Larkway's finance lead needs to split cloud costs between the rider app, Larkway for Business and the data platform that runs the AI price model. The team's resources are spread across nine [[subscription|cloud accounts]].",
     "Because every resource carries a [[cost-center|cost center]] tag, required by [[azure-policy|policy]] since the first week, finance groups the bill by that tag and has the split in twenty minutes. Nadia, who runs Larkway for Business, sees for the first time what scheduled rides cost to run.",
     "The platform lead's weekly [[resource-graph|resource search]] also finds 14 resources tagged with the owner of a contractor who left in February. Their names show they were test databases for an old prototype. After checking with Priya, the product lead, they are deleted, saving about 180 dollars a month.",
-    "During an incident in April, an alert names st-bizreceipts-prod-uswest-001. The on-call responder knows at once it is the production storage for business ride receipts and who to call.",
+    "During an incident in April, an alert names st-bizreceipts-prod-uswest-001. The person on call knows at once it is the production storage for business ride receipts and who to call.",
     "Without the convention, the bill split would have taken days of guessing, and the test databases would have run until someone noticed them by chance."
    ],
    "timeline": [
@@ -324,11 +324,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "Platform and operations lead",
+  "owner": "Platform lead",
   "last_reviewed": "2026-12-24",
   "review_every_months": 6,
   "facts_to_recheck": []
@@ -345,7 +349,9 @@
   "travels": "As code: machine-enforced"
  },
  "roles": {
+  "decides": "plat",
   "does": "plat",
+  "approves": "",
   "works_with": [
    "fin",
    "dev"

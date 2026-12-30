@@ -6,7 +6,7 @@
  "name": "Versioning and change log",
  "what": "Every release has a version number and an entry in a technical change log, so the team can say exactly what is live and what changed",
  "needed_by": "First 90 days",
- "owner_role": "Developer",
+ "owner_role": "Tech lead",
  "notes": "Notes that users and support staff read are 1.10, which draws on this log",
  "risk": {
   "level": "Medium",
@@ -58,7 +58,7 @@
      "side": "left"
     },
     {
-     "label": "On-call responder",
+     "label": "Person on call",
      "relation": "checks what changed",
      "side": "right"
     },
@@ -90,24 +90,24 @@
    "after": "The log shows two releases that week, and the second one touched the booking form."
   },
   "who": {
-   "answer": "Developers feed the log, the tech lead publishes the release, whoever is on call reads it first in an incident, and the product lead uses it to write notes for users.",
+   "answer": "The tech lead decides how releases are named and merges each one, developers set up the log and feed it, whoever is on call reads it first in an incident, and the product lead uses it to write notes for users.",
    "personas": [
     {
      "role": "Developer",
      "icon": "code",
-     "interaction": "writes commit messages in the agreed format",
+     "interaction": "sets up the log and writes commit messages in the agreed format",
      "cares": "That the format is quick and the log builds itself.",
      "frequency": "Every change"
     },
     {
      "role": "Tech lead",
      "icon": "git",
-     "interaction": "reviews and merges the release [[pull-request|pull request]]",
+     "interaction": "decides how releases are named, and merges the release [[pull-request|pull request]]",
      "cares": "That version numbers signal breaking changes honestly.",
      "frequency": "Every release"
     },
     {
-     "role": "On-call responder",
+     "role": "Person on call",
      "icon": "alert",
      "interaction": "checks the last release when something breaks",
      "cares": "Knowing what changed, and what to roll back to.",
@@ -360,6 +360,10 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
@@ -381,11 +385,12 @@
   "travels": "As code: reviewed text"
  },
  "roles": {
+  "decides": "tl",
   "does": "dev",
+  "approves": "",
   "works_with": [
    "pl",
-   "sup",
-   "tl"
+   "sup"
   ]
  },
  "fit": {

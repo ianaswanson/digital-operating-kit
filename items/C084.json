@@ -6,7 +6,7 @@
  "name": "Uptime checks",
  "what": "An outside test that loads each public service every few minutes, the way a user would, and raises an alarm when it fails",
  "needed_by": "Before first launch",
- "owner_role": "Platform and operations lead",
+ "owner_role": "Platform lead",
  "notes": "The view from inside the service is 6.2",
  "risk": {
   "level": "Medium",
@@ -88,17 +88,17 @@
    "after": "The check warns two weeks before the certificate expires, and it is renewed on a Tuesday."
   },
   "who": {
-   "answer": "The platform lead sets up a check for every public address, the on-call responder gets its alerts, and customers see its results on the status page.",
+   "answer": "The platform lead decides what to check and sets up a check for every public address, the person on call gets its alerts, and customers see its results on the status page.",
    "personas": [
     {
-     "role": "Platform and operations lead",
+     "role": "Platform lead",
      "icon": "gear",
      "interaction": "configures a check for each public address",
      "cares": "That no public service is launched without one.",
      "frequency": "Each new service"
     },
     {
-     "role": "On-call responder",
+     "role": "Person on call",
      "icon": "phone",
      "interaction": "receives the alert when a check fails",
      "cares": "Knowing whether the problem is real or one bad location.",
@@ -322,11 +322,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "Platform and operations lead",
+  "owner": "Platform lead",
   "last_reviewed": "2026-12-25",
   "review_every_months": 6,
   "facts_to_recheck": []
@@ -343,9 +347,11 @@
   "travels": "As code: machine-enforced"
  },
  "roles": {
+  "decides": "plat",
   "does": "plat",
+  "approves": "",
   "works_with": [
-   "oc"
+   "dev"
   ]
  },
  "fit": {

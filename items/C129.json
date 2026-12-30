@@ -6,7 +6,7 @@
  "name": "Tool register",
  "what": "Every tool has an owner, a cost, renewal and notice dates, what data it holds, and a usage check before renewal",
  "needed_by": "Before first launch",
- "owner_role": "IT executive",
+ "owner_role": "Technology executive",
  "notes": "7.3 stays the entry check",
  "risk": {
   "level": "Medium",
@@ -14,7 +14,7 @@
  },
  "card": {
   "story": "As a product lead, I want every tool listed with owner, cost, renewal date and data held so that nothing renews silently or leaks data unnoticed.",
-  "description": "A tool register is a single list of every app and service the team pays for or uses. Before each renewal the owner checks real usage and decides whether to keep, cut or replace it.",
+  "description": "A tool register is a single list of every app and service the team pays for or uses. Before each renewal the owner checks real usage and proposes whether to keep, cut or replace it.",
   "common": [
    "A shared list or spreadsheet with renewal reminders",
    "Usage reports from the sign-in directory",
@@ -87,12 +87,12 @@
    "after": "The register flags the renewal 60 days out, usage shows two active users, and the team moves to an approved tool."
   },
   "who": {
-   "answer": "A senior leader owns the register, each tool has a named owner who keeps its row current, and privacy, security and finance staff read it.",
+   "answer": "The technology executive decides how tools are tracked, the delivery manager or another named person keeps the register, each tool's owner checks its row, and privacy, security and finance staff read it.",
    "personas": [
     {
-     "role": "IT executive",
+     "role": "Technology executive",
      "icon": "money",
-     "interaction": "owns the register and approves renewals",
+     "interaction": "decides how tools are tracked and approves each renewal",
      "cares": "That spend matches real use.",
      "frequency": "Quarterly"
     },
@@ -104,21 +104,21 @@
      "frequency": "Before each renewal"
     },
     {
-     "role": "Platform and operations lead",
-     "icon": "shield",
-     "interaction": "uses it during security reviews and incidents",
-     "cares": "Which tools hold sensitive data and who can sign in.",
+     "role": "Delivery manager",
+     "icon": "list",
+     "interaction": "keeps the register complete and looks for missing tools",
+     "cares": "That every tool has an owner and a renewal date.",
      "frequency": "Monthly"
     },
     {
-     "role": "Records and privacy",
+     "role": "Privacy lead",
      "icon": "doc",
      "interaction": "uses it to find where personal data lives",
      "cares": "Knowing which tools to search for a request.",
      "frequency": "Each privacy request"
     },
     {
-     "role": "Finance and budget",
+     "role": "Finance",
      "icon": "chart",
      "interaction": "uses the costs for budget planning",
      "cares": "No unplanned charges in the year.",
@@ -174,7 +174,7 @@
      "title": "Keep, cut, replace",
      "detail": "Decision noted on the row",
      "arrow": "decide",
-     "person": "Leader approves"
+     "person": "Executive approves"
     },
     {
      "zone": 2,
@@ -197,9 +197,9 @@
     "Each tool gets a primary and a backup admin, so access does not vanish when one person leaves.",
     "A reminder goes to the owner about 30 days before the last day to give notice, which some contracts set 30, 60 or 90 days before renewal. With no such date, it goes 60 days before renewal. Most list and spreadsheet tools can send it.",
     "The owner checks real usage. For tools that sign in through the company's [[sign-in-directory|sign-in directory]], the [[sso|single sign-on]] usage report shows how many people signed in and when. Directories keep these logs for a limited time, for example 30 days on paid Microsoft Entra ID plans (seven on the free one) and 90 days in Okta.",
-    "The owner proposes keep, cut or replace, with the usage numbers. The leader who owns the register approves, and the decision goes on the row.",
+    "The owner proposes keep, cut or replace, with the usage numbers. The technology executive approves, and the decision goes on the row.",
     "If the tool is cut, the team first exports any records the [[retention-schedule|retention policy]] says to keep. It then removes the tool's sign-in, API keys and access to other systems, and asks the vendor to confirm in writing that the data is deleted.",
-    "Every quarter, the platform lead compares sign-in reports and card statements with the list to catch tools nobody registered."
+    "Every quarter, the delivery manager compares sign-in reports and card statements with the list to catch tools nobody registered."
    ],
    "edge_cases": [
     "What if a tool is free? It still goes in the register. Free tools hold data just like paid ones.",
@@ -327,11 +327,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "IT executive",
+  "owner": "Technology executive",
   "last_reviewed": "2026-12-24",
   "review_every_months": 6,
   "facts_to_recheck": []
@@ -348,11 +352,14 @@
   "travels": "As code: machine-enforced"
  },
  "roles": {
-  "does": "dcio",
+  "decides": "te",
+  "does": "pick:dm",
+  "approves": "",
+  "note": "One person keeps the list; each tool has its own owner.",
   "works_with": [
    "fin",
    "sec",
-   "rec",
+   "priv",
    "pl",
    "plat"
   ]

@@ -6,7 +6,7 @@
  "name": "Logging and tracing",
  "what": "Every service sends logs and traces to one searchable place, so one request can be followed from start to finish",
  "needed_by": "Before first launch",
- "owner_role": "Platform and operations lead",
+ "owner_role": "Platform lead",
  "notes": "",
  "risk": {
   "level": "Medium",
@@ -90,7 +90,7 @@
    "after": "A developer pastes one ID into a search box and sees the failing call in under a minute."
   },
   "who": {
-   "answer": "Developers set it up and read it most, the platform lead owns the shared store, and everyone else depends on it when something breaks.",
+   "answer": "The platform lead decides what is recorded, where it goes and how long it stays, and the privacy lead approves that. Developers set it up and read it most, and everyone else depends on it when something breaks.",
    "personas": [
     {
      "role": "Developer",
@@ -100,9 +100,9 @@
      "frequency": "Daily"
     },
     {
-     "role": "Platform and operations lead",
+     "role": "Platform lead",
      "icon": "gear",
-     "interaction": "configures the store, access and [[retention|retention]]",
+     "interaction": "decides what is recorded, and sets the store, access and [[retention|retention]]",
      "cares": "That every service sends its records and costs stay predictable.",
      "frequency": "Monthly"
     },
@@ -114,7 +114,7 @@
      "frequency": "Weekly"
     },
     {
-     "role": "Records and privacy",
+     "role": "Privacy lead",
      "icon": "doc",
      "interaction": "approves how long logs are kept and what they may hold",
      "cares": "That logs follow the [[retention|retention]] rules and hold no needless [[personal-data|personal data]].",
@@ -177,7 +177,8 @@
      "icon": "clock",
      "title": "Expire old records",
      "detail": "Retention: 30 or 90 days",
-     "arrow": "after N days"
+     "arrow": "after N days",
+     "person": "Privacy lead approves"
     }
    ],
    "walk": [
@@ -192,7 +193,7 @@
    "edge_cases": [
     "What if it gets too expensive? Turn off noisy debug lines in production, and keep only a [[sampling|sample]] of traces. Many teams keep every failed or slow one and a small share of the rest.",
     "What if the app is one service and one database? Start with logs and a request ID, and turn on tracing when there is a second service or an outside call to follow.",
-    "What if a developer logs a rider's email by mistake? The team stops the code from writing it, tells whoever handles privacy, and deletes the stored records. If the store cannot delete single records, access is limited until they expire.",
+    "What if a developer logs a rider's email by mistake? The team stops the code from writing it, tells the privacy lead, and deletes the stored records. If the store cannot delete single records, access is limited until they expire.",
     "What if the team changes log vendors? Because the code uses [[opentelemetry|OpenTelemetry]], the app stays the same and the collector points at the new store. Dashboards and alert rules still have to be rebuilt."
    ]
   },
@@ -365,11 +366,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "Platform and operations lead",
+  "owner": "Platform lead",
   "last_reviewed": "2026-12-25",
   "review_every_months": 6,
   "facts_to_recheck": []
@@ -386,11 +391,10 @@
   "travels": "As code: machine-enforced"
  },
  "roles": {
-  "does": "plat",
-  "works_with": [
-   "dev",
-   "rec"
-  ]
+  "decides": "plat",
+  "does": "dev",
+  "approves": "priv",
+  "works_with": []
  },
  "fit": {
   "applies_if": {},
@@ -426,7 +430,7 @@
    },
    {
     "kind": "Written rule",
-    "text": "What must never be logged: personal data, passwords and access tokens. It says what to do if some gets in: stop the code writing it, tell whoever handles privacy, and delete the records."
+    "text": "What must never be logged: personal data, passwords and access tokens. It says what to do if some gets in: stop the code writing it, tell the privacy lead, and delete the records."
    },
    {
     "kind": "Setting",

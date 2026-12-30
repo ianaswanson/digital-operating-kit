@@ -12,7 +12,7 @@ import datetime, json, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from lib.items import load_all, active, AREAS, STATUSES, NEEDED, LEVELS, LENS, SETUP_KINDS, num_key, load_roles, load_traits
+from lib.items import load_all, active, AREAS, STATUSES, NEEDED, LEVELS, LENS, SETUP_KINDS, num_key, load_roles, load_traits, role_id
 
 REQ = ['id', 'number', 'previous_numbers', 'area', 'name', 'what', 'needed_by', 'owner_role', 'notes', 'risk', 'card',
        'explainer', 'lifecycle', 'stewardship', 'assessment']
@@ -62,15 +62,22 @@ def main():
             if bad:
                 errs.append(f'{tag}: unknown traits in fit: {bad}')
         ro = d.get('roles') or {}
-        if ro.get('does') not in ROLES:
-            errs.append(f'{tag}: roles.does must be a role id from roles/roles.json')
+        for k in ('decides', 'does'):
+            v = ro.get(k) or ''
+            if role_id(v) not in ROLES or v.split(':')[:-1] not in ([], ['pick'], ['team']):
+                errs.append(f'{tag}: roles.{k} must be a role id from roles/roles.json, or pick:<id> or team:<id>')
+        lead = [role_id(ro.get(k) or '') for k in ('decides', 'does', 'approves')]
+        if ro.get('approves') is None or (ro['approves'] and ro['approves'] not in ROLES):
+            errs.append(f"{tag}: roles.approves must be one role id, or '' when nobody can stop the choice")
+        elif ro['approves'] and ro['approves'] == lead[0]:
+            errs.append(f'{tag}: the role that decides cannot also give approval')
         bad = [w for w in ro.get('works_with', []) if w not in ROLES]
         if bad:
             errs.append(f'{tag}: unknown roles in works_with: {bad}')
-        if ro.get('does') in ro.get('works_with', []):
-            errs.append(f'{tag}: the doing role should not also be in works_with')
-        if ro.get('does') in ROLES and d['owner_role'] != ROLES[ro['does']]['name']:
-            errs.append(f'{tag}: owner_role must equal the name of roles.does ({ROLES[ro["does"]]["name"]})')
+        if set(lead) & set(ro.get('works_with', [])):
+            errs.append(f'{tag}: a role that decides, does the work or gives approval should not also be in works_with')
+        if lead[0] in ROLES and d['owner_role'] != ROLES[lead[0]]['name']:
+            errs.append(f'{tag}: owner_role must be the name of the role that decides ({ROLES[lead[0]]["name"]})')
         for k, vals in LENS.items():
             if d.get('lens', {}).get(k) not in vals:
                 errs.append(f'{tag}: lens.{k} must be one of {vals}')

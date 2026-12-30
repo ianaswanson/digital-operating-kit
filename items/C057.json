@@ -6,7 +6,7 @@
  "name": "Release pipeline with approval",
  "what": "Peer review and passing checks are the approval; production deploys run a smoke test and roll back on failure",
  "needed_by": "Before first launch",
- "owner_role": "Platform and operations lead",
+ "owner_role": "Tech lead",
  "notes": "DORA found no evidence that a separate approval step lowers failures",
  "risk": {
   "level": "High",
@@ -87,10 +87,10 @@
    "after": "Each change ships on its own the day it is approved, and a bad one rolls itself back in three minutes."
   },
   "who": {
-   "answer": "The platform lead builds the [[pipeline|pipeline]], developers trigger it by merging, reviewers provide the approval, and the business sees faster, steadier releases.",
+   "answer": "The tech lead decides what counts as approval, the platform lead builds the [[pipeline|pipeline]], developers trigger it by merging, reviewers approve each change, and the business sees faster, steadier releases.",
    "personas": [
     {
-     "role": "Platform and operations lead",
+     "role": "Platform lead",
      "icon": "pipeline",
      "interaction": "builds the release workflow and its rollback",
      "cares": "That a failed release reverses itself without a person.",
@@ -106,19 +106,19 @@
     {
      "role": "Tech lead",
      "icon": "eye",
-     "interaction": "their review is the release approval",
+     "interaction": "decides what counts as approval, and reviews changes",
      "cares": "Understanding the change well enough to stand behind it.",
      "frequency": "Every pull request"
     },
     {
-     "role": "Finance and budget",
+     "role": "Finance",
      "icon": "building",
      "interaction": "reads the release records the [[pipeline|pipeline]] produces for audits",
      "cares": "Evidence of review and testing for each change.",
      "frequency": "Quarterly"
     },
     {
-     "role": "Service owner",
+     "role": "Business owner",
      "icon": "person",
      "interaction": "reports problems and sees the fixes go live",
      "cares": "That a reported problem is fixed this week, not next month.",
@@ -364,11 +364,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "Platform and operations lead",
+  "owner": "Tech lead",
   "last_reviewed": "2026-12-24",
   "review_every_months": 6,
   "facts_to_recheck": []
@@ -385,9 +389,10 @@
   "travels": "As code: machine-enforced"
  },
  "roles": {
+  "decides": "tl",
   "does": "plat",
+  "approves": "",
   "works_with": [
-   "tl",
    "dev"
   ]
  },

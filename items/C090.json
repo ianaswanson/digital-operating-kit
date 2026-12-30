@@ -6,7 +6,7 @@
  "name": "Runbooks",
  "what": "Step-by-step guides for a service's known failures, one for each failure or alert",
  "needed_by": "Before first launch",
- "owner_role": "Developer",
+ "owner_role": "Tech lead",
  "notes": "",
  "risk": {
   "level": "Medium",
@@ -88,17 +88,17 @@
    "after": "The alert links to a runbook, and the job is restarted safely in six minutes."
   },
   "who": {
-   "answer": "The tech lead makes sure each service has them, developers write and use them, and support and any team that takes over the service rely on them.",
+   "answer": "The tech lead decides which failures get a runbook, developers write and use them, and support and any team that takes over the service rely on them.",
    "personas": [
     {
      "role": "Tech lead",
      "icon": "people",
-     "interaction": "checks every alert has a runbook",
+     "interaction": "decides which failures get one, and checks every alert has it",
      "cares": "That no service depends on one person's memory.",
      "frequency": "Each new service"
     },
     {
-     "role": "On-call responder",
+     "role": "Person on call",
      "icon": "phone",
      "interaction": "follows it during an alert",
      "cares": "Clear steps that work and say when to escalate.",
@@ -317,6 +317,10 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
@@ -338,11 +342,10 @@
   "travels": "As code: reviewed text"
  },
  "roles": {
+  "decides": "tl",
   "does": "dev",
-  "works_with": [
-   "tl",
-   "oc"
-  ]
+  "approves": "",
+  "works_with": []
  },
  "fit": {
   "applies_if": {},

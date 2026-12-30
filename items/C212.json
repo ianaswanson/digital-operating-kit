@@ -6,7 +6,7 @@
  "name": "Pricing and plans",
  "what": "A written decision on what you charge, for which plans, with what limits, how trials and discounts work, and who can change prices",
  "needed_by": "Before first launch",
- "owner_role": "Product lead",
+ "owner_role": "Business owner",
  "notes": "",
  "risk": {
   "level": "Medium",
@@ -32,7 +32,7 @@
   "name": "Pricing and plans",
   "what": {
    "answer": "Pricing and plans is the written decision on what you charge, what each [[plan|plan]] includes, and the rules for trials, discounts and exceptions.",
-   "category": "It is a product decision, not a tool. It sits between the product owner, finance and the [[billing-tool|billing tool]]: the decision is made by people, then copied into the billing tool and the code.",
+   "category": "It is a product decision, not a tool. It sits between the business owner, the product lead, finance and the [[billing-tool|billing tool]]: the decision is made by people, then copied into the billing tool and the code.",
    "analogy": "It is like a restaurant menu with prices, agreed before the kitchen opens, so every waiter quotes the same price.",
    "analogy_breaks": "A menu rarely has exceptions, but software deals often do, which is why the rules for exceptions matter as much as the prices."
   },
@@ -40,13 +40,13 @@
    "center": "Pricing and plans",
    "boxes": [
     {
-     "label": "Product owner",
-     "relation": "decides",
+     "label": "Business owner",
+     "relation": "decides the prices",
      "side": "left"
     },
     {
      "label": "Finance",
-     "relation": "models revenue",
+     "relation": "approves the prices",
      "side": "left"
     },
     {
@@ -87,19 +87,26 @@
    "after": "Support checks the plan page, sees a recorded nonprofit discount, and answers in a minute."
   },
   "who": {
-   "answer": "The product owner decides, finance models the money, developers make the code match, and customers see the result.",
+   "answer": "The business owner decides the prices, the product lead works them out and writes them down, finance models the money and approves them, developers make the code match, and customers see the result.",
    "personas": [
     {
-     "role": "Product lead",
-     "icon": "person",
-     "interaction": "writes and owns the pricing decision",
-     "cares": "That prices fit the value and stay simple.",
+     "role": "Business owner",
+     "icon": "building",
+     "interaction": "decides the prices and the rules for exceptions",
+     "cares": "That prices fit the value and pay for the service.",
      "frequency": "At launch, then a few times a year"
     },
     {
-     "role": "Finance and budget",
+     "role": "Product lead",
+     "icon": "person",
+     "interaction": "asks customers, works out the plans and writes them down",
+     "cares": "That plans stay simple and fit what customers need.",
+     "frequency": "At launch, then a few times a year"
+    },
+    {
+     "role": "Finance",
      "icon": "money",
-     "interaction": "models revenue and checks that prices cover costs",
+     "interaction": "models revenue and approves prices that cover costs",
      "cares": "That revenue is predictable.",
      "frequency": "Monthly"
     },
@@ -120,7 +127,7 @@
    ]
   },
   "how": {
-   "answer": "The product owner writes the plans and rules, finance checks the numbers, the plans are created once in the billing tool, and the code reads limits from the same [[plan|plan]] definition.",
+   "answer": "The product lead drafts the [[plan|plan]]s and rules, the business owner decides them, finance approves the numbers, the plans are created once in the billing tool, and the code reads limits from the same plan definition.",
    "zones": [
     "Product",
     "Billing tool",
@@ -131,7 +138,8 @@
      "zone": 0,
      "icon": "doc",
      "title": "Write the plans",
-     "detail": "Business plan plus booking fee"
+     "detail": "Business plan plus booking fee",
+     "person": "Business owner decides"
     },
     {
      "zone": 0,
@@ -139,7 +147,7 @@
      "title": "Check the numbers",
      "detail": "Revenue model per plan",
      "arrow": "review",
-     "person": "Finance agrees"
+     "person": "Finance approves"
     },
     {
      "zone": 0,
@@ -171,8 +179,8 @@
     }
    ],
    "walk": [
-    "The product owner asks likely customers what they use today and what solving the problem is worth to them, and picks what to charge by, such as per person, per location or per use. A short page then names each [[plan|plan]], its price and what it includes.",
-    "Finance checks that the prices cover costs and make sense together.",
+    "The product lead asks likely customers what they use today and what solving the problem is worth to them, and proposes what to charge by, such as per person, per location or per use. The business owner decides. A short page then names each [[plan|plan]], its price and what it includes.",
+    "Finance checks that the prices cover costs and make sense together, and approves them.",
     "The page sets the rules: trial length, the largest discount allowed, and who approves anything beyond it.",
     "The plans are created once in the [[billing-tool|billing tool]], each with its own price.",
     "The product code reads [[usage-limit|usage limits]] from one plan definition, so changing a plan changes it everywhere.",
@@ -203,7 +211,7 @@
    "answer": "A pricing page written before the checkout kept Larkway from inventing prices deal by deal.",
    "story": [
     "Larkway is about to sell scheduled rides to companies. The first travel manager asks for a discount before the checkout exists.",
-    "Priya, the product lead, writes one page with finance and Nadia, who runs Larkway for Business. It sets a Business [[plan|plan]] per company, with scheduled rides at the upfront price plus a small booking fee, and a 30-day trial with no fee. Sales may take up to 15 percent off the fee, and anything above that needs Nadia.",
+    "Priya, the product lead, drafts one page with finance. Nadia, who runs Larkway for Business and is the business owner, decides the prices. The page sets a Business [[plan|plan]] per company, with scheduled rides at the upfront price plus a small booking fee, and a 30-day trial with no fee. Sales may take up to 15 percent off the fee, and anything above that needs Nadia.",
     "Jess, the developer, creates the plan in the [[billing-tool|billing tool]] and puts its limits, such as booking up to seven days ahead, in one plan file. The website pricing page is written from the same page.",
     "Six months later, a company with five offices asks for 20 percent off. That is above the limit, so it goes to Nadia. She approves it in return for a one-year contract and records the reason, and support can see it in the billing tool.",
     "Without the page, the first discount would have set a precedent nobody wrote down."
@@ -293,11 +301,19 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "The business owner decides pricing, not the product lead"
    }
   ]
  },
  "stewardship": {
-  "owner": "Product lead",
+  "owner": "Business owner",
   "last_reviewed": "2026-12-24",
   "review_every_months": 6,
   "facts_to_recheck": []
@@ -314,9 +330,10 @@
   "travels": "Human work"
  },
  "roles": {
+  "decides": "bo",
   "does": "pl",
+  "approves": "fin",
   "works_with": [
-   "fin",
    "dev"
   ]
  },
@@ -356,7 +373,7 @@
   "in_place": [
    {
     "kind": "Written rule",
-    "text": "One internal page, checked by finance: the plans, their prices, what each includes, usage limits, trial length and the largest discount allowed."
+    "text": "One internal page, approved by finance: the plans, their prices, what each includes, usage limits, trial length and the largest discount allowed."
    },
    {
     "kind": "People",

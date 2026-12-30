@@ -88,19 +88,19 @@
    "after": "The second named person follows the [[runbook|runbook]], restarts the job and fixes it in an hour."
   },
   "who": {
-   "answer": "The tech lead tracks the risk, developers pair so a second person can act, the platform lead runs the rotation that tests it, and leadership supports the time it takes.",
+   "answer": "The tech lead decides which services need a second person, the team closes the gaps by pairing and writing [[runbook|runbooks]], the platform lead keeps the on-call rotation that tests it, and leadership supports the time it takes.",
    "personas": [
     {
      "role": "Tech lead",
      "icon": "people",
-     "interaction": "keeps the per-service list and closes gaps",
+     "interaction": "decides where two people are needed and keeps the list",
      "cares": "No service with only one name.",
      "frequency": "Monthly"
     },
     {
-     "role": "Platform and operations lead",
+     "role": "Platform lead",
      "icon": "shield",
-     "interaction": "runs the on-call rotation that tests backups",
+     "interaction": "keeps the on-call rotation that tests backups",
      "cares": "That whoever is [[on-call|on call]] can actually fix things.",
      "frequency": "Weekly"
     },
@@ -119,7 +119,7 @@
      "frequency": "Quarterly"
     },
     {
-     "role": "Service owner",
+     "role": "Business owner",
      "icon": "person",
      "interaction": "never sees it but feels it when it fails",
      "cares": "That business bookings work on long weekends.",
@@ -345,6 +345,10 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
@@ -366,7 +370,9 @@
   "travels": "Practice travels"
  },
  "roles": {
-  "does": "tl",
+  "decides": "tl",
+  "does": "team:tl",
+  "approves": "",
   "works_with": [
    "plat",
    "dev",

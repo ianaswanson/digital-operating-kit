@@ -11,7 +11,7 @@ Every example and the journey use these facts. Check here before writing a date,
 | Name | Role | Pronoun |
 |---|---|---|
 | Priya | Product lead. Owns scope and launch dates | she |
-| Sam | Designer and researcher | none used: write "Sam" |
+| Sam | Designer and user researcher (two roles, one person) | none used: write "Sam" |
 | Omar | Tech lead. Payments code owner | he |
 | Jess | Developer. Still on the team throughout | she |
 | Wen | Data lead. Manages Leo | she |
@@ -88,4 +88,4 @@ By role only: platform lead, security reviewer, support lead, finance lead, lega
 Pilot Saturday night: booking down, fixed with a logged bypass, 23:02 to 23:55; reviewed and properly fixed on Sunday, the day before launch (C036). Drivers sent times an hour late on 9 March, the morning after the clocks change; fixed with a test, which stops a bad change in October (C177). Week two: payment webhook change, 50 minutes (journey). $9 airport quotes, Sev 2 (C087). A lost day of booking changes (C091). Maps provider outage, a Friday after launch, 4:40pm to 6:10pm: new quotes pause, booked rides go ahead (C092, C230). Five outside services: maps, payments, sign-in, text messages, the AI price model (C230). If payments is down, on-call can switch to taking bookings and charging cards later (C083, C230). A traveler tells the booking assistant they feel unsafe, one evening after launch, and the safety line replies within a minute and asks if it is safe to call (C231). Expired database certificate, Sev 1 (C187). Doubled bookings file, Sev 3 (C197). Stolen support sign-in, Tuesday 14 April at 9:41pm, account off at 9:52pm, security and legal told by 10:30pm, Sev 1 (C229). Outside on-call hours the sign-in system blocks a staff sign-in from a new country by itself. Device check at sign-in: code and live systems from January, the support portal from May (C233). Account manager's encrypted, locked laptop stolen, a Thursday in May at 1:10pm, access cut by 1:30pm, no one needed to be told (C233).
 
 ## City of Alder Falls
-Maya (Product lead), Dev (Developer), Ruth (Records and privacy officer), Carlos (Permits manager and service owner), and the central IT office. Online permit applications are live by January. Home renovation permits launch on Tuesday 2 June, moved off a fee hearing day, with the on-call rotation agreed on 28 April. Translations: Spanish and Vietnamese.
+Maya (Product lead), Dev (Developer), Ruth (Records and privacy officer), Carlos (Permits manager and business owner), and the central IT office. Online permit applications are live by January. Home renovation permits launch on Tuesday 2 June, moved off a fee hearing day, with the on-call rotation agreed on 28 April. Translations: Spanish and Vietnamese.

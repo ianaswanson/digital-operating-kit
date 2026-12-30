@@ -6,7 +6,7 @@
  "name": "Threat modeling",
  "what": "A session of about an hour per service, while it is being designed, on what could go wrong",
  "needed_by": "Before first launch",
- "owner_role": "Tech lead",
+ "owner_role": "Security lead",
  "notes": "",
  "risk": {
   "level": "Medium",
@@ -87,7 +87,7 @@
    "after": "The team spots that risk on the whiteboard and adds an ownership check in the first build."
   },
   "who": {
-   "answer": "The tech lead runs it and keeps the record, developers and the designer and researcher take part, security staff may join for high-risk services, and the service owner accepts any risk left open.",
+   "answer": "The security lead decides which work gets a session, the tech lead leads each one and keeps the record, developers and the designer and researcher take part, and the business owner accepts any risk left open.",
    "personas": [
     {
      "role": "Tech lead",
@@ -104,21 +104,21 @@
      "frequency": "A few times a quarter"
     },
     {
-     "role": "Designer and researcher",
+     "role": "User researcher",
      "icon": "people",
      "interaction": "adds how real people might misuse it",
      "cares": "That safety fixes do not make the service harder for customers.",
      "frequency": "A few times a quarter"
     },
     {
-     "role": "IT security",
+     "role": "Security lead",
      "icon": "eye",
-     "interaction": "joins for high-risk services",
+     "interaction": "decides which work gets a session, and joins for high-risk services",
      "cares": "Consistent methods across the company.",
      "frequency": "A few times a year"
     },
     {
-     "role": "Service owner",
+     "role": "Business owner",
      "icon": "building",
      "interaction": "approves accepted risks",
      "cares": "Knowing which risks were left open and why.",
@@ -189,7 +189,7 @@
     "The team marks each [[trust-boundary|trust boundary]], where data crosses from a less trusted place to a more trusted one, such as from the internet into the app.",
     "They walk each part with [[stride|STRIDE]], asking six questions in turn: can someone pretend to be someone else, change data, deny what they did, see data they should not, make it stop working for others, or gain powers they should not have? For AI features, teams often add a checklist such as the [[owasp-llm|OWASP Top 10 for LLM Applications]], and they ask how a signed-in user could misuse the feature on purpose.",
     "Each threat gets a rough rating by how likely and how harmful it is.",
-    "For each important threat the team picks a response: fix it, reduce it, accept it, or move it to someone else, for example a vendor. The service owner approves each accepted risk, and it goes on the list of accepted risks with a review date (7.1).",
+    "For each important threat the team picks a response: fix it, reduce it, accept it, or move it to someone else, for example a vendor. The business owner approves each accepted risk, and it goes on the list of accepted risks with a review date (7.1).",
     "Fixes become issues in the backlog, labeled so they are not lost. The diagram and decisions are saved in the [[repository|repository]] next to the code and the design decision records.",
     "The model is updated when the design changes, such as adding payments, a new data source or an AI feature, not just once."
    ],
@@ -341,11 +341,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "Tech lead",
+  "owner": "Security lead",
   "last_reviewed": "2026-12-25",
   "review_every_months": 6,
   "facts_to_recheck": []
@@ -362,12 +366,13 @@
   "travels": "Practice travels"
  },
  "roles": {
+  "decides": "sec",
   "does": "tl",
+  "approves": "",
   "works_with": [
-   "sec",
    "dev",
-   "dr",
-   "dso"
+   "ur",
+   "bo"
   ]
  },
  "fit": {
@@ -413,7 +418,7 @@
    },
    {
     "kind": "Record",
-    "text": "A backlog item with an owner for each fix. Risks the service owner accepts go on the accepted risk list (7.1) with a review date."
+    "text": "A backlog item with an owner for each fix. Risks the business owner accepts go on the accepted risk list (7.1) with a review date."
    }
   ],
   "status": {

@@ -6,7 +6,7 @@
  "name": "Accessibility standard (WCAG)",
  "what": "Everything we ship, including pages, apps, documents, videos and emails, meets the agreed level of WCAG, usually 2.1 AA or 2.2 AA, checked before launch",
  "needed_by": "Before first launch",
- "owner_role": "Designer and researcher",
+ "owner_role": "Designer",
  "notes": "",
  "risk": {
   "level": "High",
@@ -89,12 +89,12 @@
    "after": "The account setup is an accessible web form, checked against the criteria before it goes live."
   },
   "who": {
-   "answer": "The design lead owns the standard, designers, writers and developers work to it, legal counsel confirms the obligation, and disabled customers depend on it.",
+   "answer": "The designer decides the standard and checks it before launch, writers and developers work to it, legal counsel confirms the obligation, and disabled customers depend on it.",
    "personas": [
     {
-     "role": "Designer and researcher",
+     "role": "Designer",
      "icon": "eye",
-     "interaction": "as design lead, owns the standard and the pre-launch check",
+     "interaction": "decides the standard and does the pre-launch check",
      "cares": "That nothing ships without a pass against the criteria.",
      "frequency": "Every launch"
     },
@@ -129,7 +129,7 @@
    ]
   },
   "how": {
-   "answer": "The team writes [[wcag|WCAG]] 2.1 AA into its [[definition-of-done|definition of done]], designs, writes and builds with accessible patterns, tests every release, requires an [[acr|Accessibility Conformance Report]] from vendors, and signs off before launch.",
+   "answer": "The team writes [[wcag|WCAG]] 2.1 AA into its [[definition-of-done|definition of done]], designs, writes and builds with accessible patterns, tests every release, requires an [[acr|Accessibility Conformance Report]] from vendors, and gets approval before launch.",
    "zones": [
     "Design",
     "Build",
@@ -180,10 +180,10 @@
     {
      "zone": 2,
      "icon": "flag",
-     "title": "Launch sign-off",
+     "title": "Launch approval",
      "detail": "No open level A or AA failures",
      "arrow": "launch review",
-     "person": "Design lead signs off"
+     "person": "Designer approves"
     },
     {
      "zone": 2,
@@ -200,8 +200,8 @@
     "Developers use proper labels, headings and text descriptions of images, so assistive technology can read the page.",
     "Every release is tested with automated checks and manual checks with a keyboard and a screen reader.",
     "Before buying software, the team asks the vendor for an [[acr|Accessibility Conformance Report]] and tests the product itself. Vendor tools put in front of customers count too.",
-    "In the launch review, the design lead confirms there are no known failures at level A or AA. A failure that stops someone finishing a task blocks the launch. If a small one is accepted, a named person signs for the risk, sets a fix date and lists it in the accessibility statement.",
-    "The known gaps go to the service owner, who lists them in the public accessibility statement. See Accessibility law: scope, statement and complaints (2.22)."
+    "In the launch review, the designer confirms there are no known failures at level A or AA. A failure that stops someone finishing a task blocks the launch. If a small one is accepted, a named person signs for the risk, sets a fix date and lists it in the accessibility statement.",
+    "The known gaps go to the business owner, who lists them in the public accessibility statement. See Accessibility law: scope, statement and complaints (2.22)."
    ],
    "edge_cases": [
     "What about old PDFs already online, or reviews posted by customers? Rules differ by law, but archived documents kept only for reference and posts by the public are often treated differently. Documents people still need are not.",
@@ -228,8 +228,8 @@
    "answer": "At Larkway, building to the standard from the start let the new company account setup pass its pre-launch check, while the old PDF version would have failed outright.",
    "story": [
     "Larkway has always set up company accounts with a fillable PDF. A travel coordinator at a client company who uses a screen reader tells the business team she cannot fill it in, and the client's contract requires [[wcag|WCAG]] 2.1 AA. The team is asked to build an online version before scheduled rides for business launches.",
-    "The design lead adds [[wcag|WCAG]] 2.1 AA to the project's [[definition-of-done|definition of done]]. The designer checks contrast and visible focus outlines in every mock-up. The developer gives each field a proper label and groups related questions.",
-    "Automated tests catch two missing labels during development. A manual test with a screen reader finds that error messages are not announced. The developer fixes it before the launch review, where the design lead signs off.",
+    "The designer adds [[wcag|WCAG]] 2.1 AA to the project's [[definition-of-done|definition of done]], and checks contrast and visible focus outlines in every mock-up. The developer gives each field a proper label and groups related questions.",
+    "Automated tests catch two missing labels during development. A manual test with a screen reader finds that error messages are not announced. The developer fixes it before the launch review, where the designer approves it.",
     "The content designer writes captions and a transcript for the short how-to-book video, and the launch email is checked with a screen reader before it goes to 4,000 companies. At launch, the coordinator who raised the problem sets up her company's account on her own.",
     "Without the standard, the team might have copied the PDF's problems into a new format and found out from a complaint after launch."
    ],
@@ -248,7 +248,7 @@
     },
     {
      "when": "February",
-     "what": "Video and email checked; sign-off"
+     "what": "Video and email checked; approved"
     },
     {
      "when": "March",
@@ -373,11 +373,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "Designer and researcher",
+  "owner": "Designer",
   "last_reviewed": "2026-12-25",
   "review_every_months": 6,
   "facts_to_recheck": []
@@ -394,11 +398,14 @@
   "travels": "As code: machine-enforced"
  },
  "roles": {
-  "does": "dr",
+  "decides": "ds",
+  "does": "ds",
+  "approves": "",
   "works_with": [
    "dev",
    "legal",
-   "cd"
+   "cd",
+   "ax"
   ]
  },
  "fit": {
@@ -443,7 +450,7 @@
    },
    {
     "kind": "People",
-    "text": "A design lead who signs off each launch. A failure that stops someone finishing a task blocks it."
+    "text": "A designer who approves each launch. A failure that stops someone finishing a task blocks it."
    },
    {
     "kind": "Record",

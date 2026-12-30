@@ -6,7 +6,7 @@
  "name": "Container registry",
  "what": "Where container images (packaged copies of an app, ready to run) are kept, and who can add to them",
  "needed_by": "Before first launch",
- "owner_role": "Platform and operations lead",
+ "owner_role": "Platform lead",
  "notes": "",
  "risk": {
   "level": "Medium",
@@ -88,10 +88,10 @@
    "after": "Only the pipeline can push, production runs images from one registry, and the hand-built image never gets near it."
   },
   "who": {
-   "answer": "The platform lead runs the registry, the pipeline does the pushing, developers pull for local testing, and security checks who has access.",
+   "answer": "The platform lead decides who can add images and looks after the registry, the pipeline does the pushing, developers pull for local testing, and security checks who has access.",
    "personas": [
     {
-     "role": "Platform and operations lead",
+     "role": "Platform lead",
      "icon": "shield",
      "interaction": "sets access, tag and clean-up rules",
      "cares": "That only pipeline images run in production.",
@@ -105,14 +105,14 @@
      "frequency": "Weekly"
     },
     {
-     "role": "IT security",
+     "role": "Security lead",
      "icon": "eye",
      "interaction": "checks who can push, and where running images came from",
      "cares": "A short list of ways in.",
      "frequency": "Quarterly"
     },
     {
-     "role": "Service owner",
+     "role": "Business owner",
      "icon": "building",
      "interaction": "never sees it but feels it when it fails",
      "cares": "That the driver assignment tool runs the version that was tested.",
@@ -325,11 +325,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "Platform and operations lead",
+  "owner": "Platform lead",
   "last_reviewed": "2026-12-25",
   "review_every_months": 6,
   "facts_to_recheck": []
@@ -346,7 +350,9 @@
   "travels": "Stays in software"
  },
  "roles": {
+  "decides": "plat",
   "does": "plat",
+  "approves": "",
   "works_with": [
    "sec"
   ]

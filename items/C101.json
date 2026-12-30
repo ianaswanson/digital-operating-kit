@@ -6,7 +6,7 @@
  "name": "Breach reporting",
  "what": "Who to tell and how fast after personal data is exposed, following the breach laws that apply",
  "needed_by": "Before first launch",
- "owner_role": "Tech lead",
+ "owner_role": "Security lead",
  "notes": "",
  "risk": {
   "level": "High",
@@ -83,7 +83,7 @@
    "after": "The developer fixes the exposure, raises it in minutes, and legal has the facts by the afternoon."
   },
   "who": {
-   "answer": "Anyone on the team can raise it, the tech lead coordinates the team's part, and security and legal staff decide whether and how to notify.",
+   "answer": "The security lead decides the procedure and is the person to call. Anyone on the team can raise a breach, the tech lead prepares the steps and coordinates the team's part, and legal counsel decides whether and how to notify.",
    "personas": [
     {
      "role": "Developer",
@@ -95,7 +95,7 @@
     {
      "role": "Tech lead",
      "icon": "shield",
-     "interaction": "coordinates the team's response",
+     "interaction": "keeps the steps ready and coordinates the team's response",
      "cares": "That facts reach legal quickly and evidence is kept.",
      "frequency": "Each suspected breach"
     },
@@ -107,11 +107,11 @@
      "frequency": "Each suspected breach"
     },
     {
-     "role": "Communications and web",
-     "icon": "chat",
-     "interaction": "writes the public message and letters",
-     "cares": "Clear, honest words that people understand.",
-     "frequency": "Only when notice is sent"
+     "role": "Security lead",
+     "icon": "eye",
+     "interaction": "decides the procedure, takes the call and assesses the breach",
+     "cares": "That a suspicion reaches the right person within the hour.",
+     "frequency": "Each suspected breach"
     },
     {
      "role": "Users and customers",
@@ -156,7 +156,7 @@
      "title": "Assess the breach",
      "detail": "Which laws and people apply?",
      "arrow": "hand over",
-     "person": "Security team"
+     "person": "Security lead assesses"
     },
     {
      "zone": 1,
@@ -199,11 +199,11 @@
     "Once things are calm, the team holds a [[blameless-review|blameless review]] and fixes the root cause so the same exposure cannot happen again. It also turns on download logging for sensitive storage if it was off."
    ],
    "edge_cases": [
-    "What if a vendor is breached? The vendor must tell the company, and the company's own clock then applies, so contracts set a short vendor deadline.",
-    "What if we are not sure anything was seen? The procedure says to raise it anyway. Legal decides; the team's job is to report quickly and keep evidence.",
+    "What if a vendor is breached? The vendor must tell the company, and the company's own clock then applies, so contracts set a short deadline.",
+    "What if we are not sure anything was seen? Raise it anyway. Legal decides; the team reports quickly and keeps evidence.",
     "What if it happens on a weekend? The security contact is reachable at any time, and the clock does not pause.",
     "What if the company is part of a larger organization? Teams inside one usually plug into its existing breach procedure instead of writing their own.",
-    "What if read logging was never turned on? Many storage services do not record downloads by default. Then nobody can show which files were seen, and legal usually has to assume all of them were."
+    "What if read logging was never turned on? Many storage services do not record downloads by default. Then legal usually has to assume every file was seen."
    ]
   },
   "when": {
@@ -343,11 +343,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "Tech lead",
+  "owner": "Security lead",
   "last_reviewed": "2026-12-24",
   "review_every_months": 6,
   "facts_to_recheck": []
@@ -364,12 +368,13 @@
   "travels": "Human work"
  },
  "roles": {
+  "decides": "sec",
   "does": "tl",
+  "approves": "",
   "works_with": [
-   "sec",
    "legal",
    "comms",
-   "rec",
+   "priv",
    "dev"
   ]
  },

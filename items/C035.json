@@ -87,17 +87,17 @@
    "after": "Their work account is turned off, their access to the code is removed, and the code stays in the organization's shared account."
   },
   "who": {
-   "answer": "The tech lead and a second owner run it, whoever manages sign-in connects it, every developer and agent works in it, and leaders depend on its history without seeing it.",
+   "answer": "The tech lead decides which host to use and sets it up with a second owner, whoever manages sign-in connects it, every developer and agent works in it, and leaders depend on its history without seeing it.",
    "personas": [
     {
      "role": "Tech lead",
      "icon": "shield",
-     "interaction": "configures the [[github-organization|organization]] as an owner",
+     "interaction": "decides which host to use, and configures the [[github-organization|organization]] as an owner",
      "cares": "That access is right and nothing lives outside it.",
      "frequency": "Weekly"
     },
     {
-     "role": "IT security",
+     "role": "Security lead",
      "icon": "key",
      "interaction": "connects [[single-sign-on|single sign-on]] and account syncing",
      "cares": "That joiners and leavers flow through automatically.",
@@ -111,7 +111,7 @@
      "frequency": "Daily"
     },
     {
-     "role": "Service owner",
+     "role": "Business owner",
      "icon": "building",
      "interaction": "never sees it but feels it when it fails",
      "cares": "That their service's code is never lost.",
@@ -165,14 +165,14 @@
     {
      "zone": 2,
      "icon": "git",
-     "title": "Create repositories",
+     "title": "Create repos",
      "detail": "larkway/booking-service",
      "arrow": "owned by org"
     },
     {
      "zone": 0,
      "icon": "lock",
-     "title": "Offboard by default",
+     "title": "Offboard leavers",
      "detail": "Removed by SCIM or an owner",
      "arrow": "leaver"
     }
@@ -338,6 +338,10 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
@@ -359,7 +363,9 @@
   "travels": "As code: reviewed text"
  },
  "roles": {
+  "decides": "tl",
   "does": "tl",
+  "approves": "",
   "works_with": [
    "sec",
    "dev"

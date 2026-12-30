@@ -6,7 +6,7 @@
  "name": "Geospatial data and GIS integration",
  "what": "How the platform stores, joins and serves location data, and how it works with official map layers and existing map tools (GIS)",
  "needed_by": "First year",
- "owner_role": "Data engineer",
+ "owner_role": "Data lead",
  "notes": "Added 22 Dec 2026. Applies when the team runs its own data platform or lake.",
  "risk": {
   "level": "Medium",
@@ -88,19 +88,19 @@
    "after": "A spatial join in the lake produces the wait-time table overnight."
   },
   "who": {
-   "answer": "Data engineers bring layers into the lake and check them, analysts do the spatial joins, and product and business owners use the results.",
+   "answer": "The data lead decides where map layers come from, data engineers load, check and join them, and product and business owners use the results.",
    "personas": [
     {
      "role": "Data engineer",
      "icon": "database",
-     "interaction": "loads boundary layers into the lake",
+     "interaction": "loads boundary layers and joins them to business data",
      "cares": "Refresh dates and coordinate systems.",
      "frequency": "Monthly"
     },
     {
      "role": "Data lead",
      "icon": "globe",
-     "interaction": "runs spatial joins and builds maps",
+     "interaction": "decides which layers to use and checks that they line up",
      "cares": "One authoritative copy of each layer.",
      "frequency": "Weekly"
     },
@@ -112,7 +112,7 @@
      "frequency": "Weekly"
     },
     {
-     "role": "Service owner",
+     "role": "Business owner",
      "icon": "building",
      "interaction": "answers customers with the maps and results",
      "cares": "Explaining long waits at a specific airport.",
@@ -305,6 +305,10 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
@@ -326,10 +330,10 @@
   "travels": "As code: machine-enforced"
  },
  "roles": {
+  "decides": "dl",
   "does": "de",
-  "works_with": [
-   "dl"
-  ]
+  "approves": "",
+  "works_with": []
  },
  "fit": {
   "applies_if": {

@@ -6,7 +6,7 @@
  "name": "Approved connectors and MCP servers",
  "what": "A short approved list of tools agents may reach, pinned to reviewed versions where the team runs them; changes need re-approval",
  "needed_by": "Before first launch",
- "owner_role": "Platform and operations lead",
+ "owner_role": "Security lead",
  "notes": "",
  "risk": {
   "level": "High",
@@ -86,19 +86,19 @@
    "after": "The agent refuses to load anything not on the managed list, and the developer requests a review instead."
   },
   "who": {
-   "answer": "The platform lead keeps the list, the security team reviews each server, and developers and data staff use what is on it.",
+   "answer": "The security lead decides which servers agents may use, the platform lead keeps the list, and developers and data staff use what is on it.",
    "personas": [
     {
-     "role": "Platform and operations lead",
+     "role": "Platform lead",
      "icon": "shield",
      "interaction": "keeps the list and the managed settings",
      "cares": "That what runs is exactly what was reviewed.",
      "frequency": "Weekly"
     },
     {
-     "role": "IT security",
+     "role": "Security lead",
      "icon": "eye",
-     "interaction": "reviews each server and update",
+     "interaction": "reviews each server and update, and decides if agents may use it",
      "cares": "What data a server sees and where it sends it.",
      "frequency": "Each request"
     },
@@ -117,7 +117,7 @@
      "frequency": "Weekly"
     },
     {
-     "role": "Records and privacy",
+     "role": "Privacy lead",
      "icon": "doc",
      "interaction": "never sees it but feels it when it fails",
      "cares": "That customer data and company records do not leave through an unknown tool.",
@@ -185,7 +185,7 @@
    ],
    "walk": [
     "A developer asks for a server and says why, what data it will see, and who maintains it.",
-    "The security reviewer reads its code and tool descriptions, checks what it sends over the network, and looks at the permissions it needs.",
+    "The security lead reads its code and tool descriptions, checks what it sends over the network, and looks at the permissions it needs.",
     "If approved, the platform lead builds it into a container image, a packaged copy with its own fingerprint (a digest), so its [[dependency|dependencies]] cannot change underneath. They also give it its own narrow login, read-only where possible, so it reaches only the data the request named.",
     "The server's exact command or web address goes into the agent's [[managed-settings|managed settings]] [[allowlist|allowlist]].",
     "A second setting makes the managed list the only one that counts, so developers cannot widen it in their own settings.",
@@ -338,11 +338,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "Platform and operations lead",
+  "owner": "Security lead",
   "last_reviewed": "2026-12-24",
   "review_every_months": 6,
   "facts_to_recheck": []
@@ -359,9 +363,10 @@
   "travels": "As code: machine-enforced"
  },
  "roles": {
+  "decides": "sec",
   "does": "plat",
+  "approves": "",
   "works_with": [
-   "sec",
    "dev"
   ]
  },
@@ -404,7 +409,7 @@
    },
    {
     "kind": "People",
-    "text": "A security reviewer who checks the code, permissions and network calls before approval. For a vendor's hosted server, they check its terms and data handling."
+    "text": "A security lead who checks the code, permissions and network calls before approval. For a vendor's hosted server, they check its terms and data handling."
    },
    {
     "kind": "Routine",

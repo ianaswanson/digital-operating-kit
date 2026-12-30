@@ -86,19 +86,19 @@
    "after": "The monthly chart shows [[lead-time|lead time]] rising, and the team finds reviews are waiting two days to start."
   },
   "who": {
-   "answer": "The tech lead keeps the numbers, the team discusses them monthly, and leaders read a short summary.",
+   "answer": "The team decides how to collect the measures, led by the tech lead, who also gathers the numbers. The team discusses them monthly, and leaders read a short summary.",
    "personas": [
     {
      "role": "Tech lead",
      "icon": "chart",
-     "interaction": "builds the report and runs the monthly look",
+     "interaction": "leads the choice, builds the report and leads the monthly look",
      "cares": "That trends lead to one concrete change.",
      "frequency": "Monthly"
     },
     {
-     "role": "Platform and operations lead",
+     "role": "Platform lead",
      "icon": "shield",
-     "interaction": "owns the deploy and incident data",
+     "interaction": "keeps the deploy and incident records",
      "cares": "That every deploy and failure is recorded the same way.",
      "frequency": "Every deploy"
     },
@@ -225,7 +225,7 @@
    "answer": "The monthly look showed rising rework on Larkway's business booking service, which led the team to fix its test copy and bring rework back down.",
    "story": [
     "The team deployed the scheduled rides for business service several times a week. In the June review, [[deployment-frequency|deployment frequency]] looked fine, but [[rework-rate|rework rate]] had climbed: one in three deploys was an unplanned fix for a production problem.",
-    "The data lead traced the fix deploys. Most followed changes to the price step. In the test copy, a stand-in for the AI price model never returned a high estimate, so the path that sends high prices to a person for review was never exercised before release.",
+    "The tech lead traced the fix deploys. Most followed changes to the price step. In the test copy, a stand-in for the AI price model never returned a high estimate, so the path that sends high prices to a person for review was never exercised before release.",
     "The team agreed on one change: make the stand-in return a spread of prices, including high ones, and add an automated test for the review path. A developer did it in the next cycle.",
     "By August, [[rework-rate|rework rate]] was back to about one in ten, and the summary to the CTO showed the trend with the reason.",
     "Without the measures, the team would have felt busy fixing things without seeing the pattern, and business customers would have kept seeing stuck bookings whenever a high price came up."
@@ -344,6 +344,10 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
@@ -365,7 +369,9 @@
   "travels": "As code: machine-enforced"
  },
  "roles": {
+  "decides": "team:tl",
   "does": "tl",
+  "approves": "",
   "works_with": [
    "plat",
    "dev"

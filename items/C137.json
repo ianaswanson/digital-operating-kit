@@ -6,7 +6,7 @@
  "name": "Public records",
  "what": "Code, tickets, chat, texts and agent logs can be public records, so each tool must let the organization search and export them by the legal deadline",
  "needed_by": "Before first launch",
- "owner_role": "Records and privacy",
+ "owner_role": "Records lead",
  "notes": "",
  "risk": {
   "level": "High",
@@ -44,8 +44,8 @@
      "side": "left"
     },
     {
-     "label": "Records officer",
-     "relation": "runs the response",
+     "label": "Records lead",
+     "relation": "leads the response",
      "side": "left"
     },
     {
@@ -86,12 +86,12 @@
    "after": "The discussion lived in the city's work chat and code host, and records staff searched and exported both in two days."
   },
   "who": {
-   "answer": "The records officer runs each request, the city attorney decides what is exempt, and the team makes sure its tools can be searched and helps find what was asked for.",
+   "answer": "The records lead decides which tools may hold public business and answers each request, legal counsel decides what is exempt, and the team makes sure its tools can be searched and helps find what was asked for.",
    "personas": [
     {
-     "role": "Records and privacy",
+     "role": "Records lead",
      "icon": "doc",
-     "interaction": "receives requests and coordinates the response",
+     "interaction": "decides which tools may hold public business and answers requests",
      "cares": "Meeting the deadlines with a complete search.",
      "frequency": "Every request"
     },
@@ -126,7 +126,7 @@
    ]
   },
   "how": {
-   "answer": "A request goes to the records officer, who acknowledges it, asks the right people to search the right tools, has legal staff review the results, and releases them within the deadlines.",
+   "answer": "A request goes to the records lead, who acknowledges it, asks the right people to search the right tools, has legal staff review the results, and releases them within the deadlines.",
    "zones": [
     "Records office",
     "Team tools",
@@ -145,7 +145,7 @@
      "title": "Acknowledge",
      "detail": "Within the law's deadline",
      "arrow": "log it",
-     "person": "Records officer"
+     "person": "Records lead"
     },
     {
      "zone": 1,
@@ -193,13 +193,13 @@
    ],
    "walk": [
     "A person sends a written request to the city. In most places anyone may ask, and they do not have to say why.",
-    "The records officer logs it and acknowledges it, within whatever time the local law sets. Many laws let the city charge fees for large requests, often after sending a cost estimate.",
-    "The records officer and the team use the [[tool-register|tool register]] to see which tools might hold matching records: chat, email, the code host, the work board, AI agent logs.",
+    "The records lead logs it and acknowledges it, within whatever time the local law sets. Many laws let the city charge fees for large requests, often after sending a cost estimate.",
+    "The records lead and the team use the [[tool-register|tool register]] to see which tools might hold matching records: chat, email, the code host, the work board, AI agent logs.",
     "Staff search each tool. Email, chat and shared files are searched with an [[ediscovery|eDiscovery]] tool. Code host content is searched in the [[repository|repositories]] and its [[audit-log|audit log]].",
     "Results are exported in a form the requester can use. Many laws ask for the requested electronic format if the body has it.",
     "The city attorney's office reviews the results and decides what is [[exemption|exempt]], such as some personal information or security details. Exempt parts are redacted.",
     "By the response deadline, the city releases the records or, where the law allows, tells the requester in writing when it will. Many laws allow limited extensions, which legal staff confirm.",
-    "The records officer closes the request and notes which tools were searched, so the next similar request is faster."
+    "The records lead closes the request and notes which tools were searched, so the next similar request is faster."
    ],
    "edge_cases": [
     "What if the record is a text on a personal phone? Under many public records laws it is still a record if it is about city business. Many cities ask staff to forward such texts to work email, or capture them, and to avoid texting for work.",
@@ -354,11 +354,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "IT executive",
+  "owner": "Records lead",
   "last_reviewed": "2026-12-24",
   "review_every_months": 6,
   "facts_to_recheck": []
@@ -375,7 +379,9 @@
   "travels": "As code: reviewed text"
  },
  "roles": {
+  "decides": "rec",
   "does": "rec",
+  "approves": "",
   "works_with": [
    "pl",
    "legal",
@@ -423,7 +429,7 @@
    },
    {
     "kind": "People",
-    "text": "A records officer who logs each request and runs the search, and legal staff who decide what is exempt."
+    "text": "A records lead who logs each request and runs the search, and legal staff who decide what is exempt."
    },
    {
     "kind": "Written rule",
@@ -435,7 +441,7 @@
    }
   ],
   "status": {
-   "have": "Every tool and vendor holding public business can be searched and exported within the deadline. A records officer runs requests, legal staff review them, and matching records are safe from deletion.",
+   "have": "Every tool and vendor holding public business can be searched and exported within the deadline. A records lead handles requests, legal staff review them, and matching records are safe from deletion.",
    "partial": "Requests are handled, but some work sits in apps, tools or vendor systems nobody can search or export, deadlines are missed, or matching records could still be deleted.",
    "missing": "Nobody is named to answer requests, and nobody knows which tools hold records or how to export them."
   },

@@ -6,7 +6,7 @@
  "name": "Rollback and safe database changes",
  "what": "A tested one-step way back; database changes are numbered scripts run by the pipeline, in small steps that old and new code can both work with",
  "needed_by": "Before first launch",
- "owner_role": "Developer",
+ "owner_role": "Tech lead",
  "notes": "",
  "risk": {
   "level": "High",
@@ -61,7 +61,7 @@
      "side": "right"
     },
     {
-     "label": "On-call responder",
+     "label": "Person on call",
      "relation": "rolls back in one step",
      "side": "right"
     }
@@ -88,7 +88,7 @@
    "after": "The new column is added first, both versions work, and the old one is dropped two weeks later with nothing broken."
   },
   "who": {
-   "answer": "Developers write the [[migration|migrations]], the platform lead builds the rollback path, the data team relies on stable tables, and riders never notice either.",
+   "answer": "The tech lead decides how a bad release is undone, developers write the [[migration|migrations]], the platform lead builds the rollback path, and riders never notice any of it.",
    "personas": [
     {
      "role": "Developer",
@@ -98,21 +98,21 @@
      "frequency": "Each data change"
     },
     {
-     "role": "Platform and operations lead",
+     "role": "Platform lead",
      "icon": "pipeline",
      "interaction": "builds the one-step rollback and runs the drills",
      "cares": "That rollback works the first time it is needed.",
      "frequency": "Quarterly drill"
     },
     {
-     "role": "Data engineer",
-     "icon": "database",
-     "interaction": "reviews [[migration|migrations]] that touch reporting tables",
-     "cares": "That reports do not break when a column changes.",
-     "frequency": "Weekly"
+     "role": "Tech lead",
+     "icon": "gear",
+     "interaction": "decides how a release is undone, and reviews risky [[migration|migrations]]",
+     "cares": "That every change leaves a safe way back.",
+     "frequency": "Each risky change"
     },
     {
-     "role": "On-call responder",
+     "role": "Person on call",
      "icon": "alert",
      "interaction": "triggers the rollback during an incident",
      "cares": "One clear button, not a list of manual steps.",
@@ -199,7 +199,7 @@
     "Tests confirm the previous version of the app still works against the changed database. This is what keeps rollback safe.",
     "The same script runs in production. The tool records it in a [[history-table|history table]], so anyone can see exactly what ran and when.",
     "The new code is deployed. It writes to both the old and new columns, a job fills in older rows, and only then does the code read from the new column. Writing both is what lets the old version pick up again after a rollback.",
-    "If the new code misbehaves, the on-call responder moves traffic back to the previous [[revision|revision]] in one step. The database needs no change, because the old code still works with it.",
+    "If the new code misbehaves, the person on call moves traffic back to the previous [[revision|revision]] in one step. The database needs no change, because the old code still works with it.",
     "Weeks later, a release stops using the old column. Once no version the team might roll back to needs it, a contract script removes it. This step cannot be undone without a [[backup|backup]]."
    ],
    "edge_cases": [
@@ -228,7 +228,7 @@
    "story": [
     "Larkway's scheduled rides for business store each booking's airport as free text in a column called airport, so the same airport appears as three different spellings. Leo, the data engineer, wants a column named airport_code holding standard three-letter codes, so the AI price model and the monthly invoices group trips correctly.",
     "Jess, a developer, splits the change into steps. V12 adds an empty airport_code column. A release then writes both columns for every new booking. Only then does a job fill in older bookings from the text. A later release reads from the new column but keeps writing both. Once nothing needs the old column, V15 will drop it.",
-    "The release that reads the new column goes out and the [[smoke-test|smoke test]] passes, but an hour later an alert shows some bookings missing from the travel manager's list. The on-call responder moves traffic back to the previous [[revision|revision]]. Because the old column still exists and is still being written, the old version works at once.",
+    "The release that reads the new column goes out and the [[smoke-test|smoke test]] passes, but an hour later an alert shows some bookings missing from the travel manager's list. The person on call moves traffic back to the previous [[revision|revision]]. Because the old column still exists and is still being written, the old version works at once.",
     "The cause is a few airports the fill step had matched wrongly. A small V13 fixes them, the release goes out again, and two weeks later V15 removes the old column. Leo's reports, warned in advance, switch on the same day.",
     "Done as one rename, the rollback would have pointed old code at a column that no longer existed, and bookings would have stayed hidden while the team rebuilt the data by hand."
    ],
@@ -351,11 +351,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "Platform and operations lead",
+  "owner": "Tech lead",
   "last_reviewed": "2026-12-24",
   "review_every_months": 6,
   "facts_to_recheck": []
@@ -372,11 +376,12 @@
   "travels": "Stays in software"
  },
  "roles": {
+  "decides": "tl",
   "does": "dev",
+  "approves": "",
   "works_with": [
    "plat",
-   "de",
-   "oc"
+   "de"
   ]
  },
  "fit": {

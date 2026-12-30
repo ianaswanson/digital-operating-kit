@@ -6,7 +6,7 @@
  "name": "Backups",
  "what": "Automatic backups for every data store",
  "needed_by": "Before first launch",
- "owner_role": "Platform and operations lead",
+ "owner_role": "Platform lead",
  "notes": "",
  "risk": {
   "level": "High",
@@ -88,12 +88,12 @@
    "after": "The data engineer asks for a restore to 9:55am, just before the 10am import, and the data is back by early afternoon."
   },
   "who": {
-   "answer": "The platform lead sets backup rules, data staff are the ones who usually need restores, and records staff set how long copies must be kept.",
+   "answer": "The platform lead decides how each data store is backed up and sets it up, the records lead approves how long copies are kept, and data staff are the ones who usually need restores.",
    "personas": [
     {
-     "role": "Platform and operations lead",
+     "role": "Platform lead",
      "icon": "database",
-     "interaction": "sets backup and retention for every data store",
+     "interaction": "decides and sets up backups for every data store",
      "cares": "That nothing holding data is left without backups.",
      "frequency": "Per new data store"
     },
@@ -105,16 +105,16 @@
      "frequency": "A few times a year"
     },
     {
-     "role": "IT security",
+     "role": "Security lead",
      "icon": "shield",
      "interaction": "checks that backup copies are protected from deletion",
      "cares": "That an attacker cannot erase the backups too.",
      "frequency": "Quarterly"
     },
     {
-     "role": "Records and privacy",
+     "role": "Records lead",
      "icon": "doc",
-     "interaction": "sets how long copies must be kept, and when they must go",
+     "interaction": "approves how long copies are kept, and when they must go",
      "cares": "That copies are kept long enough, and deleted when privacy law and contracts say they must go.",
      "frequency": "Yearly review"
     }
@@ -132,7 +132,8 @@
      "zone": 0,
      "icon": "database",
      "title": "Database backups",
-     "detail": "PostgreSQL: 35-day retention"
+     "detail": "PostgreSQL: 35-day retention",
+     "person": "Records lead approves"
     },
     {
      "zone": 0,
@@ -179,7 +180,7 @@
     }
    ],
    "walk": [
-    "The managed database keeps backups automatically. Azure Database for PostgreSQL, for example, defaults to 7 days and allows up to 35, and the team raises it for important data.",
+    "The managed database keeps backups automatically. Azure Database for PostgreSQL, for example, defaults to 7 days and allows up to 35, and the team raises it for important data. The records lead approves how long each store's copies are kept.",
     "File storage turns on [[blob-soft-delete|versioning and soft delete]], so overwritten or deleted files can be recovered for a set number of days.",
     "For data that must survive an attack or be kept longer, a [[azure-backup|backup service]] copies it to a [[backup-vault|vault]] in a separate cloud account with [[immutability|immutability]] turned on, such as AWS Backup Vault Lock in compliance mode.",
     "Destructive changes to the vault, such as removing a lock, are limited to a separate admin role, and some services require a [[mua|second approver]], so one stolen account cannot do it.",
@@ -330,11 +331,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "Platform and operations lead",
+  "owner": "Platform lead",
   "last_reviewed": "2026-12-24",
   "review_every_months": 6,
   "facts_to_recheck": []
@@ -351,9 +356,10 @@
   "travels": "As code: machine-enforced"
  },
  "roles": {
+  "decides": "plat",
   "does": "plat",
+  "approves": "rec",
   "works_with": [
-   "rec",
    "sec",
    "de"
   ]

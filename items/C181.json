@@ -44,8 +44,8 @@
      "side": "left"
     },
     {
-     "label": "Privacy owner",
-     "relation": "sets the rules",
+     "label": "Privacy lead",
+     "relation": "approves the rules",
      "side": "left"
     },
     {
@@ -86,12 +86,12 @@
    "after": "A script creates 2,000 realistic fake riders and companies, including the tricky cases, in two minutes."
   },
   "who": {
-   "answer": "The data lead owns the approach, developers and data staff use the data daily, and the privacy owner sets the rules on what may leave production.",
+   "answer": "The data lead decides where test data comes from and builds it, the privacy lead approves what may leave production, and developers and data staff use the data daily.",
    "personas": [
     {
      "role": "Data lead",
      "icon": "database",
-     "interaction": "builds and maintains the generators",
+     "interaction": "decides the approach, and builds and maintains the generators",
      "cares": "That fake data has the same shape and quirks as real data.",
      "frequency": "Weekly"
     },
@@ -103,14 +103,14 @@
      "frequency": "Daily"
     },
     {
-     "role": "Records and privacy",
+     "role": "Privacy lead",
      "icon": "doc",
-     "interaction": "decides what may be copied, and how",
+     "interaction": "approves what may be copied, and how",
      "cares": "That personal data does not spread into systems outside retention rules.",
      "frequency": "A few times a year"
     },
     {
-     "role": "IT security",
+     "role": "Security lead",
      "icon": "shield",
      "interaction": "checks scrubbed copies before use",
      "cares": "Proof that no real identifiers slipped through.",
@@ -215,7 +215,7 @@
   "example": {
    "answer": "At Larkway, a [[seed-script|seed script]] replaced a planned copy of real business riders, and its deliberate edge cases found a bug that real data might have missed.",
    "story": [
-    "A developer is building the monthly invoice page for Scheduled rides for business and asks for last month's business riders in [[staging|staging]] to test with. The privacy owner says no: those records include staff home addresses, phone numbers and company billing details.",
+    "A developer is building the monthly invoice page for Scheduled rides for business and asks for last month's business riders in [[staging|staging]] to test with. The privacy lead says no: those records include staff home addresses, phone numbers and company billing details.",
     "The data lead writes a [[seed-script|seed script]] instead. With a fake-data library it creates 2,000 riders across 300 companies, matching the real spread of company sizes, plus deliberate edge cases: very long company names, a surname with an apostrophe, and the same rider listed under two companies.",
     "The very long company name breaks the invoice PDF. The apostrophe case breaks the rider search. Both are fixed before launch. Last month's real data had no company name over 60 characters, so a copy would have missed the first bug.",
     "Without fake data, the team would either have tested on ten neat records or spread real riders' home addresses into a test system and an AI agent's context."
@@ -326,6 +326,10 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
@@ -347,9 +351,10 @@
   "travels": "As code: machine-enforced"
  },
  "roles": {
+  "decides": "dl",
   "does": "dl",
+  "approves": "priv",
   "works_with": [
-   "rec",
    "dev",
    "sec"
   ]
@@ -414,7 +419,7 @@
    },
    {
     "look_at": "Search for real people",
-    "how": "The privacy owner runs a tool that looks for names, phone numbers and addresses the script did not make. Share only the count. Treat any find as a possible breach, and handle it privately.",
+    "how": "The privacy lead runs a tool that looks for names, phone numbers and addresses the script did not make. Share only the count. Treat any find as a possible breach, and handle it privately.",
     "when": "Every 3 months"
    },
    {

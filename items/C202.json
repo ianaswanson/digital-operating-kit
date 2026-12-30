@@ -6,7 +6,7 @@
  "name": "Retention and deletion in the lake",
  "what": "Retention schedules and legal holds applied inside the lake, including copies and history",
  "needed_by": "First 90 days",
- "owner_role": "Data engineer",
+ "owner_role": "Records lead",
  "notes": "Added 22 Dec 2026. Applies when the team runs its own data platform or lake.",
  "risk": {
   "level": "High",
@@ -60,7 +60,7 @@
      "side": "right"
     },
     {
-     "label": "Records and privacy",
+     "label": "Records lead",
      "relation": "sees proof",
      "side": "right"
     }
@@ -87,12 +87,12 @@
    "after": "A monthly job deletes expired rows in every layer and clears old file versions."
   },
   "who": {
-   "answer": "Records and privacy staff set retention classes, the data lead maps datasets, engineers run deletion, and legal counsel sets holds.",
+   "answer": "The records lead decides how long data is kept and how it is deleted, the data lead gives each dataset its class, data engineers run deletion, and legal counsel sets holds.",
    "personas": [
     {
-     "role": "Records and privacy",
+     "role": "Records lead",
      "icon": "doc",
-     "interaction": "maps record types to retention periods",
+     "interaction": "decides retention periods and how data is deleted",
      "cares": "Lake data following the schedule.",
      "frequency": "Quarterly"
     },
@@ -165,7 +165,7 @@
      "zone": 2,
      "icon": "check",
      "title": "Report",
-     "detail": "Quarterly to privacy lead",
+     "detail": "Quarterly to records lead",
      "arrow": "report"
     }
    ],
@@ -175,7 +175,7 @@
     "Expired data is removed from every layer, raw included, not just curated. Sometimes that means whole rows, such as chat messages; sometimes only the personal fields, such as the phone number on a trip.",
     "Some tables only mark rows as deleted, so the job first rewrites the affected files without them. A [[vacuum|VACUUM]] step then removes the old files once they pass the history window, so the data can't be recovered by [[time-travel|time travel]]. The team also checks that storage versioning, clones and backups don't keep the files longer.",
     "The job logs what it deleted: dataset, period and row count, not the data itself.",
-    "Each quarter, records and privacy staff get a summary showing deletion ran for every class."
+    "Each quarter, the records lead and the privacy lead get a summary showing deletion ran for every class."
    ],
    "edge_cases": [
     "What if a reload or a restored backup brings deleted data back? Keep a list of deleted record IDs, with no other details, and apply it after every reload or restore. Periods past retention can't be rebuilt; record the gap.",
@@ -201,9 +201,9 @@
    "answer": "A scheduled deletion job brought months of expired rider phone numbers and in-app chat messages in line with the schedule.",
    "story": [
     "During a privacy review, Larkway's privacy lead found trip data in the raw layer going back to launch, including rider phone numbers and in-app chat between riders and drivers, though the schedule said one year for trip contact fields and 90 days for chat.",
-    "The privacy lead confirmed the classes. The data engineer built a monthly job: skip held records, delete expired rows in all layers, rewrite the files that held them, then clear old file versions.",
+    "The records lead confirmed the classes. The data engineer built a monthly job: skip held records, delete expired rows in all layers, rewrite the files that held them, then clear old file versions.",
     "One trip was under a legal hold because of an insurance claim after a minor collision. The job skipped it and logged the skip.",
-    "The first run cleared contact details from 41,000 older trips and deleted 2 million expired chat messages. The privacy lead received a one-page summary.",
+    "The first run cleared contact details from 41,000 older trips and deleted 2 million expired chat messages. The records lead received a one-page summary.",
     "Without it, a breach of the lake would have exposed months of phone numbers and messages Larkway had no reason to keep."
    ],
    "timeline": [
@@ -225,7 +225,7 @@
     },
     {
      "when": "Quarter",
-     "what": "Summary to the privacy lead"
+     "what": "Summary to the records lead"
     }
    ]
   },
@@ -295,11 +295,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "Data lead",
+  "owner": "Records lead",
   "last_reviewed": "2026-12-24",
   "review_every_months": 6,
   "facts_to_recheck": []
@@ -316,9 +320,10 @@
   "travels": "As code: machine-enforced"
  },
  "roles": {
+  "decides": "rec",
   "does": "de",
+  "approves": "",
   "works_with": [
-   "rec",
    "legal",
    "dl"
   ]
@@ -371,11 +376,11 @@
    },
    {
     "kind": "Record",
-    "text": "A log of each run with the dataset, period and row count, never the data itself. Privacy staff get a summary each quarter."
+    "text": "A log of each run with the dataset, period and row count, never the data itself. The records lead gets a summary each quarter."
    }
   ],
   "status": {
-   "have": "Every dataset has a retention class. Expired data, and one person's data on request, is deleted from all layers, old versions, copies and backups. Legal holds pause deletion, and every run is logged and reported to privacy staff.",
+   "have": "Every dataset has a retention class. Expired data, and one person's data on request, is deleted from all layers, old versions, copies and backups. Legal holds pause deletion, and every run is logged and reported to the records lead.",
    "partial": "Some datasets have a class or get deleted, but raw data, old versions, copies or backups live on, restored data is not deleted again, holds are not checked, or runs are not logged and reported.",
    "missing": "The platform keeps everything. No dataset has a retention class, and nothing is deleted."
   },

@@ -6,7 +6,7 @@
  "name": "Service overview per service",
  "what": "A one-page picture of what the service does, how it fits together, what it depends on and who to call",
  "needed_by": "Before first launch",
- "owner_role": "Developer",
+ "owner_role": "Tech lead",
  "notes": "",
  "risk": {
   "level": "Medium",
@@ -89,8 +89,15 @@
    "after": "The dependency is the third box on the overview diagram, with a link to the vendor's status page."
   },
   "who": {
-   "answer": "The service's lead developer writes and maintains it, on-call staff and new owners read it first, and reviewers outside the team use it to understand the service.",
+   "answer": "The tech lead decides what the overview shows, the service's lead developer writes and maintains it, on-call staff and new owners read it first, and reviewers outside the team use it to understand the service.",
    "personas": [
+    {
+     "role": "Tech lead",
+     "icon": "gear",
+     "interaction": "decides what every overview must show, and checks that each service has one",
+     "cares": "That any service can be understood from one page.",
+     "frequency": "When a service is added"
+    },
     {
      "role": "Developer",
      "icon": "code",
@@ -99,28 +106,21 @@
      "frequency": "Monthly"
     },
     {
-     "role": "On-call responder",
+     "role": "Person on call",
      "icon": "alert",
      "interaction": "reads it first during an incident",
      "cares": "Finding the dependencies and contacts in one minute.",
      "frequency": "Each incident"
     },
     {
-     "role": "Records and privacy",
+     "role": "Privacy lead",
      "icon": "shield",
      "interaction": "uses it to see what personal data is held and where",
      "cares": "An honest list of data and where it goes.",
      "frequency": "At reviews"
     },
     {
-     "role": "Platform and operations lead",
-     "icon": "server",
-     "interaction": "uses it when taking over or reviewing a service",
-     "cares": "A clear picture before taking over support.",
-     "frequency": "At handover"
-    },
-    {
-     "role": "Service owner",
+     "role": "Business owner",
      "icon": "person",
      "interaction": "checks the purpose and contacts sections",
      "cares": "That the page names them as owner and describes the service correctly.",
@@ -167,14 +167,14 @@
      "zone": 1,
      "icon": "eye",
      "title": "Review",
-     "detail": "Service owner checks purpose",
+     "detail": "Business owner checks purpose",
      "arrow": "propose",
      "person": "Owner confirms"
     },
     {
      "zone": 2,
      "icon": "search",
-     "title": "Read in an incident",
+     "title": "Read in incidents",
      "detail": "Linked from the alert",
      "arrow": "when needed"
     },
@@ -336,6 +336,10 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
@@ -357,10 +361,11 @@
   "travels": "As code: reviewed text"
  },
  "roles": {
+  "decides": "tl",
   "does": "dev",
+  "approves": "",
   "works_with": [
-   "oc",
-   "dso"
+   "bo"
   ]
  },
  "fit": {

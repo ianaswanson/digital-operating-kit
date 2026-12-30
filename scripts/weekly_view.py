@@ -15,7 +15,7 @@ from sync_sheet import COLS
 
 TAB = 'This week'
 GROUPS = ['Decided, but not set up', 'Set up, but no proof', 'Proof is too old or has no date']
-SHOWN = ['Risk level', 'Capability', 'Does (role)', 'Our decision', 'Is it set up?', 'One thing to measure', 'How we know it works', 'Last checked']
+SHOWN = ['Risk level', 'Capability', 'Who does the work', 'Our decision', 'Is it set up?', 'One thing to measure', 'How we know it works', 'Last checked']
 HEAD = ['What is missing'] + SHOWN
 WIDTHS = [210, 90, 270, 170, 320, 120, 300, 320, 110]
 

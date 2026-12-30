@@ -6,7 +6,7 @@
  "name": "Cloud guardrails",
  "what": "Platform rules or settings that block risky setups automatically",
  "needed_by": "First 90 days",
- "owner_role": "Platform and operations lead",
+ "owner_role": "Security lead",
  "notes": "Often owned by central IT",
  "risk": {
   "level": "High",
@@ -43,13 +43,13 @@
    "center": "Cloud guardrails",
    "boxes": [
     {
-     "label": "IT security",
-     "relation": "sets company rules",
+     "label": "Security lead",
+     "relation": "decides the rules",
      "side": "left"
     },
     {
      "label": "Platform lead",
-     "relation": "adds team rules",
+     "relation": "sets them up",
      "side": "left"
     },
     {
@@ -90,19 +90,19 @@
    "after": "The cloud refuses the change with a message naming the rule, and the developer uses a private connection instead."
   },
   "who": {
-   "answer": "IT security and the platform lead write the rules, developers and agents meet them every day, and auditors and customers read the results.",
+   "answer": "The security lead decides which rules block and which only warn, the platform lead sets them up, developers and agents meet them every day, and auditors and customers read the results.",
    "personas": [
     {
-     "role": "IT security",
+     "role": "Security lead",
      "icon": "shield",
-     "interaction": "assigns company-wide rules at the organization level",
+     "interaction": "decides which rules block a setup and which only warn",
      "cares": "That every cloud account meets the baseline.",
      "frequency": "Quarterly updates"
     },
     {
-     "role": "Platform and operations lead",
+     "role": "Platform lead",
      "icon": "cloud",
-     "interaction": "adds team rules and handles exemption requests",
+     "interaction": "sets up the rules and handles exemption requests",
      "cares": "That rules block real risks without blocking work.",
      "frequency": "Weekly"
     },
@@ -114,7 +114,7 @@
      "frequency": "Occasionally"
     },
     {
-     "role": "Finance and budget",
+     "role": "Finance",
      "icon": "eye",
      "interaction": "uses the compliance report in the yearly audit",
      "cares": "Evidence that controls are in place and working.",
@@ -134,7 +134,8 @@
      "zone": 0,
      "icon": "list",
      "title": "Choose the rules",
-     "detail": "Benchmark plus team rules"
+     "detail": "Benchmark plus team rules",
+     "person": "Security lead decides"
     },
     {
      "zone": 0,
@@ -181,7 +182,7 @@
     }
    ],
    "walk": [
-    "The team starts from a published [[mcsb|security benchmark]], such as the CIS Benchmarks or a cloud vendor's own, and adds a few of its own. The three that come before launch can be switched on at once in accounts that are still empty.",
+    "The security lead picks rules from a published [[mcsb|security benchmark]], such as the CIS Benchmarks or a cloud vendor's own, and adds a few of the team's own. The three that come before launch can be switched on at once in accounts that are still empty.",
     "New rules are first assigned in audit or dry-run mode, which only logs problems. Azure Policy and Google Cloud offer this. AWS service control policies do not, so teams there try a new rule on one or two test accounts first.",
     "After a couple of weeks, the platform lead reads the compliance report to see what the rule would block and fixes existing resources.",
     "Rules that guard against serious risks are switched to the [[deny-effect|deny effect]].",
@@ -365,11 +366,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "Platform and operations lead",
+  "owner": "Security lead",
   "last_reviewed": "2026-12-25",
   "review_every_months": 6,
   "facts_to_recheck": []
@@ -386,10 +391,11 @@
   "travels": "As code: machine-enforced"
  },
  "roles": {
+  "decides": "sec",
   "does": "plat",
+  "approves": "",
   "works_with": [
-   "sec",
-   "arch"
+   "cit"
   ]
  },
  "fit": {

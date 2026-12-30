@@ -6,7 +6,7 @@
  "name": "AI use policy",
  "what": "What data may go to AI tools, and what AI output must be checked",
  "needed_by": "Before first launch",
- "owner_role": "IT executive",
+ "owner_role": "Technology executive",
  "notes": "",
  "risk": {
   "level": "High",
@@ -29,7 +29,7 @@
   "name": "AI use policy",
   "what": {
    "answer": "An AI use policy is a short written set of rules that says which AI tools the team may use, what data may go into them, and which AI output a person must check before it is used.",
-   "category": "It is a policy, owned by a manager and kept current by the team. It sits next to [[data-classification|data classification]], which decides what data is sensitive, and the tool register, which records which tools are approved, such as the business plans of ChatGPT, Claude, Gemini or Microsoft Copilot and an approved coding agent. Rules for coding agents live in 3.3.",
+   "category": "It is a policy, decided by the technology executive and kept current by the tech lead. It sits next to [[data-classification|data classification]], which decides what data is sensitive, and the tool register, which records which tools are approved, such as the business plans of ChatGPT, Claude, Gemini or Microsoft Copilot and an approved coding agent. Rules for coding agents live in 3.3.",
    "analogy": "It works like a company's rules for outside contractors: which contractors are approved, which files they may see, and who checks their work before it is used.",
    "analogy_breaks": "Contractors sign a contract and arrive in person, but AI tools can be added to a browser or an editor in seconds, so the policy must cover tools nobody announced."
   },
@@ -43,7 +43,7 @@
     },
     {
      "label": "Tech lead and CTO",
-     "relation": "own and approve",
+     "relation": "write and decide",
      "side": "left"
     },
     {
@@ -84,12 +84,12 @@
    "after": "The same developer uses an approved tool with made-up test data, and the policy says so in one line."
   },
   "who": {
-   "answer": "An IT executive owns and approves it, the tech lead and security staff keep it current, everyone on the team follows it, and customers feel it when it works because their data stays put.",
+   "answer": "The technology executive decides the policy, the tech lead writes it and keeps it current with the security lead's help, everyone on the team follows it, and customers feel it when it works because their data stays put.",
    "personas": [
     {
-     "role": "IT executive",
+     "role": "Technology executive",
      "icon": "flag",
-     "interaction": "approves the policy",
+     "interaction": "decides which tools and data are allowed",
      "cares": "That AI use is defensible to the board, auditors and customers.",
      "frequency": "Reviewed twice a year"
     },
@@ -101,14 +101,14 @@
      "frequency": "Daily"
     },
     {
-     "role": "Data lead",
-     "icon": "chart",
-     "interaction": "checks a dataset's level before using AI on it",
-     "cares": "Not breaking the rules by accident.",
-     "frequency": "Weekly"
+     "role": "Tech lead",
+     "icon": "shield",
+     "interaction": "writes the policy, keeps it current and answers requests",
+     "cares": "That the page matches the tools people really use.",
+     "frequency": "Weekly, with a review twice a year"
     },
     {
-     "role": "Records and privacy",
+     "role": "Privacy lead",
      "icon": "doc",
      "interaction": "advises on what privacy law allows and what to keep",
      "cares": "That personal data use has a lawful basis and AI chats used for decisions can be found later.",
@@ -154,10 +154,10 @@
     {
      "zone": 0,
      "icon": "check",
-     "title": "Approve and publish",
+     "title": "Decide and publish",
      "detail": "ai-use-policy.md in handbook",
-     "arrow": "sign off",
-     "person": "CTO approves"
+     "arrow": "CTO reads it",
+     "person": "CTO decides"
     },
     {
      "zone": 1,
@@ -193,9 +193,9 @@
     "The team lists the AI tools it may use, preferring business plans whose terms say the vendor does not train on or keep the team's prompts.",
     "Each [[data-classification|data classification]] level is matched to what AI may touch. A common rule allows only public and internal data in general AI tools, and keeps confidential customer data out unless a tool is approved for it. The policy also covers AI that reads data on its own: meeting recorders and note takers, AI features turned on inside approved tools, browser extensions, and agent connectors (11.1).",
     "The policy says what review each output needs. AI-written code goes through a normal [[pull-request|pull request]]. Text for customers gets a human editor. Decisions about people, such as a driver's account, are never left to AI alone.",
-    "The CTO approves it, and it goes into the team handbook where everyone can find it.",
+    "The tech lead writes it up, the CTO decides, and it goes into the team handbook where everyone can find it.",
     "In daily work, people use approved tools with test data or public data. A developer debugging an import uses made-up records instead of a real company's file.",
-    "When someone wants a new tool or a new kind of use, they ask through a short form. The owner answers within a set time, so people are not tempted to work around the rule.",
+    "When someone wants a new tool or a new kind of use, they ask through a short form. The tech lead answers within a set time, so people are not tempted to work around the rule.",
     "Before AI output is used, a named person checks it. This is called keeping a [[human-in-the-loop|human in the loop]].",
     "The policy is reviewed on a schedule and whenever laws, vendor terms or tools change, using a framework such as the [[ai-rmf|NIST AI RMF]] (version 1.0, with a 2.0 draft out for comment) to check nothing is missed."
    ],
@@ -318,11 +318,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "IT executive",
+  "owner": "Technology executive",
   "last_reviewed": "2026-12-24",
   "review_every_months": 6,
   "facts_to_recheck": [
@@ -341,11 +345,12 @@
   "travels": "As code: reviewed text"
  },
  "roles": {
-  "does": "dcio",
+  "decides": "te",
+  "does": "tl",
+  "approves": "",
   "works_with": [
    "sec",
-   "rec",
-   "tl"
+   "priv"
   ]
  },
  "fit": {
@@ -388,7 +393,7 @@
    },
    {
     "kind": "People",
-    "text": "A manager who owns the page and reviews it every six months, and sooner when a law, a vendor's terms or a tool changes."
+    "text": "A named person, usually the tech lead, who keeps the page current and reviews it every six months, and sooner when a law, a vendor's terms or a tool changes."
    },
    {
     "kind": "Written rule",

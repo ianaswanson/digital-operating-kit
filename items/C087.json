@@ -23,7 +23,7 @@
   "open_source": [
    "PagerDuty Incident Response guide (Apache 2.0, adaptable docs)"
   ],
-  "decision": "Choose how much structure an incident gets. The usual default is light: the team's one severity scale, a named incident lead and comms lead for the top levels, one channel and timed updates. Anyone may pause an AI agent or feature without asking, and security incidents go to whoever handles security. The tradeoff: roles slow small problems down, but without them big ones turn chaotic."
+  "decision": "Choose how much structure an incident gets. The usual default is light: the team's one severity scale, a named incident lead and comms lead for the top levels, one channel and timed updates. Anyone may pause an AI agent or feature without asking, and security incidents go to the security lead. The tradeoff: roles slow small problems down, but without them big ones turn chaotic."
  },
  "explainer": {
   "setting": "neutral",
@@ -54,7 +54,7 @@
      "side": "right"
     },
     {
-     "label": "Service owner",
+     "label": "Business owner",
      "relation": "gets briefed",
      "side": "right"
     },
@@ -86,7 +86,7 @@
    "after": "The business owner gets an update every 30 minutes from one named person."
   },
   "who": {
-   "answer": "The tech lead owns the process, whoever is on call starts it, the product lead often handles updates, and the service owner and security join as needed.",
+   "answer": "The tech lead decides how much structure an incident gets and writes the process, whoever is on call starts it, the product lead often handles updates, and the business owner and security lead join as needed.",
    "personas": [
     {
      "role": "Tech lead",
@@ -96,7 +96,7 @@
      "frequency": "Each serious incident"
     },
     {
-     "role": "On-call responder",
+     "role": "Person on call",
      "icon": "phone",
      "interaction": "declares the incident and fixes the problem",
      "cares": "Being allowed to focus on the fix while someone else talks.",
@@ -110,14 +110,14 @@
      "frequency": "Each serious incident"
     },
     {
-     "role": "Service owner",
+     "role": "Business owner",
      "icon": "building",
      "interaction": "gets regular updates and an end summary",
      "cares": "Knowing what to tell their own customers and sales staff.",
      "frequency": "A few times a year"
     },
     {
-     "role": "IT security",
+     "role": "Security lead",
      "icon": "shield",
      "interaction": "joins when data or an agent may be compromised",
      "cares": "That legal notice deadlines and evidence are handled properly.",
@@ -196,7 +196,7 @@
     "The person on call is the [[incident-lead|incident lead]] until they hand the role over. For SEV1 or SEV2 they pass it to someone who is not working on the fix, and a [[comms-lead|comms lead]] is named. On a small team, one person may hold both roles for small incidents.",
     "Everyone works in one channel, so the [[scribe|scribe]] or the lead can keep a timeline of actions and decisions.",
     "The first goal is to stop harm, not find the root cause. That might mean rolling back a deploy, or using the [[kill-switch|kill switch]] to pause an AI agent or turn off an AI feature.",
-    "The [[comms-lead|comms lead]] sends updates on a fixed schedule to the service owner and, for public outages, the status page, even when the update is \"no change yet.\"",
+    "The [[comms-lead|comms lead]] sends updates on a fixed schedule to the business owner and, for public outages, the status page, even when the update is \"no change yet.\"",
     "The incident is resolved once the service has been normal for an agreed time.",
     "The timeline goes to the [[postmortem|postmortem]], where the team works out causes and fixes."
    ],
@@ -334,6 +334,10 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
@@ -355,10 +359,12 @@
   "travels": "Practice travels"
  },
  "roles": {
+  "decides": "tl",
   "does": "tl",
+  "approves": "",
   "works_with": [
-   "oc",
-   "dso",
+   "dev",
+   "bo",
    "sec",
    "sup",
    "pl"
@@ -408,7 +414,7 @@
    },
    {
     "kind": "Written rule",
-    "text": "Security incidents and possible leaks of personal data go at once to whoever handles security and to legal, because reporting deadlines may apply."
+    "text": "Security incidents and possible leaks of personal data go at once to the security lead and to legal, because reporting deadlines may apply."
    }
   ],
   "status": {

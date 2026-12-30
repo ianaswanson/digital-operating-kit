@@ -6,7 +6,7 @@
  "name": "Offboarding",
  "what": "Access removed the day someone leaves, after what they owned (repos, agents, secrets, admin seats) is handed over",
  "needed_by": "First 90 days",
- "owner_role": "Platform and operations lead",
+ "owner_role": "Security lead",
  "notes": "",
  "risk": {
   "level": "High",
@@ -83,10 +83,10 @@
    "after": "The import moves to a team-owned identity before they go, and their access ends at 5pm on their last day."
   },
   "who": {
-   "answer": "The platform lead runs it, the leaving person and their manager do the handover, and HR and whoever runs the identity provider handle the central account.",
+   "answer": "The security lead decides when access ends and what is handed over first. The platform lead does the work with a checklist, the leaving person and their manager do the handover, and HR sets the exit date.",
    "personas": [
     {
-     "role": "Platform and operations lead",
+     "role": "Platform lead",
      "icon": "shield",
      "interaction": "runs the checklist and removes access",
      "cares": "That nothing stays open and nothing breaks.",
@@ -114,11 +114,11 @@
      "frequency": "Each departure"
     },
     {
-     "role": "Users and customers",
-     "icon": "person",
-     "interaction": "never sees it but feels it when it fails",
-     "cares": "That services keep working when staff change.",
-     "frequency": "Only when something breaks"
+     "role": "Security lead",
+     "icon": "eye",
+     "interaction": "decides when access ends and what is handed over first",
+     "cares": "That no departed person can still sign in.",
+     "frequency": "When the rule changes"
     }
    ]
   },
@@ -214,7 +214,7 @@
    "answer": "A data engineer leaving Larkway handed over two data jobs and an AI agent before their last day, and nothing broke after they left.",
    "story": [
     "A second data engineer at Larkway, who works with Leo, accepts a job at another company and gives three weeks' notice. HR records the last day as Friday 27 March.",
-    "In the second week, they and the tech lead build the inventory. It includes the [[repository|repository]] for the price estimate pipeline behind scheduled rides for business, a nightly job that loads past airport trip prices, an AI agent that triages new data issues, and a shared API key for a mapping service.",
+    "In the second week, they and the platform lead build the inventory. It includes the [[repository|repository]] for the price estimate pipeline behind scheduled rides for business, a nightly job that loads past airport trip prices, an AI agent that triages new data issues, and a shared API key for a mapping service.",
     "The job and the agent ran under the data engineer's own account, so the platform team moves both to a [[workload-identity|workload identity]] owned by the team. The data lead becomes owner of the repository. The manager approves the list.",
     "At 5pm on the last day the account is disabled, the data engineer is removed from the code host, and the mapping key is rotated. On Monday the price job has run, the agent is still triaging issues, and riders booking next week's airport trips still see upfront prices.",
     "Without the checklist, the job and the agent would have failed the night the account was disabled, or kept running under a former employee's name."
@@ -330,11 +330,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "Platform and operations lead",
+  "owner": "Security lead",
   "last_reviewed": "2026-12-24",
   "review_every_months": 6,
   "facts_to_recheck": []
@@ -351,7 +355,9 @@
   "travels": "As code: machine-enforced"
  },
  "roles": {
+  "decides": "sec",
   "does": "plat",
+  "approves": "",
   "works_with": [
    "hr",
    "tm"

@@ -6,14 +6,14 @@
  "name": "Staff device security",
  "what": "Which laptops and phones may be used for work, how they are kept locked, encrypted and up to date, and what happens when one is lost",
  "needed_by": "Before first launch",
- "owner_role": "Platform and operations lead",
+ "owner_role": "Security lead",
  "notes": "Least privilege (7.2) limits what an account can do. This item protects the device the account is used on. In a larger organization central IT often does this already, so the item becomes a check",
  "risk": {
   "level": "High",
   "text": "A stolen or infected laptop that is still signed in gives a stranger the same access as its owner, to code, customer data and admin tools, and nobody can switch it off."
  },
  "card": {
-  "story": "As a platform and operations lead, I want every device used for work to meet a few basic rules so that a lost laptop is a nuisance, not a breach.",
+  "story": "As a platform lead, I want every device used for work to meet a few basic rules so that a lost laptop is a nuisance, not a breach.",
   "description": "Staff reach code, customer data and admin tools from laptops and phones. This item lists those devices, sets a few basic rules (screen lock, encryption, updates, no daily admin rights), checks the rules automatically, and agrees on the steps to take when a device is lost.",
   "common": [
    "Device management tools, for example Iru (formerly Kandji), Jamf or Microsoft Intune",
@@ -89,17 +89,17 @@
    "after": "A laptop is stolen, and that morning's record shows encryption was on."
   },
   "who": {
-   "answer": "The platform lead sets and checks the rules, people operations handles joiners and leavers, everyone with a work device follows the rules, and customers are safer for it.",
+   "answer": "The security lead decides which devices may be used and the basic rules, the platform lead applies and checks them, human resources says who joins and leaves, everyone with a work device follows the rules, and customers are safer for it.",
    "personas": [
     {
-     "role": "Platform and operations lead",
+     "role": "Platform lead",
      "icon": "shield",
-     "interaction": "sets the rules and watches the list",
+     "interaction": "applies the rules and watches the list",
      "cares": "No unknown devices.",
      "frequency": "Weekly"
     },
     {
-     "role": "People operations",
+     "role": "Human resources",
      "icon": "people",
      "interaction": "tells the team who joins and leaves",
      "cares": "A laptop ready on day one, back on the last.",
@@ -120,11 +120,11 @@
      "frequency": "Rarely"
     },
     {
-     "role": "IT security",
+     "role": "Security lead",
      "icon": "eye",
-     "interaction": "advises and joins when a device is lost",
+     "interaction": "decides the rules, and joins when a device is lost",
      "cares": "Quick reports and good records.",
-     "frequency": "In incidents"
+     "frequency": "Yearly, and in incidents"
     }
    ]
   },
@@ -195,7 +195,7 @@
    ],
    "walk": [
     "The team lists every laptop and phone that can reach work systems, and who has it. Contractors count.",
-    "It agrees on a few basic rules: a screen that locks itself, disk [[encryption|encryption]] with the recovery key kept by the organization, automatic updates on software that is still supported, virus protection left on, work saved online as well as on the device, and no [[admin-rights|admin rights]] for everyday work.",
+    "The security lead sets a few basic rules: a screen that locks itself, disk [[encryption|encryption]] with the recovery key kept by the organization, automatic updates on software that is still supported, virus protection left on, work saved online as well as on the device, and no [[admin-rights|admin rights]] for everyday work.",
     "Each device is added to a [[mdm|device management]] tool, which applies the rules. A new laptop can set itself up the first time it is switched on.",
     "The tool reports which devices no longer meet the rules. Updates do stop working sometimes, so someone looks at the list each week.",
     "The sign-in system asks whether a device meets the rules before it lets it in. This is the step that turns a policy into a fact.",
@@ -317,11 +317,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "Platform and operations lead",
+  "owner": "Security lead",
   "last_reviewed": "2026-12-24",
   "review_every_months": 6,
   "facts_to_recheck": [
@@ -340,9 +344,10 @@
   "travels": "As code: machine-enforced"
  },
  "roles": {
+  "decides": "sec",
   "does": "plat",
+  "approves": "",
   "works_with": [
-   "sec",
    "hr",
    "dev",
    "tl"

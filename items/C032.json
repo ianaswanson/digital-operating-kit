@@ -6,7 +6,7 @@
  "name": "Agent-readable design system",
  "what": "The design system packaged so AI agents build on-brand screens that need little fixing",
  "needed_by": "First 90 days",
- "owner_role": "Developer",
+ "owner_role": "Tech lead",
  "notes": "Review suggested combining into 2.13",
  "risk": {
   "level": "Low",
@@ -89,7 +89,7 @@
    "after": "The [[ai-coding-agent|agent]] looks up the shared button, uses the primary [[design-token|token]], and the developer reviews a clean [[pull-request|pull request]]."
   },
   "who": {
-   "answer": "Developers set up the files and [[mcp-server|connectors]], the design lead keeps the rules current, and everyone who reviews [[ai-coding-agent|agent]] work benefits.",
+   "answer": "The tech lead decides what [[ai-coding-agent|agent]]s treat as the truth, developers set up the files and [[mcp-server|connectors]], the designer keeps the design rules current, and everyone who reviews agent work benefits.",
    "personas": [
     {
      "role": "Developer",
@@ -99,21 +99,21 @@
      "frequency": "Daily"
     },
     {
-     "role": "Designer and researcher",
+     "role": "Designer",
      "icon": "person",
-     "interaction": "as design lead, writes and updates the design rules",
+     "interaction": "writes and updates the design rules",
      "cares": "That [[ai-coding-agent|agents]] follow the same rules as people.",
      "frequency": "Every component release"
     },
     {
      "role": "Tech lead",
      "icon": "eye",
-     "interaction": "reviews [[ai-coding-agent|agent]] [[pull-request|pull requests]] against the rules",
+     "interaction": "decides what [[ai-coding-agent|agent]]s treat as the truth, and reviews their [[pull-request|pull requests]] against the rules",
      "cares": "Clean reviews and rules that match what the team actually does.",
      "frequency": "Every agent change"
     },
     {
-     "role": "IT security",
+     "role": "Security lead",
      "icon": "shield",
      "interaction": "approves which [[mcp-server|connectors]] [[ai-coding-agent|agents]] may use",
      "cares": "That [[mcp-server|connectors]] only read what they need.",
@@ -196,7 +196,7 @@
     "The [[pull-request|pull request]] runs the usual checks: a lint rule that flags hard-coded colors and an accessibility scan of the finished page. A person then reviews it, trying it with a keyboard and checking headings, labels and error messages, because good parts can still be put together badly."
    ],
    "edge_cases": [
-    "What if the [[ai-coding-agent|agent]] still invents a [[component|component]]? The reviewer asks it to swap in the shared one, and the design lead adds the case to the rules file.",
+    "What if the [[ai-coding-agent|agent]] still invents a [[component|component]]? The reviewer asks it to swap in the shared one, and the designer adds the case to the rules file.",
     "What if a [[mcp-server|connector]] is unavailable? The rules file and the [[component|component]] package still work on their own; the [[mcp-server|connectors]] only make lookups faster and more accurate."
    ]
   },
@@ -219,7 +219,7 @@
    "answer": "With rules and [[mcp-server|connectors]] in place, an [[ai-coding-agent|AI coding agent]] built the staff riders page for business accounts from the design using only shared [[component|components]], and the review took minutes instead of an hour.",
    "story": [
     "For scheduled rides for business, a company's travel manager needs a page to add the staff who may book rides. A developer is asked to build it from a finished design. The first time the team tried this kind of work, the [[ai-coding-agent|agent]] wrote its own buttons and colors and the clean-up took an hour.",
-    "Since then, the design lead has added a short rules section to the repository's [[claude-md|CLAUDE.md]] and a forms [[agent-skill|skill]]. The developer has connected the catalog and design tool [[mcp-server|MCP servers]], and the tech lead and IT security approved both.",
+    "Since then, the designer has added a short rules section to the repository's [[claude-md|CLAUDE.md]] and a forms [[agent-skill|skill]]. The developer has connected the catalog and design tool [[mcp-server|MCP servers]], and the tech lead and the security lead approved both.",
     "This time the [[ai-coding-agent|agent]] reads the design through the design tool's [[mcp-server|MCP server]], sees that each part maps to a shared [[component|component]] through a design-to-code link, looks up the email field's documentation in the [[component|component]] catalog, and builds the page from those parts. It runs the [[component|component]] tests, which include accessibility checks.",
     "The [[pull-request|pull request]] contains no hard-coded colors and no new [[component|components]]. The tech lead reviews it in a few minutes and the designer confirms it matches the design.",
     "Without the packaging, the [[ai-coding-agent|agent]] would have guessed again, and the team would have paid back much of the time it saved."
@@ -358,11 +358,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "Designer and researcher",
+  "owner": "Tech lead",
   "last_reviewed": "2026-12-24",
   "review_every_months": 6,
   "facts_to_recheck": []
@@ -379,10 +383,11 @@
   "travels": "As code: machine-enforced"
  },
  "roles": {
+  "decides": "tl",
   "does": "dev",
+  "approves": "",
   "works_with": [
-   "dr",
-   "tl",
+   "ds",
    "sec"
   ]
  },

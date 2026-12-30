@@ -52,7 +52,7 @@
     },
     {
      "label": "Brand and comms",
-     "relation": "sets voice",
+     "relation": "approves the voice",
      "side": "left"
     },
     {
@@ -88,19 +88,19 @@
    "after": "All three use the same name, defined once in the [[word-list|word list]]."
   },
   "who": {
-   "answer": "Content designers own and apply it, the brand lead agrees on the voice, developers wire its word rules into checks, and customers read the consistent result.",
+   "answer": "The content designer decides and writes the guide, communications approves it, developers wire its word rules into checks, and customers read the consistent result.",
    "personas": [
     {
      "role": "Content designer",
      "icon": "doc",
-     "interaction": "owns the guide and the [[word-list|word list]]",
+     "interaction": "decides what the guide and the [[word-list|word list]] say, and keeps them current",
      "cares": "Rules short enough that people actually follow them.",
      "frequency": "Weekly"
     },
     {
-     "role": "Communications and web",
+     "role": "Communications",
      "icon": "building",
-     "interaction": "approves [[voice-and-tone|voice and tone]] decisions",
+     "interaction": "approves the guide, above all its [[voice-and-tone|voice and tone]]",
      "cares": "That the apps sound like the rest of the brand.",
      "frequency": "A few times a year"
     },
@@ -147,7 +147,7 @@
      "title": "Set voice and tone",
      "detail": "Warm, direct, never blaming",
      "arrow": "add",
-     "person": "Communications agrees"
+     "person": "Comms team approves"
     },
     {
      "zone": 0,
@@ -187,8 +187,8 @@
    ],
    "walk": [
     "The content designer adopts an existing guide for routine questions, such as how to write dates and numbers. The GOV.UK A to Z [[style-guide|style guide]] and the Microsoft Writing [[style-guide|Style Guide]] are common choices.",
-    "With the brand and communications lead, they write a short [[voice-and-tone|voice and tone]] section: how formal to be, how to handle bad news and errors, and how to write about people, such as disability, age and gender, in words those groups prefer.",
-    "They build a [[word-list|word list]] of preferred terms and terms to avoid, agreed with product, support and sales.",
+    "With advice from communications, the content designer writes a short [[voice-and-tone|voice and tone]] section: how formal to be, how to handle bad news and errors, and how to write about people, such as disability, age and gender, in words those groups prefer. Communications approves it.",
+    "The content designer builds a [[word-list|word list]] of preferred terms and terms to avoid, agreed with product, support and sales.",
     "A developer turns the [[word-list|word list]] into rules for [[vale|Vale]], a free tool that checks writing the way a [[linter|linter]] checks code.",
     "The guide is linked from the team's agent instruction files, such as [[claude-md|CLAUDE.md]], so [[ai-tools|AI coding tools]] follow it when they write labels and messages.",
     "[[vale|Vale]] runs on every [[pull-request|pull request]] that changes content and flags words on the avoid list.",
@@ -348,6 +348,10 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
@@ -369,10 +373,11 @@
   "travels": "As code: machine-enforced"
  },
  "roles": {
+  "decides": "cd",
   "does": "cd",
+  "approves": "comms",
   "works_with": [
-   "dr",
-   "comms",
+   "ds",
    "dev",
    "sup"
   ]

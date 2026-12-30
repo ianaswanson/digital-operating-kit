@@ -6,14 +6,14 @@
  "name": "Least privilege, just-in-time admin",
  "what": "Only the access needed; no standing admin rights to production for people or agents; admin access is requested, time-limited and logged",
  "needed_by": "Before first launch",
- "owner_role": "Platform and operations lead",
+ "owner_role": "Security lead",
  "notes": "",
  "risk": {
   "level": "High",
   "text": "A stolen staff login or misbehaving agent with standing admin rights can damage or expose all of production."
  },
  "card": {
-  "story": "As a platform and operations lead, I want admin rights granted only on request and for a short time so that a stolen account or rogue agent cannot quietly change production.",
+  "story": "As a platform lead, I want admin rights granted only on request and for a short time so that a stolen account or rogue agent cannot quietly change production.",
   "description": "Least privilege means each person or agent gets only the access their work needs. Admin access to production is requested, approved, time-limited and logged, rather than held permanently.",
   "common": [
    "Cloud provider roles (AWS IAM, Google Cloud IAM or Azure role-based access control)",
@@ -87,10 +87,10 @@
    "after": "Nobody can, until one person activates the role for two hours with a reason the tech lead approves."
   },
   "who": {
-   "answer": "The platform and operations lead designs the roles, developers request admin when they need it, the tech lead approves, security staff review the record, and the service owner relies on the result.",
+   "answer": "The security lead decides who can hold admin rights and for how long. The platform lead sets up the roles, developers request admin when they need it, the tech lead approves each request, and the business owner relies on the result.",
    "personas": [
     {
-     "role": "Platform and operations lead",
+     "role": "Platform lead",
      "icon": "key",
      "interaction": "configures roles and just-in-time settings",
      "cares": "That no account holds more power than its job needs.",
@@ -111,14 +111,14 @@
      "frequency": "Weekly"
     },
     {
-     "role": "IT security",
+     "role": "Security lead",
      "icon": "eye",
-     "interaction": "reviews the audit history and access reviews",
+     "interaction": "decides who can hold admin, and reviews the audit history",
      "cares": "Proof of who had admin, when and why.",
      "frequency": "Quarterly"
     },
     {
-     "role": "Service owner",
+     "role": "Business owner",
      "icon": "building",
      "interaction": "never sees it but feels it when it fails",
      "cares": "That one stolen login cannot expose every business customer's data.",
@@ -263,7 +263,7 @@
    {
     "slug": "jit",
     "term": "Just-in-time access",
-    "def": "glossary jit def, second sentence: 'Tools include Google Cloud Privileged Access Manager, Microsoft Entra Privileged Identity Management and, on AWS, partner tools or the open source TEAM sample.'"
+    "def": "Extra access that a person asks for when they need it and that ends by itself after a set time. Tools include Google Cloud Privileged Access Manager, Microsoft Entra Privileged Identity Management and, on AWS, partner tools or the open source TEAM sample."
    },
    {
     "slug": "fine-grained-token",
@@ -339,11 +339,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "Platform and operations lead",
+  "owner": "Security lead",
   "last_reviewed": "2026-12-24",
   "review_every_months": 6,
   "facts_to_recheck": []
@@ -360,9 +364,10 @@
   "travels": "As code: machine-enforced"
  },
  "roles": {
+  "decides": "sec",
   "does": "plat",
+  "approves": "",
   "works_with": [
-   "sec",
    "dev",
    "tl"
   ]

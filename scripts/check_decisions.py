@@ -4,7 +4,7 @@
   python3 scripts/check_decisions.py report --out DIR
   python3 scripts/check_decisions.py pairs            check conflicts/pairs.json (the build runs this)
 
-SHEET is the sheet's .xlsx download, or saved Claude Docs reads of A1:AD80, A81:AD160 and A161:AD260 (see sheet_edits.py).
+SHEET is the sheet's .xlsx download, or saved Claude Docs reads of A1:AF80, A81:AF160 and A161:AF260 (see sheet_edits.py).
 DIR belongs to the group. It must be outside this repo: a group's answers never live here.
 
 1. prepare writes gaps.json and questions.json. Gaps come from the Builds on links in items/:

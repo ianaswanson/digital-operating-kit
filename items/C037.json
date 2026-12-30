@@ -86,12 +86,12 @@
    "after": "A [[deny-rule|deny rule]] stops the [[ai-coding-agent|agent]] from opening [[env-file|.env files]], and the only password on the machine is for a test database."
   },
   "who": {
-   "answer": "The tech lead writes the rules and deploys the settings, and everyone who uses the tools works within them.",
+   "answer": "The tech lead decides the rules, writes the policy and deploys the settings, the security lead approves it, and everyone who uses the tools works within them.",
    "personas": [
     {
      "role": "Tech lead",
      "icon": "shield",
-     "interaction": "writes the policy and deploys [[managed-settings|managed settings]]",
+     "interaction": "decides the rules, writes the policy and deploys [[managed-settings|managed settings]]",
      "cares": "Real speed from [[ai-coding-agent|agents]] without new risks.",
      "frequency": "Monthly"
     },
@@ -110,7 +110,7 @@
      "frequency": "Weekly"
     },
     {
-     "role": "IT security",
+     "role": "Security lead",
      "icon": "lock",
      "interaction": "approves the policy and checks the settings",
      "cares": "That secrets and customer data never leak.",
@@ -119,8 +119,8 @@
     {
      "role": "Executive sponsor",
      "icon": "flag",
-     "interaction": "approves the policy and who gets access",
-     "cares": "Clear accountability for AI use in the product.",
+     "interaction": "pays for the tools and is told what the policy allows",
+     "cares": "Knowing how AI is used in the product.",
      "frequency": "A few times a year"
     }
    ]
@@ -144,9 +144,9 @@
      "zone": 0,
      "icon": "check",
      "title": "Approve it",
-     "detail": "IT security signs off",
+     "detail": "Security lead reads and approves",
      "arrow": "review",
-     "person": "Security approves"
+     "person": "Security lead approves"
     },
     {
      "zone": 1,
@@ -187,7 +187,7 @@
    ],
    "walk": [
     "The tech lead writes a one-page policy: who may use [[ai-coding-agent|AI coding tools]], where, on which repositories and data, and how changes are reviewed. It also says to use business accounts. Their terms usually give the output to the company and bar training on its code (12.7). A personal account is a deal between the vendor and one person.",
-    "IT security and the CTO approve it.",
+    "The security lead approves it before anyone uses a tool on real code.",
     "The parts that must not be overridden are deployed centrally. In [[claude-code|Claude Code]] that means [[managed-settings|managed settings]], which take precedence over anything a user sets. Other tools have their own admin policies. A rule on public code goes here too: GitHub Copilot, for example, can block suggestions that match public code on GitHub, or show the match and its [[code-license|license]].",
     "[[permission-rules|Permission rules]] list what the [[ai-coding-agent|agent]] may do without asking, what it must ask about, and what it may not do, such as opening [[env-file|.env files]]. Lock the setting that lets users turn these prompts off. A [[deny-rule|deny rule]] covers the [[ai-coding-agent|agent]]'s own file tools and common commands, but a script it runs can still read the file. So teams also turn on the tool's sandbox and keep real secrets out of the folder.",
     "[[ai-coding-agent|Agents]] run only in approved places, such as [[container|managed containers]], against approved repositories, and never with [[production-credentials|production credentials]].",
@@ -370,6 +370,10 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
@@ -391,10 +395,11 @@
   "travels": "As code: reviewed text"
  },
  "roles": {
+  "decides": "tl",
   "does": "tl",
+  "approves": "sec",
   "works_with": [
    "dev",
-   "sec",
    "sp"
   ]
  },
@@ -427,7 +432,7 @@
   "in_place": [
    {
     "kind": "Written rule",
-    "text": "A one-page policy, approved by security and a senior leader. It names the approved tools, who may use them, on which code and data, how work is reviewed, and what to do about code that matches public code."
+    "text": "A one-page policy, approved by the security lead. It names the approved tools, who may use them, on which code and data, how work is reviewed, and what to do about code that matches public code."
    },
    {
     "kind": "Setting",

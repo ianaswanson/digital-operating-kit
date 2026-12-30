@@ -6,7 +6,7 @@
  "name": "Business and product owner",
  "what": "Two named people: a business owner who answers for the outcome before and after launch, and a product owner on the team with the final say on scope",
  "needed_by": "Before first launch",
- "owner_role": "Product lead",
+ "owner_role": "Executive sponsor",
  "notes": "Governance decision for leadership. Review suggested combining with 1.21",
  "risk": {
   "level": "Medium",
@@ -17,12 +17,12 @@
   "description": "A product owner on the team decides what gets built, and a business owner on the business side owns the outcome and keeps the service alive after launch. Both names are written down before work starts.",
   "common": [
    "Scrum Guide product owner role",
-   "GOV.UK Service Manual service owner role",
-   "RACI or DACI chart",
+   "GOV.UK Service Manual business owner role",
+   "A short list of who decides, who does the work and who gives approval",
    "One-page project charter in the team wiki, shared drive or code repo"
   ],
   "open_source": [],
-  "decision": "Choose whether one person or two own the service, and which decisions each one makes. The usual default is two named people: a product owner on the team with final say on scope, and a business owner who answers for the outcome and funds upkeep after launch, both written in a one-page charter before work starts. One person can hold both roles for a small internal tool. The tradeoff: a single decider on scope is faster, but needs the sponsor's backing when business contacts disagree."
+  "decision": "Choose whether one person or two own the service, and which decisions each one makes. The usual default is two named people, chosen by the executive sponsor: a product owner on the team with final say on scope, and a business owner who answers for the outcome and funds upkeep after launch, both written in a one-page charter before work starts. One person can hold both roles for a small internal tool. The tradeoff: a single decider on scope is faster, but needs the sponsor's backing when business contacts disagree."
  },
  "explainer": {
   "setting": "neutral",
@@ -44,7 +44,7 @@
     },
     {
      "label": "Sponsor",
-     "relation": "settles escalations",
+     "relation": "names the owners",
      "side": "left"
     },
     {
@@ -84,19 +84,19 @@
    "after": "The product owner listens to both, decides in a day, and records the decision on the [[backlog|backlog]] item."
   },
   "who": {
-   "answer": "The product owner and business owner hold the roles, developers work to their decisions, and the sponsor steps in only when they cannot agree.",
+   "answer": "The executive sponsor decides who the two owners are, the product lead writes the charter, the business owner approves it, and developers work to the owners' decisions.",
    "personas": [
     {
      "role": "Product lead",
      "icon": "list",
-     "interaction": "as the product owner, decides scope and orders the [[backlog|backlog]]",
+     "interaction": "writes the charter and, as the product owner, decides scope and orders the [[backlog|backlog]]",
      "cares": "That every request has one clear answer, even if the answer is no.",
      "frequency": "Daily"
     },
     {
-     "role": "Service owner",
+     "role": "Business owner",
      "icon": "building",
-     "interaction": "as the business owner, owns the outcome and approves what launches",
+     "interaction": "approves the charter, looks after the outcome and approves what launches",
      "cares": "That the service does what the business needs and stays maintained.",
      "frequency": "Weekly during build, monthly after"
     },
@@ -110,14 +110,14 @@
     {
      "role": "Executive sponsor",
      "icon": "flag",
-     "interaction": "settles disputes the two owners cannot resolve",
+     "interaction": "decides who the two owners are, and settles disputes they cannot resolve",
      "cares": "That disagreements reach them rarely and with options.",
-     "frequency": "A few times a year"
+     "frequency": "At the start, then a few times a year"
     }
    ]
   },
   "how": {
-   "answer": "Before work starts, the team writes both names and their decision rights into a one-page charter, records the split in a [[raci|RACI]] or [[daci|DACI]] chart, and routes every scope question through the product owner.",
+   "answer": "Before work starts, the sponsor names both owners, the product lead writes their names and decision rights into a one-page charter, and the team routes every scope question through the product owner.",
    "zones": [
     "Kickoff",
     "Daily work",
@@ -128,22 +128,24 @@
      "zone": 0,
      "icon": "people",
      "title": "Name the owners",
-     "detail": "Two names on the project charter"
+     "detail": "Two names on the project charter",
+     "person": "Sponsor decides"
     },
     {
      "zone": 0,
      "icon": "list",
-     "title": "Write a DACI chart",
-     "detail": "One approver per decision type",
-     "arrow": "agree roles"
+     "title": "List who decides",
+     "detail": "And who does the work and approves",
+     "arrow": "agree roles",
+     "person": "Product lead writes"
     },
     {
      "zone": 0,
      "icon": "check",
-     "title": "Business owner signs",
+     "title": "Approve charter",
      "detail": "Charter saved in the repo docs",
      "arrow": "review",
-     "person": "Business owner signs"
+     "person": "Owner approves"
     },
     {
      "zone": 1,
@@ -155,7 +157,7 @@
     {
      "zone": 1,
      "icon": "flag",
-     "title": "Product owner rules",
+     "title": "Owner decides",
      "detail": "Decision noted on the item",
      "arrow": "within 2 days",
      "person": "Product owner decides"
@@ -170,8 +172,8 @@
     {
      "zone": 2,
      "icon": "building",
-     "title": "Hand over ownership",
-     "detail": "Business owner named on service page",
+     "title": "Hand over",
+     "detail": "Owner named on the service page",
      "arrow": "launch"
     },
     {
@@ -183,9 +185,9 @@
     }
    ],
    "walk": [
-    "At kickoff, the business side and the team agree on two names: a product owner on the team and a business owner who owns the outcome.",
-    "They fill in a [[daci|DACI]] chart. For each kind of decision, such as scope, launch date or wording, it lists exactly one approver.",
-    "The business owner reads and signs the charter, so the business side has agreed in writing.",
+    "At kickoff, the sponsor decides on two names: a product owner on the team and a business owner who owns the outcome.",
+    "The product lead adds a short list to the charter. For each kind of decision, such as scope, launch date or wording, it says who decides, who does the work and who gives approval.",
+    "The business owner reads and approves the charter, so the business side has agreed in writing.",
     "When anyone, including a senior manager, wants a change, the question goes on the relevant [[backlog|backlog]] item, not into a hallway conversation.",
     "The product owner decides, usually within two days, and writes the decision and the reason on the item.",
     "If the product owner and business owner disagree and cannot settle it, they take both options to the sponsor together.",
@@ -193,7 +195,7 @@
     "Once a year, the team confirms the business owner is still in that job. People move, and a stale name is as bad as none."
    ],
    "edge_cases": [
-    "What if the business owner leaves the company? The business side names a replacement before the next release, and the charter is updated.",
+    "What if the business owner leaves the company? The sponsor names a replacement before the next release, and the charter is updated.",
     "What if a senior manager overrides the product owner? The product owner records the override on the item, so the reason survives.",
     "What if one person holds both roles? That can work for a small internal tool, but the team notes it, because nobody then checks the owner's choices."
    ]
@@ -217,7 +219,7 @@
    "answer": "Scheduled rides for business stalled over conflicting rules until named owners settled scope, and the named business owner later kept the service running through a pricing change.",
    "story": [
     "Larkway starts building scheduled rides for business: companies book airport rides for their staff up to seven days ahead and get one monthly invoice. In the first two weeks, a sales lead and a finance lead give the developer different rules for how late a company may cancel a booked ride without paying.",
-    "The developer builds one version, then is asked to change it. The product lead notices the rework and calls a short meeting. They agree that the Head of Larkway for Business will be the business owner and the product lead will be the product owner. A [[daci|DACI]] chart lists the business owner as approver for pricing and cancellation rules and the product lead as approver for screen design and order of work.",
+    "The developer builds one version, then is asked to change it. The product lead notices the rework and calls a short meeting. The CTO, as sponsor, decides that the Head of Larkway for Business will be the business owner and the product lead will be the product owner. The charter says the business owner decides pricing and cancellation rules, and the product lead decides screen design and order of work.",
     "From then on, each disagreement lands on a [[backlog|backlog]] item. The product lead settles the cancellation window by asking the business owner which rule is company policy. The answer takes one day instead of a week of back and forth.",
     "Eight months after launch, Larkway changes how it charges for waiting time at airports. Because the business owner is named on the service page, the support team knows who to ask, and the business owner asks the team for the change through [[intake|intake]].",
     "Without named owners, the developer would have kept switching rules, and after launch the pricing change would have landed on whoever happened to answer the support queue."
@@ -229,7 +231,7 @@
     },
     {
      "when": "Week 3",
-     "what": "Owners named, DACI chart signed"
+     "what": "Owners named, charter approved"
     },
     {
      "when": "Week 4",
@@ -261,16 +263,6 @@
     "slug": "scrum-guide",
     "term": "Scrum Guide",
     "def": "The short official description of Scrum, a common way of organizing team work into fixed cycles. The current version dates from November 2020."
-   },
-   {
-    "slug": "raci",
-    "term": "RACI",
-    "def": "A chart that lists, for each task or decision, who is Responsible, Accountable, Consulted and Informed."
-   },
-   {
-    "slug": "daci",
-    "term": "DACI",
-    "def": "A variation of RACI for decisions. It names a Driver who runs the process, exactly one Approver who decides, Contributors who advise and people who are Informed."
    }
   ],
   "sources": [
@@ -281,13 +273,9 @@
    {
     "title": "What each role does in a service team (GOV.UK Service Manual)",
     "url": "https://www.gov.uk/service-manual/the-team/what-each-role-does-in-service-team"
-   },
-   {
-    "title": "DACI decision-making framework (Atlassian Team Playbook)",
-    "url": "https://www.atlassian.com/team-playbook/plays/daci"
    }
   ],
-  "source_note": "Drawn from the 2020 Scrum Guide, the GOV.UK Service Manual and the Atlassian Team Playbook, read 21 December 2026; reset in a neutral example setting on 23 December 2026."
+  "source_note": "Drawn from the 2020 Scrum Guide and the GOV.UK Service Manual, read 21 December 2026; reset in a neutral example setting on 23 December 2026."
  },
  "lifecycle": {
   "status": "active",
@@ -318,11 +306,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "Product lead",
+  "owner": "Executive sponsor",
   "last_reviewed": "2026-12-24",
   "review_every_months": 6,
   "facts_to_recheck": []
@@ -339,11 +331,10 @@
   "travels": "Human work"
  },
  "roles": {
+  "decides": "sp",
   "does": "pl",
-  "works_with": [
-   "dso",
-   "sp"
-  ]
+  "approves": "bo",
+  "works_with": []
  },
  "fit": {
   "applies_if": {},
@@ -378,11 +369,11 @@
    },
    {
     "kind": "Record",
-    "text": "A chart in the charter that lists each kind of decision, such as scope, launch date or wording, with exactly one approver."
+    "text": "A list in the charter that says, for each kind of decision, such as scope, launch date or wording, who decides, who does the work and who gives approval."
    },
    {
     "kind": "People",
-    "text": "A business owner who has signed the charter. They answer for the outcome and fund upkeep after launch."
+    "text": "A business owner who has approved the charter. They answer for the outcome and fund upkeep after launch."
    },
    {
     "kind": "Routine",
@@ -394,8 +385,8 @@
    }
   ],
   "status": {
-   "have": "Every service has a product owner who can decide scope and a business owner who has agreed to answer for the outcome. The charter shows both names, or one person in both roles, and who approves what.",
-   "partial": "Some services have no owner, a name is out of date or not written down, the business owner has not agreed, it is unclear who approves what, or the product owner must ask someone else before each answer.",
+   "have": "Every service has a product owner who can decide scope and a business owner who has agreed to answer for the outcome. The charter shows both names, or one person in both roles, and who decides what.",
+   "partial": "Some services have no owner, a name is out of date or not written down, the business owner has not agreed, it is unclear who decides what, or the product owner must ask someone else before each answer.",
    "missing": "No service has a named owner, and scope is settled by whoever speaks loudest."
   },
   "proof": [
@@ -406,11 +397,11 @@
    },
    {
     "look_at": "Asking both owners",
-    "how": "Ask each owner separately who approves scope, launch date and price. Compare their answers with the charter.",
+    "how": "Ask each owner separately who decides scope, launch date and price. Compare their answers with the charter.",
     "when": "Every 6 months"
    }
   ],
-  "proof_example": "Four of the last five scope questions were answered within two days, and the fifth took six. Both owners named the same approver for all three decisions."
+  "proof_example": "Four of the last five scope questions were answered within two days, and the fifth took six. Both owners named the same person for all three decisions."
  },
  "see_also": [
   {

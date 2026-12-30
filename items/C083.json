@@ -6,7 +6,7 @@
  "name": "Alerting",
  "what": "Alerts that fire on real problems and reach a person",
  "needed_by": "Before first launch",
- "owner_role": "Platform and operations lead",
+ "owner_role": "Platform lead",
  "notes": "",
  "risk": {
   "level": "High",
@@ -86,17 +86,17 @@
    "after": "Two alerts in a month reach the person [[on-call|on call]], and both are real."
   },
   "who": {
-   "answer": "The platform lead writes and tunes the rules, developers [[on-call|on call]] receive and act on them, and the product lead agrees on what counts as worth interrupting someone.",
+   "answer": "The platform lead decides which problems may interrupt someone, then writes and tunes the rules. The product lead approves that choice, and developers [[on-call|on call]] receive the alerts and act on them.",
    "personas": [
     {
-     "role": "Platform and operations lead",
+     "role": "Platform lead",
      "icon": "gear",
-     "interaction": "configures rules and where they go",
+     "interaction": "decides what may interrupt a person, and sets up the rules",
      "cares": "That every alert is real and reaches the right person.",
      "frequency": "Monthly tuning"
     },
     {
-     "role": "On-call responder",
+     "role": "Person on call",
      "icon": "phone",
      "interaction": "receives alerts and acts on them",
      "cares": "Not being woken for something that could wait.",
@@ -110,7 +110,7 @@
      "frequency": "Each new service"
     },
     {
-     "role": "Service owner",
+     "role": "Business owner",
      "icon": "building",
      "interaction": "never sees it but feels it when it fails",
      "cares": "That business bookings are fixed before the morning airport rush.",
@@ -130,7 +130,8 @@
      "zone": 0,
      "icon": "chart",
      "title": "Pick a signal",
-     "detail": "Failed bookings over 5 minutes"
+     "detail": "Failed bookings over 5 minutes",
+     "person": "Product lead approves"
     },
     {
      "zone": 0,
@@ -177,7 +178,7 @@
     }
    ],
    "walk": [
-    "The team picks a signal users would feel, such as the share of bookings that fail, rather than something internal like memory use.",
+    "The team picks a signal users would feel, such as the share of bookings that fail, rather than something internal like memory use. The product lead approves which problems count as urgent.",
     "They set a [[threshold|threshold]] and a duration, so a single bad minute does not fire but ten bad minutes do. On a quiet service they also set a minimum count, so one failed booking out of five at 3am pages nobody.",
     "The monitoring tool checks the rule on a schedule. When the condition is met, the alert fires with a severity, such as critical or warning.",
     "A [[notification-route|notification route]] groups related alerts and sends them to the right team. Critical alerts go to a paging tool; warnings go only to email, chat or a ticket.",
@@ -335,11 +336,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "Platform and operations lead",
+  "owner": "Platform lead",
   "last_reviewed": "2026-12-24",
   "review_every_months": 6,
   "facts_to_recheck": []
@@ -356,10 +361,11 @@
   "travels": "As code: machine-enforced"
  },
  "roles": {
+  "decides": "plat",
   "does": "plat",
+  "approves": "pl",
   "works_with": [
-   "oc",
-   "pl"
+   "dev"
   ]
  },
  "fit": {

@@ -58,8 +58,8 @@
      "side": "right"
     },
     {
-     "label": "Service owner",
-     "relation": "signs off",
+     "label": "Business owner",
+     "relation": "approves the handover",
      "side": "right"
     }
    ]
@@ -85,7 +85,7 @@
    "after": "The pack lists the key, its [[renewal|renewal]] date and the team mailbox that receives notices, and the new owner renews it on time."
   },
   "who": {
-   "answer": "The product lead owns each pack, developers fill in the technical parts, the receiving team reviews it, and the service owner signs off the handover.",
+   "answer": "The product lead decides who supports each service long term and builds the pack, developers fill in the technical parts, the receiving team reviews it, and the business owner approves each handover.",
    "personas": [
     {
      "role": "Product lead",
@@ -102,16 +102,16 @@
      "frequency": "Each handover"
     },
     {
-     "role": "Platform and operations lead",
+     "role": "Platform lead",
      "icon": "building",
      "interaction": "runs the service from it after taking over",
      "cares": "Access, costs and known issues without reverse engineering.",
      "frequency": "From handover on"
     },
     {
-     "role": "Service owner",
+     "role": "Business owner",
      "icon": "person",
-     "interaction": "signs off the handover",
+     "interaction": "approves each handover",
      "cares": "That customers see no drop in service.",
      "frequency": "Once per handover"
     }
@@ -179,7 +179,7 @@
     "The team uses one checklist for every service, saved as a template in the documentation home, so packs look the same.",
     "The access section lists which groups and roles grant access, who holds admin, and where the [[break-glass|emergency access]] steps are. It never contains passwords; those stay in the [[secrets-vault|secrets vault]].",
     "The cost section lists monthly cloud spend, licenses, and every [[renewal|renewal]] date: domains, certificates, vendor contracts, API keys.",
-    "The known issues section lists open bugs, [[workaround|workarounds]], fragile parts, and links to [[runbook|runbooks]] and the service catalog entry. It also names dependencies and contacts: vendors, partner teams, the service owner.",
+    "The known issues section lists open bugs, [[workaround|workarounds]], fragile parts, and links to [[runbook|runbooks]] and the service catalog entry. It also names dependencies and contacts: vendors, partner teams, the business owner.",
     "The product lead and developers walk the new owner through the pack, usually in two sessions.",
     "The new owner proves they can use each item: sign in, find the logs, run one [[runbook|runbook]] step in test, see the cost report. Only then is the handover signed off.",
     "After sign-off, alerts and tickets go to the new owner, the builders' access is removed and any keys they knew are changed. The new owner then reviews the pack twice a year and after any change."
@@ -207,10 +207,10 @@
   "example": {
    "answer": "A handover pack let Larkway's platform team take over the flight data service without a single call back to the developer who built it.",
    "story": [
-    "The scheduled rides team built a small service that reads flight arrival times so business pickups move when a flight is late. A year later, the CTO agrees that the platform team will support it long term, freeing the product team for new work.",
+    "The scheduled rides team built a small service that reads flight arrival times so business pickups move when a flight is late. A year later, the product lead decides, with the CTO's support, that the platform team will look after it long term, freeing the product team for new work.",
     "The product lead starts from the pack that has been kept since launch. Most of it is current. Two gaps turn up: the flight data provider's API key expires in October, and the provider's billing notices still go to the developer's own work email.",
     "Both are fixed: the key's owner and [[renewal|renewal]] date go in the pack, and notices move to a shared mailbox. Then the product lead and developer run two walk-throughs with the platform lead.",
-    "The platform lead proves each item: signs in with their own account, finds the logs, follows the [[runbook|runbook]] for a stuck data load in test, and opens the cost report. The head of Larkway for Business signs off the handover.",
+    "The platform lead proves each item: signs in with their own account, finds the logs, follows the [[runbook|runbook]] for a stuck data load in test, and opens the cost report. The head of Larkway for Business approves the handover.",
     "In October the API key is renewed on time by the platform team. Without the pack, late-flight pickups would have stopped working that month and the first call would have gone to a developer now working on something else."
    ],
    "timeline": [
@@ -318,6 +318,10 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
@@ -339,9 +343,11 @@
   "travels": "As code: reviewed text"
  },
  "roles": {
+  "decides": "pl",
   "does": "pl",
+  "approves": "",
   "works_with": [
-   "dso",
+   "bo",
    "plat",
    "sup",
    "dev"

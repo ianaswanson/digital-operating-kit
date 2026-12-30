@@ -6,7 +6,7 @@
  "name": "Hosting accounts the organization owns",
  "what": "Set up hosting accounts the organization owns: who owns them, who pays, who has access, and a separate space per environment",
  "needed_by": "Before first launch",
- "owner_role": "Platform and operations lead",
+ "owner_role": "Platform lead",
  "notes": "",
  "risk": {
   "level": "High",
@@ -85,17 +85,17 @@
    "after": "The pilot runs in an account the organization owns, and access moves to a new person in minutes."
   },
   "who": {
-   "answer": "The platform lead decides the structure and creates accounts, an IT executive or central IT signs off, developers deploy into them without thinking about it, and finance relies on the bills being tidy.",
+   "answer": "The platform lead decides the structure and creates accounts, the technology executive, or central IT in a larger organization, approves it, developers deploy into them without thinking about it, and finance relies on the bills being tidy.",
    "personas": [
     {
-     "role": "Platform and operations lead",
+     "role": "Platform lead",
      "icon": "cloud",
      "interaction": "writes the plan and creates or requests accounts",
      "cares": "That the team gets what it needs quickly, inside the rules.",
      "frequency": "At the start, then per new service"
     },
     {
-     "role": "IT executive",
+     "role": "Technology executive",
      "icon": "building",
      "interaction": "approves who owns the accounts and who pays",
      "cares": "That nothing important runs outside the organization's control.",
@@ -109,7 +109,7 @@
      "frequency": "Daily, without noticing"
     },
     {
-     "role": "Finance and budget",
+     "role": "Finance",
      "icon": "money",
      "interaction": "reads the bills, one per account or project",
      "cares": "That hosting costs land on the right budget line.",
@@ -134,10 +134,10 @@
     {
      "zone": 1,
      "icon": "people",
-     "title": "Get sign-off",
+     "title": "Get approval",
      "detail": "Budget holder named",
      "arrow": "review",
-     "person": "IT executive agrees"
+     "person": "Executive approves"
     },
     {
      "zone": 1,
@@ -177,7 +177,7 @@
    ],
    "walk": [
     "With the provider chosen (5.3), the team adds a short plan to the same [[adr|decision record]]: who owns the accounts, who pays, who gets access and how work is split.",
-    "An IT executive, or central IT in a larger organization, signs off on the owners, the budget and who pays.",
+    "The technology executive, or central IT in a larger organization, approves the owners, the budget and who pays.",
     "Each platform is connected to the organization's [[sign-in-directory|sign-in directory]] where the plan allows it, so staff use their work accounts.",
     "For each new service, the platform lead creates an [[cloud-account|account]] or project with a clear name that shows the service and [[environment|environment]]. On a large cloud, it is created under one organization at the top, so billing, sign-in and rules apply to every account.",
     "At least two people are made owners, so the account never depends on one person. Everyone else gets only the access their work needs (7.2). The first, all-powerful login gets strong two-factor sign-in, is kept for emergencies and is not used for daily work (7.6).",
@@ -209,7 +209,7 @@
    "story": [
     "In Larkway's first month, the handful of people building the app want to try a page that shows drivers where riders are waiting. The tech lead could sign up for a free hosting account with his personal email and have it running that afternoon.",
     "The hosting platform and the database service are already chosen. Instead of signing up himself, the tech lead, who covers platform work until there is a platform team, spends an hour adding an account plan to the [[adr|decision record]]: both accounts created with Larkway work emails, billed to the company card, with two owners each. One project per service and [[environment|environment]].",
-    "He creates the two accounts the next morning, adds the CTO as second owner of each, sets a 50 dollar monthly budget with an alert at 80 percent, and adds them to the account list.",
+    "The CTO approves it that evening. The next morning the tech lead creates the two accounts, adds the CTO as second owner of each, sets a 50 dollar monthly budget with an alert at 80 percent, and adds them to the account list.",
     "Three months later the CTO wants every driver to use the page. Nothing needs to move. Finance already sees the costs on the right line, and when the developer who built the page leaves, an owner removes their access in a minute.",
     "Had the pilot started in a personal account, the team would have had to rebuild it, move the data and untangle the billing."
    ],
@@ -315,11 +315,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "Platform and operations lead",
+  "owner": "Platform lead",
   "last_reviewed": "2026-12-25",
   "review_every_months": 6,
   "facts_to_recheck": []
@@ -336,11 +340,12 @@
   "travels": "As code: machine-enforced"
  },
  "roles": {
+  "decides": "plat",
   "does": "plat",
+  "approves": "te",
   "works_with": [
-   "arch",
-   "fin",
-   "dcio"
+   "cit",
+   "fin"
   ]
  },
  "fit": {

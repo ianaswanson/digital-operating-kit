@@ -6,7 +6,7 @@
  "name": "Token budgets and spend alerts",
  "what": "Monthly AI spend per person and per team, with alerts before limits",
  "needed_by": "Before first launch",
- "owner_role": "IT executive",
+ "owner_role": "Technology executive",
  "notes": "Confirm how AI usage is billed",
  "risk": {
   "level": "Medium",
@@ -59,8 +59,8 @@
      "side": "right"
     },
     {
-     "label": "IT executive",
-     "relation": "owns the monthly limit",
+     "label": "Technology executive",
+     "relation": "decides the monthly limit",
      "side": "right"
     }
    ]
@@ -86,19 +86,19 @@
    "after": "The tech lead gets an 80 percent alert on the 18th, finds one stuck overnight agent, and stops it."
   },
   "who": {
-   "answer": "The CTO sets the totals, the tech lead watches the alerts, developers see their own spend, and finance uses the reports.",
+   "answer": "The technology executive decides the limits, the tech lead sets them up and follows every alert, developers see their own spend, and finance uses the reports.",
    "personas": [
     {
-     "role": "IT executive",
+     "role": "Technology executive",
      "icon": "money",
-     "interaction": "approves the monthly limit for each team",
+     "interaction": "decides the monthly limit for each team",
      "cares": "That AI spend stays inside the approved budget.",
      "frequency": "Monthly"
     },
     {
      "role": "Tech lead",
      "icon": "alert",
-     "interaction": "receives the alerts and follows up",
+     "interaction": "sets up the limits and follows up on alerts",
      "cares": "That a spike is explained within a day.",
      "frequency": "When an alert fires"
     },
@@ -110,7 +110,7 @@
      "frequency": "Weekly"
     },
     {
-     "role": "Finance and budget",
+     "role": "Finance",
      "icon": "chart",
      "interaction": "reads the report of spend by team and month",
      "cares": "Costs matched to the right budget line.",
@@ -131,7 +131,7 @@
      "icon": "money",
      "title": "Set the totals",
      "detail": "Monthly AI amount, split by team",
-     "person": "Executive approves"
+     "person": "Executive decides"
     },
     {
      "zone": 0,
@@ -185,14 +185,14 @@
     }
    ],
    "walk": [
-    "The CTO agrees on a monthly AI amount and splits it between the product teams, the data team and any customer-facing AI feature.",
-    "In the AI tool's admin settings, an owner sets a [[spend-limit|spend limit]] for each person and for the whole organization.",
+    "The technology executive decides on a monthly AI amount and splits it between the product teams, the data team and any customer-facing AI feature.",
+    "In the AI tool's admin settings, the tech lead sets a [[spend-limit|spend limit]] for each person and for the whole organization.",
     "Coding assistants such as GitHub Copilot bill extra usage in units such as [[ai-credit|AI credits]]. An admin sets a [[budget|budget]] per user and turns on the option that stops usage at the limit.",
     "In the cloud account (AWS, Google Cloud or Azure), a [[budget|budget]] on the AI services sends alerts at set percentages. Most can alert on the forecast as well as on actual spend.",
     "For apps that call models through an [[ai-gateway|AI gateway]], a token quota can cap [[token|tokens]] per app per month and refuse calls above it.",
     "When a threshold is crossed, the alert goes to the tech lead by email and to a team chat channel.",
     "The tech lead opens the spend report, groups it by user or app, and finds what drove the jump.",
-    "They stop a stuck job, change a setting, or ask the CTO to raise the cap for a known busy week."
+    "They stop a stuck job, change a setting, or ask the technology executive to raise the cap for a known busy week."
    ],
    "edge_cases": [
     "What if cloud alerts arrive late? Cloud cost data often lags by several hours, and a cloud [[budget|budget]] usually only warns; it does not stop anything. Hard stops come from the AI tools' own limits.",
@@ -312,11 +312,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "IT executive",
+  "owner": "Technology executive",
   "last_reviewed": "2026-12-24",
   "review_every_months": 6,
   "facts_to_recheck": [
@@ -335,10 +339,11 @@
   "travels": "As code: machine-enforced"
  },
  "roles": {
-  "does": "dcio",
+  "decides": "te",
+  "does": "tl",
+  "approves": "",
   "works_with": [
-   "fin",
-   "tl"
+   "fin"
   ]
  },
  "fit": {
@@ -368,7 +373,7 @@
   "in_place": [
    {
     "kind": "Written rule",
-    "text": "A monthly AI amount, approved by an executive and split by team, with a limit for each person."
+    "text": "A monthly AI amount, decided by the technology executive and split by team, with a limit for each person."
    },
    {
     "kind": "Setting",

@@ -3,7 +3,7 @@
   python3 scripts/model_view.py SHEET [SHEET2 ...] --name "Larkway" --group GROUP --out DIR
   python3 scripts/model_view.py sample        builds site/model-sample.html from model/larkway.json (the build runs this)
 
-SHEET is the sheet's .xlsx download, or saved Claude Docs reads of A1:AD80, A81:AD160 and A161:AD260 (see sheet_edits.py).
+SHEET is the sheet's .xlsx download, or saved Claude Docs reads of A1:AF80, A81:AF160 and A161:AF260 (see sheet_edits.py).
 GROUP says which capabilities apply: the link from the workshop page after the group ticked its answers (it ends in #group=...),
   a preset name from traits/traits.json such as government-team, or the traits with commas between them. Without it, all 239 count.
 DIR belongs to the group. It must be outside this repo: a group's answers never live here.

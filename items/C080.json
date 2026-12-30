@@ -6,7 +6,7 @@
  "name": "Disaster recovery plan",
  "what": "What happens if a region or service fails, and how long recovery takes",
  "needed_by": "First 90 days",
- "owner_role": "Platform and operations lead",
+ "owner_role": "Product lead",
  "notes": "",
  "risk": {
   "level": "High",
@@ -22,7 +22,7 @@
    "Timed recovery drills"
   ],
   "open_source": [],
-  "decision": "Choose how long each service may be down and how much data it may lose, then the cheapest setup that meets both. The usual default is to redeploy from code and restore from backups in a second region, agreed with the service owner and proven in a drill. The tradeoff: a second copy running all the time recovers fastest but roughly doubles the cost."
+  "decision": "Choose how long each service may be down and how much data it may lose, then the cheapest setup that meets both. The usual default is to redeploy from code and restore from backups in a second region, approved by the business owner and proven in a drill. The tradeoff: a second copy running all the time recovers fastest but roughly doubles the cost."
  },
  "explainer": {
   "setting": "neutral",
@@ -43,8 +43,8 @@
      "side": "left"
     },
     {
-     "label": "Service owner",
-     "relation": "agrees on the downtime",
+     "label": "Business owner",
+     "relation": "approves the downtime",
      "side": "left"
     },
     {
@@ -85,38 +85,38 @@
    "after": "The on-call lead opens the plan, sees the four-hour target, and starts the documented restore in the second region."
   },
   "who": {
-   "answer": "The product lead and service owner set the targets, the platform lead designs and drills the recovery, the on-call responder follows it, and customers feel the result.",
+   "answer": "The product lead decides the targets, the business owner approves them, the platform lead designs and drills the recovery, the person on call follows it, and customers feel the result.",
    "personas": [
     {
      "role": "Product lead",
      "icon": "person",
-     "interaction": "agrees recovery targets with the business owner",
+     "interaction": "decides the recovery targets for each service",
      "cares": "That promises to customers are honest.",
      "frequency": "Yearly per service"
     },
     {
-     "role": "Platform and operations lead",
+     "role": "Platform lead",
      "icon": "cloud",
      "interaction": "designs recovery steps and runs the drills",
      "cares": "That the steps actually meet the targets.",
      "frequency": "Twice a year"
     },
     {
-     "role": "On-call responder",
+     "role": "Person on call",
      "icon": "alert",
      "interaction": "follows the plan during a real disaster",
      "cares": "Clear steps and a clear decision-maker.",
      "frequency": "Rarely, under pressure"
     },
     {
-     "role": "Service owner",
+     "role": "Business owner",
      "icon": "building",
-     "interaction": "agrees how long business bookings may be down",
+     "interaction": "approves how long business bookings may be down",
      "cares": "That no company's booked airport ride is lost.",
      "frequency": "Yearly"
     },
     {
-     "role": "Communications and web",
+     "role": "Communications",
      "icon": "chat",
      "interaction": "uses the plan's message templates in an outage",
      "cares": "Telling customers something accurate, quickly.",
@@ -125,7 +125,7 @@
    ]
   },
   "how": {
-   "answer": "The team sets [[rto|RTO]] and [[rpo|RPO]] per service, picks a recovery pattern that meets them, writes the steps and the decision rules, and proves it with a timed drill.",
+   "answer": "The product lead sets [[rto|RTO]] and [[rpo|RPO]] per service and the business owner approves them. The team picks a recovery pattern that meets them, writes the steps and the decision rules, and proves it with a timed drill.",
    "zones": [
     "Plan",
     "Cloud account",
@@ -137,7 +137,7 @@
      "icon": "people",
      "title": "Agree targets",
      "detail": "RTO 4 hours, RPO 1 hour",
-     "person": "Service owner agrees"
+     "person": "Owner approves"
     },
     {
      "zone": 0,
@@ -183,8 +183,8 @@
     }
    ],
    "walk": [
-    "The product lead agrees on an [[rto|RTO]] and [[rpo|RPO]] with the service owner, for example four hours and one hour for business ride bookings.",
-    "The platform lead picks a pattern that meets them. A [[cold-standby|cold standby]], where the second [[region|region]] is built only when needed, costs least and suits targets measured in hours.",
+    "The product lead sets an [[rto|RTO]] and [[rpo|RPO]], for example four hours and one hour for business ride bookings, and the business owner approves them.",
+    "The platform lead proposes the cheapest pattern that meets them, and the product lead agrees to it. A [[cold-standby|cold standby]], where the second [[region|region]] is built only when needed, costs least and suits targets measured in hours.",
     "Data is copied out of the main region, for example with [[geo-redundant|geo-redundant]] database backups. These copies can run up to an hour behind, so a tighter [[rpo|RPO]] needs a live copy of the database in the second [[region|region]].",
     "The steps are written down: who declares a disaster, which [[pipeline|pipeline]] rebuilds the service in the second [[region|region]], how DNS, the internet's address book, is changed to point at the new copy, and in what order.",
     "The plan sets the trigger, such as declaring a disaster if the main region has been down for half an hour with no estimate from the cloud provider. The wait counts toward the [[rto|RTO]].",
@@ -210,13 +210,13 @@
     "Static pages that can be rebuilt from code in minutes, which need only a line saying so",
     "Small everyday failures, which are handled by rollback (4.5) and backups (5.10)"
    ],
-   "alternative": "For low-priority services, the plan can simply be 'restore from backups when the region returns', written down and agreed with the service owner."
+   "alternative": "For low-priority services, the plan can simply be 'restore from backups when the region returns', written down and approved by the business owner."
   },
   "example": {
    "answer": "A timed drill showed the business booking recovery would miss its four-hour target, and the team fixed the slow steps before a real outage found them.",
    "story": [
-    "The head of Larkway for Business agrees that scheduled business bookings may be down for at most four hours and may lose at most one hour of new bookings. The product lead records this as the service's [[rto|RTO]] and [[rpo|RPO]].",
-    "The platform lead chooses a [[cold-standby|cold standby]] in a second [[region|region]], turns on [[geo-redundant|geo-redundant]] database backup and writes the recovery steps.",
+    "The product lead decides that scheduled business bookings may be down for at most four hours and may lose at most one hour of new bookings. The head of Larkway for Business approves, and the numbers become the service's [[rto|RTO]] and [[rpo|RPO]].",
+    "With the product lead's agreement, the platform lead sets up a [[cold-standby|cold standby]] in a second [[region|region]], turns on [[geo-redundant|geo-redundant]] database backup and writes the recovery steps.",
     "In the first drill, the team rebuilds a copy of the service in the second region. It takes five hours and forty minutes, and the restored data is 35 minutes old, inside the one-hour limit. Most of the time goes on waiting for the one person with access to the DNS host, and on finding a pricing service key that existed only in the main region's secrets store.",
     "The team gives a second owner DNS access and copies the needed secrets to the second region. The next drill takes three hours and ten minutes. The communications lead also adds a message template for the status page and for business customers' travel managers.",
     "Without the drill, the team would have discovered that recovery took nearly six hours during a real outage, on a morning full of booked airport rides."
@@ -323,11 +323,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "Platform and operations lead",
+  "owner": "Product lead",
   "last_reviewed": "2026-12-24",
   "review_every_months": 6,
   "facts_to_recheck": []
@@ -344,11 +348,11 @@
   "travels": "As code: reviewed text"
  },
  "roles": {
+  "decides": "pl",
   "does": "plat",
+  "approves": "bo",
   "works_with": [
-   "dso",
-   "pl",
-   "oc"
+   "dev"
   ]
  },
  "fit": {
@@ -383,7 +387,7 @@
   "in_place": [
    {
     "kind": "Written rule",
-    "text": "For each service, how long it may be down and how much data it may lose, agreed with its owner. A low-priority service may simply wait for the region to return, if the owner agrees in writing."
+    "text": "For each service, how long it may be down and how much data it may lose, agreed with its owner. A low-priority service may simply wait for the region to return, if the business owner approves that in writing."
    },
    {
     "kind": "Written rule",

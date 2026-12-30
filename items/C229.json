@@ -6,14 +6,14 @@
  "name": "Security monitoring and detection",
  "what": "Which signs of attack are watched for, who looks at them and who they call, from the first launch",
  "needed_by": "Before first launch",
- "owner_role": "Platform and operations lead",
+ "owner_role": "Security lead",
  "notes": "Alerting (6.3) covers service health and the audit trail (7.7) keeps the evidence. This item watches for attack and hands over to the incident process (6.7)",
  "risk": {
   "level": "High",
   "text": "An attacker signs in with a stolen account and nobody notices for weeks, so more data is taken and the team learns of it from a customer or the press."
  },
  "card": {
-  "story": "As a platform and operations lead, I want signs of an attack to reach a named person quickly so that a stolen account is shut off in minutes, not found months later.",
+  "story": "As a platform lead, I want signs of an attack to reach a named person quickly so that a stolen account is shut off in minutes, not found months later.",
   "description": "Security monitoring means actively looking through sign-in, admin and application records for signs of attack, and alerting someone who can act. It starts with a short list of signs, one person who answers, and a tested route into the incident process.",
   "common": [
    "Built-in cloud threat detection, for example Amazon GuardDuty, Microsoft Defender for Cloud or Google Security Command Center",
@@ -88,26 +88,26 @@
    "after": "An odd sign-in reaches the on-call person two minutes after it happens."
   },
   "who": {
-   "answer": "The platform lead owns the list of signs and the rules, the on-call person answers first, IT security advises and backs them up, and customers are safer without seeing it.",
+   "answer": "The security lead decides which signs to watch for and who answers, the platform lead sets up the rules, the person on call answers first, and customers are safer without seeing it.",
    "personas": [
     {
-     "role": "Platform and operations lead",
+     "role": "Platform lead",
      "icon": "shield",
-     "interaction": "keeps the list of signs and tunes the rules",
+     "interaction": "sets up the rules and tunes them",
      "cares": "Few alerts, each one worth reading.",
      "frequency": "Monthly"
     },
     {
-     "role": "On-call responder",
+     "role": "Person on call",
      "icon": "phone",
      "interaction": "answers the alert and takes the first step",
      "cares": "Knowing what they may switch off without asking.",
      "frequency": "When an alert fires"
     },
     {
-     "role": "IT security",
+     "role": "Security lead",
      "icon": "eye",
-     "interaction": "reviews the rules and joins when an alert is real",
+     "interaction": "decides which signs to watch, and joins when an alert is real",
      "cares": "That the likely attacks are covered.",
      "frequency": "Monthly, and in incidents"
     },
@@ -139,7 +139,8 @@
      "zone": 0,
      "icon": "list",
      "title": "List the signs",
-     "detail": "Five to ten, from the threat model"
+     "detail": "Five to ten, from the threat model",
+     "person": "Security lead decides"
     },
     {
      "zone": 0,
@@ -193,7 +194,7 @@
     }
    ],
    "walk": [
-    "The team writes a short list of signs, based on how it is most likely to be attacked. A [[threat-model|threat model]] is a good source. Common ones are a sign-in from a new country, a new admin, a security setting switched off, a very large export and many failed sign-ins.",
+    "The security lead chooses a short list of signs, based on how the team is most likely to be attacked. A [[threat-model|threat model]] is a good source. Common ones are a sign-in from a new country, a new admin, a security setting switched off, a very large export and many failed sign-ins.",
     "Each service and platform records the events those signs depend on, including failed sign-ins.",
     "The records go to one place that can be searched. For a small group this can be the [[logging|logging]] tool it already has, not a separate [[siem|SIEM]]. An alert also fires if a system stops sending records, because silence can hide a fault or an intruder.",
     "Rules check the records all the time. Many come ready-made from the cloud, sign-in and code platforms. Some are free, and some need a paid plan.",
@@ -204,7 +205,7 @@
    ],
    "edge_cases": [
     "What if there are no security staff? The on-call person still answers, with a second named person as backup. Alerts about an admin's account go to both, in case that account is the stolen one. A [[managed-detection|managed detection service]] can watch around the clock and call them. Naming a security lead is covered in Roles and responsibilities (9.1).",
-    "What about hours with no on-call cover? The team decides which signs may wait until morning, and lets the platform act by itself on the rest, such as blocking a risky sign-in.",
+    "What about hours with no on-call cover? The security lead decides which signs may wait until morning, and lets the platform act by itself on the rest, such as blocking a risky sign-in.",
     "What if the alert is about an AI agent? Pause the agent, turn off its account and keep its logs, then look. For accounts a live service depends on, the runbook says in advance what will stop working and who decides."
    ]
   },
@@ -224,7 +225,7 @@
   "example": {
    "answer": "A stolen support sign-in at Larkway was shut off in 11 minutes, because a rule was watching for sign-ins from new countries.",
    "story": [
-    "Before launch, Larkway's platform lead and a security reviewer pick seven signs to watch for in the business booking service. One is a staff sign-in from a country that person has never used. It calls the on-call phone. Outside on-call hours, the sign-in system blocks such a sign-in by itself.",
+    "Before launch, Larkway's security reviewer picks seven signs to watch for in the business booking service, and the platform lead sets up the rules. One is a staff sign-in from a country that person has never used. It calls the on-call phone. Outside on-call hours, the sign-in system blocks such a sign-in by itself.",
     "On Tuesday 14 April a support agent types a password and sign-in code into a [[phishing|fake sign-in page]]. At 9:41pm someone abroad uses them to open the support portal. The alert reaches the developer on call at 9:43pm.",
     "The developer calls the agent, who is at home and not traveling. At 9:52pm the developer turns off the account and ends its open sessions, a step the runbook allows without asking. Then they declare a Sev 1, because customer data may have been seen.",
     "The audit trail shows the intruder opened three company accounts and exported nothing. The developer calls the security contact and legal counsel that night, because legal deadlines may already be running. Within a month support staff move to [[passkey|passkeys]], which a fake page cannot copy.",
@@ -347,11 +348,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "Platform and operations lead",
+  "owner": "Security lead",
   "last_reviewed": "2026-12-24",
   "review_every_months": 6,
   "facts_to_recheck": []
@@ -368,10 +373,10 @@
   "travels": "As code: machine-enforced"
  },
  "roles": {
+  "decides": "sec",
   "does": "plat",
+  "approves": "",
   "works_with": [
-   "sec",
-   "oc",
    "dev",
    "tl"
   ]

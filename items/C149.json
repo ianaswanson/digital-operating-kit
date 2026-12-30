@@ -6,7 +6,7 @@
  "name": "Agent sandboxing and permissions",
  "what": "Agents run in contained environments with no production credentials",
  "needed_by": "Before first launch",
- "owner_role": "Platform and operations lead",
+ "owner_role": "Platform lead",
  "notes": "",
  "risk": {
   "level": "High",
@@ -88,10 +88,10 @@
    "after": "The same command fails inside the container, which can only write to the project folder."
   },
   "who": {
-   "answer": "The platform lead builds the containers and rules, developers and data staff work inside them, and security relies on them.",
+   "answer": "The platform lead decides what agents can reach and builds the containers, developers and data staff work inside them, and security relies on them.",
    "personas": [
     {
-     "role": "Platform and operations lead",
+     "role": "Platform lead",
      "icon": "shield",
      "interaction": "builds the containers and sets the rules",
      "cares": "That no production secret is ever reachable from inside.",
@@ -112,14 +112,14 @@
      "frequency": "Weekly"
     },
     {
-     "role": "IT security",
+     "role": "Security lead",
      "icon": "eye",
      "interaction": "reviews the container design",
      "cares": "That outbound network access is narrow and logged.",
      "frequency": "Quarterly"
     },
     {
-     "role": "Service owner",
+     "role": "Business owner",
      "icon": "building",
      "interaction": "never sees it but feels it when it fails",
      "cares": "That live bookings and invoices are never touched by a test.",
@@ -320,11 +320,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "Platform and operations lead",
+  "owner": "Platform lead",
   "last_reviewed": "2026-12-24",
   "review_every_months": 6,
   "facts_to_recheck": []
@@ -341,7 +345,9 @@
   "travels": "As code: machine-enforced"
  },
  "roles": {
+  "decides": "plat",
   "does": "plat",
+  "approves": "",
   "works_with": [
    "sec",
    "dev"

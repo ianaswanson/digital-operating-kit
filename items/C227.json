@@ -6,7 +6,7 @@
  "name": "Team boundaries and interactions",
  "what": "A written view of what each team owns, how teams work with each other, and keeping each team's load small enough to do well",
  "needed_by": "First year",
- "owner_role": "Team manager",
+ "owner_role": "Technology executive",
  "notes": "",
  "risk": {
   "level": "Medium",
@@ -80,19 +80,19 @@
    "after": "The booking team owns the flow end to end and ships the change in a week."
   },
   "who": {
-   "answer": "The team manager and IT executive set boundaries, tech leads and product leads raise when they no longer fit, and architecture keeps systems in line with them.",
+   "answer": "The technology executive decides how teams are split, the team manager keeps the team map, tech leads and product leads say when it no longer fits, and central IT keeps systems in line with it.",
    "personas": [
     {
      "role": "Team manager",
      "icon": "people",
-     "interaction": "proposes and maintains the team map",
+     "interaction": "draws the team map and proposes changes",
      "cares": "Teams that can deliver alone.",
      "frequency": "Quarterly"
     },
     {
-     "role": "IT executive",
+     "role": "Technology executive",
      "icon": "building",
-     "interaction": "approves changes to teams",
+     "interaction": "decides how teams are split",
      "cares": "An organization that scales.",
      "frequency": "Yearly"
     },
@@ -104,7 +104,7 @@
      "frequency": "Each cycle"
     },
     {
-     "role": "IT architecture and governance",
+     "role": "Central IT",
      "icon": "gear",
      "interaction": "keeps system boundaries matching teams",
      "cares": "Systems that fit the teams.",
@@ -151,7 +151,8 @@
      "icon": "flag",
      "title": "Redraw",
      "detail": "Move a system or a person",
-     "arrow": "decide"
+     "arrow": "decide",
+     "person": "Executive decides"
     }
    ],
    "walk": [
@@ -159,7 +160,7 @@
     "How teams work together is named: one provides a service, two collaborate for a set time, or one coaches another.",
     "Each team's load is checked: how many systems it owns and how much on-call it carries.",
     "Leaders look for changes that regularly need several teams, and for teams that are overloaded.",
-    "Where needed, a system or person moves so that teams can deliver more on their own."
+    "Where needed, the technology executive decides to move a system or person so that teams can deliver more on their own."
    ],
    "edge_cases": [
     "What if two teams both need a shared component? One owns it and offers it as a service; the other asks through the agreed route.",
@@ -183,7 +184,7 @@
    "answer": "Moving booking messages to Larkway's Business team cut [[lead-time|lead time]] from a month to a week.",
    "story": [
     "Larkway has three product teams and a platform team. Months after scheduled rides launch, Omar, the Business team's tech lead, notices that most booking changes also need the rider app team, which is busy with the app's home screen.",
-    "The team manager checks the team map and sees that booking messages, such as \"your driver is matched\", sit with the wrong team. The CTO agrees to move that code to the Business team. A rider app developer coaches Jess, who takes it on, for two weeks.",
+    "The team manager checks the team map and sees that booking messages, such as \"your driver is matched\", sit with the wrong team. The CTO decides to move that code to the Business team. A rider app developer coaches Jess, who takes it on, for two weeks.",
     "The rider app team now provides only the sending service. Booking changes ship in a week instead of a month.",
     "Without the map, the delay would have been blamed on the rider app team's speed."
    ],
@@ -274,11 +275,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "Team manager",
+  "owner": "Technology executive",
   "last_reviewed": "2026-12-24",
   "review_every_months": 6,
   "facts_to_recheck": []
@@ -295,12 +300,13 @@
   "travels": "Human work"
  },
  "roles": {
+  "decides": "te",
   "does": "tm",
+  "approves": "",
   "works_with": [
-   "dcio",
    "tl",
    "pl",
-   "arch"
+   "cit"
   ]
  },
  "fit": {

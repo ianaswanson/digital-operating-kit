@@ -6,7 +6,7 @@
  "name": "Language access",
  "what": "Each customer-facing service follows the organization's language plan: required notices at launch, fuller translation after",
  "needed_by": "Before first launch",
- "owner_role": "Designer and researcher",
+ "owner_role": "Product lead",
  "notes": "",
  "risk": {
   "level": "High",
@@ -86,12 +86,19 @@
    "after": "The booking flow launches with Spanish and Vietnamese versions of the key steps and a [[tagline|tagline]] in every plan language pointing to free interpretation."
   },
   "who": {
-   "answer": "The design lead plans it, developers build the code to support it, legal counsel advises, translators produce the content, and customers use it.",
+   "answer": "The product lead decides which content goes into which languages, the designer plans the work, developers build the code to support it, legal counsel advises, translators produce the content, and customers use it.",
    "personas": [
     {
-     "role": "Designer and researcher",
+     "role": "Product lead",
+     "icon": "list",
+     "interaction": "decides which content goes into which languages",
+     "cares": "Reaching the most people with the translation money there is.",
+     "frequency": "Every new service"
+    },
+    {
+     "role": "Designer",
      "icon": "globe",
-     "interaction": "as design lead, plans which content goes into which languages at launch",
+     "interaction": "plans the translation work and sees it through each launch",
      "cares": "That the plan is followed for every service.",
      "frequency": "Every new service"
     },
@@ -171,14 +178,14 @@
     {
      "zone": 2,
      "icon": "globe",
-     "title": "Launch with tagline",
+     "title": "Launch and tagline",
      "detail": "Interpreter help, all plan languages",
      "arrow": "release"
     }
    ],
    "walk": [
-    "The design lead reads the organization's [[language-plan|language plan]] for the languages it lists and the kinds of content it calls vital.",
-    "With legal counsel, the team marks this service's vital content, such as prices, cancellation terms, safety notices and the main task steps.",
+    "The designer reads the organization's [[language-plan|language plan]] for the languages it lists and the kinds of content it calls vital.",
+    "With advice from legal counsel, the product lead marks this service's vital content, such as prices, cancellation terms, safety notices and the main task steps.",
     "Developers keep every piece of interface text in translation files instead of the code. A library such as i18next looks up the right text for the user's language. They also leave room for longer words, format dates, numbers and plurals per language, and test early with a right-to-left language such as Arabic if the plan includes one.",
     "When code is merged, a [[tms|translation management system]] such as Crowdin or Lokalise picks up new or changed text.",
     "Professional translators handle vital content. Machine translation may draft low-risk text, but a person checks it.",
@@ -210,7 +217,7 @@
    "answer": "At Larkway, planning language access from the start let the scheduled ride booking flow launch in three languages, with a [[tagline|tagline]] for the rest, and cut support chats needing interpreters.",
    "story": [
     "Larkway is building scheduled rides for business. Its [[language-plan|language plan]] lists ten languages. App settings show that, after English, Spanish and Vietnamese are the most common languages among its riders and drivers, and support logs show many chats in both.",
-    "The design lead and legal counsel agree on the vital content: the upfront price, cancellation terms, the booking steps and the confirmation message riders receive. Developers set up translation files from the first sprint, so no English is hard-coded.",
+    "The product lead decides on the vital content, with advice from legal counsel: the upfront price, cancellation terms, the booking steps and the confirmation message riders receive. Developers set up translation files from the first sprint, so no English is hard-coded.",
     "Professional translators handle the vital content in Spanish and Vietnamese. Two riders from each language community test the booking. One spots that the Vietnamese words chosen for \"pickup point\" read like a parcel collection point, which confused her. The translator fixes it.",
     "At launch, the booking flow works in English, Spanish and Vietnamese, with a [[tagline|tagline]] in all ten plan languages pointing to free interpretation through support chat. Support chats needing an interpreter fall over the next months.",
     "Had the team built in English first, adding languages would have meant digging text out of the code, and the launch would have left many of Larkway's riders behind."
@@ -318,11 +325,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "Designer and researcher",
+  "owner": "Product lead",
   "last_reviewed": "2026-12-24",
   "review_every_months": 6,
   "facts_to_recheck": []
@@ -339,7 +350,9 @@
   "travels": "As code: reviewed text"
  },
  "roles": {
-  "does": "dr",
+  "decides": "pl",
+  "does": "ds",
+  "approves": "",
   "works_with": [
    "legal",
    "dev"

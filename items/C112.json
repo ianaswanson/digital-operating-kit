@@ -57,7 +57,7 @@
     },
     {
      "label": "Data lead",
-     "relation": "owns our side",
+     "relation": "picks the feeds",
      "side": "right"
     },
     {
@@ -88,12 +88,12 @@
    "after": "The check rejects the load at 6am and the [[data-steward|data steward]] is talking to that team by 9."
   },
   "who": {
-   "answer": "The data lead owns the team's contracts, the producing team agrees to them, the [[data-pipeline|pipeline]] enforces them, and dashboard users feel the benefit.",
+   "answer": "The data lead decides which feeds need a contract, the data engineer writes the contract and its checks, the producing team agrees to it, the [[data-pipeline|pipeline]] enforces it, and dashboard users feel the benefit.",
    "personas": [
     {
      "role": "Data lead",
      "icon": "database",
-     "interaction": "negotiates and owns the contracts",
+     "interaction": "decides which feeds need a contract and agrees on the terms",
      "cares": "That every important feed has one.",
      "frequency": "Each new data source"
     },
@@ -107,7 +107,7 @@
     {
      "role": "Data engineer",
      "icon": "chart",
-     "interaction": "writes the checks in the [[data-pipeline|pipeline]]",
+     "interaction": "writes the contract and its checks in the [[data-pipeline|pipeline]]",
      "cares": "Failures that say exactly what broke.",
      "frequency": "Weekly"
     },
@@ -119,7 +119,7 @@
      "frequency": "Each change"
     },
     {
-     "role": "Service owner",
+     "role": "Business owner",
      "icon": "building",
      "interaction": "never sees it but feels it when it fails",
      "cares": "That customers see the right numbers every morning.",
@@ -187,7 +187,7 @@
    ],
    "walk": [
     "The data team and the team that sends the data, called the producer, agree on which fields are sent, their types and units, what counts as a valid value, when the data arrives, and who to contact. They also note which fields hold personal data, and what the receiving team may use them for.",
-    "The agreement is written as a file. The [[odcs|Open Data Contract Standard]] gives a common YAML layout for this, covering schema, quality rules, service levels and roles.",
+    "The data engineer writes the agreement as a file. The [[odcs|Open Data Contract Standard]] gives a common YAML layout for this, covering schema, quality rules, service levels and roles.",
     "The file sits in a [[repository|repository]] on the source host. Changes go through a [[pull-request|pull request]] that both sides review, so nobody changes the promise alone.",
     "Each night the delivery arrives from the upstream system.",
     "The [[data-pipeline|pipeline]] checks the delivery against the contract before loading it: right columns, right types, values in range, arrived on time. Tools such as Data Contract CLI, Soda or Great Expectations can run many of these checks. dbt, a tool that builds clean tables from raw data, has [[model-contract|model contracts]] that do a narrower job: they check the column names and types of the tables it builds, not incoming files.",
@@ -218,7 +218,7 @@
    "answer": "A contract on trip data from Larkway's dispatch team stopped a units change from reaching business customers' monthly invoices and the AI price model.",
    "story": [
     "Scheduled rides for business sends each company a dashboard of its airport trips and a monthly invoice, and the AI price model learns from past trips. The trip data comes from the dispatch service, run by another of Larkway's product teams.",
-    "After a confusing week where a renamed column broke the dashboard, the data lead agrees on a contract with the dispatch tech lead: field names, distance in kilometers as a number from 0 to 300 per trip, delivery by 4am, and two weeks' notice of changes. Both sides approve it in a [[pull-request|pull request]].",
+    "After a confusing week where a renamed column broke the dashboard, the data lead decides this feed needs a contract. The data engineer writes it with the dispatch tech lead: field names, distance in kilometers as a number from 0 to 300 per trip, delivery by 4am, and two weeks' notice of changes. Both sides approve it in a [[pull-request|pull request]].",
     "In October the dispatch team upgrades its service, and the export switches to meters. At 4:10am the [[data-pipeline|pipeline]] check fails: distance values are up to 85,000, outside the range of 0 to 300. The load is held and the data engineer, as steward, is alerted.",
     "The dashboard keeps showing the previous day with a 'data delayed' note. By 9am the steward has spoken to the dispatch team, who confirm the change and that they forgot to give notice. The data engineer adds a conversion, both sides approve contract [[schema-version|version]] 2.0 with distance in meters, and the held load goes through.",
     "Without the contract, business customers would have seen airport runs of 40,000 kilometers or more, and the price model would have learned from them that night."
@@ -329,6 +329,10 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
@@ -350,11 +354,12 @@
   "travels": "As code: machine-enforced"
  },
  "roles": {
-  "does": "dl",
+  "decides": "dl",
+  "does": "de",
+  "approves": "",
   "works_with": [
    "tl",
-   "dso",
-   "de"
+   "bo"
   ]
  },
  "fit": {

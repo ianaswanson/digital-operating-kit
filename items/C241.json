@@ -6,7 +6,7 @@
  "name": "Speed for users",
  "what": "One target for how fast the product feels to a person on an old phone with a weak signal, checked before each release",
  "needed_by": "First 90 days",
- "owner_role": "Developer",
+ "owner_role": "Product lead",
  "notes": "Reliability targets (6.9) are measured at the server, across everyone's requests. This one is measured on the person's own phone. Load testing (6.15) asks how many people the service can take at once",
  "risk": {
   "level": "Medium",
@@ -87,7 +87,7 @@
    "after": "The release check says the page takes 3.9 seconds on the test phone, and the change waits."
   },
   "who": {
-   "answer": "Developers own the check, the designer and the product lead decide what is worth its weight, and people with old phones feel the result.",
+   "answer": "The product lead decides the target, developers build the check and fix what is slow, the designer picks pictures and fonts that fit, and people with old phones feel the result.",
    "personas": [
     {
      "role": "Developer",
@@ -97,7 +97,7 @@
      "frequency": "Every release"
     },
     {
-     "role": "Designer and researcher",
+     "role": "Designer",
      "icon": "eye",
      "interaction": "chooses pictures, fonts and maps that fit the target",
      "cares": "A page that looks good and arrives.",
@@ -106,12 +106,12 @@
     {
      "role": "Product lead",
      "icon": "flag",
-     "interaction": "agrees on the target and on exceptions",
+     "interaction": "decides the target and any exceptions",
      "cares": "People finishing the task.",
      "frequency": "Quarterly"
     },
     {
-     "role": "Communications and web",
+     "role": "Communications",
      "icon": "globe",
      "interaction": "asks for tracking scripts and banners",
      "cares": "Knowing what each one costs in speed.",
@@ -153,7 +153,7 @@
      "title": "Set the target",
      "detail": "Main content in 2.5 seconds",
      "arrow": "then",
-     "person": "Product lead agrees"
+     "person": "Product lead decides"
     },
     {
      "zone": 1,
@@ -210,7 +210,7 @@
    "story": [
     "In the weeks after launch, Larkway's reliability target looks healthy: almost every booking request succeeds within two seconds. Then a travel manager tells the support lead that she books from her phone on the train, and the page \"just sits there.\"",
     "The data lead checks phone visits by how long they took. The [[75th-percentile|75th percentile]] for main content is 5.2 seconds. The tech lead tries it on a four-year-old Android phone with the connection slowed down. The server answers in under a second. The rest is the phone loading a pickup map that most bookers never touch.",
-    "The product lead and tech lead agree on one target: on phones, the booking page shows its main content within 2.5 seconds for three visits out of four. A developer makes the map load only when someone asks for it, and shrinks two pictures. By the end of April the 75th percentile is 2.3 seconds.",
+    "With advice from the tech lead, the product lead decides on one target: on phones, the booking page shows its main content within 2.5 seconds for three visits out of four. A developer makes the map load only when someone asks for it, and shrinks two pictures. By the end of April the 75th percentile is 2.3 seconds.",
     "The check now runs on every change. In June, a new chat button pushes the test phone to 3.9 seconds and the check fails. The developer loads the button after the page is ready, and it ships the next day.",
     "Without the target, the server graph would have stayed green, and the chat button would have made the wait longer still."
    ],
@@ -307,11 +307,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "Developer",
+  "owner": "Product lead",
   "last_reviewed": "2026-12-25",
   "review_every_months": 6,
   "facts_to_recheck": [
@@ -330,9 +334,11 @@
   "travels": "Stays in software"
  },
  "roles": {
+  "decides": "pl",
   "does": "dev",
+  "approves": "",
   "works_with": [
-   "dr",
+   "ds",
    "tl"
   ]
  },

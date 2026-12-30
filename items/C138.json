@@ -8,7 +8,7 @@
  "name": "Records retention and legal holds",
  "what": "Each record type is mapped to the retention schedule, and every tool can keep, delete, hold and export records to match",
  "needed_by": "Before first launch",
- "owner_role": "Records and privacy",
+ "owner_role": "Records lead",
  "notes": "",
  "risk": {
   "level": "High",
@@ -43,7 +43,7 @@
      "side": "left"
     },
     {
-     "label": "Records and privacy",
+     "label": "Records lead",
      "relation": "maps record types",
      "side": "left"
     },
@@ -82,12 +82,12 @@
    ]
   },
   "who": {
-   "answer": "Records staff map record types to the schedule, legal counsel starts and ends holds, and the team configures its tools to match.",
+   "answer": "The records lead decides how each tool keeps, deletes and holds records and maps record types to the schedule, legal counsel starts and ends holds, and the platform lead sets up the tools to match.",
    "personas": [
     {
-     "role": "Records and privacy",
+     "role": "Records lead",
      "icon": "doc",
-     "interaction": "maps the team's record types to the schedule",
+     "interaction": "decides how tools keep records and maps types to the schedule",
      "cares": "That every tool's settings match an approved retention period.",
      "frequency": "Each new tool, yearly review"
     },
@@ -99,7 +99,7 @@
      "frequency": "When litigation or a request arises"
     },
     {
-     "role": "Platform and operations lead",
+     "role": "Platform lead",
      "icon": "gear",
      "interaction": "configures retention and hold settings in tools",
      "cares": "That automatic deletion does exactly what the schedule says.",
@@ -122,7 +122,7 @@
    ]
   },
   "how": {
-   "answer": "Records staff map each tool's content to the schedule, the team sets retention to match, and a legal hold stops deletion until legal releases it.",
+   "answer": "The records lead maps each tool's content to the schedule, the team sets retention to match, and a legal hold stops deletion until legal releases it.",
    "zones": [
     "Records office",
     "Tool settings",
@@ -141,7 +141,7 @@
      "title": "Map to schedule",
      "detail": "Each type to a schedule item",
      "arrow": "match",
-     "person": "Records and privacy"
+     "person": "Records lead"
     },
     {
      "zone": 1,
@@ -197,7 +197,7 @@
    ],
    "walk": [
     "The team lists what its tools hold: chat, email, documents, code and [[issue|issues]], work board items, AI agent prompts and logs.",
-    "Records or privacy staff map each type to an item in the approved [[retention-schedule|retention schedule]]. Some content is [[transitory|transitory]] and needs only short retention; some is kept for years.",
+    "The records lead maps each type to an item in the approved [[retention-schedule|retention schedule]]. Some content is [[transitory|transitory]] and needs only short retention; some is kept for years.",
     "The platform lead or central IT sets retention in each tool. In a workplace suite, the [[purview|compliance suite]], such as Microsoft Purview or Google Vault, sets a rule for each place content lives, such as chats, shared drives or AI assistant conversations.",
     "Gaps are filled outside the suite. For example, the code host's audit events can be copied as they happen to the organization's own storage, so they outlast the host's limit.",
     "Settings are rechecked yearly and when a vendor changes a feature. For example, Microsoft has said that from 15 January 2027 its older combined Teams and Copilot retention policies will cover Teams chats only, so AI assistant conversations, including ones already kept, need their own policy.",
@@ -231,7 +231,7 @@
   "example": {
    "answer": "Early retention mapping and a same-day hold kept the chat and code history behind a disputed invoice run intact.",
    "story": [
-    "Before launch, Wen, the data lead, worked with records and privacy staff to map the team's content to the retention schedule: invoices and pricing records kept for the tax period, rider trip details deleted sooner under [[privacy-law|privacy law]]. Omar, the tech lead, set the [[purview|compliance suite]] chat retention to match and began copying code host audit events to the company's own storage as they happened.",
+    "Before launch, the records lead worked with Wen, the data lead, to map the team's content to the retention schedule: invoices and pricing records kept for the tax period, rider trip details deleted sooner under [[privacy-law|privacy law]]. Omar, the tech lead, set the [[purview|compliance suite]] chat retention to match and began copying code host audit events to the company's own storage as they happened.",
     "Eight months later, a large business customer disputed a run of invoices and threatened to sue. Legal counsel ordered a [[legal-hold|hold]] on everything about the account, including messages from Nadia, the head of Larkway for Business, two of her staff, and the invoicing code.",
     "Within hours, staff placed an [[ediscovery|eDiscovery]] hold on the three people's mailboxes and chats. Jess, a developer, exported the invoicing [[repository|repository]] and its [[issue|issues]] to protected storage, with its history.",
     "Weeks later, chats from the account's first month proved central to how the upfront prices had been explained. Under a 90-day chat default they would have been gone, and without that copy the old audit events would have expired.",
@@ -382,11 +382,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "IT executive",
+  "owner": "Records lead",
   "last_reviewed": "2026-12-24",
   "review_every_months": 6,
   "facts_to_recheck": [
@@ -405,8 +409,11 @@
   "travels": "As code: machine-enforced"
  },
  "roles": {
+  "decides": "rec",
   "does": "rec",
+  "approves": "",
   "works_with": [
+   "priv",
    "legal",
    "plat",
    "dl",

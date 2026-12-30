@@ -6,7 +6,7 @@
  "name": "Data environments and deployment",
  "what": "Separate dev and production workspaces for data, with changes promoted by a pipeline, not by hand",
  "needed_by": "Before first launch",
- "owner_role": "Platform and operations lead",
+ "owner_role": "Data lead",
  "notes": "Added 22 Dec 2026. Applies when the team runs its own data platform or lake.",
  "risk": {
   "level": "Medium",
@@ -87,10 +87,10 @@
    "after": "The rename is tried in development, caught in test and fixed before production."
   },
   "who": {
-   "answer": "The platform lead sets up the environments, engineers and analysts work in development, the data lead approves releases, and only the pipeline touches production.",
+   "answer": "The data lead decides which environments there are and approves releases, the platform lead sets them up, engineers and analysts work in development, and only the pipeline touches production.",
    "personas": [
     {
-     "role": "Platform and operations lead",
+     "role": "Platform lead",
      "icon": "cloud",
      "interaction": "creates the environments and the pipeline",
      "cares": "Settings that are the same everywhere that matters.",
@@ -106,12 +106,12 @@
     {
      "role": "Data lead",
      "icon": "person",
-     "interaction": "approves promotions to production",
+     "interaction": "decides the environments and approves each move to production",
      "cares": "No surprise changes for other teams.",
      "frequency": "Weekly"
     },
     {
-     "role": "Finance and budget",
+     "role": "Finance",
      "icon": "money",
      "interaction": "never sees it but stops seeing broken reports",
      "cares": "Reports that work on the morning of the monthly close.",
@@ -289,11 +289,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "Platform and operations lead",
+  "owner": "Data lead",
   "last_reviewed": "2026-12-24",
   "review_every_months": 6,
   "facts_to_recheck": []
@@ -310,10 +314,11 @@
   "travels": "As code: machine-enforced"
  },
  "roles": {
+  "decides": "dl",
   "does": "plat",
+  "approves": "",
   "works_with": [
-   "de",
-   "dl"
+   "de"
   ]
  },
  "fit": {

@@ -98,7 +98,7 @@
      "frequency": "A few times a year"
     },
     {
-     "role": "Platform and operations lead",
+     "role": "Platform lead",
      "icon": "shield",
      "interaction": "sets up the branch rules and reviews bypasses",
      "cares": "That no path to production skips review.",
@@ -112,14 +112,14 @@
      "frequency": "Daily"
     },
     {
-     "role": "On-call responder",
+     "role": "Person on call",
      "icon": "alert",
      "interaction": "uses the bypass when production is down",
      "cares": "A bypass that works at 2am.",
      "frequency": "Rarely"
     },
     {
-     "role": "IT security",
+     "role": "Security lead",
      "icon": "eye",
      "interaction": "reads the record of approvals and bypasses",
      "cares": "Proof that changes were reviewed.",
@@ -140,7 +140,7 @@
      "icon": "gear",
      "title": "Set the rules",
      "detail": "1 approval, checks, no force push",
-     "person": "Platform lead"
+     "person": "Tech lead decides"
     },
     {
      "zone": 0,
@@ -187,7 +187,7 @@
     }
    ],
    "walk": [
-    "The platform lead sets the [[ruleset|branch rules]] for main, for each repository or once for the whole organization. They require a pull request, one approval and passing checks. They cancel an approval when new changes arrive, refuse one from the last person to push, and block [[force-push|force pushes]] and deletion.",
+    "The tech lead decides the rules, and the platform lead sets them up as [[ruleset|branch rules]] for main, for each repository or once for the whole organization. The rules require a pull request, one approval and passing checks. They cancel an approval when new changes arrive, refuse one from the last person to push, and block [[force-push|force pushes]] and deletion.",
     "The bypass list holds a small, named emergency team. Limit it to pull requests if the host allows, so even an emergency fix leaves a record. Admins and agent accounts stay off it.",
     "A developer, or an agent working for them, makes a small change on a branch and opens a pull request that says what changed, why and how to test it. Anyone who tries to push straight to main is refused.",
     "Automated tests and scans run. The rules name each check, so one that never reports blocks the merge. A skipped one may count as passed, so test that.",
@@ -359,6 +359,10 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (sample for kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
@@ -380,10 +384,11 @@
   "travels": "As code: machine-enforced"
  },
  "roles": {
-  "does": "tl",
+  "decides": "tl",
+  "does": "plat",
+  "approves": "",
   "works_with": [
-   "dev",
-   "plat"
+   "dev"
   ]
  },
  "fit": {

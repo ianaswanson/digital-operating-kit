@@ -6,7 +6,7 @@
  "name": "Environments and staging",
  "what": "The separate copies of a service you build, test and release in, and how closely staging, the last copy before release, matches production",
  "needed_by": "Before first launch",
- "owner_role": "Platform and operations lead",
+ "owner_role": "Platform lead",
  "notes": "How far apart to keep the accounts is a separate choice: 5.2",
  "risk": {
   "level": "High",
@@ -87,12 +87,12 @@
    "after": "One set of files builds both, and a nightly check flags changes made by hand."
   },
   "who": {
-   "answer": "The platform lead builds the environments and keeps them alike, developers and designers test in them, and customers only ever meet production.",
+   "answer": "The platform lead decides which environments to have, builds them and keeps them alike. The privacy lead approves what data each may hold, developers and designers test in them, and customers only ever meet production.",
    "personas": [
     {
-     "role": "Platform and operations lead",
+     "role": "Platform lead",
      "icon": "cloud",
-     "interaction": "builds them and keeps the list of differences",
+     "interaction": "decides which environments to have, builds them and keeps the list of differences",
      "cares": "That no difference creeps in unrecorded.",
      "frequency": "Weekly"
     },
@@ -104,21 +104,21 @@
      "frequency": "Daily"
     },
     {
-     "role": "Designer and researcher",
+     "role": "User researcher",
      "icon": "eye",
      "interaction": "tries releases and runs test sessions in staging",
      "cares": "A realistic service with no real data.",
      "frequency": "Each release"
     },
     {
-     "role": "Service owner",
+     "role": "Business owner",
      "icon": "building",
      "interaction": "previews a change before it goes live",
      "cares": "Seeing it before customers do.",
      "frequency": "Each big change"
     },
     {
-     "role": "Records and privacy",
+     "role": "Privacy lead",
      "icon": "shield",
      "interaction": "approves what data each environment may hold",
      "cares": "That real personal data stays in production.",
@@ -145,7 +145,8 @@
      "icon": "list",
      "title": "List differences",
      "detail": "Size, names, secrets, test modes",
-     "arrow": "write down"
+     "arrow": "write down",
+     "person": "Privacy lead approves"
     },
     {
      "zone": 0,
@@ -186,7 +187,7 @@
    ],
    "walk": [
     "The platform lead writes the cloud setup once, as [[iac|infrastructure files]].",
-    "A small [[parameter-file|settings file]] for each environment holds what differs: size, names, secrets and test modes, so staging cannot charge a card or message a real person. With made-up data, those are the accepted differences. Any other difference is a defect.",
+    "A small [[parameter-file|settings file]] for each environment holds what differs: size, names, secrets and test modes, so staging cannot charge a card or message a real person. With made-up data, those are the accepted differences, and the privacy lead approves what data each copy may hold. Any other difference is a defect.",
     "Each environment is built from those files with the same services, versions, sign-in setup and network rules. Staging gets made-up records and its own passwords, never production's.",
     "Every merged change is built once into a [[build-artifact|build artifact]] and deployed to development, then to staging. Some teams also make a preview for each open [[pull-request|pull request]]. A preview runs code nobody has reviewed, so it gets made-up data and no production secrets.",
     "Automated tests run in staging. Then the week's quality owner (13.2) tries the release, and the business can preview it.",
@@ -337,11 +338,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "Platform and operations lead",
+  "owner": "Platform lead",
   "last_reviewed": "2026-12-24",
   "review_every_months": 6,
   "facts_to_recheck": []
@@ -358,11 +363,12 @@
   "travels": "Practice travels"
  },
  "roles": {
+  "decides": "plat",
   "does": "plat",
+  "approves": "priv",
   "works_with": [
    "dev",
-   "dr",
-   "rec"
+   "ur"
   ]
  },
  "fit": {

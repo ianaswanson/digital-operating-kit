@@ -3,6 +3,8 @@ import re
 import json, html, re, sys, glob, os
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from lib.items import load_roles, role_text
 
 INK, QUIET, LINE = "#1F3B33", "#4F6159", "#CBD5D0"
 TINTS = ["#E2EFF6", "#FBEFD6", "#ECE8F5", "#E2F0E3"]
@@ -206,6 +208,7 @@ section{{padding:30px 40px 10px}} h2{{font-size:25px;margin:0 0 6px;font-weight:
 .ba{{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:12px 0}} .ba div{{border-radius:12px;padding:14px 16px}} .ba .b{{background:#FCF4F1}} .ba .a{{background:#F3F9F4}}
 .ba b{{display:block;font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}}
 .personas{{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin:14px 0}}
+.three{{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px 24px;margin:14px 0;padding:14px 16px;background:#EEF3F0;border-radius:12px}} .three dt{{font-size:14px;color:{QUIET}}} .three dd{{margin:0;font-weight:800}} .three small{{display:block;font-weight:400;font-size:14px}}
 .persona{{border:1px solid {LINE};border-radius:12px;padding:14px 16px;display:grid;grid-template-columns:44px 1fr;gap:4px 12px}}
 .persona .ic{{grid-row:span 4;width:44px;height:44px;border-radius:12px;background:#EEF3F0;display:flex;align-items:center;justify-content:center}}
 .persona .role{{font-weight:800}} .persona .how{{font-weight:600;color:{LINK}}} .persona .freq{{font-size:13px;color:{QUIET}}}
@@ -266,7 +269,18 @@ addEventListener('scroll',mark,{passive:true});mark();
 CARDS = {}
 STEW = {}
 PRAC = {}
+def three(nid):
+    """Who decides, who does the work and who gives approval, from the item's roles."""
+    r = ROLES.get(nid)
+    if not r:
+        return ''
+    names = load_roles()
+    rows = [('Who decides?', r['decides'], ''), ('Who does the work?', r['does'], r.get('note', '')), ('Who gives approval?', r['approves'], '')]
+    return '<dl class="three">' + ''.join(f'<div><dt>{q}</dt><dd>{E(role_text(v, names))}{f"<small>{E(n)}</small>" if n else ""}</dd></div>' for q, v, n in rows if v) + '</dl>'
+
+
 SETUP = {}
+ROLES = {}
 def _group(sa):
     g = {}
     for x in sa:
@@ -313,7 +327,7 @@ def render(d, area, areanum):
              + '</ul></div><div class="card cost"><h4>What it costs</h4><ul>' + "".join(f'<li>{body(x)}</li>' for x in y["costs"]) + '</ul></div></div></section>')
     P.append("".join(s))
     # Who
-    s = [f'<section id="who"><h2><span class="n">3</span>Who does it affect?</h2><p class="answer">{body(who["answer"])}</p><div class="personas">']
+    s = [f'<section id="who"><h2><span class="n">3</span>Who does it affect?</h2><p class="answer">{body(who["answer"])}</p>{three(d["nid"])}<div class="personas">']
     for p in who["personas"]:
         s.append(f'<div class="persona"><div class="ic">{icon_svg(p["icon"])}</div><div class="role">{E(p["role"])}</div>'
                  f'<div class="how">{body(p["interaction"])}</div><div>{body(p["cares"])}</div><div class="freq">How often: {E(p["frequency"])}</div></div>')
@@ -404,6 +418,7 @@ if __name__ == "__main__":
         PRAC.update(json.load(open(ROOT / 'data/practice.json')))
     if (ROOT / 'data/setup.json').exists():
         SETUP.update(json.load(open(ROOT / 'data/setup.json')))
+    ROLES.update(json.load(open(ROOT / 'data/item-roles.json')))
     files = sys.argv[1:] or sorted(glob.glob(str(ROOT / 'explainers/content/*.json')))
     for f in files:
         d = json.load(open(f))

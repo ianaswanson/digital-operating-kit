@@ -6,7 +6,7 @@
  "name": "Identity for staff and users",
  "what": "Staff sign in through the organization's identity provider with multifactor authentication. Each service decides whether its users need accounts, kept apart from staff accounts",
  "needed_by": "Before first launch",
- "owner_role": "Platform and operations lead",
+ "owner_role": "Platform lead",
  "notes": "",
  "risk": {
   "level": "High",
@@ -88,12 +88,12 @@
    "after": "Staff sign in with work accounts, and offboarding in the identity provider removes access the same day."
   },
   "who": {
-   "answer": "The platform lead and the identity admin set up sign-in, developers connect apps to it, product and privacy decide on customer accounts, and staff and customers use it.",
+   "answer": "The platform lead decides which system holds each account and sets up sign-in, developers connect apps to it, the product lead says which tasks need a customer account, the security lead checks the rules, and staff and customers use it.",
    "personas": [
     {
-     "role": "Platform and operations lead",
+     "role": "Platform lead",
      "icon": "key",
-     "interaction": "registers apps and sets sign-in rules",
+     "interaction": "decides which system holds each account, registers apps and sets sign-in rules",
      "cares": "That no app keeps its own passwords.",
      "frequency": "Per new app"
     },
@@ -107,14 +107,14 @@
     {
      "role": "Product lead",
      "icon": "person",
-     "interaction": "decides per service whether customers need accounts",
+     "interaction": "says which services need customers to have an account",
      "cares": "Not making customers sign up without a reason.",
      "frequency": "Per public service"
     },
     {
-     "role": "IT security",
+     "role": "Security lead",
      "icon": "shield",
-     "interaction": "owns the identity provider and its access rules",
+     "interaction": "checks that sign-in and access rules are followed",
      "cares": "That new apps follow the company's identity rules.",
      "frequency": "Per request"
     },
@@ -186,7 +186,7 @@
    ],
    "walk": [
     "For each customer-facing service, the product lead asks whether users need an account. If the task can be done without one, no customer sign-in is built.",
-    "For staff, the app is registered in the company's [[entra-id|identity provider]] [[tenant|tenant]], usually with the identity admin's help.",
+    "For staff, the app is registered in the company's [[entra-id|identity provider]] [[tenant|tenant]], with help from whoever runs that provider.",
     "The company's [[conditional-access|sign-in rules]] apply, such as requiring [[mfa|MFA]] or a company laptop.",
     "If customers do need accounts, they live in a separate [[external-id|customer identity service]], not in the staff directory. Turn on its protections: limits on failed tries, a check against lists of leaked passwords, and [[mfa|MFA]] or passkeys, at least for accounts that hold money or personal details.",
     "The developer adds sign-in with a standard library that speaks [[msal|OpenID Connect]], which sends people to the provider's sign-in page. The app never sees a password.",
@@ -219,8 +219,8 @@
    "answer": "Larkway gave its business portal staff sign-in through the company identity provider and customer accounts in a separate service, and skipped accounts entirely for the public price estimate.",
    "story": [
     "The head of Larkway for Business wants a portal where company travel managers book scheduled airport rides for their staff and see one monthly invoice, and where Larkway's support staff can look up any booking.",
-    "The product lead decides travel managers need accounts. The platform lead sets them up in a separate [[external-id|customer identity service]], with required [[mfa|MFA]] because invoices are visible, so a stolen password alone does not open an account. Support staff sign in with their Larkway work accounts through the [[entra-id|identity provider]], under the company's existing [[conditional-access|sign-in rules]].",
-    "For the public price estimate page, the product lead decides no sign-in is needed.",
+    "The product lead explains why travel managers need accounts. The platform lead agrees and sets them up in a separate [[external-id|customer identity service]], with required [[mfa|MFA]] because invoices are visible, so a stolen password alone does not open an account. Support staff sign in with their Larkway work accounts through the [[entra-id|identity provider]], under the company's existing [[conditional-access|sign-in rules]].",
+    "For the public price estimate page, they agree that no sign-in is needed.",
     "Six months later a support agent leaves. Their work account is disabled on their last day, and the portal stops letting them in.",
     "Had the team built its own login, it would be storing customer passwords, and the departed agent would still have access."
    ],
@@ -358,11 +358,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "Platform and operations lead",
+  "owner": "Platform lead",
   "last_reviewed": "2026-12-25",
   "review_every_months": 6,
   "facts_to_recheck": []
@@ -379,10 +383,12 @@
   "travels": "As code: machine-enforced"
  },
  "roles": {
+  "decides": "plat",
   "does": "plat",
+  "approves": "",
   "works_with": [
    "sec",
-   "arch",
+   "cit",
    "dev",
    "pl"
   ]

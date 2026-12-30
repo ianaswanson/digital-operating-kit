@@ -78,7 +78,7 @@
     "[[license|License]] problems are caught at the [[pull-request|pull request]], not at an audit",
     "Fewer dependencies on abandoned or poorly secured projects",
     "A clear, safe route for sharing code outside the company",
-    "Legal and records staff get one agreed answer instead of case-by-case questions"
+    "Legal counsel and the privacy lead get one agreed answer instead of case-by-case questions"
    ],
    "costs": [
     "Legal review of the rules takes time up front",
@@ -89,12 +89,12 @@
    "after": "The [[dependency-review|dependency review]] check flags the library the day an AI agent adds it, and the developer picks a permissive alternative."
   },
   "who": {
-   "answer": "The tech lead drafts and runs the policy, legal counsel approves it, developers and agents live by it, and outside developers benefit from what is shared.",
+   "answer": "The tech lead decides and writes the policy, legal counsel approves it, developers and agents live by it, and outside developers benefit from what is shared.",
    "personas": [
     {
      "role": "Tech lead",
      "icon": "doc",
-     "interaction": "drafts the policy and owns the allowed list",
+     "interaction": "decides and writes the policy, and keeps the allowed list",
      "cares": "Rules simple enough to check automatically.",
      "frequency": "A few times a year"
     },
@@ -113,7 +113,7 @@
      "frequency": "When the policy changes"
     },
     {
-     "role": "Records and privacy",
+     "role": "Privacy lead",
      "icon": "list",
      "interaction": "checks that published code holds no personal data or confidential details",
      "cares": "That no rider, driver or customer data goes public.",
@@ -194,13 +194,13 @@
     }
    ],
    "walk": [
-    "The tech lead and legal counsel agree on three lists: [[license|licenses]] allowed without asking, those that need review, and those not allowed. Each is written as an [[spdx|SPDX]] identifier so tools can read it.",
+    "The tech lead writes three lists, and legal counsel approves them: [[license|licenses]] allowed without asking, those that need review, and those not allowed. Each is written as an [[spdx|SPDX]] identifier so tools can read it.",
     "A developer, or an AI agent, adds a new library to the project.",
     "On the [[pull-request|pull request]], a [[dependency-review|dependency review]] check reads the new library's [[license|license]] and fails if it is not on the allowed list.",
     "The developer also checks the project's [[openssf-scorecard|OpenSSF Scorecard]] result, which rates signs of health such as recent maintenance and code review. They also check the package's name, source link and download history to confirm it is the real one. AI tools sometimes suggest names that do not exist, and attackers publish harmful packages under such names.",
     "Separately, when the team thinks a tool would help others, someone opens an issue proposing to publish it.",
     "Before anything goes public, the checklist is worked through: scan the full history for secrets, remove real people's data, confirm the company owns all the code, and pick a [[license|license]]. Any secret found is canceled and replaced, not just deleted from the files. Some teams publish a fresh copy without the old history.",
-    "Named approvers sign off, typically the tech lead and whoever looks after privacy. The policy can require legal review for the first few releases.",
+    "Named approvers say yes, typically the tech lead and the privacy lead. The policy can require legal review for the first few releases.",
     "The [[repository|repository]] goes public with a LICENSE file, a README that says how well it is maintained, and a SECURITY.md that says how to report problems."
    ],
    "edge_cases": [
@@ -365,6 +365,10 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
@@ -386,11 +390,12 @@
   "travels": "As code: machine-enforced"
  },
  "roles": {
+  "decides": "tl",
   "does": "tl",
+  "approves": "legal",
   "works_with": [
-   "legal",
    "dev",
-   "rec"
+   "priv"
   ]
  },
  "fit": {
@@ -422,7 +427,7 @@
   "in_place": [
    {
     "kind": "Written rule",
-    "text": "Three license lists agreed with legal counsel: allowed, needs review and not allowed."
+    "text": "Three license lists approved by legal counsel: allowed, needs review and not allowed."
    },
    {
     "kind": "Setting",
@@ -438,12 +443,12 @@
    },
    {
     "kind": "People",
-    "text": "Named approvers for publishing, usually the tech lead and whoever looks after privacy."
+    "text": "Named approvers for publishing, usually the tech lead and the privacy lead."
    }
   ],
   "status": {
-   "have": "The license lists are agreed with legal counsel and checked on every new or upgraded library. Nothing is published without the checklist and the named approvers.",
-   "partial": "There are some rules, but the lists have not been to legal counsel, licenses are not checked on every change, or code can be published without the checks and approvals.",
+   "have": "The license lists are approved by legal counsel and checked on every new or upgraded library. Nothing is published without the checklist and the named approvers.",
+   "partial": "There are some rules, but legal counsel has not approved the lists, licenses are not checked on every change, or code can be published without the checks and approvals.",
    "missing": "No rules exist. People add any library and publish code as they see fit."
   },
   "proof": [

@@ -39,8 +39,8 @@
    "center": "Service level",
    "boxes": [
     {
-     "label": "Dataset owner",
-     "relation": "agrees on the target",
+     "label": "Data lead",
+     "relation": "decides the target",
      "side": "left"
     },
     {
@@ -86,31 +86,31 @@
    "after": "The catalog shows 'weekly, Mondays by 9am' and the last update time."
   },
   "who": {
-   "answer": "The data lead and dataset owners agree targets with key users, engineers meet them, and users see them in the catalog.",
+   "answer": "The data lead decides which datasets get a target and how fresh each must be, after asking key users. Data engineers meet and measure the targets, and users see them in the catalog.",
    "personas": [
     {
      "role": "Data lead",
      "icon": "person",
-     "interaction": "agrees targets and reviews results",
+     "interaction": "decides targets with users and reviews results",
      "cares": "Targets the team can actually meet.",
      "frequency": "Quarterly"
     },
     {
      "role": "Data engineer",
      "icon": "database",
-     "interaction": "owns a dataset and commits to its target",
+     "interaction": "builds and measures each dataset to meet its target",
      "cares": "A realistic schedule for its sources.",
      "frequency": "Quarterly"
     },
     {
-     "role": "Service owner",
+     "role": "Business owner",
      "icon": "building",
      "interaction": "plans around the published target",
      "cares": "Knowing whether today's data is complete.",
      "frequency": "Daily"
     },
     {
-     "role": "On-call responder",
+     "role": "Person on call",
      "icon": "alert",
      "interaction": "responds when a target is at risk",
      "cares": "Paging only for datasets that need it.",
@@ -119,7 +119,7 @@
    ]
   },
   "how": {
-   "answer": "For each key dataset the owner and users agree on a freshness and availability target, it is published in the catalog, monitoring measures it, and results are reviewed monthly.",
+   "answer": "For each key dataset the data lead asks users what they need and decides a freshness and availability target, it is published in the catalog, monitoring measures it, and results are reviewed monthly.",
    "zones": [
     "Agree",
     "Run",
@@ -169,11 +169,11 @@
     }
    ],
    "walk": [
-    "The owner asks the main users when they actually need the data, and how bad a late day is.",
-    "They agree on a target, such as weekdays by 7am on 99 percent of days, and who to call.",
+    "The data lead asks the main users when they actually need the data, and how bad a late day is.",
+    "The data lead decides on a target the users can work with, such as weekdays by 7am on 99 percent of days, and who to call.",
     "The target goes in the data catalog and the dataset's [[data-contract|data contract]].",
     "A freshness check, such as dbt's source freshness, measures it every day. A day counts as met only if the data also passed its completeness checks, because a half-loaded table can look fresh.",
-    "If the data isn't loaded by a warning time, the on-call responder is alerted before the target is missed.",
+    "If the data isn't loaded by a warning time, the person on call is alerted before the target is missed.",
     "Each month the team reports how often each target was met. It compares misses over the past year with the [[error-budget|error budget]], since one late day in a month already falls below 99 percent, and adjusts targets or pipelines."
    ],
    "edge_cases": [
@@ -199,9 +199,9 @@
   "example": {
    "answer": "A clear service level stopped late-night pages for a dataset nobody needed before 7:30am.",
    "story": [
-    "The data team was paging an engineer at 2am whenever the scheduled rides load failed. The data engineer asked the business team when they actually used the data.",
-    "The answer was 7:30am, when the operations staff working with the Head of Larkway for Business check the day's booked airport rides and plan driver incentives to cover them. They agreed on a target: updated by 7am on 99 percent of weekdays.",
-    "Paging moved to 6am, giving an hour to fix problems before the target. Overnight failures now retry and only page if still failing at 6.",
+    "The data team was paging an engineer at 2am whenever the scheduled rides load failed. The data lead asked the business team when they actually used the data.",
+    "The answer was 7:30am, when the operations staff working with the Head of Larkway for Business check the day's booked airport rides and plan driver incentives to cover them. With their agreement, the data lead set a target: updated by 7am on 99 percent of weekdays.",
+    "The data engineer moved paging to 6am, giving an hour to fix problems before the target. Overnight failures now retry and only page if still failing at 6.",
     "The catalog shows the target and the last load time. In the first quarter the data was on time on 63 of 64 weekdays. That is 98.4 percent, just under the target, but one late day fits the [[error-budget|error budget]] of two or three a year. The monthly report explained the miss.",
     "Without the agreement, engineers would have kept losing sleep over failures that didn't affect anyone."
    ],
@@ -286,6 +286,10 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
@@ -307,11 +311,12 @@
   "travels": "As code: machine-enforced"
  },
  "roles": {
-  "does": "dl",
+  "decides": "dl",
+  "does": "de",
+  "approves": "",
   "works_with": [
-   "dso",
-   "de",
-   "oc"
+   "bo",
+   "dev"
   ]
  },
  "fit": {

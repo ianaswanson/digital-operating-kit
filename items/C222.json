@@ -8,7 +8,7 @@
  "name": "Customer account administration",
  "what": "Tools for a customer organization to run its own account: sign in with its own identity provider, add and remove its users automatically, and give them roles",
  "needed_by": "First year",
- "owner_role": "Tech lead",
+ "owner_role": "Product lead",
  "notes": "",
  "risk": {
   "level": "High",
@@ -83,8 +83,15 @@
    "after": "The customer turns off the employee's account. New sign-ins stop at once and open sessions end the same day, without anyone filing a ticket."
   },
   "who": {
-   "answer": "The tech lead builds it, security reviews it, the support lead stops handling user changes, and the customer's IT admin runs it.",
+   "answer": "The product lead decides whether to build it or use a service and which plans include it, the tech lead does the work, security reviews it, the support lead stops handling user changes, and the customer's IT admin manages it.",
    "personas": [
+    {
+     "role": "Product lead",
+     "icon": "list",
+     "interaction": "decides whether to build it or use a service, and which plans include it",
+     "cares": "Winning business customers without months of work.",
+     "frequency": "At the start, then when plans change"
+    },
     {
      "role": "Tech lead",
      "icon": "code",
@@ -93,7 +100,7 @@
      "frequency": "At setup, then per change"
     },
     {
-     "role": "IT security",
+     "role": "Security lead",
      "icon": "shield",
      "interaction": "reviews it",
      "cares": "No way around the customer's login.",
@@ -292,11 +299,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "Tech lead",
+  "owner": "Product lead",
   "last_reviewed": "2026-12-25",
   "review_every_months": 6,
   "facts_to_recheck": []
@@ -313,7 +324,9 @@
   "travels": "Stays in software"
  },
  "roles": {
+  "decides": "pl",
   "does": "tl",
+  "approves": "",
   "works_with": [
    "sec",
    "sup"

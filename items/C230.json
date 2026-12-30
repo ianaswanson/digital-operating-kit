@@ -6,7 +6,7 @@
  "name": "When something you depend on fails",
  "what": "For each outside service the product relies on, what users get when it is slow or down, decided at design time and tested",
  "needed_by": "Before first launch",
- "owner_role": "Tech lead",
+ "owner_role": "Product lead",
  "notes": "Fallback when AI fails (12.4) covers AI models. The incident process (6.7) covers what people do during an outage. This item covers what the product does by itself",
  "risk": {
   "level": "Medium",
@@ -113,7 +113,7 @@
      "frequency": "Each new service"
     },
     {
-     "role": "On-call responder",
+     "role": "Person on call",
      "icon": "phone",
      "interaction": "relies on it during an outage",
      "cares": "Knowing what the product is already doing.",
@@ -195,7 +195,7 @@
    ],
    "walk": [
     "The team lists every outside service the product calls, and what users cannot do without it.",
-    "For each one, the product lead and tech lead choose an answer. Email can wait in a [[queue|queue]]. A list of airports can come from a saved copy. If a payment cannot be confirmed, the user is told it is being checked and not to pay again.",
+    "For each one, the product lead chooses an answer, with advice from the tech lead. Email can wait in a [[queue|queue]]. A list of airports can come from a saved copy. If a payment cannot be confirmed, the user is told it is being checked and not to pay again.",
     "Every call gets a [[time-limit|time limit]], so a slow provider counts as a failed one. Some common code libraries wait forever unless you set one.",
     "A short failure often clears by itself, so the product may try once or twice more. Each wait is a little longer and slightly random, so that everyone does not retry at the same moment. It never retries after a clear refusal, such as a declined card. A payment that timed out may still have gone through, so the retry carries the same [[idempotency-key|idempotency key]], if the provider supports one, and the customer is not charged twice. If there is still no answer, the product asks the provider what happened before it says the payment failed.",
     "After repeated failures a [[circuit-breaker|circuit breaker]] stops the calls for a while. Users get an answer at once, and the provider gets room to recover. Now and then it lets one call through to check. A small product with few calls may not need one.",
@@ -320,11 +320,15 @@
    {
     "date": "2026-12-29",
     "change": "Said who pays the Polly maintenance fee and how much"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "Tech lead",
+  "owner": "Product lead",
   "last_reviewed": "2026-12-24",
   "review_every_months": 6,
   "facts_to_recheck": [
@@ -343,12 +347,12 @@
   "travels": "Practice travels"
  },
  "roles": {
+  "decides": "pl",
   "does": "tl",
+  "approves": "",
   "works_with": [
-   "pl",
    "dev",
-   "dr",
-   "oc"
+   "ds"
   ]
  },
  "fit": {

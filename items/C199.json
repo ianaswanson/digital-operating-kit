@@ -6,7 +6,7 @@
  "name": "Lineage",
  "what": "A traceable path from each report and table back to its sources and transformations",
  "needed_by": "First 90 days",
- "owner_role": "Data engineer",
+ "owner_role": "Data lead",
  "notes": "Added 22 Dec 2026. Applies when the team runs its own data platform or lake.",
  "risk": {
   "level": "Medium",
@@ -87,31 +87,31 @@
    "after": "Impact analysis lists the four affected reports and their owners before the change."
   },
   "who": {
-   "answer": "Engineers use it before changes and during incidents, analysts use it to explain numbers, and privacy staff use it to answer audit questions.",
+   "answer": "The data lead decides how far lineage reaches, data engineers set it up and use it before changes and during incidents, analysts use it to explain numbers, and the privacy lead uses it to answer audit questions.",
    "personas": [
     {
      "role": "Data engineer",
      "icon": "pipeline",
-     "interaction": "checks impact before changing a table",
+     "interaction": "sets up lineage and checks impact before changing a table",
      "cares": "Seeing every downstream dependant.",
      "frequency": "Weekly"
     },
     {
      "role": "Data lead",
      "icon": "chart",
-     "interaction": "traces a number back to its source",
+     "interaction": "decides how far lineage reaches, and traces numbers back",
      "cares": "Explaining numbers with confidence.",
      "frequency": "Weekly"
     },
     {
-     "role": "Records and privacy",
+     "role": "Privacy lead",
      "icon": "shield",
      "interaction": "uses it to see where personal data flows",
      "cares": "Knowing every copy of riders' and drivers' personal data.",
      "frequency": "Quarterly"
     },
     {
-     "role": "Finance and budget",
+     "role": "Finance",
      "icon": "person",
      "interaction": "gets notified of upstream changes",
      "cares": "Not being surprised by a broken export at month end.",
@@ -282,6 +282,10 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
@@ -303,10 +307,10 @@
   "travels": "As code: machine-enforced"
  },
  "roles": {
+  "decides": "dl",
   "does": "de",
-  "works_with": [
-   "dl"
-  ]
+  "approves": "",
+  "works_with": []
  },
  "fit": {
   "applies_if": {

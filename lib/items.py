@@ -10,7 +10,7 @@ Fields
   area, name      as shown on the map
   what            one-line meaning
   needed_by       suggested timing: Before first launch | First 90 days | First year
-  owner_role      suggested owner role for the capability itself
+  owner_role      the name of the role that decides (the role inside roles.decides)
   notes           free text
   risk            {level: High|Medium|Low, text}; what each level means: "Risk levels" in docs/CHANGING.md
   card            {story, description, examples, common, open_source, decision}
@@ -24,7 +24,9 @@ Fields
   setup           optional, being added item by item: what being set up looks like and the proof to expect
                   {in_place: [{kind, text}], status: {have, partial, missing}, proof: [{look_at, how, when}],
                   proof_example, small_team (optional)}; kinds in SETUP_KINDS below
-  roles           {does: role id, works_with: [role ids]}; roles are defined in roles/roles.json
+  roles           {decides, does, approves, works_with: [role ids], note (optional)}; roles are defined in roles/roles.json
+                  decides and does are 'tl' (that role), 'pick:tl' (pick someone, often the tech lead) or
+                  'team:tl' (the team, led by the tech lead). approves is a role id, or '' when nobody can stop the choice
   lens            how the item relates to work beyond software: {comes_from, reach, travels} (values in LENS below)
 """
 import json, re
@@ -71,6 +73,21 @@ def fit_text(fit, names):
 
 def load_roles():
     return {r['id']: r for r in json.loads((ROOT / 'roles/roles.json').read_text())['roles']}
+
+
+def role_id(v):
+    """The role inside an answer: 'pick:tl' and 'team:tl' both give 'tl'."""
+    return v.split(':')[-1]
+
+
+def role_text(v, roles):
+    """An answer in plain words. roles: what load_roles returns."""
+    if not v:
+        return ''
+    n = roles[role_id(v)]['name']
+    low = n if n == 'Central IT' else n[0].lower() + n[1:]
+    art = 'a' if role_id(v) in ('dev', 'de') else 'the'     # a team has several developers and data engineers
+    return f'Pick someone, often {art} {low}' if v.startswith('pick:') else f'The team, led by the {low}' if v.startswith('team:') else n
 
 
 def num_key(n):

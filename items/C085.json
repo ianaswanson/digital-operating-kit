@@ -6,7 +6,7 @@
  "name": "Support hours and paging policy",
  "what": "Each service's support hours; page a person out of hours only where its target truly needs it, with a real paging tool",
  "needed_by": "Before first launch",
- "owner_role": "IT executive",
+ "owner_role": "Technology executive",
  "notes": "Labor and pay question for leadership and HR. Review suggested combining with 6.6",
  "risk": {
   "level": "Medium",
@@ -22,7 +22,7 @@
    "Google SRE guidance on being on call"
   ],
   "open_source": [],
-  "decision": "Choose which services, if any, wake a person out of hours, and who covers those hours. The usual default is business-hours support for every service, with paging only where the harm of being down justifies it, agreed by leadership and HR, recorded in the service catalog and reviewed yearly. The tradeoff: without night cover some services stay down until morning, but round-the-clock cover needs enough people for a fair, paid rotation, or a central operations group or vendor to take the nights."
+  "decision": "Choose which services, if any, wake a person out of hours, and who covers those hours. The usual default is business-hours support for every service, with paging only where the harm of being down justifies it, decided by the technology executive, approved by HR, recorded in the service catalog and reviewed yearly. The tradeoff: without night cover some services stay down until morning, but round-the-clock cover needs enough people for a fair, paid rotation, or a central operations group or vendor to take the nights."
  },
  "explainer": {
   "setting": "neutral",
@@ -30,7 +30,7 @@
   "name": "Support hours and paging policy",
   "what": {
    "answer": "A support hours and paging policy is a written agreement, per service, on when the team will respond to problems, and the narrow cases where someone is woken outside those hours.",
-   "category": "It is a policy, owned by leadership and agreed with HR. It sits next to the [[slo|reliability target]] that justifies it, the paging tool that carries it out, such as PagerDuty, incident.io or Jira Service Management, and the service catalog where each service's hours are written down.",
+   "category": "It is a policy, decided by the technology executive and approved by HR. It sits next to the [[slo|reliability target]] that justifies it, the paging tool that carries it out, such as PagerDuty, incident.io or Jira Service Management, and the service catalog where each service's hours are written down.",
    "analogy": "It is like a clinic's posted hours plus a separate after-hours line that only takes true emergencies.",
    "analogy_breaks": "A clinic hires a night staff for its after-hours line, while a small engineering team usually cannot, so many of its services simply have no after-hours line."
   },
@@ -43,8 +43,8 @@
      "side": "left"
     },
     {
-     "label": "Leadership and HR",
-     "relation": "approve pay rules",
+     "label": "Human resources",
+     "relation": "approves the policy",
      "side": "left"
     },
     {
@@ -58,7 +58,7 @@
      "side": "right"
     },
     {
-     "label": "Service owner",
+     "label": "Business owner",
      "relation": "agrees expectations",
      "side": "right"
     }
@@ -71,7 +71,7 @@
     "Real round-the-clock cover is expensive. Google's SRE book says a team needs at least eight engineers at one site, or six at each of two sites, to run a 24/7 [[on-call|on-call]] [[rotation|rotation]] with a main person and a backup. A product team with three developers cannot meet that alone, so the policy has to say which services truly need out-of-hours response, and how the rest will wait for business hours."
    ],
    "gains": [
-    "Service owners know what to expect before launch, not during an outage",
+    "Business owners know what to expect before launch, not during an outage",
     "Out-of-hours work is rare, planned and paid",
     "The few services that need night cover get real cover",
     "Staff can plan their evenings and vacations"
@@ -85,19 +85,26 @@
    "after": "The sales manager knows the invoice portal is supported 8am to 6pm on weekdays, and support tells business customers the same."
   },
   "who": {
-   "answer": "An IT executive such as the CTO owns it, HR approves the pay side, developers live by it, and service owners agree to it for each service.",
+   "answer": "The technology executive, such as the CTO, decides which services may wake someone, and human resources approves the terms. The product lead does the work of agreeing hours with each business owner, and developers live by the result.",
    "personas": [
     {
-     "role": "IT executive",
+     "role": "Technology executive",
      "icon": "shield",
-     "interaction": "approves the policy and any paid [[on-call|on-call]]",
+     "interaction": "decides which services page a person out of hours",
      "cares": "That the promise to customers is one the team can keep.",
      "frequency": "Once a year and per new service"
     },
     {
+     "role": "Product lead",
+     "icon": "flag",
+     "interaction": "lists the services, agrees on hours and keeps them recorded",
+     "cares": "Hours that match the harm if a service is down.",
+     "frequency": "Per new service, then yearly"
+    },
+    {
      "role": "Human resources",
      "icon": "people",
-     "interaction": "approves [[on-call|on-call]] pay and time off",
+     "interaction": "approves the policy, including [[on-call|on-call]] pay and time off",
      "cares": "That out-of-hours work follows labor rules and is fairly paid.",
      "frequency": "When the policy changes"
     },
@@ -109,7 +116,7 @@
      "frequency": "Their on-call weeks"
     },
     {
-     "role": "Service owner",
+     "role": "Business owner",
      "icon": "building",
      "interaction": "agrees on the hours for their service",
      "cares": "That customers get help when they most need it.",
@@ -136,7 +143,8 @@
      "icon": "flag",
      "title": "Assign a tier",
      "detail": "Tier 1: 24/7. Tier 2: weekdays",
-     "arrow": "for each"
+     "arrow": "for each",
+     "person": "Executive decides"
     },
     {
      "zone": 0,
@@ -144,7 +152,7 @@
      "title": "Agree with owner",
      "detail": "Hours, response, workarounds",
      "arrow": "discuss",
-     "person": "Owner signs off"
+     "person": "Owner agrees"
     },
     {
      "zone": 0,
@@ -179,8 +187,8 @@
    "walk": [
     "The product lead lists every service, who uses it, and the harm if it is down overnight. A help article page being down for a night is an annoyance. If the system that matches riders with drivers is down for a night, people are stranded.",
     "Each service gets a [[support-tier|support tier]]. A common pattern is tier 1 for round-the-clock response, tier 2 for business hours only, and tier 3 for best effort.",
-    "The product lead agrees on the tier with the service owner, including what customers should do if it breaks out of hours.",
-    "Where any service needs tier 1, leadership and HR settle how [[on-call|on-call]] time is paid. Google offers either cash or [[time-off-in-lieu|time off in lieu]], capped as a share of salary.",
+    "The product lead agrees on the tier with the business owner, including what customers should do if it breaks out of hours. The technology executive decides which services, if any, get tier 1.",
+    "Where any service needs tier 1, the technology executive decides how [[on-call|on-call]] time is paid, and HR approves it. Google offers either cash or [[time-off-in-lieu|time off in lieu]], capped as a share of salary.",
     "The hours go into the service catalog so support and the team see the same answer.",
     "If there is a [[rotation|rotation]], it is set up in the paging tool with a weekly handoff.",
     "Alert routing follows the tier. Tier 1 alerts page the person [[on-call|on call]]. Tier 2 alerts open a ticket for the next working morning."
@@ -209,7 +217,7 @@
    "answer": "A written policy let the team cover business bookings during a large conference week without turning every service into a 24/7 promise.",
    "story": [
     "The head of Larkway for Business signs a contract to handle airport rides for a large industry conference. Hundreds of attendees will book rides for early on Saturday and Sunday, when the business booking team has no on-call cover.",
-    "The product lead checks the policy. The business booking portal has on-call cover on weekdays only, from 3am to midnight, but the conference makes this weekend different. The product lead, the head of Larkway for Business and the CTO agree on a time-limited tier 1 for that weekend only, with one developer [[on-call|on call]] and the tech lead as backup, both paid under the rules HR approved.",
+    "The product lead checks the policy. The business booking portal has on-call cover on weekdays only, from 3am to midnight, but the conference makes this weekend different. The product lead and the head of Larkway for Business ask for tier 1, and the CTO agrees to it for that weekend only, with one developer [[on-call|on call]] and the tech lead as backup, both paid under the rules HR approved.",
     "At 4:50am on Saturday the portal's ride list fails to load for the conference organizer. The developer [[on-call|on call]] is out of signal, so after ten minutes the paging tool calls the tech lead, who follows the runbook. The list is back by 5:15am. The rest of the weekend is quiet.",
     "On Monday the portal returns to weekday cover. That same weekend the monthly invoice export also had a problem; it waited until Monday morning, as its catalog entry said it would, and support had a prepared answer for anyone who asked.",
     "Without the policy, either nobody would have covered the conference, or every service would have quietly become a weekend duty for the same two developers."
@@ -306,11 +314,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "IT executive",
+  "owner": "Technology executive",
   "last_reviewed": "2026-12-24",
   "review_every_months": 6,
   "facts_to_recheck": []
@@ -327,12 +339,12 @@
   "travels": "Practice travels"
  },
  "roles": {
-  "does": "dcio",
+  "decides": "te",
+  "does": "pl",
+  "approves": "hr",
   "works_with": [
    "tm",
-   "hr",
-   "dso",
-   "pl"
+   "bo"
   ]
  },
  "fit": {
@@ -368,7 +380,7 @@
    },
    {
     "kind": "Written rule",
-    "text": "Which services, if any, page someone out of hours, and the harm that justifies it. Leadership and HR have agreed to it and look at it again each year."
+    "text": "Which services, if any, page someone out of hours, and the harm that justifies it. The technology executive has decided it, HR has approved it, and both look at it again each year."
    },
    {
     "kind": "Written rule",

@@ -6,7 +6,7 @@
  "name": "Design system setup and theme",
  "what": "One design system set up for every service: installed as a shared package, themed with the brand, with a named owner and one way to ask for changes",
  "needed_by": "First 90 days",
- "owner_role": "Designer and researcher",
+ "owner_role": "Designer",
  "notes": "Review suggested combining with 2.6, 2.12, 2.19",
  "risk": {
   "level": "Medium",
@@ -88,19 +88,19 @@
    "after": "The developer uses the system's button, which already carries the brand color from the [[theme-settings|theme file]]."
   },
   "who": {
-   "answer": "The design lead owns it, developers maintain the theme [[package|package]], and every project uses it without having to think about it.",
+   "answer": "The designer decides where the theme lives and how services get it, a developer sets it up and maintains the [[package|package]], communications approves the colors and fonts, and every project uses it without having to think about it.",
    "personas": [
     {
-     "role": "Designer and researcher",
+     "role": "Designer",
      "icon": "shield",
-     "interaction": "as [[design-system|design system]] owner, decides on [[change-request|change requests]]",
+     "interaction": "decides where the theme lives and, as [[design-system|design system]] owner, decides on [[change-request|change requests]]",
      "cares": "That the system stays consistent without blocking the team.",
      "frequency": "Weekly"
     },
     {
      "role": "Developer",
      "icon": "code",
-     "interaction": "configures the theme and upgrades the [[public-design-system|public design system]]",
+     "interaction": "sets up the theme and upgrades the [[public-design-system|public design system]]",
      "cares": "One [[package|package]] to install, and upgrades that do not break screens.",
      "frequency": "Every release"
     },
@@ -112,7 +112,7 @@
      "frequency": "Daily"
     },
     {
-     "role": "Communications and web",
+     "role": "Communications",
      "icon": "building",
      "interaction": "approves the colors and fonts in the theme",
      "cares": "That the brand is applied correctly.",
@@ -221,7 +221,7 @@
     "Eight months after adoption, Larkway's communications team updates the brand and moves the primary teal to a bluer shade with the same [[contrast|contrast]]. Three web services use the theme: rider booking, scheduled rides for business and driver sign-up.",
     "Because the color lives only in the [[theme-settings|theme settings file]], a developer changes one value, compiles, and publishes a new minor version of the [[package|shared package]]. Each service updates the [[package|package]] in a small [[pull-request|pull request]].",
     "The same month, a developer on driver sign-up asks for a multi-file upload [[component|component]] for license photos. They file a [[change-request|change request]]. The [[design-system|design system]] owner checks the [[public-design-system|public design system]], finds its file input already supports several files, and shows them how. The request is closed without new code.",
-    "All three services show the new teal by the end of the day. The communications lead checks each one and signs off.",
+    "All three services show the new teal by the end of the day. The communications lead checks each one and approves it.",
     "Without the shared theme, the teal would have been hard-coded in dozens of places in each service, and the driver team would have built its own upload [[component|component]]."
    ],
    "timeline": [
@@ -243,7 +243,7 @@
     },
     {
      "when": "4pm",
-     "what": "Communications signs off on all three"
+     "what": "Communications approves all three"
     }
    ]
   },
@@ -366,11 +366,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "Designer and researcher",
+  "owner": "Designer",
   "last_reviewed": "2026-12-25",
   "review_every_months": 6,
   "facts_to_recheck": []
@@ -387,11 +391,10 @@
   "travels": "Practice travels"
  },
  "roles": {
-  "does": "dr",
-  "works_with": [
-   "comms",
-   "dev"
-  ]
+  "decides": "ds",
+  "does": "dev",
+  "approves": "comms",
+  "works_with": []
  },
  "fit": {
   "applies_if": {},

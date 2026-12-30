@@ -6,7 +6,7 @@
  "name": "Dependency and image scanning",
  "what": "Libraries and container images are checked for known flaws and kept up to date, serious flaws stop a release, and runtimes are upgraded before support ends",
  "needed_by": "Before first launch",
- "owner_role": "Developer",
+ "owner_role": "Tech lead",
  "notes": "How fast each kind of flaw must be fixed is a separate choice: 7.10",
  "risk": {
   "level": "High",
@@ -90,7 +90,7 @@
    "after": "The March flaw is flagged the next day, and the image is rebuilt with the fix."
   },
   "who": {
-   "answer": "The tech lead and platform lead set the rules, developers merge the fixes, security staff watch what stays open, and the service owner accepts any risk that must wait.",
+   "answer": "The tech lead decides how updates get merged and what stops a release, developers merge the fixes, the platform lead keeps the scans and images current, the security lead watches what stays open, and the business owner accepts any risk that must wait.",
    "personas": [
     {
      "role": "Developer",
@@ -102,26 +102,26 @@
     {
      "role": "Tech lead",
      "icon": "gear",
-     "interaction": "sets the update schedule and runtime plan",
+     "interaction": "decides how updates merge and what stops a release",
      "cares": "A flow of updates the team can keep up with.",
      "frequency": "Monthly"
     },
     {
-     "role": "Platform and operations lead",
+     "role": "Platform lead",
      "icon": "cloud",
-     "interaction": "sets what stops a release and rebuilds images",
+     "interaction": "sets up the scans in the pipeline and rebuilds images",
      "cares": "That nothing critical goes live.",
      "frequency": "Weekly"
     },
     {
-     "role": "IT security",
+     "role": "Security lead",
      "icon": "shield",
      "interaction": "reads open findings and exceptions",
      "cares": "That every exception has an owner and an end date.",
      "frequency": "Monthly"
     },
     {
-     "role": "Service owner",
+     "role": "Business owner",
      "icon": "building",
      "interaction": "accepts the risk when a fix must wait",
      "cares": "Not reading about their service in a breach notice.",
@@ -196,7 +196,7 @@
     "With continuous scanning turned on, the [[container-registry|container registry]] checks stored images again as new flaws are published. When one matches, the team rebuilds. Many teams also rebuild every image weekly."
    ],
    "edge_cases": [
-    "What if there is no fix yet, or the update breaks something? Record an exception with a reason, an owner and an end date. The service owner accepts the risk in writing (7.10).",
+    "What if there is no fix yet, or the update breaks something? Record an exception with a reason, an owner and an end date. The business owner accepts the risk in writing (7.10).",
     "What if a running image stops being checked? Some registries stop checking images that have not been pushed, pulled or run for a set time, often 7 to 30 days. Look up the rule.",
     "What if the scanner is attacked? In March 2026, attackers published a malicious [[trivy|Trivy]] release and moved the tags of its GitHub Action. Pin the action to a commit ID and the scanner to an exact version, keep both current, and give them few secrets (5.6).",
     "What if an AI agent asks for a package that does not exist? It happens: in one study, the commercial models tested invented at least 5 percent of the package names they suggested, and an attacker can publish harmful code under such a name. A scanner may find nothing wrong, which is why a person checks first.",
@@ -391,6 +391,10 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
@@ -412,9 +416,10 @@
   "travels": "Stays in software"
  },
  "roles": {
+  "decides": "tl",
   "does": "dev",
+  "approves": "",
   "works_with": [
-   "tl",
    "plat",
    "sec"
   ]

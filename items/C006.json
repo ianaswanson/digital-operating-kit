@@ -6,7 +6,7 @@
  "name": "Discovery before build",
  "what": "Each project starts by learning who has the problem and their whole journey, then makes a go or no-go call",
  "needed_by": "Before first launch",
- "owner_role": "Designer and researcher",
+ "owner_role": "Product lead",
  "notes": "",
  "risk": {
   "level": "Medium",
@@ -84,10 +84,17 @@
    "after": "Discovery finds the sign-up page is the barrier, and a clearer page ships in six weeks."
   },
   "who": {
-   "answer": "The designer and researcher leads it, developers and data staff join to check feasibility, and the business owner makes the go or no-go call.",
+   "answer": "The product lead decides how much discovery each project gets, the user researcher does the work, developers and data staff join to check feasibility, and the business owner makes the go or no-go call.",
    "personas": [
     {
-     "role": "Designer and researcher",
+     "role": "Product lead",
+     "icon": "list",
+     "interaction": "decides how much discovery a project gets, and sets its goal and time box",
+     "cares": "Enough evidence to choose well, without endless study.",
+     "frequency": "Every new project"
+    },
+    {
+     "role": "User researcher",
      "icon": "search",
      "interaction": "plans and runs interviews and [[journey-map|journey mapping]]",
      "cares": "Hearing from the people least served today, not just the easiest to reach.",
@@ -108,16 +115,16 @@
      "frequency": "During discovery"
     },
     {
-     "role": "Service owner",
+     "role": "Business owner",
      "icon": "building",
-     "interaction": "as the business owner, makes the go or no-go decision",
+     "interaction": "makes the go or no-go decision",
      "cares": "That the money and people's time go to something that will work.",
      "frequency": "End of each discovery"
     }
    ]
   },
   "how": {
-   "answer": "The team sets a goal and a time box, questions the requested solution, researches users and constraints, maps the whole journey, considers options that need no new software, and presents findings for a go, pivot or stop decision.",
+   "answer": "The product lead sets a goal and a time box, and the team questions the requested solution, researches users and constraints, maps the whole journey, considers options that need no new software, and presents findings for a go, pivot or stop decision.",
    "zones": [
     "Kickoff",
     "Research",
@@ -182,7 +189,7 @@
     }
    ],
    "walk": [
-    "The team agrees on one clear goal for discovery and a fixed time box, typically four to eight weeks, shorter when the risk is low.",
+    "The product lead sets one clear goal for discovery and a fixed time box, typically four to eight weeks, shorter when the risk is low.",
     "They rewrite the request as a problem. \"Build an app for office managers\" becomes \"office managers find it hard to set up a company account.\" Out-of-scope areas are written down.",
     "Researchers interview 8 to 12 people affected, deliberately including people with disabilities, low digital skills or limited English.",
     "In parallel, developers and data staff look at constraints: laws, contracts, records rules, existing systems, data quality. Each is marked hard or changeable. For a product people pay for, the product lead also checks what customers use today and whether they would pay to switch.",
@@ -216,7 +223,7 @@
    "answer": "At Larkway, discovery on a request for a business booking app found the real barrier was billing terms nobody could understand, and a much smaller fix solved it.",
    "story": [
     "The Head of Larkway for Business asks for a mobile app so office managers at client companies can book airport rides for their staff. The team starts a six-week discovery instead of building.",
-    "The designer and researcher interviews ten office and travel managers, including one who uses a screen reader and two who work mainly in Spanish. Almost all book travel from a laptop at work. The data lead finds that a third of business accounts started last quarter were never finished.",
+    "The user researcher interviews ten office and travel managers, including one who uses a screen reader and two who work mainly in Spanish. Almost all book travel from a laptop at work. The data lead finds that a third of business accounts started last quarter were never finished.",
     "Mapping the journey shows where people stop: a page explaining monthly invoicing and cancellation charges, written in contract language, makes managers unsure what they are agreeing to. Several give up there. The developer confirms the existing web sign-up can show a short plain summary and a five-question setup check without a rebuild.",
     "At the readout, the team presents three options: the original app, a rewritten billing page with a setup check, or both. The Head of Larkway for Business, as business owner, chooses the rewrite and setup check and stops the app.",
     "The fix ships in five weeks. Without discovery, the team would have spent months on an app for a problem that happened on laptops, on a page the app would not have changed."
@@ -321,6 +328,10 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
@@ -342,12 +353,12 @@
   "travels": "Practice travels"
  },
  "roles": {
-  "does": "dr",
+  "decides": "pl",
+  "does": "ur",
+  "approves": "",
   "works_with": [
-   "pl",
-   "dso",
+   "bo",
    "dev",
-   "res",
    "dl"
   ]
  },

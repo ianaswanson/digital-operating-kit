@@ -88,19 +88,19 @@
    "after": "Both download the same monthly file from the portal, with a dictionary explaining each column."
   },
   "who": {
-   "answer": "The data lead runs publishing, dataset owners approve each release, the records officer advises, and the public, press and partners use the result.",
+   "answer": "The data lead decides which datasets to publish and prepares each release, dataset owners approve each new dataset, the privacy lead checks that nobody can be picked out, and the public, press and partners use the result.",
    "personas": [
     {
      "role": "Data lead",
      "icon": "flag",
-     "interaction": "runs the portal and the release schedule",
+     "interaction": "decides what to publish and keeps the schedule",
      "cares": "Releases that are on time and safe.",
      "frequency": "Weekly"
     },
     {
-     "role": "Service owner",
+     "role": "Business owner",
      "icon": "building",
-     "interaction": "signs off each new dataset",
+     "interaction": "approves each new dataset",
      "cares": "That the data is fair, correct and explained.",
      "frequency": "Each new dataset"
     },
@@ -112,9 +112,9 @@
      "frequency": "Weekly"
     },
     {
-     "role": "Records and privacy",
+     "role": "Privacy lead",
      "icon": "doc",
-     "interaction": "advises on records and privacy rules",
+     "interaction": "checks that nobody can be picked out",
      "cares": "That publishing fits public records law and protects people.",
      "frequency": "A few times a year"
     },
@@ -128,7 +128,7 @@
    ]
   },
   "how": {
-   "answer": "The team chooses datasets, checks each is public and documented, automates an extract on a schedule, and publishes it to the portal with standard metadata.",
+   "answer": "The data lead chooses datasets, and the team checks each is public and documented, automates an extract on a schedule, and publishes it to the portal with standard metadata.",
    "zones": [
     "Choose and check",
     "Pipeline",
@@ -158,7 +158,7 @@
     {
      "zone": 0,
      "icon": "check",
-     "title": "Owner signs off",
+     "title": "Ask the owner",
      "detail": "First release approved",
      "arrow": "approve",
      "person": "Owner approves"
@@ -193,7 +193,7 @@
     }
    ],
    "walk": [
-    "The team picks datasets to publish, often starting with the ones people ask for most.",
+    "The data lead picks datasets to publish, often starting with the ones people ask for most.",
     "Each one must be classified as public. If the source is confidential, a public version is made. Removing names is not enough, because a date, a place and a rare detail can still point to one person. The team combines small groups, rounds dates and locations, then tests whether anyone could be picked out by matching the file with other public data. It also looks for security risks, such as alarm details.",
     "The team checks it has the right to release all of it, since parts bought from a vendor or shared by another body may not be theirs to publish. Then each dataset gets a plain description, a [[data-dictionary|data dictionary]], an update schedule and an open [[license|license]] that says how people may reuse it.",
     "The dataset's owner approves the first release.",
@@ -226,7 +226,7 @@
    "answer": "Publishing monthly building permit data on a schedule replaced dozens of email requests to the City of Alder Falls with one documented download.",
    "story": [
     "Alder Falls' digital services team receives about four requests a month for building permit data: from contractors, a local newspaper, a university researcher and the county. Each is exported by hand from the permits system, slightly differently.",
-    "The data lead proposes publishing it monthly. The records and privacy officer reviews the fields: applicants' names and phone numbers are removed, and permit address, type, value and issue date stay, because the city already treats them as public. A developer writes a description and a [[data-dictionary|data dictionary]] that explains each permit type and that values are in dollars.",
+    "The data lead decides to publish it monthly. The records and privacy officer reviews the fields: applicants' names and phone numbers are removed, and permit address, type, value and issue date stay, because the city already treats them as public. The data lead writes a description and a [[data-dictionary|data dictionary]] that explains each permit type and that values are in dollars.",
     "The permits manager, as owner, approves. A [[data-pipeline|pipeline]] now publishes a CSV and a map file on the fifth of each month, after quality checks pass and a check confirms no applicant contact fields are included.",
     "Requests drop to almost none. When a contractor spots that one month's roofing permit count looks wrong, they use the contact link, the team confirms a coding error upstream, and a corrected file is posted with a note.",
     "Without publishing, the city would still be answering the same request by hand every week, each time risking a different answer."
@@ -348,6 +348,10 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
@@ -371,10 +375,13 @@
   "travels": "As code: machine-enforced"
  },
  "roles": {
+  "decides": "dl",
   "does": "dl",
+  "approves": "",
   "works_with": [
-   "dso",
+   "bo",
    "rec",
+   "priv",
    "dev"
   ]
  },

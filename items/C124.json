@@ -6,7 +6,7 @@
  "name": "Team handbook",
  "what": "The written way of working the team adopts: meetings, review rules, tools and links to its other guides",
  "needed_by": "First 90 days",
- "owner_role": "Tech lead",
+ "owner_role": "Team manager",
  "notes": "The decisions from the design workshop are a good starting point. Review suggested combining with 9.14",
  "risk": {
   "level": "Low",
@@ -89,12 +89,12 @@
    "after": "They read one page on review rules, then propose a fix to a confusing line in their first week."
   },
   "who": {
-   "answer": "The tech lead keeps it tidy, every team member edits it, and new hires and partners read it.",
+   "answer": "The team manager decides where the handbook lives and how rules change, the tech lead usually keeps it tidy, every team member edits it, and new hires and partners read it.",
    "personas": [
     {
      "role": "Tech lead",
      "icon": "people",
-     "interaction": "maintains it and approves changes",
+     "interaction": "keeps it up to date and checks each change",
      "cares": "That each page is current and short.",
      "frequency": "Weekly"
     },
@@ -106,11 +106,11 @@
      "frequency": "Monthly"
     },
     {
-     "role": "Designer and researcher",
-     "icon": "search",
-     "interaction": "writes the research and design pages",
-     "cares": "That research practice is part of how the team works, not an extra.",
-     "frequency": "Monthly"
+     "role": "Team manager",
+     "icon": "people",
+     "interaction": "decides where it lives and how a rule changes",
+     "cares": "That everyone can find the rules and propose a better one.",
+     "frequency": "At setup, then yearly"
     },
     {
      "role": "Data engineer",
@@ -120,7 +120,7 @@
      "frequency": "First weeks"
     },
     {
-     "role": "Service owner",
+     "role": "Business owner",
      "icon": "building",
      "interaction": "reads how to work with the team",
      "cares": "Knowing how to request work and what to expect.",
@@ -227,7 +227,7 @@
   "example": {
    "answer": "A [[retrospective|retrospective]] fix to slow reviews at Larkway became a handbook rule, and the history later explained it to a confused new hire.",
    "story": [
-    "The team building scheduled rides for business started its handbook with five short pages on the rules it already followed. In month three, a [[retrospective|retrospective]] found that reviews on the booking service often waited three days to start.",
+    "The team building scheduled rides for business started its handbook with five short pages on the rules it already followed. The team manager chose to keep it beside the code. In month three, a [[retrospective|retrospective]] found that reviews on the booking service often waited three days to start.",
     "The team agreed that someone would start each review within one working day, and that the author would post the link in team chat. The developer edited the code review page and opened a [[pull-request|pull request]]. Two teammates approved and it merged the same afternoon.",
     "Review waits dropped to under a day within two weeks. The tech lead noted it in the next [[retrospective|retrospective]].",
     "In month seven, the newly hired data engineer asked why reviews were treated as so urgent. Instead of a long explanation, the tech lead linked the [[pull-request|pull request]] that changed the rule, with the original problem in its description.",
@@ -265,7 +265,7 @@
    {
     "slug": "team-charter",
     "term": "Team charter",
-    "def": "A short document, signed off by leadership, stating why the team exists, who it serves and what work it does and does not take on."
+    "def": "A short document, approved by leadership, stating why the team exists, who it serves and what work it does and does not take on."
    },
    {
     "slug": "onboarding-guide",
@@ -333,11 +333,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "Tech lead",
+  "owner": "Team manager",
   "last_reviewed": "2026-12-24",
   "review_every_months": 6,
   "facts_to_recheck": []
@@ -354,10 +358,14 @@
   "travels": "As code: reviewed text"
  },
  "roles": {
-  "does": "tl",
+  "decides": "tm",
+  "does": "pick:tl",
+  "approves": "",
+  "note": "One person keeps it tidy; everyone edits.",
   "works_with": [
    "dev",
-   "dr"
+   "ur",
+   "ds"
   ]
  },
  "fit": {

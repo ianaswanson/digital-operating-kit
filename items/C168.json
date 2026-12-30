@@ -6,7 +6,7 @@
  "name": "Fallback when AI fails",
  "what": "The service still works, or fails safely, when the model is wrong or down",
  "needed_by": "Before first launch",
- "owner_role": "Tech lead",
+ "owner_role": "Product lead",
  "notes": "",
  "risk": {
   "level": "High",
@@ -86,17 +86,17 @@
    "after": "The gateway moves calls to a backup, and when that is busy too, the app prices rides with the old fixed rate table."
   },
   "who": {
-   "answer": "The tech lead designs it, the on-call responder triggers it, the product lead approves the degraded version, and customers rely on it without knowing it exists.",
+   "answer": "The product lead decides what users get when the AI fails, the tech lead designs and builds it, the person on call triggers it, and customers rely on it without knowing it exists.",
    "personas": [
     {
      "role": "Tech lead",
      "icon": "gear",
-     "interaction": "designs the fallback chain and its triggers",
+     "interaction": "designs and builds the fallback chain and its triggers",
      "cares": "That every failure has a safe outcome.",
      "frequency": "Each AI feature"
     },
     {
-     "role": "On-call responder",
+     "role": "Person on call",
      "icon": "alert",
      "interaction": "flips the flag during an incident",
      "cares": "A switch that works in one step.",
@@ -105,7 +105,7 @@
     {
      "role": "Product lead",
      "icon": "flag",
-     "interaction": "approves what the degraded service looks like",
+     "interaction": "decides what the degraded service looks like",
      "cares": "That the fallback still meets customers' needs.",
      "frequency": "Before launch"
     },
@@ -182,7 +182,7 @@
     "The call goes to the [[gateway|gateway]], which holds a list of model deployments in priority order.",
     "The app waits only a set time, such as ten seconds, for an answer. If the primary is too slow, returns errors or sends a rate-limit response, a [[circuit-breaker|circuit breaker]] rule stops sending it traffic for a set time.",
     "Calls move to the next deployment in the list, often the same model in another region or on another cloud, so answers stay consistent.",
-    "If every model fails or takes too long, the app moves to the non-AI path by itself: it prices rides from the fixed rate table it used before AI. If the models answer but the answers are bad, the on-call responder turns the flag off and customers get the same path.",
+    "If every model fails or takes too long, the app moves to the non-AI path by itself: it prices rides from the fixed rate table it used before AI. If the models answer but the answers are bad, the person on call turns the flag off and customers get the same path.",
     "In every state, the app shows a way to reach a person."
    ],
    "edge_cases": [
@@ -211,8 +211,8 @@
    "story": [
     "On the Monday after a holiday weekend, many companies are booking staff airport rides for the week. At 10am the primary model region starts returning errors.",
     "Within a minute the [[circuit-breaker|circuit breaker]] trips and the [[gateway|gateway]] sends calls to the backup deployment in a second region. Prices continue, a little slower.",
-    "At 10:40 the backup hits its [[rate-limit|rate limit]] too. The app switches by itself to the fixed rate table, with a note that standard rates are in use, and the business desk chat link. The monitoring alert reaches the on-call responder, who turns the [[feature-flag|feature flag]] off from a phone so the service does not jump back and forth while the provider recovers.",
-    "At 12:15 the provider recovers. The responder turns the flag back on, and the incident note records two hours of reduced service with no outage.",
+    "At 10:40 the backup hits its [[rate-limit|rate limit]] too. The app switches by itself to the fixed rate table, with a note that standard rates are in use, and the business desk chat link. The monitoring alert reaches the person on call, who turns the [[feature-flag|feature flag]] off from a phone so the service does not jump back and forth while the provider recovers.",
+    "At 12:15 the provider recovers. The person on call turns the flag back on, and the incident note records two hours of reduced service with no outage.",
     "Without the fallback, bookers would have seen a broken page all morning on one of the busiest booking days of the quarter."
    ],
    "timeline": [
@@ -301,11 +301,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "Tech lead",
+  "owner": "Product lead",
   "last_reviewed": "2026-12-24",
   "review_every_months": 6,
   "facts_to_recheck": []
@@ -322,10 +326,11 @@
   "travels": "Stays in software"
  },
  "roles": {
+  "decides": "pl",
   "does": "tl",
+  "approves": "",
   "works_with": [
-   "pl",
-   "oc"
+   "dev"
   ]
  },
  "fit": {
@@ -367,7 +372,7 @@
    },
    {
     "kind": "Setting",
-    "text": "An off switch for the AI that the on-call responder can use without a new release."
+    "text": "An off switch for the AI that the person on call can use without a new release."
    },
    {
     "kind": "Tool",

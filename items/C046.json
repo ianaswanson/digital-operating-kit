@@ -87,12 +87,12 @@
    "after": "The service is created from the template in an hour and has alerts, scanning and a test deploy before lunch."
   },
   "who": {
-   "answer": "The tech lead maintains the template, developers create services from it, and everyone who later supports those services benefits.",
+   "answer": "The tech lead decides what the template includes, one named person, often the tech lead, keeps it current, developers create services from it, and everyone who later supports those services benefits.",
    "personas": [
     {
      "role": "Tech lead",
      "icon": "gear",
-     "interaction": "builds and updates the template",
+     "interaction": "decides what goes in, and builds and updates the template",
      "cares": "That the standards are in files, not just documents.",
      "frequency": "Monthly"
     },
@@ -111,14 +111,14 @@
      "frequency": "A few times a year"
     },
     {
-     "role": "IT security",
+     "role": "Security lead",
      "icon": "shield",
      "interaction": "reviews the template once instead of each service",
      "cares": "That every service starts with scanning turned on.",
      "frequency": "When the template changes"
     },
     {
-     "role": "On-call responder",
+     "role": "Person on call",
      "icon": "alert",
      "interaction": "finds logs and health checks in the same place at night",
      "cares": "That every service logs and alerts the same way.",
@@ -330,6 +330,10 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
@@ -351,7 +355,10 @@
   "travels": "Stays in software"
  },
  "roles": {
-  "does": "tl",
+  "decides": "tl",
+  "does": "pick:tl",
+  "approves": "",
+  "note": "One named person keeps the template current.",
   "works_with": [
    "dev",
    "sec"

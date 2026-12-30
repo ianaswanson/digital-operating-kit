@@ -6,7 +6,7 @@
  "name": "Agent identities",
  "what": "Agents act under their own scoped accounts, not a person's login or token",
  "needed_by": "First 90 days",
- "owner_role": "Platform and operations lead",
+ "owner_role": "Security lead",
  "notes": "",
  "risk": {
   "level": "High",
@@ -83,10 +83,10 @@
    "after": "The agent's own [[github-app|code host app]] can read code but not change it, so the delete fails and no person is blamed."
   },
   "who": {
-   "answer": "The platform lead creates and scopes identities, a named sponsor answers for each agent, and security reviews access.",
+   "answer": "The security lead decides the rules for agent accounts, the platform lead creates each one, and a named sponsor answers for each agent.",
    "personas": [
     {
-     "role": "Platform and operations lead",
+     "role": "Platform lead",
      "icon": "key",
      "interaction": "creates identities and sets their permissions",
      "cares": "Giving only the access the job needs, without breaking it.",
@@ -95,14 +95,14 @@
     {
      "role": "Product lead",
      "icon": "person",
-     "interaction": "named as the human sponsor responsible for an agent",
+     "interaction": "is the named sponsor who answers for an agent",
      "cares": "Knowing what their agent can do and when it runs.",
      "frequency": "Monthly"
     },
     {
-     "role": "IT security",
+     "role": "Security lead",
      "icon": "shield",
-     "interaction": "reviews agent access",
+     "interaction": "sets the rules and reviews agent access",
      "cares": "That no agent holds more access than its tier allows.",
      "frequency": "Quarterly"
     },
@@ -114,7 +114,7 @@
      "frequency": "Daily"
     },
     {
-     "role": "Records and privacy",
+     "role": "Records lead",
      "icon": "doc",
      "interaction": "checks what each agent touched for audits and legal requests",
      "cares": "Telling agent actions from staff actions.",
@@ -265,7 +265,7 @@
    {
     "slug": "sponsor",
     "term": "Sponsor",
-    "def": "The named person responsible for an agent identity, who confirms it is still needed and answers for what it does."
+    "def": "The named person who answers for an agent identity and what it does, and confirms it is still needed."
    },
    {
     "slug": "conditional-access",
@@ -319,11 +319,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "Platform and operations lead",
+  "owner": "Security lead",
   "last_reviewed": "2026-12-24",
   "review_every_months": 6,
   "facts_to_recheck": []
@@ -340,9 +344,10 @@
   "travels": "As code: machine-enforced"
  },
  "roles": {
+  "decides": "sec",
   "does": "plat",
+  "approves": "",
   "works_with": [
-   "sec",
    "pl"
   ]
  },

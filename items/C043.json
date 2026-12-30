@@ -30,7 +30,7 @@
   "name": "Technical strategy and stack",
   "what": {
    "answer": "A technical strategy is a one-page note that says what the team optimizes for, which languages and cloud services are approved for new work, and how to ask for an exception.",
-   "category": "It is a short governance document owned by the tech lead or CTO. It sits above individual [[adr|decision records]], which explain single choices, and next to the company's security rules and any limits customers or the cloud provider set, which it must fit inside. It names the default database; who runs and upgrades it is databases and data services (5.21).",
+   "category": "It is a short governance document decided and written by the tech lead. It sits above individual [[adr|decision records]], which explain single choices, and next to the company's security rules and any limits customers or the cloud provider set, which it must fit inside. It names the default database; who runs and upgrades it is databases and data services (5.21).",
    "analogy": "It is like a town's building rules: most plans that follow them go straight ahead, some need a review, and the rules say how to ask for an exception.",
    "analogy_breaks": "Building rules change slowly, but a technology list should be reviewed every few months because tools and prices change quickly."
   },
@@ -85,12 +85,12 @@
    "after": "The service uses the approved stack, and the handover checklist already covers it."
   },
   "who": {
-   "answer": "The tech lead writes it with the engineers, IT security checks it fits the company's security rules, and every builder, human or agent, works within it.",
+   "answer": "The tech lead decides the stack and writes the page with the engineers, the security lead approves it against the company's security rules, and every builder, human or agent, works within it.",
    "personas": [
     {
      "role": "Tech lead",
      "icon": "doc",
-     "interaction": "writes it and reviews it each quarter",
+     "interaction": "decides the stack, writes the page and reviews it each quarter",
      "cares": "Few enough choices that the team can support them well.",
      "frequency": "Quarterly"
     },
@@ -109,7 +109,7 @@
      "frequency": "Monthly"
     },
     {
-     "role": "IT security",
+     "role": "Security lead",
      "icon": "shield",
      "interaction": "checks it against the security rules and approves it",
      "cares": "That every approved tool can be patched and monitored.",
@@ -151,7 +151,8 @@
      "icon": "list",
      "title": "List the stack",
      "detail": "Language, hosting, data, CI",
-     "arrow": "write"
+     "arrow": "write",
+     "person": "Security lead approves"
     },
     {
      "zone": 1,
@@ -186,7 +187,7 @@
    "walk": [
     "The team names what it optimizes for, in order. For example: easy on-call support, low running cost, accessible by default. Cloud providers' well-architected frameworks, such as Microsoft's with its five areas of reliability, security, cost, operations and performance, are a useful checklist of what to weigh.",
     "The tech lead checks the outer limits first, such as security rules and what business customers' contracts require, so the strategy only narrows what is already allowed.",
-    "The page lists one default for each layer: language, web framework, hosting service, database, [[ci|pipeline]] tool.",
+    "The page lists one default for each layer: language, web framework, hosting service, database, [[ci|pipeline]] tool. The security lead approves the page before it is used.",
     "Tools are sorted into rings, borrowing the shape of the Thoughtworks [[tech-radar|Technology Radar]]: adopt for defaults, trial for approved pilots, assess for things to watch, caution for things to avoid in new work.",
     "A new project starts from the [[service-template|service template]], which already uses the default stack.",
     "If the default does not fit, the developer writes a one-page [[adr|decision record]] saying why. The tech lead approves or declines it, and the record stays in the [[repository|repository]].",
@@ -321,6 +322,10 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
@@ -342,12 +347,13 @@
   "travels": "Practice travels"
  },
  "roles": {
+  "decides": "tl",
   "does": "tl",
+  "approves": "sec",
   "works_with": [
-   "arch",
-   "dcio",
-   "dev",
-   "sec"
+   "cit",
+   "te",
+   "dev"
   ]
  },
  "fit": {

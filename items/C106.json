@@ -6,7 +6,7 @@
  "name": "Vulnerability response and reporting",
  "what": "How fast critical and high findings are fixed, and a public page where outsiders can report a flaw",
  "needed_by": "First 90 days",
- "owner_role": "Tech lead",
+ "owner_role": "Security lead",
  "notes": "",
  "risk": {
   "level": "High",
@@ -89,12 +89,12 @@
    "after": "The same alert gets an owner the same day and is fixed within the week."
   },
   "who": {
-   "answer": "The tech lead owns the deadlines, developers fix the findings, a named person answers outside reports, and whoever leads security watches the overall picture.",
+   "answer": "The security lead decides the deadlines, the tech lead sorts the findings and keeps them on time, developers fix them, and a named person answers outside reports.",
    "personas": [
     {
      "role": "Tech lead",
      "icon": "shield",
-     "interaction": "sets deadlines and triages findings",
+     "interaction": "triages findings and tracks them against the deadlines",
      "cares": "That nothing critical sits open.",
      "frequency": "Weekly"
     },
@@ -113,14 +113,14 @@
      "frequency": "Rarely"
     },
     {
-     "role": "IT security",
+     "role": "Security lead",
      "icon": "eye",
-     "interaction": "reviews overdue findings",
+     "interaction": "decides the deadlines, and reviews overdue findings",
      "cares": "One view of open risk across teams.",
      "frequency": "Monthly"
     },
     {
-     "role": "Service owner",
+     "role": "Business owner",
      "icon": "building",
      "interaction": "approves any accepted delay",
      "cares": "Knowing when a risk is being carried and why.",
@@ -190,10 +190,10 @@
     "A [[dependency-scanner|dependency scanner]] compares the packages a [[repository|repository]] uses with a database of published advisories and raises an alert when one has a known flaw. Code scanning tools look for flaws in the team's own code.",
     "An outsider finds the reporting route through a [[security-txt|security.txt]] file on the website, or through the code host's private route on a public repository, such as GitHub private vulnerability reporting or a GitLab confidential issue. If the company already has a disclosure page, the team links to it.",
     "The tech lead sets a severity, often starting from the [[cvss|CVSS]] score and adjusting for whether the flaw is reachable in this service and whether it is being exploited, for example if it is on the [[kev|Known Exploited Vulnerabilities]] list or has a high [[epss|EPSS]] score.",
-    "Each severity has a deadline the team agreed in advance. As an example, a team might choose 7 days for critical, 30 for high and 90 for medium.",
+    "Each severity has a deadline the security lead set in advance. For example, the deadlines might be 7 days for critical, 30 for high and 90 for medium.",
     "A developer fixes it, often by merging the update [[pull-request|pull request]] the scanner opens, then deploys.",
     "For outside reports, someone replies within the promised time. A template from CISA, the US government's cybersecurity agency, written for federal agencies, uses three business days. The same person keeps the reporter updated and thanks them once it is fixed.",
-    "Anything past its deadline goes on an overdue list. A delay needs the service owner to accept the risk in writing."
+    "Anything past its deadline goes on an overdue list. A delay needs the business owner to accept the risk in writing."
    ],
    "edge_cases": [
     "What if there is no fix yet? The team reduces the risk another way, such as turning off the affected feature, and records it.",
@@ -349,11 +349,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "Tech lead",
+  "owner": "Security lead",
   "last_reviewed": "2026-12-24",
   "review_every_months": 6,
   "facts_to_recheck": []
@@ -370,12 +374,13 @@
   "travels": "Practice travels"
  },
  "roles": {
+  "decides": "sec",
   "does": "tl",
+  "approves": "",
   "works_with": [
-   "sec",
    "dev",
    "legal",
-   "dso"
+   "bo"
   ]
  },
  "fit": {
@@ -421,11 +426,11 @@
    },
    {
     "kind": "Record",
-    "text": "An overdue list. Each late fix has the service owner's written acceptance."
+    "text": "An overdue list. Each late fix has the business owner's written acceptance."
    }
   ],
   "status": {
-   "have": "Alerts are on in every repository, and each severity has a deadline that is met or that the service owner has agreed in writing to miss. Outsiders can find a private way to report a flaw, and someone answers within the promised time.",
+   "have": "Alerts are on in every repository, and each severity has a deadline that is met or that the business owner has agreed in writing to miss. Outsiders can find a private way to report a flaw, and someone answers within the promised time.",
    "partial": "Only part of this works: some repositories have no alerts, fixes run late without anyone accepting it, or outsiders have no route or get no answer.",
    "missing": "There are no fix deadlines, nobody follows up on alerts, and an outsider has nowhere to report a flaw."
   },
@@ -442,11 +447,11 @@
    },
    {
     "look_at": "The overdue list",
-    "how": "Each late fix has a reason, a new date and the service owner's name.",
+    "how": "Each late fix has a reason, a new date and the business owner's name.",
     "when": "Monthly"
    }
   ],
-  "proof_example": "The test report got a reply the next morning. Both critical findings were fixed within 7 days, and eight of nine high ones within 30. The service owner accepted the late one in writing."
+  "proof_example": "The test report got a reply the next morning. Both critical findings were fixed within 7 days, and eight of nine high ones within 30. The business owner accepted the late one in writing."
  },
  "see_also": [
   {

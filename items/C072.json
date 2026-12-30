@@ -6,7 +6,7 @@
  "name": "Secrets store and rotation",
  "what": "One secrets store holds every password, key and certificate. Each has an owner and an expiry date, and is replaced on a schedule, after a leak and after someone leaves",
  "needed_by": "Before first launch",
- "owner_role": "Platform and operations lead",
+ "owner_role": "Platform lead",
  "notes": "",
  "risk": {
   "level": "High",
@@ -88,10 +88,10 @@
    "after": "The key lives only in the secrets store, has an owner and an expiry date, and was rotated the day the contractor left."
   },
   "who": {
-   "answer": "The platform lead runs the store, each secret has a named owner who rotates it, apps read from it, and auditors read its logs.",
+   "answer": "The platform lead decides where secrets live and looks after the store, each secret has a named owner who rotates it, apps read from it, and auditors read its logs.",
    "personas": [
     {
-     "role": "Platform and operations lead",
+     "role": "Platform lead",
      "icon": "key",
      "interaction": "runs the store, its access rules and alerts",
      "cares": "That every secret has an owner and an expiry.",
@@ -180,7 +180,7 @@
    ],
    "walk": [
     "The data team stores a mapping API key as a [[secret|secret]] in the [[key-vault|secrets store]] with a 90-day expiry date.",
-    "The secret is tagged with its owner, so there is always a person responsible for it.",
+    "The secret is tagged with its owner, so there is always a person to call about it.",
     "The app reads the secret at startup using its [[managed-identity|workload identity]]. No password is needed to reach the store, and the read is logged.",
     "Thirty days before expiry, the store or a small monitoring job raises a near-expiry alert, which notifies the owner or starts an automated job.",
     "The owner signs in to the mapping provider and creates a second key, leaving the first one working.",
@@ -313,11 +313,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "Platform and operations lead",
+  "owner": "Platform lead",
   "last_reviewed": "2026-12-24",
   "review_every_months": 6,
   "facts_to_recheck": []
@@ -334,7 +338,9 @@
   "travels": "As code: machine-enforced"
  },
  "roles": {
+  "decides": "plat",
   "does": "plat",
+  "approves": "",
   "works_with": [
    "sec",
    "dev",

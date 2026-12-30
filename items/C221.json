@@ -6,7 +6,7 @@
  "name": "Internal platform run as a product",
  "what": "Shared templates, pipelines, hosting and monitoring, run by a platform team as a product that other teams choose to use, with a roadmap and feedback",
  "needed_by": "First year",
- "owner_role": "Platform and operations lead",
+ "owner_role": "Technology executive",
  "notes": "",
  "risk": {
   "level": "Medium",
@@ -81,10 +81,10 @@
    "after": "The teams share one template and pipeline; the fix ships in a day."
   },
   "who": {
-   "answer": "The platform lead runs it as a product, product teams use it, the tech lead decides when to step off it, and the IT executive funds it.",
+   "answer": "The technology executive decides whether to have a platform team and funds it, the platform lead does the work and treats the platform as a product, product teams use it, and a tech lead decides when a team should step off it.",
    "personas": [
     {
-     "role": "Platform and operations lead",
+     "role": "Platform lead",
      "icon": "cloud",
      "interaction": "runs the platform and its roadmap",
      "cares": "Adoption because it is useful.",
@@ -105,9 +105,9 @@
      "frequency": "Per new service"
     },
     {
-     "role": "IT executive",
+     "role": "Technology executive",
      "icon": "money",
-     "interaction": "funds the platform team",
+     "interaction": "decides whether to have a platform team, and funds it",
      "cares": "Shown value for the cost.",
      "frequency": "Yearly"
     }
@@ -184,7 +184,7 @@
    "answer": "Larkway's platform team cut new-service setup from two weeks to an afternoon.",
    "story": [
     "By the end of its first year, Larkway has three groups of developers, working on the rider app, driver payouts and business accounts. Each sets up services its own way, and a new service takes two weeks of plumbing.",
-    "Two engineers form a platform team. They interview every group, then build one template with the pipeline, logging and alerts already wired, and document it.",
+    "The CTO decides to set up a platform team of two engineers. They interview every group, then build one template with the pipeline, logging and alerts already wired, and document it.",
     "Three months later, the rider app and business teams use it by choice. When Omar, the Business team's tech lead, starts the scheduled rides service from the template, it takes an afternoon. Because every service calls one shared pipeline rather than keeping its own copy, a security fix to the pipeline reaches both teams at once.",
     "The driver payouts team has a real reason to differ, which is recorded and reviewed each quarter. Without the platform team, the security fix would have been written three times, and each new service would still take two weeks."
    ],
@@ -270,11 +270,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "Platform and operations lead",
+  "owner": "Technology executive",
   "last_reviewed": "2026-12-24",
   "review_every_months": 6,
   "facts_to_recheck": []
@@ -291,11 +295,12 @@
   "travels": "Practice travels"
  },
  "roles": {
+  "decides": "te",
   "does": "plat",
+  "approves": "",
   "works_with": [
    "tl",
-   "dev",
-   "dcio"
+   "dev"
   ]
  },
  "fit": {

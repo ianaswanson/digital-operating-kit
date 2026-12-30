@@ -6,7 +6,7 @@
  "name": "Software bill of materials",
  "what": "A list of every component in what we ship",
  "needed_by": "First year",
- "owner_role": "Platform and operations lead",
+ "owner_role": "Platform lead",
  "notes": "",
  "risk": {
   "level": "Medium",
@@ -88,24 +88,24 @@
    "after": "The platform lead searches the stored lists on Friday afternoon and has a list of affected services in ten minutes."
   },
   "who": {
-   "answer": "The [[pipeline|pipeline]] produces it, the platform lead searches it, and security staff, procurement and business customers ask for it.",
+   "answer": "The platform lead decides the format, sets up the lists and searches them. The [[pipeline|pipeline]] makes one for each release, and security staff, procurement and business customers ask for it.",
    "personas": [
     {
-     "role": "Platform and operations lead",
+     "role": "Platform lead",
      "icon": "search",
-     "interaction": "searches the lists when a flaw is announced",
+     "interaction": "sets up the lists, and searches them when a flaw is announced",
      "cares": "A fast, complete answer to 'are we affected?'",
      "frequency": "A few times a year, urgently"
     },
     {
      "role": "Developer",
      "icon": "code",
-     "interaction": "adds the generation step to each service's [[pipeline|pipeline]]",
+     "interaction": "checks that each service's [[pipeline|pipeline]] makes its list",
      "cares": "That it adds no manual work per release.",
      "frequency": "Once per service"
     },
     {
-     "role": "IT security",
+     "role": "Security lead",
      "icon": "shield",
      "interaction": "searches it for affected parts and shows it in audits",
      "cares": "That each production release has a list on file.",
@@ -325,11 +325,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "Tech lead",
+  "owner": "Platform lead",
   "last_reviewed": "2026-12-24",
   "review_every_months": 6,
   "facts_to_recheck": [
@@ -348,7 +352,9 @@
   "travels": "Stays in software"
  },
  "roles": {
+  "decides": "plat",
   "does": "plat",
+  "approves": "",
   "works_with": [
    "sec",
    "dev"

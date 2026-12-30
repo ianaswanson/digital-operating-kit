@@ -6,7 +6,7 @@
  "name": "Procurement path for tools",
  "what": "The approved route to buy software and services, and how long it takes",
  "needed_by": "First 90 days",
- "owner_role": "IT executive",
+ "owner_role": "Procurement",
  "notes": "",
  "risk": {
   "level": "Medium",
@@ -43,7 +43,7 @@
     },
     {
      "label": "Purchasing office",
-     "relation": "picks the method",
+     "relation": "decides the route",
      "side": "left"
     },
     {
@@ -84,10 +84,10 @@
    "after": "The tool is bought through an existing cooperative contract in two weeks, with security review done in parallel."
   },
   "who": {
-   "answer": "The platform lead requests and plans purchases, purchasing and legal run the process, security checks the vendor, and finance approves spending.",
+   "answer": "Procurement decides which route each purchase takes, the platform lead requests tools and plans ahead, legal counsel reviews the terms, security checks the vendor, and finance approves spending.",
    "personas": [
     {
-     "role": "Platform and operations lead",
+     "role": "Platform lead",
      "icon": "pipeline",
      "interaction": "requests tools and keeps the purchase plan",
      "cares": "Knowing the lead time before a project depends on the tool.",
@@ -96,30 +96,30 @@
     {
      "role": "Procurement",
      "icon": "list",
-     "interaction": "picks the purchasing method",
+     "interaction": "decides the purchasing route",
      "cares": "That the method fits the law and the contract size.",
      "frequency": "Each purchase"
     },
     {
-     "role": "IT security",
+     "role": "Security lead",
      "icon": "shield",
      "interaction": "reviews the vendor's security and data handling",
      "cares": "Where resident data is stored and who can reach it.",
      "frequency": "Each new vendor"
     },
     {
-     "role": "Finance and budget",
+     "role": "Finance",
      "icon": "money",
      "interaction": "approves the budget line for the purchase",
      "cares": "That tools are shared across teams, not bought twice.",
      "frequency": "Quarterly"
     },
     {
-     "role": "IT executive",
-     "icon": "building",
-     "interaction": "owns the path and publishes lead times",
-     "cares": "That teams plan purchases before projects need them.",
-     "frequency": "Quarterly"
+     "role": "Legal counsel",
+     "icon": "doc",
+     "interaction": "reviews the terms",
+     "cares": "No clause that renews without notice or conflicts with public records law.",
+     "frequency": "Each contract"
     }
    ]
   },
@@ -322,11 +322,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "IT executive",
+  "owner": "Procurement",
   "last_reviewed": "2026-12-24",
   "review_every_months": 6,
   "facts_to_recheck": []
@@ -343,11 +347,12 @@
   "travels": "Human work"
  },
  "roles": {
-  "does": "dcio",
+  "decides": "proc",
+  "does": "plat",
+  "approves": "",
   "works_with": [
-   "proc",
+   "te",
    "legal",
-   "plat",
    "sec",
    "fin"
   ]

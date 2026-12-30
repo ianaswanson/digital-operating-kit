@@ -72,7 +72,15 @@ Each item has `practice`: `anti_patterns` (2 to 4), `key_questions` (1 to 3), `s
 
 ## Roles
 
-`roles/roles.json` is the list of roles. Each item says which role does it (`roles.does`, one) and which roles it works with (`roles.works_with`). Add or rename a role in the list first; the build rejects an item that names a role not in the list. The team can also change Does and Works with in the sheet; `sync_sheet.py pull` imports them.
+`roles/roles.json` is the list of roles. Each item answers three plain questions (set on 30 December 2026; no RACI):
+
+- **Who decides?** (`roles.decides`) Makes the choice on the card and so sets the rule. Calls made each time, such as approving one launch, stay in the page text.
+- **Who does the work?** (`roles.does`) The one role with it on its to-do list. Following a rule does not count.
+- **Who gives approval?** (`roles.approves`) Can stop the choice, but does not pick the answer. Always one named role, and empty on most items.
+
+`decides` and `does` take one of three forms: `tl` (that role); `pick:tl` ("Pick someone, often the tech lead": it matters that one person has it, not which role; use it sparingly); `team:tl` ("The team, led by the tech lead": it would fail if one person did it alone). `roles.works_with` lists who helps, and `roles.note` is an optional short sentence shown with who does the work.
+
+Add or rename a role in the list first; the build rejects an item that names a role not in the list, and an approver who also decides. The sheet shows these answers but does not change them: edit them in `items/`.
 
 ## Build and check
 
@@ -100,10 +108,10 @@ The "This week" tab lists what to fix first. It is one live formula in A9 that r
 
 To add or move a column, change the sheet and `COLS` in `scripts/sync_sheet.py` together. Both sheet scripts read that list and stop if a header is missing or renamed.
 
-- `python3 scripts/sync_sheet.py pull inventory.xlsx` reports what the sheet would change; add `--write` to apply. Update the sheet from `items/` first, or an old sheet copies old roles and labels back. With `--write` it copies the team's assessment into `items/` and lists any reference cell someone edited in the sheet. Those edits are not imported: make them in `items/`.
+- `python3 scripts/sync_sheet.py pull inventory.xlsx` reports what the sheet would change; add `--write` to apply. Update the sheet from `items/` first, or an old sheet copies old labels back. With `--write` it copies the team's assessment into `items/` and lists any reference cell someone edited in the sheet. Those edits are not imported: make them in `items/`.
 - `python3 scripts/sync_sheet.py rows rows.csv` writes rows from `items/`, for adding new items to the sheet or rebuilding it.
 - The three label columns (Comes from, Reaches, Travels as) can also be changed by the team in the sheet; `pull` imports them and logs each change in the item's history.
-- Rows are matched on column S, Item ID (permanent). Sorting or filtering the sheet is safe.
+- Rows are matched on column U, Item ID (permanent). Sorting or filtering the sheet is safe.
 
 ## Generated files
 

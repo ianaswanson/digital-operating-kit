@@ -85,12 +85,12 @@
    ]
   },
   "who": {
-   "answer": "The product lead runs the comparison and proposes a route, and whoever holds the budget agrees to it.",
+   "answer": "The product lead compares the routes and picks one, the tech lead estimates the work, and the business owner approves the choice.",
    "personas": [
     {
      "role": "Product lead",
      "icon": "person",
-     "interaction": "writes the needs and the one-page comparison",
+     "interaction": "writes the needs and the one-page comparison, and picks the route",
      "cares": "Users getting what they need soon.",
      "frequency": "Each new need"
     },
@@ -109,14 +109,14 @@
      "frequency": "When buying is likely"
     },
     {
-     "role": "Service owner",
+     "role": "Business owner",
      "icon": "building",
-     "interaction": "says which needs are firm, and agrees to the cost",
+     "interaction": "says which needs are firm, and approves the choice",
      "cares": "A fit with how the work is really done.",
      "frequency": "Each new need"
     },
     {
-     "role": "Finance and budget",
+     "role": "Finance",
      "icon": "money",
      "interaction": "checks the cost over several years",
      "cares": "Costs that do not jump in year two.",
@@ -172,7 +172,7 @@
      "title": "Pick and record",
      "detail": "Reason, and when to look again",
      "arrow": "result",
-     "person": "Budget holder agrees"
+     "person": "Product lead decides"
     }
    ],
    "walk": [
@@ -181,7 +181,7 @@
     "For each option, the tech lead and product lead estimate about three years of cost: fees at the size you expect to reach, setup, staff time, hosting and upkeep. Rough numbers are fine if each option gets the same lines.",
     "For each option they write how they would leave: how to export the data, how much notice the contract asks for, and what a move might cost. For something you build, ask who could take it over.",
     "If a product leads, someone tries the hardest need with it. A sales demo shows what works well, so choose the task yourself. Use made-up data until vendor review is done.",
-    "The budget holder agrees, and the reason goes in the decision log (9.3) with a trigger to look again, such as doubled fees or a new country."
+    "The product lead picks a route, the business owner approves it, and the reason goes in the decision log (9.3) with a trigger to look again, such as doubled fees or a new country."
    ],
    "edge_cases": [
     "What if a product meets most needs but not all? Ask whether the missing part is truly a must-have. Changing how you work, or using the product's settings, usually costs less than changing its code.",
@@ -210,7 +210,7 @@
     "In mid-December, the team building Scheduled rides for business needs one monthly invoice for each company. Rides must be grouped by cost center, with waiting fees on their own line. The product lead books an hour with the tech lead and the finance lead, who bring prices.",
     "They compare three options at 200 companies a month, over three years. Reusing the finance tool costs no new fees, but takes 15 minutes of hand work per invoice. At $40 an hour, that is about $72,000 of staff time. A billing product comes to about $42,000. In a trial it cannot group by cost center, so finance would correct a third of the invoices by hand, 10 minutes each, which adds about $16,000.",
     "The third option is a small service that groups the rides and passes the totals to the payment provider Larkway already uses. Building it costs about $36,000 and running it about $7,000 a year. That makes $57,000, close to the product's $58,000. So price does not settle it. Fit does, and so does leaving: the ride records stay in Larkway's own database.",
-    "The CTO agrees. The payment part is rented and the grouping is built. If it is not ready by launch, finance can send the first invoices from its own tool. The note says to look again if Larkway starts to invoice in a second country, where tax rules would add work.",
+    "The product lead picks the mix, and the Head of Larkway for Business approves it. The payment part is rented and the grouping is built. If it is not ready by launch, finance can send the first invoices from its own tool. The note says to look again if Larkway starts to invoice in a second country, where tax rules would add work.",
     "Without the hour, the team would probably have picked the product on its monthly price and found the cost center gap after signing."
    ],
    "timeline": [
@@ -224,7 +224,7 @@
     },
     {
      "when": "Same week",
-     "what": "CTO agrees to rent part, build part"
+     "what": "Rent part, build part: approved"
     },
     {
      "when": "3 February",
@@ -290,6 +290,10 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
@@ -311,11 +315,12 @@
   "travels": "Practice travels"
  },
  "roles": {
+  "decides": "pl",
   "does": "pl",
+  "approves": "bo",
   "works_with": [
    "tl",
-   "proc",
-   "dso"
+   "proc"
   ]
  },
  "fit": {
@@ -356,7 +361,7 @@
    },
    {
     "kind": "People",
-    "text": "The product lead and tech lead estimate the costs, including staff time and upkeep, and the budget holder agrees to the choice."
+    "text": "The product lead and tech lead estimate the costs, including staff time and upkeep, the product lead picks a route, and the business owner approves it."
    },
    {
     "kind": "Written rule",
@@ -368,8 +373,8 @@
    }
   ],
   "status": {
-   "have": "Every new service or large new part has a written comparison before design or signing. It shows real options, their cost over about three years and a way out of each. The budget holder agrees, and the reason is logged.",
-   "partial": "Options are compared for some choices only, after the choice is made, on the first price alone, or without a way out, the budget holder's agreement or a logged reason.",
+   "have": "Every new service or large new part has a written comparison before design or signing. It shows real options, their cost over about three years and a way out of each. The business owner approves the choice, and the reason is logged.",
+   "partial": "Options are compared for some choices only, after the choice is made, on the first price alone, or without a way out, the business owner's approval or a logged reason.",
    "missing": "Teams build or buy the first idea, and nobody compares it with anything else."
   },
   "proof": [

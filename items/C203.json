@@ -85,24 +85,24 @@
    "after": "The agreement ends sharing on a date and access is revoked automatically."
   },
   "who": {
-   "answer": "The data lead drafts and tracks agreements, legal counsel and privacy staff approve them, engineers set up sharing, and partners sign and follow them.",
+   "answer": "The data lead decides which exchanges need an agreement, then drafts and tracks them. Legal counsel approves the terms, the privacy lead checks the personal data, engineers set up sharing, and partners sign and follow them.",
    "personas": [
     {
      "role": "Data lead",
      "icon": "shield",
-     "interaction": "drafts, records and renews agreements",
+     "interaction": "decides what needs an agreement, and drafts and renews them",
      "cares": "Every shared dataset has terms.",
      "frequency": "Monthly"
     },
     {
      "role": "Legal counsel",
      "icon": "building",
-     "interaction": "reviews terms and liability",
+     "interaction": "approves the terms and liability",
      "cares": "Standard terms, few exceptions.",
      "frequency": "Per agreement"
     },
     {
-     "role": "Records and privacy",
+     "role": "Privacy lead",
      "icon": "lock",
      "interaction": "checks that personal data is minimized or removed",
      "cares": "That riders could not be identified from what is shared.",
@@ -171,7 +171,7 @@
    "walk": [
     "A partner asks for data, such as an airport authority asking for ride pickups by hour and curb zone for a curb planning study.",
     "The data lead drafts from a standard template: purpose, fields, protections, retention and an end date.",
-    "Legal counsel and privacy staff first check that the sharing is allowed: the reason for it, what people were told, and whether the data crosses a border. Then they review liability and privacy terms; standard terms mean quick review.",
+    "Legal counsel and the privacy lead first check that the sharing is allowed: the reason for it, what people were told, and whether the data crosses a border. Then they review liability and privacy terms; standard terms mean quick review.",
     "The signed agreement is recorded in the catalog against the dataset.",
     "Access is shared through the platform with permissions the company can revoke, using a feature such as Delta Sharing or Snowflake's data sharing, rather than an emailed file. The shared data is [[aggregated|aggregated]] where possible.",
     "Before the end date, the data lead renews or revokes, and confirms the partner deleted any copies."
@@ -200,7 +200,7 @@
    "answer": "A standard agreement let an airport authority use Larkway's pickup data for a curb study and end cleanly afterwards.",
    "story": [
     "An airport authority asked Larkway for ride pickups and drop-offs by hour and curb zone, to plan a redesign of its arrivals curb. Scheduled business rides made up a growing share of those pickups.",
-    "The data lead used the standard template: [[aggregated|aggregated]] counts by zone and hour only, no rider names, phone numbers or exact trip routes, study use only, deleted 90 days after the study ends. Privacy staff checked that small counts could not point to individual riders.",
+    "The data lead used the standard template: [[aggregated|aggregated]] counts by zone and hour only, no rider names, phone numbers or exact trip routes, study use only, deleted 90 days after the study ends. The privacy lead checked that small counts could not point to individual riders.",
     "Legal counsel reviewed it in a week because the terms were standard. The agreement went into the catalog linked to the dataset.",
     "The data engineer shared a curated, zone-level view with the airport's account. When the study ended, access was revoked on the end date and within the agreed 90 days the airport confirmed it had deleted its copies.",
     "Without it, the airport might have kept the data indefinitely and combined it with other datasets in ways nobody approved."
@@ -285,6 +285,10 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
@@ -306,10 +310,11 @@
   "travels": "As code: reviewed text"
  },
  "roles": {
+  "decides": "dl",
   "does": "dl",
+  "approves": "legal",
   "works_with": [
-   "legal",
-   "rec",
+   "priv",
    "de"
   ]
  },
@@ -344,7 +349,7 @@
    },
    {
     "kind": "People",
-    "text": "Privacy staff and legal counsel who check first that the sharing is allowed, including what people were told and whether data crosses a border. Then they review the terms."
+    "text": "A privacy lead and legal counsel who check first that the sharing is allowed, including what people were told and whether data crosses a border. Then they review the terms."
    },
    {
     "kind": "Record",
@@ -360,7 +365,7 @@
    }
   ],
   "status": {
-   "have": "Every recurring or sensitive exchange with an outside group has a current, signed agreement with an end date, checked by legal and privacy staff. Only needed data is shared, and sharing can end with deletion confirmed. With no exchanges, the standard agreement is ready.",
+   "have": "Every recurring or sensitive exchange with an outside group has a current, signed agreement with an end date, checked by legal counsel and the privacy lead. Only needed data is shared, and sharing can end with deletion confirmed. With no exchanges, the standard agreement is ready.",
    "partial": "Some exchanges are covered, but at least one has no current agreement, no end date, no legal and privacy check, more data than needed, or no way to end it. Or nothing is exchanged yet and the standard agreement is only a draft.",
    "missing": "Data is exchanged with outside groups on a handshake, with no signed agreements. Or nothing is exchanged yet, and nobody has agreed what a first exchange would need."
   },

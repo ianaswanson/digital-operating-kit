@@ -6,14 +6,14 @@
  "name": "Fit with central IT governance",
  "what": "A yearly agreement between the team's leaders and central IT: which designs, security checks and releases central IT reviews, and which kinds of release it approves in advance",
  "needed_by": "Before first launch",
- "owner_role": "IT executive",
+ "owner_role": "Technology executive",
  "notes": "Review suggested combining with 10.5",
  "risk": {
   "level": "Medium",
   "text": "Launches get blocked late by architecture or security review, forcing rework and delay."
  },
  "card": {
-  "story": "As an IT executive, I want one yearly agreement with central IT on what it reviews and what it approves in advance so that launches are not held up by surprises.",
+  "story": "As a technology executive, I want one yearly agreement with central IT on what it reviews and what it approves in advance so that launches are not held up by surprises.",
   "description": "This is the standing agreement between the team's leaders and central IT. It says which new designs, security controls and spending central IT reviews, and which low-risk, tested releases it approves in advance. The guide developers use for each change is a separate item (10.5).",
   "common": [
    "ITIL standard change model, for releases approved in advance",
@@ -59,7 +59,7 @@
      "side": "right"
     },
     {
-     "label": "IT executive",
+     "label": "Technology executive",
      "relation": "signs the agreement",
      "side": "right"
     }
@@ -69,7 +69,7 @@
    "answer": "Without it, a fast-moving team either waits a week for every small release or ships around central IT's reviews, which delays fixes or breaks central IT's trust.",
    "paragraphs": [
     "Central IT offices in cities, universities and large companies exist to protect shared systems. They review new designs, check security and approve changes, often through a weekly [[cab|change advisory board]]. Those reviews were built for large, infrequent changes. A product team that releases several times a week does not fit that rhythm. They also approve new projects and spending above set amounts, and give security sign-off before a system goes live.",
-    "Research from the [[dora|DORA]] program found that heavy external approval slows delivery and does not lower the rate of failed changes. It found that peer review recorded on the code host, plus automated tests, works better. The agreement is where leaders show central IT that the team's [[pipeline|pipeline]] already does that, and both sides sign off on which releases skip the board."
+    "Research from the [[dora|DORA]] program found that heavy external approval slows delivery and does not lower the rate of failed changes. It found that peer review recorded on the code host, plus automated tests, works better. The agreement is where leaders show central IT that the team's [[pipeline|pipeline]] already does that, and both sides agree which releases skip the board."
    ],
    "gains": [
     "Routine releases go out the same day instead of waiting for a board",
@@ -86,38 +86,38 @@
    "after": "The same fix ships in an hour, with its review and test results recorded on the code host."
   },
   "who": {
-   "answer": "The IT executive signs the agreement with central IT, the product lead prepares the case, central IT reviewers approve it, the platform lead supplies the evidence, and the service owner feels it in how fast fixes reach the public.",
+   "answer": "The technology executive decides what the agreement covers and signs it, the product lead prepares it, central IT approves it, the platform lead supplies the evidence, and the business owner feels it in how fast fixes reach the public.",
    "personas": [
     {
-     "role": "IT executive",
+     "role": "Technology executive",
      "icon": "building",
-     "interaction": "negotiates and signs the agreement with central IT",
+     "interaction": "decides what the agreement covers and signs it",
      "cares": "That speed never costs the trust of central IT.",
      "frequency": "Yearly, and when something changes"
     },
     {
-     "role": "IT architecture and governance",
+     "role": "Central IT",
      "icon": "doc",
-     "interaction": "reviews new designs and co-signs for central IT",
+     "interaction": "approves the agreement and reviews new designs",
      "cares": "That new services fit shared identity, network and data standards.",
      "frequency": "Each new service"
     },
     {
-     "role": "IT security",
-     "icon": "shield",
-     "interaction": "reviews pipeline controls",
-     "cares": "That scans and reviews run on every release, without exceptions.",
+     "role": "Product lead",
+     "icon": "list",
+     "interaction": "prepares the agreement and books the reviews",
+     "cares": "That no launch is held up by a late review.",
      "frequency": "Yearly, and each new service"
     },
     {
-     "role": "Platform and operations lead",
+     "role": "Platform lead",
      "icon": "pipeline",
      "interaction": "builds the evidence the agreement relies on",
      "cares": "That proof is automatic, not a monthly report.",
      "frequency": "Weekly"
     },
     {
-     "role": "Service owner",
+     "role": "Business owner",
      "icon": "person",
      "interaction": "never sees it but feels it when it fails",
      "cares": "That a wrong fee notice is fixed today, not next week.",
@@ -198,7 +198,7 @@
     "Projects above a set cost or risk need central approval of a business case first, often from an IT steering group or portfolio review.",
     "Central IT's architects review each new service's design once, before it is built, against shared standards for identity, network and data.",
     "Central IT security walks through the [[pipeline|pipeline]] controls and confirms they run on every release.",
-    "Leaders on both sides sign. The agreement describes one kind of [[standard-change|standard change]]: any release that passed the pipeline's checks and touches only the team's own services. Those releases need no further board approval. It also names a contact on each side.",
+    "The technology executive signs for the team, and central IT approves and signs too. The agreement describes one kind of [[standard-change|standard change]]: any release that passed the pipeline's checks and touches only the team's own services. Those releases need no further board approval. It also names a contact on each side.",
     "Every deploy writes a change record automatically. The records show how many releases went out, how many failed and what was done outside the rules.",
     "Once a year the leaders read that evidence and renew the agreement, adding kinds of change that proved safe and removing any that did not. A bad failure or a new kind of system brings them together sooner."
    ],
@@ -351,11 +351,15 @@
    {
     "date": "2026-12-28",
     "change": "Added setup guidance (kit step 6)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
    }
   ]
  },
  "stewardship": {
-  "owner": "IT executive",
+  "owner": "Technology executive",
   "last_reviewed": "2026-12-25",
   "review_every_months": 6,
   "facts_to_recheck": []
@@ -372,12 +376,12 @@
   "travels": "Human work"
  },
  "roles": {
-  "does": "dcio",
+  "decides": "te",
+  "does": "pl",
+  "approves": "cit",
   "works_with": [
-   "arch",
    "sec",
-   "plat",
-   "pl"
+   "plat"
   ]
  },
  "fit": {
