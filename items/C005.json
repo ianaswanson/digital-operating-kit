@@ -16,7 +16,7 @@
  },
  "card": {
   "story": "As a product lead, I want written prioritization rules so that I can explain to anyone who asks why their request is next, later or declined.",
-  "description": "Requests that serve neither a current goal nor a legal duty are set aside first. A short scoring method then ranks the rest by value, urgency, reach and effort, and one named person makes the final call. Writing it down makes decisions repeatable and easier to defend.",
+  "description": "Requests that serve neither a current goal nor a legal duty are set aside first. A short scoring method then ranks the rest by value, urgency, reach and effort, and one named person makes the final call. Writing it down makes decisions repeatable and easier to defend. A new team uses the same rules to pick its first two or three projects: useful, easy to notice and safe to ship in weeks.",
   "common": [
    "RICE scoring",
    "Weighted Shortest Job First (WSJF)",
@@ -25,7 +25,7 @@
    "Score fields in the work tracker, such as GitHub Projects, Jira or Linear"
   ],
   "open_source": [],
-  "decision": "Choose how requests are ranked and who makes the final call. The usual default is one published scoring formula such as RICE, with fixed legal or contract dates placed first, the product lead deciding and senior leaders settling ties. Where the cost of waiting matters most, a formula such as WSJF fits better. The tradeoff: a formula makes decisions easy to explain, but its rough estimates can look exact and undervalue small groups, so use it as a guide, not a substitute for judgment."
+  "decision": "Choose how requests are ranked and who makes the final call. The usual default is one published scoring formula such as RICE, with fixed legal or contract dates placed first, the product lead deciding and senior leaders settling ties. Where the cost of waiting matters most, a formula such as WSJF fits better. A new team starts with two or three small, visible, low-risk projects, usually six to ten weeks each, so the biggest problems wait. The tradeoff: a formula makes decisions easy to explain, but its rough estimates can look exact and undervalue small groups, so use it as a guide, not a substitute for judgment."
  },
  "explainer": {
   "setting": "neutral",
@@ -196,6 +196,8 @@
     "The confirmed order goes onto the [[roadmap|roadmap]], and each item keeps its score so requesters can see it."
    ],
    "edge_cases": [
+    "What if the team is new, or taking on a new kind of work? It picks two or three first projects from the same list, giving low risk and visibility more weight. Each one gets a fixed time box, usually six to ten weeks. If time runs short, the team cuts scope and keeps the date.",
+    "What if a senior leader insists that their big project goes first? The sponsor can agree, but the team splits it into small visible stages, or ships one small project alongside it.",
     "What if two items score nearly the same? The product lead decides, and writes one line on why.",
     "What if a requester disputes their score? They can supply better numbers, and the item is rescored at the next meeting.",
     "What if a tie involves two senior leaders? It goes to the steering group with both scores.",
@@ -208,7 +210,8 @@
     "A shared team with several business areas competing for time",
     "Requests of very different sizes, from small fixes to big projects",
     "Decisions that may later be questioned by leaders or a board",
-    "Teams that want to show steady, explainable choices"
+    "Teams that want to show steady, explainable choices",
+    "A new team choosing its first two or three projects"
    ],
    "nofit": [
     "Work ordered by law, such as a fixed accessibility deadline",
@@ -329,6 +332,14 @@
    {
     "date": "2026-12-30",
     "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Absorbed C003 (1.3 First-win portfolio)"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Card, page, practice notes and setup now say how a new team picks its first projects, from C003"
    }
   ]
  },
@@ -373,11 +384,13 @@
    "Priorities change every week with whoever asked last",
    "Everything is priority one",
    "Scoring rules exist but nobody uses them",
-   "Scores adjusted until the favorite comes out on top"
+   "Scores adjusted until the favorite comes out on top",
+   "A new team's first project is the biggest and riskiest one"
   ],
   "key_questions": [
    "What would we drop if something urgent arrived today?",
-   "Can a stakeholder see why their request ranks where it does?"
+   "Can a stakeholder see why their request ranks where it does?",
+   "If the team is new, can its first project be in use within three months?"
   ],
   "signs": [
    "The top of the backlog is stable across a cycle",
@@ -397,7 +410,7 @@
    },
    {
     "kind": "Written rule",
-    "text": "Work with a fixed legal or contract date goes ahead of the scores, and the reason is recorded. Urgent outages and security fixes skip the queue."
+    "text": "Work with a fixed legal or contract date goes ahead of the scores, and the reason is recorded. Urgent outages and security fixes skip the queue. A new team starts with two or three small projects that are safe to ship."
    },
    {
     "kind": "People",
@@ -441,6 +454,12 @@
    "framework": "AWS AI-Driven Development Life Cycle (AI-DLC Workflows)",
    "item": "Scope Definition",
    "url": "https://github.com/awslabs/aidlc-workflows",
+   "match": "covered"
+  },
+  {
+   "framework": "US Digital Services Playbook",
+   "item": "Build the service using agile and iterative practices",
+   "url": "https://playbook.usds.gov/",
    "match": "covered"
   }
  ]
