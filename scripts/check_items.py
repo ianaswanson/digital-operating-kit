@@ -12,7 +12,7 @@ import datetime, json, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from lib.items import load_all, active, AREAS, STEPS, ALWAYS, TEAMS, STATUSES, NEEDED, LEVELS, LENS, SETUP_KINDS, num_key, load_roles, load_traits, role_id
+from lib.items import load_all, active, AREAS, STEPS, ALWAYS, TEAMS, IMPORTANCE, STATUSES, NEEDED, LEVELS, LENS, SETUP_KINDS, num_key, load_roles, load_traits, role_id
 
 REQ = ['id', 'number', 'previous_numbers', 'area', 'name', 'what', 'needed_by', 'owner_role', 'notes', 'risk', 'card',
        'explainer', 'lifecycle', 'stewardship', 'assessment']
@@ -88,6 +88,12 @@ def main():
             errs.append(f'{tag}: a Software only item must travel as Stays in software')
         if d['risk']['level'] not in LEVELS:
             errs.append(f'{tag}: bad risk level')
+        if d.get('importance') not in IMPORTANCE:
+            errs.append(f'{tag}: importance must be one of {", ".join(IMPORTANCE)}')
+        elif d['importance'] == 'Essential' and d['needed_by'] != 'Before first launch':
+            errs.append(f'{tag}: an Essential item must be needed before first launch')
+        elif d['risk']['level'] == 'High' and d['importance'] not in ('Essential', 'Important'):
+            errs.append(f'{tag}: a High risk item must be Essential or Important')
         if '"TODO"' in json.dumps({k: d[k] for k in ('what', 'owner_role', 'risk', 'card', 'explainer')}):
             errs.append(f'{tag}: still has TODO text')
         st = d['stewardship']
