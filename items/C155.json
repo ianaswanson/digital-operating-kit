@@ -19,7 +19,9 @@
    "Managed identities and workload identity federation",
    "Narrow machine accounts on the code host, for example GitHub Apps or GitLab service accounts"
   ],
-  "open_source": [],
+  "open_source": [
+   "Microsoft Agent Governance Toolkit (MIT), agent identities and rules checked before each action"
+  ],
   "decision": "Choose whether an agent acts as a person or under its own account. The usual default is that a session a person guides uses that person's sign-in inside a sandbox, while anything that runs unattended gets its own identity, a named sponsor, short-lived credentials and only the permissions its risk tier allows. No unattended agent uses a person's login or personal token. The tradeoff: separate identities take more setup, but logs stay clear and access can be cut without locking a person out."
  },
  "explainer": {
@@ -192,7 +194,8 @@
    "edge_cases": [
     "What about a developer's interactive coding agent? It usually acts as the developer during a session, so the developer stays responsible and the session is sandboxed, but anything that runs unattended gets its own identity.",
     "What if a tool only accepts personal tokens? Use a dedicated service account with a token limited to one repository and a short expiry, and record the exception.",
-    "What if an agent needs more access for one task? It asks a person to do that step, rather than gaining standing access."
+    "What if an agent needs more access for one task? It asks a person to do that step, rather than gaining standing access.",
+    "What if one agent hands work to another? The second gets no more access than the first has for that job, and the log names both. Otherwise an agent with little access could get around its limits by asking one with more."
    ]
   },
   "when": {
@@ -286,9 +289,13 @@
    {
     "title": "Generating an installation access token for a GitHub App (GitHub Docs)",
     "url": "https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-an-installation-access-token-for-a-github-app"
+   },
+   {
+    "title": "Orchestration and Agentic Security (OWASP AI Security Verification Standard 1.01)",
+    "url": "https://github.com/OWASP/AISVS/blob/main/1.01/en/0x10-C09-Orchestration-and-Agentic-Action.md"
    }
   ],
-  "source_note": "Drawn from Microsoft Learn on Entra Agent ID and GitHub Docs on GitHub App tokens, read 23 December 2026."
+  "source_note": "Drawn from Microsoft Learn on Entra Agent ID and GitHub Docs on GitHub App tokens, read 23 December 2026, and the OWASP standard, read 30 December 2026."
  },
  "lifecycle": {
   "status": "active",
@@ -323,6 +330,14 @@
    {
     "date": "2026-12-30",
     "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Added open reference material to the card, from the review of open source repos"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Added: an agent that hands work to another never passes on more access than it has"
    }
   ]
  },
@@ -390,7 +405,7 @@
    },
    {
     "kind": "Written rule",
-    "text": "No unattended agent uses a person's login or personal token. A session a person guides may use that person's sign-in, inside a sandbox (11.2)."
+    "text": "No unattended agent uses a person's login or personal token. A session a person guides may use that person's sign-in, inside a sandbox (11.2). An agent that hands on work never passes on more access than it has."
    },
    {
     "kind": "Routine",
@@ -398,7 +413,7 @@
    }
   ],
   "status": {
-   "have": "Every unattended agent has its own identity, a sponsor, short-lived credentials and only the access it needs, so logs show agents and people separately. Sessions a person guides run in a sandbox.",
+   "have": "Every unattended agent has its own identity, a sponsor, short-lived credentials and only the access it needs, so logs show agents and people separately. No agent passes on more access than it has. Sessions a person guides run in a sandbox.",
    "partial": "Some or all unattended agents share one identity, some borrow a person's login, an identity has no sponsor, too much access or credentials that never expire, or guided sessions run outside a sandbox.",
    "missing": "Unattended agents all run on people's logins or tokens, and no rule says they should not."
   },
@@ -421,5 +436,60 @@
   ],
   "proof_example": "The test action was refused under the agent's name, and the test agent stopped when we disabled it. Nine of ten actions were logged correctly. The tenth used a developer's token, which we have replaced."
  },
- "see_also": []
+ "see_also": [
+  {
+   "framework": "FINOS AI Governance Framework",
+   "item": "Agent Action Authorization Bypass",
+   "url": "https://air-governance-framework.finos.org/",
+   "match": "covered"
+  },
+  {
+   "framework": "FINOS AI Governance Framework",
+   "item": "Agent Authority Least Privilege Framework",
+   "url": "https://air-governance-framework.finos.org/",
+   "match": "covered"
+  },
+  {
+   "framework": "FINOS AI Governance Framework",
+   "item": "Agent-Mediated Credential Discovery and Harvesting",
+   "url": "https://air-governance-framework.finos.org/",
+   "match": "covered"
+  },
+  {
+   "framework": "FINOS AI Governance Framework",
+   "item": "Agentic System Credential Protection Framework",
+   "url": "https://air-governance-framework.finos.org/",
+   "match": "covered"
+  },
+  {
+   "framework": "FINOS AI Governance Framework",
+   "item": "Multi-Agent Isolation and Segmentation",
+   "url": "https://air-governance-framework.finos.org/",
+   "match": "partial"
+  },
+  {
+   "framework": "FINOS AI Governance Framework",
+   "item": "Multi-Agent Trust Boundary Violations",
+   "url": "https://air-governance-framework.finos.org/",
+   "match": "partial"
+  },
+  {
+   "framework": "OWASP AI Security Verification Standard (AISVS)",
+   "item": "5.1 Authentication",
+   "url": "https://github.com/OWASP/AISVS",
+   "match": "covered"
+  },
+  {
+   "framework": "OWASP AI Security Verification Standard (AISVS)",
+   "item": "9.4 Agent and Orchestrator Identity",
+   "url": "https://github.com/OWASP/AISVS",
+   "match": "covered"
+  },
+  {
+   "framework": "OWASP AI Security Verification Standard (AISVS)",
+   "item": "9.5 Agent Authorization, Delegation, and Continuous Enforcement",
+   "url": "https://github.com/OWASP/AISVS",
+   "match": "covered"
+  }
+ ]
 }

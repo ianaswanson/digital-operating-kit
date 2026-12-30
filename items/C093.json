@@ -14,7 +14,7 @@
  },
  "card": {
   "story": "As a platform lead, I want scheduled restore tests and incident drills so that our backups and our process are proven to work before a real emergency.",
-  "description": "On a schedule, the team actually restores a backup to check it works and runs a practice incident. Drills reveal gaps in runbooks, access and roles while the stakes are low.",
+  "description": "On a schedule, the team actually restores a backup to check it works and runs a practice incident. Not every one is an outage: a supplier breach, a key person leaving or a chatbot sharing private data are worth practicing too. Drills reveal gaps in runbooks, access and roles while the stakes are low.",
   "common": [
    "Game days and tabletop exercises",
    "Ready-made exercises, for example CISA Tabletop Exercise Packages (US) or NCSC Exercise in a Box (UK)"
@@ -187,7 +187,8 @@
    ],
    "edge_cases": [
     "What if a drill breaks production by mistake? Drills that change systems run only in test environments, and the scenario names who can stop the drill at any time.",
-    "What if the team wants to inject real faults? Fault injection tools such as AWS Fault Injection Service, Chaos Mesh or LitmusChaos can stop servers or cut network links in a test environment. Teams usually start with tabletops and add these once the basics pass."
+    "What if the team wants to inject real faults? Fault injection tools such as AWS Fault Injection Service, Chaos Mesh or LitmusChaos can stop servers or cut network links in a test environment. Teams usually start with tabletops and add these once the basics pass.",
+    "What is worth practicing besides an outage? Pick from your own biggest risks. For example: a supplier says your customers' data was stolen from them. The only person who knows the payment system leaves on Friday. The chatbot shows one customer another's details, and a reporter calls. These are talked through, and they test who decides, who speaks to customers and which legal deadlines apply (7.5)."
    ]
   },
   "when": {
@@ -324,6 +325,10 @@
    {
     "date": "2026-12-30",
     "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Added practice scenarios beyond an outage"
    }
   ]
  },
@@ -386,7 +391,7 @@
    },
    {
     "kind": "Routine",
-    "text": "A practice incident at least twice a year, with real roles, real tools and the real runbooks. The first ones can be talked through."
+    "text": "A practice incident at least twice a year, with real roles, real tools and the real runbooks. The first ones can be talked through. Over time, cover more than outages."
    },
    {
     "kind": "Setting",

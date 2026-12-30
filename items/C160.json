@@ -22,7 +22,7 @@
   "open_source": [
    "LiteLLM (MIT core) as a self-hosted model proxy and router"
   ],
-  "decision": "The choice: which model is the default for each kind of task, and how firmly to enforce it. The usual default is a short written guide, set in shared agent settings: a small model for summaries and simple lookups, the strongest for design and hard debugging. A central gateway can enforce spend and data rules. The tradeoff: it adds control, but also another service to run."
+  "decision": "The choice: which model is the default for each kind of task, and how firmly to enforce it. The usual default is a short written guide, set in shared agent settings: a small model for summaries and simple lookups, the strongest for design and hard debugging. A central gateway can enforce spend and data rules. The tradeoff: it adds control, but also another service to run. For a product feature, also choose whether to use a model as it is, give it your own documents, or train it further. Most teams start with the first two."
  },
  "explainer": {
   "setting": "neutral",
@@ -186,7 +186,8 @@
    ],
    "edge_cases": [
     "What if a small model gives a poor answer? The developer switches up for that task. The guide sets the default, not a ban.",
-    "What if a router picks a model the data rules do not allow? Some routers choose from every model the provider offers unless told otherwise. The team must limit the router to its approved list before any real data goes through it."
+    "What if a router picks a model the data rules do not allow? Some routers choose from every model the provider offers unless told otherwise. The team must limit the router to its approved list before any real data goes through it.",
+    "What if no model does a product job well enough? Start by improving the instructions, then find out why answers are still wrong. If the model lacks facts, give it the right documents to answer from (12.14). If its style or format varies, training it further on your own examples, often called fine-tuning, can help. Check that your provider still offers it. It is a poor way to teach facts that change, and it brings lasting work: good examples, tests, and doing it again when the base model is retired."
    ]
   },
   "when": {
@@ -257,9 +258,13 @@
    {
     "title": "Model router for Microsoft Foundry (Microsoft Learn)",
     "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-router"
+   },
+   {
+    "title": "Optimizing LLM accuracy (OpenAI docs)",
+    "url": "https://developers.openai.com/api/docs/guides/optimizing-llm-accuracy"
    }
   ],
-  "source_note": "Drawn from Claude Code documentation and Microsoft Learn's description of one model router, rewritten as a neutral page on 23 December 2026."
+  "source_note": "Drawn from Claude Code documentation and Microsoft Learn's description of one model router, rewritten as a neutral page on 23 December 2026, with OpenAI's guide on accuracy added 30 December 2026."
  },
  "lifecycle": {
   "status": "active",
@@ -294,6 +299,10 @@
    {
     "date": "2026-12-30",
     "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Added the choice between using a model as it is, giving it documents, and training it further"
    }
   ]
  },
@@ -335,7 +344,8 @@
   ],
   "key_questions": [
    "Which model do we use for which kind of task?",
-   "What triggers a change of model?"
+   "What triggers a change of model?",
+   "For each product feature, do we use the model as it is, give it our documents, or train it, and why?"
   ],
   "signs": [
    "Model choice follows written rules",
@@ -350,7 +360,7 @@
   "in_place": [
    {
     "kind": "Written rule",
-    "text": "A short guide that sorts tasks into routine, everyday and hardest, and names the default model for each."
+    "text": "A short guide that sorts tasks into routine, everyday and hardest, and names the default model for each. For each product feature, it says whether the model is used as it is, given documents or trained further."
    },
    {
     "kind": "Written rule",
@@ -393,5 +403,12 @@
   ],
   "proof_example": "The spend report showed one nightly job on the strongest model, and it now uses a small one. A new test account started on the right default. The last model change has saved results from three test runs."
  },
- "see_also": []
+ "see_also": [
+  {
+   "framework": "OWASP AI Security Verification Standard (AISVS)",
+   "item": "6.1 Model Artifact Integrity",
+   "url": "https://github.com/OWASP/AISVS",
+   "match": "partial"
+  }
+ ]
 }

@@ -1,0 +1,19 @@
+#!/bin/sh
+# Runs before every push. Once a branch is pushed to a public repo, anyone can read it.
+# Turn it on once in each copy: git config core.hooksPath .githooks
+root=$(git rev-parse --show-toplevel) || exit 1
+none=0000000000000000000000000000000000000000
+while read -r _ref new _remote old; do
+  [ "$new" = "$none" ] && continue
+  if [ "$old" = "$none" ]; then range="$new --not --remotes"; else range="$old..$new"; fi
+  python3 "$root/scripts/check_private.py" --commits "$range" || {
+    echo "Push stopped: private details found. Fix them, and the commits that hold them, first." >&2
+    exit 1
+  }
+done
+if command -v gitleaks >/dev/null 2>&1; then
+  gitleaks git --no-banner --redact --log-level error "$root" || {
+    echo "Push stopped: gitleaks found something that looks like a secret." >&2
+    exit 1
+  }
+fi

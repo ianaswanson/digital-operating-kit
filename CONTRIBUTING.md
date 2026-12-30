@@ -7,7 +7,7 @@ Thank you for helping. Small fixes to facts, sources and wording are the most us
 3. Link a source for every fact, and check it is current.
 4. Name no real organization as the setting. Examples use Larkway or the City of Alder Falls, both fictional. The settled story facts are in [docs/LARKWAY.md](docs/LARKWAY.md).
 5. Use plain language and American spelling. Name products only as examples, beside alternatives.
-6. Run `python3 scripts/build_all.py` and open a pull request.
+6. Run `python3 scripts/build_all.py` and open a pull request. The same build and a check for private details run on it.
 
 Never include a real group's answers, private details or secrets.
 

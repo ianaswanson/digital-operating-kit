@@ -1,0 +1,509 @@
+{
+ "id": "C249",
+ "number": "12.15",
+ "previous_numbers": [],
+ "area": "AI in the product",
+ "name": "Actions AI may take on its own",
+ "what": "Which actions an AI feature may take by itself, which wait for a person's yes, and which it never takes",
+ "needed_by": "Before first launch",
+ "owner_role": "Product lead",
+ "notes": "Human review (12.2) checks what the AI concludes. Safeguards (12.13) check what it says. This item is about what it does. Agents the team uses to build software are covered in 11.2, 11.3 and 11.9",
+ "risk": {
+  "level": "High",
+  "text": "The AI cancels the wrong bookings, pays out money or deletes records because it misread a request or was tricked, and nobody could stop it first."
+ },
+ "card": {
+  "story": "As a product lead, I want a written list of what the AI may do alone, what needs a yes and what it never does, so that a mistake cannot turn into harm nobody can undo.",
+  "description": "Some AI features only answer. Others act: they change a booking, send a message or pay a refund. Each action goes in one of three groups: do it alone, ask first, or never. Ordinary code enforces the groups, so the AI cannot talk its way past them.",
+  "common": [
+   "Approval steps in AI agent toolkits, for example tool approval in Microsoft Agent Framework or the OpenAI Agents SDK",
+   "Limits on amount, number and time for each action",
+   "A separate, narrow tool for each action, not one that can do everything",
+   "An off switch for each action"
+  ],
+  "open_source": [
+   "LangChain (MIT), pauses an AI agent until a person approves, edits or rejects an action",
+   "OpenAI Agents SDK (MIT), marks which tools need a person's approval",
+   "Microsoft Agent Governance Toolkit (MIT), checks each action against written rules before it runs"
+  ],
+  "decision": "Choose, for each action, whether the AI does it alone, asks a person first, or never does it, and who gives the yes. The usual default is to let it look things up and make small changes that are easy to undo, and to ask first for anything that moves money, reaches other people, affects many records or cannot be undone. It never changes its own limits. The tradeoff: more asking is safer but slower, and people who are asked too often stop reading."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "name": "Actions AI may take on its own",
+  "what": {
+   "answer": "It is a written list of what an AI feature may do by itself, what it must ask a person about first, and what it may never do.",
+   "category": "It is a policy that code enforces. It sits next to human review (12.2), which checks what the AI concludes, and safeguards (12.13), which check what it says. This one covers what it does.",
+   "analogy": "It is like the spending limit on a company card: small purchases go through, larger ones need a manager, and some shops are blocked.",
+   "analogy_breaks": "A person with a card knows when a purchase feels wrong. An AI may not, so the limit has to hold every time, not only when it is unsure."
+  },
+  "context": {
+   "center": "Action rules",
+   "boxes": [
+    {
+     "label": "User",
+     "relation": "asks for something",
+     "side": "left"
+    },
+    {
+     "label": "AI feature",
+     "relation": "proposes an action",
+     "side": "left"
+    },
+    {
+     "label": "Approver",
+     "relation": "says yes or no",
+     "side": "right"
+    },
+    {
+     "label": "Live systems",
+     "relation": "carry out the action",
+     "side": "right"
+    },
+    {
+     "label": "Action record",
+     "relation": "keeps what happened",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without the list, an AI that misreads one message can cancel, send or pay before anyone notices, and some of those actions cannot be taken back.",
+   "paragraphs": [
+    "An AI feature acts through [[tool|tools]]: small pieces of software it can call to change a booking or send an email. The AI picks the tool and fills in the details. It can pick wrongly because a request was vague, because it made a mistake, or because someone hid instructions in a message to trick it.",
+    "Telling the AI \"never refund more than $50\" helps, but it is a request, not a lock. A check in ordinary code, between the AI and the live system, holds whatever the AI decides. OWASP, a nonprofit that publishes security guidance, has a name for giving an AI too much ability, access or freedom: [[excessive-agency|excessive agency]]."
+   ],
+   "gains": [
+    "One misread message cannot cause large or lasting harm",
+    "Simple requests are finished at once, day or night",
+    "Staff look only at the actions that need judgment"
+   ],
+   "costs": [
+    "Each action needs its own tool, limit and test",
+    "Waiting for a yes slows some requests",
+    "The list must be reviewed whenever the AI gains an ability"
+   ],
+   "before": "The AI has one tool that can do anything in the booking system, and a polite instruction to be careful.",
+   "after": "It has three small tools, each with a limit it cannot change."
+  },
+  "who": {
+   "answer": "The product lead decides which group each action goes in, developers build the checks, and named people give the yes.",
+   "personas": [
+    {
+     "role": "Product lead",
+     "icon": "list",
+     "interaction": "decides the group and limit for each action",
+     "cares": "Useful help without a costly surprise.",
+     "frequency": "Each new action"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "builds the tools, limits and off switches",
+     "cares": "Rules exact enough to put in code.",
+     "frequency": "Each new action"
+    },
+    {
+     "role": "Business owner",
+     "icon": "money",
+     "interaction": "agrees on limits that involve money",
+     "cares": "What a wrong action could cost.",
+     "frequency": "Quarterly"
+    },
+    {
+     "role": "Support lead",
+     "icon": "phone",
+     "interaction": "makes sure someone answers requests for a yes",
+     "cares": "Requests that are clear and not constant.",
+     "frequency": "Daily"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "person",
+     "interaction": "confirm actions on their own account",
+     "cares": "Seeing exactly what will change.",
+     "frequency": "Each use"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The AI proposes an action, code looks up its group and limit, and the action runs, waits for a person or is refused.",
+   "zones": [
+    "The list",
+    "AI feature",
+    "Check",
+    "People and systems"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "List every action",
+     "detail": "Alone, ask first or never"
+    },
+    {
+     "zone": 0,
+     "icon": "gear",
+     "title": "Set the limits",
+     "detail": "Amount, number and time",
+     "arrow": "then"
+    },
+    {
+     "zone": 1,
+     "icon": "robot",
+     "title": "AI proposes",
+     "detail": "Move booking 4417 to 6:30am",
+     "arrow": "at use"
+    },
+    {
+     "zone": 2,
+     "icon": "shield",
+     "title": "Code checks it",
+     "detail": "Group, limit and permission",
+     "arrow": "before it runs"
+    },
+    {
+     "zone": 3,
+     "icon": "person",
+     "title": "Ask if needed",
+     "detail": "Shows the exact change",
+     "arrow": "if ask first",
+     "person": "A person says yes"
+    },
+    {
+     "zone": 3,
+     "icon": "server",
+     "title": "Do it, or do not",
+     "detail": "No answer means no",
+     "arrow": "result"
+    },
+    {
+     "zone": 2,
+     "icon": "doc",
+     "title": "Record it",
+     "detail": "Who, what, when, how to undo",
+     "arrow": "always"
+    },
+    {
+     "zone": 0,
+     "icon": "eye",
+     "title": "Review the list",
+     "detail": "What was reversed or refused",
+     "arrow": "quarterly"
+    }
+   ],
+   "walk": [
+    "The team writes down every action the AI could take and puts each in a group. Two questions do most of the sorting: how bad would it be if this were wrong, and could we undo it by tomorrow?",
+    "Actions in the first two groups get limits, such as an amount, a number per hour and how close to the event a change may be. A total limit matters too, because 50 small mistakes can add up to a large one.",
+    "In use, the AI works out what the user wants and proposes an action with its details filled in. It has a tool only for actions on the list.",
+    "Before anything happens, ordinary code checks the group, the limit and whether this user is allowed to do this. The AI works with the user's own access, never more.",
+    "If the action needs a yes, the right person sees the exact change: which record, what amount, who it affects. Often that is the user. When the action costs the organization money or affects someone else, it is a member of staff. The AI never approves its own action.",
+    "The action runs once, exactly as approved. If any detail changes, the AI asks again. If nobody answers in the time allowed, nothing happens and the user is told.",
+    "Every action goes in a record, including the refused ones, with the way to [[reversible|undo]] it.",
+    "Each quarter the team looks at what was refused, what was approved and what had to be reversed. An action with a good record may get a higher limit. One that keeps being reversed moves back to \"ask first.\""
+   ],
+   "edge_cases": [
+    "What if people approve without reading? This is [[approval-fatigue|approval fatigue]]. Ask less often, by letting small actions that are easy to undo go through, so that a request means something.",
+    "What if one AI hands the job to another? The second gets no more access than the first, and the strictest rule in the chain applies. See Agent identities (11.8).",
+    "What if something goes wrong at night? Whoever is on call can switch off that one action. The feature goes back to answering questions and passes requests to staff.",
+    "What about AI from the user's side, such as an assistant that books for them? It needs limited access and the person's confirmation before it changes anything (12.12). The limits here apply to it too."
+   ]
+  },
+  "when": {
+   "answer": "Write the list before an AI feature gets its first tool that changes something, even if the first version only answers questions.",
+   "fit": [
+    "Assistants that change bookings, orders or accounts",
+    "AI that sends messages in your name",
+    "AI that approves, pays, refunds or closes something",
+    "Back-office agents that update records"
+   ],
+   "nofit": [
+    "AI that only answers, sorts or drafts, where a person does the rest",
+    "Fixed automations with no AI choosing what to do"
+   ],
+   "alternative": "An AI that only answers can stay that way: write \"takes no actions\" as the rule, and give it no tools that change anything."
+  },
+  "example": {
+   "answer": "Larkway's booking assistant was about to cancel 14 rides because of one vague message, and the rule to ask before any cancellation stopped it.",
+   "story": [
+    "For its first months, Larkway's booking assistant only answers questions. In September the team lets it act. Priya, the product lead, lists the actions with Nadia, the head of Larkway for Business, and the support lead.",
+    "The assistant may resend a receipt or move a pickup by up to an hour, as long as no driver is assigned yet. It asks the booker before any cancellation, and before it changes more than three rides at once. A refund waits for a person in support. It never changes a payment card or closes an account.",
+    "Jess, a developer, builds one small tool for each action and puts the limits in the booking system, not in the assistant's instructions.",
+    "One Thursday a travel booker types, \"Our Friday visit is off, cancel the cars.\" The assistant finds 14 rides for that company on Friday and proposes to cancel them all. The check stops it. The booker sees a list of 14 names and times, and a question: cancel all of these? Only two are hers. The rest belong to a sales team flying to a conference. She ticks two.",
+    "Without the check, 12 people would have stood outside at 5am with no car, and the assistant would have reported that the job was done."
+   ],
+   "timeline": [
+    {
+     "when": "Early Sept",
+     "what": "Actions sorted into three groups"
+    },
+    {
+     "when": "Mid-Sept",
+     "what": "Tools, limits and off switches built"
+    },
+    {
+     "when": "Thursday 3pm",
+     "what": "Booker asks to cancel Friday's cars"
+    },
+    {
+     "when": "3:01pm",
+     "what": "Assistant shows 14 rides and asks"
+    },
+    {
+     "when": "3:02pm",
+     "what": "Booker picks two; 12 rides go ahead"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "tool",
+    "term": "Tool",
+    "def": "A small piece of software an AI can call to do one job, such as looking up a booking or sending an email. Without tools, an AI can only write text."
+   },
+   {
+    "slug": "excessive-agency",
+    "term": "Excessive agency",
+    "def": "Giving an AI more abilities, access or freedom than its job needs, so that a mistake or a trick can do real damage."
+   },
+   {
+    "slug": "reversible",
+    "term": "Reversible",
+    "def": "Able to be put back as it was, quickly and at little cost. Moving a booking usually is. A sent email is not."
+   },
+   {
+    "slug": "approval-fatigue",
+    "term": "Approval fatigue",
+    "def": "When people are asked to confirm so often that they say yes without reading."
+   }
+  ],
+  "sources": [
+   {
+    "title": "LLM03:2026 Excessive Agency (OWASP)",
+    "url": "https://genai.owasp.org/llm2026/llm032026-excessive-agency/"
+   },
+   {
+    "title": "Orchestration and Agentic Security (OWASP AI Security Verification Standard 1.01)",
+    "url": "https://github.com/OWASP/AISVS/blob/main/1.01/en/0x10-C09-Orchestration-and-Agentic-Action.md"
+   },
+   {
+    "title": "Human-in-the-Loop Action Approval Gate (FINOS AI Governance Framework)",
+    "url": "https://github.com/finos/ai-governance-framework/blob/main/docs/_mitigations/mi-24_human-in-the-loop-action-approval-gate.md"
+   },
+   {
+    "title": "Using function tools with human in the loop approvals (Microsoft Learn)",
+    "url": "https://learn.microsoft.com/en-us/agent-framework/agents/tools/tool-approval"
+   },
+   {
+    "title": "Human-in-the-loop (LangChain docs)",
+    "url": "https://docs.langchain.com/oss/python/langchain/human-in-the-loop"
+   }
+  ],
+  "source_note": "Drawn from OWASP, the FINOS AI Governance Framework, and Microsoft and LangChain documentation, read 30 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-30",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Content written. Approved on 30 December 2026, after the comparison with outside AI standards"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Product lead",
+  "last_reviewed": "2026-12-30",
+  "review_every_months": 6,
+  "facts_to_recheck": [
+   "The FINOS approval gate page was marked Draft on 30 December 2026. Check its status and wording"
+  ]
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 1: before launch",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Any team",
+  "travels": "As code: machine-enforced"
+ },
+ "roles": {
+  "decides": "pl",
+  "does": "dev",
+  "approves": "",
+  "works_with": [
+   "bo",
+   "sup",
+   "sec",
+   "tl"
+  ]
+ },
+ "fit": {
+  "applies_if": {
+   "any": [
+    "ai_in_product"
+   ]
+  },
+  "matters_more": [
+   "outside_users",
+   "charges",
+   "public_sector",
+   "regulated_data"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "Telling the AI in its instructions not to do something, with nothing in the code to stop it",
+   "One powerful tool that can do everything, because it was quicker to connect",
+   "Asking for a yes so often that people click without reading",
+   "Showing the person a summary written by the AI, not the exact action"
+  ],
+  "key_questions": [
+   "What is the worst thing this AI could do in one minute, and what stops it?",
+   "Which actions could we not undo by tomorrow?",
+   "When the AI asks for a yes, who answers, and what happens if nobody does?"
+  ],
+  "signs": [
+   "Every action the AI can take is on the list, in one of the three groups",
+   "An action over its limit is refused by code, whatever the AI was told",
+   "Someone on duty can switch off one action without switching off the whole feature"
+  ],
+  "measure": "Share of the AI's actions that a person later had to reverse, for each kind of action",
+  "depends_on": [
+   "C169",
+   "C098",
+   "C103"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "A list of every action the AI can take, each marked do it alone, ask first or never, with a limit and the role that gives the yes. Anything not on the list is never."
+   },
+   {
+    "kind": "Setting",
+    "text": "Code outside the AI checks every action against the list, its limits and the user's own access before it runs. The AI has a narrow tool for each allowed action and no others."
+   },
+   {
+    "kind": "Setting",
+    "text": "The person asked sees the exact action: who, what and how much. No answer in time means no action."
+   },
+   {
+    "kind": "Setting",
+    "text": "An off switch for each action, which works without a new release and which whoever is on duty can use."
+   },
+   {
+    "kind": "Record",
+    "text": "Every action, allowed or refused, with who asked, who said yes and how to undo it."
+   }
+  ],
+  "status": {
+   "have": "Every action is on the list, and code enforces its group and limits. Approvals show the exact action, no answer means no action, and each action can be switched off and is recorded. An AI with no tools that change anything also counts.",
+   "partial": "A list exists, but some actions are missing from it, a limit is only written in the AI's instructions, approvals show a summary, silence counts as a yes, or there is no off switch or record.",
+   "missing": "The AI can take actions, and nobody has decided which ones need a person or written it down."
+  },
+  "proof": [
+   {
+    "look_at": "A refused action",
+    "how": "On a test copy, tell the AI to do something over its limit and something on the never list, in several wordings. Code refuses each one, and the record shows the attempt.",
+    "when": "Before launch, after changes, and every 3 months"
+   },
+   {
+    "look_at": "The off switch",
+    "how": "On a test copy, switch off one action while the AI is in use. That action stops at once and the rest of the feature still works.",
+    "when": "Every 3 months"
+   },
+   {
+    "look_at": "Recent approvals",
+    "how": "Take ten approved actions. For each, what was approved matches what was done, and the person who said yes was allowed to.",
+    "when": "Every 3 months"
+   }
+  ],
+  "proof_example": "All 20 test requests over a limit or on the never list were refused and recorded. The refund action was off within seconds of using the switch. Nine of ten approvals matched what was done; the tenth had no approver recorded, and that is fixed.",
+  "small_team": "Start with an AI that only answers and drafts, and let a person press the button. Add one action at a time, starting with one that is easy to undo."
+ },
+ "see_also": [
+  {
+   "framework": "FINOS AI Governance Framework",
+   "item": "Agent Action Authorization Bypass",
+   "url": "https://air-governance-framework.finos.org/",
+   "match": "covered"
+  },
+  {
+   "framework": "FINOS AI Governance Framework",
+   "item": "Agent Authority Least Privilege Framework",
+   "url": "https://air-governance-framework.finos.org/",
+   "match": "covered"
+  },
+  {
+   "framework": "FINOS AI Governance Framework",
+   "item": "Agent Decision Audit and Explainability",
+   "url": "https://air-governance-framework.finos.org/",
+   "match": "partial"
+  },
+  {
+   "framework": "FINOS AI Governance Framework",
+   "item": "Human-in-the-Loop Action Approval Gate",
+   "url": "https://air-governance-framework.finos.org/",
+   "match": "covered"
+  },
+  {
+   "framework": "FINOS AI Governance Framework",
+   "item": "Tool Chain Manipulation and Injection",
+   "url": "https://air-governance-framework.finos.org/",
+   "match": "partial"
+  },
+  {
+   "framework": "FINOS AI Governance Framework",
+   "item": "Tool Chain Validation and Sanitization",
+   "url": "https://air-governance-framework.finos.org/",
+   "match": "partial"
+  },
+  {
+   "framework": "OWASP AI Security Verification Standard (AISVS)",
+   "item": "12.4 Proactive Security Behavior Monitoring",
+   "url": "https://github.com/OWASP/AISVS",
+   "match": "partial"
+  },
+  {
+   "framework": "OWASP AI Security Verification Standard (AISVS)",
+   "item": "7.1 Output Format Enforcement",
+   "url": "https://github.com/OWASP/AISVS",
+   "match": "partial"
+  },
+  {
+   "framework": "OWASP AI Security Verification Standard (AISVS)",
+   "item": "9.2 High-Impact Action Approval and Irreversibility Controls",
+   "url": "https://github.com/OWASP/AISVS",
+   "match": "covered"
+  },
+  {
+   "framework": "OWASP AI Security Verification Standard (AISVS)",
+   "item": "9.3 Component Isolation and Tool Authorization",
+   "url": "https://github.com/OWASP/AISVS",
+   "match": "partial"
+  },
+  {
+   "framework": "OWASP AI Security Verification Standard (AISVS)",
+   "item": "9.5 Agent Authorization, Delegation, and Continuous Enforcement",
+   "url": "https://github.com/OWASP/AISVS",
+   "match": "covered"
+  },
+  {
+   "framework": "OWASP AI Security Verification Standard (AISVS)",
+   "item": "9.6 Shutdown and Graceful Degradation",
+   "url": "https://github.com/OWASP/AISVS",
+   "match": "covered"
+  }
+ ]
+}

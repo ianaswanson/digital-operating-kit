@@ -1,6 +1,6 @@
 # Digital Operating Kit
 
-A free kit for deciding how your digital team will work. It lists 239 things a group needs to build, run, govern and staff digital products, in 14 areas, and the decision each one asks you to make.
+A free kit for deciding how your digital team will work. It lists 241 things a group needs to build, run, govern and staff digital products, in 14 areas, and the decision each one asks you to make.
 
 Use it for a whole company or one part of one. You tell it what kind of group you are, and it shows which capabilities apply to you.
 
@@ -39,7 +39,7 @@ Open an issue if something is wrong, missing or out of date, with a source if yo
 
 ## How it was made
 
-Ian Swanson directed the work and made the decisions. Much of the text was drafted, researched and reviewed with Claude, an AI model made by Anthropic. The capabilities were compared with ten outside frameworks and a UK government list of digital roles; the matches are in `references/crosswalk.json`. Those frameworks belong to their owners, and none of them endorses this kit.
+Ian Swanson directed the work and made the decisions. Much of the text was drafted, researched and reviewed with Claude, an AI model made by Anthropic. The capabilities were compared with twelve outside frameworks and a UK government list of digital roles; the matches are in `references/crosswalk.json`. Those frameworks belong to their owners, and none of them endorses this kit.
 
 ## License
 

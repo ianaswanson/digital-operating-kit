@@ -5,7 +5,7 @@
 
 SHEET is the sheet's .xlsx download, or saved Claude Docs reads of A1:AF80, A81:AF160 and A161:AF260 (see sheet_edits.py).
 GROUP says which capabilities apply: the link from the workshop page after the group ticked its answers (it ends in #group=...),
-  a preset name from traits/traits.json such as government-team, or the traits with commas between them. Without it, all 239 count.
+  a preset name from traits/traits.json such as government-team, or the traits with commas between them. Without it, all of them count.
 DIR belongs to the group. It must be outside this repo: a group's answers never live here.
 --months 3,6,12  how old proof may be for high, medium and low risk. Match D4 to D6 on the sheet's "This week" tab.
 

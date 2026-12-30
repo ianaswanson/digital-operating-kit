@@ -18,7 +18,8 @@
   "common": [
    "Agent register in a shared list or a repository",
    "Inventory of apps and bots on the code host, for example GitHub Apps or GitLab service accounts",
-   "NIST AI RMF Govern function"
+   "NIST AI RMF Govern function",
+   "Agent Card template from Agentic CoE (CC BY 4.0), one page per agent"
   ],
   "open_source": [],
   "decision": "The choice is where the register lives and which agents must be on it. The usual default is a file in a shared repository with owner, purpose, risk tier, data it can see, identity and how to stop it, and a rule that nothing runs unattended without an entry. A vendor's agent registry can replace the file once there are too many agents to track by hand. The tradeoff: a file is free and simple but only as honest as the people filling it in, while a registry finds agents by itself but only on the systems it can see."
@@ -330,6 +331,10 @@
    {
     "date": "2026-12-30",
     "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Added open reference material to the card, from the review of open source repos"
    }
   ]
  },
@@ -432,5 +437,24 @@
   ],
   "proof_example": "All seven agents in last week's logs are registered. The test job stopped within a minute. One agent could do more than its tier allows, so its access was cut the same day."
  },
- "see_also": []
+ "see_also": [
+  {
+   "framework": "FINOS AI Governance Framework",
+   "item": "Agent Authority Least Privilege Framework",
+   "url": "https://air-governance-framework.finos.org/",
+   "match": "covered"
+  },
+  {
+   "framework": "OWASP AI Security Verification Standard (AISVS)",
+   "item": "9.1 Execution Budgets, Loop Control, and Circuit Breakers",
+   "url": "https://github.com/OWASP/AISVS",
+   "match": "covered"
+  },
+  {
+   "framework": "OWASP AI Security Verification Standard (AISVS)",
+   "item": "9.6 Shutdown and Graceful Degradation",
+   "url": "https://github.com/OWASP/AISVS",
+   "match": "covered"
+  }
+ ]
 }

@@ -27,7 +27,7 @@ STEMS = ['colour', 'behaviour', 'favour', 'neighbour', 'labour', 'harbour', 'rum
 ISE = ['recogn', 'optim', 'minim', 'organ', 'reorgan', 'summar', 'synthes', 'capital', 'author', 'priorit', 'standard', 'item',
        'popular', 'special', 'union', 'real', 'unoptim', 'normal', 'personal', 'central', 'custom', 'categor', 'maxim', 'anonym',
        'pseudonym', 'final', 'util', 'visual', 'digit', 'apolog', 'emphas', 'initial', 'local', 'token', 'container', 'memor']
-KEEP = ['National Cyber Security Centre', 'Security Centre', 'Cyber Centre', 'User-centred design']
+KEEP = ['National Cyber Security Centre', 'Security Centre', 'Cyber Centre', 'User-centred design', 'Non-Deterministic Behaviour']
 words = '|'.join(sorted(W, key=len, reverse=True))
 PAT = re.compile(rf"\b(?P<w>{words})\b|\b(?P<o>\w*?(?:{'|'.join(STEMS)})\w*)\b|\b(?P<i>(?:{'|'.join(ISE)})(?:is)(?P<e>e|ed|es|ing|ation|ations|er|ers))\b", re.I)
 seen = Counter()

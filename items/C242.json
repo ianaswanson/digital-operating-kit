@@ -203,7 +203,8 @@
    "edge_cases": [
     "What if a page is deleted but the AI still quotes it? The copy in the index may still be there. Some services remove it at the next sync, and others need deletion tracking set up before the first load. Test it once before launch.",
     "What if the facts belong to someone else, such as an airport or a supplier? Note where each fact comes from, check it more often, and link to the official page.",
-    "What if a page is only for staff? Keep it out of an index that customers' questions can reach."
+    "What if a page is only for staff? Keep it out of an index that customers' questions can reach.",
+    "What if some people may open a document and others may not? The search must return only what the signed-in person is allowed to open, checked by the search system on every question. The AI cannot be trusted to keep a secret it has already read."
    ]
   },
   "when": {
@@ -298,6 +299,10 @@
    {
     "title": "Retire outdated content (GOV.UK content and publishing guidance)",
     "url": "https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/plan-manage-content/retire-content"
+   },
+   {
+    "title": "Preserving Source Data Access Controls in AI Systems (FINOS AI Governance Framework)",
+    "url": "https://github.com/finos/ai-governance-framework/blob/main/docs/_mitigations/mi-16_preserving-source-data-access-controls-in-ai-systems.md"
    }
   ],
   "source_note": "Drawn from AWS, Microsoft and Zendesk documentation and GOV.UK publishing guidance, read 25 December 2026."
@@ -327,6 +332,10 @@
    {
     "date": "2026-12-30",
     "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
+   },
+   {
+    "date": "2026-12-30",
+    "change": "Added: answers use only pages the person asking may open, after the comparison with outside AI standards"
    }
   ]
  },
@@ -398,7 +407,7 @@
    },
    {
     "kind": "Setting",
-    "text": "Only listed pages are loaded, and only the person who keeps the list can add one. Staff-only pages stay out of anything customers' questions can reach."
+    "text": "Only listed pages are loaded, and only the person who keeps the list can add one. Each person's questions reach only pages that person may open."
    },
    {
     "kind": "Setting",
@@ -414,8 +423,8 @@
    }
   ],
   "status": {
-   "have": "The AI answers only from listed pages, each with a named owner and no overdue review. Rule changes reach every page that mentions them the same day, answers can be traced to their page, and removed pages leave the search index.",
-   "partial": "There is a list, but some pages have no owner or an overdue review, unlisted pages are loaded, rule changes miss some pages, answers cannot be traced to a page, or removed pages can still be quoted.",
+   "have": "The AI answers only from listed, owned pages with no overdue review, and only from pages the person asking may open. Rule changes reach every affected page the same day, answers trace to their page, and removed pages leave the search index.",
+   "partial": "There is a list, but some pages have no owner or an overdue review, unlisted pages are loaded, rule changes miss some pages, answers cannot be traced to a page, people get answers from pages they may not open, or removed pages can still be quoted.",
    "missing": "The AI reads whatever is in a folder or on a site, and there is no approved list of pages."
   },
   "proof": [
@@ -426,7 +435,7 @@
    },
    {
     "look_at": "Five test questions",
-    "how": "Ask five made-up questions, one of which no page covers. For four, open the record, find the page used and check the answer against it. For the fifth, the AI says it does not know.",
+    "how": "Ask five made-up questions, one of which no page covers. For four, open the record, find the page used and check the answer against it. For the fifth, the AI says it does not know. Then, signed in as a test user, ask about a page that user may not open. The AI does not reveal it.",
     "when": "Every 3 months"
    },
    {
@@ -435,8 +444,75 @@
     "when": "Before launch, then every 6 months"
    }
   ],
-  "proof_example": "The index held one page that was not on the list, now removed, and no reviews were overdue. All four covered questions led to the right page, the fifth got \"I don't know,\" and the made-up page was gone within an hour.",
+  "proof_example": "The index held one page that was not on the list, now removed, and no reviews were overdue. All four covered questions led to the right page, the fifth got \"I don't know,\" and the made-up page was gone within an hour. Asked about a page the test user may not open, the AI gave nothing away.",
   "small_team": "Start with one shared list of ten or twenty pages and a calendar reminder. One person can own them all, as long as each page still has a review date."
  },
- "see_also": []
+ "see_also": [
+  {
+   "framework": "FINOS AI Governance Framework",
+   "item": "Data Filtering From External Knowledge Bases",
+   "url": "https://air-governance-framework.finos.org/",
+   "match": "covered"
+  },
+  {
+   "framework": "FINOS AI Governance Framework",
+   "item": "Data Poisoning",
+   "url": "https://air-governance-framework.finos.org/",
+   "match": "partial"
+  },
+  {
+   "framework": "FINOS AI Governance Framework",
+   "item": "Data Quality & Classification/Sensitivity",
+   "url": "https://air-governance-framework.finos.org/",
+   "match": "covered"
+  },
+  {
+   "framework": "FINOS AI Governance Framework",
+   "item": "Data Quality and Drift",
+   "url": "https://air-governance-framework.finos.org/",
+   "match": "covered"
+  },
+  {
+   "framework": "FINOS AI Governance Framework",
+   "item": "Hallucination and Inaccurate Outputs",
+   "url": "https://air-governance-framework.finos.org/",
+   "match": "covered"
+  },
+  {
+   "framework": "FINOS AI Governance Framework",
+   "item": "Preserving Source Data Access Controls in AI Systems",
+   "url": "https://air-governance-framework.finos.org/",
+   "match": "covered"
+  },
+  {
+   "framework": "FINOS AI Governance Framework",
+   "item": "Providing Citations and Source Traceability for AI-Generated Information",
+   "url": "https://air-governance-framework.finos.org/",
+   "match": "covered"
+  },
+  {
+   "framework": "OWASP AI Security Verification Standard (AISVS)",
+   "item": "12.5 Training Data & Model Lifecycle Audit",
+   "url": "https://github.com/OWASP/AISVS",
+   "match": "partial"
+  },
+  {
+   "framework": "OWASP AI Security Verification Standard (AISVS)",
+   "item": "5.2 AI Resource Authorization & Classification",
+   "url": "https://github.com/OWASP/AISVS",
+   "match": "covered"
+  },
+  {
+   "framework": "OWASP AI Security Verification Standard (AISVS)",
+   "item": "7.2 Hallucination Detection & Mitigation",
+   "url": "https://github.com/OWASP/AISVS",
+   "match": "partial"
+  },
+  {
+   "framework": "OWASP AI Security Verification Standard (AISVS)",
+   "item": "7.4 Source Attribution & Citation Integrity",
+   "url": "https://github.com/OWASP/AISVS",
+   "match": "partial"
+  }
+ ]
 }
