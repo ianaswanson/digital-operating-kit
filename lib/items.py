@@ -8,6 +8,7 @@ Fields
   number          display number, area.position, unique among active items
   previous_numbers display numbers this item has had, so old links redirect
   area, name      as shown on the map
+  step            where it does its job: one of STEPS, or one of ALWAYS for what holds all the time (the rule: "Where an item sits" in docs/CHANGING.md)
   what            one-line meaning
   needed_by       suggested timing: Before first launch | First 90 days | First year
   owner_role      the name of the role that decides (the role inside roles.decides)
@@ -37,6 +38,15 @@ ITEMS = ROOT / 'items'
 AREAS = ['Product', 'Design and research', 'Engineering', 'Delivery pipeline', 'Cloud platform', 'Operations and SRE',
          'Security and compliance', 'Data', 'Running the team', 'Government obligations', 'AI-native building',
          'AI in the product', 'Quality', 'Data engineering and platform']
+# The path one piece of work takes, in order, then what holds whether or not any work is moving
+STEPS = {'Choose': 'What is worth doing, and in what order', 'Understand': 'The users, the problem, what success means',
+         'Design': 'How it will work, look and read', 'Build': 'Make it', 'Check': 'Prove it works and is safe',
+         'Release': 'Put it in front of people', 'Run': 'Keep it working and supported', 'Learn': 'See what happened, then improve or retire it'}
+ALWAYS = {'People': 'Roles, hiring, how the team works', 'Money, suppliers and rules': 'Funding, contracts, policy, law',
+          'Platform': 'Accounts, hosting, shared setup', 'Security and access': 'Who can get into what',
+          'Data and knowledge': 'What is held, what it means, who owns it'}
+# The rows of "Steps by team". Each role in roles/roles.json belongs to one
+TEAMS = ['Product', 'Design and research', 'Engineering', 'Operations', 'Security', 'Data', 'Leaders and partners']
 STATUSES = {'active', 'merged', 'split', 'retired'}
 NEEDED = {'Before first launch', 'First 90 days', 'First year'}
 LEVELS = {'High', 'Medium', 'Low'}

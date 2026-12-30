@@ -6,7 +6,7 @@ Use it for a whole company or one part of one. You tell it what kind of group yo
 
 ## What is in it
 
-- **The map**: every capability, with search and filters. Open one to see the decision, the usual default, the tradeoff and the risk if it is missing.
+- **The map**: every capability, with search and filters. Arrange it by the path work takes, by team, by subject or by who decides. Open one to see the decision, the usual default, the tradeoff and the risk if it is missing.
 - **A page for each capability**: what it is, why it matters, how it works, when to use it and an example.
 - **A two-day workshop**: takes a group from a few questions about itself to a first operating model.
 - **A story**: Larkway, a fictional ride-hailing app, using the capabilities to build one product.
