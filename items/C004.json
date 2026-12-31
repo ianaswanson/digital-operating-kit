@@ -6,7 +6,7 @@
  "step": "Choose",
  "importance": "Useful",
  "name": "Intake for requests",
- "what": "One front door where people across the organization ask for help, so work is not won in hallways",
+ "what": "One front door for requests for new work, whether they come from colleagues, leaders, sales, support or customers, so work is not won in hallways",
  "needed_by": "First 90 days",
  "owner_role": "Product lead",
  "notes": "",
@@ -16,7 +16,7 @@
  },
  "card": {
   "story": "As a product lead, I want one front door for requests so that work is chosen openly instead of going to whoever asks loudest in the hallway.",
-  "description": "People submit requests through a single form or queue that asks the same questions every time. The team reviews new requests on a set schedule and replies with a decision, so nothing is lost in email.",
+  "description": "Requests for new work arrive through a single form or queue that asks the same questions every time. In a team that serves other departments, staff send them in. In a product company, many come from customers by way of support and sales, and someone enters them. The team reviews new requests on a set schedule and replies with a decision, so nothing is lost in email.",
   "common": [
    "Issue forms on the code host, for example GitHub or GitLab",
    "ServiceNow or Jira Service Management request portal",
@@ -26,14 +26,14 @@
    "Zammad (AGPL 3.0) help desk and request queue",
    "osTicket (GPL 2.0) ticketing"
   ],
-  "decision": "Choose where requests arrive: a form that feeds the team's own tracker, an existing service desk, or a regular planning meeting. The usual default for a team serving several groups is one short form that lands in the tracker, open to people without accounts, with a weekly review and a reply to every request. A team with one business contact can use the meeting. The tradeoff: the tracker is cheap and close to the work, but a service desk may be more familiar to the people asking."
+  "decision": "Choose where requests arrive: a form that feeds the team's own tracker, an existing service desk, or a regular planning meeting. The usual default for a team that hears from several groups is one short form that lands in the tracker, open to people without accounts, with a weekly review and a reply to every request. What support and sales hear from customers goes in the same queue. A team with one business contact can use the meeting. The tradeoff: the tracker is cheap and close to the work, but a service desk may be more familiar to the people asking."
  },
  "explainer": {
   "setting": "neutral",
   "nid": "1.4",
   "name": "Intake for requests",
   "what": {
-   "answer": "Intake is the one front door where people across the organization ask the team for help, using the same short form every time, so every request is recorded, reviewed on a schedule and answered.",
+   "answer": "Intake is the one front door for requests for new work. Colleagues ask there directly, and what customers ask for reaches it through support and sales. Every request answers the same short questions, so it is recorded, reviewed on a schedule and answered.",
    "category": "It is a process with a simple tool behind it, usually a form that feeds a tracker. It sits before prioritization: intake collects and clarifies requests, and the prioritization rules decide which ones get built.",
    "analogy": "It is like a hospital's triage desk: everyone comes in the same door, and a trained person sorts by need rather than by who shouts loudest.",
    "analogy_breaks": "Triage happens in minutes, while intake review happens on a weekly rhythm, because most requests are not emergencies."
@@ -42,7 +42,7 @@
    "center": "Intake",
    "boxes": [
     {
-     "label": "Requesting staff",
+     "label": "Requesters",
      "relation": "submit requests",
      "side": "left"
     },
@@ -71,8 +71,8 @@
   "why": {
    "answer": "Without a front door, requests arrive by email, chat and hallway conversation, some get lost, and the team ends up working for whoever is most persistent rather than on what matters most.",
    "paragraphs": [
-    "Once the rest of the organization learns a product team exists, requests come from every direction. A senior leader mentions an idea at a meeting. A manager emails a developer directly. Someone posts in a chat channel. Each person believes they have asked. The team cannot compare requests it never wrote down, and the person who asked has no idea whether anyone heard.",
-    "A single form fixes the record. It asks the same questions each time: what problem, for whom, how many people, by when, and who owns it on the business side. Answers are comparable, nothing is lost, and every requester gets a reply with a reason."
+    "Requests reach a product team from every direction. A senior leader mentions an idea at a meeting. A manager emails a developer directly. A large customer tells their account manager. Someone posts in a chat channel. Each person believes they have asked. The team cannot compare requests it never wrote down, and the person who asked has no idea whether anyone heard.",
+    "A single form fixes the record. It asks the same questions each time: what problem, for whom, how many people, by when, and who would own the result. Answers are comparable, nothing is lost, and every requester gets a reply with a reason."
    ],
    "gains": [
     "Every request has a record, a date and a status",
@@ -88,12 +88,12 @@
    "after": "The request goes in the queue, is reviewed on Tuesday, and the requester hears back that week."
   },
   "who": {
-   "answer": "Staff across the organization submit, the product lead decides where requests arrive and sorts them each week, developers and data staff advise on size, and requesters see the status.",
+   "answer": "Staff submit requests, their own or what customers asked for, the product lead decides where requests arrive and sorts them each week, developers and data staff advise on size, and requesters see the status.",
    "personas": [
     {
      "role": "Users and customers",
      "icon": "building",
-     "interaction": "staff who submit requests and read replies",
+     "interaction": "staff who submit requests, their own or a customer's, and read replies",
      "cares": "Knowing someone heard them and when they will hear back.",
      "frequency": "A few times a year"
     },
@@ -179,7 +179,7 @@
     }
    ],
    "walk": [
-    "A staff member opens the request form. It asks what the problem is, who has it, roughly how many people, any deadline and why, current workaround, and who on the business side would own the result.",
+    "A staff member opens the request form. It asks what the problem is, who has it, roughly how many people, any deadline and why, current workaround, and who would own the result.",
     "The form creates an item in the tracker, labeled as new. In GitHub this can be an [[issue-form|issue form]] with set questions; GitLab offers a text template that people fill in. Staff without accounts in the code host can use a simple web form, such as Google Forms, Microsoft Forms or Typeform, that feeds the tracker.",
     "The requester gets an automatic receipt that says when they will hear back.",
     "Each Tuesday, the product lead and one developer and one data person spend 30 minutes on new items. This is [[triage|triage]].",
@@ -194,12 +194,13 @@
    ]
   },
   "when": {
-   "answer": "It is needed as soon as more than one part of the organization can ask the team for work, usually from the first month.",
+   "answer": "It is needed as soon as requests reach the team from more than one direction, usually from the first month.",
    "fit": [
     "A shared team serving many business areas",
+    "A product whose customers ask for changes through support and sales",
     "Any period when requests outnumber capacity",
     "Work that must later be justified to leaders or a board",
-    "Teams that want to spot repeated needs across the organization"
+    "Teams that want to spot repeated needs"
    ],
    "nofit": [
     "Bug reports and outages, which go to support",
@@ -312,6 +313,10 @@
    {
     "date": "2026-12-30",
     "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
+   },
+   {
+    "date": "2026-12-31",
+    "change": "Reworded so it reads true for any kind of group: a company selling a product, a service team or a public body"
    }
   ]
  },
