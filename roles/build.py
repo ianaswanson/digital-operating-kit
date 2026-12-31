@@ -1,5 +1,5 @@
 """Render site/roles.html: every role, whether an agent can take it on, and the items it decides, does the work for, approves or helps with."""
-import html, json, shutil, sys
+import base64, html, json, shutil, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -34,13 +34,13 @@ def li(d, field):
 
 
 PICS = ROOT / 'roles/portraits'  # <role id>.webp; a role without one simply shows no picture
-shutil.rmtree(ROOT / 'site/portraits', ignore_errors=True)
-shutil.copytree(PICS, ROOT / 'site/portraits')
+shutil.rmtree(ROOT / 'site/portraits', ignore_errors=True)  # older builds copied the pictures here
 
 
 def portrait(k):
-    """The picture says nothing the text does not, so its alt text is empty."""
-    return f'<img src="portraits/{k}.webp" alt="" width="112" height="112" loading="lazy">' if (PICS / f'{k}.webp').exists() else ''
+    """The picture says nothing the text does not, so its alt text is empty. It is built into the page (about 7 KB each) to keep the number of files in site/ down."""
+    pic = PICS / f'{k}.webp'
+    return f'<img src="data:image/webp;base64,{base64.b64encode(pic.read_bytes()).decode()}" alt="" width="112" height="112">' if pic.exists() else ''
 
 
 rows, secs = [], []
