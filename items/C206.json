@@ -6,7 +6,7 @@
  "step": "Platform",
  "importance": "Extra",
  "name": "Geospatial data and GIS integration",
- "what": "How the platform stores, joins and serves location data, and how it works with official map layers and existing map tools (GIS)",
+ "what": "How the platform stores, joins and serves location data, and how it works with published map layers and existing map tools (GIS)",
  "needed_by": "First year",
  "owner_role": "Data lead",
  "notes": "Added 22 Dec 2026. Applies when the team runs its own data platform or lake.",
@@ -15,8 +15,8 @@
   "text": "Map data and business data live apart, so location questions take weeks and shared map layers get copied and drift."
  },
  "card": {
-  "story": "As a planner, I want map data and business data in the same platform so that I can answer where questions without copying map layers by hand.",
-  "description": "How the platform stores and joins geographic data, uses official boundary and map layers as the source, records when each was last refreshed, and works with existing map tools rather than duplicating them.",
+  "story": "As an analyst, I want map data and business data in the same platform so that I can answer where questions without copying map layers by hand.",
+  "description": "How the platform stores and joins geographic data, uses published boundary and map layers as the source, records when each was last refreshed, and works with existing map tools rather than duplicating them.",
   "common": [
    "Mapping platforms, for example Esri ArcGIS, or open source PostGIS with GeoServer",
    "GeoParquet files in the lake"
@@ -27,14 +27,14 @@
    "GDAL (MIT)",
    "QGIS (GPL 2.0 or later)"
   ],
-  "decision": "Choose where map layers come from and where spatial work happens. The usual default is to load only the official layers you need, on their publishers' refresh schedule, do the joins in the data platform, and publish results to a map tool people already use. The tradeoff: copies go stale between refreshes, so record each layer's source, license and refresh date."
+  "decision": "Choose where map layers come from and where spatial work happens. The usual default is to load only the published layers you need, on their publishers' refresh schedule, do the joins in the data platform, and publish results to a map tool people already use. The tradeoff: copies go stale between refreshes, so record each layer's source, license and refresh date."
  },
  "explainer": {
   "setting": "neutral",
   "nid": "14.17",
   "name": "Geospatial data and GIS integration",
   "what": {
-   "answer": "Geospatial integration is how the data platform stores, joins and serves location data, using official boundary and map layers as the source and working alongside existing GIS and mapping tools rather than replacing them.",
+   "answer": "Geospatial integration is how the data platform stores, joins and serves location data, using published boundary and map layers as the source and working alongside existing GIS and mapping tools rather than replacing them.",
    "category": "It connects the lake to [[gis|GIS]]. It brings in shared layers such as city boundaries, airport zones and [[geofence|geofences]], stores them with spatial SQL support such as PostGIS or a lakehouse's built-in spatial functions, and uses open formats such as [[geoparquet|GeoParquet]].",
    "analogy": "It is like a shared map in an operations room: every team pins its information to the same base map instead of drawing their own.",
    "analogy_breaks": "A wall map is one copy, but the lake usually holds a copy of each boundary layer, which goes stale unless refreshed when the source changes."
@@ -311,6 +311,10 @@
    {
     "date": "2026-12-30",
     "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
+   },
+   {
+    "date": "2026-12-31",
+    "change": "Small wording changes so the short text reads true for any kind of group and does not lean on the example company"
    }
   ]
  },

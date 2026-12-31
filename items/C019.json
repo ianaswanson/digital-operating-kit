@@ -6,17 +6,17 @@
  "step": "Run",
  "importance": "Important",
  "name": "Help, feedback and other ways in",
- "what": "Help pages, a way to report a problem, a link to the accessibility statement, and phone, text and in-person routes for people who can't go online",
+ "what": "Help pages, a way to report a problem, and a decision on which routes besides the screen to offer, such as phone, text or in person, and for whom",
  "needed_by": "Before first launch",
  "owner_role": "Product lead",
  "notes": "",
  "risk": {
   "level": "High",
-  "text": "People who hit a problem or cannot use the web have no way to get help, so they give up on the service."
+  "text": "People who hit a problem or cannot use the screen have no way to get help, so they give up on the service."
  },
  "card": {
-  "story": "As a customer, I want help pages, a way to report problems and a phone, text or in-person option so that I can get through even if the website fails me.",
-  "description": "Every service includes help content, a simple feedback or problem form, a link to the accessibility statement and a non-digital route. Feedback goes to the team's backlog so fixes follow.",
+  "story": "As a customer, I want help pages, a way to report problems and a person I can reach so that I can get through even if the website fails me.",
+  "description": "Every service includes help content and a simple feedback or problem form, and feedback goes to the team's backlog so fixes follow. The team also decides which routes to offer besides the screen. A service people have to use, such as a public service or a bill, needs a route for people who cannot go online. A product people choose may offer chat or email only.",
   "common": [
    "Help center pages",
    "Phone line routed to support staff"
@@ -25,17 +25,17 @@
    "Zammad (AGPL 3.0) shared support inbox",
    "osTicket (GPL 2.0) ticketing"
   ],
-  "decision": "Choose which ways in to offer besides the screen, and where feedback goes. The usual default is help pages, a short problem form, a link to the accessibility statement, and phone and text routes, with in-person help for people who can use neither; urgent reports go to the person on call and a named owner sorts the rest weekly. A small pilot can use one email address. The tradeoff: a form into the team's tracker is cheap and enough at first, while a help desk tool scales but takes time to run."
+  "decision": "Choose which ways in to offer besides the screen, for whom, and where feedback goes. The usual default is help pages, a short problem form, a link to the accessibility statement (2.22), and at least one route to a person that does not need a voice call. Services people must be able to use add phone and in-person help for those who cannot go online. Urgent reports go to the person on call and a named owner sorts the rest weekly. A small pilot can use one email address. The tradeoff: every extra route reaches more people but needs staff, so match the routes to who would be shut out without them."
  },
  "explainer": {
   "setting": "neutral",
   "nid": "2.5",
   "name": "Help, feedback and other ways in",
   "what": {
-   "answer": "Every service comes with help pages, a simple way to report a problem, an [[accessibility-statement|accessibility statement]], and a phone or in-person route for people who cannot or will not go online, with feedback flowing into the team's [[backlog|backlog]].",
-   "category": "It is a service design requirement with a few small tools behind it. It sits around the digital service itself, connecting it to support staff, other routes and the team's work queue, and it is the customer-facing end of [[assisted-digital|assisted digital]] support.",
+   "answer": "Every service comes with help pages, a simple way to report a problem, an [[accessibility-statement|accessibility statement]], and a decision on which routes besides the screen it offers, such as phone, text or in person, with feedback flowing into the team's [[backlog|backlog]].",
+   "category": "It is a service design practice with a few small tools behind it. It sits around the digital service itself, connecting it to support staff, other routes and the team's work queue. Where a service must be usable by everyone, it is the customer-facing end of [[assisted-digital|assisted digital]] support.",
    "analogy": "It is like a museum that has signs, a staffed information desk and a comment box, so visitors who get lost always have somewhere to turn.",
-   "analogy_breaks": "A museum desk only helps people who walk in, while a service's phone and in-person routes must reach people who never use the website at all."
+   "analogy_breaks": "A museum desk only helps people who walk in, while a service's other routes may have to reach people who never use the website at all."
   },
   "context": {
    "center": "Help and other ways in",
@@ -70,7 +70,7 @@
   "why": {
    "answer": "Without help and other routes, customers who get stuck have nowhere to turn, people without a smartphone or digital skills are shut out, and the team never hears about problems it could fix.",
    "paragraphs": [
-    "No service works for everyone first time. Some customers will not understand a step. Some will hit a bug. Some cannot use the app or website at all because they have no smartphone, low digital skills, or a disability the service does not support yet. A service has to work for all of them, not only the ones who succeed online.",
+    "No service works for everyone first time. Some customers will not understand a step. Some will hit a bug. Some cannot use it at all because they have no smartphone, low digital skills, or a disability the service does not support yet. How far a service must go for them depends on what it is. One that people are required to use has to work for all of them. A product people choose may offer fewer routes, but accessibility law (2.22) still applies.",
     "Every route also produces information. A problem report, a call to the help line, or a comment saying a page is confusing tells the team where to look. If those reports go to a general inbox that nobody on the team reads, the same issue keeps causing calls for months. Linking them to the [[backlog|backlog]] closes the loop."
    ],
    "gains": [
@@ -87,7 +87,7 @@
    "after": "The booking page and the welcome email both list a phone number, and a support agent confirms her booking in five minutes."
   },
   "who": {
-   "answer": "The product lead decides which routes to offer and where feedback goes, the designer plans the pages and routes, developers build the form and pages, support staff answer the phone and help in person, and customers use whichever route suits them.",
+   "answer": "The product lead decides which routes to offer and where feedback goes, the designer plans the pages and routes, developers build the form and pages, support staff help through the routes the service offers, and customers use whichever route suits them.",
    "personas": [
     {
      "role": "Product lead",
@@ -127,7 +127,7 @@
    ]
   },
   "how": {
-   "answer": "Each service links help pages, a short problem form and an [[accessibility-statement|accessibility statement]] from every page and lists phone, text and in-person routes. Urgent reports go straight to the person on call, and the rest are sorted weekly into the team's tracker.",
+   "answer": "Each service links help pages, a short problem form and an [[accessibility-statement|accessibility statement]] from every page and lists the other routes it offers, such as phone, text and in person. Urgent reports go straight to the person on call, and the rest are sorted weekly into the team's tracker.",
    "zones": [
     "Service",
     "Support routes",
@@ -188,13 +188,13 @@
     "The team writes short help pages for the five questions research shows people ask most, in plain language.",
     "Every page links to a short problem form: what were you trying to do, what happened, and optional contact details. The form quietly adds the page address and browser, so developers can reproduce the problem.",
     "A footer link leads to the [[accessibility-statement|accessibility statement]]. The business owner writes it. See Accessibility law: scope, statement and complaints (2.22).",
-    "A phone number appears on every page and in confirmation messages, with a text route such as chat or email beside it for people who cannot use a voice call. Support agents can complete the task for the person after checking who they are, and the system records that an agent did it.",
-    "An in-person route, such as a help desk or a staff visit, exists for people who cannot use either.",
+    "Where the service offers a phone route, the number appears on every page and in confirmation messages, with a text route such as chat or email beside it for people who cannot use a voice call. Support agents can complete the task for the person after checking who they are, and the system records that an agent did it.",
+    "Where people must be able to use the service, an in-person route, such as a help desk or a staff visit, exists for those who can use neither.",
     "Support staff look at new reports every working day. Anything urgent, such as a safety problem, a privacy leak or a service that is down, goes straight to the person on call. Accessibility barriers go to the business owner the same day, because the accessibility statement promises a reply time. Each week, the product lead reads the rest and the call log and sorts them: bug, confusing content, feature idea or not for this team.",
     "Accepted items become issues on the [[backlog|backlog]]. Where the customer left contact details, they are told when it is fixed."
    ],
    "edge_cases": [
-    "What if the problem form itself breaks? The phone number and an email address are listed beside it as backups.",
+    "What if the problem form itself breaks? An email address, and the phone number where there is one, are listed beside it as backups.",
     "What if a report includes personal data? The form warns against it, and reports with sensitive details are moved to restricted storage.",
     "What if support agents are swamped after launch? The team reviews call logs daily for the first two weeks and fixes the biggest cause first."
    ]
@@ -205,7 +205,8 @@
     "Services that replace an email, paper or phone process",
     "Services used by older people or those with low digital skills",
     "Any service covered by the accessibility standard",
-    "Services with legal deadlines, where getting stuck has real cost"
+    "Services with legal deadlines, where getting stuck has real cost",
+    "Paid products, where a customer who gets stuck leaves"
    ],
    "nofit": [
     "Developer tools used only by the team",
@@ -320,6 +321,14 @@
    {
     "date": "2026-12-30",
     "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
+   },
+   {
+    "date": "2026-12-31",
+    "change": "Reworded so it reads true for any kind of group: a company selling a product, a service team or a public body"
+   },
+   {
+    "date": "2026-12-31",
+    "change": "Fixes from review of the neutral rewording: setup and how-it-works text brought in line with the card"
    }
   ]
  },
@@ -357,7 +366,7 @@
   "anti_patterns": [
    "Help pages written once and never updated",
    "Feedback goes to an inbox nobody reads",
-   "No way in for people who cannot use the digital route",
+   "Nobody decided who is shut out when the screen is the only way in",
    "A voice call as the only other route, which shuts out many Deaf people"
   ],
   "key_questions": [
@@ -379,11 +388,11 @@
    },
    {
     "kind": "Tool",
-    "text": "On every page, a short problem form, a link to the accessibility statement (2.22), and a phone number and email address in case the form breaks. The form warns people not to send personal data."
+    "text": "On every page, a short problem form, a link to the accessibility statement (2.22), and a second contact, such as an email address or phone number, in case the form breaks. The form warns people not to send personal data."
    },
    {
     "kind": "People",
-    "text": "Support staff who check who the person is, then finish the task for them by phone or text, and an in-person route for people who can use neither."
+    "text": "Support staff who check who the person is, then finish the task for them through the routes the service offers. Where people must be able to use the service, that includes phone and an in-person route."
    },
    {
     "kind": "Routine",
@@ -395,7 +404,7 @@
    }
   ],
   "status": {
-   "have": "Help pages, the problem form, the accessibility statement link, and phone, text and in-person routes are live. Urgent reports go to the person on call, and a named owner sorts the rest weekly. A small pilot needs only one email address with a named reader.",
+   "have": "Help pages, the problem form, the accessibility statement link and the other routes the team decided on are live. Urgent reports go to the person on call, and a named owner sorts the rest weekly. A small pilot needs only one email address with a named reader.",
    "partial": "Some of this is live, but a route the service needs is missing, a voice call is the only other way in, help pages are out of date, urgent reports wait, or nobody sorts the rest.",
    "missing": "There are no help pages, no way to report a problem and no other way in."
   },
@@ -406,8 +415,8 @@
     "when": "Every 3 months"
    },
    {
-    "look_at": "A test call",
-    "how": "Ask support to do one main task for you, on a test account. The agent finishes it, and the system records that an agent did it.",
+    "look_at": "A test request",
+    "how": "Ask support, through a route the service offers, to do one main task for you on a test account. The agent finishes it, and the system records that an agent did it.",
     "when": "Every 3 months"
    },
    {

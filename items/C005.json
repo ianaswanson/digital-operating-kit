@@ -12,11 +12,11 @@
  "notes": "",
  "risk": {
   "level": "Medium",
-  "text": "Every new request becomes a negotiation, the order of work keeps changing, and people lose trust when their request is bumped without a reason."
+  "text": "Every new idea or request becomes a negotiation, the order of work keeps changing, and people lose trust when their request is bumped without a reason."
  },
  "card": {
-  "story": "As a product lead, I want written prioritization rules so that I can explain to anyone who asks why their request is next, later or declined.",
-  "description": "Requests that serve neither a current goal nor a legal duty are set aside first. A short scoring method then ranks the rest by value, urgency, reach and effort, and one named person makes the final call. Writing it down makes decisions repeatable and easier to defend. A new team uses the same rules to pick its first two or three projects: useful, easy to notice and safe to ship in weeks.",
+  "story": "As a product lead, I want written prioritization rules so that I can explain to anyone who asks why a piece of work is next, later or declined.",
+  "description": "Candidate work comes from requests, including what customers ask for, from research and from the team's own strategy. Anything that serves neither a current goal nor a legal or contract duty is set aside first. A short scoring method then ranks the rest by value, urgency, reach and effort, and one named person makes the final call. Writing it down makes decisions repeatable and easier to defend. A new team uses the same rules to pick its first two or three projects: useful, easy to notice and safe to ship in weeks.",
   "common": [
    "RICE scoring",
    "Weighted Shortest Job First (WSJF)",
@@ -25,14 +25,14 @@
    "Score fields in the work tracker, such as GitHub Projects, Jira or Linear"
   ],
   "open_source": [],
-  "decision": "Choose how requests are ranked and who makes the final call. The usual default is one published scoring formula such as RICE, with fixed legal or contract dates placed first, the product lead deciding and senior leaders settling ties. Where the cost of waiting matters most, a formula such as WSJF fits better. A new team starts with two or three small, visible, low-risk projects, usually six to ten weeks each, so the biggest problems wait. The tradeoff: a formula makes decisions easy to explain, but its rough estimates can look exact and undervalue small groups, so use it as a guide, not a substitute for judgment."
+  "decision": "Choose how candidate work is ranked and who makes the final call. The usual default is one published scoring formula such as RICE, with fixed legal or contract dates placed first, the product lead deciding and senior leaders settling ties. Where the cost of waiting matters most, a formula such as WSJF fits better. A new team starts with two or three small, visible, low-risk projects, usually six to ten weeks each, so the biggest problems wait. The tradeoff: a formula makes decisions easy to explain, but its rough estimates can look exact and undervalue small groups, so use it as a guide, not a substitute for judgment."
  },
  "explainer": {
   "setting": "neutral",
   "nid": "1.5",
   "name": "Prioritization rules",
   "what": {
-   "answer": "Prioritization rules are a short written method for deciding which accepted request gets built next, using the same scoring for every request and naming who makes the final call.",
+   "answer": "Prioritization rules are a short written method for deciding which piece of candidate work gets built next. Every candidate is scored the same way, whether it came from a request, a customer, research or the team's strategy, and one named person makes the final call.",
    "category": "It is a decision practice, usually a scoring formula plus a named decider. It sits between [[intake|intake]], which collects requests, and the [[roadmap|roadmap]], which shows the order that results.",
    "analogy": "It is like a grant panel's scoring rubric: every application is judged on the same criteria, and the panel can explain each result.",
    "analogy_breaks": "A grant rubric is applied once per funding round, while prioritization scores are revisited whenever new requests arrive or facts change."
@@ -70,7 +70,7 @@
   "why": {
    "answer": "Without written rules, the order of work depends on who asked and how loudly, and the team cannot explain to a requester why their work is waiting.",
    "paragraphs": [
-    "Every team has more requests than time. Something decides the order either way. If that something is unwritten, it tends to be seniority, persistence or whatever was discussed most recently. Requesters notice, and trust erodes when they cannot see why another request went first.",
+    "Every team has more candidate work than time. Something decides the order either way. If that something is unwritten, it tends to be seniority, persistence or whatever was discussed most recently. Requesters notice, and trust erodes when they cannot see why another request went first.",
     "A written method does not make choices easy, but it makes them repeatable and explainable. Scoring forces the same questions for every request: how many people does it help, how much, how sure are we, and how much work is it. The answers can be argued with, which is better than a decision nobody can trace."
    ],
    "gains": [
@@ -82,7 +82,7 @@
    "costs": [
     "Scores rest on rough estimates and can give false precision",
     "Counting reach undervalues small groups, such as disabled users, unless a separate rule protects their needs",
-    "Legal deadlines and political commitments still override the formula sometimes"
+    "Legal deadlines, contract dates and leaders' commitments still override the formula sometimes"
    ],
    "before": "The team builds a senior manager's dashboard first because it was asked for at a leadership meeting, while a fix that would help thousands of riders waits.",
    "after": "Both requests are scored the same way, the rider fix wins clearly, and the manager sees the numbers."
@@ -93,7 +93,7 @@
     {
      "role": "Product lead",
      "icon": "list",
-     "interaction": "decides the method, scores requests and sets the order",
+     "interaction": "decides the method, scores candidate work and sets the order",
      "cares": "An order she can defend to anyone who asks.",
      "frequency": "Every two weeks"
     },
@@ -121,7 +121,7 @@
    ]
   },
   "how": {
-   "answer": "Each accepted request gets a score from a published formula such as [[rice|RICE]], items are sorted, fixed-date items are placed first, and the product lead confirms the order and publishes it.",
+   "answer": "Each candidate gets a score from a published formula such as [[rice|RICE]], items are sorted, fixed-date items are placed first, and the product lead confirms the order and publishes it.",
    "zones": [
     "Scoring sheet",
     "Planning meeting",
@@ -173,7 +173,7 @@
      "zone": 1,
      "icon": "flag",
      "title": "Apply hard dates",
-     "detail": "Legal deadlines go first",
+     "detail": "Legal and contract dates first",
      "arrow": "adjust",
      "person": "Product lead decides"
     },
@@ -186,7 +186,7 @@
     }
    ],
    "walk": [
-    "The product lead pulls every request that passed [[intake|intake]], adds the team's own candidates from research, usage data and maintenance, and sets aside anything that serves neither a current goal nor a legal duty.",
+    "The product lead pulls every request that passed [[intake|intake]], adds the team's own candidates from research, usage data and maintenance, and sets aside anything that serves neither a current goal nor a legal or contract duty.",
     "For each one, the team estimates reach: how many people it affects in a set period, such as customers per quarter. The data lead uses real counts where they exist.",
     "Impact is rated on the [[rice|RICE]] scale: 3 for massive, 2 high, 1 medium, 0.5 low, 0.25 minimal.",
     "Confidence is rated 100, 80 or 50 percent, to discount requests built on hope.",
@@ -205,12 +205,12 @@
    ]
   },
   "when": {
-   "answer": "It is needed from the moment the team has more accepted requests than it can do in the next few months.",
+   "answer": "It is needed from the moment the team has more candidate work than it can do in the next few months.",
    "fit": [
     "A shared team with several business areas competing for time",
     "Requests of very different sizes, from small fixes to big projects",
     "Decisions that may later be questioned by leaders or a board",
-    "Teams that want to show steady, explainable choices",
+    "A product with more customer requests and ideas than the team can build",
     "A new team choosing its first two or three projects"
    ],
    "nofit": [
@@ -256,7 +256,7 @@
    {
     "slug": "intake",
     "term": "Intake",
-    "def": "The single route through which people across the organization ask the team for work, so every request is recorded and reviewed."
+    "def": "The single route through which requests for new work reach the team, so every request is recorded and reviewed."
    },
    {
     "slug": "roadmap",
@@ -340,6 +340,14 @@
    {
     "date": "2026-12-30",
     "change": "Card, page, practice notes and setup now say how a new team picks its first projects, from C003"
+   },
+   {
+    "date": "2026-12-31",
+    "change": "Reworded so it reads true for any kind of group: a company selling a product, a service team or a public body"
+   },
+   {
+    "date": "2026-12-31",
+    "change": "Fixes from review of the neutral rewording: setup and how-it-works text brought in line with the card"
    }
   ]
  },
@@ -406,7 +414,7 @@
   "in_place": [
    {
     "kind": "Written rule",
-    "text": "One published way to score requests, covering value, urgency, reach and effort. Requests that serve neither a current goal nor a legal duty are set aside first."
+    "text": "One published way to score candidate work, covering value, urgency, reach and effort. Anything that serves neither a current goal nor a legal or contract duty is set aside first."
    },
    {
     "kind": "Written rule",
@@ -426,9 +434,9 @@
    }
   ],
   "status": {
-   "have": "The rules are published, name who decides and are used for every accepted request. Requesters can see the order and the scores, and any exception has a written reason.",
-   "partial": "There is an agreed way to rank requests, but it is not written down, some requests skip it, nobody is named to decide, exceptions have no reason, or requesters cannot see the scores.",
-   "missing": "There is no agreed way to rank requests, and the order follows whoever asked last."
+   "have": "The rules are published, name who decides and are used for every candidate. Requesters can see the order and the scores, and any exception has a written reason.",
+   "partial": "There is an agreed way to rank work, but it is not written down, some work skips it, nobody is named to decide, exceptions have no reason, or requesters cannot see the scores.",
+   "missing": "There is no agreed way to rank work, and the order follows whoever asked last."
   },
   "proof": [
    {

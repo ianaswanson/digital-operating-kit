@@ -6,17 +6,17 @@
  "step": "Learn",
  "importance": "Important",
  "name": "Service retirement",
- "what": "How a service is shut down, archived and its data handled when it's no longer needed",
+ "what": "How a product or service is shut down when it is no longer needed: its users told, its data kept or deleted, its code archived",
  "needed_by": "First year",
  "owner_role": "Business owner",
  "notes": "",
  "risk": {
   "level": "High",
-  "text": "Old services linger unpatched and keep personal data longer than the rules allow, creating security and legal risk."
+  "text": "Old products and services linger unpatched, keep costing money and hold personal data longer than the rules allow, creating security and legal risk."
  },
  "card": {
   "story": "As a product lead, I want a service retirement process so that old services are shut down cleanly, users are told and data is kept or deleted lawfully.",
-  "description": "A checklist for ending a service: warn users, redirect web addresses, archive code, export or destroy data under the retention schedule, and remove cloud resources so they stop costing money.",
+  "description": "A checklist for ending a product or service: warn users, honor what contracts promise paying customers, redirect web addresses, archive code, export or destroy data as the retention schedule (8.12) says, and remove cloud resources so they stop costing money.",
   "common": [
    "GOV.UK Service Manual retiring a service",
    "Read-only archiving in the code host, such as GitHub or GitLab"
@@ -24,14 +24,14 @@
   "open_source": [
    "OpenTofu (MPL 2.0) destroys infrastructure defined as code"
   ],
-  "decision": "Choose what happens to a service's users, data, code and cloud resources when it ends, and when you plan for it. The usual default is a checklist drafted at launch: notice to users, redirects, a data plan approved by the records lead, code archived, and resources deleted after a short switched-off period. The tradeoff: keeping more preserves records and makes a mistake easier to undo, but it can keep costs and personal data alive longer than allowed."
+  "decision": "Choose what happens to a service's users, data, code and cloud resources when it ends, and when you plan for it. The usual default is a checklist drafted at launch: notice to users, with the notice period, refunds and data return that customer contracts call for, redirects, a data plan approved by the records lead, code archived, and resources deleted after a short switched-off period. The tradeoff: keeping more preserves records and makes a mistake easier to undo, but it can keep costs and personal data alive longer than allowed."
  },
  "explainer": {
   "setting": "neutral",
   "nid": "1.14",
   "name": "Service retirement",
   "what": {
-   "answer": "Service retirement is the planned way to shut down a service that is no longer needed: tell users, redirect its web addresses, keep or destroy its data under the records rules, archive the code and remove the cloud resources.",
+   "answer": "Service retirement is the planned way to shut down a product or service that is no longer needed: tell users, redirect its web addresses, keep or destroy its data as the retention schedule says, archive the code and remove the cloud resources.",
    "category": "It is a process, usually run from a checklist. It sits at the end of a service's life, after the [[business-owner|business owner]] decides to stop, and relies on the [[retention-schedule|records retention schedule]] and the team's infrastructure files. When something new takes the service's place, moving its data and people across comes first, and that is replacing an old system (4.15).",
    "analogy": "It is like closing a branch library: patrons are told, signs point to the nearest branch, records go to the archive, and the lease is ended.",
    "analogy_breaks": "A closed library building is plainly empty, while a forgotten cloud service can keep running, costing money and holding data, with nobody watching it."
@@ -69,7 +69,7 @@
   "why": {
    "answer": "Without a retirement process, old services linger: they keep costing money, hold personal data longer than the law allows, break links customers still use, and become unpatched security risks.",
    "paragraphs": [
-    "Teams are good at launching and bad at stopping. When a service is replaced or a pilot ends, the old one is often just left running. Nobody updates it, but it still has a web address, a database and a monthly bill. Its software ages and its security holes go unpatched.",
+    "Teams are good at launching and bad at stopping. When a product is withdrawn, a service is replaced or a pilot ends, the old one is often just left running. Nobody updates it, but it still has a web address, a database and a monthly bill. Its software ages and its security holes go unpatched.",
     "Data adds a legal side. Privacy law such as GDPR or a US state privacy law says personal data should be kept no longer than it is needed, while tax, contract and public records rules say some records must be kept for a set [[retention-period|retention period]]. Data cannot simply be deleted with the cloud resources, and it cannot be kept forever either. Someone has to decide, record type by record type, what happens."
    ],
    "gains": [
@@ -201,11 +201,11 @@
    ]
   },
   "when": {
-   "answer": "It applies whenever a service is replaced, its pilot or program ends or its use drops to nearly nothing.",
+   "answer": "It applies whenever a product or service is replaced or withdrawn, its pilot or program ends, or its use drops to nearly nothing.",
    "fit": [
     "A new service replaces an old one",
     "A pilot, grant or contract that funded a service ends",
-    "Usage has dropped so low that running costs outweigh value",
+    "Usage or revenue has dropped so low that running costs outweigh value",
     "A pilot that did not work and should not linger"
    ],
    "nofit": [
@@ -340,6 +340,10 @@
    {
     "date": "2026-12-30",
     "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
+   },
+   {
+    "date": "2026-12-31",
+    "change": "Reworded so it reads true for any kind of group: a company selling a product, a service team or a public body"
    }
   ]
  },
@@ -404,7 +408,7 @@
    },
    {
     "kind": "People",
-    "text": "A business owner who records why and when a service ends, and a records lead who approves the data plan."
+    "text": "A business owner who records why and when a service ends, and a records lead who approves the data plan. In a company the records lead is often legal counsel or the privacy lead."
    },
    {
     "kind": "Written rule",

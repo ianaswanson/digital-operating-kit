@@ -27,7 +27,7 @@
    "pgBackRest (MIT, PostgreSQL backups if self-managed)",
    "restic (BSD-2, file backups)"
   ],
-  "decision": "Choose how long each data store's backups are kept, and which data also needs a separate, tamper-proof copy. The usual default is the managed service's built-in backups, with retention set by records rules and how long problems take to notice, plus a locked copy in another account for data that must survive an attack or a deleted project. Check what your plan includes, and test a restore (6.13). The tradeoff: longer retention and locked copies protect more, but they cost more and a lock cannot be undone."
+  "decision": "Choose how long each data store's backups are kept, and which data also needs a separate, tamper-proof copy. The usual default is the managed service's built-in backups, with retention set by the retention schedule (8.12) and how long problems take to notice, plus a locked copy in another account for data that must survive an attack or a deleted project. Check what your plan includes, and test a restore (6.13). The tradeoff: longer retention and locked copies protect more, but they cost more and a lock cannot be undone."
  },
  "explainer": {
   "setting": "neutral",
@@ -79,7 +79,7 @@
     "A bad import or delete can be undone to a chosen minute",
     "Deleted files can be recovered for a set number of days",
     "Copies in a separate account, locked in the strictest mode, survive even an attacker with admin access",
-    "Retention settings support records rules (8.12)"
+    "Retention settings support the retention schedule (8.12)"
    ],
    "costs": [
     "Longer retention and protected copies add storage cost",
@@ -337,6 +337,10 @@
    {
     "date": "2026-12-30",
     "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
+   },
+   {
+    "date": "2026-12-31",
+    "change": "Small wording changes so the short text reads true for any kind of group and does not lean on the example company"
    }
   ]
  },
