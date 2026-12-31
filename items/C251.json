@@ -1,0 +1,414 @@
+{
+ "id": "C251",
+ "number": "1.24",
+ "previous_numbers": [],
+ "area": "Product",
+ "step": "Understand",
+ "importance": "Useful",
+ "name": "Testing ideas before building",
+ "what": "How much proof an idea needs before the team builds it, and what kind of test counts",
+ "needed_by": "First 90 days",
+ "owner_role": "Product lead",
+ "notes": "Discovery (1.6) asks what the problem is. This asks whether the chosen answer will work. Experiments (1.19) compares versions with live users, after building",
+ "risk": {
+  "level": "Medium",
+  "text": "The team spends months building the first idea it had, then learns after launch that it rested on a guess nobody checked."
+ },
+ "card": {
+  "story": "As a product lead, I want to test the riskiest guess behind an idea before we build it so that we find out in days, not months, that it will not work.",
+  "description": "Before paying to build, the team compares a few ways to solve the problem and tries out the part most likely to be wrong. A test can be a sketch shown to users, a trial run by hand, or a look at data the team already has.",
+  "common": [
+   "Assumption tests, as in Continuous Discovery Habits",
+   "GOV.UK Service Manual alpha phase",
+   "Trial by hand, where people do the work the software would do",
+   "Prototype tests, for example in Figma or Balsamiq",
+   "Online test tools, for example Maze or UserTesting"
+  ],
+  "open_source": [
+   "Penpot (MPL 2.0), clickable prototypes"
+  ],
+  "decision": "Choose how much proof an idea needs before the team builds it, and what kind of test counts. The usual default is to compare two or three options, including not building, then test the riskiest guess behind the leading ones with small, cheap tests, with the passing result written down first. Low-risk work that is easy to undo can skip the test and learn from a small release. The tradeoff: testing first avoids building the wrong thing, but it takes time, and a small test can mislead."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "1.24",
+  "name": "Testing ideas before building",
+  "what": {
+   "answer": "Testing ideas before building means comparing a few ways to solve a problem, finding the guess each one depends on most, and checking that guess cheaply before anyone writes the real software.",
+   "category": "It is a decision practice. It sits after [[discovery|discovery]] (1.6), which finds the problem, and before design and building. It is different from experiments (1.19), which compare versions with live users after something is built.",
+   "analogy": "It is like checking that a sofa fits through the door before you pay for it: one quick measurement settles the question the whole purchase depends on.",
+   "analogy_breaks": "A tape measure gives a sure answer, while a small test with a few people only makes a guess more or less likely."
+  },
+  "context": {
+   "center": "Idea test",
+   "boxes": [
+    {
+     "label": "Discovery findings",
+     "relation": "name the problem",
+     "side": "left"
+    },
+    {
+     "label": "Two or three options",
+     "relation": "are compared",
+     "side": "left"
+    },
+    {
+     "label": "Users and staff",
+     "relation": "try the idea",
+     "side": "left"
+    },
+    {
+     "label": "Build decision",
+     "relation": "uses the result",
+     "side": "right"
+    },
+    {
+     "label": "Decision log",
+     "relation": "keeps the reason",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without a test, the team builds the first idea that sounds right and finds out after launch that it depended on something untrue.",
+   "paragraphs": [
+    "Every idea rests on guesses. People will want it. They will understand it. It can be built. It will pay for itself. It will not harm anyone. Most of these guesses are safe. One or two could sink the whole idea, and those are often the ones nobody says out loud.",
+    "Testing a whole idea means building most of it. Testing one [[assumption|assumption]] can take a few days. It also helps to compare options. Asked about a single idea, people tend to look for reasons to say yes. Asked to choose between three, they notice what each one gets wrong."
+   ],
+   "gains": [
+    "Weak ideas stop after days of work, not months",
+    "The team can say why it chose this answer and not another",
+    "A failed test shows which part to change"
+   ],
+   "costs": [
+    "Each test takes days or weeks before building starts",
+    "A small test can mislead, because a few people are not everyone",
+    "Leaders who already picked an answer may see testing as delay"
+   ],
+   "before": "The team spends four months on a feature, and customers ignore it because it solves a worry they do not have.",
+   "after": "A two-week trial by hand shows the worry is somewhere else, and the team builds that instead."
+  },
+  "who": {
+   "answer": "The product lead decides how much proof is enough, the whole team runs the tests, and the business owner uses the result to back or stop the work.",
+   "personas": [
+    {
+     "role": "Product lead",
+     "icon": "list",
+     "interaction": "decides which guess to test and what result counts as a pass",
+     "cares": "Enough proof to choose, without testing forever.",
+     "frequency": "Every new idea of any size"
+    },
+    {
+     "role": "User researcher",
+     "icon": "search",
+     "interaction": "plans tests with real people and keeps the questions fair",
+     "cares": "That the test could show the idea is wrong.",
+     "frequency": "Most tests"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "tries out the parts that may not be possible to build",
+     "cares": "Finding the hard part before promising a date.",
+     "frequency": "When the risk is technical"
+    },
+    {
+     "role": "Business owner",
+     "icon": "building",
+     "interaction": "reads the result and backs, changes or stops the idea",
+     "cares": "Money going to something likely to work.",
+     "frequency": "End of each test"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "person",
+     "interaction": "try a sketch or a trial version",
+     "cares": "Being asked before things change, not after.",
+     "frequency": "Now and then"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The team lists two or three options, finds the riskiest guess behind the leading ones, writes down what a pass looks like, runs the cheapest test that could prove the guess wrong, and then decides.",
+   "zones": [
+    "Options",
+    "Test",
+    "Decision"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "List the options",
+     "detail": "Two or three; one is not to build"
+    },
+    {
+     "zone": 0,
+     "icon": "search",
+     "title": "Name the guesses",
+     "detail": "What must be true for each",
+     "arrow": "for each"
+    },
+    {
+     "zone": 0,
+     "icon": "alert",
+     "title": "Pick the riskiest",
+     "detail": "Matters most, least proof",
+     "arrow": "rank"
+    },
+    {
+     "zone": 1,
+     "icon": "flag",
+     "title": "Set the pass line",
+     "detail": "Example: 6 of 8 people finish",
+     "arrow": "before testing",
+     "person": "Product lead agrees"
+    },
+    {
+     "zone": 1,
+     "icon": "people",
+     "title": "Run a small test",
+     "detail": "Sketch, trial by hand or data",
+     "arrow": "days, not months"
+    },
+    {
+     "zone": 2,
+     "icon": "chart",
+     "title": "Compare results",
+     "detail": "Against the line and each other",
+     "arrow": "test ends"
+    },
+    {
+     "zone": 2,
+     "icon": "check",
+     "title": "Build or stop",
+     "detail": "Or change it. Log the reason",
+     "arrow": "decide",
+     "person": "Owner backs it"
+    }
+   ],
+   "walk": [
+    "The team writes down two or three ways to solve the problem. One of them is to build no software, for example by changing a rule or rewriting a letter.",
+    "For each option, the team asks what must be true for it to work: that people want it, can use it, that it can be built, that it pays its way and that it does no harm.",
+    "For the leading options, they pick the [[riskiest-assumption|riskiest guess]]: the one that matters most and has the least proof behind it.",
+    "Before the test starts, they write down the result that would count as a pass. Choosing it later makes it easy to call any result a success.",
+    "They run the cheapest test that could prove the guess wrong. It may be a [[prototype|prototype]] shown to a few people, a [[manual-trial|trial by hand]], a look at data they already have, or a short piece of code to see if something is possible.",
+    "They compare the result with the pass line, and the options with each other.",
+    "The product lead recommends what to do, and the business owner backs it. The team builds the idea, changes it or stops, and records why in the decision log (9.3)."
+   ],
+   "edge_cases": [
+    "What if the result is unclear? Run one more test with a sharper question, or pick the option that is easiest to undo. Do not keep testing until the answer is the one you wanted.",
+    "What if the work is small and easy to undo? Skip the test. Release it to a few people and watch what happens.",
+    "What if a test could hurt someone, or uses real personal data? Treat it like the real service. Get consent (2.1), and check privacy and safety before starting.",
+    "What if a leader has already promised the feature? Many teams still test the riskiest part, because the result can change how it is built."
+   ]
+  },
+  "when": {
+   "answer": "It fits ideas that are costly to build or hard to undo and rest on something the team does not know.",
+   "fit": [
+    "A new product, or a feature that will take more than a few weeks",
+    "Several possible answers and no clear winner",
+    "An idea that depends on people changing a habit",
+    "A plan that depends on technology the team has not used"
+   ],
+   "nofit": [
+    "Small changes that are easy to undo",
+    "Work required by law, where the answer is fixed",
+    "A problem nobody has looked into yet, which needs [[discovery|discovery]] first"
+   ],
+   "alternative": "For small, low-risk changes, teams release to a few users first and learn from real use. Feature flags and gradual rollout (4.11) make that safer."
+  },
+  "example": {
+   "answer": "At Larkway, a two-week trial by hand showed that drivers would commit to an airport ride the evening before, and that a few would still drop out, before any matching software was built.",
+   "story": [
+    "In December, interviews show that travel managers worry most about whether a car will be there at 5am. The team lists three answers: assign a driver the evening before, promise a refund if no car comes, or change nothing and keep the email booking desk as it is.",
+    "Sam, the designer and researcher, describes the refund to five travel managers. All five say a refund does not help someone who has missed a flight. That leaves the evening-before idea. Its riskiest guess is that drivers will agree to an early ride the night before, and then turn up.",
+    "Priya, the product lead, writes the pass line first: at least 57 of 60 rides must have the promised driver there on time. For two weeks in January, operations staff phone drivers each evening for 60 rides that came in through the email booking desk. No software is built.",
+    "The promised driver arrives on time for 58 rides. The other two drivers cancel late at night, and staff find replacements by phone. The idea passes, and the team learns that it also needs a way to replace a driver overnight. Nadia, the head of Larkway for Business, backs it.",
+    "Without the trial, the team would have built the matching tool on a guess, and met its first late cancellations after launch, with travelers waiting outside."
+   ],
+   "timeline": [
+    {
+     "when": "December",
+     "what": "Interviews show the real worry"
+    },
+    {
+     "when": "Late Dec",
+     "what": "Three options; pass line is 57 of 60"
+    },
+    {
+     "when": "5-16 January",
+     "what": "60 rides matched by phone"
+    },
+    {
+     "when": "16 January",
+     "what": "58 on time, two late cancellations"
+    },
+    {
+     "when": "19 January",
+     "what": "Idea backed, overnight cover added"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "discovery",
+    "term": "Discovery",
+    "def": "A short research phase before building, to learn who has the problem and what they need."
+   },
+   {
+    "slug": "assumption",
+    "term": "Assumption",
+    "def": "Something the team believes but has not checked. An idea fails if an important one turns out to be untrue."
+   },
+   {
+    "slug": "riskiest-assumption",
+    "term": "Riskiest assumption",
+    "def": "The belief an idea depends on most and has the least proof for. It is the one to test first."
+   },
+   {
+    "slug": "prototype",
+    "term": "Prototype",
+    "def": "A quick, rough version of a product, made to learn from and then thrown away. It can be a drawing on paper or clickable screens."
+   },
+   {
+    "slug": "manual-trial",
+    "term": "Trial by hand",
+    "def": "A test where people do the work the software would do, so the team can see if the idea helps before building it.",
+    "example": "for example, staff phoning drivers instead of a matching tool"
+   }
+  ],
+  "sources": [
+   {
+    "title": "How the alpha phase works (GOV.UK Service Manual)",
+    "url": "https://www.gov.uk/service-manual/agile-delivery/how-the-alpha-phase-works"
+   },
+   {
+    "title": "Assumption Testing: Everything You Need to Know to Get Started (Product Talk)",
+    "url": "https://www.producttalk.org/assumption-testing/"
+   }
+  ],
+  "source_note": "Drawn from the GOV.UK Service Manual and Teresa Torres's Product Talk article on assumption tests, read 31 December 2026."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2026-12-31",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2026-12-31",
+    "change": "Content written. Approved on 31 December 2026, after a review of the early steps"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Product lead",
+  "last_reviewed": "2026-12-31",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "Software",
+  "reach": "Any team",
+  "travels": "Practice travels"
+ },
+ "roles": {
+  "decides": "pl",
+  "does": "team:pl",
+  "approves": "",
+  "works_with": [
+   "ur",
+   "ds",
+   "dev",
+   "bo",
+   "dl"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": [
+   "outside_users"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "Only one idea is considered, so the test can only say yes",
+   "The passing result is chosen after the results are in",
+   "A test that could not have failed, such as asking friends if they like it",
+   "Testing goes on for months because nobody wants to decide"
+  ],
+  "key_questions": [
+   "What must be true for this idea to work, and which part are we least sure of?",
+   "What result would make us drop it, decided now?",
+   "What is the cheapest way to find out?"
+  ],
+  "signs": [
+   "Large pieces of work start with two or three options written down",
+   "Some ideas are changed or dropped because of a test"
+  ],
+  "measure": "Share of large pieces of work whose riskiest guess was tested before building started",
+  "depends_on": [
+   "C006"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "Which work needs a test before building, such as anything costly or hard to undo, and which can skip it and learn from a small release."
+   },
+   {
+    "kind": "Record",
+    "text": "For each idea that needs a test: two or three options, one of them not to build, and the riskiest guess behind the leading ones."
+   },
+   {
+    "kind": "Written rule",
+    "text": "The passing result is written down before the test starts."
+   },
+   {
+    "kind": "People",
+    "text": "A product lead who decides how much proof is enough, and a business owner who backs, changes or stops the idea."
+   },
+   {
+    "kind": "Record",
+    "text": "The result and the decision, build, change or stop, with the reason."
+   }
+  ],
+  "status": {
+   "have": "The rule for which work needs a test is written down and followed. Each idea that needs one has options, a riskiest guess and a passing result set in advance, and the decision is recorded before building starts.",
+   "partial": "Some ideas are tested, but large work often skips it, only one option is considered, the rule is not written down, the passing result is set afterward, or the decision is not recorded.",
+   "missing": "Ideas go straight to building, and the first check is what happens after launch."
+  },
+  "proof": [
+   {
+    "look_at": "Dates on a test",
+    "how": "For the last three tests, compare the date the passing result was written with the date the test began. If there were fewer, use what there is.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Work that skipped it",
+    "how": "List the large pieces of work started in the past six months. Each has a test result, or a reason the rule allows for skipping it.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Ideas that changed",
+    "how": "Name an idea that was changed or dropped because of a test. If there is none, check that the tests could have failed.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "All three passing results were written before the tests began. Four large pieces of work started: three had a test, and one was fixed by law. One idea was dropped.",
+  "small_team": "A team of three can keep this to a few lines on the work item: the options, the riskiest guess, the passing result and what happened."
+ },
+ "see_also": []
+}
