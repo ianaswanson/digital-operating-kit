@@ -8,7 +8,8 @@ Fields
   number          display number, area.position, unique among active items
   previous_numbers display numbers this item has had, so old links redirect
   area, name      as shown on the map
-  step            where it does its job: one of STEPS, or one of ALWAYS for what holds all the time (the rule: "Where an item sits" in docs/CHANGING.md)
+  step            where it does its job: one of STEPS (making the product), one of SERVE (the people it is for) or one of the nine
+                  groups in ROWS (the rule: "Where an item sits" in docs/CHANGING.md)
   what            one-line meaning
   needed_by       suggested timing: Before first launch | First 90 days | First year
   owner_role      the name of the role that decides (the role inside roles.decides)
@@ -39,13 +40,22 @@ ITEMS = ROOT / 'items'
 AREAS = ['Product', 'Design and research', 'Engineering', 'Delivery pipeline', 'Cloud platform', 'Operations and SRE',
          'Security and compliance', 'Data', 'Running the team', 'Government obligations', 'AI-native building',
          'AI in the product', 'Quality', 'Data engineering and platform']
-# The path one piece of work takes, in order, then what holds whether or not any work is moving
+# What an organization has to do, as the map draws it: two loops, then three rows of three.
+# The first loop is your product or service. Its eight steps are the path one piece of work takes, in order
 STEPS = {'Choose': 'What is worth doing, and in what order', 'Understand': 'The users, the problem, what success means',
          'Design': 'How it will work, look and read', 'Build': 'Make it', 'Check': 'Prove it works and is safe',
          'Release': 'Put it in front of people', 'Run': 'Keep it working and supported', 'Learn': 'See what happened, then improve or retire it'}
-ALWAYS = {'People': 'Roles, hiring, how the team works', 'Money, suppliers and rules': 'Funding, contracts, policy, law',
-          'Platform': 'Accounts, hosting, shared setup', 'Security and access': 'Who can get into what',
-          'Data and knowledge': 'What is held, what it means, who owns it'}
+# The same loop in four boxes: what the box says, and the steps inside it
+LOOP = {'Choose': ('Decide what to do', ['Choose', 'Understand']), 'Build': ('Design, make, test', ['Design', 'Build', 'Check', 'Release']),
+        'Run': ('Keep it working', ['Run']), 'Learn': ('See what worked', ['Learn'])}
+# The second loop is the people you serve
+SERVE = {'Hear about it': 'Marketing, website', 'Get started': 'Sales, pricing', 'Use it': 'Help and support', 'Stay or leave': 'Renew or cancel'}
+# The rows hold for the whole organization, whether or not any work is moving
+ROWS = {'What guides the work': {'Leadership': 'Who decides', 'Money': 'Budgets and funding', 'Laws and policies': 'Rules you follow'},
+        'Who does the work': {'People': 'Roles, hiring, skills', 'AI agents': 'AI that does tasks', 'Suppliers': 'Companies you pay'},
+        'What the work uses': {'Hosting and systems': 'Where it all runs', 'Security': 'Logins and access', 'Data and documents': 'What you store'}}
+PLACES = [*STEPS, *SERVE, *(g for row in ROWS.values() for g in row)]     # every value `step` may have
+assert [s for _, ss in LOOP.values() for s in ss] == list(STEPS) and len(set(PLACES)) == len(PLACES)
 # The rows of "Steps by team". Each role in roles/roles.json belongs to one
 TEAMS = ['Product', 'Design and research', 'Engineering', 'Operations', 'Security', 'Data', 'Leaders and partners']
 STATUSES = {'active', 'merged', 'split', 'retired'}

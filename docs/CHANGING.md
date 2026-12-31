@@ -37,7 +37,42 @@ Each item has `fit`: `applies_if` says which group traits it needs (empty means 
 
 ## Where an item sits
 
-Each item has a `step`. It answers one question: picture one piece of work moving from an idea to a live service. **At which step does this capability do its job?** Not when it is first set up, and not who does it. The map's path and team views are drawn from it.
+Each item has a `step`: its one place on the map. The map draws what an organization has to do as two loops with three rows below them. Making the product is one part of that. Marketing, money and hiring are other parts, so they do not go on the product's path.
+
+Ask these in order and stop at the first yes:
+
+1. **Is its main job to help people find, start using, get help with, or leave the product?** Use "The people you serve".
+2. **Does it guide, staff or equip the whole organization, and would it still have to be true if no work moved for a month?** Use one of the nine groups.
+3. **Otherwise it is part of making or running the product.** Use one of the eight steps.
+
+### The people you serve
+
+| Place | What it holds |
+|---|---|
+| Hear about it | How people learn the product exists: launch plans, the website, public announcements |
+| Get started | What it takes to become a customer or user: prices, billing, the proof buyers ask for |
+| Use it | Help for people using it: guides, feedback, the support desk |
+| Stay or leave | Renewing, upgrading, canceling and taking their data with them |
+
+News about one release or one outage stays on the path, with the work it reports on.
+
+### The nine groups
+
+| Row | Group | What it holds |
+|---|---|---|
+| What guides the work | Leadership | Who decides, why the group exists, and how its results are reported |
+| | Money | Funding, and budgets and limits for the whole group |
+| | Laws and policies | Legal duties, and rules the whole group follows |
+| Who does the work | People | Roles, hiring, skills, growth and how the group works together |
+| | AI agents | Which agents may work here, what they may reach or do, and the record of it |
+| | Suppliers | Vendors, tools the group pays for, contracts and outside help |
+| What the work uses | Hosting and systems | Accounts, hosting, network and shared setup that many services sit on |
+| | Security | Who and what can get into the group's systems, and the proof of it |
+| | Data and documents | What data the group holds, what it means, who owns it, who may see it and how long it is kept. Also where the group's documents live |
+
+### The eight steps
+
+Picture one piece of work moving from an idea to a live service. **At which step does this capability do its job?** Not when it is first set up, and not who does it.
 
 | Step | What happens there |
 |---|---|
@@ -47,38 +82,30 @@ Each item has a `step`. It answers one question: picture one piece of work movin
 | Build | Make it: the code, the pipelines and the working habits of the people and agents making it |
 | Check | Prove it works and is safe before people get it |
 | Release | Put it in front of people, or switch them over to it |
-| Run | Keep the live service working, supported, affordable and safe |
+| Run | Keep the live service working, affordable and safe |
 | Learn | See what happened, then improve it or retire it |
 
-Some capabilities hold all the time, whether or not any work is moving. They go in one of five groups instead:
+Stop at the first that answers:
 
-| Group | What it holds |
-|---|---|
-| People | Roles, hiring, skills, growth and how the group works together |
-| Money, suppliers and rules | Funding, budgets, contracts, vendors, policy and legal duties on the whole group |
-| Platform | Accounts, hosting, network and shared setup that many services sit on |
-| Security and access | Who and what (staff, devices, agents) can get into the group's systems, and the proof of it |
-| Data and knowledge | What data the group holds, what it means, who owns it, who may see it and how long it is kept. Also where the group's documents and decisions live |
-
-Ask these in order and stop at the first that answers:
-
-1. **Is it about the live service, day to day?** Watching it, fixing it, answering its users, restoring it, paying for it, or a target it has to meet once live: Run.
+1. **Is it about the live service, day to day?** Watching it, fixing it, restoring it, paying for it, or a target it has to meet once live: Run.
 2. **Can it stop a change or a launch with a pass or a fail?** Check, even when it runs automatically on every change. A review of a plan before building is Design. People reviewing each other's code is a working habit: Build.
 3. **Is it a rule or a setup used mainly at one step?** Put it where it is used, not where it was written. Coding standards: Build. A design system: Design. A place to store finished builds: Release.
-4. **Is it a part of the product, such as billing or an AI safeguard?** Put it where the choice is settled: Design.
+4. **Is it a part of the product, such as search or an AI safeguard?** Put it where the choice is settled: Design.
 5. **Is it a last approval or notice that goes out with a launch?** Release.
 6. **Is it a routine that decides what to do next?** Choose. **A routine that looks back?** Learn.
-7. **Would it still have to be true if no work moved for a month, or does it serve three or more steps equally?** It holds all the time. Pick the group by what it protects: people, money and duties, shared setup, access, or data.
 
-Three places people get stuck:
+The whole-organization view shows this loop as four boxes: Choose (with Understand), Build (with Design, Check and Release), Run and Learn.
 
-- **Data pipelines** are treated like any other service. Making them is Build and keeping them going is Run. Only rules about the data itself are Data and knowledge.
-- **Cost.** What one live service costs is Run. Budgets and limits for the whole group are Money, suppliers and rules.
-- **AI agents that help build.** How they work on code is Build. What they may reach or do, and who they sign in as, is Security and access.
+### Places people get stuck
+
+- **Leadership or Choose.** Who decides, and why the group exists, is Leadership. Which work comes next is Choose.
+- **Data pipelines** are treated like any other service. Making them is Build and keeping them going is Run. Only rules about the data itself are Data and documents.
+- **Cost.** What one live service costs is Run. Budgets and limits for the whole group are Money.
+- **AI.** How agents work on code is Build. What agents may reach or do, and who they sign in as, is AI agents. AI inside the product is a part of the product, so it follows the eight steps.
 
 Some items could sit in two places. Pick one: the map shows each item once.
 
-The step names and their short descriptions are in `lib/items.py`. The map can also label the steps in the words of DevOps, SDLC, product development or the Double Diamond. Those labels are in `WORDS` in `map/build.py`.
+The names and short descriptions are in `lib/items.py`: `STEPS`, `LOOP`, `SERVE` and `ROWS`. In the path view the map can also label the steps in the words of DevOps, SDLC, product development or the Double Diamond. Those labels are in `WORDS` in `map/build.py`.
 
 ## Risk levels
 
