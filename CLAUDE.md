@@ -34,7 +34,7 @@ explainers/   schema, checks and builder for the page about each item
 map/          the map page, its looks and its behavior
 journey/      the Larkway story; journey.py is written by hand
 workshop/     the two-day workshop guide
-roles/        the list of roles and its page
+roles/        the list of roles, their pictures and the page
 traits/       group traits and presets; items say when they apply
 conflicts/    pairs of capabilities whose answers can clash
 model/        Larkway's made-up answers, for the sample model page

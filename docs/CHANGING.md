@@ -142,6 +142,8 @@ Each item has `practice`: `anti_patterns` (2 to 4), `key_questions` (1 to 3), `s
 
 Each role also has a `team`, which sets its row in the map's "Steps by team" view. Add or rename a role in the list first; the build rejects an item that names a role not in the list, and an approver who also decides. The sheet shows these answers but does not change them: edit them in `items/`.
 
+A role can have two pictures, named by its id. `roles/portraits/<id>.webp` (288 px square) shows on the roles page. `roles/drawings/<id>.svg` shows beside the role on capability pages; its lines use `currentColor` and its filled shapes use `class="p"`, so both change in night mode. Both are optional: without them, the roles page shows no picture and the capability pages show the icon. The people are made up and drawn with AI, and the pages say so. A picture must not suggest that a kind of person belongs in a role, so keep the set varied.
+
 ## Build and check
 
 ```
