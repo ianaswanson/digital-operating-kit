@@ -1,5 +1,5 @@
 """Render site/roles.html: every role, whether an agent can take it on, and the items it decides, does the work for, approves or helps with."""
-import html, json, sys
+import html, json, shutil, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -33,6 +33,16 @@ def li(d, field):
     return f'<li>{link(d)}' + (f' <span class="by">{kind}</span>' if kind else '') + '</li>'
 
 
+PICS = ROOT / 'roles/portraits'  # <role id>.webp; a role without one simply shows no picture
+shutil.rmtree(ROOT / 'site/portraits', ignore_errors=True)
+shutil.copytree(PICS, ROOT / 'site/portraits')
+
+
+def portrait(k):
+    """The picture says nothing the text does not, so its alt text is empty."""
+    return f'<img src="portraits/{k}.webp" alt="" width="112" height="112" loading="lazy">' if (PICS / f'{k}.webp').exists() else ''
+
+
 rows, secs = [], []
 for g in GROUPS:
     secs.append(f'<h2>{E(g)}</h2>')
@@ -42,8 +52,8 @@ for g in GROUPS:
         rows.append(f'<tr><td><a href="#r-{k}">{E(r["name"])}</a></td>' + ''.join(f'<td class="n">{len(m[k]) or ""}</td>' for _, m, _ in PARTS)
                     + f'<td><span class="ag {AGENT_CLS[r["agent"]]}">{E(r["agent"])}</span></td></tr>')
         cols = ''.join(f'<div><h4>{t} ({len(m[k])})</h4><ul>{"".join(li(d, f) for d in m[k])}</ul></div>' for t, m, f in PARTS if m[k])
-        secs.append(f'<section class="role" id="r-{k}"><h3>{E(r["name"])}</h3><p>{E(r["purpose"])}</p>'
-                    f'<p class="meta"><span class="ag {AGENT_CLS[r["agent"]]}">{E(r["agent"])}</span></p><div class="cols">{cols}</div></section>')
+        secs.append(f'<section class="role" id="r-{k}"><div class="top">{portrait(k)}<div><h3>{E(r["name"])}</h3><p>{E(r["purpose"])}</p>'
+                    f'<p class="meta"><span class="ag {AGENT_CLS[r["agent"]]}">{E(r["agent"])}</span></p></div></div><div class="cols">{cols}</div></section>')
 
 busy = sum(len(decides[k]) for k in ('pl', 'tl', 'plat'))
 approved = sum(1 for d in items if d['roles']['approves'])
@@ -61,10 +71,11 @@ td.n{{text-align:right;font-variant-numeric:tabular-nums}} .sum th:not(:first-ch
 a{{color:#2F6F98}} .ag{{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:700}}
 .a2{{background:#DDEBF6}} .a1{{background:#FBEFD6}} .a0{{background:#ECEFED}}
 .role{{background:#fff;border-radius:12px;padding:16px 18px;margin:12px 0;box-shadow:0 1px 6px rgba(0,0,0,.08)}}
+.top{{display:flex;gap:18px;align-items:center}} .top img{{flex:none;border-radius:14px;background:#D6E8E4}} .top p{{margin:6px 0}}
 .meta{{color:{QUIET};font-size:14px}} .cols{{display:grid;grid-template-columns:1fr 1fr;gap:18px}}
 ul{{margin:0;padding-left:18px;font-size:14px}} li a{{text-decoration:none}} li a:hover{{text-decoration:underline}} .by{{color:{QUIET};font-size:12.5px}} .none{{color:{QUIET};font-style:italic}}
 .note{{background:#FFF8E6;border-radius:10px;padding:10px 14px;margin:16px 0;font-size:15px}}
-@media (max-width:700px){{.cols{{grid-template-columns:1fr}} .three{{grid-template-columns:1fr}} .sum th,.sum td{{padding:8px 8px}} .sum .ag{{border-radius:8px}} .sum th:first-child,.sum td:first-child{{padding-left:14px}}}}
+@media (max-width:700px){{.top{{align-items:flex-start;gap:14px}} .top img{{width:80px;height:80px}} .cols{{grid-template-columns:1fr}} .three{{grid-template-columns:1fr}} .sum th,.sum td{{padding:8px 8px}} .sum .ag{{border-radius:8px}} .sum th:first-child,.sum td:first-child{{padding-left:14px}}}}
 html[data-theme=dark] table,html[data-theme=dark] .role,html[data-theme=dark] .page .three div{{background:#1A2320}} html[data-theme=dark] th,html[data-theme=dark] td{{border-color:#2C3833}}
 html[data-theme=dark] .note{{background:#2A2618}} html[data-theme=dark] .a2{{background:#1E3A4E}} html[data-theme=dark] .a1{{background:#3D3420}} html[data-theme=dark] .a0{{background:#2C3833}}
 html[data-theme=dark] .meta,html[data-theme=dark] .by,html[data-theme=dark] h4,html[data-theme=dark] th{{color:#A9B8B1}}
@@ -74,6 +85,7 @@ html[data-theme=dark] .meta,html[data-theme=dark] .by,html[data-theme=dark] h4,h
 <dl class="three"><div><dt>Who decides?</dt><dd>Makes the choice. It is one role, or the team with one role leading it.</dd></div><div><dt>Who does the work?</dt><dd>The one role with it on its to-do list. "Pick someone" means it matters that one person has it, not which role.</dd></div><div><dt>Who gives approval?</dt><dd>Can stop the choice, but does not pick the answer. Only {approved} capabilities need one.</dd></div></dl>
 <div class="note">The product, tech and platform leads decide {busy} of the {len(items)}. On a small team those may be one or two people, which is a key-person risk to watch (item 9.15).</div>
 <div class="wide"><table class="sum"><thead><tr><th>Role</th><th>Decides</th><th>Does the work</th><th>Gives approval</th><th>Helps</th><th>Can an agent take it on?</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>
+<p class="meta">The people in the pictures are made up and drawn with AI. Anyone can hold any role.</p>
 {''.join(secs)}
 <p class="meta">Role names are neutral. A team can use its own local names.</p>
 <p class="meta">Agreed 30 December 2026. These are starting points: a group can change who decides in the workshop.</p>

@@ -54,6 +54,16 @@ def icon_svg(name, size=26, color=INK):
     return (f'<svg width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" stroke="{color}" stroke-width="1.8" '
             f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{IC.get(name, IC["gear"])}</svg>')
 
+_FACES = {}
+def face(role):
+    """The line drawing for a role, by its name. Empty when the label is not a role or has no drawing: the icon is used instead."""
+    if not _FACES:
+        for k, r in load_roles().items():
+            f = ROOT / 'roles/drawings' / f'{k}.svg'
+            if f.exists():
+                _FACES[r['name']] = f.read_text().strip().replace('<svg ', '<svg aria-hidden="true" ', 1)
+    return _FACES.get(role, '')
+
 def wrap(text, n):
     words, lines, cur = text.split(), [], ""
     for w in words:
@@ -209,8 +219,9 @@ section{{padding:30px 40px 10px}} h2{{font-size:25px;margin:0 0 6px;font-weight:
 .ba b{{display:block;font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}}
 .personas{{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin:14px 0}}
 .three{{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px 24px;margin:14px 0;padding:14px 16px;background:#EEF3F0;border-radius:12px}} .three dt{{font-size:14px;color:{QUIET}}} .three dd{{margin:0;font-weight:800}} .three small{{display:block;font-weight:400;font-size:14px}}
-.persona{{border:1px solid {LINE};border-radius:12px;padding:14px 16px;display:grid;grid-template-columns:44px 1fr;gap:4px 12px}}
-.persona .ic{{grid-row:span 4;width:44px;height:44px;border-radius:12px;background:#EEF3F0;display:flex;align-items:center;justify-content:center}}
+.persona{{border:1px solid {LINE};border-radius:12px;padding:14px 16px;display:grid;grid-template-columns:56px 1fr;gap:4px 14px}}
+.persona .ic{{grid-row:span 4;width:56px;height:56px;overflow:hidden;border-radius:14px;background:#EEF3F0;display:flex;align-items:center;justify-content:center}}
+.persona .ic svg:not([width]){{width:100%;height:100%}} .persona .ic .p{{fill:#fff}}
 .persona .role{{font-weight:800}} .persona .how{{font-weight:600;color:{LINK}}} .persona .freq{{font-size:13px;color:{QUIET}}}
 .hub{{text-align:center;margin:8px 0 0;font-size:14px;color:{QUIET}}}
 ol.walk{{padding-left:0;list-style:none;counter-reset:s}} ol.walk li{{counter-increment:s;position:relative;padding-left:40px;margin:8px 0}}
@@ -329,9 +340,10 @@ def render(d, area, areanum):
     # Who
     s = [f'<section id="who"><h2><span class="n">3</span>Who does it affect?</h2><p class="answer">{body(who["answer"])}</p>{three(d["nid"])}<div class="personas">']
     for p in who["personas"]:
-        s.append(f'<div class="persona"><div class="ic">{icon_svg(p["icon"])}</div><div class="role">{E(p["role"])}</div>'
+        s.append(f'<div class="persona"><div class="ic">{face(p["role"]) or icon_svg(p["icon"])}</div><div class="role">{E(p["role"])}</div>'
                  f'<div class="how">{body(p["interaction"])}</div><div>{body(p["cares"])}</div><div class="freq">How often: {E(p["frequency"])}</div></div>')
-    s.append('</div></section>'); P.append("".join(s))
+    made_up = '<p class="note">The people in the drawings are made up and drawn with AI. Anyone can hold any role.</p>' if any(face(p["role"]) for p in who["personas"]) else ''
+    s.append(f'</div>{made_up}</section>'); P.append("".join(s))
     # How
     s = [f'<section id="how"><h2><span class="n">4</span>How does it work?</h2><p class="answer">{body(h["answer"])}</p>',
          f'<div class="fig">{poster_svg(h, d["name"])}</div><ol class="walk">' + "".join(f'<li>{body(x)}</li>' for x in h["walk"]) + '</ol>']
