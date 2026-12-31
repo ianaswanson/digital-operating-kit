@@ -3,7 +3,7 @@
   python3 scripts/sheet_edits.py READ.json [READ2.json ...] [--out edits.json]
 
 READ.json is the saved result of the Claude Docs `read` tool on the Inventory sheet, payload
-{"kind": "readCells", "sheet": "Inventory", "range": "A1:AF80"}, then "A81:AF160" and "A161:AF260". Read all rows, in as many files as needed.
+{"kind": "readCells", "sheet": "Inventory", "range": "A1:AH80"}, then "A81:AH160" and "A161:AH260". Read all rows, in as many files as needed.
 Run it before an update to get the edits, and again on a fresh read afterward: it must say "differences 0".
 
 How to apply the edits (Claude Docs `update`, engine "workbook", payload {"kind": "applyEdits", "base": <revision>, "edits": [...]}):
@@ -11,7 +11,7 @@ How to apply the edits (Claude Docs `update`, engine "workbook", payload {"kind"
 - "Is it set up?", Phase and "How sure are we?" belong to the team. They are listed separately and are never in the edits.
 - Our decision, Decided by, Date decided, How we know it works and Last checked are the group's own answers. They are only counted, never compared or edited.
 - A Notes cell where the group wrote "Does not apply to us" is left alone.
-- New rows go in as one writeCells below the last row. Copy columns G, K:L, P and V:X from existing rows onto them first
+- New rows go in as one writeCells below the last row. Copy columns G, K:N, R and X:Z from existing rows onto them first
   (copyCells), or they will have no drop-down lists.
 - Delete the row of a merged or retired item last, and only after checking that the team has recorded nothing in it.
 """

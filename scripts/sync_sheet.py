@@ -24,7 +24,7 @@ sys.path.insert(0, str(ROOT))
 from lib.items import load_all, active, save, load_roles, load_traits, fit_text, role_text
 
 COLS = ['Area', 'Capability', 'Decision to make', 'Our decision', 'Decided by', 'Date decided', 'Is it set up?',
-        'One thing to measure', 'How we know it works', 'Last checked', 'Phase', 'Risk level', 'Who decides', 'Who does the work', 'Who gives approval',
+        'One thing to measure', 'How we know it works', 'Last checked', 'Phase', 'Step', 'Importance', 'Risk level', 'Who decides', 'Who does the work', 'Who gives approval',
         # from here on: one collapsed group in the sheet
         'How sure are we?', 'What it means', 'Risk if missing', 'Notes', 'Number', 'Item ID (permanent)', 'Comes from', 'Reaches', 'Travels as',
         'Who helps', 'Applies only if', 'Matters more when',
@@ -33,7 +33,7 @@ OWN = ['Our decision', 'Decided by', 'Date decided', 'How we know it works', 'La
 ASSESS = {'Is it set up?': 'status', 'Phase': 'phase', 'How sure are we?': 'how_we_know'}
 LENSCOL = {'Comes from': 'comes_from', 'Reaches': 'reach', 'Travels as': 'travels'}   # team may change these in the sheet
 TN = {t['id']: t['short'] for t in load_traits()['traits']}
-REF = {'Applies only if': lambda d: fit_text(d['fit'], TN), 'Matters more when': lambda d: ', '.join(TN[t] for t in d['fit']['matters_more']) or None, 'Area': lambda d: d['area'], 'Decision to make': lambda d: d['card']['decision'], 'Capability': lambda d: d['name'], 'Risk level': lambda d: d['risk']['level'],
+REF = {'Applies only if': lambda d: fit_text(d['fit'], TN), 'Matters more when': lambda d: ', '.join(TN[t] for t in d['fit']['matters_more']) or None, 'Area': lambda d: d['area'], 'Decision to make': lambda d: d['card']['decision'], 'Capability': lambda d: d['name'], 'Step': lambda d: d['step'], 'Importance': lambda d: d['importance'], 'Risk level': lambda d: d['risk']['level'],
  'What it means': lambda d: d['what'],
        'Risk if missing': lambda d: d['risk']['text'], 'Number': lambda d: d['number']}
 NUMNAME = {d['id']: d['number'] + ' ' + d['name'] for d in load_all()}
