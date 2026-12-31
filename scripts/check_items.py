@@ -12,7 +12,7 @@ import datetime, json, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from lib.items import load_all, active, AREAS, STEPS, ALWAYS, TEAMS, IMPORTANCE, STATUSES, NEEDED, LEVELS, LENS, SETUP_KINDS, num_key, load_roles, load_traits, role_id
+from lib.items import load_all, active, AREAS, PLACES, TEAMS, IMPORTANCE, STATUSES, NEEDED, LEVELS, LENS, SETUP_KINDS, num_key, load_roles, load_traits, role_id
 
 REQ = ['id', 'number', 'previous_numbers', 'area', 'name', 'what', 'needed_by', 'owner_role', 'notes', 'risk', 'card',
        'explainer', 'lifecycle', 'stewardship', 'assessment']
@@ -52,8 +52,8 @@ def main():
             errs.append(f'{tag}: unknown area {d["area"]}')
         elif not d['number'].startswith(f'{AREAS.index(d["area"]) + 1}.'):
             errs.append(f'{tag}: number {d["number"]} does not match area {d["area"]}')
-        if d.get('step') not in {**STEPS, **ALWAYS}:
-            errs.append(f'{tag}: step must be one of {[*STEPS, *ALWAYS]}, not {d.get("step")!r}')
+        if d.get('step') not in PLACES:
+            errs.append(f'{tag}: step must be one of {PLACES}, not {d.get("step")!r}')
         if d['needed_by'] not in NEEDED:
             errs.append(f'{tag}: bad needed_by {d["needed_by"]}')
         fit = d.get('fit')

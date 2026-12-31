@@ -1,4 +1,5 @@
-"""The capability map (site/index.html): every item, arranged by path, team, subject or who decides, with one search box,
+"""The capability map (site/index.html): every item, shown on a picture of the whole organization
+or arranged by path, team, subject or who decides, with one search box,
 two panels (team type, filters) and a detail panel. The page is built arranged by subject; map.js moves the rows. Layout is plain HTML so it fits any screen; colors come from the tokens in theme/theme.css."""
 import html, json, sys
 from pathlib import Path
@@ -13,7 +14,7 @@ def load(name):
 
 F, RISK, C, PROFD = load('inventory.json'), load('risk.json'), load('cards.json'), load('fit.json')
 IROLES, LENS, PRAC, JIDX = load('item-roles.json'), load('lens.json'), load('practice.json'), load('journey-index.json')
-from lib.items import load_roles, role_id, role_text, by_id, AREAS, STEPS, ALWAYS, TEAMS, IMPORTANCE
+from lib.items import load_roles, role_id, role_text, by_id, AREAS, STEPS, LOOP, SERVE, ROWS, TEAMS, IMPORTANCE
 ROLEDEF, ITEMS = load_roles(), by_id()
 # The same eight steps in the words of four well-known models: [word, how many steps it covers]. An empty word is a step the model leaves out.
 WORDS = {
@@ -81,8 +82,22 @@ js = lambda o: json.dumps(o, ensure_ascii=False).replace('</', '<\\/')
 many = lambda v: sum(d['imp'] == v for d in data.values())
 FIELDS['%IMPORTANCE%'] = ''.join(f'<label class="opt"><input type="checkbox" name="imp" value="{k}"><span><b>{k}</b> <i>{many(k)}</i><small>{esc(v)}</small></span></label>' for k, v in IMPORTANCE.items())
 FIELDS['%WORDS%'] = ''.join(f'<option value="{k}">{esc(w[0])}</option>' for k, w in WORDS.items())
-FIELDS['%DATA%'] = js({'items': data, 'areas': AREAS, 'steps': list(STEPS.items()), 'always': list(ALWAYS.items()), 'teams': TEAMS, 'words': WORDS, 'importance': IMPORTANCE, 'roles': {k: r['name'] for k, r in ROLEDEF.items()}, 'traits': {t['id']: t['short'] for t in PROFD['traits']},
+FIELDS['%DATA%'] = js({'items': data, 'areas': AREAS, 'steps': list(STEPS.items()), 'loop': {k: ss for k, (_, ss) in LOOP.items()}, 'beside': [['The people you serve', list(SERVE)], *([k, list(v)] for k, v in ROWS.items())], 'teams': TEAMS, 'words': WORDS, 'importance': IMPORTANCE, 'roles': {k: r['name'] for k, r in ROLEDEF.items()}, 'traits': {t['id']: t['short'] for t in PROFD['traits']},
                        'presets': {p['id']: {'name': team(p['name']), 'traits': [t for t, v in p['traits'].items() if v]} for p in PROFD['presets']}})
+# the picture the map opens on: two loops, then three rows. map.js fills in the counts and shows what is in the picked box
+ARROW = '<svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg>'
+arrow = lambda c='': f'<span class="ar {c}" aria-hidden="true">{ARROW}</span>'
+pbox = lambda k, sub: f'<button type="button" class="pb" data-box="{esc(k)}"><b>{esc(k)}</b><i></i><small>{esc(sub)}</small></button>'
+
+
+def loop(boxes):
+    a, b, c, d = (pbox(k, v) for k, v in boxes)      # clockwise from the top left
+    return f'<div class="loop">{a}{arrow()}{b}{arrow("up")}<span></span>{arrow("down")}{d}{arrow("back")}{c}</div>'
+
+
+FIELDS['%PICTURE%'] = (f'<div class="loops"><section class="pg offer"><h2>Your product or service <button type="button" class="go" id="topath">See steps</button></h2>{loop([(k, v[0]) for k, v in LOOP.items()])}</section>'
+                       f'<div class="both">{arrow("out")}{arrow("back")}</div><section class="pg serve"><h2>The people you serve</h2>{loop(SERVE.items())}</section></div>'
+                       + ''.join(f'<section class="pg line"><h2>{esc(k)}</h2><div class="three">{"".join(pbox(*g) for g in v.items())}</div></section>' for k, v in ROWS.items()))
 page = (ROOT / 'map/map.html').read_text()
 page = page.replace('/*%CSS%*/', (ROOT / 'map/map.css').read_text()).replace('/*%JS%*/', (ROOT / 'map/map.js').read_text())
 for k, v in FIELDS.items():
