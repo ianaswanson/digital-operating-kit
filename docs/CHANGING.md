@@ -162,7 +162,7 @@ The build fails on: missing fields, leftover `"TODO"`, an item with no owner, tw
 
 A group keeps its own copy. To make one, run `python3 scripts/sync_sheet.py rows sheet.csv`, open the file in a spreadsheet and name the tab "Inventory".
 
-The sheet is where a group records its own view: Is it set up?, How sure are we? and Phase, plus its own decisions: Our decision, Decided by and Date decided, and its proof: How we know it works and Last checked. The decisions and the proof stay in the sheet; the scripts never copy them into `items/`. Everything else mirrors `items/`. Columns N to AD are in one collapsed group.
+The sheet is where a group records its own view: Is it set up?, How sure are we? and Phase, plus its own decisions: Our decision, Decided by and Date decided, and its proof: How we know it works and Last checked. The decisions and the proof stay in the sheet; the scripts never copy them into `items/`. Everything else mirrors `items/`. Columns R to AH are in one collapsed group.
 
 The "This week" tab lists what to fix first. It is one live formula in A9 that reads the Inventory tab, so nobody types in the list. The month limits in D4 to D6 are the team's to change. `scripts/weekly_view.py` holds the formula and the edits that build the tab. "Set up" means exactly "Have it": a decided capability marked Partial, Missing, Not sure or Not assessed counts as not set up. Proof with no date, or with a date the sheet cannot read, counts as too old.
 
@@ -171,7 +171,7 @@ To add or move a column, change the sheet and `COLS` in `scripts/sync_sheet.py` 
 - `python3 scripts/sync_sheet.py pull inventory.xlsx` reports what the sheet would change; add `--write` to apply. Update the sheet from `items/` first, or an old sheet copies old labels back. With `--write` it copies the team's assessment into `items/` and lists any reference cell someone edited in the sheet. Those edits are not imported: make them in `items/`.
 - `python3 scripts/sync_sheet.py rows rows.csv` writes rows from `items/`, for adding new items to the sheet or rebuilding it.
 - The three label columns (Comes from, Reaches, Travels as) can also be changed by the team in the sheet; `pull` imports them and logs each change in the item's history.
-- Rows are matched on column U, Item ID (permanent). Sorting or filtering the sheet is safe.
+- Rows are matched on column W, Item ID (permanent). Sorting or filtering the sheet is safe.
 
 ## Generated files
 
