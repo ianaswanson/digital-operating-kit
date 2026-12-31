@@ -38,7 +38,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 ITEMS = ROOT / 'items'
 AREAS = ['Product', 'Design and research', 'Engineering', 'Delivery pipeline', 'Cloud platform', 'Operations and SRE',
-         'Security and compliance', 'Data', 'Running the team', 'Government obligations', 'AI-native building',
+         'Security and compliance', 'Data', 'Running the team', 'Organization and public duties', 'AI-native building',
          'AI in the product', 'Quality', 'Data engineering and platform']
 # What an organization has to do, as the map draws it: two loops, then three rows of three.
 # The first loop is your product or service. Its eight steps are the path one piece of work takes, in order

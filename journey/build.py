@@ -12,7 +12,7 @@ INV = json.load(open(ROOT / 'data/inventory.json'))
 NAME = {r['NID']: r['Capability'] for r in INV}
 AREA = {r['NID']: r['Area'] for r in INV}
 AREAS = ['Product', 'Design and research', 'Engineering', 'Delivery pipeline', 'Cloud platform', 'Operations and SRE',
-         'Security and compliance', 'Data', 'Running the team', 'Government obligations', 'AI-native building',
+         'Security and compliance', 'Data', 'Running the team', 'Organization and public duties', 'AI-native building',
          'AI in the product', 'Quality', 'Data engineering and platform']
 TINTS = ["#E2EFF6", "#FBEFD6", "#ECE8F5", "#E2F0E3", "#F1EEE6"]
 ZONE_TINT = [0, 1, 2, 3, 4, 3, 4, 1, 0, 3, 2, 1, 4, 3]
