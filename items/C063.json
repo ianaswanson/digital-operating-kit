@@ -129,7 +129,7 @@
    "zones": [
     "Laptop",
     "Code host",
-    "Live service"
+    "Live product"
    ],
    "steps": [
     {
@@ -196,7 +196,7 @@
     "The release [[pull-request|pull request]] includes an updated [[changelog|CHANGELOG.md]] with each change listed under Features or Bug fixes.",
     "When the tech lead merges it, the tool tags the commit with the version.",
     "It also creates a release page on the code host, such as a [[github-releases|GitHub Release]], holding the log. The deploy [[pipeline|pipeline]] can use it as its trigger, though on GitHub that needs an extra access token.",
-    "The pipeline deploys and records the version, the time and the [[environment|environment]]. Many teams also have each service report its own version, on a status address or in every log line. Teams that deploy on every merge (4.4) work differently: the commit ID names each deploy, and the numbered release sums up what already shipped.",
+    "The pipeline deploys and records the version, the time and the [[environment|environment]]. Many teams also have each product report its own version, on a status address or in every log line. Teams that deploy on every merge (4.4) work differently: the commit ID names each deploy, and the numbered release sums up what already shipped.",
     "When something breaks, the person on call looks up what is live and what changed since the last good version. The product lead uses the same log to write the notes for users (1.10)."
    ],
    "edge_cases": [
@@ -207,12 +207,12 @@
    ]
   },
   "when": {
-   "answer": "It fits any service that real people use and that changes more than a few times a year.",
+   "answer": "It fits any product that real people use and that changes more than a few times a year.",
    "fit": [
     "Customer-facing apps and sites",
     "Internal tools staff use every day",
     "APIs that other teams or customers call, where breaking changes matter",
-    "Services subject to audits or customer security reviews"
+    "Products subject to audits or customer security reviews"
    ],
    "nofit": [
     "A throwaway prototype shown once in a research session",
@@ -298,7 +298,7 @@
    {
     "slug": "environment",
     "term": "Environment",
-    "def": "A separate copy of a service used for one stage of work, such as staging or production."
+    "def": "A separate copy of a product used for one stage of work, such as staging or production."
    }
   ],
   "sources": [
@@ -366,6 +366,10 @@
    {
     "date": "2026-12-30",
     "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
    }
   ]
  },
@@ -403,7 +407,7 @@
   "anti_patterns": [
    "No record of what changed in each release",
    "Commit messages such as \"fixes\", which make a useless log",
-   "Changes made straight to the live service, outside any release",
+   "Changes made straight to the live product, outside any release",
    "Version numbers that say nothing about breaking changes"
   ],
   "key_questions": [
@@ -437,18 +441,18 @@
    },
    {
     "kind": "Written rule",
-    "text": "Nothing changes on the live service outside a release."
+    "text": "Nothing changes on the live product outside a release."
    }
   ],
   "status": {
-   "have": "Every release has a version and a clear log entry, and nothing changes on the live service outside a release. Anyone on the team can look up what is live in each environment, even after a rollback.",
-   "partial": "Some releases have no version or entry, the log says little more than \"fixes\", changes reach the live service outside a release, or only one person can say what is live.",
+   "have": "Every release has a version and a clear log entry, and nothing changes on the live product outside a release. Anyone on the team can look up what is live in each environment, even after a rollback.",
+   "partial": "Some releases have no version or entry, the log says little more than \"fixes\", changes reach the live product outside a release, or only one person can say what is live.",
    "missing": "Releases have no names and no list of changes, so finding out what is live takes guesswork."
   },
   "proof": [
    {
     "look_at": "Three quick questions",
-    "how": "Ask a teammate who did not run the last release: what is live, what changed, and which version would we go back to? Check the answers against the service itself.",
+    "how": "Ask a teammate who did not run the last release: what is live, what changed, and which version would we go back to? Check the answers against the product itself.",
     "when": "Every 6 months"
    },
    {
@@ -457,7 +461,7 @@
     "when": "Every 12 months"
    }
   ],
-  "proof_example": "Our designer answered all three questions in two minutes, and the service agreed. Nine of ten deploys had a clear log line. The tenth just said \"update\", so we rewrote it."
+  "proof_example": "Our designer answered all three questions in two minutes, and the product agreed. Nine of ten deploys had a clear log line. The tenth just said \"update\", so we rewrote it."
  },
  "see_also": [
   {

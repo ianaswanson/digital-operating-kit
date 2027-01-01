@@ -21,7 +21,7 @@
    "Three rules before launch: no public file storage, no public database, approved regions only",
    "The cloud's own policy engine (for example AWS Organizations policies, Azure Policy, Google Organization Policy)",
    "Checks on infrastructure code in the pipeline, before anything is created",
-   "Organization-level security settings on platform services",
+   "Organization-level security settings on app platforms",
    "Warn-only first, then block"
   ],
   "open_source": [
@@ -194,9 +194,9 @@
    ],
    "edge_cases": [
     "What if a team disagrees with a company-wide rule? It asks the rule's owner for a change or an exemption, since rules set above the account are not the team's to remove.",
-    "What if a rule is set only on the account? People with high rights on that account can change it, which is why security rules belong at the [[management-group|organization level]] and changes to them need approval. Even there, check for exceptions: on AWS these rules do not limit the management account at the top, so no services should run in it.",
+    "What if a rule is set only on the account? People with high rights on that account can change it, which is why security rules belong at the [[management-group|organization level]] and changes to them need approval. Even there, check for exceptions: on AWS these rules do not limit the management account at the top, so no products should run in it.",
     "Do guardrails replace review? No. They catch known bad settings. Design mistakes still need people (7.1, 7.8).",
-    "What if the team uses a platform service with no policy engine? Turn on the same three protections in its settings, write them down, and check them each quarter."
+    "What if the team uses an app platform with no policy engine? Turn on the same three protections in its settings, write them down, and check them each quarter."
    ]
   },
   "when": {
@@ -372,6 +372,10 @@
    {
     "date": "2026-12-30",
     "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
    }
   ]
  },
@@ -463,7 +467,7 @@
    },
    {
     "look_at": "Accounts covered",
-    "how": "Compare the list of accounts with the accounts the rules apply to. No services run in an account the rules cannot limit. On a platform without such rules, check its three settings.",
+    "how": "Compare the list of accounts with the accounts the rules apply to. No products run in an account the rules cannot limit. On a platform without such rules, check its three settings.",
     "when": "Every 3 months"
    },
    {

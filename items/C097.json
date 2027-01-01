@@ -6,17 +6,17 @@
  "step": "Check",
  "importance": "Essential",
  "name": "Security baseline and review",
- "what": "Each service checked against OWASP ASVS (Level 2 with sign-in or personal data, otherwise Level 1) and reviewed by security staff before launch, with one list of accepted risks, each with an owner and a review date",
+ "what": "Each product checked against OWASP ASVS (Level 2 with sign-in or personal data, otherwise Level 1) and reviewed by security staff before launch, with one list of accepted risks, each with an owner and a review date",
  "needed_by": "Before first launch",
  "owner_role": "Security lead",
  "notes": "",
  "risk": {
   "level": "High",
-  "text": "Services launch with common security flaws nobody checked for, leading to breaches of customer data."
+  "text": "Products launch with common security flaws nobody checked for, leading to breaches of customer data."
  },
  "card": {
-  "story": "As a developer, I want a clear security checklist for each service so that I know what good looks like and the security review holds no surprises.",
-  "description": "Each service is checked against a recognized list of security requirements, at a stricter level when it handles personal data. Typical requirements cover who may see which record, safe login handling, and encryption. Security staff review the results before launch. Anything knowingly left open goes on one list of accepted risks, with an owner and a review date.",
+  "story": "As a developer, I want a clear security checklist for each product so that I know what good looks like and the security review holds no surprises.",
+  "description": "Each product is checked against a recognized list of security requirements, at a stricter level when it handles personal data. Typical requirements cover who may see which record, safe login handling, and encryption. Security staff review the results before launch. Anything knowingly left open goes on one list of accepted risks, with an owner and a review date.",
   "common": [
    "OWASP ASVS 5.0 (Level 2 with sign-in or personal data, otherwise Level 1)",
    "Code scanning on the code host or a separate tool, for example GitHub Code Security, GitLab SAST, SonarQube or Snyk Code",
@@ -28,14 +28,14 @@
    "Trivy (Apache 2.0), container and infrastructure scanning",
    "Checkov (Apache 2.0), infrastructure as code checks"
   ],
-  "decision": "Choose which security standard services are checked against, how strict a level each one needs, and who may accept a risk. The usual default for web apps is OWASP ASVS, at Level 2 for anything with sign-in or personal data and Level 1 otherwise, with automated checks in the pipeline and a security review before launch. Risks left open go on one list, each with an owner and a review date. The tradeoff: a higher level closes more gaps but takes days of work per service, and automated checks run on every change but catch less than a person does."
+  "decision": "Choose which security standard products are checked against, how strict a level each one needs, and who may accept a risk. The usual default for web apps is OWASP ASVS, at Level 2 for anything with sign-in or personal data and Level 1 otherwise, with automated checks in the pipeline and a security review before launch. Risks left open go on one list, each with an owner and a review date. The tradeoff: a higher level closes more gaps but takes days of work per product, and automated checks run on every change but catch less than a person does."
  },
  "explainer": {
   "setting": "neutral",
   "nid": "7.1",
   "name": "Security baseline and review",
   "what": {
-   "answer": "A security baseline and review means each service is checked against a published list of security requirements, at a stricter level if it handles personal data, and reviewed with security staff before launch. Anything left open goes on one [[accepted-risk|accepted risk]] list.",
+   "answer": "A security baseline and review means each product is checked against a published list of security requirements, at a stricter level if it handles personal data, and reviewed with security staff before launch. Anything left open goes on one [[accepted-risk|accepted risk]] list.",
    "category": "It is a practice built on a standard. For web applications the usual standard is [[asvs|OWASP ASVS]], now at version 5.0. Automated tools such as code scanners and a [[cspm|cloud posture tool]] check part of it. It sits next to threat modeling and code scanning during building, and the launch readiness review at the end.",
    "analogy": "It is like a building inspection against the building code: the builder knows what the code says before construction, and the inspector checks it before anyone moves in.",
    "analogy_breaks": "A building inspection happens once, while software changes every week, so the checklist is used during building and rechecked after major changes, not only at the end."
@@ -79,11 +79,11 @@
    "gains": [
     "Developers know what good looks like before they write code",
     "Fewer last-minute blockers at the security review",
-    "Consistent protection across all the team's services",
+    "Consistent protection across all the team's products",
     "Evidence for auditors and for enterprise customers' security questionnaires"
    ],
    "costs": [
-    "Working through Level 2 for the first service takes several days",
+    "Working through Level 2 for the first product takes several days",
     "Some requirements need design changes, not just settings",
     "Some code scanning tools cost money per active committer"
    ],
@@ -98,7 +98,7 @@
      "icon": "shield",
      "interaction": "applies the level, tracks the checklist and keeps the risk list",
      "cares": "That nothing reaches customers with a known, preventable gap.",
-     "frequency": "Each new service"
+     "frequency": "Each new product"
     },
     {
      "role": "Developer",
@@ -124,7 +124,7 @@
    ]
   },
   "how": {
-   "answer": "Pick the level from the data the service holds, turn the standard into a checklist, let tools check what they can, record evidence for the rest, review it with security staff before launch, and list every risk left open.",
+   "answer": "Pick the level from the data the product holds, turn the standard into a checklist, let tools check what they can, record evidence for the rest, review it with security staff before launch, and list every risk left open.",
    "zones": [
     "Plan",
     "Build",
@@ -198,15 +198,15 @@
     }
    ],
    "walk": [
-    "The team lists what data the service holds. Names, addresses, emails or payment details count as [[personal-data|personal data]]. Card numbers also bring a separate rulebook, [[pci-dss|PCI DSS]], so most teams keep them out by using a payment provider's hosted form (1.18).",
+    "The team lists what data the product holds. Names, addresses, emails or payment details count as [[personal-data|personal data]]. Card numbers also bring a separate rulebook, [[pci-dss|PCI DSS]], so most teams keep them out by using a payment provider's hosted form (1.18).",
     "The security lead's rule ties the [[asvs-level|level]] to the data. A public marketing page with no accounts might be Level 1; a business booking portal with staff names and travel plans is Level 2.",
-    "The tech lead copies the relevant [[asvs|ASVS]] requirements into a checklist file in the service's repository, so it is versioned with the code.",
+    "The tech lead copies the relevant [[asvs|ASVS]] requirements into a checklist file in the product's repository, so it is versioned with the code.",
     "Tools check what they can on every [[pull-request|pull request]]: a code scanner such as [[codeql|CodeQL]] or Semgrep looks for risky code patterns, a dependency scanner such as Dependabot or Renovate flags vulnerable libraries, and secret scanning blocks passwords and keys.",
     "A [[cspm|cloud posture tool]] checks cloud settings, such as storage left open to the public, against a security benchmark.",
     "For each requirement, the developer records evidence: an automated test, a setting, a screenshot, or why it does not apply.",
     "Before launch, the team walks the checklist with security staff, who may also run their own tests, such as an automated attack on the running site with ZAP, a free web scanner.",
     "Findings become tracked issues. The reviewers decide which must be fixed before launch and which can follow on a date.",
-    "Anything the team decides not to fix goes on one list of [[accepted-risk|accepted risks]] for all services. Risks from threat modeling (7.8) and outside tests (7.12) go there too. Each has an owner who can accept it and a date to look again."
+    "Anything the team decides not to fix goes on one list of [[accepted-risk|accepted risks]] for all products. Risks from threat modeling (7.8) and outside tests (7.12) go there too. Each has an owner who can accept it and a date to look again."
    ],
    "edge_cases": [
     "What if a review date passes? The owner looks again: fix it, or accept it for another set period. A date that keeps moving is a sign it should be fixed.",
@@ -215,11 +215,11 @@
    ]
   },
   "when": {
-   "answer": "Every service gets a level before building starts and a review before its first public launch, plus a recheck after major changes.",
+   "answer": "Every product gets a level before building starts and a review before its first public launch, plus a recheck after major changes.",
    "fit": [
     "Public web apps, mobile APIs and partner APIs",
     "Anything with sign-in or [[personal-data|personal data]]",
-    "Services built partly by AI coding agents",
+    "Products built partly by AI coding agents",
     "Internal tools that reach payment or customer systems"
    ],
    "nofit": [
@@ -373,6 +373,10 @@
    {
     "date": "2026-12-30",
     "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
    }
   ]
  },
@@ -419,7 +423,7 @@
    "Which risks have we accepted, who owns each, and when do we look again?"
   ],
   "signs": [
-   "Each service is checked against the baseline",
+   "Each product is checked against the baseline",
    "Findings are fixed before launch or on the accepted risk list",
    "No accepted risk is past its review date"
   ],
@@ -432,11 +436,11 @@
   "in_place": [
    {
     "kind": "Written rule",
-    "text": "Which security standard services are checked against, how the data a service holds sets its level, and who may accept a risk."
+    "text": "Which security standard products are checked against, how the data a product holds sets its level, and who may accept a risk."
    },
    {
     "kind": "Record",
-    "text": "A checklist in each service's repository, with evidence for every requirement: a test, a setting, a screenshot, or why it does not apply."
+    "text": "A checklist in each product's repository, with evidence for every requirement: a test, a setting, a screenshot, or why it does not apply."
    },
    {
     "kind": "Setting",
@@ -448,19 +452,19 @@
    },
    {
     "kind": "Record",
-    "text": "One list of accepted risks for all services. Each has an owner who can accept it and a review date."
+    "text": "One list of accepted risks for all products. Each has an owner who can accept it and a review date."
    }
   ],
   "status": {
-   "have": "Every live service was checked at the right level, with evidence, and reviewed by security staff or someone outside the build team, again after major changes. Automated checks run. Findings are fixed, dated, or on the accepted risk list with a current review date.",
-   "partial": "A standard is chosen or some checks run, but a service or major change skipped the review, automated checks are missing, the checklist has no evidence, fixes are past their date, or accepted risks are scattered or past their review date.",
-   "missing": "No standard is chosen, and services launch without a security check."
+   "have": "Every live product was checked at the right level, with evidence, and reviewed by security staff or someone outside the build team, again after major changes. Automated checks run. Findings are fixed, dated, or on the accepted risk list with a current review date.",
+   "partial": "A standard is chosen or some checks run, but a product or major change skipped the review, automated checks are missing, the checklist has no evidence, fixes are past their date, or accepted risks are scattered or past their review date.",
+   "missing": "No standard is chosen, and products launch without a security check."
   },
   "proof": [
    {
     "look_at": "Five checklist items",
     "how": "Pick five requirements marked as met. Repeat each check on a test copy. For example, sign in as one test customer and try to open another test customer's record. It is refused.",
-    "when": "Every 3 months, a different service each time"
+    "when": "Every 3 months, a different product each time"
    },
    {
     "look_at": "The accepted risk list",
@@ -469,7 +473,7 @@
    },
    {
     "look_at": "Recent launches",
-    "how": "For each service launched or greatly changed since the last look, compare the launch date with the review date. The review came first.",
+    "how": "For each product launched or greatly changed since the last look, compare the launch date with the review date. The review came first.",
     "when": "Every 3 months"
    }
   ],

@@ -31,7 +31,7 @@
   "setting": "neutral",
   "name": "Hosting accounts the organization owns",
   "what": {
-   "answer": "This is how the organization holds the hosting accounts the team's work lives in: who owns them, who pays, who has access and how work is split across them, so every running service has a home that belongs to the organization.",
+   "answer": "This is how the organization holds the hosting accounts the team's work lives in: who owns them, who pays, who has access and how work is split across them, so every running product has a home that belongs to the organization.",
    "category": "It is a lasting arrangement, not a product. It starts right after choosing the provider (5.3). Every platform has its own word for it: an [[cloud-account|account]] on AWS, a subscription on Azure, a project on Google Cloud, a team on Vercel, an organization on Supabase. Budgets (5.9), guardrails (5.13) and much else attach to these accounts.",
    "analogy": "It is like holding the lease on a building: whose name is on it, who pays the rent and who holds the keys.",
    "analogy_breaks": "A lease takes weeks to sign, but a hosting account takes a minute and a credit card, which is exactly why they multiply when nobody decides the rules first."
@@ -55,7 +55,7 @@
      "side": "left"
     },
     {
-     "label": "Running services",
+     "label": "Running products",
      "relation": "live inside",
      "side": "right"
     },
@@ -67,13 +67,13 @@
    ]
   },
   "why": {
-   "answer": "Without it, work starts in personal trial accounts or a shared account nobody owns, and the organization ends up running services it cannot find, secure, pay for properly or hand over.",
+   "answer": "Without it, work starts in personal trial accounts or a shared account nobody owns, and the organization ends up running products it cannot find, secure, pay for properly or hand over.",
    "paragraphs": [
     "Getting started on a hosting platform is easy, which is the problem. A developer signs up with a personal email to try something. A contractor creates a project for a pilot. A year later there are six accounts, two billed to personal cards and one owned by someone who has left.",
-    "Settling this first prevents that. The team writes down that every [[cloud-account|account]] is created by and billed to the organization, that at least two people can administer each one, and how work is split, for example one account or project per service and [[environment|environment]]."
+    "Settling this first prevents that. The team writes down that every [[cloud-account|account]] is created by and billed to the organization, that at least two people can administer each one, and how work is split, for example one account or project per product and [[environment|environment]]."
    ],
    "gains": [
-    "Every running service has a known home, owner and bill",
+    "Every running product has a known home, owner and bill",
     "Access follows the organization's own sign-in, not personal logins",
     "Work can be handed over because it is not tied to one person",
     "Security and cost rules can be applied once, at the account level"
@@ -94,7 +94,7 @@
      "icon": "cloud",
      "interaction": "writes the plan and creates or requests accounts",
      "cares": "That the team gets what it needs quickly, inside the rules.",
-     "frequency": "At the start, then per new service"
+     "frequency": "At the start, then per new product"
     },
     {
      "role": "Technology executive",
@@ -120,7 +120,7 @@
    ]
   },
   "how": {
-   "answer": "The team writes a short account plan, creates each [[cloud-account|account]] under the organization with its own sign-in and two owners, splits work by service and environment, and records every account in one list.",
+   "answer": "The team writes a short account plan, creates each [[cloud-account|account]] under the organization with its own sign-in and two owners, splits work by product and environment, and records every account in one list.",
    "zones": [
     "Team",
     "Organization",
@@ -153,7 +153,7 @@
      "icon": "cloud",
      "title": "Create account",
      "detail": "biz-booking-prod",
-     "arrow": "per service"
+     "arrow": "per product"
     },
     {
      "zone": 2,
@@ -181,7 +181,7 @@
     "With the provider chosen (5.3), the team adds a short plan to the same [[adr|decision record]]: who owns the accounts, who pays, who gets access and how work is split.",
     "The technology executive, or central IT in a larger organization, approves the owners, the budget and who pays.",
     "Each platform is connected to the organization's [[sign-in-directory|sign-in directory]] where the plan allows it, so staff use their work accounts.",
-    "For each new service, the platform lead creates an [[cloud-account|account]] or project with a clear name that shows the service and [[environment|environment]]. On a large cloud, it is created under one organization at the top, so billing, sign-in and rules apply to every account.",
+    "For each new product, the platform lead creates an [[cloud-account|account]] or project with a clear name that shows the product and [[environment|environment]]. On a large cloud, it is created under one organization at the top, so billing, sign-in and rules apply to every account.",
     "At least two people are made owners, so the account never depends on one person. Everyone else gets only the access their work needs (7.2). The first, all-powerful login gets strong two-factor sign-in, is kept for emergencies and is not used for daily work (7.6).",
     "Billing goes to the organization's payment method, and a spending alert is set (5.9).",
     "The account is added to one list of every account the team runs, with its owners and purpose, so nothing is forgotten."
@@ -189,11 +189,11 @@
    "edge_cases": [
     "What if a vendor offers to host the pilot in its own account? That keeps the organization's data outside its control, so it needs a vendor review (7.3), including how you would leave.",
     "What if the team uses a hosting platform for the front end and a separate database service? Each is its own account to own and record.",
-    "What if a free plan cannot connect to the organization's sign-in? Note it as a known gap, and move to a plan that can before the service holds real data."
+    "What if a free plan cannot connect to the organization's sign-in? Note it as a known gap, and move to a plan that can before the product holds real data."
    ]
   },
   "when": {
-   "answer": "It starts after the provider is chosen and before the first service is built. After that, the bills, the owners and the access are checked every few months, and when the team adds a platform or someone leaves.",
+   "answer": "It starts after the provider is chosen and before the first product is built. After that, the bills, the owners and the access are checked every few months, and when the team adds a platform or someone leaves.",
    "fit": [
     "A new team starting its first hosted work",
     "Moving pilots out of personal or vendor accounts",
@@ -207,10 +207,10 @@
    "alternative": "For quick experiments, a sandbox [[cloud-account|account]] with a small budget that is cleared on a schedule keeps trials out of personal accounts without slowing anyone down."
   },
   "example": {
-   "answer": "Deciding account ownership in Larkway's first month meant a pilot could become a real service without moving anything.",
+   "answer": "Deciding account ownership in Larkway's first month meant a pilot could become a real product without moving anything.",
    "story": [
     "In Larkway's first month, the handful of people building the app want to try a page that shows drivers where riders are waiting. The tech lead could sign up for a free hosting account with his personal email and have it running that afternoon.",
-    "The hosting platform and the database service are already chosen. Instead of signing up himself, the tech lead, who covers platform work until there is a platform team, spends an hour adding an account plan to the [[adr|decision record]]: both accounts created with Larkway work emails, billed to the company card, with two owners each. One project per service and [[environment|environment]].",
+    "The hosting platform and the database service are already chosen. Instead of signing up himself, the tech lead, who covers platform work until there is a platform team, spends an hour adding an account plan to the [[adr|decision record]]: both accounts created with Larkway work emails, billed to the company card, with two owners each. One project per product and [[environment|environment]].",
     "The CTO approves it that evening. The next morning the tech lead creates the two accounts, adds the CTO as second owner of each, sets a 50 dollar monthly budget with an alert at 80 percent, and adds them to the account list.",
     "Three months later the CTO wants every driver to use the page. Nothing needs to move. Finance already sees the costs on the right line, and when the developer who built the page leaves, an owner removes their access in a minute.",
     "Had the pilot started in a personal account, the team would have had to rebuild it, move the data and untangle the billing."
@@ -243,12 +243,12 @@
    {
     "slug": "environment",
     "term": "Environment",
-    "def": "A separate copy of a service used for one stage of work, such as development, staging or production."
+    "def": "A separate copy of a product used for one stage of work, such as development, staging or production."
    },
    {
     "slug": "sign-in-directory",
     "term": "Sign-in directory",
-    "def": "The system that holds an organization's staff accounts and lets them sign in to other services, for example Google Workspace, Microsoft Entra ID or Okta."
+    "def": "The system that holds an organization's staff accounts and lets them sign in to the other tools they use, for example Google Workspace, Microsoft Entra ID or Okta."
    },
    {
     "slug": "adr",
@@ -325,6 +325,10 @@
    {
     "date": "2026-12-30",
     "change": "Reworded as a lasting arrangement, not a one-time setup"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
    }
   ]
  },
@@ -360,7 +364,7 @@
  },
  "practice": {
   "anti_patterns": [
-   "Services in personal or trial accounts",
+   "Products in personal or trial accounts",
    "One person holds the only admin access",
    "Accounts billed to personal cards",
    "The top-level (root or global admin) login used for daily work, or left without two-factor sign-in"

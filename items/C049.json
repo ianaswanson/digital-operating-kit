@@ -5,46 +5,46 @@
  "area": "Engineering",
  "step": "Run",
  "importance": "Useful",
- "name": "Service overview per service",
- "what": "A one-page picture of what the service does, how it fits together, what it depends on and who to call",
+ "name": "Product overview",
+ "what": "A one-page picture of what the product does, how it fits together, what it depends on and who to call",
  "needed_by": "Before first launch",
  "owner_role": "Tech lead",
  "notes": "",
  "risk": {
   "level": "Medium",
-  "text": "Only the builder understands the service, so incidents, handovers and new hires all stall on one person."
+  "text": "Only the builder understands the product, so incidents, handovers and new hires all stall on one person."
  },
  "card": {
-  "story": "As an on-call developer, I want a one-page service overview so that I can understand an unfamiliar service and who to call within minutes.",
-  "description": "A single page per service with a simple diagram, its purpose, main parts, dependencies, data held and contacts. It is the first thing to read during an incident or handover.",
+  "story": "As an on-call developer, I want a one-page product overview so that I can understand an unfamiliar product and who to call within minutes.",
+  "description": "A single page per product with a simple diagram, its purpose, main parts, dependencies, data held and contacts. It is the first thing to read during an incident or handover.",
   "common": [
    "C4 model",
    "Mermaid diagrams, which GitHub and GitLab both display",
-   "Service overview section in the README template",
+   "Product overview section in the README template",
    "Backstage-style catalog entry fields"
   ],
   "open_source": [
    "Mermaid (MIT): diagrams written as text",
    "Structurizr (Apache 2.0): C4 diagrams from one model",
-   "Backstage catalog (Apache 2.0): searchable service registry"
+   "Backstage catalog (Apache 2.0): searchable product list"
   ],
-  "decision": "Choose how much the overview shows and whether its diagrams are text or drawings. The usual default for any service real users depend on is one page in its repo with two simple text-based diagrams, one of the service and its neighbors and one of its main parts, updated in the same pull request as any design change. A library or small tool needs only a good README. The tradeoff: text diagrams look plainer than drawn ones, but stay current because anyone, including an agent, can edit them."
+  "decision": "Choose how much the overview shows and whether its diagrams are text or drawings. The usual default for any product real users depend on is one page in its repo with two simple text-based diagrams, one of the product and its neighbors and one of its main parts, updated in the same pull request as any design change. A library or small tool needs only a good README. The tradeoff: text diagrams look plainer than drawn ones, but stay current because anyone, including an agent, can edit them."
  },
  "explainer": {
   "setting": "neutral",
   "nid": "3.15",
-  "name": "Service overview per service",
+  "name": "Product overview",
   "what": {
-   "answer": "A service overview is a one-page summary of a service, with a simple diagram, that says what it does, what it depends on, what data it holds and who to call.",
-   "category": "It is a documentation practice, one Markdown page per [[repository|repository]], often drawn with the [[c4-model|C4 model]]. It is the front page that links to everything else about a service: [[runbook|runbooks]], [[decision-record|decision records]], dashboards and API docs.",
+   "answer": "A product overview is a one-page summary of a product, with a simple diagram, that says what it does, what it depends on, what data it holds and who to call.",
+   "category": "It is a documentation practice, one Markdown page per [[repository|repository]], often drawn with the [[c4-model|C4 model]]. It is the front page that links to everything else about a product: [[runbook|runbooks]], [[decision-record|decision records]], dashboards and API docs.",
    "analogy": "It is like the fact sheet posted inside a building's utility room: what this building is, which systems it has, where the shutoffs are, and who to phone.",
-   "analogy_breaks": "A building's systems rarely change, but services change every week, so the overview lives next to the code and is updated with it."
+   "analogy_breaks": "A building's systems rarely change, but products change every week, so the overview lives next to the code and is updated with it."
   },
   "context": {
-   "center": "Service overview",
+   "center": "Product overview",
    "boxes": [
     {
-     "label": "Service code",
+     "label": "Product code",
      "relation": "is described by it",
      "side": "left"
     },
@@ -64,47 +64,47 @@
      "side": "right"
     },
     {
-     "label": "Service catalog",
+     "label": "Product list",
      "relation": "points to it",
      "side": "right"
     }
    ]
   },
   "why": {
-   "answer": "Without it, understanding a service means reading its code or finding the person who built it, which is slow during an incident and impossible after they leave.",
+   "answer": "Without it, understanding a product means reading its code or finding the person who built it, which is slow during an incident and impossible after they leave.",
    "paragraphs": [
-    "In a small engineering group, each person will look after services they did not build. When one fails at night, the on-call developer needs answers fast. What does this thing do? Which database does it use? Does it call the payment provider directly? Which business owner needs to know it is down? Without a single page, they search chat history and guess.",
-    "A service overview answers those questions in the time it takes to read one page. It is deliberately short, because a long document goes unread and unmaintained. Its diagram shows the service as a few boxes and arrows, not every class. It also becomes the first thing handed to a new owner, an auditor, a customer's security reviewer or a new hire."
+    "In a small engineering group, each person will look after products they did not build. When one fails at night, the on-call developer needs answers fast. What does this thing do? Which database does it use? Does it call the payment provider directly? Which business owner needs to know it is down? Without a single page, they search chat history and guess.",
+    "A product overview answers those questions in the time it takes to read one page. It is deliberately short, because a long document goes unread and unmaintained. Its diagram shows the product as a few boxes and arrows, not every class. It also becomes the first thing handed to a new owner, an auditor, a customer's security reviewer or a new hire."
    ],
    "gains": [
     "An unfamiliar developer can orient themselves in minutes",
     "Handover to another team starts from a known page",
     "Dependencies and data are visible, which helps security and privacy reviews",
-    "AI agents get an accurate map of the service before changing it"
+    "AI agents get an accurate map of the product before changing it"
    ],
    "costs": [
-    "Someone must update it when the service's shape changes",
+    "Someone must update it when the product's shape changes",
     "Diagrams drift if they are drawn in a separate tool",
     "Too much detail turns it into a design document nobody reads"
    ],
-   "before": "During an outage, the on-call developer spends 40 minutes working out that the service depends on an outside address lookup.",
+   "before": "During an outage, the on-call developer spends 40 minutes working out that the product depends on an outside address lookup.",
    "after": "The dependency is the third box on the overview diagram, with a link to the vendor's status page."
   },
   "who": {
-   "answer": "The tech lead decides what the overview shows, the service's lead developer writes and maintains it, on-call staff and new owners read it first, and reviewers outside the team use it to understand the service.",
+   "answer": "The tech lead decides what the overview shows, the product's lead developer writes and maintains it, on-call staff and new owners read it first, and reviewers outside the team use it to understand the product.",
    "personas": [
     {
      "role": "Tech lead",
      "icon": "gear",
-     "interaction": "decides what every overview must show, and checks that each service has one",
-     "cares": "That any service can be understood from one page.",
-     "frequency": "When a service is added"
+     "interaction": "decides what every overview must show, and checks that each product has one",
+     "cares": "That any product can be understood from one page.",
+     "frequency": "When a product is added"
     },
     {
      "role": "Developer",
      "icon": "code",
      "interaction": "as lead developer, writes the page and updates it when the design changes",
-     "cares": "Not being the only person who can explain the service.",
+     "cares": "Not being the only person who can explain the product.",
      "frequency": "Monthly"
     },
     {
@@ -125,13 +125,13 @@
      "role": "Business owner",
      "icon": "person",
      "interaction": "checks the purpose and contacts sections",
-     "cares": "That the page names them as owner and describes the service correctly.",
+     "cares": "That the page names them as owner and describes the product correctly.",
      "frequency": "Twice a year"
     }
    ]
   },
   "how": {
-   "answer": "The developer fills in a short template in the [[repository|repository]], draws a context and [[container-diagram|container diagram]] as text, links the deeper docs, and updates the page in the same [[pull-request|pull request]] as any change to the service's shape.",
+   "answer": "The developer fills in a short template in the [[repository|repository]], draws a context and [[container-diagram|container diagram]] as text, links the deeper docs, and updates the page in the same [[pull-request|pull request]] as any change to the product's shape.",
    "zones": [
     "Repository",
     "Pull request",
@@ -190,39 +190,39 @@
    ],
    "walk": [
     "The lead developer copies the team's overview template into the docs folder.",
-    "They fill in short sections: what the service does and for whom, the business owner, the main parts, the data it holds and how sensitive it is. They also state how critical the service is: what stops if it is down, and how quickly it must be back.",
-    "They draw a simple diagram in [[mermaid|Mermaid]], which source hosts such as GitHub and GitLab turn into a picture. It follows the [[c4-model|C4 model]]: a [[context-diagram|context diagram]] of the service and its neighbors, and a [[container-diagram|container diagram]] of its main parts.",
+    "They fill in short sections: what the product does and for whom, the business owner, the main parts, the data it holds and how sensitive it is. They also state how critical the product is: what stops if it is down, and how quickly it must be back.",
+    "They draw a simple diagram in [[mermaid|Mermaid]], which source hosts such as GitHub and GitLab turn into a picture. It follows the [[c4-model|C4 model]]: a [[context-diagram|context diagram]] of the product and its neighbors, and a [[container-diagram|container diagram]] of its main parts.",
     "A contacts section lists the business owner, the on-call route and each outside vendor's support link, with links to dashboards, logs, [[runbook|runbooks]] and [[decision-record|decision records]].",
     "The business owner reads the purpose and contacts sections in the [[pull-request|pull request]] and confirms they are right.",
-    "Each alert for the service links to the overview, so on-call staff open it first.",
-    "When the service gains a new dependency or data store, the [[pull-request|pull request]] that adds it also updates the diagram and the data section."
+    "Each alert for the product links to the overview, so on-call staff open it first.",
+    "When the product gains a new dependency or data store, the [[pull-request|pull request]] that adds it also updates the diagram and the data section."
    ],
    "edge_cases": [
     "What if the diagram gets crowded? Keep the overview at two levels. Deeper diagrams go on separate pages linked from it.",
-    "What if the team uses a service catalog? A catalog such as [[backstage|Backstage]] lists every service and links to each overview, so the overview stays in the [[repository|repository]].",
-    "What if the service is a vendor product? The overview still exists, describing how it connects to the company's own systems and who supports it."
+    "What if the team keeps a product list? A catalog such as [[backstage|Backstage]] lists every product and links to each overview, so the overview stays in the [[repository|repository]].",
+    "What if the product is a bought tool? The overview still exists, describing how it connects to the company's own systems and who supports it."
    ]
   },
   "when": {
-   "answer": "Every service that real users depend on needs one before launch.",
+   "answer": "Every product that real users depend on needs one before launch.",
    "fit": [
-    "Any service with an on-call rotation or support route",
-    "Services that hold personal or confidential data",
-    "Services that will be handed to another team",
-    "Services with outside dependencies, such as payment or address providers"
+    "Any product with an on-call rotation or support route",
+    "Products that hold personal or confidential data",
+    "Products that will be handed to another team",
+    "Products with outside dependencies, such as payment or address providers"
    ],
    "nofit": [
     "A short-lived prototype with no users",
     "A shared library, which needs a README rather than an overview",
-    "A small script inside another service, covered by that service's page"
+    "A small script inside a product, covered by that product's page"
    ],
    "alternative": "For libraries and small tools, a good README with a purpose line and an owner is enough."
   },
   "example": {
-   "answer": "The overview for the business booking service let an unfamiliar developer find the cause of an outage in minutes.",
+   "answer": "The overview for the business booking product let an unfamiliar developer find the cause of an outage in minutes.",
    "story": [
-    "The business booking service takes scheduled ride bookings from companies and sends each traveler a confirmation. Its lead developer wrote the overview before launch: six boxes showing the web app, the database, the pricing model, the sign-in service, an outside email provider and the invoice feed.",
-    "In the busy week before a public holiday, travelers stop getting confirmation emails. The lead developer is on leave. The on-call data engineer has never worked on the service.",
+    "The business booking product takes scheduled ride bookings from companies and sends each traveler a confirmation. Its lead developer wrote the overview before launch: six boxes showing the web app, the database, the pricing model, the sign-in system, an outside email provider and the invoice feed.",
+    "In the busy week before a public holiday, travelers stop getting confirmation emails. The lead developer is on leave. The on-call data engineer has never worked on the product.",
     "The alert links to the overview. The diagram shows that emails go through the outside provider, and the contacts section links its status page. The status page shows an outage. The engineer turns on an in-app banner and tells the head of Larkway for Business, named as owner, within fifteen minutes.",
     "When the lead developer returns, they add a note to the overview about the text message fallback the team decided to build.",
     "Without the page, the engineer would have searched the code for where emails were sent, and travel managers would have kept booking twice, unsure whether anything had gone through."
@@ -264,7 +264,7 @@
    {
     "slug": "runbook",
     "term": "Runbook",
-    "def": "A step-by-step guide for handling a known problem or routine task with a service."
+    "def": "A step-by-step guide for handling a known problem or routine task with a product."
    },
    {
     "slug": "decision-record",
@@ -294,7 +294,7 @@
    {
     "slug": "backstage",
     "term": "Backstage",
-    "def": "An open source developer portal, started at Spotify and now a Cloud Native Computing Foundation project, that lists services, owners and docs in one catalog."
+    "def": "An open source developer portal, started at Spotify and now a Cloud Native Computing Foundation project, that lists products, owners and docs in one catalog."
    }
   ],
   "sources": [
@@ -342,6 +342,10 @@
    {
     "date": "2026-12-30",
     "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product. Renamed from 'Service overview per service'."
    }
   ]
  },
@@ -378,19 +382,19 @@
  },
  "practice": {
   "anti_patterns": [
-   "Nobody can explain what a service does in a minute",
+   "Nobody can explain what a product does in a minute",
    "Contacts listed for people who have left",
    "No overview until an incident"
   ],
   "key_questions": [
-   "Could someone on call understand this service from one page?",
+   "Could someone on call understand this product from one page?",
    "Who do they call?"
   ],
   "signs": [
-   "Each service has a current one-page overview",
+   "Each product has a current one-page overview",
    "On-call staff use it during incidents"
   ],
-  "measure": "Services without a current overview",
+  "measure": "Products without a current overview",
   "depends_on": [
    "C048"
   ]
@@ -399,11 +403,11 @@
   "in_place": [
    {
     "kind": "Record",
-    "text": "A one-page overview for every service real users depend on, kept in its repository. It says what the service does, what data it holds, how critical it is and how quickly it must be back."
+    "text": "A one-page overview for every product real users depend on, kept in its repository. It says what the product does, what data it holds, how critical it is and how quickly it must be back."
    },
    {
     "kind": "Record",
-    "text": "Two simple diagrams: the service with its neighbors, and its main parts."
+    "text": "Two simple diagrams: the product with its neighbors, and its main parts."
    },
    {
     "kind": "Record",
@@ -419,19 +423,19 @@
    }
   ],
   "status": {
-   "have": "Every service real users depend on has a current overview with its purpose, diagrams, dependencies, data and contacts. Alerts link to it, and design changes update it.",
-   "partial": "Some services have an overview, but others do not, or pages are out of date, lack the purpose, diagrams, dependencies, data or contacts, or are not linked from alerts.",
-   "missing": "No service has an overview. To understand one, you have to ask the person who built it."
+   "have": "Every product real users depend on has a current overview with its purpose, diagrams, dependencies, data and contacts. Alerts link to it, and design changes update it.",
+   "partial": "Some products have an overview, but others do not, or pages are out of date, lack the purpose, diagrams, dependencies, data or contacts, or are not linked from alerts.",
+   "missing": "No product has an overview. To understand one, you have to ask the person who built it."
   },
   "proof": [
    {
     "look_at": "A stranger reads it",
-    "how": "Someone who has never worked on the service reads only the page. They explain what it does, what it depends on and who to call if it fails.",
-    "when": "Every 3 months, a different service each time"
+    "how": "Someone who has never worked on the product reads only the page. They explain what it does, what it depends on and who to call if it fails.",
+    "when": "Every 3 months, a different product each time"
    },
    {
-    "look_at": "Page against service",
-    "how": "Compare the diagram with what the service really connects to, and the contacts with who works here now. Count the pages with something wrong.",
+    "look_at": "Page against product",
+    "how": "Compare the diagram with what the product really connects to, and the contacts with who works here now. Count the pages with something wrong.",
     "when": "Every 3 months"
    },
    {
@@ -440,7 +444,7 @@
     "when": "After each incident, or every 3 months"
    }
   ],
-  "proof_example": "Our data engineer explained the booking service from its page in five minutes. One of six pages listed someone who had left, and we fixed it. In the last incident, on-call found the email provider's status page through the overview.",
+  "proof_example": "Our data engineer explained the booking product from its page in five minutes. One of six pages listed someone who had left, and we fixed it. In the last incident, on-call found the email provider's status page through the overview.",
   "small_team": "A lone developer writes the page for whoever would step in. Ask that person to read it and say what they could not work out."
  },
  "see_also": [

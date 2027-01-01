@@ -6,17 +6,17 @@
  "step": "Run",
  "importance": "Useful",
  "name": "Status page",
- "what": "A public place to say a service is down, what to do meanwhile, and when the next update will come",
+ "what": "A public place to say a product is down, what to do meanwhile, and when the next update will come",
  "needed_by": "First 90 days",
  "owner_role": "Product lead",
  "notes": "",
  "risk": {
   "level": "Medium",
-  "text": "During an outage users get no information, flood phone lines, and lose trust in the service."
+  "text": "During an outage users get no information, flood phone lines, and lose trust in the product."
  },
  "card": {
-  "story": "As a user, I want a public status page that says a service is down, what I can do meanwhile and when I will hear more, so that I am not left guessing or calling.",
-  "description": "A status page is a simple public site that shows whether each service is working and posts updates during incidents. It is hosted separately so it stays up when the service is down.",
+  "story": "As a user, I want a public status page that says a product is down, what I can do meanwhile and when I will hear more, so that I am not left guessing or calling.",
+  "description": "A status page is a simple public site that shows whether each product is working and posts updates during incidents. It is hosted separately so it stays up when the product is down.",
   "common": [
    "Atlassian Statuspage",
    "Better Stack status pages",
@@ -26,15 +26,15 @@
    "Upptime (MIT, status page on GitHub Pages)",
    "OpenStatus (AGPL 3.0)"
   ],
-  "decision": "Choose where the status page runs, and who may post to it without waiting for approval. The usual default is a hosted page on a different provider from the services it reports on, at an address under your own domain, with wording templates agreed in advance so the incident's communications lead can post within minutes. The tradeoff: posting by a person is accurate but depends on someone doing it, while automatic posting is fast but can announce false alarms. A page nobody updates is worse than none."
+  "decision": "Choose where the status page runs, and who may post to it without waiting for approval. The usual default is a hosted page on a different provider from the products it reports on, at an address under your own domain, with wording templates agreed in advance so the incident's communications lead can post within minutes. The tradeoff: posting by a person is accurate but depends on someone doing it, while automatic posting is fast but can announce false alarms. A page nobody updates is worse than none."
  },
  "explainer": {
   "setting": "neutral",
   "nid": "6.12",
   "name": "Status page",
   "what": {
-   "answer": "A status page is a simple public web page that shows whether each of the team's services is working, and during an outage says what is wrong and when the next update or fix is expected.",
-   "category": "It is a small hosted service, kept separate from the services it reports on. Common choices are [[statuspage|Atlassian Statuspage]], Better Stack, Instatus, or open source [[upptime|Upptime]] on GitHub Pages. It sits at the end of the incident process, where the [[comms-lead|comms lead]] posts updates, and next to uptime checks, which can update it automatically.",
+   "answer": "A status page is a simple public web page that shows whether each of the team's products is working, and during an outage says what is wrong and when the next update or fix is expected.",
+   "category": "It is a small hosted service, kept separate from the products it reports on. Common choices are [[statuspage|Atlassian Statuspage]], Better Stack, Instatus, or open source [[upptime|Upptime]] on GitHub Pages. It sits at the end of the incident process, where the [[comms-lead|comms lead]] posts updates, and next to uptime checks, which can update it automatically.",
    "analogy": "It is like the departures board at an airport: it cannot fix a delay, but it stops a hundred people from lining up at the desk to ask.",
    "analogy_breaks": "A departures board updates itself from flight data, while most status page messages during an incident are written by a person."
   },
@@ -72,7 +72,7 @@
    "answer": "Without a status page, customers hit an error with no explanation, flood support with messages, and nobody can tell them anything consistent.",
    "paragraphs": [
     "During an outage, uncertainty is the main frustration. A traveler trying to book a ride does not know whether the problem is their phone, their card or the app. They retry, write to support, and post on social media. Support, without details, gives a vague answer. The team gets interrupted with \"any news?\" messages while trying to fix it.",
-    "A status page gives one place for the truth. It says which service is affected, what people can do in the meantime, and when the next update will come. Because it runs on separate hosting, it stays up when the service is down. People can also [[subscribe|subscribe]] for email updates instead of checking repeatedly."
+    "A status page gives one place for the truth. It says which product is affected, what people can do in the meantime, and when the next update will come. Because it runs on separate hosting, it stays up when that product is down. People can also [[subscribe|subscribe]] for email updates instead of checking repeatedly."
    ],
    "gains": [
     "Fewer support messages during an outage",
@@ -122,7 +122,7 @@
    ]
   },
   "how": {
-   "answer": "The page lists each public service as a [[component|component]] with a state, and during an incident someone posts timed updates that change the state and notify subscribers.",
+   "answer": "The page lists each external product as a [[component|component]] with a state, and during an incident someone posts timed updates that change the state and notify subscribers.",
    "zones": [
     "Set up",
     "During incident",
@@ -180,8 +180,8 @@
     }
    ],
    "walk": [
-    "The product lead lists each public service as a [[component|component]] customers would recognize, such as Ride booking or Business bookings, rather than internal names.",
-    "The page is hosted with a different provider and on a separate address from the services it reports on, so it stays up when they go down.",
+    "The product lead lists each external product as a [[component|component]] customers would recognize, such as Ride booking or Business bookings, rather than internal names.",
+    "The page is hosted with a different provider and on a separate address from the products it reports on, so it stays up when they go down.",
     "With the communications team, the product lead writes short templates for each stage: investigating, identified, monitoring, resolved.",
     "When a public incident is declared, the [[comms-lead|comms lead]] posts a first update quickly, even if it only says the team is investigating.",
     "People who chose to [[subscribe|subscribe]] get an email for each update.",
@@ -195,12 +195,12 @@
    ]
   },
   "when": {
-   "answer": "It is worth setting up within the first 90 days for any team whose services are used by people outside the organization.",
+   "answer": "It is worth setting up within the first 90 days for any team whose products are used by people outside the organization.",
    "fit": [
-    "Public services customers pay through or depend on",
-    "Services with planned maintenance windows",
+    "External products customers pay through or depend on",
+    "Products with planned maintenance windows",
     "Teams whose support desk gets flooded during outages",
-    "Services used by partner companies"
+    "Products used by partner companies"
    ],
    "nofit": [
     "Internal tools with a few dozen users, who are better reached by a chat post",
@@ -259,7 +259,7 @@
    {
     "slug": "component",
     "term": "Component",
-    "def": "One item on a status page, usually a service or feature customers recognize, shown with a state such as operational, degraded or down."
+    "def": "One item on a status page, usually a product or feature customers recognize, shown with a state such as operational, degraded or down."
    },
    {
     "slug": "subscribe",
@@ -328,6 +328,10 @@
    {
     "date": "2026-12-31",
     "change": "Reworded 'the public' where it meant the people who use the product, so it reads true for a company too"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
    }
   ]
  },
@@ -389,7 +393,7 @@
   "in_place": [
    {
     "kind": "Tool",
-    "text": "A public page listing each service by the name users know. It runs on a different provider from those services, at an address under your own domain."
+    "text": "A public page listing each product by the name users know. It runs on a different provider from them, at an address under your own domain."
    },
    {
     "kind": "People",
@@ -409,8 +413,8 @@
    }
   ],
   "status": {
-   "have": "The page runs apart from your services and users can find it from the help pages. A named role posts within minutes of an incident, without waiting for approval, and says what to do meanwhile and when the next update will come.",
-   "partial": "There is a page, but it shares a provider with your services, users are not told about it, nobody is named to post, posts wait for approval, or updates come late, leave out what to do, or never come.",
+   "have": "The page runs apart from your products and users can find it from the help pages. A named role posts within minutes of an incident, without waiting for approval, and says what to do meanwhile and when the next update will come.",
+   "partial": "There is a page, but it shares a provider with your products, users are not told about it, nobody is named to post, posts wait for approval, or updates come late, leave out what to do, or never come.",
    "missing": "There is no public place to look, so users call, write or guess."
   },
   "proof": [

@@ -6,17 +6,17 @@
  "step": "Design",
  "importance": "Useful",
  "name": "Reference architecture",
- "what": "A diagram and short note showing the standard shape of a team service: front end, API, database, sign-in, secrets, logging and how they connect",
+ "what": "A diagram and short note showing the standard shape of one of the team's products: front end, API, database, sign-in, secrets, logging and how they connect",
  "needed_by": "First 90 days",
  "owner_role": "Tech lead",
- "notes": "Added 21 Dec 2026. The service template (3.12) is the code version of this picture; they should match.",
+ "notes": "Added 21 Dec 2026. The starter template (3.12) is the code version of this picture; they should match.",
  "risk": {
   "level": "Medium",
-  "text": "Each service is wired differently, so on-call, security review and handover to long-term support start from scratch every time."
+  "text": "Each product is wired differently, so on-call, security review and handover to long-term support start from scratch every time."
  },
  "card": {
-  "story": "As a developer, I want a standard picture of how our services are built so that every new service starts from a known, reviewed shape.",
-  "description": "One diagram plus a short note showing the usual building blocks of a team service and how they connect: front end, API, database, sign-in, secrets, logging and monitoring. The service template turns it into code.",
+  "story": "As a developer, I want a standard picture of how our products are built so that every new product starts from a known, reviewed shape.",
+  "description": "One diagram plus a short note showing the usual building blocks of one of the team's products and how they connect: front end, API, database, sign-in, secrets, logging and monitoring. The starter template turns it into code.",
   "common": [
    "Published baselines from the AWS, Azure or Google Cloud architecture centers",
    "C4 model for diagrams",
@@ -27,15 +27,15 @@
    "LikeC4 (MIT): architecture diagrams as code",
    "Mermaid (MIT): simple diagrams in Markdown"
   ],
-  "decision": "Choose whether services follow one standard shape, a few variants, or a fresh design each time. The usual default, once a team expects several similar services, is one container diagram kept as code, trimmed from a hosting provider's published baseline and matched to the service template (3.12). Services that differ record why. The tradeoff: one shape makes security review, on-call and handover easier, but it over-serves very small tools, so a lighter variant may be worth keeping."
+  "decision": "Choose whether products follow one standard shape, a few variants, or a fresh design each time. The usual default, once a team expects several similar products, is one container diagram kept as code, trimmed from a hosting provider's published baseline and matched to the starter template (3.12). Products that differ record why. The tradeoff: one shape makes security review, on-call and handover easier, but it over-serves very small tools, so a lighter variant may be worth keeping."
  },
  "explainer": {
   "setting": "neutral",
   "nid": "3.19",
   "name": "Reference architecture",
   "what": {
-   "answer": "A reference architecture is one standard diagram, with a short note, that shows how the team's services are usually built: the front end, the API, the database, sign-in, secrets, logging, and how they connect.",
-   "category": "It is a design pattern written down as a picture. It sits between the [[technical-strategy|technical strategy]], which names the approved tools, and the [[service-template|service template]], which turns the same shape into starter code.",
+   "answer": "A reference architecture is one standard diagram, with a short note, that shows how the team's products are usually built: the front end, the API, the database, sign-in, secrets, logging, and how they connect.",
+   "category": "It is a design pattern written down as a picture. It sits between the [[technical-strategy|technical strategy]], which names the approved tools, and the [[service-template|starter template]], which turns the same shape into starter code.",
    "analogy": "It is like a standard floor plan a builder offers: most houses follow it, and changes from it are made on purpose.",
    "analogy_breaks": "A floor plan is fixed once the house is built, but a reference architecture is updated as cloud services and the team's needs change."
   },
@@ -53,7 +53,7 @@
      "side": "left"
     },
     {
-     "label": "Service template",
+     "label": "Starter template",
      "relation": "same shape in code",
      "side": "right"
     },
@@ -70,13 +70,13 @@
    ]
   },
   "why": {
-   "answer": "Without it, each service is wired differently, so on-call, security review and handover to a new owner have to start from scratch every time.",
+   "answer": "Without it, each product is wired differently, so on-call, security review and handover to a new owner have to start from scratch every time.",
    "paragraphs": [
-    "A list of approved tools does not say how they fit together. Two services can both use the approved database and hosting and still differ in how they sign people in, where they keep secrets and what they log. Each difference is something the on-call person, the security reviewer and the next maintainer has to learn.",
-    "A standard picture makes the usual answers visible. A new service starts from it, a [[design-review|design review]] only discusses what is different, and security can approve the shape once instead of service by service. It is also the clearest thing to give an AI coding agent so it builds the expected way."
+    "A list of approved tools does not say how they fit together. Two products can both use the approved database and hosting and still differ in how they sign people in, where they keep secrets and what they log. Each difference is something the on-call person, the security reviewer and the next maintainer has to learn.",
+    "A standard picture makes the usual answers visible. A new product starts from it, a [[design-review|design review]] only discusses what is different, and security can approve the shape once instead of product by product. It is also the clearest thing to give an AI coding agent so it builds the expected way."
    ],
    "gains": [
-    "New services start from a reviewed, known-good shape",
+    "New products start from a reviewed, known-good shape",
     "[[design-review|Design reviews]] focus on what is different",
     "On-call and handover cover one pattern, not many",
     "Security can approve the standard shape once"
@@ -86,8 +86,8 @@
     "The diagram goes stale if nobody keeps it in step with the template",
     "Agreeing the first version takes time"
    ],
-   "before": "The on-call developer opens a service at night and has to work out where its logs and secrets are.",
-   "after": "Every service follows the same diagram, so the on-call developer knows where to look."
+   "before": "The on-call developer opens a product at night and has to work out where its logs and secrets are.",
+   "after": "Every product follows the same diagram, so the on-call developer knows where to look."
   },
   "who": {
    "answer": "The tech lead decides the standard shape and draws it, developers build from it, the platform lead keeps it in step with the cloud setup, and the security lead approves it.",
@@ -102,9 +102,9 @@
     {
      "role": "Developer",
      "icon": "code",
-     "interaction": "builds new services from it",
+     "interaction": "builds new products from it",
      "cares": "Not having to decide the basics every time.",
-     "frequency": "Each new service"
+     "frequency": "Each new product"
     },
     {
      "role": "Platform lead",
@@ -117,24 +117,24 @@
      "role": "Security lead",
      "icon": "shield",
      "interaction": "reviews and approves the standard shape",
-     "cares": "That services follow the company's security and network rules.",
+     "cares": "That products follow the company's security and network rules.",
      "frequency": "Once a year"
     },
     {
      "role": "Business owner",
      "icon": "people",
      "interaction": "never sees it but feels it in faster delivery",
-     "cares": "Services that arrive sooner and break less.",
+     "cares": "Products that arrive sooner and break less.",
      "frequency": "Rarely"
     }
    ]
   },
   "how": {
-   "answer": "The tech lead starts from a cloud vendor's published baseline, trims it to what a small team can run, draws it as [[diagrams-as-code|diagrams as code]] in the [[repository|repository]], and keeps it matched to the [[service-template|service template]].",
+   "answer": "The tech lead starts from a cloud vendor's published baseline, trims it to what a small team can run, draws it as [[diagrams-as-code|diagrams as code]] in the [[repository|repository]], and keeps it matched to the [[service-template|starter template]].",
    "zones": [
     "Team",
     "Repository",
-    "Each new service"
+    "Each new product"
    ],
    "steps": [
     {
@@ -175,7 +175,7 @@
     {
      "zone": 2,
      "icon": "flag",
-     "title": "Start a service",
+     "title": "Start a product",
      "detail": "Copy shape, note differences",
      "arrow": "use"
     },
@@ -190,40 +190,40 @@
    "walk": [
     "The tech lead starts from a published baseline, such as the reference web application designs in the AWS, Azure or Google Cloud architecture centers, rather than inventing a shape.",
     "The baseline is trimmed. A small team may not need every network component a large enterprise uses, and each removal is recorded with the reason.",
-    "The shape is drawn as a [[c4|C4]] container diagram, which shows the main parts of a service, not software containers. It uses [[diagrams-as-code|diagrams as code]], so the picture lives in the [[repository|repository]] and changes through [[pull-request|pull requests]].",
-    "The security lead reviews and approves the standard shape once, so later services do not repeat that part. Each service still needs its own check of the data it holds and who may see what, because the picture cannot show that.",
-    "The [[service-template|service template]] is updated to contain the same parts. For example, sign-in goes through the company's identity provider, the system that holds staff accounts; passwords and keys sit in a secrets store; and logs go to one monitoring tool.",
-    "A new service copies the shape. Its [[design-review|design review]] only discusses where it differs.",
+    "The shape is drawn as a [[c4|C4]] container diagram, which shows the main parts of a product, not software containers. It uses [[diagrams-as-code|diagrams as code]], so the picture lives in the [[repository|repository]] and changes through [[pull-request|pull requests]].",
+    "The security lead reviews and approves the standard shape once, so later products do not repeat that part. Each product still needs its own check of the data it holds and who may see what, because the picture cannot show that.",
+    "The [[service-template|starter template]] is updated to contain the same parts. For example, sign-in goes through the company's identity provider, the system that holds staff accounts; passwords and keys sit in a secrets store; and logs go to one monitoring tool.",
+    "A new product copies the shape. Its [[design-review|design review]] only discusses where it differs.",
     "Each quarter the tech lead checks that the diagram, the template and what is actually deployed still match."
    ],
    "edge_cases": [
-    "What if a service does not fit? It documents its differences in its [[design-review|design review]], and if several services need the same difference, a second standard variant is added.",
+    "What if a product does not fit? It documents its differences in its [[design-review|design review]], and if several products need the same difference, a second standard variant is added.",
     "What if the diagram and the template disagree? The template is what really gets built, so the diagram is fixed to match, or both change in one [[pull-request|pull request]].",
     "What if the cloud vendor changes its baseline? The quarterly review compares against the current baseline and records what was taken or left."
    ]
   },
   "when": {
-   "answer": "It pays off once the team expects to run more than one or two services of a similar kind.",
+   "answer": "It pays off once the team expects to run more than one or two products of a similar kind.",
    "fit": [
-    "A team that will build several similar web services or tools",
-    "Services that will be handed to another team to run",
+    "A team that will build several similar web products or tools",
+    "Products that will be handed to another team to run",
     "Work done partly by AI agents that need a clear target",
     "Companies with shared security and network rules"
    ],
    "nofit": [
-    "A single one-off service",
+    "A single one-off product",
     "Data pipelines and reports, which need their own pattern",
     "Vendor software the team configures but does not build"
    ],
-   "alternative": "For data work, teams keep a separate reference pattern for pipelines and reporting rather than forcing it into the web service diagram."
+   "alternative": "For data work, teams keep a separate reference pattern for pipelines and reporting rather than forcing it into the web product diagram."
   },
   "example": {
    "answer": "Larkway's business booking portal was built and approved faster because it followed the team's reference architecture.",
    "story": [
     "Nadia, who runs Larkway for Business, wants a web portal where company travel managers book scheduled airport rides for their staff. Jess, a developer, opens the reference architecture: a web front end, an API running in containers, a PostgreSQL database, sign-in through the identity provider, secrets in the secrets store and logs in the monitoring tool.",
     "The [[design-review|design review]] is short. The only difference is that travel managers work for customer companies, not Larkway, so sign-in needs an option for outside business accounts. Omar, the tech lead, approves that one change and records it.",
-    "Jess starts from the [[service-template|service template]], which already contains the standard parts. A working version is ready in a week.",
-    "Security approved the standard shape last quarter, so its review only covers the outside sign-in. Months later, a new on-call developer handles a slow booking page by going straight to the usual logs, because every Larkway service keeps them in the same place.",
+    "Jess starts from the [[service-template|starter template]], which already contains the standard parts. A working version is ready in a week.",
+    "Security approved the standard shape last quarter, so its review only covers the outside sign-in. Months later, a new on-call developer handles a slow booking page by going straight to the usual logs, because every Larkway product keeps them in the same place.",
     "Without the reference architecture, the team would have debated each part, security would have reviewed the whole design from scratch, and on-call would have faced one more unfamiliar setup."
    ],
    "timeline": [
@@ -278,7 +278,7 @@
    },
    {
     "slug": "service-template",
-    "term": "Service template",
+    "term": "Starter template",
     "def": "A starter repository that new projects copy, with the approved stack, pipeline and settings already in place."
    },
    {
@@ -340,6 +340,10 @@
    {
     "date": "2026-12-30",
     "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
    }
   ]
  },
@@ -384,14 +388,14 @@
    "Every team draws its own"
   ],
   "key_questions": [
-   "Does a new service fit the reference without a special case?",
+   "Does a new product fit the reference without a special case?",
    "When was it last updated?"
   ],
   "signs": [
-   "New services follow the reference or record why not",
+   "New products follow the reference or record why not",
    "The diagram, the template and what is deployed are compared each quarter"
   ],
-  "measure": "Services that differ from the reference without a record",
+  "measure": "Products that differ from the reference without a record",
   "depends_on": [
    "C043"
   ]
@@ -400,19 +404,19 @@
   "in_place": [
    {
     "kind": "Record",
-    "text": "One diagram and a short note showing the standard service: front end, API, database, sign-in, secrets, logging and monitoring. It is kept as code, so changes are reviewed."
+    "text": "One diagram and a short note showing the standard product: front end, API, database, sign-in, secrets, logging and monitoring. It is kept as code, so changes are reviewed."
    },
    {
     "kind": "Setting",
-    "text": "The service template (3.12) contains the same parts as the diagram."
+    "text": "The starter template (3.12) contains the same parts as the diagram."
    },
    {
     "kind": "People",
-    "text": "Security has approved the standard shape. Each service still gets its own check of the data it holds and who may see it."
+    "text": "Security has approved the standard shape. Each product still gets its own check of the data it holds and who may see it."
    },
    {
     "kind": "Written rule",
-    "text": "A service that differs records why in its design review. A second variant is added when several need the same difference."
+    "text": "A product that differs records why in its design review. A second variant is added when several need the same difference."
    },
    {
     "kind": "Routine",
@@ -420,29 +424,29 @@
    }
   ],
   "status": {
-   "have": "There is a standard shape, or a few variants, approved by security and matched by the template. New services follow it or record why not, and it is compared with what is deployed each quarter.",
-   "partial": "There is a diagram or a usual way of building, but security has not approved it, it does not match the template or what is deployed, or services differ with no record.",
-   "missing": "There is no standard shape. Each service is wired its own way."
+   "have": "There is a standard shape, or a few variants, approved by security and matched by the template. New products follow it or record why not, and it is compared with what is deployed each quarter.",
+   "partial": "There is a diagram or a usual way of building, but security has not approved it, it does not match the template or what is deployed, or products differ with no record.",
+   "missing": "There is no standard shape. Each product is wired its own way."
   },
   "proof": [
    {
     "look_at": "Diagram against reality",
-    "how": "Pick two live services. Compare the parts they really use with the diagram and the template. Each difference has a record.",
+    "how": "Pick two live products. Compare the parts they really use with the diagram and the template. Each difference has a record.",
     "when": "Every 6 months"
    },
    {
-    "look_at": "New services",
-    "how": "List the services started in the past six months. Count those that differ from the standard shape without a record.",
+    "look_at": "New products",
+    "how": "List the products started in the past six months. Count those that differ from the standard shape without a record.",
     "when": "Every 6 months"
    },
    {
     "look_at": "Finding the logs",
-    "how": "Ask someone to find the logs and sign-in setup of a service they have not worked on, using only the diagram.",
+    "how": "Ask someone to find the logs and sign-in setup of a product they have not worked on, using only the diagram.",
     "when": "Every 6 months"
    }
   ],
-  "proof_example": "Both services we compared match the diagram, apart from one recorded difference in sign-in. Neither of the two new services differs. A developer found the logs of an unfamiliar service in three minutes.",
-  "small_team": "A team with one service does not need this yet. Once a second similar one is planned, draw the shape you already run and note what you would change."
+  "proof_example": "Both products we compared match the diagram, apart from one recorded difference in sign-in. Neither of the two new products differs. A developer found the logs of an unfamiliar product in three minutes.",
+  "small_team": "A team with one product does not need this yet. Once a second similar one is planned, draw the shape you already run and note what you would change."
  },
  "see_also": [
   {

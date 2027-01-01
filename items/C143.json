@@ -8,17 +8,17 @@
  "step": "Laws and policies",
  "importance": "Important",
  "name": "Privacy notice and terms of use",
- "what": "Two public pages: one says what data you collect, why and who sees it, and the other sets the rules for using the service",
+ "what": "Two public pages: one says what data you collect, why and who sees it, and the other sets the rules for using the product",
  "needed_by": "Before first launch",
  "owner_role": "Product lead",
  "notes": "When you must ask first, and how people change their mind, is in 8.14. Which analytics tool to use is in 8.7",
  "risk": {
   "level": "High",
-  "text": "A service collects data, including analytics, without telling its users, inviting complaints, regulator action and loss of trust."
+  "text": "A product collects data, including analytics, without telling its users, inviting complaints, regulator action and loss of trust."
  },
  "card": {
-  "story": "As a customer, I want the service to say plainly what data it collects, why and who sees it so that I can decide what to share.",
-  "description": "A privacy notice explains what personal data a site collects, why, and who sees it. Terms of use set the rules for using the service. Both are written with legal counsel.",
+  "story": "As a customer, I want the product to say plainly what data it collects, why and who sees it so that I can decide what to share.",
+  "description": "A privacy notice explains what personal data a site collects, why, and who sees it. Terms of use set the rules for using the product. Both are written with legal counsel.",
   "common": [
    "Plain-language privacy notice",
    "A short note beside each form, linked to the full notice",
@@ -27,15 +27,15 @@
    "GitHub's own site policies (CC0), as a starting text to adapt with legal counsel"
   ],
   "open_source": [],
-  "decision": "Choose one notice for the whole organization or one for each service, and how it stays true as the service changes. The usual default is one plain-language notice with a short note beside each form, separate terms of use, both approved by legal counsel, and an update in the same change as any new data or tool. The tradeoff: one notice is easier to keep current, but it can become too general to tell people what this service does."
+  "decision": "Choose one notice for the whole organization or one for each product, and how it stays true as the product changes. The usual default is one plain-language notice with a short note beside each form, separate terms of use, both approved by legal counsel, and an update in the same change as any new data or tool. The tradeoff: one notice is easier to keep current, but it can become too general to tell people what this product does."
  },
  "explainer": {
   "setting": "neutral",
   "nid": "8.13",
   "name": "Privacy notice and terms of use",
   "what": {
-   "answer": "A privacy notice tells customers in plain words what a service collects about them, why, who sees it and how long it is kept; terms of use set the rules for using the service.",
-   "category": "They are two public documents, written with legal review. They sit at the edge of every public service, linked from the footer and from any form, and they must match what the code and [[analytics|analytics]] actually do.",
+   "answer": "A privacy notice tells customers in plain words what a product collects about them, why, who sees it and how long it is kept; terms of use set the rules for using the product.",
+   "category": "They are two public documents, written with legal review. They sit at the edge of every external product, linked from the footer and from any form, and they must match what the code and [[analytics|analytics]] actually do.",
    "analogy": "It is like the label on a food package: it must list what is really inside, and a label that leaves something out is worse than no label.",
    "analogy_breaks": "A food label is printed once, but a site's data collection changes whenever someone adds a form field or a tracking script, so the notice needs updating alongside the code."
   },
@@ -70,7 +70,7 @@
    ]
   },
   "why": {
-   "answer": "Without it, customers cannot tell what they are sharing, the organization may break privacy law, and a service that quietly tracks people loses trust quickly.",
+   "answer": "Without it, customers cannot tell what they are sharing, the organization may break privacy law, and a product that quietly tracks people loses trust quickly.",
    "paragraphs": [
     "For most businesses, [[privacy-law|privacy law]] such as the EU's GDPR or a US state privacy law requires a notice. The UK version of GDPR, for example, says people must be told the purposes for using their data, how long it is kept and who it is shared with, in concise, clear and plain language. Rules for public bodies differ. In the EU and UK, GDPR applies to them in full. US federal agencies must post privacy policies on their websites and give a Privacy Act statement on forms that collect personal data for their records. Most US state consumer privacy laws exempt governments, though some states have separate rules for agency websites. Even where no law requires one, public bodies publish a notice for trust and because what people type may become a public record.",
     "The most common gap is [[analytics|analytics]]. A team adds a tracking script to see which pages are used, and the script sets [[cookie|cookies]] and sends visitor data to an advertising company. The notice says nothing about it. A complete notice names the tool and says what it collects, which pushes the team toward tools it is willing to describe."
@@ -89,7 +89,7 @@
    "after": "The notice names a cookie-free analytics tool, and the team can show it stores no IP addresses."
   },
   "who": {
-   "answer": "The product lead decides what the notice and the terms cover, a content designer writes them, legal counsel approves them, developers keep the service matching them, and customers rely on them.",
+   "answer": "The product lead decides what the notice and the terms cover, a content designer writes them, legal counsel approves them, developers keep the product matching them, and customers rely on them.",
    "personas": [
     {
      "role": "Product lead",
@@ -109,15 +109,15 @@
      "role": "Legal counsel",
      "icon": "building",
      "interaction": "approves the notice and the terms",
-     "cares": "That the notice meets the privacy laws that apply and promises nothing the service does not do.",
-     "frequency": "Each new service"
+     "cares": "That the notice meets the privacy laws that apply and promises nothing the product does not do.",
+     "frequency": "Each new product"
     },
     {
      "role": "Content designer",
      "icon": "doc",
      "interaction": "writes the notice and the terms in plain language",
      "cares": "That a customer understands them on the first read.",
-     "frequency": "Each new service or change"
+     "frequency": "Each new product or change"
     },
     {
      "role": "Users and customers",
@@ -129,7 +129,7 @@
    ]
   },
   "how": {
-   "answer": "The team lists every piece of data the service collects, writes it up in plain language, gets legal approval, and adds a check so code changes that add data also update the notice.",
+   "answer": "The team lists every piece of data the product collects, writes it up in plain language, gets legal approval, and adds a check so code changes that add data also update the notice.",
    "zones": [
     "Team",
     "Legal",
@@ -181,10 +181,10 @@
     }
    ],
    "walk": [
-    "The team lists every form field, [[cookie|cookie]], third-party script and server log the service creates. This list is called a [[data-inventory|data inventory]].",
+    "The team lists every form field, [[cookie|cookie]], third-party script and server log the product creates. This list is called a [[data-inventory|data inventory]].",
     "They remove anything they do not need. Data never collected cannot leak or be requested.",
     "The content designer writes the notice in plain language: what is collected, why, who sees it, how long it is kept, and how people can use their rights under [[privacy-law|privacy law]].",
-    "Legal counsel reviews the wording, especially any promise about who can see the data. Alongside it, legal counsel approves the terms of use: what users may and may not do, what the service promises, and how an account is closed. In the US, a government's rules for public posts must not depend on the poster's views, which legal counsel checks.",
+    "Legal counsel reviews the wording, especially any promise about who can see the data. Alongside it, legal counsel approves the terms of use: what users may and may not do, what the product promises, and how an account is closed. In the US, a government's rules for public posts must not depend on the poster's views, which legal counsel checks.",
     "The notice goes live in the site footer, and every form links to it near the submit button.",
     "The [[pull-request|pull request]] template asks whether a change collects new data, so the notice and [[data-inventory|data inventory]] are updated together with the code."
    ],
@@ -195,18 +195,18 @@
    ]
   },
   "when": {
-   "answer": "It is needed before any public launch, and updated whenever a service starts collecting something new.",
+   "answer": "It is needed before any public launch, and updated whenever a product starts collecting something new.",
    "fit": [
     "Any public site with a form, account or upload",
     "Sites using analytics, maps, chat or embedded video from other companies",
-    "Services where customers share contact details or addresses",
+    "Products where customers share contact details or addresses",
     "Apps that use location"
    ],
    "nofit": [
     "Internal staff tools, which follow the organization's staff privacy notice instead",
     "A static page with no forms, scripts or analytics, which needs only a short notice"
    ],
-   "alternative": "Static pages and staff tools usually link to the organization's general privacy notice instead of a service-specific one."
+   "alternative": "Static pages and staff tools usually link to the organization's general privacy notice instead of a product-specific one."
   },
   "example": {
    "answer": "Writing the notice for Larkway's business booking pages showed the team it was sending visitor data to an advertising company, and it switched tools.",
@@ -260,7 +260,7 @@
    {
     "slug": "data-inventory",
     "term": "Data inventory",
-    "def": "A list of every piece of data a service collects or creates, where it is stored, who can see it and how long it is kept."
+    "def": "A list of every piece of data a product collects or creates, where it is stored, who can see it and how long it is kept."
    },
    {
     "slug": "pull-request",
@@ -349,6 +349,10 @@
    {
     "date": "2026-12-30",
     "change": "Added open reference material to the card, from the review of open source repos"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
    }
   ]
  },
@@ -388,8 +392,8 @@
  },
  "practice": {
   "anti_patterns": [
-   "Terms copied from another service",
-   "Privacy notice that does not match what the service collects",
+   "Terms copied from another product",
+   "Privacy notice that does not match what the product collects",
    "Notices written in legal language only"
   ],
   "key_questions": [
@@ -398,9 +402,9 @@
   ],
   "signs": [
    "The notice matches the data actually collected",
-   "It is updated when the service changes"
+   "It is updated when the product changes"
   ],
-  "measure": "Months since the notice was checked against the service",
+  "measure": "Months since the notice was checked against the product",
   "depends_on": [
    "C110"
   ]
@@ -413,7 +417,7 @@
    },
    {
     "kind": "Tool",
-    "text": "Separate terms of use: what users may and may not do, what the service promises, and how an account is closed."
+    "text": "Separate terms of use: what users may and may not do, what the product promises, and how an account is closed."
    },
    {
     "kind": "People",
@@ -429,14 +433,14 @@
    }
   ],
   "status": {
-   "have": "Both pages are public, in plain language and approved by legal counsel, every form links to the notice, and the notice matches what the service collects today.",
-   "partial": "Only one of the pages exists, or they are copied from elsewhere, hard to understand, not approved, not linked from the forms, or behind what the service now collects.",
+   "have": "Both pages are public, in plain language and approved by legal counsel, every form links to the notice, and the notice matches what the product collects today.",
+   "partial": "Only one of the pages exists, or they are copied from elsewhere, hard to understand, not approved, not linked from the forms, or behind what the product now collects.",
    "missing": "Neither page exists, and people are not told what is collected or what the rules are."
   },
   "proof": [
    {
-    "look_at": "Notice against service",
-    "how": "Go through the service with a test account. List the form fields, cookies and outside scripts you meet, and find each in the notice.",
+    "look_at": "Notice against product",
+    "how": "Go through the product with a test account. List the form fields, cookies and outside scripts you meet, and find each in the notice.",
     "when": "Every 6 months"
    },
    {

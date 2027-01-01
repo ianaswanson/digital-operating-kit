@@ -178,7 +178,7 @@
   "when": {
    "answer": "Start in the first year, once the pipeline and the registry's access rules are settled. Bring it forward if strict customers or regulators ask for proof.",
    "fit": [
-    "Services holding customer or personal data",
+    "Products holding customer or personal data",
     "Teams asked for supply chain evidence",
     "Anything deployed as containers",
     "Teams with several people or tools that can push to the registry"
@@ -192,7 +192,7 @@
   "example": {
    "answer": "Larkway's deployment refused an image pushed with a stolen password.",
    "story": [
-    "The laptop of a contractor working on Larkway's billing service is compromised. An attacker finds an old registry password on it, one that should have been turned off when pushing was limited to the pipeline, and pushes a changed image of the service.",
+    "The laptop of a contractor working on Larkway's billing product is compromised. An attacker finds an old registry password on it, one that should have been turned off when pushing was limited to the pipeline, and pushes a changed image of it.",
     "At the next deploy, the check finds no pipeline signature on the image and refuses it. An alert goes to the platform lead.",
     "The platform lead rotates the password and removes the image. The tech lead uses provenance records to confirm that every running build came from main.",
     "In the review afterwards, the team turns on signed commits for main, turns off every remaining registry password, and adds an alert for any push to the registry that did not come from the pipeline.",
@@ -329,6 +329,10 @@
    {
     "date": "2026-12-30",
     "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
    }
   ]
  },

@@ -6,7 +6,7 @@
  "step": "Design",
  "importance": "Useful",
  "name": "Threat modeling",
- "what": "A session of about an hour per service, while it is being designed, on what could go wrong",
+ "what": "A session of about an hour per product, while it is being designed, on what could go wrong",
  "needed_by": "Before first launch",
  "owner_role": "Security lead",
  "notes": "",
@@ -15,8 +15,8 @@
   "text": "Obvious attack paths are missed at design time and found later by attackers or auditors, forcing costly rework."
  },
  "card": {
-  "story": "As a developer, I want a short session on what could go wrong before building a service so that we design out the biggest risks instead of patching them later.",
-  "description": "Threat modeling is a structured conversation about how a service could be attacked or misused. The team sketches the system, lists threats and decides which controls to add, in about an hour.",
+  "story": "As a developer, I want a short session on what could go wrong before building a product so that we design out the biggest risks instead of patching them later.",
+  "description": "Threat modeling is a structured conversation about how a product could be attacked or misused. The team sketches the system, lists threats and decides which controls to add, in about an hour.",
   "common": [
    "STRIDE method",
    "Threat Modeling Manifesto",
@@ -26,15 +26,15 @@
    "OWASP Threat Dragon (Apache 2.0), diagram based threat models",
    "pytm (MIT), threat models as code"
   ],
-  "decision": "Choose which work gets a threat modeling session, and how deep it goes. The usual default is about an hour at design time for each new service, before its first launch, and again when a change adds personal data, a new connection or AI features, using a checklist such as STRIDE. Keep the diagram and threat list in the repository with the design decisions. The tradeoff: short, regular sessions keep pace with the code but miss some depth, so a high-risk service may need a second session with a security specialist."
+  "decision": "Choose which work gets a threat modeling session, and how deep it goes. The usual default is about an hour at design time for each new product, before its first launch, and again when a change adds personal data, a new connection or AI features, using a checklist such as STRIDE. Keep the diagram and threat list in the repository with the design decisions. The tradeoff: short, regular sessions keep pace with the code but miss some depth, so a high-risk product may need a second session with a security specialist."
  },
  "explainer": {
   "setting": "neutral",
   "nid": "7.8",
   "name": "Threat modeling",
   "what": {
-   "answer": "Threat modeling is a structured team session of about an hour, held while a service is being designed, where the team sketches how it works, lists what could go wrong, and decides what to do about each risk.",
-   "category": "It is a practice: a meeting with a method and a simple diagram, not a product. Free tools such as OWASP Threat Dragon, the Microsoft Threat Modeling Tool or pytm help draw and record it. It sits early in design, before the [[security-review|security review]] that checks the built service.",
+   "answer": "Threat modeling is a structured team session of about an hour, held while a product is being designed, where the team sketches how it works, lists what could go wrong, and decides what to do about each risk.",
+   "category": "It is a practice: a meeting with a method and a simple diagram, not something you buy. Free tools such as OWASP Threat Dragon, the Microsoft Threat Modeling Tool or pytm help draw and record it. It sits early in design, before the [[security-review|security review]] that checks the built product.",
    "analogy": "It is like a building inspector walking the plans with the architect before construction, asking where a fire would spread and where a burglar would get in.",
    "analogy_breaks": "Buildings rarely change after they open, but software changes weekly, so the model is revisited whenever the design changes."
   },
@@ -81,7 +81,7 @@
     "Security work lands in the backlog with the feature, not after it"
    ],
    "costs": [
-    "About an hour of the team's time per service or big change",
+    "About an hour of the team's time per product or big change",
     "The first sessions feel slow until the method is familiar",
     "It finds design risks, not coding bugs, so testing is still needed"
    ],
@@ -96,7 +96,7 @@
      "icon": "shield",
      "interaction": "runs the session and keeps the record",
      "cares": "That the biggest risks have an owner and a fix.",
-     "frequency": "Each new service or big change"
+     "frequency": "Each new product or big change"
     },
     {
      "role": "Developer",
@@ -109,13 +109,13 @@
      "role": "User researcher",
      "icon": "people",
      "interaction": "adds how real people might misuse it",
-     "cares": "That safety fixes do not make the service harder for customers.",
+     "cares": "That safety fixes do not make the product harder for customers.",
      "frequency": "A few times a quarter"
     },
     {
      "role": "Security lead",
      "icon": "eye",
-     "interaction": "decides which work gets a session, and joins for high-risk services",
+     "interaction": "decides which work gets a session, and joins for high-risk products",
      "cares": "Consistent methods across the company.",
      "frequency": "A few times a year"
     },
@@ -124,12 +124,12 @@
      "icon": "building",
      "interaction": "approves accepted risks",
      "cares": "Knowing which risks were left open and why.",
-     "frequency": "Each new service"
+     "frequency": "Each new product"
     }
    ]
   },
   "how": {
-   "answer": "In about an hour, the team draws how data flows through the service, walks each part with a checklist of threat types, and turns the important threats into backlog items with owners.",
+   "answer": "In about an hour, the team draws how data flows through the product, walks each part with a checklist of threat types, and turns the important threats into backlog items with owners.",
    "zones": [
     "Whiteboard session",
     "Backlog",
@@ -197,14 +197,14 @@
    ],
    "edge_cases": [
     "What if nobody on the team is a security expert? The method is designed for non-experts. A checklist and a facilitator are enough to start.",
-    "What if the hour runs out? Stop there. Teams usually fix the top few threats and record the rest with owners. A high-risk service gets a second session, not a longer first one.",
-    "What if the service is a bought product? Model how it connects to the company's data and accounts, which is the part the team controls."
+    "What if the hour runs out? Stop there. Teams usually fix the top few threats and record the rest with owners. A high-risk product gets a second session, not a longer first one.",
+    "What if the product is bought, not built? Model how it connects to the company's data and accounts, which is the part the team controls."
    ]
   },
   "when": {
-   "answer": "Hold it while a new service is being designed, always before its first launch, and again before any change that adds new data, users or connections.",
+   "answer": "Hold it while a new product is being designed, always before its first launch, and again before any change that adds new data, users or connections.",
    "fit": [
-    "New services, especially ones open to anyone on the internet",
+    "New products, especially ones open to anyone on the internet",
     "Features that handle personal data, payments or uploads",
     "New connections to other systems or vendors",
     "Adding AI agents or models that can act on data"
@@ -243,7 +243,7 @@
     },
     {
      "when": "2 March",
-     "what": "Report launches with the service"
+     "what": "Report launches with the product"
     }
    ]
   },
@@ -251,7 +251,7 @@
    {
     "slug": "security-review",
     "term": "Security review",
-    "def": "A check of a built service against a security standard before it goes live, usually with security staff."
+    "def": "A check of a built product against a security standard before it goes live, usually with security staff."
    },
    {
     "slug": "manifesto",
@@ -351,6 +351,10 @@
    {
     "date": "2026-12-31",
     "change": "Reworded 'the public' where it meant the people who use the product, so it reads true for a company too"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
    }
   ]
  },
@@ -396,7 +400,7 @@
    "What have we done about each?"
   ],
   "signs": [
-   "Every service had a short threat model before launch",
+   "Every product had a short threat model before launch",
    "Each top threat has a control or an accepted risk"
   ],
   "measure": "Top threats without a control",
@@ -408,7 +412,7 @@
   "in_place": [
    {
     "kind": "Written rule",
-    "text": "Which work gets a session: each new service while it is being designed, and any change that adds personal data, a new connection or AI features. A high-risk service gets a second session with a security specialist."
+    "text": "Which work gets a session: each new product while it is being designed, and any change that adds personal data, a new connection or AI features. A high-risk product gets a second session with a security specialist."
    },
    {
     "kind": "Routine",
@@ -416,7 +420,7 @@
    },
    {
     "kind": "People",
-    "text": "Someone to run the session, and the people who design and build the service, not only security staff."
+    "text": "Someone to run the session, and the people who design and build the product, not only security staff."
    },
    {
     "kind": "Record",
@@ -428,15 +432,15 @@
    }
   ],
   "status": {
-   "have": "Every service has had a session, new ones before launch, and so has each later change that adds personal data, connections or AI features. Each top threat has a control or an accepted risk.",
-   "partial": "Sessions happen for some services or changes but not all, or threats are listed and nobody has decided what to do about them.",
+   "have": "Every product has had a session, new ones before launch, and so has each later change that adds personal data, connections or AI features. Each top threat has a control or an accepted risk.",
+   "partial": "Sessions happen for some products or changes but not all, or threats are listed and nobody has decided what to do about them.",
    "missing": "No sessions are held, and nobody asks what could go wrong until something does."
   },
   "proof": [
    {
     "look_at": "Three top threats",
-    "how": "Pick a service and its three top threats. On a test copy with test accounts, try what each threat describes and see the control stop it. For an accepted risk, find the owner and review date.",
-    "when": "Every 6 months, a different service each time"
+    "how": "Pick a product and its three top threats. On a test copy with test accounts, try what each threat describes and see the control stop it. For an accepted risk, find the owner and review date.",
+    "when": "Every 6 months, a different product each time"
    },
    {
     "look_at": "Launches and big changes",

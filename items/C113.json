@@ -219,7 +219,7 @@
   "example": {
    "answer": "A uniqueness rule caught a doubled bookings file before it doubled the numbers on Larkway's business customer dashboards.",
    "story": [
-    "Scheduled rides for business gives each company a dashboard of its booked airport rides and spend so far this month. Data arrives each night from the booking service and refreshes the dashboards at 7am.",
+    "Scheduled rides for business gives each company a dashboard of its booked airport rides and spend so far this month. Data arrives each night from the booking product and refreshes the dashboards at 7am.",
     "When the [[data-pipeline|pipeline]] was built, the data engineer wrote rules with the head of Larkway for Business: each booking ID appears once, every booking has a company, and the upfront price is between 15 and 400 dollars.",
     "On a Tuesday the upstream export is retried after a network error, and the file arrives with every row twice. At 5:20am the uniqueness rule fails with 3,412 duplicate IDs. The run stops and the [[data-steward|steward]] gets an alert with the failing rows saved for review.",
     "The dashboards keep showing Monday's figures. The [[data-steward|steward]] asks the booking team to resend the file, the rerun passes at 8:15am, and the dashboards refresh.",
@@ -332,6 +332,10 @@
    {
     "date": "2026-12-30",
     "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
    }
   ]
  },

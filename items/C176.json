@@ -5,18 +5,18 @@
  "area": "AI in the product",
  "step": "Design",
  "importance": "Extra",
- "name": "Agent-ready services",
- "what": "Services usable by people's own AI agents through clean APIs",
+ "name": "Agent-ready products",
+ "what": "Products usable by people's own AI agents through clean APIs",
  "needed_by": "First year",
  "owner_role": "Product lead",
  "notes": "Watch list: early idea, revisit yearly",
  "risk": {
   "level": "Medium",
-  "text": "People using their own AI assistants get poor or wrong results when they try to use the services."
+  "text": "People using their own AI assistants get poor or wrong results when they try to use the products."
  },
  "card": {
-  "story": "As a customer, I want my own AI assistant to use services through clean APIs so that I can get tasks done in the tools I already use.",
-  "description": "Agent-ready services expose well-documented APIs or MCP endpoints that outside AI agents can call safely. This is an early idea to revisit yearly rather than build now.",
+  "story": "As a customer, I want my own AI assistant to use products through clean APIs so that I can get tasks done in the tools I already use.",
+  "description": "Agent-ready products expose well-documented APIs or MCP endpoints that outside AI agents can call safely. This is an early idea to revisit yearly rather than build now.",
   "common": [
    "OpenAPI specifications",
    "Model Context Protocol (MCP) endpoints",
@@ -26,20 +26,20 @@
    "Model Context Protocol SDKs (MIT, with the project moving to Apache 2.0)",
    "OpenAPI tooling such as Swagger UI (Apache 2.0)"
   ],
-  "decision": "The choice is how far to open the service to customers' own AI agents. The usual default is a documented API with sign-in and rate limits on every new service, read-only public information first, and an MCP server when customers ask for it. Anything that books, pays or changes a record needs limited access and the person's confirmation. The tradeoff: moving early means rework as standards change; waiting means assistants guess from web pages or send customers elsewhere."
+  "decision": "The choice is how far to open the product to customers' own AI agents. The usual default is a documented API with sign-in and rate limits on every new product, read-only public information first, and an MCP server when customers ask for it. Anything that books, pays or changes a record needs limited access and the person's confirmation. The tradeoff: moving early means rework as standards change; waiting means assistants guess from web pages or send customers elsewhere."
  },
  "explainer": {
   "setting": "neutral",
   "nid": "12.12",
-  "name": "Agent-ready services",
+  "name": "Agent-ready products",
   "what": {
-   "answer": "Agent-ready services are services that a customer's own AI assistant can use directly, through documented [[api|APIs]] or [[mcp|MCP]] endpoints, instead of reading web pages built for people; it is an early idea that most teams only watch for now.",
+   "answer": "Agent-ready products are products that a customer's own AI assistant can use directly, through documented [[api|APIs]] or [[mcp|MCP]] endpoints, instead of reading web pages built for people; it is an early idea that most teams only watch for now.",
    "category": "It is a design direction for products, built on ordinary API practice: an [[openapi|OpenAPI]] description, a gateway, and possibly an MCP server in front. It sits next to the team's API standards and API documentation, and is reviewed once a year.",
    "analogy": "It is like a shop adding a proper loading dock for courier vans: the goods are the same, but there is now a door built for a different kind of visitor.",
    "analogy_breaks": "Shop staff know which courier company is at the dock, but an outside AI agent acting for a customer is a new kind of visitor whose identity and authority are not yet settled."
   },
   "context": {
-   "center": "Agent-ready services",
+   "center": "Agent-ready products",
    "boxes": [
     {
      "label": "Customer's AI assistant",
@@ -62,7 +62,7 @@
      "side": "right"
     },
     {
-     "label": "Service API",
+     "label": "Product API",
      "relation": "does the work",
      "side": "right"
     }
@@ -71,7 +71,7 @@
   "why": {
    "answer": "If customers increasingly ask their own AI assistants to handle errands, assistants that can only scrape web pages will give poor or wrong answers about the service.",
    "paragraphs": [
-    "Some people already ask general AI assistants things like \"where do I meet my ride at the airport?\" or \"book me a car for Friday morning.\" Today those assistants read web pages, guess, and often get details wrong. If a service offers a clear, documented way for software to ask, the answer can come straight from the source.",
+    "Some people already ask general AI assistants things like \"where do I meet my ride at the airport?\" or \"book me a car for Friday morning.\" Today those assistants read web pages, guess, and often get details wrong. If a product offers a clear, documented way for software to ask, the answer can come straight from the source.",
     "Parts of this are settled and parts are not. [[mcp|MCP]] is a published standard, and it lets a customer sign in and give an assistant limited access, much as people already connect one app to another. The [[llms-txt|llms.txt]] file is a proposal, not a standard. Still open: how to prove the customer agreed to one particular purchase, who pays when an agent gets it wrong, and how to tell a customer's agent from an unwanted bot. The low-regret part is ordinary good practice: well-documented [[api|APIs]], starting with public information."
    ],
    "gains": [
@@ -129,11 +129,11 @@
    ]
   },
   "how": {
-   "answer": "A service publishes a read-only API with an OpenAPI description, a gateway enforces limits, an MCP server can wrap the API as tools for agents, and a short llms.txt file points agents to the right places.",
+   "answer": "A product publishes a read-only API with an OpenAPI description, a gateway enforces limits, an MCP server can wrap the API as tools for agents, and a short llms.txt file points agents to the right places.",
    "zones": [
     "Customer's assistant",
     "API gateway",
-    "Service"
+    "Product"
    ],
    "steps": [
     {
@@ -187,7 +187,7 @@
     }
    ],
    "walk": [
-    "A service that already holds public information, such as airport pickup zones and service areas, offers a read-only [[api|API]].",
+    "A product that already holds public information, such as airport pickup zones and service areas, offers a read-only [[api|API]].",
     "The API is described in an [[openapi|OpenAPI]] file, which both developers and AI tools can read.",
     "A gateway sits in front, limiting how often any caller can ask, allowing reads only, and logging every call.",
     "Optionally, a thin [[mcp|MCP]] server wraps that API, so AI assistants that speak MCP see it as a set of tools. Several gateway products can now do this from an existing API.",
@@ -205,13 +205,13 @@
    "answer": "For now, only where a public read-only API is being built anyway; a fuller version waits for standards and real customer demand.",
    "fit": [
     "Public, non-personal lookups such as service areas, pickup zones and published fares",
-    "Services that already have a clean API",
+    "Products that already have a clean API",
     "Data that partners and integrators would use too"
    ],
    "nofit": [
     "Anything that books, pays or changes a record",
-    "Services with personal data behind a customer login",
-    "Services with no API yet, where the web page is the only source"
+    "Products with personal data behind a customer login",
+    "Products with no API yet, where the web page is the only source"
    ],
    "alternative": "Until then, teams keep public web pages accurate, well structured and dated, which also helps AI assistants that read them."
   },
@@ -318,6 +318,10 @@
    {
     "date": "2026-12-30",
     "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product. Renamed from 'Agent-ready services'."
    }
   ]
  },
@@ -357,12 +361,12 @@
  },
  "practice": {
   "anti_patterns": [
-   "Outside agents hammering the service with no limits",
+   "Outside agents hammering the product with no limits",
    "No clear rules on what agents may do",
    "Treating every agent like a trusted user"
   ],
   "key_questions": [
-   "How can outside agents use our service safely?",
+   "How can outside agents use our product safely?",
    "What limits apply to them?"
   ],
   "signs": [
@@ -379,7 +383,7 @@
   "in_place": [
    {
     "kind": "Written rule",
-    "text": "How far the service is open to customers' own AI agents, and why. Reading public information comes first. Booking, paying or changing a record needs limited access and the person's confirmation."
+    "text": "How far the product is open to customers' own AI agents, and why. Reading public information comes first. Booking, paying or changing a record needs limited access and the person's confirmation."
    },
    {
     "kind": "Setting",

@@ -71,7 +71,7 @@
    ]
   },
   "why": {
-   "answer": "Without them, each part of a service can pass its own tests while the whole journey is broken, and customers are the first to try it end to end.",
+   "answer": "Without them, each part of a product can pass its own tests while the whole journey is broken, and customers are the first to try it end to end.",
    "paragraphs": [
     "A booking flow touches many parts: the page, the sign-in, the price lookup, the database, the confirmation email. Each can have good [[unit-test|unit tests]] and still fail together. A changed field name, a slow login or a broken link between two pages slips through. Only a test that goes through the whole journey sees it.",
     "These tests are slow and can be fragile, so the advice from Martin Fowler's widely read guide is to keep them few: cover only the high-value journeys and test edge cases lower down. For a customer-facing product that usually means three or four journeys, the ones that would lose customers if they broke."
@@ -193,7 +193,7 @@
     "A developer, often with an AI agent's help, writes one test file per journey. [[playwright|Playwright]] opens a browser, clicks and types like a person, and checks what appears on screen.",
     "Each test signs in as a fake business account created by the test data scripts, so no real customer is touched and no real driver is sent.",
     "The [[pipeline|pipeline]], in a tool such as GitHub Actions, GitLab CI or Jenkins, runs the suite on every [[pull-request|pull request]], usually in Chromium, Firefox and WebKit, which cover Chrome, Firefox and Safari.",
-    "After each deploy to [[staging|staging]], the suite runs again against the deployed service, catching problems from settings and real connections.",
+    "After each deploy to [[staging|staging]], the suite runs again against the deployed product, catching problems from settings and real connections.",
     "A scheduled run repeats a safe, read-only part of the journey against production, such as signing in and getting a price quote. This is [[synthetic-monitoring|synthetic monitoring]]. Teams often run a critical journey every few minutes and others hourly. It uses a marked test account, left out of business reports, with its password stored securely.",
     "When a test fails, [[playwright|Playwright]] can save a [[trace|trace]] with screenshots of each step, if that setting is on. The starter setup records one when a failed test is retried in the pipeline. The developer opens it and sees exactly where the journey broke."
    ],
@@ -208,8 +208,8 @@
    "fit": [
     "Bookings, payments, sign-up and sign-in",
     "Journeys that cross several systems or vendors",
-    "Services that change often, with agents writing much of the code",
-    "Services where an outage would be public and costly"
+    "Products that change often, with agents writing much of the code",
+    "Products where an outage would be public and costly"
    ],
    "nofit": [
     "Testing every edge case, which belongs in unit and integration tests",
@@ -259,7 +259,7 @@
    {
     "slug": "staging",
     "term": "Staging",
-    "def": "A copy of the live service, set up the same way, where changes are tried before they reach customers."
+    "def": "A copy of the live product, set up the same way, where changes are tried before they reach customers."
    },
    {
     "slug": "unit-test",
@@ -284,7 +284,7 @@
    {
     "slug": "synthetic-monitoring",
     "term": "Synthetic monitoring",
-    "def": "Running scripted user actions against a live service on a schedule, to find problems before real users report them."
+    "def": "Running scripted user actions against a live product on a schedule, to find problems before real users report them."
    },
    {
     "slug": "trace",
@@ -357,6 +357,10 @@
    {
     "date": "2026-12-31",
     "change": "Small wording changes so the short text reads true for any kind of group and does not lean on the example company"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
    }
   ]
  },

@@ -9,7 +9,7 @@
  "what": "Which signs of attack are watched for, who looks at them and who they call, from the first launch",
  "needed_by": "Before first launch",
  "owner_role": "Security lead",
- "notes": "Alerting (6.3) covers service health and the audit trail (7.7) keeps the evidence. This item watches for attack and hands over to the incident process (6.7)",
+ "notes": "Alerting (6.3) covers product health and the audit trail (7.7) keeps the evidence. This item watches for attack and hands over to the incident process (6.7)",
  "risk": {
   "level": "High",
   "text": "An attacker signs in with a stolen account and nobody notices for weeks, so more data is taken and the team learns of it from a customer or the press."
@@ -36,7 +36,7 @@
   "name": "Security monitoring and detection",
   "what": {
    "answer": "Security monitoring means looking through the records your systems already keep for signs of an attack, and telling a person who can stop it.",
-   "category": "It is a practice supported by alert rules. It sits between two others: [[alerting|alerting]] says when a service is unhealthy, and the [[audit-trail|audit trail]] keeps the evidence of who did what. This one asks whether anyone is attacking you right now.",
+   "category": "It is a practice supported by alert rules. It sits between two others: [[alerting|alerting]] says when a product is unhealthy, and the [[audit-trail|audit trail]] keeps the evidence of who did what. This one asks whether anyone is attacking you right now.",
    "analogy": "It is like the difference between a shop that records its cameras and a shop where someone is told when a door opens at 3am.",
    "analogy_breaks": "A break-in looks different from shopping, but an attacker with a stolen password looks almost like a normal member of staff."
   },
@@ -73,7 +73,7 @@
   "why": {
    "answer": "Without it, an attacker who gets in can stay for weeks, because everything looks healthy and nobody is reading the records that show otherwise.",
    "paragraphs": [
-    "Many attacks break nothing. Someone signs in with a stolen password, reads customer records and leaves. The service stays up, so no health alert fires. The records show it all, but only to a person who looks.",
+    "Many attacks break nothing. Someone signs in with a stolen password, reads customer records and leaves. The product stays up, so no health alert fires. The records show it all, but only to a person who looks.",
     "Monitoring closes that gap. The team decides in advance which events are suspicious, turns them into rules, and names who answers. The sooner someone acts, the less an attacker can reach. It also gives the people doing [[breach-reporting|breach reporting]] the time the attack began and the time the team found out."
    ],
    "gains": [
@@ -83,7 +83,7 @@
    ],
    "costs": [
     "Someone must answer alerts, including false ones",
-    "Rules need tuning as the service changes",
+    "Rules need tuning as the product changes",
     "Night cover costs money or sleep"
    ],
    "before": "A customer asks why their data is for sale, and the team starts looking.",
@@ -116,7 +116,7 @@
     {
      "role": "Developer",
      "icon": "code",
-     "interaction": "makes services record the events the rules need",
+     "interaction": "makes products record the events the rules need",
      "cares": "A clear list of what to record.",
      "frequency": "Each new feature"
     },
@@ -130,7 +130,7 @@
    ]
   },
   "how": {
-   "answer": "Records from sign-in, cloud, code and services flow to one place, rules pick out the suspicious ones, and each match goes to a named person with a first step.",
+   "answer": "Records from sign-in, cloud, code and products flow to one place, rules pick out the suspicious ones, and each match goes to a named person with a first step.",
    "zones": [
     "Your systems",
     "Monitoring",
@@ -197,7 +197,7 @@
    ],
    "walk": [
     "The security lead chooses a short list of signs, based on how the team is most likely to be attacked. A [[threat-model|threat model]] is a good source. Common ones are a sign-in from a new country, a new admin, a security setting switched off, a very large export and many failed sign-ins.",
-    "Each service and platform records the events those signs depend on, including failed sign-ins.",
+    "Each product and platform records the events those signs depend on, including failed sign-ins.",
     "The records go to one place that can be searched. For a small group this can be the [[logging|logging]] tool it already has, not a separate [[siem|SIEM]]. An alert also fires if a system stops sending records, because silence can hide a fault or an intruder.",
     "Rules check the records all the time. Many come ready-made from the cloud, sign-in and code platforms. Some are free, and some need a paid plan.",
     "A match goes to a named person. Urgent ones call the [[on-call|on-call]] phone. The rest become tickets, read on working days.",
@@ -208,13 +208,13 @@
    "edge_cases": [
     "What if there are no security staff? The on-call person still answers, with a second named person as backup. Alerts about an admin's account go to both, in case that account is the stolen one. A [[managed-detection|managed detection service]] can watch around the clock and call them. Naming a security lead is covered in Roles and responsibilities (9.1).",
     "What about hours with no on-call cover? The security lead decides which signs may wait until morning, and lets the platform act by itself on the rest, such as blocking a risky sign-in.",
-    "What if the alert is about an AI agent? Pause the agent, turn off its account and keep its logs, then look. For accounts a live service depends on, the runbook says in advance what will stop working and who decides."
+    "What if the alert is about an AI agent? Pause the agent, turn off its account and keep its logs, then look. For accounts a live product depends on, the runbook says in advance what will stop working and who decides."
    ]
   },
   "when": {
    "answer": "Every group needs a basic version from its first launch. How far it goes depends on what an attacker could take.",
    "fit": [
-    "Any service with sign-in, personal data or payments",
+    "Any product with sign-in, personal data or payments",
     "Admin access to cloud, code and data platforms",
     "Accounts used by outside contractors or AI agents"
    ],
@@ -227,11 +227,11 @@
   "example": {
    "answer": "A stolen support sign-in at Larkway was shut off in 11 minutes, because a rule was watching for sign-ins from new countries.",
    "story": [
-    "Before launch, Larkway's security reviewer picks seven signs to watch for in the business booking service, and the platform lead sets up the rules. One is a staff sign-in from a country that person has never used. It calls the on-call phone. Outside on-call hours, the sign-in system blocks such a sign-in by itself.",
+    "Before launch, Larkway's security reviewer picks seven signs to watch for in the business booking product, and the platform lead sets up the rules. One is a staff sign-in from a country that person has never used. It calls the on-call phone. Outside on-call hours, the sign-in system blocks such a sign-in by itself.",
     "On Tuesday 14 April a support agent types a password and sign-in code into a [[phishing|fake sign-in page]]. At 9:41pm someone abroad uses them to open the support portal. The alert reaches the developer on call at 9:43pm.",
     "The developer calls the agent, who is at home and not traveling. At 9:52pm the developer turns off the account and ends its open sessions, a step the runbook allows without asking. Then they declare a Sev 1, because customer data may have been seen.",
     "The audit trail shows the intruder opened three company accounts and exported nothing. The developer calls the security contact and legal counsel that night, because legal deadlines may already be running. Within a month support staff move to [[passkey|passkeys]], which a fake page cannot copy.",
-    "Without the rule, the service would have looked healthy all night. The sign-in might have come to light only when a customer complained."
+    "Without the rule, the product would have looked healthy all night. The sign-in might have come to light only when a customer complained."
    ],
    "timeline": [
     {
@@ -275,7 +275,7 @@
    {
     "slug": "threat-model",
     "term": "Threat model",
-    "def": "A short written list of how a service could be attacked and what is done about each way."
+    "def": "A short written list of how a product could be attacked and what is done about each way."
    },
    {
     "slug": "logging",
@@ -354,6 +354,10 @@
    {
     "date": "2026-12-30",
     "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
    }
   ]
  },
@@ -423,7 +427,7 @@
    },
    {
     "kind": "Setting",
-    "text": "Sign-in, admin and service records flow to one searchable place, and an alert fires if a system stops sending them."
+    "text": "Sign-in, admin and product records flow to one searchable place, and an alert fires if a system stops sending them."
    },
    {
     "kind": "Setting",
@@ -435,8 +439,8 @@
    }
   ],
   "status": {
-   "have": "Chosen signs of attack raise alerts for sign-in, cloud, code and every live service. Each alert reaches a named person or their backup, who has a first step and the access to take it. Nights and weekends have an agreed answer.",
-   "partial": "A list or some alerts exist, but they miss a live service or platform, go to a shared inbox, come with no first step, or leave nights undecided.",
+   "have": "Chosen signs of attack raise alerts for sign-in, cloud, code and every live product. Each alert reaches a named person or their backup, who has a first step and the access to take it. Nights and weekends have an agreed answer.",
+   "partial": "A list or some alerts exist, but they miss a live product or platform, go to a shared inbox, come with no first step, or leave nights undecided.",
    "missing": "Records may be collected, but no one has chosen signs to watch for and no alert would reach a person."
   },
   "proof": [

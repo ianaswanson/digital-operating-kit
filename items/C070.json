@@ -6,7 +6,7 @@
  "step": "Security",
  "importance": "Essential",
  "name": "Identity for staff and users",
- "what": "Staff sign in through the organization's identity provider with multifactor authentication. Each service decides whether its users need accounts, kept apart from staff accounts",
+ "what": "Staff sign in through the organization's identity provider with multifactor authentication. For each product, the team decides whether its users need accounts, kept apart from staff accounts",
  "needed_by": "Before first launch",
  "owner_role": "Platform lead",
  "notes": "",
@@ -16,11 +16,11 @@
  },
  "card": {
   "story": "As a developer, I want staff sign-in handled by our identity provider and a clear rule for user accounts so that I never build my own login or mix staff and public identities.",
-  "description": "Staff sign in with organization accounts and multifactor authentication. For public services, the team decides per service whether users need accounts at all, and if so uses a separate customer identity service. It also guards those accounts against takeover, when someone signs in as a customer with a stolen or reused password.",
+  "description": "Staff sign in with organization accounts and multifactor authentication. For external products, the team decides per product whether users need accounts at all, and if so uses a separate customer identity service. It also guards those accounts against takeover, when someone signs in as a customer with a stolen or reused password.",
   "common": [
    "Staff identity provider (for example Okta, Google Workspace or Microsoft Entra ID)",
    "Customer identity service (for example Auth0, Amazon Cognito, Firebase Authentication or Microsoft Entra External ID)",
-   "Government sign-in services, for eligible public services (for example Login.gov or GOV.UK One Login)",
+   "Government sign-in services, for eligible public-sector products (for example Login.gov or GOV.UK One Login)",
    "OpenID Connect, the common sign-in standard",
    "Protection from stolen passwords: sign-in limits, checks against leaked password lists, passkeys or a second factor"
   ],
@@ -28,14 +28,14 @@
    "Keycloak (Apache 2.0): identity server a team runs itself",
    "MSAL (MIT): Microsoft's sign-in libraries for apps"
   ],
-  "decision": "Choose who needs an account for each service, and which system holds it. The usual default is staff sign-in through the organization's identity provider, and no account for outside users unless the service must remember them. If it must, use a separate hosted customer identity service, never a login you build, and turn on its protections against account takeover. The tradeoff: a hosted service costs money and adds a vendor, while running your own identity server gives control but leaves the team operating a security-critical system."
+  "decision": "Choose who needs an account for each product, and which system holds it. The usual default is staff sign-in through the organization's identity provider, and no account for outside users unless the product must remember them. If it must, use a separate hosted customer identity service, never a login you build, and turn on its protections against account takeover. The tradeoff: a hosted service costs money and adds a vendor, while running your own identity server gives control but leaves the team operating a security-critical system."
  },
  "explainer": {
   "setting": "neutral",
   "nid": "5.5",
   "name": "Identity for staff and users",
   "what": {
-   "answer": "Staff sign in to the team's apps with their existing work accounts through the company's [[entra-id|identity provider]] with [[mfa|multifactor authentication]], and for each customer-facing service the team decides whether users need accounts at all and, if so, uses a separate [[external-id|customer identity service]] kept apart from staff accounts.",
+   "answer": "Staff sign in to the team's apps with their existing work accounts through the company's [[entra-id|identity provider]] with [[mfa|multifactor authentication]], and for each customer-facing product the team decides whether users need accounts at all and, if so, uses a separate [[external-id|customer identity service]] kept apart from staff accounts.",
    "category": "It is an identity design decision, carried out with an identity provider for staff (such as Okta, Google Workspace or Microsoft Entra ID), a [[external-id|customer identity service]] for users (such as Auth0, Amazon Cognito, Firebase Authentication or Microsoft Entra External ID), and a standard sign-in library in the app. It sits in front of every app, next to the network protection (5.4).",
    "analogy": "It is like an office building with staff badges for the back offices and visitor passes for guests: two different systems, issued differently, that never unlock each other's doors.",
    "analogy_breaks": "A stolen badge opens one building, while a reused password can open the same person's accounts everywhere."
@@ -109,9 +109,9 @@
     {
      "role": "Product lead",
      "icon": "person",
-     "interaction": "says which services need customers to have an account",
+     "interaction": "says which products need customers to have an account",
      "cares": "Not making customers sign up without a reason.",
-     "frequency": "Per public service"
+     "frequency": "Per external product"
     },
     {
      "role": "Security lead",
@@ -123,7 +123,7 @@
     {
      "role": "Users and customers",
      "icon": "people",
-     "interaction": "signs in only where a service truly needs it",
+     "interaction": "signs in only where a product truly needs it",
      "cares": "Getting the task done with as few steps as possible.",
      "frequency": "Occasionally"
     }
@@ -187,7 +187,7 @@
     }
    ],
    "walk": [
-    "For each customer-facing service, the product lead asks whether users need an account. If the task can be done without one, no customer sign-in is built.",
+    "For each customer-facing product, the product lead asks whether users need an account. If the task can be done without one, no customer sign-in is built.",
     "For staff, the app is registered in the company's [[entra-id|identity provider]] [[tenant|tenant]], with help from whoever runs that provider.",
     "The company's [[conditional-access|sign-in rules]] apply, such as requiring [[mfa|MFA]] or a company laptop.",
     "If customers do need accounts, they live in a separate [[external-id|customer identity service]], not in the staff directory. Turn on its protections: limits on failed tries, a check against lists of leaked passwords, and [[mfa|MFA]] or passkeys, at least for accounts that hold money or personal details.",
@@ -199,16 +199,16 @@
     "What if a business customer wants its staff to sign in with their own company accounts? Most customer identity services can connect to the customer's identity provider through [[msal|OpenID Connect]] or SAML, an older sign-in standard. This is covered in 3.22.",
     "What if a customer's account is taken over? End every open session, reset the sign-in, undo what was changed, such as the recovery email, and tell the customer through a contact detail you had before. Check whether it must be reported (7.5). Fake accounts are a separate problem (6.17).",
     "What if a customer loses their phone or password? Recovery is the way in that attackers try next. Email the customer whenever a password, email address or second factor changes, and do not let support staff skip the checks.",
-    "What if a service needs proof of who someone is, not just an account? That is identity proofing, such as checking a driver's license, and it may need a specialist service.",
+    "What if a product needs proof of who someone is, not just an account? That is identity proofing, such as checking a driver's license, and it may need a specialist service.",
     "What if a contractor needs access to internal tools? Most identity providers can invite guests, separate from customer accounts."
    ]
   },
   "when": {
-   "answer": "Staff sign-in through the identity provider fits every internal app, and customer accounts fit only services that truly need to remember a person.",
+   "answer": "Staff sign-in through the identity provider fits every internal app, and customer accounts fit only products that truly need to remember a person.",
    "fit": [
     "Any internal tool used by staff",
-    "Customer services that save details, such as a company's list of travelers",
-    "Services showing a customer their own records, such as past trips and invoices"
+    "Customer-facing products that save details, such as a company's list of travelers",
+    "Products showing a customer their own records, such as past trips and invoices"
    ],
    "nofit": [
     "Public information and lookups, such as a fare estimate, which need no sign-in",
@@ -364,6 +364,10 @@
    {
     "date": "2026-12-30",
     "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
    }
   ]
  },
@@ -411,7 +415,7 @@
   "key_questions": [
    "Do staff sign in with their work accounts everywhere?",
    "Is multifactor authentication required?",
-   "Which services need customer accounts, and how does a customer safely recover a lost one?",
+   "Which products need customer accounts, and how does a customer safely recover a lost one?",
    "Would we notice a wave of sign-in tries with stolen passwords, and what would we do?"
   ],
   "signs": [
@@ -429,7 +433,7 @@
    },
    {
     "kind": "Written rule",
-    "text": "For each customer-facing service, whether users need an account, and why."
+    "text": "For each customer-facing product, whether users need an account, and why."
    },
    {
     "kind": "Setting",
@@ -445,9 +449,9 @@
    }
   ],
   "status": {
-   "have": "All staff use their own work account with multifactor sign-in everywhere, and leavers are shut out on their last day. Each service has a decision about accounts. Any customer accounts are separate, protected against stolen passwords, watched for attacks and safe to recover.",
-   "partial": "Part of this is in place, but a tool has a shared or password-only login, leavers keep access, a service has no decision about accounts, or customer accounts are mixed with staff, poorly protected, unwatched or easy to steal through recovery.",
-   "missing": "Every tool has its own password, multifactor sign-in is not required, and nobody has decided which services need accounts."
+   "have": "All staff use their own work account with multifactor sign-in everywhere, and leavers are shut out on their last day. Each product has a decision about accounts. Any customer accounts are separate, protected against stolen passwords, watched for attacks and safe to recover.",
+   "partial": "Part of this is in place, but a tool has a shared or password-only login, leavers keep access, a product has no decision about accounts, or customer accounts are mixed with staff, poorly protected, unwatched or easy to steal through recovery.",
+   "missing": "Every tool has its own password, multifactor sign-in is not required, and nobody has decided which products need accounts."
   },
   "proof": [
    {

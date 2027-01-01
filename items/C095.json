@@ -6,17 +6,17 @@
  "step": "Run",
  "importance": "Useful",
  "name": "Capacity, scaling and load testing",
- "what": "Find out how big a rush a service can take before customers do, and set how far it may grow by itself",
+ "what": "Find out how big a rush a product can take before customers do, and set how far it may grow by itself",
  "needed_by": "Before first launch",
  "owner_role": "Platform lead",
- "notes": "A small service with steady traffic can skip the load test",
+ "notes": "A small product with steady traffic can skip the load test",
  "risk": {
   "level": "Medium",
-  "text": "A launch, deadline or news story sends a crowd, and the service slows or fails exactly when most people need it."
+  "text": "A launch, deadline or news story sends a crowd, and the product slows or fails exactly when most people need it."
  },
  "card": {
-  "story": "As a business owner, I want to know how big a crowd the service can take so that a launch day rush does not take it down.",
-  "description": "A load test sends pretend visitors at a copy of the service to find what gives way first. The team fixes that, then sets the service to add capacity when it is busy and drop it when it is quiet, up to a safe maximum.",
+  "story": "As a business owner, I want to know how big a crowd the product can take so that a launch day rush does not take it down.",
+  "description": "A load test sends pretend visitors at a copy of the product to find what gives way first. The team fixes that, then sets it to add capacity when it is busy and drop it when it is quiet, up to a safe maximum.",
   "common": [
    "Automatic scaling in the hosting platform, for example AWS Auto Scaling, Azure Container Apps or Google Cloud Run",
    "Kubernetes Horizontal Pod Autoscaler",
@@ -28,17 +28,17 @@
    "Locust (MIT): load tests written in Python",
    "Apache JMeter (Apache 2.0): load tests built in a desktop app"
   ],
-  "decision": "Choose how big a rush to prepare for, and how far the service may grow by itself. The usual default is to set a minimum and a safe maximum for every service. If a crowd is likely, also estimate the busiest hour, add a margin and run one simple test on a full-size copy before launch. The tradeoff: a high maximum keeps people served but risks a surprise bill, while a low one protects the budget and can turn people away. A small service with steady traffic can skip the test, but still sets the maximum and relies on monitoring."
+  "decision": "Choose how big a rush to prepare for, and how far the product may grow by itself. The usual default is to set a minimum and a safe maximum for every product. If a crowd is likely, also estimate the busiest hour, add a margin and run one simple test on a full-size copy before launch. The tradeoff: a high maximum keeps people served but risks a surprise bill, while a low one protects the budget and can turn people away. A small product with steady traffic can skip the test, but still sets the maximum and relies on monitoring."
  },
  "explainer": {
   "setting": "neutral",
   "nid": "6.15",
   "name": "Capacity, scaling and load testing",
   "what": {
-   "answer": "This means finding out how much traffic a service can take before it slows or fails, and setting it to grow and shrink with demand.",
+   "answer": "This means finding out how much traffic a product can take before it slows or fails, and setting it to grow and shrink with demand.",
    "category": "It has two parts. A [[load-test|load test]] finds the limit. [[autoscaling|Autoscaling]], a setting in the hosting platform, adds and removes computing power. The test runs against staging (4.3), made full size for the day, and monitoring (6.2) shows what strains.",
    "analogy": "It is like a venue that rehearses a sold-out night with a pretend crowd, then arranges extra staff for the real one.",
-   "analogy_breaks": "A venue's size is fixed by its walls. An online service can add copies of itself in seconds or minutes, until something else gives way, often the database."
+   "analogy_breaks": "A venue's size is fixed by its walls. An online product can add copies of itself in seconds or minutes, until something else gives way, often the database."
   },
   "context": {
    "center": "Capacity",
@@ -73,11 +73,11 @@
   "why": {
    "answer": "Without it, customers find the limit for you, on the busiest and most visible day.",
    "paragraphs": [
-    "Most hours are ordinary. Then a launch email, a holiday weekend or one large customer sends many times the usual crowd in an hour. A service that is fine with 50 people at once may fail at 500, and the cause is rarely obvious. It may be a slow database query, a limit on connections, or an outside service that restricts how often you can call it.",
+    "Most hours are ordinary. Then a launch email, a holiday weekend or one large customer sends many times the usual crowd in an hour. A product that is fine with 50 people at once may fail at 500, and the cause is rarely obvious. It may be a slow database query, a limit on connections, or an outside service that restricts how often you can call it.",
     "A [[load-test|load test]] finds that limit early, on a copy, with nobody watching. [[autoscaling|Autoscaling]] then handles normal swings, so the team pays for extra capacity only when it is needed. Scaling cannot fix a slow database, though, and it needs testing too, because a rule nobody has tried may not work."
    ],
    "gains": [
-    "The team knows the number the service can take",
+    "The team knows the number the product can take",
     "The first thing to break is fixed before launch",
     "Busy hours need no one at a keyboard",
     "The business gets an honest answer about the big day"
@@ -131,11 +131,11 @@
    ]
   },
   "how": {
-   "answer": "Estimate the busiest hour, set how far the service may grow, send the crowd at a full-size copy, then fix what gives way and test again.",
+   "answer": "Estimate the busiest hour, set how far the product may grow, send the crowd at a full-size copy, then fix what gives way and test again.",
    "zones": [
     "Plan",
     "Test on a copy",
-    "Live service"
+    "Live product"
    ],
    "steps": [
     {
@@ -191,7 +191,7 @@
     "The data lead estimates how many people will be active at the same moment. If 150 arrive a minute and each stays three minutes, that is 450 at once. The team adds a margin, often two or three times, because real people behave less predictably than a script.",
     "They agree on a pass mark, such as 95 percent of pages loading in under two seconds. An average would hide the slow ones. The mark should be no looser than the reliability target (6.9).",
     "They set [[autoscaling|autoscaling]] to add a [[replica|replica]], one more running copy, when load passes a set level. The maximum limits what extra copies cost and keeps them from using up the database's connections. Other charges need their own limits (5.9).",
-    "A developer scripts a typical visit with a tool such as [[k6|Grafana k6]], Locust or JMeter. It sends a growing crowd of pretend visitors at the copy, which needs the live service's size and a similar amount of made-up data.",
+    "A developer scripts a typical visit with a tool such as [[k6|Grafana k6]], Locust or JMeter. It sends a growing crowd of pretend visitors at the copy, which needs the live product's size and a similar amount of made-up data.",
     "The team watches speed, errors, the database, and whether copies start and stop as they should.",
     "When something gives way, they fix it and run the test again. Afterward they shrink the copy, so it does not keep costing money.",
     "A smaller test runs before big releases, so a slow change is caught early."
@@ -200,7 +200,7 @@
     "What if everyone arrives at a known time? New copies take time to start, so raise the minimum beforehand.",
     "What if the database is the limit? More copies of the app make it worse. The fix is usually a better query, an index, sharing connections between requests, or a larger database.",
     "What could a test break? It can send real messages, run up charges or overload a vendor. Use stand-ins that answer at the vendor's real speed, since a vendor's test version often has lower limits. Check the vendor's live limit, and the hosting provider's rules on load tests.",
-    "What if more people come than the service can ever take? A waiting page lets them in a few at a time, instead of failing for everyone."
+    "What if more people come than the product can ever take? A waiting page lets them in a few at a time, instead of failing for everyone."
    ]
   },
   "when": {
@@ -208,7 +208,7 @@
    "fit": [
     "Launches announced at a set time",
     "Holiday peaks, deadlines and big events",
-    "Services whose traffic has grown since the last test",
+    "Products whose traffic has grown since the last test",
     "AI features, where each request is slow and costly"
    ],
    "nofit": [
@@ -216,7 +216,7 @@
     "Early prototypes whose design will change",
     "Rented software, where capacity belongs in the contract"
    ],
-   "alternative": "A small service with steady traffic can skip the test. It still sets a maximum, and monitoring warns when it gets close to full."
+   "alternative": "A small product with steady traffic can skip the test. It still sets a maximum, and monitoring warns when it gets close to full."
   },
   "example": {
    "answer": "At Larkway, a load test before the business launch found a slow query that would have stalled booking at about 300 people.",
@@ -250,7 +250,7 @@
    {
     "slug": "load-test",
     "term": "Load test",
-    "def": "A test that sends many fake users or requests at a service at once to see how it behaves under heavy traffic and where it breaks."
+    "def": "A test that sends many fake users or requests at a product at once to see how it behaves under heavy traffic and where it breaks."
    },
    {
     "slug": "autoscaling",
@@ -341,6 +341,10 @@
    {
     "date": "2026-12-30",
     "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
    }
   ]
  },
@@ -389,12 +393,12 @@
   "key_questions": [
    "What happens at three times our busiest hour?",
    "What gives way first, and what limits do our providers set?",
-   "What is the most the service may grow to, and what would that cost?"
+   "What is the most the product may grow to, and what would that cost?"
   ],
   "signs": [
    "The team can name the limit and what causes it",
    "A test runs before each launch, big event and big change",
-   "The service grows and shrinks by itself within set limits"
+   "The product grows and shrinks by itself within set limits"
   ],
   "measure": "Room left above the busiest hour in the last test",
   "depends_on": [
@@ -407,7 +411,7 @@
   "in_place": [
    {
     "kind": "Setting",
-    "text": "A minimum and a safe maximum for how far every service may grow by itself."
+    "text": "A minimum and a safe maximum for how far every product may grow by itself."
    },
    {
     "kind": "Record",
@@ -415,7 +419,7 @@
    },
    {
     "kind": "Setting",
-    "text": "Monitoring warns the team when a service gets close to full."
+    "text": "Monitoring warns the team when a product gets close to full."
    },
    {
     "kind": "Routine",
@@ -427,19 +431,19 @@
    }
   ],
   "status": {
-   "have": "Every service has a minimum, a safe maximum and a warning when it is close to full. Any service expecting a crowd has also passed a load test since its last big change, for its busiest hour plus a margin, on a full-size copy.",
-   "partial": "Some services have no minimum, maximum or warning, or one that expects a crowd was not tested since its last big change, was tested only at average load or on a small copy, or did not pass.",
-   "missing": "No service has limits set on purpose, and nobody knows how much traffic any of them can take."
+   "have": "Every product has a minimum, a safe maximum and a warning when it is close to full. Any that expects a crowd has also passed a load test since its last big change, for its busiest hour plus a margin, on a full-size copy.",
+   "partial": "Some products have no minimum, maximum or warning, or one that expects a crowd was not tested since its last big change, was tested only at average load or on a small copy, or did not pass.",
+   "missing": "No product has limits set on purpose, and nobody knows how much traffic any of them can take."
   },
   "proof": [
    {
     "look_at": "Room to spare",
-    "how": "For each service, compare the busiest hour since the last check with its maximum and with its last load test, if it had one.",
+    "how": "For each product, compare the busiest hour since the last check with its maximum and with its last load test, if it had one.",
     "when": "Every 6 months"
    },
    {
     "look_at": "The latest load test",
-    "how": "Read the result: how many visitors, the pass mark, and what gave way first. It ran on a full-size copy, after the last big change. Skip it for small, steady services.",
+    "how": "Read the result: how many visitors, the pass mark, and what gave way first. It ran on a full-size copy, after the last big change. Skip it for small, steady products.",
     "when": "Before each launch, or every 6 months"
    },
    {

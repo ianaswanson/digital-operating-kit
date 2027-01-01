@@ -6,7 +6,7 @@
  "step": "Hosting and systems",
  "importance": "Essential",
  "name": "Hosting provider and target",
- "what": "Which hosting provider the team builds on, where apps run on it by default (a platform service, managed containers or functions), and how the team would leave",
+ "what": "Which hosting provider the team builds on, where apps run on it by default (an app platform, managed containers or functions), and how the team would leave",
  "needed_by": "Before first launch",
  "owner_role": "Platform lead",
  "notes": "",
@@ -15,20 +15,20 @@
   "text": "Each developer hosts apps differently, making them hard to secure, monitor or hand over, and nobody knows what it would take to leave a provider."
  },
  "card": {
-  "story": "As a developer, I want one provider and one standard place to run apps so that shipping a new service is a known recipe, not a fresh research project.",
-  "description": "This settles two things together: the provider, either a large cloud or a platform service (ready-made hosting that runs the servers for you), and the hosting target, the service on it that runs the code by default. It also records how the team would leave. The accounts come next (5.1).",
+  "story": "As a developer, I want one provider and one standard place to run apps so that shipping a new product is a known recipe, not a fresh research project.",
+  "description": "This settles two things together: the provider, either a large cloud or an app platform (ready-made hosting that runs the servers for you), and the hosting target, the service on it that runs the code by default. It also records how the team would leave. The accounts come next (5.1).",
   "common": [
    "A large cloud provider (for example AWS, Azure or Google Cloud)",
-   "Platform services for web apps and APIs (for example Vercel, Netlify or Render), often with a separate database service",
+   "App platforms for web apps and APIs (for example Vercel, Netlify or Render), often with a separate database service",
    "Managed containers (for example Amazon ECS Express Mode, Azure Container Apps or Google Cloud Run)",
    "Serverless functions for small jobs",
    "A half-page exit note for each provider"
   ],
   "open_source": [
-   "Dapr (Apache 2.0): ready-made building blocks for services that call each other",
+   "Dapr (Apache 2.0): ready-made building blocks for parts of a product that call each other",
    "KEDA (Apache 2.0): adds and removes copies of an app as load changes, on Kubernetes"
   ],
-  "decision": "Choose which provider to build on, and the default way to run code there: a platform service, managed containers, functions or Kubernetes. The usual default is a platform service when few people can run infrastructure, or managed containers on a large cloud when you need its breadth or already run there. Write half a page on how you would leave. The tradeoff: a large cloud gives control and breadth but needs upkeep, while platforms give speed with fewer settings and more vendor limits. Either way, one default means one recipe to learn, with recorded exceptions."
+  "decision": "Choose which provider to build on, and the default way to run code there: an app platform, managed containers, functions or Kubernetes. The usual default is an app platform when few people can run infrastructure, or managed containers on a large cloud when you need its breadth or already run there. Write half a page on how you would leave. The tradeoff: a large cloud gives control and breadth but needs upkeep, while platforms give speed with fewer settings and more vendor limits. Either way, one default means one recipe to learn, with recorded exceptions."
  },
  "explainer": {
   "setting": "neutral",
@@ -36,7 +36,7 @@
   "name": "Hosting provider and target",
   "what": {
    "answer": "This is the choice of which hosting provider the team builds on, and which service on it, the [[hosting-target|hosting target]], runs the team's code by default.",
-   "category": "It is a platform decision, written down once and made before any lasting account is opened (5.1). The provider can be a large cloud, a [[app-service|platform service]] that runs the servers for you, or a mix. Where built images are kept is a separate item (5.8), and so are databases (5.21).",
+   "category": "It is a platform decision, written down once and made before any lasting account is opened (5.1). The provider can be a large cloud, an [[app-service|app platform]] that runs the servers for you, or a mix. Where built images are kept is a separate item (5.8), and so are databases (5.21).",
    "analogy": "It is like a company picking one landlord and one standard office layout for every new branch: staff already know how each one works.",
    "analogy_breaks": "An office is the same size all year, but a host can add copies of the app when traffic rises and remove them when it falls."
   },
@@ -71,22 +71,22 @@
    ]
   },
   "why": {
-   "answer": "Without one choice, each new service starts with a research project about where to run it, and the team ends up operating five hosting setups that each need their own skills, monitoring and security.",
+   "answer": "Without one choice, each new product starts with a research project about where to run it, and the team ends up operating five hosting setups that each need their own skills, monitoring and security.",
    "paragraphs": [
-    "Every provider offers many ways to run code: virtual machines, [[app-service|app platforms]], [[container-apps|managed container services]], [[serverless-function|serverless functions]], [[kubernetes|Kubernetes]] and more. Each is reasonable for some job. A small team that picks freshly each time ends up with a different way to deploy, read logs and set security for every service.",
+    "Every provider offers many ways to run code: virtual machines, [[app-service|app platforms]], [[container-apps|managed container services]], [[serverless-function|serverless functions]], [[kubernetes|Kubernetes]] and more. Each is reasonable for some job. A small team that picks freshly each time ends up with a different way to deploy, read logs and set security for every product.",
     "Picking a provider and a default turns hosting into a recipe. It also raises the hard question early: what would it take to leave? Providers retire services, raise prices and have outages. The more a team uses features only one provider has, the more work a move becomes. That can be a fair trade, if somebody chose it."
    ],
    "gains": [
-    "New services follow a known recipe instead of fresh research",
+    "New products follow a known recipe instead of fresh research",
     "Security and monitoring settings are set once and reused",
     "The cost of leaving is known, not discovered"
    ],
    "costs": [
-    "The default will not fit every service, so exceptions need a rule",
-    "Switching provider later means moving running services and their data",
+    "The default will not fit every product, so exceptions need a rule",
+    "Switching provider later means moving running products and their data",
     "[[scale-to-zero|Scale to zero]] saves money but adds a short delay on the first request after a quiet period"
    ],
-   "before": "Three services run on three different cloud products, and only the developer who built each one knows how to deploy it.",
+   "before": "Three products run on three different cloud services, and only the developer who built each one knows how to deploy it.",
    "after": "All three run on the same host, deployed the same way, and any team member can ship a fix."
   },
   "who": {
@@ -110,8 +110,8 @@
      "role": "Developer",
      "icon": "code",
      "interaction": "deploys apps using the recipe",
-     "cares": "That shipping a new service takes a day, not a month.",
-     "frequency": "Every new service"
+     "cares": "That shipping a new product takes a day, not a month.",
+     "frequency": "Every new product"
     },
     {
      "role": "Business owner",
@@ -123,11 +123,11 @@
    ]
   },
   "how": {
-   "answer": "The team compares two or three providers against its own needs, writes down the choice and how it would leave, then turns the default into a template that every new service starts from.",
+   "answer": "The team compares two or three providers against its own needs, writes down the choice and how it would leave, then turns the default into a template that every new product starts from.",
    "zones": [
     "Decide",
     "Recipe",
-    "Live service"
+    "Live product"
    ],
    "steps": [
     {
@@ -168,9 +168,9 @@
     {
      "zone": 2,
      "icon": "cloud",
-     "title": "Deploy the service",
+     "title": "Deploy the product",
      "detail": "The exact build that was tested",
-     "arrow": "new service"
+     "arrow": "new product"
     },
     {
      "zone": 2,
@@ -188,28 +188,28 @@
     }
    ],
    "walk": [
-    "The platform lead lists what matters: what the team can already run, where data may sit (5.19), what the services do, and what it can spend.",
+    "The platform lead lists what matters: what the team can already run, where data may sit (5.19), what the products do, and what it can spend.",
     "Two or three options are compared on the same questions. Deploying one test page, in a trial account with no real data that is closed afterward, shows more than a feature list.",
     "The choice goes in a short decision record (3.8): the provider, the default [[hosting-target|hosting target]], the first region and when an exception is allowed. The technology executive approves it.",
     "The team adds an [[exit-note|exit note]]: how to get the data out, which parts are standard and could move as they are, which would need rebuilding, and roughly how long it would take.",
-    "The default becomes a [[service-template|service template]] (3.12) with the deploy, logging and monitoring setup already in place.",
-    "A new service starts from the template. The [[pipeline|pipeline]] builds it once, tests it and deploys that same build.",
-    "The host adds [[replica|copies]] when traffic rises and removes them when it falls, within limits the team sets. Two or more, in separate data centers, keep the service up if one fails.",
+    "The default becomes a [[service-template|starter template]] (3.12) with the deploy, logging and monitoring setup already in place.",
+    "A new product starts from the template. The [[pipeline|pipeline]] builds it once, tests it and deploys that same build.",
+    "The host adds [[replica|copies]] when traffic rises and removes them when it falls, within limits the team sets. Two or more, in separate data centers, keep the product up if one fails.",
     "Once a year the team checks the cost, the fit and the exit note."
    ],
    "edge_cases": [
-    "What if a service needs full [[kubernetes|Kubernetes]] control? A managed service such as Amazon EKS, Google GKE or Azure AKS offers it, but it is much more work for a small team. Record it as an exception, with the reason.",
+    "What if a product needs full [[kubernetes|Kubernetes]] control? A managed service such as Amazon EKS, Google GKE or Azure AKS offers it, but it is much more work for a small team. Record it as an exception, with the reason.",
     "What if the provider retires the service? It happens: AWS App Runner is closed to new customers. Apps packaged as standard [[container-image|container images]], with settings kept in code (5.11), move with far less work.",
     "What does leaving cost? Mostly people's time. Some providers waive the fee for moving data out when you close down, on conditions. In the EU, the Data Act bars cloud providers from charging customers to switch from 12 January 2027. Rules differ elsewhere, so check yours and the contract (7.3)."
    ]
   },
   "when": {
-   "answer": "Choose before opening any lasting account, and settle a default as soon as the team expects to run more than one service.",
+   "answer": "Choose before opening any lasting account, and settle a default as soon as the team expects to run more than one product.",
    "fit": [
-    "A new team about to host its first service",
+    "A new team about to host its first product",
     "Web apps and APIs for customers or staff",
     "Background workers and scheduled data jobs",
-    "Services with sudden peaks, such as a launch morning"
+    "Products with sudden peaks, such as a launch morning"
    ],
    "nofit": [
     "Software the team rents as a service",
@@ -224,7 +224,7 @@
     "The head of Larkway for Business needs a web portal where travel managers book airport rides for their staff. A developer suggests hosting it on a newer platform he likes.",
     "The platform lead spends an afternoon comparing it with the provider Larkway already uses, on the same questions. The new one deploys faster, but it would mean a second bill, a second set of security settings, and trip data in one more place. The portal stays on the default: managed containers with the current provider, in the region that already holds trip data. The CTO approves the same day.",
     "The platform lead updates the [[exit-note|exit note]]. The apps are standard [[container-image|containers]] and could move in weeks. The database exports in a common format. The message queue is the provider's own and would need rebuilding.",
-    "A developer starts from the [[service-template|service template]] and has a first version in staging in two days. The data engineer adds a nightly job on the same host. On launch morning the host starts with ten [[replica|copies]] and has room to grow to 20.",
+    "A developer starts from the [[service-template|starter template]] and has a first version in staging in two days. The data engineer adds a nightly job on the same host. On launch morning the host starts with ten [[replica|copies]] and has room to grow to 20.",
     "A month later a different developer, who did not build the portal, ships a fix in an hour. On its own platform, the fix would have waited for one person."
    ],
    "timeline": [
@@ -234,7 +234,7 @@
     },
     {
      "when": "Tue wk 1",
-     "what": "Service started from template"
+     "what": "Product started from template"
     },
     {
      "when": "Thu wk 1",
@@ -254,7 +254,7 @@
    {
     "slug": "hosting-target",
     "term": "Hosting target",
-    "def": "The service that actually runs the code, such as a platform service, a container service or a set of functions."
+    "def": "The service that actually runs the code, such as an app platform, a container service or a set of functions."
    },
    {
     "slug": "exit-note",
@@ -263,8 +263,8 @@
    },
    {
     "slug": "app-service",
-    "term": "Platform service",
-    "def": "Ready-made hosting, also called an app platform, that runs web apps and APIs without the team managing servers. Examples are Vercel, Render, Heroku and Azure App Service."
+    "term": "App platform",
+    "def": "Ready-made hosting that runs web apps and APIs without the team managing servers. Examples are Vercel, Render, Heroku and Azure App Service."
    },
    {
     "slug": "container-apps",
@@ -288,7 +288,7 @@
    },
    {
     "slug": "service-template",
-    "term": "Service template",
+    "term": "Starter template",
     "def": "A starter repository with the team's standard build, deploy and monitoring setup already in place."
    },
    {
@@ -384,6 +384,10 @@
    {
     "date": "2026-12-30",
     "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
    }
   ]
  },
@@ -418,23 +422,23 @@
  },
  "practice": {
   "anti_patterns": [
-   "Each service hosted differently",
+   "Each product hosted differently",
    "Unmanaged servers that need patching",
    "A provider picked because one developer already knew it",
    "No idea what leaving would take until a price rise or a shutdown notice"
   ],
   "key_questions": [
-   "Where does a new service run by default, and who can approve an exception?",
+   "Where does a new product run by default, and who can approve an exception?",
    "Who patches what it runs on?",
    "Does it run in more than one data center, and what happens if one fails?",
    "If we had to leave this provider, what would move easily and what would not?"
   ],
   "signs": [
-   "New services use the default hosting target",
+   "New products use the default hosting target",
    "Hosting is managed, not hand-built servers",
    "The exit note was checked in the last year"
   ],
-  "measure": "Services on non-standard hosting",
+  "measure": "Products on non-standard hosting",
   "depends_on": []
  },
  "setup": {
@@ -449,11 +453,11 @@
    },
    {
     "kind": "Tool",
-    "text": "A service template that puts each new service on the default, with deployment, logging and monitoring ready."
+    "text": "A starter template that puts each new product on the default, with deployment, logging and monitoring ready."
    },
    {
     "kind": "Setting",
-    "text": "Hosting where the provider looks after the servers. Services that must stay up run copies in two or more data centers."
+    "text": "Hosting where the provider looks after the servers. Products that must stay up run copies in two or more data centers."
    },
    {
     "kind": "Routine",
@@ -461,19 +465,19 @@
    }
   ],
   "status": {
-   "have": "The provider and default are approved and written down. Services run on that managed default or have a recorded exception, and the exit note was checked in the last year.",
-   "partial": "There is a usual choice, but it is not written down or approved, some services run elsewhere or on servers the team patches with no recorded reason, or the exit note is missing or more than a year old.",
+   "have": "The provider and default are approved and written down. Products run on that managed default or have a recorded exception, and the exit note was checked in the last year.",
+   "partial": "There is a usual choice, but it is not written down or approved, some products run elsewhere or on servers the team patches with no recorded reason, or the exit note is missing or more than a year old.",
    "missing": "Each developer hosts things their own way, and nobody has thought about how the team would leave."
   },
   "proof": [
    {
-    "look_at": "Where services run",
-    "how": "List every running service and where it runs. Anything off the default has a recorded exception.",
+    "look_at": "Where products run",
+    "how": "List every running product and where it runs. Anything off the default has a recorded exception.",
     "when": "Every 6 months"
    },
    {
-    "look_at": "A trial service",
-    "how": "Start a test service from the template in a non-production account. It lands on the default with logging working. Delete it afterward.",
+    "look_at": "A trial product",
+    "how": "Start a test product from the template in a non-production account. It lands on the default with logging working. Delete it afterward.",
     "when": "Every 6 months"
    },
    {
@@ -482,7 +486,7 @@
     "when": "Once a year, with the exit note"
    }
   ],
-  "proof_example": "Eleven of twelve services run on the default, and the twelfth has a recorded exception. The test service was up in an hour. The trial export matched, record for record."
+  "proof_example": "Eleven of twelve products run on the default, and the twelfth has a recorded exception. The test product was up in an hour. The trial export matched, record for record."
  },
  "see_also": [
   {

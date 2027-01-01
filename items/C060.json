@@ -12,7 +12,7 @@
  "notes": "How fast each kind of flaw must be fixed is a separate choice: 7.10",
  "risk": {
   "level": "High",
-  "text": "Known flaws in outside libraries and ready-made images stay in live services for months, giving attackers an easy, well-documented way in."
+  "text": "Known flaws in outside libraries and ready-made images stay in live products for months, giving attackers an easy, well-documented way in."
  },
  "card": {
   "story": "As a developer, I want outside libraries and images checked and updated automatically so that we are not running code with known flaws or runtimes nobody supports.",
@@ -72,9 +72,9 @@
    ]
   },
   "why": {
-   "answer": "Without it, services keep running code with known flaws long after fixes exist, and the team finds out from an attacker or an auditor.",
+   "answer": "Without it, products keep running code with known flaws long after fixes exist, and the team finds out from an attacker or an auditor.",
    "paragraphs": [
-    "Most of a typical service is code the team did not write. It pulls in hundreds of open source packages, many of them indirectly. If it ships as a [[container-image|container image]], it also carries a small operating system from a [[base-image|base image]] someone else made. Flaws in these are published every week, each with a public [[cve|CVE]] number. Fixes usually follow quickly. The danger is running the old version for months.",
+    "Most of a typical product is code the team did not write. It pulls in hundreds of open source packages, many of them indirectly. If it ships as a [[container-image|container image]], it also carries a small operating system from a [[base-image|base image]] someone else made. Flaws in these are published every week, each with a public [[cve|CVE]] number. Fixes usually follow quickly. The danger is running the old version for months.",
     "Checking once is not enough. An image that was clean in April can have a serious flaw in May without a line of code changing. So tools check when the code changes, when the image is built, and again while it is running."
    ],
    "gains": [
@@ -126,7 +126,7 @@
      "role": "Business owner",
      "icon": "building",
      "interaction": "accepts the risk when a fix must wait",
-     "cares": "Not reading about their service in a breach notice.",
+     "cares": "Not reading about their product in a breach notice.",
      "frequency": "A few times a year"
     }
    ]
@@ -136,7 +136,7 @@
    "zones": [
     "Code",
     "Pipeline",
-    "Live service"
+    "Live product"
    ],
    "steps": [
     {
@@ -189,7 +189,7 @@
     }
    ],
    "walk": [
-    "A flaw is published for a library the service uses, with a [[cve|CVE]] number and a severity.",
+    "A flaw is published for a library the product uses, with a [[cve|CVE]] number and a severity.",
     "The update bot, such as [[dependabot|Dependabot]] or [[renovate|Renovate]], opens a [[pull-request|pull request]] with the fixed version. Check that security updates are turned on, because some bots need a separate source of alerts. Routine updates come in weekly groups and wait a few days, because hijacked packages are often discovered in that time. Security fixes skip the wait.",
     "The tests run, and a check flags any library with a known flaw, including one just added. A person also approves each new package, above all one an AI agent chose: is it real, looked after, and needed? Its license is checked too (3.13).",
     "The pipeline builds the [[container-image|image]], and a scanner such as [[trivy|Trivy]] or Grype lists every package in it and looks each one up.",
@@ -208,10 +208,10 @@
   "when": {
    "answer": "Turn it on for every [[repository|repository]] that uses outside code, before the first release.",
    "fit": [
-    "Every service built on open source packages",
+    "Every product built on open source packages",
     "Every image the team builds or runs, including ones made by others",
     "Data jobs and notebooks with outside packages",
-    "Long-running services that are rarely rebuilt"
+    "Long-running products that are rarely rebuilt"
    ],
    "nofit": [
     "Software rented as a service, where the vendor patches",
@@ -221,7 +221,7 @@
    "alternative": "Teams that deploy without containers scan the package list instead, stop releases on that, and rely on the hosting platform to patch the operating system."
   },
   "example": {
-   "answer": "At Larkway, the daily check found a new flaw in a booking service that had passed its scan six weeks earlier, and the fix was live the same day.",
+   "answer": "At Larkway, the daily check found a new flaw in the booking API, which had passed its scan six weeks earlier, and the fix was live the same day.",
    "story": [
     "Larkway's booking API is built and scanned on 13 April. It passes and goes live.",
     "On 27 May, a critical flaw is published in a compression library inside the [[base-image|base image]]. Nothing in Larkway's code has changed. The next morning, the daily check, which Larkway set to cover every running image, flags it.",
@@ -397,6 +397,10 @@
    {
     "date": "2026-12-30",
     "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
    }
   ]
  },
@@ -448,7 +452,7 @@
    "Running images are rebuilt on a schedule",
    "Every open exception has an owner and an end date"
   ],
-  "measure": "Days critical findings stay open in live services",
+  "measure": "Days critical findings stay open in live products",
   "depends_on": [
    "C054"
   ]
@@ -477,8 +481,8 @@
    }
   ],
   "status": {
-   "have": "Updates merge regularly, critical flaws with a fix stop a release, and live services are rechecked. A person approves each new package, exceptions have an owner and end date, and runtime support dates are tracked.",
-   "partial": "Some of this is agreed or running, but alerts pile up, nothing stops a release, live services are not rechecked, new packages go unapproved, exceptions never end, or nobody tracks runtimes.",
+   "have": "Updates merge regularly, critical flaws with a fix stop a release, and live products are rechecked. A person approves each new package, exceptions have an owner and end date, and runtime support dates are tracked.",
+   "partial": "Some of this is agreed or running, but alerts pile up, nothing stops a release, live products are not rechecked, new packages go unapproved, exceptions never end, or nobody tracks runtimes.",
    "missing": "Nobody checks outside libraries or images, and there is no rule about what may be added."
   },
   "proof": [
@@ -489,7 +493,7 @@
    },
    {
     "look_at": "Open critical findings",
-    "how": "Count the days each has been open in a live service. Any past its fix date has an exception that has not run out.",
+    "how": "Count the days each has been open in a live product. Any past its fix date has an exception that has not run out.",
     "when": "Monthly"
    },
    {

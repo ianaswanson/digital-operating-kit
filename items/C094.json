@@ -5,41 +5,41 @@
  "area": "Operations and SRE",
  "step": "Run",
  "importance": "Useful",
- "name": "Service catalog",
- "what": "A list of every service, its owner, its repo, its runbook",
+ "name": "Product list",
+ "what": "A list of every product, its owner, its repo, its runbook",
  "needed_by": "First 90 days",
  "owner_role": "Delivery manager",
  "notes": "",
  "risk": {
   "level": "Medium",
-  "text": "Nobody has a full list of what is running and who owns it, so services are orphaned and incidents reach the wrong people."
+  "text": "Nobody has a full list of what is running and who owns it, so products are orphaned and incidents reach the wrong people."
  },
  "card": {
-  "story": "As a developer, I want a list of every service with its owner, repo and runbook so that I can find who to ask and where to look within a minute.",
-  "description": "A service catalog is a single inventory of what the team runs. Each entry links its owner, code, runbook, dashboards and support hours, and is kept current as services change.",
+  "story": "As a developer, I want a list of every product with its owner, repo and runbook so that I can find who to ask and where to look within a minute.",
+  "description": "A product list is a single inventory of what the team runs. It holds every product and, for a large product, its parts. Each entry links its owner, code, runbook, dashboards and support hours, and is kept current as products change.",
   "common": [
    "A small metadata file, such as catalog-info.yaml, in each repository",
    "Labels on each repository in the code host, such as GitHub custom properties",
-   "A shared table, for a handful of services",
+   "A shared table, for a handful of products",
    "Port or OpsLevel (commercial portals)"
   ],
   "open_source": [
    "Backstage (Apache 2.0, developer portal and catalog)"
   ],
-  "decision": "Choose how simple the catalog can stay. The usual default is a small metadata file in every repository, gathered into one list, with a monthly check for stale entries. The tradeoff: a simple list costs almost nothing but gets painful past about 20 services, while a portal such as Backstage does more but needs a developer to run it."
+  "decision": "Choose how simple the product list can stay. The usual default is a small metadata file in every repository, gathered into one list, with a monthly check for stale entries. The tradeoff: a simple list costs almost nothing but gets painful past about 20 products, while a portal such as Backstage does more but needs a developer to run it."
  },
  "explainer": {
   "setting": "neutral",
   "nid": "6.14",
-  "name": "Service catalog",
+  "name": "Product list",
   "what": {
-   "answer": "A service catalog is one up-to-date list of every service the teams run, with each entry naming its owner, its code [[repository|repository]], its [[runbook|runbooks]], its dashboards and its support hours.",
+   "answer": "A product list is one up-to-date record of every product the teams run and, for a large product, its parts. Each entry names its owner, its code [[repository|repository]], its [[runbook|runbooks]], its dashboards and its support hours.",
    "category": "It is a register, kept either as small files in each [[repository|repository]] read by a portal such as [[backstage|Backstage]], Port or OpsLevel, or as a simple list in the code host, a wiki or a spreadsheet. It is the index that the [[runbook|runbooks]], monitoring, support hours and handover packs all hang from.",
    "analogy": "It is like a building's directory in the lobby: every office, who is in it, and how to reach them, in one place.",
-   "analogy_breaks": "A lobby directory is updated by facilities staff, while a good service catalog is updated by the teams themselves as part of normal work, often in the same [[pull-request|pull request]] as the code."
+   "analogy_breaks": "A lobby directory is updated by facilities staff, while a good product list is updated by the teams themselves as part of normal work, often in the same [[pull-request|pull request]] as the code."
   },
   "context": {
-   "center": "Service catalog",
+   "center": "Product list",
    "boxes": [
     {
      "label": "Code repositories",
@@ -48,7 +48,7 @@
     },
     {
      "label": "Product teams",
-     "relation": "own services",
+     "relation": "own products",
      "side": "left"
     },
     {
@@ -69,40 +69,40 @@
    ]
   },
   "why": {
-   "answer": "Without a catalog, nobody can answer \"what do we run, and who looks after it?\" quickly, so alerts go to the wrong person and forgotten services quietly decay.",
+   "answer": "Without a product list, nobody can answer \"what do we run, and who looks after it?\" quickly, so alerts go to the wrong person and forgotten products quietly decay.",
    "paragraphs": [
-    "Teams build services faster than they write them down. A year in, three product teams might run about twenty: the rider and driver APIs, the business booking portal, pricing, nightly data jobs, an AI price model, a forgotten experiment still running. When one breaks, support does not know whom to call. When a security flaw is found in one, nobody can say who should fix it. When someone leaves, their services lose an owner without anyone noticing.",
-    "A catalog fixes this by giving every service one entry with the same fields. The best catalogs live next to the code, so updating the owner or the [[runbook|runbook]] link is part of the same [[pull-request|pull request]] as the change itself."
+    "Teams build products, and parts of products, faster than they write them down. A year in, three product teams might run about twenty: the rider and driver APIs, the business booking portal, pricing, nightly data jobs, an AI price model, a forgotten experiment still running. When one breaks, support does not know whom to call. When a security flaw is found in one, nobody can say who should fix it. When someone leaves, their products lose an owner without anyone noticing.",
+    "A product list fixes this by giving every product one entry with the same fields. The best lists live next to the code, so updating the owner or the [[runbook|runbook]] link is part of the same [[pull-request|pull request]] as the change itself."
    ],
    "gains": [
-    "Anyone can find a service's owner, code and [[runbook|runbook]] in under a minute",
-    "Services with no owner, [[runbook|runbook]] or support hours stand out",
+    "Anyone can find a product's owner, code and [[runbook|runbook]] in under a minute",
+    "Products with no owner, [[runbook|runbook]] or support hours stand out",
     "Support routes tickets to the right team",
     "A ready starting point for handover packs and audits"
    ],
    "costs": [
     "Entries go stale unless updating them is part of normal work",
     "A portal such as [[backstage|Backstage]] is itself software to host and maintain",
-    "Agreeing what counts as one service takes a team discussion"
+    "Agreeing what counts as one product, and what is a part, takes a team discussion"
    ],
    "before": "A support agent messages four people to find who owns the invoice export.",
-   "after": "The agent searches the catalog and sees the owning team, support hours and [[runbook|runbook]] link."
+   "after": "The agent searches the list and sees the owning team, support hours and [[runbook|runbook]] link."
   },
   "who": {
-   "answer": "The delivery manager decides how simple the catalog stays and keeps it in order, developers keep the entry for their service current, and support and security staff read it.",
+   "answer": "The delivery manager decides how simple the list stays and keeps it in order, developers keep the entry for their product current, and support and security staff read it.",
    "personas": [
     {
      "role": "Delivery manager",
      "icon": "list",
      "interaction": "builds it and checks for gaps",
-     "cares": "That every service has an owner and support hours.",
+     "cares": "That every product has an owner and support hours.",
      "frequency": "Monthly"
     },
     {
      "role": "Developer",
      "icon": "code",
-     "interaction": "updates their service's entry with each change",
-     "cares": "Finding who owns a service they depend on.",
+     "interaction": "updates their product's entry with each change",
+     "cares": "Finding who owns a product they depend on.",
      "frequency": "Weekly"
     },
     {
@@ -115,17 +115,17 @@
     {
      "role": "Security lead",
      "icon": "shield",
-     "interaction": "uses it to find services affected by a new flaw",
+     "interaction": "uses it to find products affected by a new flaw",
      "cares": "A complete list, with nothing hidden or forgotten.",
      "frequency": "When a flaw is announced"
     }
    ]
   },
   "how": {
-   "answer": "Each service has a short metadata file or list entry with the same fields, a tool gathers them into one searchable view, and a regular check flags entries that are missing or out of date.",
+   "answer": "Each product has a short metadata file or list entry with the same fields, a tool gathers them into one searchable view, and a regular check flags entries that are missing or out of date.",
    "zones": [
     "Repository",
-    "Catalog",
+    "Product list",
     "Users"
    ],
    "steps": [
@@ -166,48 +166,48 @@
     {
      "zone": 2,
      "icon": "people",
-     "title": "Look up a service",
+     "title": "Look up a product",
      "detail": "Owner, hours, dashboards",
      "arrow": "search",
      "person": "Support searches"
     }
    ],
    "walk": [
-    "Each service's [[repository|repository]] gets a small file describing it. In [[backstage|Backstage]] this is called catalog-info.yaml. A simpler option is a few [[custom-property|custom properties]] on each [[repository|repository]], or a row in a shared list.",
+    "Each product's [[repository|repository]] gets a small file describing it. So does each part of a large product that has its own [[repository|repository]]. In [[backstage|Backstage]] this is called catalog-info.yaml. A simpler option is a few [[custom-property|custom properties]] on each [[repository|repository]], or a row in a shared list.",
     "The entry uses the same fields every time: name, owner, [[lifecycle|lifecycle]] stage, support tier, and links to the [[runbook|runbook]], dashboard and status page component.",
-    "Because the file sits with the code, it is reviewed in the same [[pull-request|pull request]] that changes the service.",
+    "Because the file sits with the code, it is reviewed in the same [[pull-request|pull request]] that changes the product.",
     "A portal or a small script gathers all the entries across the organization's repositories into one searchable view.",
-    "A monthly check lists services with no owner, no [[runbook|runbook]], or an owner who has left.",
-    "Support, developers and security staff search the catalog when they need to find who runs something."
+    "A monthly check lists products with no owner, no [[runbook|runbook]], or an owner who has left.",
+    "Support, developers and security staff search the list when they need to find who runs something."
    ],
    "edge_cases": [
-    "What if a service is shared between two teams? One team is the owner; the entry lists the other as a contact. Shared ownership with no single owner is how services get orphaned.",
+    "What if a product is shared between two teams? One team is the owner; the entry lists the other as a contact. If each team works on its own part of a large product, each part gets an entry and an owner. Shared ownership with no single owner is how products get orphaned.",
     "What if an experiment is still running? It gets an entry with [[lifecycle|lifecycle]] set to experimental and a planned end date, or it gets turned off.",
-    "When is a portal worth it? A simple list works for a handful of services. Teams usually move to a portal once the list has grown past about twenty services and the simple version hurts."
+    "When is a portal worth it? A simple list works for a handful of products. Teams usually move to a portal once the list has grown past about twenty entries and the simple version hurts."
    ]
   },
   "when": {
-   "answer": "Start it early, when there are still few enough services to list in an afternoon, and it matters most once several teams or products share the work.",
+   "answer": "Start it early, when there are still few enough to list in an afternoon. It matters most once several teams or products share the work.",
    "fit": [
     "Organizations with several product teams",
-    "Services that will be handed to another team later",
+    "Products that will be handed to another team later",
     "Anywhere alerts and tickets must reach an owner",
     "Organizations that must answer \"what personal data do we hold, and where?\""
    ],
    "nofit": [
-    "A team with one or two services, where the README is enough",
+    "A team with one or two products, where the README is enough",
     "Rented software with no code, which belongs in the vendor and contract register instead"
    ],
    "alternative": "For a very small team, a single table in the team's documentation home, linked from each README, does the job until the list grows."
   },
   "example": {
-   "answer": "When a serious flaw was announced in a popular web framework, the catalog told Larkway who owned each affected service within ten minutes, and all four were patched or turned off that day.",
+   "answer": "When a serious flaw was announced in a popular web framework, the product list told Larkway who owned each affected product within ten minutes, and all four were patched or turned off that day.",
    "story": [
-    "Larkway's three product teams run nineteen services, each with a catalog-info.yaml file and a [[custom-property|custom property]] showing its support tier. The delivery manager reviews gaps monthly.",
-    "On a Wednesday morning, a security advisory announces a flaw in a popular web framework. The CTO asks which services use it.",
-    "A developer checks the team's dependency scanner, which lists the libraries in each [[repository|repository]], and finds four that use the framework. The catalog turns those into services with owners and tiers. Two are customer-facing: the rider booking API and the business booking portal. Those are patched first, by their owning teams, before lunch.",
+    "Larkway's three product teams run nineteen products, each with a catalog-info.yaml file and a [[custom-property|custom property]] showing its support tier. The delivery manager reviews gaps monthly.",
+    "On a Wednesday morning, a security advisory announces a flaw in a popular web framework. The CTO asks which products use it.",
+    "A developer checks the team's dependency scanner, which lists the libraries in each [[repository|repository]], and finds four that use the framework. The product list turns those into products with owners and tiers. Two are customer-facing: the rider booking API and the business booking portal. Those are patched first, by their owning teams, before lunch.",
     "The other two are internal. One is a driver bonus experiment listed as experimental, with an owner who left last month. The tech lead uses that to make a decision: the experiment is turned off instead of patched.",
-    "Without the catalog, the scanner would still have listed four [[repository|repositories]], but the teams would have spent the morning asking who owned each one, and nobody would have answered for the forgotten experiment."
+    "Without the list, the scanner would still have listed four [[repository|repositories]], but the teams would have spent the morning asking who owned each one, and nobody would have answered for the forgotten experiment."
    ],
    "timeline": [
     {
@@ -216,15 +216,15 @@
     },
     {
      "when": "Wed 9:10am",
-     "what": "Four affected services and owners known"
+     "what": "Four affected products and owners known"
     },
     {
      "when": "Wed 11:30am",
-     "what": "Two customer services patched"
+     "what": "Two customer products patched"
     },
     {
      "when": "Wed 3:00pm",
-     "what": "Internal service patched"
+     "what": "Internal product patched"
     },
     {
      "when": "Wed 4:00pm",
@@ -241,7 +241,7 @@
    {
     "slug": "runbook",
     "term": "Runbook",
-    "def": "A short written guide for handling one known problem with a service."
+    "def": "A short written guide for handling one known problem with a product."
    },
    {
     "slug": "backstage",
@@ -262,7 +262,7 @@
    {
     "slug": "lifecycle",
     "term": "Lifecycle",
-    "def": "A label for where a service is in its life, such as experimental, production or deprecated."
+    "def": "A label for where a product is in its life, such as experimental, production or deprecated."
    }
   ],
   "sources": [
@@ -310,6 +310,10 @@
    {
     "date": "2026-12-30",
     "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product. Renamed from 'Service catalog'."
    }
   ]
  },
@@ -351,19 +355,19 @@
  },
  "practice": {
   "anti_patterns": [
-   "Services nobody knows exist",
+   "Products nobody knows exist",
    "Owners listed who have left",
-   "A catalog kept by hand and out of date"
+   "A list kept by hand and out of date"
   ],
   "key_questions": [
-   "Can anyone find who owns any service?",
-   "Is the catalog updated automatically?"
+   "Can anyone find who owns any product?",
+   "Is the list updated automatically?"
   ],
   "signs": [
-   "Every service is in the catalog with a current owner",
+   "Every product is on the list with a current owner",
    "Entries link to repo, runbooks and dashboards"
   ],
-  "measure": "Services missing from the catalog",
+  "measure": "Products missing from the list",
   "depends_on": [
    "C049"
   ]
@@ -372,7 +376,7 @@
   "in_place": [
    {
     "kind": "Record",
-    "text": "One list of every service. A few services fit in a table. More can use a small file in each repository, gathered into one view."
+    "text": "One list of every product and, for a large product, its parts. A few fit in a table. More can use a small file in each repository, gathered into one view."
    },
    {
     "kind": "Written rule",
@@ -380,7 +384,7 @@
    },
    {
     "kind": "Routine",
-    "text": "A monthly check for services with no entry, no owner, no runbook or an owner who has left."
+    "text": "A monthly check for products with no entry, no owner, no runbook or an owner who has left."
    },
    {
     "kind": "Written rule",
@@ -388,29 +392,29 @@
    }
   ],
   "status": {
-   "have": "Every running service is on one list that everyone can search. Each has one current owner and links to its code, runbooks and dashboards, and a monthly check keeps it right.",
-   "partial": "A list exists, but some services are missing, owners are out of date or shared, links are absent, or nobody checks it.",
-   "missing": "There is no list, and finding who owns a service means asking around."
+   "have": "Every running product is on one list that everyone can search. Each has one current owner and links to its code, runbooks and dashboards, and a monthly check keeps it right.",
+   "partial": "A list exists, but some products are missing, owners are out of date or shared, links are absent, or nobody checks it.",
+   "missing": "There is no list, and finding who owns a product means asking around."
   },
   "proof": [
    {
     "look_at": "The hosting bill",
-    "how": "Compare what is running in your hosting accounts with the catalog. Count the services that are missing.",
+    "how": "Compare what is running in your hosting accounts with the list. Count the products that are missing.",
     "when": "Monthly"
    },
    {
     "look_at": "A one-minute search",
-    "how": "Name three services to someone from another team. They find the owner and the runbook for each in under a minute.",
+    "how": "Name three products to someone from another team. They find the owner and the runbook for each in under a minute.",
     "when": "Every 6 months"
    },
    {
     "look_at": "Do owners agree",
-    "how": "Ask the listed owner of five services whether they still own them.",
+    "how": "Ask the listed owner of five products whether they still own them.",
     "when": "Every 6 months"
    }
   ],
-  "proof_example": "One of 14 running services was missing from the list and was added. A support colleague found all three owners and runbooks in under a minute each. All five owners we asked said yes.",
-  "small_team": "With one or two services, a README that names the owner and links to the runbook and dashboards counts as Have it. With a few more, use one table linked from each README."
+  "proof_example": "One of 14 running products was missing from the list and was added. A support colleague found all three owners and runbooks in under a minute each. All five owners we asked said yes.",
+  "small_team": "With one or two products, a README that names the owner and links to the runbook and dashboards counts as Have it. With a few more, use one table linked from each README."
  },
  "see_also": [
   {

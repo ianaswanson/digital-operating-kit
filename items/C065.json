@@ -12,7 +12,7 @@
  "notes": "",
  "risk": {
   "level": "Medium",
-  "text": "When a new vulnerability is announced, the team cannot quickly tell which services are affected."
+  "text": "When a new vulnerability is announced, the team cannot quickly tell which products are affected."
  },
  "card": {
   "story": "As a platform lead, I want a software bill of materials for each release so that when a new vulnerability is announced I can see in minutes whether we are affected.",
@@ -70,24 +70,24 @@
    ]
   },
   "why": {
-   "answer": "Without it, when a serious flaw is announced in a popular library, nobody can say quickly which of the team's services contain it, so the answer takes days of digging instead of minutes.",
+   "answer": "Without it, when a serious flaw is announced in a popular library, nobody can say quickly which of the team's products contain it, so the answer takes days of digging instead of minutes.",
    "paragraphs": [
     "Modern apps are mostly assembled from open source parts. A small web app can pull in hundreds of libraries, most of them pulled in indirectly by other libraries. When a widely used library has a serious flaw, every organization asks the same question at once: do we have it, where, and in which version?",
     "An [[sbom|SBOM]] answers that question from records rather than memory. Because it is generated automatically for every release and stored with it, the team can search all current releases for one library name and version. It also helps answer the reverse question from auditors, customers or partners: what exactly is in this thing you shipped?"
    ],
    "gains": [
-    "Exposure to a new flaw is answered in minutes, across every service",
+    "Exposure to a new flaw is answered in minutes, across every product",
     "Each release has a fixed record of what it contained",
     "License obligations of included libraries are visible",
     "The team can give customers or auditors a standard file on request"
    ],
    "costs": [
-    "Someone must set up generation and storage for each service",
+    "Someone must set up generation and storage for each product",
     "A list is only useful if there is a way to search across all of them",
     "Lists from different tools may disagree slightly about [[transitive-dependency|indirect dependencies]]"
    ],
    "before": "A flaw makes the news on Friday, and two developers spend the weekend opening every repository to look for the library.",
-   "after": "The platform lead searches the stored lists on Friday afternoon and has a list of affected services in ten minutes."
+   "after": "The platform lead searches the stored lists on Friday afternoon and has a list of affected products in ten minutes."
   },
   "who": {
    "answer": "The platform lead decides the format, sets up the lists and searches them. The [[pipeline|pipeline]] makes one for each release, and security staff, procurement and business customers ask for it.",
@@ -102,9 +102,9 @@
     {
      "role": "Developer",
      "icon": "code",
-     "interaction": "checks that each service's [[pipeline|pipeline]] makes its list",
+     "interaction": "checks that each product's [[pipeline|pipeline]] makes its list",
      "cares": "That it adds no manual work per release.",
-     "frequency": "Once per service"
+     "frequency": "Once per product"
     },
     {
      "role": "Security lead",
@@ -176,7 +176,7 @@
      "zone": 2,
      "icon": "check",
      "title": "Act on results",
-     "detail": "2 services affected, 9 clear",
+     "detail": "2 products affected, 9 clear",
      "arrow": "answer"
     }
    ],
@@ -184,22 +184,22 @@
     "The [[pipeline|pipeline]] builds the booking API image as usual.",
     "A tool such as [[syft|Syft]] reads the image and writes every package and version into a [[cyclonedx|CycloneDX]] or [[spdx|SPDX]] file.",
     "The file is attached to the release, so each version has its own list.",
-    "The lists from every service are collected into one place that can be searched, such as a storage bucket with a simple index or a tool built for this, like OWASP Dependency-Track.",
+    "The lists from every product are collected into one place that can be searched, such as a storage bucket with a simple index or a tool built for this, like OWASP Dependency-Track.",
     "A serious flaw is announced in a library, with a range of affected versions.",
     "The platform lead searches all current lists for that library name and version range, including [[transitive-dependency|indirect dependencies]].",
-    "The search returns the affected services, and the team patches those first while confirming the rest are clear."
+    "The search returns the affected products, and the team patches those first while confirming the rest are clear."
    ],
    "edge_cases": [
-    "What if a service was built before the team started making lists? It has none, so the platform lead generates one from the running image or treats it as possibly affected.",
+    "What if a product was built before the team started making lists? It has none, so the platform lead generates one from the running image or treats it as possibly affected.",
     "What if a vendor will not provide a list? Procurement notes it as a risk. Large customers and government buyers increasingly ask suppliers for one. Some laws are starting to require it: for example, from 11 December 2027 the EU Cyber Resilience Act will require makers of many software and connected products sold in the EU to have one, though they need not publish it.",
     "Is an [[sbom|SBOM]] enough on its own? No. It says what is inside, and scanning (4.7) says which of those parts have known flaws."
    ]
   },
   "when": {
-   "answer": "It fits every service the team ships to production, and matters most once the team runs more than a handful of services.",
+   "answer": "It fits every product the team ships to production, and matters most once the team runs more than a handful.",
    "fit": [
     "Every production release of the team's own apps and images",
-    "Services that business customers or partners rely on",
+    "Products that business customers or partners rely on",
     "Software bought from vendors, requested at contract time",
     "Anything subject to security audits"
    ],
@@ -208,14 +208,14 @@
     "Rented software where only the vendor can see inside, unless the contract requires a list",
     "Replacing scanning, which an [[sbom|SBOM]] supports but does not do"
    ],
-   "alternative": "For a single small service, the source host's dependency view and its export option, such as GitHub's Export [[sbom|SBOM]] button, can stand in until the team has many services."
+   "alternative": "For a single small product, the source host's dependency view and its export option, such as GitHub's Export [[sbom|SBOM]] button, can stand in until the team has many products."
   },
   "example": {
-   "answer": "When a flaw in a common library made the news, stored lists told Larkway in ten minutes that two of nineteen services were affected.",
+   "answer": "When a flaw in a common library made the news, stored lists told Larkway in ten minutes that two of nineteen products were affected.",
    "story": [
-    "On a Thursday afternoon a serious flaw is announced in a widely used logging library. News sites call it urgent. The CTO asks whether any Larkway service is affected, and the security team of Larkway's largest business customer emails the same question a few minutes later.",
-    "The platform lead searches the stored [[sbom|SBOM]] files for every current production release. Two services match: the business booking API, which uses the library directly, and the nightly job that prepares data for the AI price model, which pulls it in through another package as an [[transitive-dependency|indirect dependency]].",
-    "The platform lead sends the CTO the list of affected and unaffected services within the hour, and Nadia, head of Larkway for Business, forwards a short answer to the customer. Developers upgrade the library in both, the [[pipeline|pipeline]] produces new lists, and a repeat search shows no affected releases by Friday noon.",
+    "On a Thursday afternoon a serious flaw is announced in a widely used logging library. News sites call it urgent. The CTO asks whether any Larkway product is affected, and the security team of Larkway's largest business customer emails the same question a few minutes later.",
+    "The platform lead searches the stored [[sbom|SBOM]] files for every current production release. Two products match: the business booking API, which uses the library directly, and the nightly job that prepares data for the AI price model, which pulls it in through another package as an [[transitive-dependency|indirect dependency]].",
+    "The platform lead sends the CTO the list of affected and unaffected products within the hour, and Nadia, head of Larkway for Business, forwards a short answer to the customer. Developers upgrade the library in both, the [[pipeline|pipeline]] produces new lists, and a repeat search shows no affected releases by Friday noon.",
     "The security reviewer later uses the before and after lists as evidence in the quarterly review.",
     "Without the lists, the team would have opened every repository by hand, and the price model job would likely have been missed because the library was never named in its code."
    ],
@@ -226,7 +226,7 @@
     },
     {
      "when": "Thu 2:10pm",
-     "what": "Search finds 2 of 19 services"
+     "what": "Search finds 2 of 19 products"
     },
     {
      "when": "Thu 3pm",
@@ -234,7 +234,7 @@
     },
     {
      "when": "Fri 11am",
-     "what": "Both services patched"
+     "what": "Both products patched"
     },
     {
      "when": "Fri 12pm",
@@ -331,6 +331,10 @@
    {
     "date": "2026-12-30",
     "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
    }
   ]
  },
@@ -401,26 +405,26 @@
    },
    {
     "kind": "Tool",
-    "text": "One place to search the lists of every service now live."
+    "text": "One place to search the lists of every product now live."
    },
    {
     "kind": "People",
-    "text": "A named person who searches when a flaw is announced and says which services are affected."
+    "text": "A named person who searches when a flaw is announced and says which products are affected."
    },
    {
     "kind": "Written rule",
-    "text": "Services with no list, including vendor products, count as possibly affected until someone checks. New vendor contracts ask for a list."
+    "text": "Anything with no list, including vendor products, counts as possibly affected until someone checks. New vendor contracts ask for a list."
    }
   ],
   "status": {
-   "have": "Every live release has its own list, indirect components included. One search covers them all, so a named person can tell within an hour which services are affected.",
-   "partial": "Lists exist, but only for some services, were made once and never updated, leave out indirect components, or cannot be searched in one place by a named person.",
+   "have": "Every live release has its own list, indirect components included. One search covers them all, so a named person can tell within an hour which products are affected.",
+   "partial": "Lists exist, but only for some products, were made once and never updated, leave out indirect components, or cannot be searched in one place by a named person.",
    "missing": "No lists are made. Each new flaw means opening every repository by hand."
   },
   "proof": [
    {
     "look_at": "A practice search",
-    "how": "Pick a library that one service uses only indirectly. Without a hint, the named person finds every live release that contains it. Time it, and aim for under an hour.",
+    "how": "Pick a library that one product uses only indirectly. Without a hint, the named person finds every live release that contains it. Time it, and aim for under an hour.",
     "when": "Every 6 months"
    },
    {
@@ -434,8 +438,8 @@
     "when": "After each serious flaw, or every 6 months"
    }
   ],
-  "proof_example": "The practice search found all three services in 12 minutes, one of them indirect. Lists matched for 10 of 11 live versions, and we made the missing one from the running image.",
-  "small_team": "With one small service, the code host's dependency view can stand in for a search tool until you run more. Export a list for each release and keep it."
+  "proof_example": "The practice search found all three products in 12 minutes, one of them indirect. Lists matched for 10 of 11 live versions, and we made the missing one from the running image.",
+  "small_team": "With one small product, the code host's dependency view can stand in for a search tool until you run more. Export a list for each release and keep it."
  },
  "see_also": [
   {

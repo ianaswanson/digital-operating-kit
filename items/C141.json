@@ -24,7 +24,7 @@
    "A shared calendar of change freezes"
   ],
   "open_source": [],
-  "decision": "Choose the questions that sort each change, who can approve an emergency at any hour, and when changes are frozen. The usual default is a one-page guide: changes inside the team's own services ship through the pipeline, changes to shared networks, identity or firewalls need central IT's approval, a named person, with a backup, approves emergencies, and freeze dates sit on a shared calendar. The tradeoff: a wider pipeline path ships faster but shows fewer risky changes to the people who own shared systems."
+  "decision": "Choose the questions that sort each change, who can approve an emergency at any hour, and when changes are frozen. The usual default is a one-page guide: changes inside the team's own products ship through the pipeline, changes to shared networks, identity or firewalls need central IT's approval, a named person, with a backup, approves emergencies, and freeze dates sit on a shared calendar. The tradeoff: a wider pipeline path ships faster but shows fewer risky changes to the people who own shared systems."
  },
  "explainer": {
   "setting": "neutral",
@@ -70,7 +70,7 @@
    "answer": "Without a clear rule, developers guess: some file tickets for trivial fixes and wait, others skip approval for changes that touch shared systems and cause outages.",
    "paragraphs": [
     "The common framework for IT change, called [[itil|ITIL]], sorts changes into three kinds. A [[standard-change|standard change]] is already approved as a type. A [[normal-change|normal change]] is assessed on its own. An [[emergency-change|emergency change]] fixes something broken right now and gets a fast-track approval.",
-    "The categories are only useful if a developer can apply them in a minute. So the team turns them into a short guide with plain questions. Does this change touch only our own services? Does it change shared identity, network or firewall settings? Does it change what data we collect? The answers point to one of the three paths."
+    "The categories are only useful if a developer can apply them in a minute. So the team turns them into a short guide with plain questions. Does this change touch only our own products? Does it change shared identity, network or firewall settings? Does it change what data we collect? The answers point to one of the three paths."
    ],
    "gains": [
     "Developers know the path in a minute instead of asking around",
@@ -219,7 +219,7 @@
   "example": {
    "answer": "The guide sent a sign-in change to central IT instead of straight to production, and a one-day freeze kept it away from the permit counter's busiest day.",
    "story": [
-    "Dev, a developer on the City of Alder Falls digital services team, needed to add a new sign-in option so contractors could apply for permits on behalf of businesses. The change touched the city's shared [[sso|single sign-on]] settings, not just the team's own service.",
+    "Dev, a developer on the City of Alder Falls services team, needed to add a new sign-in option so contractors could apply for permits on behalf of businesses. The change touched the city's shared [[sso|single sign-on]] settings, not just the team's own product.",
     "The [[pull-request|pull request]] template asked whether the change touched shared identity. Dev answered yes and labeled it a [[normal-change|normal change]]. The reviewer agreed.",
     "A [[ticketing|ticket]] went to central IT. Staff at the permit counter used the same sign-in settings, and Monday was the deadline for a busy round of business license renewals, so it was on the calendar as a [[change-freeze|freeze]] day. The change was scheduled for Tuesday morning with central IT's identity staff on hand.",
     "The change went out on Tuesday with no disruption. On Friday someone had merged the [[pull-request|pull request]] early by mistake, and the [[pipeline|pipeline]] refused to deploy it because the ticket was not yet approved. Carlos, the permits manager, never had to hear about it.",
@@ -282,7 +282,7 @@
    {
     "slug": "emergency-change",
     "term": "Emergency change",
-    "def": "A change needed right away to restore service or close a security hole. It gets a fast approval and is documented afterward."
+    "def": "A change needed right away to fix an outage or close a security hole. It gets a fast approval and is documented afterward."
    },
    {
     "slug": "sso",
@@ -361,6 +361,10 @@
    {
     "date": "2026-12-31",
     "change": "Area renamed from \"Government obligations\" to \"Organization and public duties\": five of its seven items apply to any team inside a larger organization"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
    }
   ]
  },
@@ -451,7 +455,7 @@
   "proof": [
    {
     "look_at": "A refused release",
-    "how": "On a test service, mark a harmless change as needing central approval, with no approved ticket. Try to release it. The pipeline refuses.",
+    "how": "On a test product, mark a harmless change as needing central approval, with no approved ticket. Try to release it. The pipeline refuses.",
     "when": "Every 6 months"
    },
    {

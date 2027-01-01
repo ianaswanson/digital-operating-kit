@@ -16,22 +16,22 @@
  },
  "card": {
   "story": "As a platform lead, I want consistent names and owner tags on every resource so that I can tell at a glance who owns something and which budget pays for it.",
-  "description": "A naming pattern makes resources readable, and tags record owner, service, environment and cost center. Policies can require the tags so untagged resources are blocked or flagged.",
+  "description": "A naming pattern makes resources readable, and tags record owner, product, environment and cost center. Policies can require the tags so untagged resources are blocked or flagged.",
   "common": [
-   "A naming pattern: type, service, environment, region, number",
-   "Required tags: owner, service, environment, cost center",
+   "A naming pattern: type, product, environment, region, number",
+   "Required tags: owner, product, environment, cost center",
    "Names and tags set by infrastructure code modules",
    "Automated checks that flag missing tags"
   ],
   "open_source": [],
-  "decision": "Choose one naming pattern and how many tags to require. The usual default is type, service, environment, region and number for names, with four required tags: owner, service, environment and cost center, all set by infrastructure code and checked automatically. The tradeoff: more tags give better reports, but people stop filling in a long list."
+  "decision": "Choose one naming pattern and how many tags to require. The usual default is type, product, environment, region and number for names, with four required tags: owner, product, environment and cost center, all set by infrastructure code and checked automatically. The tradeoff: more tags give better reports, but people stop filling in a long list."
  },
  "explainer": {
   "setting": "neutral",
   "nid": "5.12",
   "name": "Naming and tagging",
   "what": {
-   "answer": "Every cloud resource gets a name that follows one agreed pattern, such as rg-bizbooking-prod-uswest-001, and a set of [[tag|tags]] that record its owner, service, environment and [[cost-center|cost center]], so anyone can tell what it is and who pays for it.",
+   "answer": "Every cloud resource gets a name that follows one agreed pattern, such as rg-bizbooking-prod-uswest-001, and a set of [[tag|tags]] that record its owner, product, environment and [[cost-center|cost center]], so anyone can tell what it is and who pays for it.",
    "category": "It is a convention, written down once and enforced with tools: published guidance such as AWS's tagging best practices or Microsoft's [[caf|Cloud Adoption Framework]] abbreviation list, [[azure-policy|policy rules]] that require tags, and a [[resource-graph|resource search]] service for finding things. It feeds cost reports (5.9), incident response and guardrails (5.13).",
    "analogy": "It is like the labels on boxes in a warehouse: a standard code format on the side, plus a colored sticker for the team that owns it and a date for when it can be cleared out.",
    "analogy_breaks": "A box can be relabeled any time, but many cloud resource names cannot be changed after creation, so the name pattern must be right from the start."
@@ -67,15 +67,15 @@
    ]
   },
   "why": {
-   "answer": "Without it, the cloud fills with resources named test1 and newdb-final, nobody can tell who owns them or whether they are still needed, and the bill cannot be split by service.",
+   "answer": "Without it, the cloud fills with resources named test1 and newdb-final, nobody can tell who owns them or whether they are still needed, and the bill cannot be split by product.",
    "paragraphs": [
-    "A small team creates hundreds of resources within a year: databases, storage, apps, networks, identities. If each person names things their own way, the list becomes unreadable. During an incident, a responder sees an alert on a resource called sql2 and has to ask around to learn what it is. At budget time, finance cannot tell how much the rider app costs compared with the business booking service.",
-    "A naming pattern makes each name readable at a glance: type, service, environment, region and number. Tags hold the facts that change or do not fit in a name, such as owner and [[cost-center|cost center]]. [[azure-policy|Policy rules]] can require the key tags, so resources without them are blocked or flagged, and cost reports can be grouped by tag."
+    "A small team creates hundreds of resources within a year: databases, storage, apps, networks, identities. If each person names things their own way, the list becomes unreadable. During an incident, a responder sees an alert on a resource called sql2 and has to ask around to learn what it is. At budget time, finance cannot tell how much the rider app costs compared with the business booking product.",
+    "A naming pattern makes each name readable at a glance: type, product, environment, region and number. Tags hold the facts that change or do not fit in a name, such as owner and [[cost-center|cost center]]. [[azure-policy|Policy rules]] can require the key tags, so resources without them are blocked or flagged, and cost reports can be grouped by tag."
    ],
    "gains": [
     "Anyone can tell what a resource is from its name",
     "Every resource has a named owner to contact",
-    "Costs can be reported per service and per cost center",
+    "Costs can be reported per product and per cost center",
     "Orphaned resources are easy to find and remove"
    ],
    "costs": [
@@ -131,13 +131,13 @@
      "zone": 0,
      "icon": "doc",
      "title": "Write the pattern",
-     "detail": "type-service-env-region-###"
+     "detail": "type-product-env-region-###"
     },
     {
      "zone": 0,
      "icon": "list",
      "title": "Pick required tags",
-     "detail": "owner, service, env, costCenter",
+     "detail": "owner, product, env, costCenter",
      "arrow": "and"
     },
     {
@@ -172,18 +172,18 @@
      "zone": 2,
      "icon": "chart",
      "title": "Costs by tag",
-     "detail": "Cost analysis grouped by service",
+     "detail": "Cost analysis grouped by product",
      "arrow": "monthly"
     }
    ],
    "walk": [
-    "The team writes a name pattern based on published guidance such as the [[caf|Cloud Adoption Framework]]: a type abbreviation such as rg or st, then service, environment, region and a number.",
-    "It picks a short list of required [[tag|tags]]: owner, service, environment and [[cost-center|cost center]]. Personal or sensitive details never go in names or tags.",
+    "The team writes a name pattern based on published guidance such as the [[caf|Cloud Adoption Framework]]: a type abbreviation such as rg or st, then product, environment, region and a number.",
+    "It picks a short list of required [[tag|tags]]: owner, product, environment and [[cost-center|cost center]]. Personal or sensitive details never go in names or tags.",
     "The infrastructure [[module|modules]] build names and tags from a few inputs, so developers do not type them by hand.",
     "A [[azure-policy|policy rule]] refuses to create a resource without an owner tag. How well this works varies by cloud, so many teams also check for missing tags in the pipeline.",
     "Tags set on a [[resource-group|resource group]] or account are not always copied to resources inside it, so a rule copies the cost center tag down.",
     "Each week the platform lead runs a [[resource-graph|resource search]] for resources missing tags or with owners who have left.",
-    "Monthly cost reports are grouped by the service and [[cost-center|cost center]] tags."
+    "Monthly cost reports are grouped by the product and [[cost-center|cost center]] tags."
    ],
    "edge_cases": [
     "What if a resource type does not allow hyphens or long names? Some storage services, for example, allow only lowercase letters and numbers, so the pattern drops the hyphens for that type.",
@@ -195,7 +195,7 @@
    "answer": "It fits from the very first resource, because many names cannot be changed later.",
    "fit": [
     "Every resource in every cloud account",
-    "Shared resources used by several services",
+    "Shared resources used by several products",
     "Anything paid from a specific product or customer budget",
     "Resources an on-call person may need to find quickly"
    ],
@@ -330,6 +330,10 @@
    {
     "date": "2026-12-30",
     "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
    }
   ]
  },
@@ -373,12 +377,12 @@
    "Tags that differ between teams"
   ],
   "key_questions": [
-   "Can we tell which service and team owns any resource?",
-   "Can we split costs by service?"
+   "Can we tell which product and team owns any resource?",
+   "Can we split costs by product?"
   ],
   "signs": [
    "Every resource follows the naming and tagging rules",
-   "Costs can be reported by service"
+   "Costs can be reported by product"
   ],
   "measure": "Untagged resources",
   "depends_on": [
@@ -389,7 +393,7 @@
   "in_place": [
    {
     "kind": "Written rule",
-    "text": "One name pattern: type, service, environment, region and number. Four required tags: owner, service, environment and cost center. Personal or sensitive details never go in either."
+    "text": "One name pattern: type, product, environment, region and number. Four required tags: owner, product, environment and cost center. Personal or sensitive details never go in either."
    },
    {
     "kind": "Setting",
@@ -405,11 +409,11 @@
    },
    {
     "kind": "Record",
-    "text": "A monthly cost report grouped by service and cost center."
+    "text": "A monthly cost report grouped by product and cost center."
    }
   ],
   "status": {
-   "have": "Resources follow one name pattern and carry the four tags, with nothing personal in them. An automatic check catches gaps, owners who leave are replaced, and costs can be reported by service.",
+   "have": "Resources follow one name pattern and carry the four tags, with nothing personal in them. An automatic check catches gaps, owners who leave are replaced, and costs can be reported by product.",
    "partial": "A pattern is agreed or partly used, but some resources ignore it, tags differ between teams or name people who have left, personal details appear, or nothing checks for gaps.",
    "missing": "There is no agreed pattern or tag list, so a resource does not show who owns it or which budget pays for it."
   },
@@ -426,7 +430,7 @@
    },
    {
     "look_at": "Untagged resources",
-    "how": "Count them, and check the share of last month's cost that has no service tag.",
+    "how": "Count them, and check the share of last month's cost that has no product tag.",
     "when": "Monthly"
    }
   ],

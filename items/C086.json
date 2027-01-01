@@ -25,7 +25,7 @@
   "open_source": [
    "GoAlert (Apache 2.0, self-hosted on-call schedules, escalation, texts and calls)"
   ],
-  "decision": "Choose how an urgent alert reaches a person: chat and email, texts from the monitoring tool, or a paging tool with schedules and escalation. The usual default is a paging tool as soon as any service has out-of-hours support, and a team channel plus a ticket queue when none does. Prefer one the organization already has, and check it is still sold. The tradeoff: a paging tool costs a fee per person and makes noisy alerts hurt more, but simple alerts cannot run a rotation or escalate."
+  "decision": "Choose how an urgent alert reaches a person: chat and email, texts from the monitoring tool, or a paging tool with schedules and escalation. The usual default is a paging tool as soon as any product has out-of-hours support, and a team channel plus a ticket queue when none does. Prefer one the organization already has, and check it is still sold. The tradeoff: a paging tool costs a fee per person and makes noisy alerts hurt more, but simple alerts cannot run a rotation or escalate."
  },
  "explainer": {
   "setting": "neutral",
@@ -151,8 +151,8 @@
     {
      "zone": 1,
      "icon": "list",
-     "title": "Find service",
-     "detail": "Service: business-booking",
+     "title": "Find product",
+     "detail": "Product: business-booking",
      "arrow": "receives"
     },
     {
@@ -188,7 +188,7 @@
    "walk": [
     "An alert fires in the monitoring tool on a problem customers can feel.",
     "The alert is sent to the paging tool, using a built-in integration or a [[webhook|webhook]].",
-    "The tool matches the alert to a service, which tells it which team and which rules apply.",
+    "The tool matches the alert to a product, which tells it which team and which rules apply.",
     "It checks the [[rotation|rotation]] to see who is [[on-call|on call]] right now, including any swap someone made for a dentist appointment.",
     "It notifies that person by app push, text and phone call, in the order they chose, repeating until they respond.",
     "If nobody [[acknowledge|acknowledges]] within the set time, the [[escalation-policy|escalation policy]] moves to the next person, usually the tech lead.",
@@ -201,18 +201,18 @@
    ]
   },
   "when": {
-   "answer": "It is needed for any service whose policy says a person must respond outside working hours or within minutes.",
+   "answer": "It is needed for any product whose policy says a person must respond outside working hours or within minutes.",
    "fit": [
-    "Tier 1 services with out-of-hours support",
+    "Tier 1 products with out-of-hours support",
     "Busy weekends with a temporary [[on-call|on-call]] person",
     "Teams with a rotating [[rotation|rotation]] and a backup",
     "Anywhere response times must be shown later"
    ],
    "nofit": [
-    "Services supported only in business hours, where a ticket queue is enough",
+    "Products supported only in business hours, where a ticket queue is enough",
     "Low urgency alerts, which belong in email or chat"
    ],
-   "alternative": "For business-hours-only services, alerts go to a team channel and a ticket queue, and support triages them in the morning."
+   "alternative": "For business-hours-only products, alerts go to a team channel and a ticket queue, and support triages them in the morning."
   },
   "example": {
    "answer": "During a conference weekend, the paging tool reached the backup person when the first was out of signal, and business bookings were back in 25 minutes.",
@@ -343,6 +343,10 @@
    {
     "date": "2026-12-30",
     "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
    }
   ]
  },
@@ -400,7 +404,7 @@
   "in_place": [
    {
     "kind": "Written rule",
-    "text": "How an urgent alert reaches a person. A paging tool is used wherever a service has out-of-hours support (6.5). Where none does, a team channel and a ticket queue are enough."
+    "text": "How an urgent alert reaches a person. A paging tool is used wherever a product has out-of-hours support (6.5). Where none does, a team channel and a ticket queue are enough."
    },
    {
     "kind": "Tool",
@@ -420,9 +424,9 @@
    }
   ],
   "status": {
-   "have": "Every service with out-of-hours support pages the person on duty by phone, moves on if nobody answers, and has a backup route. If no service has it, alerts go to a team channel and a ticket queue someone checks each morning.",
-   "partial": "Urgent alerts reach a phone, but not for every out-of-hours service, or unanswered ones stop there, or there is no backup route. With no out-of-hours support, alerts arrive but nobody is named to check them.",
-   "missing": "Services have out-of-hours support, but all their alerts go only to chat or email, or nobody has chosen how an urgent alert reaches a person."
+   "have": "Every product with out-of-hours support pages the person on duty by phone, moves on if nobody answers, and has a backup route. If no product has it, alerts go to a team channel and a ticket queue someone checks each morning.",
+   "partial": "Urgent alerts reach a phone, but not for every out-of-hours product, or unanswered ones stop there, or there is no backup route. With no out-of-hours support, alerts arrive but nobody is named to check them.",
+   "missing": "Products have out-of-hours support, but all their alerts go only to chat or email, or nobody has chosen how an urgent alert reaches a person."
   },
   "proof": [
    {

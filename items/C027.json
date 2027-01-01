@@ -28,17 +28,17 @@
    "ReactUSWDS by Trussworks (Apache 2.0) React components",
    "axe-core (MPL 2.0) accessibility checks on each component"
   ],
-  "decision": "Choose whether to use an open base library directly or wrap it in a shared package of your own. The usual default is to use the base library directly in a single app, and a wrapped package once a second app appears, with code as the source of truth, each part documented with plain usage rules, and the design library updated on each release. The tradeoff: a shared package speeds every service but needs an owner and careful versioning."
+  "decision": "Choose whether to use an open base library directly or wrap it in a shared package of your own. The usual default is to use the base library directly in a single app, and a wrapped package once a second app appears, with code as the source of truth, each part documented with plain usage rules, and the design library updated on each release. The tradeoff: a shared package speeds every product but needs an owner and careful versioning."
  },
  "explainer": {
   "setting": "neutral",
   "nid": "2.13",
   "name": "Shared component library in code",
   "what": {
-   "answer": "A shared component library is one set of ready-made interface [[component|components]] in code, tested once and used by every service, each with plain must and must-not rules that developers and [[ai-agent|AI agents]] follow.",
+   "answer": "A shared component library is one set of ready-made interface [[component|components]] in code, tested once and used by every product, each with plain must and must-not rules that developers and [[ai-agent|AI agents]] follow.",
    "category": "It is the working core of the design system: a code [[package|package]] and a set of usage rules. Tools such as [[storybook|Storybook]] show each part. The [[design-library|design library]] (2.14) mirrors it in the design tool, and links such as Figma's [[code-connect|Code Connect]] tie each drawn part to its code. It builds on [[design-token|design tokens]] and usually on an open base library such as Material UI or Radix.",
    "analogy": "It is like a hardware store where every part on the shelf is tested, labeled and ready to fit, so nobody makes their own hinges.",
-   "analogy_breaks": "Store parts never change once bought, while a [[component|component]] can be updated, and every service using it gets the fix."
+   "analogy_breaks": "Store parts never change once bought, while a [[component|component]] can be updated, and every product using it gets the fix."
   },
   "context": {
    "center": "Shared component library",
@@ -79,7 +79,7 @@
    "gains": [
     "Accessibility is built into each part once instead of every screen",
     "Developers build screens faster from parts that already work",
-    "Fixes reach every service through a [[package|package]] update",
+    "Fixes reach every product through a [[package|package]] update",
     "[[ai-agent|Agents]] reuse real parts instead of inventing look-alikes"
    ],
    "costs": [
@@ -131,11 +131,11 @@
    ]
   },
   "how": {
-   "answer": "A new or changed part is built in code, documented in [[storybook|Storybook]] with its rules, tested for accessibility, published as a [[package|package]], then matched in the [[design-library|design library]] and taken up by each service.",
+   "answer": "A new or changed part is built in code, documented in [[storybook|Storybook]] with its rules, tested for accessibility, published as a [[package|package]], then matched in the [[design-library|design library]] and taken up by each product.",
    "zones": [
     "Code library",
     "Design tool",
-    "Services"
+    "Products"
    ],
    "steps": [
     {
@@ -190,7 +190,7 @@
     {
      "zone": 2,
      "icon": "cloud",
-     "title": "Services update",
+     "title": "Products update",
      "detail": "Package bump in each app",
      "arrow": "install"
     }
@@ -203,7 +203,7 @@
     "The part ships in a new version of the shared [[package|component package]].",
     "The designer adds or updates the matching part in the [[design-library|design library]], with the same name and the same options.",
     "A design-to-code link such as [[code-connect|Code Connect]] ties the design part to its code, so a developer inspecting a mockup sees the real code to use. The design tool's [[mcp-server|MCP server]], where it has one, passes the same link to [[ai-agent|AI agents]].",
-    "Each service updates the [[package|package]] and gets the new part or fix."
+    "Each product updates the [[package|package]] and gets the new part or fix."
    ],
    "edge_cases": [
     "What if a designer draws a part that does not exist in code? It is flagged in review and either built into the library or swapped for an existing part.",
@@ -211,7 +211,7 @@
    ]
   },
   "when": {
-   "answer": "It fits as soon as two services, or two people, need the same kind of screen part.",
+   "answer": "It fits as soon as two products, or two people, need the same kind of screen part.",
    "fit": [
     "Several customer-facing apps built by the same teams",
     "Forms, alerts, navigation and other parts used everywhere",
@@ -375,6 +375,10 @@
    {
     "date": "2026-12-30",
     "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
    }
   ]
  },
@@ -452,18 +456,18 @@
    },
    {
     "kind": "Routine",
-    "text": "Each fix goes out as a new version that every service takes, and the design library (2.14) is updated to match."
+    "text": "Each fix goes out as a new version that every product takes, and the design library (2.14) is updated to match."
    }
   ],
   "status": {
-   "have": "New screens are built from one set of shared parts with a named owner. Every part has usage rules and an accessibility test, and a fix made once reaches every service.",
-   "partial": "There are shared parts, but some have no rules, test or owner, some services build their own copies, or fixes do not reach every service.",
-   "missing": "There are no shared parts, and every service builds its own buttons, fields and forms."
+   "have": "New screens are built from one set of shared parts with a named owner. Every part has usage rules and an accessibility test, and a fix made once reaches every product.",
+   "partial": "There are shared parts, but some have no rules, test or owner, some products build their own copies, or fixes do not reach every product.",
+   "missing": "There are no shared parts, and every product builds its own buttons, fields and forms."
   },
   "proof": [
    {
     "look_at": "One recent fix",
-    "how": "Follow a fix from the library to each service. Every service is running a version that includes it.",
+    "how": "Follow a fix from the library to each product. Every product is running a version that includes it.",
     "when": "Every 6 months"
    },
    {
@@ -477,7 +481,7 @@
     "when": "Every 3 months, a different part each time"
    }
   ],
-  "proof_example": "The date field fix had reached all three services. Five recent screens used 41 library parts and 2 handmade ones, both with a reason. The menu worked by keyboard and with a screen reader.",
+  "proof_example": "The date field fix had reached all three products. Five recent screens used 41 library parts and 2 handmade ones, both with a reason. The menu worked by keyboard and with a screen reader.",
   "small_team": "With one app, use an open base library directly and write rules only for the parts you use. Make your own package when a second app appears."
  },
  "see_also": [

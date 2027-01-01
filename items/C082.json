@@ -6,7 +6,7 @@
  "step": "Run",
  "importance": "Essential",
  "name": "Monitoring",
- "what": "Errors, speed, traffic and load for each service, measured from the inside and shown on one team dashboard",
+ "what": "Errors, speed, traffic and load for each product, measured from the inside and shown on one team dashboard",
  "needed_by": "Before first launch",
  "owner_role": "Platform lead",
  "notes": "The check from outside is 6.4",
@@ -15,8 +15,8 @@
   "text": "Slowdowns and rising errors go unseen until users complain, so problems grow before anyone acts."
  },
  "card": {
-  "story": "As a developer, I want a dashboard of errors, speed and traffic for each service so that we spot trouble before users start emailing.",
-  "description": "Monitoring tracks how each service is behaving from the inside: how many requests fail, how long they take, how many arrive and how close it is to full. The numbers go on one dashboard and feed the alerts (6.3). A test from outside, the way a user would reach the service, is a separate item (6.4).",
+  "story": "As a developer, I want a dashboard of errors, speed and traffic for each product so that we spot trouble before users start emailing.",
+  "description": "Monitoring tracks how each product is behaving from the inside: how many requests fail, how long they take, how many arrive and how close it is to full. The numbers go on one dashboard and feed the alerts (6.3). A test from outside, the way a user would reach the product, is a separate item (6.4).",
   "common": [
    "The hosting platform's own monitoring, for example Amazon CloudWatch, Azure Monitor or Google Cloud Monitoring",
    "Datadog or New Relic",
@@ -26,23 +26,23 @@
    "Grafana (AGPL 3.0, dashboards)",
    "Prometheus (Apache 2.0, metrics)"
   ],
-  "decision": "Choose what to watch and how many tools to watch it with. The usual default is four signals per service (traffic, errors, response time and how close it is to full) on one team dashboard, using the hosting platform's built-in monitoring. Add a separate tool only when a real gap appears. The tradeoff: built-in monitoring is quick to start and has no extra login, while a dedicated tool shows more across platforms but adds a bill and upkeep."
+  "decision": "Choose what to watch and how many tools to watch it with. The usual default is four signals per product (traffic, errors, response time and how close it is to full) on one team dashboard, using the hosting platform's built-in monitoring. Add a separate tool only when a real gap appears. The tradeoff: built-in monitoring is quick to start and has no extra login, while a dedicated tool shows more across platforms but adds a bill and upkeep."
  },
  "explainer": {
   "setting": "neutral",
   "nid": "6.2",
   "name": "Monitoring",
   "what": {
-   "answer": "Monitoring means measuring how each service is behaving, mainly its errors, speed and traffic, and showing those numbers on a shared dashboard.",
-   "category": "It is a practice backed by tools. The numbers usually come from the hosting platform's built-in monitoring or a [[metric|metrics]] tool such as [[prometheus|Prometheus]], Datadog or New Relic, and are shown in dashboards such as [[grafana|Grafana]]. It sits between logging, which supplies raw records, and alerting (6.3), which tells a person when a number goes bad. It sees the service from the inside; uptime checks (6.4) test it from outside.",
+   "answer": "Monitoring means measuring how each product is behaving, mainly its errors, speed and traffic, and showing those numbers on a shared dashboard.",
+   "category": "It is a practice backed by tools. The numbers usually come from the hosting platform's built-in monitoring or a [[metric|metrics]] tool such as [[prometheus|Prometheus]], Datadog or New Relic, and are shown in dashboards such as [[grafana|Grafana]]. It sits between logging, which supplies raw records, and alerting (6.3), which tells a person when a number goes bad. It sees the product from the inside; uptime checks (6.4) test it from outside.",
    "analogy": "It is like the instrument panel in a car: speed, fuel and engine temperature at a glance.",
-   "analogy_breaks": "A car has one driver watching one panel, while a service's dashboard is mostly read after an alert fires or during a weekly review, not watched all day."
+   "analogy_breaks": "A car has one driver watching one panel, while a product's dashboard is mostly read after an alert fires or during a weekly review, not watched all day."
   },
   "context": {
    "center": "Monitoring",
    "boxes": [
     {
-     "label": "Each service",
+     "label": "Each product",
      "relation": "reports metrics",
      "side": "left"
     },
@@ -64,10 +64,10 @@
    ]
   },
   "why": {
-   "answer": "Without monitoring, the team learns a service is broken or slow from customers' complaints, often hours after it started.",
+   "answer": "Without monitoring, the team learns a product is broken or slow from customers' complaints, often hours after it started.",
    "paragraphs": [
-    "Logs tell you what happened to one request. They do not tell you, at a glance, that one in ten requests has been failing since lunch. Monitoring adds up the records into a few numbers per service and plots them over time, so a change in the pattern is obvious.",
-    "Google's SRE book names four [[golden-signals|golden signals]] worth watching for any service: how long requests take, how many arrive, how many fail, and how close the service is to full. These come from inside the service, so they go quiet when nobody can reach it at all. That is why every public service also needs an uptime check from outside (6.4)."
+    "Logs tell you what happened to one request. They do not tell you, at a glance, that one in ten requests has been failing since lunch. Monitoring adds up the records into a few numbers per product and plots them over time, so a change in the pattern is obvious.",
+    "Google's SRE book names four [[golden-signals|golden signals]] worth watching for any product: how long requests take, how many arrive, how many fail, and how close the product is to full. These come from inside the product, so they go quiet when nobody can reach it at all. That is why every external product also needs an uptime check from outside (6.4)."
    ],
    "gains": [
     "Problems are visible before customers report them",
@@ -78,7 +78,7 @@
    "costs": [
     "Dashboards nobody looks at give false comfort",
     "Collecting detailed data has a monthly cost that grows with traffic",
-    "Each new service needs its dashboard set up"
+    "Each new product needs its dashboard set up"
    ],
    "before": "Support forwards a third complaint before anyone notices the price quote screen has been slow all day.",
    "after": "The chart for price quotes shows a jump in response time ten minutes after a deploy, and the developer rolls it back."
@@ -90,7 +90,7 @@
      "role": "Platform lead",
      "icon": "gear",
      "interaction": "builds the dashboards",
-     "cares": "That every service is covered from its first day.",
+     "cares": "That every product is covered from its first day.",
      "frequency": "Weekly"
     },
     {
@@ -104,7 +104,7 @@
      "role": "Product lead",
      "icon": "chart",
      "interaction": "reviews the trends in a weekly meeting",
-     "cares": "Whether the service is meeting its target and getting better.",
+     "cares": "Whether the product is meeting its target and getting better.",
      "frequency": "Weekly"
     },
     {
@@ -117,9 +117,9 @@
    ]
   },
   "how": {
-   "answer": "The service reports counts and timings to a [[metric|metrics]] store, and a dashboard charts them so people and alert rules can see trouble.",
+   "answer": "The product reports counts and timings to a [[metric|metrics]] store, and a dashboard charts them so people and alert rules can see trouble.",
    "zones": [
-    "Service",
+    "Product",
     "Metrics store",
     "Dashboard"
    ],
@@ -171,18 +171,18 @@
     "A developer adds the [[opentelemetry|OpenTelemetry]] library, or the hosting platform's own agent, to the app.",
     "From then on the app reports every request, whether it failed, and how long it took. These summaries are called [[metric|metrics]].",
     "A [[metric|metrics]] store such as [[prometheus|Prometheus]] or the platform's monitoring service keeps the [[metric|metrics]] over time, next to the logs, so a spike on a chart can be traced to the records behind it.",
-    "A dashboard such as [[grafana|Grafana]] shows the four [[golden-signals|golden signals]] for each service on one screen. For speed, it charts the slowest requests as well as the average, which can hide them. Uptime check results (6.4) can sit beside them.",
+    "A dashboard such as [[grafana|Grafana]] shows the four [[golden-signals|golden signals]] for each product on one screen. For speed, it charts the slowest requests as well as the average, which can hide them. Uptime check results (6.4) can sit beside them.",
     "Alert rules (6.3) watch the same numbers all the time, so nobody has to stare at the screen.",
-    "The team looks at the trends each week and compares them with the service's [[slo|reliability target]]."
+    "The team looks at the trends each week and compares them with the product's [[slo|reliability target]]."
    ],
    "edge_cases": [
-    "What if the dashboard looks green but customers say it is broken? The numbers probably cover the whole service, and one feature is failing inside them. Chart the key action on its own, such as bookings completed, and make sure an outside check covers it (6.4).",
+    "What if the dashboard looks green but customers say it is broken? The numbers probably cover the whole product, and one feature is failing inside them. Chart the key action on its own, such as bookings completed, and make sure an outside check covers it (6.4).",
     "What if numbers jump after a deploy? Compare the chart before and after the release time, then roll back if the change is the cause.",
     "What if there are already three monitoring tools? Each adds a login and a bill, so teams usually pick one main dashboard and add another tool only for a real gap."
    ]
   },
   "when": {
-   "answer": "Any service customers or staff depend on needs it before launch, so the team has a normal baseline to compare against when trouble starts.",
+   "answer": "Any product customers or staff depend on needs it before launch, so the team has a normal baseline to compare against when trouble starts.",
    "fit": [
     "Public apps and APIs, such as ride booking or price quotes",
     "Internal tools staff use every day",
@@ -241,12 +241,12 @@
    {
     "slug": "golden-signals",
     "term": "Golden signals",
-    "def": "Four measures from Google's SRE book that describe any service's health: latency (how long requests take), traffic (how many arrive), errors (how many fail) and saturation (how full the service is)."
+    "def": "Four measures from Google's SRE book that describe any product's health: latency (how long requests take), traffic (how many arrive), errors (how many fail) and saturation (how full the product is)."
    },
    {
     "slug": "slo",
     "term": "Reliability target (SLO)",
-    "def": "A service level objective: an agreed goal for how often a service should work and how fast, measured over a period.",
+    "def": "A service level objective: an agreed goal for how often a product should work and how fast, measured over a period.",
     "example": "for example, 99.5 percent of requests succeed within two seconds over 30 days"
    },
    {
@@ -317,6 +317,10 @@
    {
     "date": "2026-12-30",
     "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
    }
   ]
  },
@@ -358,7 +362,7 @@
    "Charting only average speed, which hides the slowest users"
   ],
   "key_questions": [
-   "What one screen shows whether the service is healthy?",
+   "What one screen shows whether the product is healthy?",
    "Does it show what users experience?"
   ],
   "signs": [
@@ -378,7 +382,7 @@
    },
    {
     "kind": "Setting",
-    "text": "Four signals for each service: traffic, errors, response time and how close it is to full. Response time shows the slowest requests as well as the average."
+    "text": "Four signals for each product: traffic, errors, response time and how close it is to full. Response time shows the slowest requests as well as the average."
    },
    {
     "kind": "Setting",
@@ -390,9 +394,9 @@
    }
   ],
   "status": {
-   "have": "One dashboard shows the four signals for every live service, including the slowest requests, plus the key user action. The team reviews it weekly and uses it in every incident.",
-   "partial": "Some signals or services are charted, but the slowest requests or the key user action are missing, the charts are spread over several places, or they are not used both weekly and in every incident.",
-   "missing": "Nothing measures the services from the inside, so the team learns about trouble from users."
+   "have": "One dashboard shows the four signals for every live product, including the slowest requests, plus the key user action. The team reviews it weekly and uses it in every incident.",
+   "partial": "Some signals or products are charted, but the slowest requests or the key user action are missing, the charts are spread over several places, or they are not used both weekly and in every incident.",
+   "missing": "Nothing measures the products from the inside, so the team learns about trouble from users."
   },
   "proof": [
    {

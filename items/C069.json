@@ -15,7 +15,7 @@
   "text": "Public forms and APIs are open to bots and attacks, leading to spam, outages or exposed internal systems."
  },
  "card": {
-  "story": "As a platform lead, I want a web firewall and rate limits in front of public forms and APIs so that bots and floods cannot take services down.",
+  "story": "As a platform lead, I want a web firewall and rate limits in front of public forms and APIs so that bots and floods cannot take products down.",
   "description": "This controls who can reach each app over the network and filters traffic before it arrives. A web application firewall (WAF) blocks common attacks, and rate limits and bot rules slow abusive clients.",
   "common": [
    "Web application firewall and bot rules at the edge",
@@ -77,14 +77,14 @@
    ],
    "gains": [
     "Common attacks are blocked before they reach the team's code",
-    "A flood from one source slows down instead of taking the service offline",
+    "A flood from one source slows down instead of taking the product offline",
     "Databases and admin tools are not on the public internet at all",
     "Attack traffic is logged in one place for security staff"
    ],
    "costs": [
     "WAF rules sometimes block real users and need tuning in [[detection-mode|detection mode]] first",
     "Advanced features, such as managed bot protection, often need a higher paid tier",
-    "Network rules must be designed up front, which adds lead time to a new service"
+    "Network rules must be designed up front, which adds lead time to a new product"
    ],
    "before": "A script creates 40,000 fake business sign-ups overnight to claim a promo credit, and the accounts table fills up.",
    "after": "The rate limit blocks the script after 100 requests in a minute, and real sign-ups keep flowing."
@@ -103,8 +103,8 @@
      "role": "Security lead",
      "icon": "shield",
      "interaction": "reviews firewall rules and blocked-traffic logs",
-     "cares": "That new services follow the company's network design.",
-     "frequency": "Per new service"
+     "cares": "That new products follow the company's network design.",
+     "frequency": "Per new product"
     },
     {
      "role": "Developer",
@@ -202,7 +202,7 @@
     "Public forms, such as sign-ups, bookings and promo codes",
     "Public APIs used by apps or partner companies",
     "Sign-in pages, which attract password guessing",
-    "Any service with a database that should never be public"
+    "Any product with a database that should never be public"
    ],
    "nofit": [
     "Internal tools reachable only on the company's private network, which need network rules but not public bot protection",
@@ -329,6 +329,10 @@
    {
     "date": "2026-12-30",
     "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
    }
   ]
  },
@@ -365,7 +369,7 @@
  "practice": {
   "anti_patterns": [
    "Everything open to the internet by default",
-   "No rate limits, so one client can take the service down",
+   "No rate limits, so one client can take the product down",
    "Firewall rules nobody understands",
    "The app still answers on its original address, so traffic can go around the firewall"
   ],
@@ -418,7 +422,7 @@
    },
    {
     "look_at": "A small flood",
-    "how": "In staging, use a script to send more requests than the limit allows, then try too many wrong passwords on a test account. Both are stopped. Never do this to the live service.",
+    "how": "In staging, use a script to send more requests than the limit allows, then try too many wrong passwords on a test account. Both are stopped. Never do this to the live product.",
     "when": "Every 3 months"
    },
    {

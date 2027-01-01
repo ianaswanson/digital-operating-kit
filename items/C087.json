@@ -181,7 +181,7 @@
      "zone": 2,
      "icon": "check",
      "title": "Resolve",
-     "detail": "Service normal for 30 min",
+     "detail": "Product normal for 30 min",
      "arrow": "fixed"
     },
     {
@@ -194,12 +194,12 @@
    ],
    "walk": [
     "An alert fires or someone reports a problem. The person on call checks it is real and declares an incident.",
-    "They pick a [[severity|severity]] from a short table. For example, SEV1 means a customer-facing service is down or personal data may be exposed; SEV2 means a main task fails for some customers, or money is at risk, while the service still runs; SEV3 means a minor problem with a workaround. PagerDuty's guide says to pick the higher level when unsure.",
+    "They pick a [[severity|severity]] from a short table. For example, SEV1 means a customer-facing product is down or personal data may be exposed; SEV2 means a main task fails for some customers, or money is at risk, while the product still runs; SEV3 means a minor problem with a workaround. PagerDuty's guide says to pick the higher level when unsure.",
     "The person on call is the [[incident-lead|incident lead]] until they hand the role over. For SEV1 or SEV2 they pass it to someone who is not working on the fix, and a [[comms-lead|comms lead]] is named. On a small team, one person may hold both roles for small incidents.",
     "Everyone works in one channel, so the [[scribe|scribe]] or the lead can keep a timeline of actions and decisions.",
     "The first goal is to stop harm, not find the root cause. That might mean rolling back a deploy, or using the [[kill-switch|kill switch]] to pause an AI agent or turn off an AI feature.",
     "The [[comms-lead|comms lead]] sends updates on a fixed schedule to the business owner and, for public outages, the status page, even when the update is \"no change yet.\"",
-    "The incident is resolved once the service has been normal for an agreed time.",
+    "The incident is resolved once the product has been normal for an agreed time.",
     "The timeline goes to the [[postmortem|postmortem]], where the team works out causes and fixes."
    ],
    "edge_cases": [
@@ -210,7 +210,7 @@
   "when": {
    "answer": "It should be written and practiced before the first public launch, and used for any problem that affects customers, staff or data.",
    "fit": [
-    "Outages of customer-facing services",
+    "Outages of customer-facing products",
     "Suspected data exposure or a security event",
     "An AI feature giving harmful or wrong answers to customers",
     "A failed data load that breaks reports leaders rely on"
@@ -344,6 +344,10 @@
    {
     "date": "2026-12-31",
     "change": "Reworded 'the public' where it meant the people who use the product, so it reads true for a company too"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
    }
   ]
  },
@@ -436,7 +440,7 @@
    },
    {
     "look_at": "Two quick questions",
-    "how": "Ask three people separately: who leads if a service goes down now, and how often do updates go out? Their answers match the page.",
+    "how": "Ask three people separately: who leads if a product goes down now, and how often do updates go out? Their answers match the page.",
     "when": "Every 3 months"
    },
    {

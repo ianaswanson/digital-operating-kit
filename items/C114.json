@@ -190,7 +190,7 @@
     }
    ],
    "walk": [
-    "Data starts in the systems that run the business: the booking service, trip records, payments and support tools.",
+    "Data starts in the systems that run the business: the booking product, trip records, payments and support tools.",
     "A [[data-pipeline|pipeline]] copies raw data into the platform on a schedule, with values unchanged, so there is an original to go back to. Personal fields nobody needs are left out at this point. The raw copy has tight access and a set lifetime, and deletion requests have to reach it too.",
     "Transformations clean it: fix types, remove duplicates, apply quality checks. Many teams use a layered layout often called [[medallion|medallion]] layers: raw, cleaned, and ready for use.",
     "The ready layer is shaped for analysis, often as a [[star-schema|star schema]] of fact and dimension tables. Teams build it with dbt, a tool that turns raw tables into clean ones using reviewed code, or with the platform's built-in tools.",
@@ -214,7 +214,7 @@
    ],
    "nofit": [
     "A single small spreadsheet used by one person",
-    "Live transactional data a service needs in real time, which belongs in the service's own database"
+    "Live transactional data a product needs in real time, which belongs in the product's own database"
    ],
    "alternative": "Small teams with modest data often start with a managed PostgreSQL database plus dbt and a reporting tool such as Metabase, and move to a larger platform when they outgrow it."
   },
@@ -344,6 +344,10 @@
    {
     "date": "2026-12-30",
     "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
    }
   ]
  },

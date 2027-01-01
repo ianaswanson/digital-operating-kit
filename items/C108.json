@@ -6,17 +6,17 @@
  "step": "Check",
  "importance": "Useful",
  "name": "Penetration testing",
- "what": "An outside test of public services",
+ "what": "An outside test of external products",
  "needed_by": "First year",
  "owner_role": "Security lead",
  "notes": "",
  "risk": {
   "level": "Medium",
-  "text": "Weaknesses in public services are found first by real attackers rather than by a hired tester."
+  "text": "Weaknesses in external products are found first by real attackers rather than by a hired tester."
  },
  "card": {
-  "story": "As a product lead, I want an outside expert to attack our public services so that we find serious weaknesses before someone else does.",
-  "description": "A penetration test is a scoped, authorized attempt by an independent tester to break into a service. The report lists findings by severity, and fixes are tracked and retested.",
+  "story": "As a product lead, I want an outside expert to attack our external products so that we find serious weaknesses before someone else does.",
+  "description": "A penetration test is a scoped, authorized attempt by an independent tester to break into a product. The report lists findings by severity, and fixes are tracked and retested.",
   "common": [
    "Independent pen test vendor (CREST or similar accreditation)",
    "Web testing tools, for example Burp Suite Professional or ZAP",
@@ -27,14 +27,14 @@
    "ZAP (Apache 2.0), routine automated scans between tests",
    "Nuclei (MIT), template based checks for known issues"
   ],
-  "decision": "Choose which services get an outside test, how often, and what is in scope. The usual default is a test before a public service with personal data launches, then yearly or after a major change, covering the service and its APIs under the hosting provider's testing rules, with a retest of the fixes. Automated scans run in between. The tradeoff: a skilled tester finds logic flaws that scanners miss, but cost limits how many services get a full test, so spend it where the harm would be greatest."
+  "decision": "Choose which products get an outside test, how often, and what is in scope. The usual default is a test before an external product with personal data launches, then yearly or after a major change, covering the product and its APIs under the hosting provider's testing rules, with a retest of the fixes. Automated scans run in between. The tradeoff: a skilled tester finds logic flaws that scanners miss, but cost limits how many products get a full test, so spend it where the harm would be greatest."
  },
  "explainer": {
   "setting": "neutral",
   "nid": "7.12",
   "name": "Penetration testing",
   "what": {
-   "answer": "A penetration test is a scoped, written-permission attempt by an independent expert to break into a service the way a real attacker would, ending in a report of what they found and how serious each finding is.",
+   "answer": "A penetration test is a scoped, written-permission attempt by an independent expert to break into a product the way a real attacker would, ending in a report of what they found and how serious each finding is.",
    "category": "It is an outside service a team hires, usually once a year or before a major launch.",
    "analogy": "It is like a financial audit: an independent party tests your controls and reports what failed, but the books are still yours to keep in order every day.",
    "analogy_breaks": "An auditor reads records, but a tester actively attacks the live system, so the rules of what they may touch must be agreed in writing first."
@@ -54,11 +54,11 @@
     },
     {
      "label": "Outside tester",
-     "relation": "attacks the service",
+     "relation": "attacks the product",
      "side": "right"
     },
     {
-     "label": "Public service",
+     "label": "External product",
      "relation": "is the target",
      "side": "right"
     },
@@ -70,7 +70,7 @@
    ]
   },
   "why": {
-   "answer": "Without it, weaknesses in public services are found first by real attackers rather than by a hired tester.",
+   "answer": "Without it, weaknesses in external products are found first by real attackers rather than by a hired tester.",
    "paragraphs": [
     "The team checks its own work: code review, dependency alerts, automated scans. But people miss the flaws they did not imagine, and scanners miss flaws in business logic. A scanner will not notice that changing one number in a booking address shows someone else's booking. A skilled tester often will, because they think about how the pieces fit together.",
     "A test also gives evidence. Leaders, auditors, investors and large customers can see that an independent expert tried to break in and what happened. The UK's National Cyber Security Centre describes it as similar to a financial audit, and also warns of its limit: a clean result covers only the problems known about when the test was run."
@@ -84,13 +84,13 @@
    "costs": [
     "Outside testers cost money, usually priced by the day",
     "Contracting takes weeks, so it must be planned ahead",
-    "The test can disrupt a live service if the scope is careless"
+    "The test can disrupt a live product if the scope is careless"
    ],
    "before": "A customer finds that any travel manager can raise the company's spending limit, and nobody can say whether someone already did.",
    "after": "A tester finds the same flaw weeks before launch, and it is fixed and retested."
   },
   "who": {
-   "answer": "The security lead decides which services are tested and how often, the tech lead manages each test, an outside firm carries it out, developers fix the findings, and the business owner accepts any risk left open.",
+   "answer": "The security lead decides which products are tested and how often, the tech lead manages each test, an outside firm carries it out, developers fix the findings, and the business owner accepts any risk left open.",
    "personas": [
     {
      "role": "Tech lead",
@@ -102,7 +102,7 @@
     {
      "role": "Security lead",
      "icon": "bug",
-     "interaction": "decides which services are tested, approves each scope and can stop a test",
+     "interaction": "decides which products are tested, approves each scope and can stop a test",
      "cares": "That the tester stays in scope and real data is not touched.",
      "frequency": "Each test"
     },
@@ -124,7 +124,7 @@
      "role": "Business owner",
      "icon": "building",
      "interaction": "approves the launch and accepted risks",
-     "cares": "Knowing the service is safe enough to open.",
+     "cares": "Knowing the product is safe enough to open.",
      "frequency": "Each test"
     }
    ]
@@ -196,33 +196,33 @@
    ],
    "walk": [
     "The team writes down exactly what is in [[scope|scope]]: which web addresses, which APIs, which mobile apps, which user roles. Anything not listed is off limits.",
-    "The [[rules-of-engagement|rules of engagement]] say how the tester may work: no attacks that could take the service down, no tricking staff, which hours, and who to call if something breaks.",
+    "The [[rules-of-engagement|rules of engagement]] say how the tester may work: no attacks that could take the product down, no tricking staff, which hours, and who to call if something breaks.",
     "Security staff and procurement approve the contract. Many teams look for testers accredited by a body such as CREST, which certifies testing firms. The team creates test accounts, often in a staging copy so real customer data is not touched. A short, agreed check of production's own settings, such as exposed admin pages, is often included.",
-    "The tester spends an agreed number of days attacking the service, typically following a method such as the [[wstg|OWASP Web Security Testing Guide]] and using tools such as Burp Suite and ZAP.",
+    "The tester spends an agreed number of days attacking the product, typically following a method such as the [[wstg|OWASP Web Security Testing Guide]] and using tools such as Burp Suite and ZAP.",
     "If they find something critical, they call the tech lead the same day instead of waiting for the report.",
     "The report lists each finding with its risk, how to reproduce it, and a suggested fix.",
     "Each finding becomes an issue with a deadline set by severity under the team's vulnerability response rules.",
     "The tester checks the fixes in a short [[retest|retest]], and the final report shows which findings are closed."
    ],
    "edge_cases": [
-    "What if the service is hosted by a vendor or cloud platform? The team checks the provider's testing policy and gets the vendor's written agreement before their systems are tested.",
+    "What if the product is hosted by a vendor or cloud platform? The team checks the provider's testing policy and gets the vendor's written agreement before their systems are tested.",
     "What if the tester breaks something? The rules name a contact who can stop the test at once.",
     "What if there is no budget this year? Teams often run free automated scans such as ZAP in the pipeline and plan a test for the next budget cycle."
    ]
   },
   "when": {
-   "answer": "It fits before a major public launch, after a big change to a public service, and on a regular cycle, often yearly, for services holding personal data.",
+   "answer": "It fits before a major public launch, after a big change to an external product, and on a regular cycle, often yearly, for products holding personal data.",
    "fit": [
-    "Public services with sign-in or personal data",
-    "Services that take payments",
-    "Big redesigns of how a service handles accounts or files",
+    "External products with sign-in or personal data",
+    "Products that take payments",
+    "Big redesigns of how a product handles accounts or files",
     "When a customer, investor or auditor asks for independent evidence"
    ],
    "nofit": [
     "Internal prototypes with fake data",
     "Finding routine known flaws, which automated scanning does more cheaply"
    ],
-   "alternative": "Between tests, the team runs automated [[dast|dynamic scanning]] with a tool such as ZAP on every release, and some public services also run a [[bug-bounty|bug bounty]]."
+   "alternative": "Between tests, the team runs automated [[dast|dynamic scanning]] with a tool such as ZAP on every release, and some external products also run a [[bug-bounty|bug bounty]]."
   },
   "example": {
    "answer": "A five-day test of Larkway's scheduled rides for business found a flaw that let a travel manager raise their company's own spending limit, and it was fixed and retested before launch.",
@@ -346,6 +346,10 @@
    {
     "date": "2026-12-30",
     "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
    }
   ]
  },
@@ -406,7 +410,7 @@
   "in_place": [
    {
     "kind": "Written rule",
-    "text": "Which services get an outside test and when: before a public service with personal data launches, then yearly or after a major change."
+    "text": "Which products get an outside test and when: before an external product with personal data launches, then yearly or after a major change."
    },
    {
     "kind": "Record",
@@ -426,9 +430,9 @@
    }
   ],
   "status": {
-   "have": "Every public service with personal data has had an independent test within the past year and since its last major change. Findings are fixed on schedule and retested, or accepted by the business owner.",
-   "partial": "A test is booked or has been done, but it is over a year old, missed a service or a major change, or left findings open past their deadline.",
-   "missing": "No outsider has tested your public services, and no test is planned."
+   "have": "Every external product with personal data has had an independent test within the past year and since its last major change. Findings are fixed on schedule and retested, or accepted by the business owner.",
+   "partial": "A test is booked or has been done, but it is over a year old, missed a product or a major change, or left findings open past their deadline.",
+   "missing": "No outsider has tested your external products, and no test is planned."
   },
   "proof": [
    {
@@ -442,8 +446,8 @@
     "when": "Every 6 months"
    },
    {
-    "look_at": "Scope against services",
-    "how": "Compare your current public services and their riskiest parts with what the last test covered and when. Nothing important was left out.",
+    "look_at": "Scope against products",
+    "how": "Compare your current external products and their riskiest parts with what the last test covered and when. Nothing important was left out.",
     "when": "Every 6 months"
    }
   ],

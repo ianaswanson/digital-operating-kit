@@ -26,14 +26,14 @@
   "open_source": [
    "Wazuh (GPL 2.0, with its analysis engine under AGPL 3.0), security event collection"
   ],
-  "decision": "Choose which actions to record, how long to keep the records, and who can read them. The usual default is audit events written by each service (who, which record, what action, when), kept apart from debug logs and stored with platform and code host audit logs in tamper-proof storage for a year or more, readable by security. Low-risk services may need only the platform logs. The tradeoff: recording more, for longer, answers more questions, but storage costs grow and personal data in the records cannot be erased early."
+  "decision": "Choose which actions to record, how long to keep the records, and who can read them. The usual default is audit events written by each product (who, which record, what action, when), kept apart from debug logs and stored with platform and code host audit logs in tamper-proof storage for a year or more, readable by security. Low-risk products may need only the platform logs. The tradeoff: recording more, for longer, answers more questions, but storage costs grow and personal data in the records cannot be erased early."
  },
  "explainer": {
   "setting": "neutral",
   "name": "Audit trail",
   "what": {
    "answer": "An audit trail is a protected record of who viewed, changed, exported or deleted a record, and of every admin action, kept long enough that it can be used as evidence.",
-   "category": "It is a feature built into each service plus a safe place to store the records. It sits next to ordinary [[logging|logging]] but has a different job: logs help fix bugs, the audit trail proves what people did.",
+   "category": "It is a feature built into each product plus a safe place to store the records. It sits next to ordinary [[logging|logging]] but has a different job: logs help fix bugs, the audit trail proves what people did.",
    "analogy": "It is like the sign-out sheet and camera at a records room door, kept in a locked cabinet that even the room's manager cannot edit.",
    "analogy_breaks": "A sign-out sheet only records who entered, but an audit trail records each action on each record, which is far more detail."
   },
@@ -41,7 +41,7 @@
    "center": "Audit trail",
    "boxes": [
     {
-     "label": "Our service",
+     "label": "Our product",
      "relation": "writes audit events",
      "side": "left"
     },
@@ -71,7 +71,7 @@
    "answer": "Without it, when data leaks or a record is wrongly changed, nobody can show who did it or when, so investigations stall and promises to customers or regulators are broken.",
    "paragraphs": [
     "Picture a message from a customer: their account details were changed and they did not do it. Who touched it? Debug logs might show the server handled a request, but not which staff member opened the record, what they changed, or whether they downloaded it. Debug logs are also deleted after a few days or weeks, and anyone with admin rights can clear them.",
-    "An audit trail answers those questions. It records the person, the action, the record and the time, and stores them where nobody, including admins, can quietly edit or delete them. It has to be designed in from the start. A service that never recorded who viewed a record cannot recover that history later."
+    "An audit trail answers those questions. It records the person, the action, the record and the time, and stores them where nobody, including admins, can quietly edit or delete them. It has to be designed in from the start. A product that never recorded who viewed a record cannot recover that history later."
    ],
    "gains": [
     "Evidence for investigations, disputes, audits and records requests",
@@ -88,7 +88,7 @@
    "after": "A search returns the name, the field changed and the exact minute."
   },
   "who": {
-   "answer": "The security lead decides what is recorded, for how long and who can read it. The platform lead sets up the storage, developers add events to each service, and security, legal and support staff use the results.",
+   "answer": "The security lead decides what is recorded, for how long and who can read it. The platform lead sets up the storage, developers add events to each product, and security, legal and support staff use the results.",
    "personas": [
     {
      "role": "Platform lead",
@@ -128,9 +128,9 @@
    ]
   },
   "how": {
-   "answer": "Each service writes a structured event for every sensitive action, the hosting platforms and code host record admin actions, and all of it is copied to storage that blocks edits and deletes until the retention period ends.",
+   "answer": "Each product writes a structured event for every sensitive action, the hosting platforms and code host record admin actions, and all of it is copied to storage that blocks edits and deletes until the retention period ends.",
    "zones": [
-    "Service",
+    "Product",
     "Platforms",
     "Protected storage"
    ],
@@ -186,8 +186,8 @@
     }
    ],
    "walk": [
-    "A staff member opens a customer record in the team's service.",
-    "The service writes an audit event: the person's account, the action, the record ID, the time and where the request came from. Changes also record the old and new values of the fields that changed. The event is saved with the change itself, so a change cannot succeed without its record.",
+    "A staff member opens a customer record in the team's product.",
+    "The product writes an audit event: the person's account, the action, the record ID, the time and where the request came from. Changes also record the old and new values of the fields that changed. The event is saved with the change itself, so a change cannot succeed without its record.",
     "The hosting platforms and the code host keep their own [[platform-audit-log|audit logs]] of admin actions, such as someone changing database access or adding a member.",
     "Platforms keep these logs for a limited time, and some only on higher-priced plans, so the team copies them out, by streaming or a scheduled export.",
     "Everything lands in storage with an [[immutable-storage|immutable]] policy. Once the policy is locked, nobody, not even an admin, can edit or delete the records before the period ends. The copy lives in a separate account run by different admins (often security), in a mode no one can override, and switching off any audit log raises an alert.",
@@ -195,26 +195,26 @@
     "When the retention period agreed with the privacy lead or legal counsel ends, the records are deleted, unless legal has told the team to keep them for a lawsuit or investigation, called a legal hold."
    ],
    "edge_cases": [
-    "What about read actions? Most platform audit logs record admin changes, not who read which row of data. The service itself must record who viewed sensitive records.",
+    "What about read actions? Most platform audit logs record admin changes, not who read which row of data. The product itself must record who viewed sensitive records.",
     "What if an AI agent makes the change? The agent runs under its own identity, so the event names the agent and the person who started it.",
-    "What if the platform's audit log is only on a higher plan? The service's own audit events still cover what users do. The team records the gap for admin actions and decides whether it is acceptable.",
+    "What if the platform's audit log is only on a higher plan? The product's own audit events still cover what users do. The team records the gap for admin actions and decides whether it is acceptable.",
     "Who watches these records for an attack in progress? That is a separate job, covered in Security monitoring and detection (7.14)."
    ]
   },
   "when": {
-   "answer": "It belongs in any service that holds personal or sensitive data, or that staff can use to change records that matter.",
+   "answer": "It belongs in any product that holds personal or sensitive data, or that staff can use to change records that matter.",
    "fit": [
     "Customer accounts, case files, payments and anything with personal data",
     "Admin actions on hosting, database and code platforms",
     "Data exports and bulk downloads",
-    "Services an auditor, regulator or court might ask about",
+    "Products an auditor, regulator or court might ask about",
     "Business customers whose admins want to see and export their own account's activity"
    ],
    "nofit": [
     "Public pages with no sign-in and no personal data",
     "Short-lived test environments with fake data"
    ],
-   "alternative": "For low-risk services, the platforms' built-in [[platform-audit-log|audit logs]], exported and kept for a year, are often enough without custom audit events."
+   "alternative": "For low-risk products, the platforms' built-in [[platform-audit-log|audit logs]], exported and kept for a year, are often enough without custom audit events."
   },
   "example": {
    "answer": "A disputed change to a business customer's ride budget was settled in an hour because the audit trail showed who changed it, when and why.",
@@ -340,6 +340,10 @@
    {
     "date": "2027-01-01",
     "change": "The privacy lead, not the records lead, now advises on retention here: the records lead is a government role."
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
    }
   ]
  },
@@ -404,7 +408,7 @@
    },
    {
     "kind": "Setting",
-    "text": "Each service with personal or sensitive data records who viewed, changed, exported or deleted a record, and when. An agent's action also names the person who started it."
+    "text": "Each product with personal or sensitive data records who viewed, changed, exported or deleted a record, and when. An agent's action also names the person who started it."
    },
    {
     "kind": "Setting",
@@ -420,15 +424,15 @@
    }
   ],
   "status": {
-   "have": "Services with sensitive data record every view, change, export and deletion. Those records and all admin actions are kept for the agreed period in storage nobody can alter. Low-risk services keep at least the platform logs.",
-   "partial": "There is a rule or some recording, but certain services or actions are left out, often views, or the records can be altered or are deleted too early.",
+   "have": "Products with sensitive data record every view, change, export and deletion. Those records and all admin actions are kept for the agreed period in storage nobody can alter. Low-risk products keep at least the platform logs.",
+   "partial": "There is a rule or some recording, but certain products or actions are left out, often views, or the records can be altered or are deleted too early.",
    "missing": "Nobody has decided what to record. All you have is debug logs and whatever the platforms keep by default."
   },
   "proof": [
    {
     "look_at": "A traced test record",
     "how": "With a test account, view, change, export and delete a made-up record. Someone else then finds all four actions, with who and when, using only the audit trail.",
-    "when": "Every 3 months, a different service each time"
+    "when": "Every 3 months, a different product each time"
    },
    {
     "look_at": "A refused deletion",
@@ -441,7 +445,7 @@
     "when": "Every 6 months"
    }
   ],
-  "proof_example": "Three of four test actions were found within ten minutes. The view was missing, so the service now records it. The admin's attempts to edit and delete a test entry were both refused."
+  "proof_example": "Three of four test actions were found within ten minutes. The view was missing, so the product now records it. The admin's attempts to edit and delete a test entry were both refused."
  },
  "see_also": [
   {
