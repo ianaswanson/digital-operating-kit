@@ -6,7 +6,7 @@
  "step": "AI agents",
  "importance": "Important",
  "name": "Register of agents and risk tiers",
- "what": "Every background agent has an owner, a purpose, a risk tier (read, open pull requests, merge, deploy) and an off switch",
+ "what": "Every background agent has an owner, a purpose, a risk tier and an off switch. Coding agents: read, open pull requests, merge, deploy. Agents in other tools: read, draft for a person, send or change, spend money",
  "needed_by": "First 90 days",
  "owner_role": "Tech lead",
  "notes": "Local agents on laptops are invisible to the rest of the team",
@@ -16,7 +16,7 @@
  },
  "card": {
   "story": "As a platform lead, I want every background agent registered with an owner, purpose, risk tier and off switch so that no agent runs unseen or unstoppable.",
-  "description": "An agent register lists every agent that runs without a person watching, what it can do and who answers for it. Risk tiers range from read only to deploy, and each has a way to stop it.",
+  "description": "An agent register lists every agent that runs without a person watching, what it can do and who answers for it. Risk tiers range from read only to deploy, and each has a way to stop it. Agents that work in other tools, such as email, tickets and customer records, get a second ladder: read, draft for a person, send or change, spend money.",
   "common": [
    "Agent register in a shared list or a repository",
    "Inventory of apps and bots on the code host, for example GitHub Apps or GitLab service accounts",
@@ -24,7 +24,7 @@
    "Agent Card template from Agentic CoE (CC BY 4.0), one page per agent"
   ],
   "open_source": [],
-  "decision": "The choice is where the register lives and which agents must be on it. The usual default is a file in a shared repository with owner, purpose, risk tier, data it can see, identity and how to stop it, and a rule that nothing runs unattended without an entry. A vendor's agent registry can replace the file once there are too many agents to track by hand. The tradeoff: a file is free and simple but only as honest as the people filling it in, while a registry finds agents by itself but only on the systems it can see."
+  "decision": "The choice is where the register lives and which agents must be on it. Also choose whether agents that work outside code, in tools such as email, tickets and customer records, get tiers of their own. A common ladder is read, draft for a person, send or change, spend money. The usual default is a file in a shared repository with owner, purpose, risk tier, data it can see, identity and how to stop it, and a rule that nothing runs unattended without an entry. A vendor's agent registry can replace the file once there are too many agents to track by hand. The tradeoff: a file is free and simple but only as honest as the people filling it in, while a registry finds agents by itself but only on the systems it can see."
  },
  "explainer": {
   "setting": "neutral",
@@ -70,7 +70,7 @@
    "answer": "Without it, agents multiply quietly, nobody can say what is running or what it can touch, and when one misbehaves nobody knows who owns it or how to stop it.",
    "paragraphs": [
     "Background agents are easy to start. A developer sets one up to triage issues, a data engineer schedules one to refresh a report, someone else leaves one running overnight to fix tests. Each is reasonable. A year later there are fifteen, some with access nobody remembers granting. Agents running on personal laptops are invisible to everyone else unless they are written down.",
-    "[[risk-tier|Risk tiers]] make the register useful. A common ladder for coding agents is: read only, can open [[pull-request|pull requests]], can merge, can deploy. Each step up needs more review, a narrower purpose and a tested [[kill-switch|off switch]]. Power over code is not the only risk, so an agent moves up a tier if it can see private data, read content from outsiders, or send messages. The tier guides what the agent's identity may do, so the register and the permissions match. The [[nist-ai-rmf|NIST framework's]] Govern function asks organizations to keep this kind of inventory, with a named person responsible, and to plan how systems are retired."
+    "[[risk-tier|Risk tiers]] make the register useful. A common ladder for coding agents is: read only, can open [[pull-request|pull requests]], can merge, can deploy. Each step up needs more review, a narrower purpose and a tested [[kill-switch|off switch]]. Power over code is not the only risk, so an agent moves up a tier if it can see private data or read content from outsiders. An agent that sends messages or changes records outside code goes on the second ladder. The tier guides what the agent's identity may do, so the register and the permissions match. The [[nist-ai-rmf|NIST framework's]] Govern function asks organizations to keep this kind of inventory, with a named person responsible, and to plan how systems are retired."
    ],
    "gains": [
     "Anyone can see every running agent and who owns it",
@@ -113,7 +113,7 @@
     {
      "role": "Security lead",
      "icon": "shield",
-     "interaction": "signs off merge and deploy tiers",
+     "interaction": "signs off the top two tiers of each ladder",
      "cares": "Seeing everything that can change production.",
      "frequency": "Quarterly"
     },
@@ -144,7 +144,7 @@
      "zone": 0,
      "icon": "flag",
      "title": "Assign a tier",
-     "detail": "1 read, 2 PRs, 3 merge, 4 deploy",
+     "detail": "Code or other tools: tiers 1 to 4",
      "arrow": "review",
      "person": "Tech lead assigns"
     },
@@ -187,17 +187,18 @@
    ],
    "walk": [
     "The owner adds an entry: who owns it, what it does, what starts it, what data it can see.",
-    "The tech lead assigns a [[risk-tier|risk tier]], from read only up to deploy, based on what the agent could break. Access to private data, content from outsiders or a way to send messages moves it up.",
+    "The tech lead assigns a [[risk-tier|risk tier]], from read only up to deploy, or up to spending money in other tools, based on what the agent could break. Access to private data or content from outsiders moves it up.",
     "The platform lead builds the agent's identity with permissions no higher than its tier allows, and adds branch rules where the code host's permissions cannot separate opening a change from merging it.",
     "Before the agent starts, the owner tests its [[kill-switch|off switch]], for example disabling its identity and confirming it stops.",
-    "Agents at the merge or deploy tiers also need security sign-off and a stronger reason to exist. Even then, an agent never merges its own work, only changes that people have already approved (item 11.3).",
+    "Agents at the top two tiers of either ladder also need security sign-off and a stronger reason to exist. Even then, an agent never merges its own work, only changes that people have already approved (item 11.3).",
     "Each week, activity logs are compared with the register, and any agent that ran without an entry is flagged.",
     "Each quarter, owners confirm each agent is still needed. Unused agents are retired, and their entries are kept for the retention period."
    ],
    "edge_cases": [
     "What about a developer's interactive agent session? It is not registered, because a person is watching. The register is for agents that run unattended.",
     "What if an agent's job grows? Its tier is reviewed again before its permissions change.",
-    "What if the owner leaves? The leaving checklist includes a search of the register, so a new owner is named or the agent is stopped by the person's last day. The quarterly review catches any that were missed."
+    "What if the owner leaves? The leaving checklist includes a search of the register, so a new owner is named or the agent is stopped by the person's last day. The quarterly review catches any that were missed.",
+    "What about an agent that works outside code, in email, tickets or customer records? It gets a tier from a second ladder: read, draft for a person to send, send or change by itself, spend money. The top two need the same security sign-off as merge and deploy."
    ]
   },
   "when": {
@@ -219,7 +220,7 @@
    "story": [
     "Larkway's register listed six agents, from a read-only report checker to a tier 2 agent that opens pull requests for dependency updates.",
     "In the weekly comparison, the activity logs showed a seventh agent running at night under a [[service-account|service account]]. It was not in the register.",
-    "Omar, the tech lead, traced it to an experiment a former contractor had set up to fix failing tests overnight. The service account could deploy to the test environment for the scheduled rides booking product, which made it tier 4 in practice.",
+    "Omar, the tech lead, traced it to an experiment a former contractor had set up to fix failing tests overnight. The service account could deploy to the test environment for the business booking product, which made it tier 4 in practice.",
     "The platform lead disabled the account the same morning. The team decided the job was useful, re-created it as a tier 2 agent that only opens pull requests, registered it with an owner, and tested its off switch.",
     "Without the register, the agent would have kept running with deploy access and no owner, until something it deployed went wrong."
    ],
@@ -251,7 +252,7 @@
     "slug": "risk-tier",
     "term": "Risk tier",
     "def": "A level that says how much harm an agent could do, which sets how much review it needs and what access it gets.",
-    "example": "for example, read only, open pull requests, merge, deploy"
+    "example": "for example, read only, open pull requests, merge, deploy for coding agents"
    },
    {
     "slug": "agent-365",
@@ -340,6 +341,10 @@
    },
    {
     "date": "2027-01-01",
+    "change": "Adds a second risk ladder for agents that work in other tools: read, draft for a person, send or change, spend money"
+   },
+   {
+    "date": "2027-01-01",
     "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
    }
   ]
@@ -385,7 +390,8 @@
   ],
   "key_questions": [
    "Which agents run, who owns them, and how risky are they?",
-   "When was each last reviewed?"
+   "When was each last reviewed?",
+   "Which agents can send, change or spend without a person, and who signed that off?"
   ],
   "signs": [
    "Every agent is registered with an owner and tier",
@@ -404,11 +410,11 @@
    },
    {
     "kind": "Written rule",
-    "text": "Nothing runs unattended without an entry. The tech lead assigns the tier, from read only up to deploy, and permissions never go above it."
+    "text": "Nothing runs unattended without an entry. The tech lead assigns the tier, from read only up to deploy, or up to spending money for agents in other tools, and permissions never go above it."
    },
    {
     "kind": "People",
-    "text": "Security signs off on agents at the merge and deploy tiers. Even then, an agent never merges its own work (11.3)."
+    "text": "Security signs off on agents at the merge and deploy tiers, and on agents that send, change or spend in other tools. Even then, an agent never merges its own work (11.3)."
    },
    {
     "kind": "Setting",
@@ -437,7 +443,7 @@
    },
    {
     "look_at": "Tiers against access",
-    "how": "Compare what each agent's identity is allowed to do with its tier. None can do more, and merge or deploy agents have a security sign-off.",
+    "how": "Compare what each agent's identity is allowed to do with its tier. None can do more, and agents at the top two tiers of either ladder have a security sign-off.",
     "when": "Every 6 months"
    }
   ],

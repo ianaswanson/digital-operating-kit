@@ -204,7 +204,7 @@
    ],
    "edge_cases": [
     "What if one deploy skews the month? Look at three-month trends, and note unusual events in the summary.",
-    "What if someone asks for numbers per person? [[dora|DORA]]'s guide says the measures apply to one product at a time and are for improving over time, not competing. Per-person scores invite gaming and hide the real causes.",
+    "What if someone asks for numbers per person? [[dora|DORA]]'s guide says the measures apply to one application or service at a time and are for improving over time, not competing. Per-person scores invite gaming and hide the real causes.",
     "What if the numbers look good but customers still wait? The clock starts when code is committed, so waiting for a decision or design does not show. Track how long items take on the work board too."
    ]
   },
@@ -226,7 +226,7 @@
   "example": {
    "answer": "The monthly look showed rising rework on Larkway's business booking product, which led the team to fix its test copy and bring rework back down.",
    "story": [
-    "The team deployed the scheduled rides for business product several times a week. In the June review, [[deployment-frequency|deployment frequency]] looked fine, but [[rework-rate|rework rate]] had climbed: one in three deploys was an unplanned fix for a production problem.",
+    "The team deployed the business booking product several times a week. In the June review, [[deployment-frequency|deployment frequency]] looked fine, but [[rework-rate|rework rate]] had climbed: one in three deploys was an unplanned fix for a production problem.",
     "The tech lead traced the fix deploys. Most followed changes to the price step. In the test copy, a stand-in for the AI price model never returned a high estimate, so the path that sends high prices to a person for review was never exercised before release.",
     "The team agreed on one change: make the stand-in return a spread of prices, including high ones, and add an automated test for the review path. A developer did it in the next cycle.",
     "By August, [[rework-rate|rework rate]] was back to about one in ten, and the summary to the CTO showed the trend with the reason.",

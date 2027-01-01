@@ -1,0 +1,436 @@
+{
+ "id": "C256",
+ "number": "1.26",
+ "previous_numbers": [],
+ "area": "Product",
+ "step": "Stay or leave",
+ "importance": "Useful",
+ "name": "When customers leave or go quiet",
+ "what": "What a customer can take when they stop, what happens to accounts nobody uses, how someone moves to a smaller plan, and who learns why people left",
+ "needed_by": "First 90 days",
+ "owner_role": "Product lead",
+ "notes": "Personal data requests (8.11) is one person and the law. Billing (1.18) stops the payment. Fair choices (2.23) keeps the cancel screen honest. Product retirement (1.14) is the team ending the product. This is the customer ending it",
+ "risk": {
+  "level": "Medium",
+  "text": "A customer that ends cannot get its records out, old accounts keep personal data nobody is watching, and the group never learns why people left, so the same reasons keep costing it customers."
+ },
+ "card": {
+  "story": "As a customer's administrator, I want to take our records with us when we stop, and to move to a smaller plan when we need less, so that leaving or shrinking is not a fight.",
+  "description": "One page of rules for the end of a customer's time with the product. It says what a customer organization can download and for how long after it ends, when unused accounts are closed and how their owners are warned, how to move to a smaller plan, and who reads the reasons people give for leaving.",
+  "common": [
+   "A self-service export of the customer's records, for example CSV files and PDF invoices",
+   "A read-only period after an account ends, with the last day shown",
+   "A written time limit for unused accounts, such as the two years Google and Microsoft set for personal accounts",
+   "Plan changes and credits in the billing tool, for example Stripe Billing or Chargebee",
+   "One optional question on the closing screen, read every month"
+  ],
+  "open_source": [
+   "Formbricks (AGPL 3.0 core), in-product surveys",
+   "LimeSurvey (GPL 2.0 or later), surveys"
+  ],
+  "decision": "Choose what a leaving customer can take, what happens to unused accounts, and who learns from the reasons. The usual default is that a customer organization can export its records in a common format for a set time after it ends, unused accounts are closed after notice, and leaving customers are asked one short question whose answers a named person reads each month. A team of three can send the export by hand. The tradeoff: a full export and an easy way down cost work and make leaving simple, but a hard exit brings complaints and disputes, and accounts nobody uses keep personal data at risk."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "1.26",
+  "name": "When customers leave or go quiet",
+  "what": {
+   "answer": "It is the set of rules for the end of a customer's time with a product: what they can take and for how long, what happens to accounts nobody uses, how they move to a smaller plan, and who learns why they left.",
+   "category": "It is a product policy with a few screens and scheduled jobs behind it. Its neighbors cover other parts of leaving: one person's right to their own data (8.11), an honest cancel screen (2.23), stopping the payment (1.18), and the team ending a product (1.14).",
+   "analogy": "It is like moving out of a rented apartment: a set time to collect your things, a rule for anything left behind, and a short talk about why you are going.",
+   "analogy_breaks": "A landlord can see an empty apartment, while an unused account looks like any other until someone checks."
+  },
+  "context": {
+   "center": "Leaving rules",
+   "boxes": [
+    {
+     "label": "Customers",
+     "relation": "leave or go quiet",
+     "side": "left"
+    },
+    {
+     "label": "Billing",
+     "relation": "stops the charge",
+     "side": "left"
+    },
+    {
+     "label": "Retention schedule",
+     "relation": "sets what is kept",
+     "side": "left"
+    },
+    {
+     "label": "Privacy lead",
+     "relation": "approves the rules",
+     "side": "right"
+    },
+    {
+     "label": "Roadmap",
+     "relation": "uses the reasons",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, a customer that ends cannot get its records out, unused accounts keep personal data nobody is watching, and the group never learns why people left.",
+   "paragraphs": [
+    "Most teams design how a customer starts, and few design how one ends. The gap shows when a customer organization closes its account and then needs its records for an audit. If nobody decided what it can take, support builds an export by hand or says no.",
+    "Quiet customers are the other half. A [[dormant-account|dormant account]] still holds names, email addresses and sometimes a saved payment method, and nobody signs in to notice if a stranger gets in."
+   ],
+   "gains": [
+    "A leaving customer gets its records without a support ticket",
+    "Less personal data sits in accounts nobody uses",
+    "The reasons people leave reach whoever plans the product"
+   ],
+   "costs": [
+    "The export and the way down to a smaller plan take work to build and keep",
+    "An easy exit makes leaving simple, and some customers will take it"
+   ]
+  },
+  "who": {
+   "answer": "The product lead decides the rules and keeps them working, the privacy lead approves them, and support, developers, the business owner and legal counsel help.",
+   "personas": [
+    {
+     "role": "Product lead",
+     "icon": "list",
+     "interaction": "writes the rules and reads the reasons",
+     "cares": "That leaving is fair and the team learns from it.",
+     "frequency": "Every month"
+    },
+    {
+     "role": "Privacy lead",
+     "icon": "shield",
+     "interaction": "approves what is kept and deleted",
+     "cares": "That no personal data outlives its purpose.",
+     "frequency": "When the rules change"
+    },
+    {
+     "role": "Support lead",
+     "icon": "chat",
+     "interaction": "answers customers who are leaving",
+     "cares": "A written rule to point to.",
+     "frequency": "A few times a month"
+    },
+    {
+     "role": "Developer",
+     "icon": "code",
+     "interaction": "builds the export and the closing job",
+     "cares": "That deletion reaches every copy.",
+     "frequency": "When built or changed"
+    },
+    {
+     "role": "Users and customers",
+     "icon": "building",
+     "interaction": "take their records or say why they left",
+     "cares": "Getting their own records without a fight.",
+     "frequency": "Once, at the end"
+    }
+   ]
+  },
+  "how": {
+   "answer": "The product lead writes one page of rules, the privacy lead approves it, the product applies it when a customer leaves or goes quiet, and a named person reads the reasons each month.",
+   "zones": [
+    "Rules",
+    "Product",
+    "Review"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "doc",
+     "title": "Write the rules",
+     "detail": "One page, four questions"
+    },
+    {
+     "zone": 0,
+     "icon": "shield",
+     "title": "Get approval",
+     "detail": "What is kept, deleted and when",
+     "arrow": "draft",
+     "person": "Privacy lead approves"
+    },
+    {
+     "zone": 1,
+     "icon": "list",
+     "title": "Offer the export",
+     "detail": "CSV and PDFs, for a set time",
+     "arrow": "customer ends"
+    },
+    {
+     "zone": 1,
+     "icon": "money",
+     "title": "Offer a way down",
+     "detail": "Smaller plan, from the next bill",
+     "arrow": "needs less"
+    },
+    {
+     "zone": 1,
+     "icon": "chat",
+     "title": "Ask one question",
+     "detail": "Optional; cancel stays in view",
+     "arrow": "on leaving"
+    },
+    {
+     "zone": 1,
+     "icon": "clock",
+     "title": "Close unused ones",
+     "detail": "Notice first, then closed",
+     "arrow": "no use"
+    },
+    {
+     "zone": 1,
+     "icon": "database",
+     "title": "Delete on schedule",
+     "detail": "As the retention schedule says",
+     "arrow": "time is up"
+    },
+    {
+     "zone": 2,
+     "icon": "chart",
+     "title": "Read the reasons",
+     "detail": "Counted by type, sent to planning",
+     "arrow": "each month",
+     "person": "Product lead reads"
+    }
+   ],
+   "walk": [
+    "The product lead writes one page: what a leaving customer can take and for how long, when an unused account is closed, how someone moves to a smaller plan, and who reads the reasons. The business owner and legal counsel check it against customer contracts.",
+    "The privacy lead approves what is kept, what is deleted and when. Records the retention schedule (8.12) says to keep, such as invoices, stay.",
+    "When a customer organization ends its account, its admins can download its records in a common format, such as [[csv|CSV]] files. The account stays [[read-only|read-only]] for the [[export-window|export window]].",
+    "A customer who needs less can [[downgrade|downgrade]]. The page says when the lower price starts.",
+    "On the way out, the product asks one short question about why. Answering is optional, and the cancel button stays in view (2.23).",
+    "A scheduled job finds each [[dormant-account|dormant account]]. The owner gets notice more than once, with an easy way to keep the account, before it is closed.",
+    "When the [[export-window|export window]] ends, or an unused account is closed, personal data is deleted from every system that holds it (8.11).",
+    "Once a month, the named person counts the reasons by type and brings the main ones to whoever ranks the work (1.5)."
+   ],
+   "edge_cases": [
+    "What if a law or a contract sets the terms? Then that is the least the group must do. For example, the EU's GDPR says a company that handles personal data for a business customer deletes or returns it, as the customer chooses, when the service ends. The EU Data Act gives a customer switching cloud services at least 30 calendar days to retrieve its data. Brazil's data protection law says personal data is erased once its use ends, unless an exception applies, such as a legal duty to keep it.",
+    "How long without use is too long? There is no single answer. Some large consumer services, for example Google and Microsoft, say they may close a personal account after two years without use.",
+    "What if the product is free? There is no plan to shrink and no payment to stop. The other questions still apply."
+   ]
+  },
+  "when": {
+   "answer": "It fits any product where outside users have accounts, most of all where customers are organizations, pay, or keep records they will need later.",
+   "fit": [
+    "Customers are organizations with records they must keep, such as invoices",
+    "Accounts hold personal data and cost nothing to leave open",
+    "Customers leave and nobody can say why"
+   ],
+   "nofit": [
+    "A product with no accounts, such as a public information site",
+    "Tools only the group's own staff use, whose leaving is offboarding (7.11)"
+   ],
+   "alternative": "A very small product can handle each leaving customer by hand: send the records on request and ask why in an email."
+  },
+  "example": {
+   "answer": "At Larkway, one company's request for its rides after closing led to a page of rules, an export and a monthly reading of reasons.",
+   "story": [
+    "In April, a company closes its Larkway for Business account with the close account button in settings. A week later its travel manager emails support: the finance team needs a list of every ride for an audit, and nobody there can sign in anymore. Jess, the developer, spends half a day pulling the rides by hand.",
+    "In May, Priya, the product lead, writes one page. A company that closes its account can sign in [[read-only|read-only]] for 60 days and download its rides as a [[csv|CSV]] file and its invoices as PDFs. After that [[export-window|export window]], traveler names and trip details are deleted unless a legal hold applies, and invoices stay for the tax period. The privacy lead approves the page. The export goes live in June.",
+    "The Business plan has no monthly fee, so a [[dormant-account|dormant account]] costs a company nothing. The page says that after 12 months with no booking, the company's admins get two emails, 30 days and 7 days ahead, each with a button to keep the account, and then it is closed. With only one Business plan, there is nothing to [[downgrade|downgrade]] to.",
+    "The close screen gets one optional question about the main reason for leaving. Priya reads the answers with the support lead on the first Monday of each month. By September, 14 companies have closed. Six chose \"we need to book for groups\", three chose price, two had merged or shut down, and three gave no reason. That count is part of why group bookings move into the next cycle.",
+    "Without the page, each leaving company could have cost a developer half a day, and nobody would have counted the six votes for group bookings."
+   ],
+   "timeline": [
+    {
+     "when": "April",
+     "what": "A closed company asks for its rides"
+    },
+    {
+     "when": "May",
+     "what": "One page of rules, approved"
+    },
+    {
+     "when": "June",
+     "what": "Export and 60-day window go live"
+    },
+    {
+     "when": "Each month",
+     "what": "Product lead reads the reasons"
+    },
+    {
+     "when": "September",
+     "what": "6 of 14 left for group bookings"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "dormant-account",
+    "term": "Dormant account",
+    "def": "An account nobody has signed in to or used for a set time. It still holds whatever data was in it.",
+    "example": "for example, no booking in 12 months"
+   },
+   {
+    "slug": "csv",
+    "term": "CSV",
+    "def": "Comma-separated values: a plain text file of rows and columns that any spreadsheet program can open."
+   },
+   {
+    "slug": "read-only",
+    "term": "Read-only",
+    "def": "A state where people can still view and download what is in an account but cannot add or change anything."
+   },
+   {
+    "slug": "export-window",
+    "term": "Export window",
+    "def": "The set time after an account ends when the customer can still download its records. After it, the data is deleted or kept only as the law requires."
+   },
+   {
+    "slug": "downgrade",
+    "term": "Downgrade",
+    "def": "A move to a smaller or cheaper plan, with fewer features, users or uses."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Art. 28 GDPR: Processor",
+    "url": "https://gdpr-info.eu/art-28-gdpr/"
+   },
+   {
+    "title": "Regulation (EU) 2023/2854, the Data Act (EUR-Lex)",
+    "url": "https://eur-lex.europa.eu/eli/reg/2023/2854/oj/eng"
+   },
+   {
+    "title": "Brazil's data protection law, LGPD, in English (ANPD, PDF)",
+    "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/outros-documentos-e-publicacoes-institucionais/lei-lgpd-em-ingles-atualizada-pos-lei-no-15-352-2026.pdf/@@display-file/file"
+   },
+   {
+    "title": "Inactive Google Account Policy (Google Account Help)",
+    "url": "https://support.google.com/accounts/answer/12418290?hl=en"
+   },
+   {
+    "title": "Microsoft account activity policy (Microsoft Support)",
+    "url": "https://support.microsoft.com/en-us/help/4511051"
+   }
+  ],
+  "source_note": "Drawn from the EU's GDPR and Data Act, Brazil's data protection law, and Google's and Microsoft's pages on unused accounts, read 1 January 2027."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2027-01-01",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Content written: card, explainer, practice notes and setup guidance. Approved on 1 January 2027, after a review of the steps with few capabilities"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Product lead",
+  "last_reviewed": "2027-01-01",
+  "review_every_months": 6,
+  "facts_to_recheck": []
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "General practice",
+  "reach": "Any team",
+  "travels": "Practice travels"
+ },
+ "roles": {
+  "decides": "pl",
+  "does": "pl",
+  "approves": "priv",
+  "works_with": [
+   "sup",
+   "bo",
+   "dev",
+   "legal"
+  ]
+ },
+ "fit": {
+  "applies_if": {
+   "any": [
+    "outside_users"
+   ]
+  },
+  "matters_more": [
+   "charges",
+   "software_is_product"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "Closing an account deletes everything the same day, with no way to get records out",
+   "Accounts nobody has used in years still hold names, addresses and saved cards",
+   "Moving up a plan takes one click, and moving down takes an email to sales",
+   "Leaving customers are asked why, and nobody reads the answers"
+  ],
+  "key_questions": [
+   "If our largest customer left tomorrow, what could it take, and until when?",
+   "How many accounts has nobody used in a year, and what do they hold?",
+   "Who read last month's reasons for leaving, and what changed because of them?"
+  ],
+  "signs": [
+   "A customer that ends gets its records without a support ticket",
+   "Unused accounts are closed on schedule, after notice",
+   "Reasons for leaving show up when work is ranked"
+  ],
+  "measure": "Share of customers who left in the past six months and got their records without a support ticket",
+  "depends_on": [
+   "C138",
+   "C212",
+   "C224"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Written rule",
+    "text": "One page, approved by the privacy lead: what a leaving customer can take and for how long, when unused accounts are closed, how to move to a smaller plan where there are plans, and who reads the reasons."
+   },
+   {
+    "kind": "Tool",
+    "text": "A way for a customer organization to get its records in a common format for the set time after it ends. It can be a download in the product or a file someone sends."
+   },
+   {
+    "kind": "Routine",
+    "text": "Unused accounts are found on a schedule. Owners get notice and a way to keep the account. Then it is closed, and its personal data is deleted as the retention schedule (8.12) says."
+   },
+   {
+    "kind": "Setting",
+    "text": "One short, optional question when a customer leaves, with the way out still in view (2.23)."
+   },
+   {
+    "kind": "People",
+    "text": "A named person who reads the reasons for leaving each month and brings the main ones to planning."
+   }
+  ],
+  "status": {
+   "have": "The approved page answers all four questions. A leaving customer can get its records for the set time, unused accounts are closed after notice, and a named person reads the reasons for leaving each month.",
+   "partial": "Some of it is in place. For example, records go out only when someone presses support, unused accounts are never closed, reasons are collected but not read, or the practice exists but is not written or approved.",
+   "missing": "Nobody has decided what a leaving customer can take or what happens to unused accounts, and nobody asks why people left."
+  },
+  "proof": [
+   {
+    "look_at": "A test account",
+    "how": "Close a test account that holds made-up records. Get the export, compare it with what was put in, and confirm the download stops after the set time.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Unused accounts",
+    "how": "Count the accounts with no use past the time limit in the rules. Each is closed or has had notice. Count them only; do not open them.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Reasons for leaving",
+    "how": "Find the notes from the last three monthly readings. Each gives a count by reason and says what went to planning, if anything.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "The test export matched all 12 made-up records, and the download stopped on the last day. Three accounts were past the limit, and all three had notice. All three monthly readings had notes, and one reason went to planning.",
+  "small_team": "A team of three can keep the rules to a few lines, send exports by hand, look for unused accounts twice a year and ask leaving customers why in an email."
+ },
+ "see_also": []
+}

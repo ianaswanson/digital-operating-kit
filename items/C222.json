@@ -29,7 +29,7 @@
    "Keycloak (Apache 2.0) identity and SSO",
    "Ory (Apache 2.0) identity and permissions"
   ],
-  "decision": "Choose whether to build customer SSO and user syncing yourself or use a service, and which plans include them. The usual default for a small team is to use a service for SSO and SCIM and to offer them on business plans. The tradeoff: a service costs per connection, while building it yourself takes months and is easy to get wrong."
+  "decision": "Choose whether to build customer SSO and user syncing yourself or use a service, and which plans include them. Also choose how a new customer's existing records get in: they type them, they upload a file, or someone does it for them. The usual default for a small team is to use a service for SSO and SCIM and to offer them on business plans. The tradeoff: a service costs per connection, while building it yourself takes months and is easy to get wrong."
  },
  "explainer": {
   "setting": "neutral",
@@ -175,7 +175,8 @@
    ],
    "edge_cases": [
     "What if the customer's identity provider is down? Their staff cannot sign in; that is the customer's control, so document it. If you offer a fallback for the account owner, protect it with strong two-factor sign-in and log every use, because it goes around the customer's own login.",
-    "What about users from outside the customer, such as contractors? Allow guest users with limited roles, approved by an admin."
+    "What about users from outside the customer, such as contractors? Allow guest users with limited roles, approved by an admin.",
+    "What if a new customer already keeps its records somewhere else? Typing them in suits a handful. A file upload suits hundreds, and needs a template and clear error messages. Doing it for the customer suits large accounts, but staff then handle that customer's data and need a rule for it."
    ]
   },
   "when": {
@@ -305,6 +306,10 @@
    {
     "date": "2026-12-30",
     "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Asks how a new customer's existing records get in"
    }
   ]
  },
@@ -356,7 +361,8 @@
   ],
   "key_questions": [
    "When a customer's employee leaves, how fast is their access removed?",
-   "Can customer admins manage users without contacting us?"
+   "Can customer admins manage users without contacting us?",
+   "How does a new customer get the records it already has into the product?"
   ],
   "signs": [
    "Customers connect their own sign-in and sync users",

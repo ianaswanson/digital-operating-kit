@@ -6,13 +6,13 @@
  "step": "Suppliers",
  "importance": "Important",
  "name": "AI vendor terms",
- "what": "Contracts say your users' data is not used for training, how long it is kept, where it goes, how breaches are reported, and who owns the output",
+ "what": "Contracts say the data you send is not used for training, how long it is kept, where it goes, how breaches are reported, and who owns the output",
  "needed_by": "Before first launch",
  "owner_role": "Technology executive",
  "notes": "",
  "risk": {
   "level": "High",
-  "text": "User data is used to train vendor models or kept indefinitely, a privacy loss that cannot be undone, or the group ships output it has no clear right to."
+  "text": "Customer data, staff data or the group's own code is used to train vendor models or kept indefinitely, a loss that cannot be undone, or the group ships output it has no clear right to."
  },
  "card": {
   "story": "As a customer, I want AI contracts to bar training on my data and limit retention so that what I share stays private.",
@@ -67,7 +67,7 @@
    ]
   },
   "why": {
-   "answer": "Without the right terms, customer data could be used to train a vendor's models or kept indefinitely, a privacy loss the company cannot take back.",
+   "answer": "Without the right terms, customer data or the group's own code could be used to train a vendor's models or kept indefinitely, a privacy loss the company cannot take back.",
    "paragraphs": [
     "Every question a customer types into an AI feature, and every record it reads, goes to a provider's servers. Consumer AI products have often used conversations to improve their models. Business terms usually do not, but some providers keep prompts for a period for [[abuse-monitoring|abuse monitoring]], store them in another country, or let staff review flagged content.",
     "The output has terms too. Business terms from Anthropic, OpenAI and Google all leave it with the customer. That settles things only between you and the provider. It does not make the output original, or stop another customer from getting the same answer."
@@ -99,7 +99,7 @@
     {
      "role": "Product lead",
      "icon": "list",
-     "interaction": "starts the review and lists the data the feature will send",
+     "interaction": "starts the review and lists the data the feature or tool will send",
      "cares": "An answer before building starts.",
      "frequency": "Each new AI service"
     },
@@ -127,7 +127,7 @@
    ]
   },
   "how": {
-   "answer": "The team lists the data each AI feature will send, checks the provider's standard terms against a short clause list, negotiates gaps, and records the approved service and settings.",
+   "answer": "The team lists the data each AI feature or tool will send, checks the provider's standard terms against a short clause list, negotiates gaps, and records the approved service and settings.",
    "zones": [
     "Team",
     "Provider terms",
@@ -201,12 +201,13 @@
    ]
   },
   "when": {
-   "answer": "Before any AI feature sends data that is not already public to an outside provider.",
+   "answer": "Before any AI feature or AI tool sends data that is not already public to an outside provider.",
    "fit": [
     "Customer-facing AI that reads what customers type",
     "AI that processes records with personal information",
     "New AI providers or new service tiers",
-    "Contract renewals for existing AI services"
+    "Contract renewals for existing AI services",
+    "AI coding tools and assistants that read the team's code or documents"
    ],
    "nofit": [
     "AI that only ever sees public information, such as published help pages",
@@ -354,6 +355,10 @@
    {
     "date": "2026-12-30",
     "change": "Added open reference material to the card, from the review of open source repos"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Now applies to every group, not only those with AI in their product: its text already covers the team's own AI tools"
    }
   ]
  },
@@ -385,12 +390,10 @@
   ]
  },
  "fit": {
-  "applies_if": {
-   "any": [
-    "ai_in_product"
-   ]
-  },
-  "matters_more": []
+  "applies_if": {},
+  "matters_more": [
+   "ai_in_product"
+  ]
  },
  "practice": {
   "anti_patterns": [
