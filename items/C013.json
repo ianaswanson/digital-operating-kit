@@ -5,42 +5,42 @@
  "area": "Product",
  "step": "Run",
  "importance": "Useful",
- "name": "Running cost per service",
- "what": "What each service costs to run each month, all in: hosting, licenses, outside services, AI usage and people's time",
+ "name": "Running cost per product",
+ "what": "What each product costs to run each month, all in: hosting, licenses, outside services, AI usage and people's time",
  "needed_by": "First 90 days",
  "owner_role": "Platform lead",
  "notes": "Feeds the funding model (1.9). What one AI answer may cost, and what happens at the limit, is in 12.11",
  "risk": {
   "level": "Medium",
-  "text": "Hosting, vendor and AI bills grow unnoticed until finance flags an overspend nobody can explain or tie to a service."
+  "text": "Hosting, vendor and AI bills grow unnoticed until finance flags an overspend nobody can explain or tie to a product."
  },
  "card": {
-  "story": "As a platform lead, I want each service's full monthly running cost so that we can budget and see which service is behind a rise.",
-  "description": "Hosting, licenses, outside services, AI usage and an estimate of people's time are counted for each service and reported monthly. Dividing the total by uses, such as orders or active users, shows whether a service is getting more expensive or just busier.",
+  "story": "As a platform lead, I want each product's full monthly running cost so that we can budget and see which product is behind a rise.",
+  "description": "Hosting, licenses, outside services, AI usage and an estimate of people's time are counted for each product and reported monthly. Dividing the total by uses, such as orders or active users, shows whether a product is getting more expensive or just busier.",
   "common": [
    "FinOps Framework unit economics and FOCUS billing format",
-   "Cost labels or tags per service, set in infrastructure code",
+   "Cost labels or tags per product, set in infrastructure code",
    "Cost reports in the hosting account, for example AWS Cost Explorer or Azure Cost Management",
-   "A separate key per service for vendors that bill by use"
+   "A separate key per product for vendors that bill by use"
   ],
   "open_source": [
    "OpenCost (Apache 2.0) Kubernetes cost allocation",
    "Infracost command-line tool (Apache 2.0): cost estimates on pull requests; needs a login and downloads extra plugins"
   ],
-  "decision": "Choose how finely to track what each service costs, and how to split what services share. The usual default is a service label on every hosting resource, set in infrastructure code, a separate key per service for vendors that bill by use, a written rule for shared costs, and a monthly report. Flat yearly licenses are added by hand. The tradeoff: labels are cheap at the start and painful to add later, but they take discipline, and shared costs remain an estimate."
+  "decision": "Choose how finely to track what each product costs, and how to split what products share. The usual default is a product label on every hosting resource, set in infrastructure code, a separate key per product for vendors that bill by use, a written rule for shared costs, and a monthly report. Flat yearly licenses are added by hand. The tradeoff: labels are cheap at the start and painful to add later, but they take discipline, and shared costs remain an estimate."
  },
  "explainer": {
   "setting": "neutral",
   "nid": "1.13",
-  "name": "Running cost per service",
+  "name": "Running cost per product",
   "what": {
-   "answer": "Running cost per service means knowing what each service costs every month to keep live: hosting, licenses, outside services, AI usage and an estimate of the people who look after it.",
+   "answer": "Running cost per product means knowing what each product costs every month to keep live: hosting, licenses, outside services, AI usage and an estimate of the people who look after it.",
    "category": "It is a cost-tracking practice, part of the wider discipline called [[finops|FinOps]]. It sits under the [[funding-model|funding model]], which decides who pays, and feeds [[impact-reporting|impact reports]], which compare cost with results. AI usage is one line in the total here. What one AI answer may cost, and what happens at the limit, is a separate decision (12.11).",
    "analogy": "It is like a household splitting its utility bill by room to see which appliance drives the cost.",
-   "analogy_breaks": "A utility bill arrives once a month with one meter, while cloud and AI costs can be tagged to each service and checked daily."
+   "analogy_breaks": "A utility bill arrives once a month with one meter, while cloud and AI costs can be tagged to each product and checked daily."
   },
   "context": {
-   "center": "Cost per service",
+   "center": "Cost per product",
    "boxes": [
     {
      "label": "Cloud resources",
@@ -70,13 +70,13 @@
    ]
   },
   "why": {
-   "answer": "Without per-service costs, the cloud bill arrives as one large number, and nobody can say which service drives it or whether the service is worth what it costs.",
+   "answer": "Without a cost for each product, the cloud bill arrives as one large number, and nobody can say which product drives it or whether the product is worth what it costs.",
    "paragraphs": [
-    "Cloud bills are itemized by resource, not by service. A web app, a database and a storage bucket may all belong to one service, mixed in with dozens of others. Without a label on each, the team cannot answer the simplest budget question: what does the business booking site cost?",
-    "Some of the cost is not on the cloud bill at all. Maps, text messages, payments and AI models often bill separately, and by use, so their cost rises with every customer. Adding everything up and dividing by bookings or users gives a [[unit-cost|unit cost]]. That number shows whether a bigger bill means more customers or a more expensive service."
+    "Cloud bills are itemized by resource, not by product. A web app, a database and a storage bucket may all belong to one product, mixed in with dozens of others. Without a label on each, the team cannot answer the simplest budget question: what does the business booking site cost?",
+    "Some of the cost is not on the cloud bill at all. Maps, text messages, payments and AI models often bill separately, and by use, so their cost rises with every customer. Adding everything up and dividing by bookings or users gives a [[unit-cost|unit cost]]. That number shows whether a bigger bill means more customers or a more expensive product."
    ],
    "gains": [
-    "Every service has a known monthly cost",
+    "Every product has a known monthly cost",
     "Unexpected cost jumps are caught within days",
     "Growth in use and growth in cost per use are told apart",
     "Budget discussions start from real figures"
@@ -85,8 +85,8 @@
     "Every resource must be [[tag|tagged]] consistently, which takes discipline",
     "Shared resources need an agreed way to split their cost"
    ],
-   "before": "The cloud bill doubles one month and the team spends a week finding out which service caused it.",
-   "after": "A [[budget-alert|budget alert]] flags one service on day three, and its tag points to the cause."
+   "before": "The cloud bill doubles one month and the team spends a week finding out which product caused it.",
+   "after": "A [[budget-alert|budget alert]] flags one product on day three, and its tag points to the cause."
   },
   "who": {
    "answer": "The platform lead sets up tagging and reports, developers tag what they build, and the product lead and budget staff use the numbers.",
@@ -109,7 +109,7 @@
      "role": "Product lead",
      "icon": "list",
      "interaction": "watches the cost per booking or user",
-     "cares": "That each service is worth what it costs.",
+     "cares": "That each product is worth what it costs.",
      "frequency": "Monthly"
     },
     {
@@ -122,7 +122,7 @@
    ]
   },
   "how": {
-   "answer": "Every resource gets a service [[tag|tag]], the cloud provider's cost tool groups spend by that tag, vendor bills and an estimate of people's time are added, and the total is divided by use. Budgets warn when a service runs hot.",
+   "answer": "Every resource gets a product [[tag|tag]], the cloud provider's cost tool groups spend by that tag, vendor bills and an estimate of people's time are added, and the total is divided by use. Budgets warn when a product runs hot.",
    "zones": [
     "Build",
     "Cloud account",
@@ -133,7 +133,7 @@
      "zone": 0,
      "icon": "code",
      "title": "Tag in code",
-     "detail": "tags: service=biz-rides"
+     "detail": "tags: product=biz-rides"
     },
     {
      "zone": 1,
@@ -146,13 +146,13 @@
      "zone": 1,
      "icon": "key",
      "title": "Split vendor bills",
-     "detail": "One key per service",
+     "detail": "One key per product",
      "arrow": "each vendor"
     },
     {
      "zone": 1,
      "icon": "chart",
-     "title": "Group by service",
+     "title": "Group by product",
      "detail": "Cost analysis, group by tag",
      "arrow": "daily"
     },
@@ -174,32 +174,32 @@
      "zone": 2,
      "icon": "doc",
      "title": "Share the report",
-     "detail": "One line per service",
+     "detail": "One line per product",
      "arrow": "publish",
      "person": "Product lead reviews"
     }
    ],
    "walk": [
-    "Developers add a service [[tag|tag]] to every resource in the team's infrastructure files, so tagging happens automatically.",
-    "In the provider's cost tool, such as AWS Cost Explorer, Google Cloud billing reports or Azure Cost Management, the team sets the service tag as a way to group costs and lists any resources that have no tag.",
-    "Vendors that charge by use, such as maps, text messages or AI models, get a separate key for each service, so their bills can be split the same way.",
-    "The cost analysis view groups daily spend by service tag.",
-    "A [[budget-alert|budget alert]] per service emails the platform lead when spend reaches a set share of its monthly budget, or is forecast to pass it.",
+    "Developers add a product [[tag|tag]] to every resource in the team's infrastructure files, so tagging happens automatically.",
+    "In the provider's cost tool, such as AWS Cost Explorer, Google Cloud billing reports or Azure Cost Management, the team sets the product tag as a way to group costs and lists any resources that have no tag.",
+    "Vendors that charge by use, such as maps, text messages or AI models, get a separate key for each product, so their bills can be split the same way.",
+    "The cost analysis view groups daily spend by product tag.",
+    "A [[budget-alert|budget alert]] per product emails the platform lead when spend reaches a set share of its monthly budget, or is forecast to pass it.",
     "At month end, the data lead adds licenses and an estimate of people's time, such as a share of the team, and divides by bookings or users to get a [[unit-cost|unit cost]].",
-    "A one-page report lists each service's cost, its change from last month and its unit cost. The product lead reviews outliers."
+    "A one-page report lists each product's cost, its change from last month and its unit cost. The product lead reviews outliers."
    ],
    "edge_cases": [
-    "What if a resource is shared by several services, like one database server? Split its cost by an agreed rule, such as share of storage, and write the rule down.",
+    "What if a resource is shared by several products, like one database server? Split its cost by an agreed rule, such as share of storage, and write the rule down.",
     "What if tags were missing for past months? Tags usually count only from when they were added, so older months may stay untagged unless the provider can apply tags to past costs.",
-    "What if a vendor offers only one key? Split its bill by each service's share of requests, and say it is an estimate."
+    "What if a vendor offers only one key? Split its bill by each product's share of requests, and say it is an estimate."
    ]
   },
   "when": {
-   "answer": "It is needed once a team runs a service that costs money every month, and matters more with each service added.",
+   "answer": "It is needed once a team runs a product that costs money every month, and matters more with each product added.",
    "fit": [
-    "Any service running on a cloud provider such as AWS, Google Cloud or Azure",
-    "Services that use vendors billed by use, such as maps or AI models",
-    "Services paid for by chargeback or a grant",
+    "Any product running on a cloud provider such as AWS, Google Cloud or Azure",
+    "Products that use vendors billed by use, such as maps or AI models",
+    "Products paid for by chargeback or a grant",
     "Teams asked to justify costs to leaders or a board"
    ],
    "nofit": [
@@ -207,16 +207,16 @@
     "Tracking people's hours in detail, since an estimate is enough",
     "Short experiments in a sandbox that is wiped each week"
    ],
-   "alternative": "For flat-license software, teams record the yearly cost against the service by hand in the same report."
+   "alternative": "For flat-license software, teams record the yearly cost against the product by hand in the same report."
   },
   "example": {
-   "answer": "At Larkway, the cost per booked ride showed that a small change to the address box had tripled what the booking service paid for maps, and the team fixed it within a week.",
+   "answer": "At Larkway, the cost per booked ride showed that a small change to the address box had tripled what the booking product paid for maps, and the team fixed it within a week.",
    "story": [
-    "Every resource behind Scheduled rides for business is [[tag|tagged]] with the service name. The maps provider bills separately, so the service has its own key. The monthly report adds hosting, maps, text messages, AI estimates and a share of the team's time, then divides by booked rides.",
+    "Every resource behind Scheduled rides for business is [[tag|tagged]] with the product name. The maps provider bills separately, so the product has its own key. The monthly report adds hosting, maps, text messages, AI estimates and a share of the team's time, then divides by booked rides.",
     "In June, a developer changes the address box so it suggests places after every letter instead of after a pause. Bookers like it. Each letter is also a paid request to the maps provider.",
     "On day four, the [[budget-alert|budget alert]] on the maps account fires, because spending is forecast to pass the month's budget. Bookings are flat, so this is not growth. Maps now cost three times as much per booked ride.",
     "The developer makes the box wait until the booker has typed three letters and paused. The [[unit-cost|unit cost]] falls back, and the finance lead sees one short note in the monthly report.",
-    "Without a key and a cost line for each service, the rise would have been one unexplained number on a bill shared with the rider app, found weeks later."
+    "Without a key and a cost line for each product, the rise would have been one unexplained number on a bill shared with the rider app, found weeks later."
    ],
    "timeline": [
     {
@@ -262,7 +262,7 @@
     "slug": "tag",
     "term": "Tag",
     "def": "A name and value label attached to a cloud resource so its cost can be grouped and reported.",
-    "example": "for example, service=biz-rides"
+    "example": "for example, product=biz-rides"
    },
    {
     "slug": "budget-alert",
@@ -331,6 +331,10 @@
    {
     "date": "2026-12-31",
     "change": "Small wording changes so the short text reads true for any kind of group and does not lean on the example company"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product. Renamed from 'Running cost per service'."
    }
   ]
  },
@@ -372,19 +376,19 @@
  },
  "practice": {
   "anti_patterns": [
-   "Nobody knows what a service costs to run",
+   "Nobody knows what a product costs to run",
    "Counting hosting only, and leaving out licenses, vendors, AI or people",
    "Costs checked once, at budget time"
   ],
   "key_questions": [
-   "What does this service cost each month, all in?",
+   "What does this product cost each month, all in?",
    "What does it cost per user or per transaction?"
   ],
   "signs": [
-   "Each service has a monthly running cost",
+   "Each product has a monthly running cost",
    "Unexpected cost rises are spotted within a month"
   ],
-  "measure": "Running cost per service, per month",
+  "measure": "Running cost per product, per month",
   "depends_on": [
    "C074",
    "C077"
@@ -394,34 +398,34 @@
   "in_place": [
    {
     "kind": "Setting",
-    "text": "A service label on every hosting resource, set in infrastructure code."
+    "text": "A product label on every hosting resource, set in infrastructure code."
    },
    {
     "kind": "Setting",
-    "text": "A separate key for each service with vendors that bill by use. Where a vendor offers only one key, its bill is split by share of requests and marked as an estimate."
+    "text": "A separate key for each product with vendors that bill by use. Where a vendor offers only one key, its bill is split by share of requests and marked as an estimate."
    },
    {
     "kind": "Written rule",
-    "text": "How shared costs are split between services."
+    "text": "How shared costs are split between products."
    },
    {
     "kind": "Routine",
-    "text": "A monthly report with each service's full cost, the change from last month and the cost per use. It adds licenses and an estimate of people's time."
+    "text": "A monthly report with each product's full cost, the change from last month and the cost per use. It adds licenses and an estimate of people's time."
    },
    {
     "kind": "Setting",
-    "text": "A budget alert for each service with costs that vary, sent to the platform lead."
+    "text": "A budget alert for each product with costs that vary, sent to the platform lead."
    }
   ],
   "status": {
-   "have": "Every live service has a monthly cost that covers hosting, licenses, outside services, AI usage and people's time. Shared costs follow a written rule, and alerts warn when a service is heading over budget.",
-   "partial": "Some services or some kinds of cost are left out, shared costs are split by guesswork, there are no alerts, or costs are checked only at budget time.",
-   "missing": "Bills arrive as totals, and nobody can say what any one service costs."
+   "have": "Every live product has a monthly cost that covers hosting, licenses, outside services, AI usage and people's time. Shared costs follow a written rule, and alerts warn when a product is heading over budget.",
+   "partial": "Some products or some kinds of cost are left out, shared costs are split by guesswork, there are no alerts, or costs are checked only at budget time.",
+   "missing": "Bills arrive as totals, and nobody can say what any one product costs."
   },
   "proof": [
    {
     "look_at": "Report against bills",
-    "how": "For one month, add up the reported cost of every service, leaving out people's time and yearly licenses. Compare it with the bills and list anything not tied to a service.",
+    "how": "For one month, add up the reported cost of every product, leaving out people's time and yearly licenses. Compare it with the bills and list anything not tied to a product.",
     "when": "Every 6 months"
    },
    {
@@ -431,7 +435,7 @@
    },
    {
     "look_at": "The last rise",
-    "how": "Take the last unexpected rise in cost. Count the days until someone could name the service and the cause.",
+    "how": "Take the last unexpected rise in cost. Count the days until someone could name the product and the cause.",
     "when": "Every 6 months"
    }
   ],

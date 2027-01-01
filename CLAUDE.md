@@ -60,6 +60,7 @@ After changing how a page looks, open it and look. The build cannot tell whether
 ## Content rules
 
 - Plain language, active voice, short sentences, American spelling, no em dashes.
+- Use product, service, part and portfolio as `docs/TERMS.md` defines them. One piece of software is a product, not a service.
 - Every key decision reads as the choice, the usual default and the tradeoff.
 - Explain, do not recommend. Name vendors only as examples, beside alternatives.
 - Check every product, version, date and legal duty against a current source before naming it.

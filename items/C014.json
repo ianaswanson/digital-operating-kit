@@ -5,18 +5,18 @@
  "area": "Product",
  "step": "Learn",
  "importance": "Important",
- "name": "Service retirement",
- "what": "How a product or service is shut down when it is no longer needed: its users told, its data kept or deleted, its code archived",
+ "name": "Product retirement",
+ "what": "How a product is shut down when it is no longer needed: its users told, its data kept or deleted, its code archived",
  "needed_by": "First year",
  "owner_role": "Business owner",
  "notes": "",
  "risk": {
   "level": "High",
-  "text": "Old products and services linger unpatched, keep costing money and hold personal data longer than the rules allow, creating security and legal risk."
+  "text": "Old products linger unpatched, keep costing money and hold personal data longer than the rules allow, creating security and legal risk."
  },
  "card": {
-  "story": "As a product lead, I want a service retirement process so that old services are shut down cleanly, users are told and data is kept or deleted lawfully.",
-  "description": "A checklist for ending a product or service: warn users, honor what contracts promise paying customers, redirect web addresses, archive code, export or destroy data as the retention schedule (8.12) says, and remove cloud resources so they stop costing money.",
+  "story": "As a product lead, I want a product retirement process so that old products are shut down cleanly, users are told and data is kept or deleted lawfully.",
+  "description": "A checklist for ending a product: warn users, honor what contracts promise paying customers, redirect web addresses, archive code, export or destroy data as the retention schedule (8.12) says, and remove cloud resources so they stop costing money.",
   "common": [
    "GOV.UK Service Manual retiring a service",
    "Read-only archiving in the code host, such as GitHub or GitLab"
@@ -24,20 +24,20 @@
   "open_source": [
    "OpenTofu (MPL 2.0) destroys infrastructure defined as code"
   ],
-  "decision": "Choose what happens to a service's users, data, code and cloud resources when it ends, and when you plan for it. The usual default is a checklist drafted at launch: notice to users, with the notice period, refunds and data return that customer contracts call for, redirects, a data plan approved by the privacy lead, code archived, and resources deleted after a short switched-off period. The tradeoff: keeping more preserves records and makes a mistake easier to undo, but it can keep costs and personal data alive longer than allowed."
+  "decision": "Choose what happens to a product's users, data, code and cloud resources when it ends, and when you plan for it. The usual default is a checklist drafted at launch: notice to users, with the notice period, refunds and data return that customer contracts call for, redirects, a data plan approved by the privacy lead, code archived, and resources deleted after a short switched-off period. The tradeoff: keeping more preserves records and makes a mistake easier to undo, but it can keep costs and personal data alive longer than allowed."
  },
  "explainer": {
   "setting": "neutral",
   "nid": "1.14",
-  "name": "Service retirement",
+  "name": "Product retirement",
   "what": {
-   "answer": "Service retirement is the planned way to shut down a product or service that is no longer needed: tell users, redirect its web addresses, keep or destroy its data as the retention schedule says, archive the code and remove the cloud resources.",
-   "category": "It is a process, usually run from a checklist. It sits at the end of a service's life, after the [[business-owner|business owner]] decides to stop, and relies on the [[retention-schedule|records retention schedule]] and the team's infrastructure files. When something new takes the service's place, moving its data and people across comes first, and that is replacing an old system (4.15).",
+   "answer": "Product retirement is the planned way to shut down a product that is no longer needed: tell users, redirect its web addresses, keep or destroy its data as the retention schedule says, archive the code and remove the cloud resources.",
+   "category": "It is a process, usually run from a checklist. It sits at the end of a product's life, after the [[business-owner|business owner]] decides to stop, and relies on the [[retention-schedule|records retention schedule]] and the team's infrastructure files. When something new takes the product's place, moving its data and people across comes first, and that is replacing an old system (4.15).",
    "analogy": "It is like closing a branch library: patrons are told, signs point to the nearest branch, records go to the archive, and the lease is ended.",
-   "analogy_breaks": "A closed library building is plainly empty, while a forgotten cloud service can keep running, costing money and holding data, with nobody watching it."
+   "analogy_breaks": "A closed library building is plainly empty, while a forgotten product can keep running in the cloud, costing money and holding data, with nobody watching it."
   },
   "context": {
-   "center": "Service retirement",
+   "center": "Product retirement",
    "boxes": [
     {
      "label": "Business owner",
@@ -67,13 +67,13 @@
    ]
   },
   "why": {
-   "answer": "Without a retirement process, old services linger: they keep costing money, hold personal data longer than the law allows, break links customers still use, and become unpatched security risks.",
+   "answer": "Without a retirement process, old products linger: they keep costing money, hold personal data longer than the law allows, break links customers still use, and become unpatched security risks.",
    "paragraphs": [
-    "Teams are good at launching and bad at stopping. When a product is withdrawn, a service is replaced or a pilot ends, the old one is often just left running. Nobody updates it, but it still has a web address, a database and a monthly bill. Its software ages and its security holes go unpatched.",
+    "Teams are good at launching and bad at stopping. When a product is withdrawn or replaced, or a pilot ends, the old one is often just left running. Nobody updates it, but it still has a web address, a database and a monthly bill. Its software ages and its security holes go unpatched.",
     "Data adds a legal side. Privacy law such as GDPR or a US state privacy law says personal data should be kept no longer than it is needed, while tax, contract and public records rules say some records must be kept for a set [[retention-period|retention period]]. Data cannot simply be deleted with the cloud resources, and it cannot be kept forever either. Someone has to decide, record type by record type, what happens."
    ],
    "gains": [
-    "Cloud costs stop when the service stops",
+    "Cloud costs stop when the product stops",
     "Personal data is kept or destroyed lawfully",
     "Customers are sent somewhere useful instead of a broken page",
     "Fewer forgotten systems for attackers to find"
@@ -83,7 +83,7 @@
     "Retention decisions need time from the privacy lead"
    ],
    "before": "A two-year-old pilot sign-up site still runs on an old framework, holding customers' email addresses no one needs.",
-   "after": "The site was retired with notice, its data handled under the schedule, and its address now points to the new business service."
+   "after": "The site was retired with notice, its data handled under the schedule, and its address now points to the new business product."
   },
   "who": {
    "answer": "The business owner decides, the product lead does the work through the checklist, developers do the technical steps, and the privacy lead approves the data plan.",
@@ -91,9 +91,9 @@
     {
      "role": "Business owner",
      "icon": "building",
-     "interaction": "decides to retire the service and sets the date",
+     "interaction": "decides to retire the product and sets the date",
      "cares": "That users are not stranded.",
-     "frequency": "Once per service"
+     "frequency": "Once per product"
     },
     {
      "role": "Product lead",
@@ -119,7 +119,7 @@
    ]
   },
   "how": {
-   "answer": "The team opens a retirement checklist, gives users notice, gets a data plan approved by the privacy lead, sets [[redirect|redirects]], turns the service off, handles data as agreed, archives the code and deletes the cloud resources.",
+   "answer": "The team opens a retirement checklist, gives users notice, gets a data plan approved by the privacy lead, sets [[redirect|redirects]], turns the product off, handles data as agreed, archives the code and deletes the cloud resources.",
    "zones": [
     "Plan",
     "Shut down",
@@ -185,32 +185,32 @@
     }
    ],
    "walk": [
-    "The business owner records why the service is retiring and when. In a group with many services, the yearly portfolio review (1.23) often makes that call.",
+    "The business owner records why the product is retiring and when. In a group with many products, the yearly portfolio review (1.23) often makes that call.",
     "Users get notice: what is changing, what to do instead, what happens to their data and how to download it first. For paying customers, the team checks contracts for notice periods, refunds and data return. People who use phone or in-person routes are told through those routes too.",
-    "In parallel, the product lead lists each type of data in the service and, using the [[retention-schedule|retention schedule]], what must be kept and for how long and what may be destroyed. The privacy lead approves the plan.",
+    "In parallel, the product lead lists each type of data in the product and, using the [[retention-schedule|retention schedule]], what must be kept and for how long and what may be destroyed. The privacy lead approves the plan.",
     "On the retirement date, developers point the old web address to the replacement or an explanation page with a [[redirect|redirect]], and keep it in place for at least a year.",
     "Records that must be kept are exported and moved to the organization's approved records store, not left in a database nobody watches.",
-    "The team closes open issues, updates the README to say the service is retired, and archives the [[repository|repository]] in the source host, such as GitHub, GitLab or Bitbucket, which makes it read-only.",
-    "The service stays switched off for a short time, such as two weeks, in case something still depended on it. Then the developer removes all of its cloud resources, including test copies, along with its address records, keys and vendor accounts. The domain name stays registered so nobody else can use it.",
-    "A month later, the team checks the bill to confirm nothing tagged to the service is still costing money."
+    "The team closes open issues, updates the README to say the product is retired, and archives the [[repository|repository]] in the source host, such as GitHub, GitLab or Bitbucket, which makes it read-only.",
+    "The product stays switched off for a short time, such as two weeks, in case something still depended on it. Then the developer removes all of its cloud resources, including test copies, along with its address records, keys and vendor accounts. The domain name stays registered so nobody else can use it.",
+    "A month later, the team checks the bill to confirm nothing tagged to the product is still costing money."
    ],
    "edge_cases": [
     "What if records are under a legal hold? Destruction is suspended until the hold lifts, and the data is kept in a protected place.",
-    "What if a partner uses the service's data feed? Give them longer notice than other users, because they must change their own systems.",
+    "What if a partner uses the product's data feed? Give them longer notice than other users, because they must change their own systems.",
     "What if the retirement turns out to be a mistake? An archived repository can be unarchived, but deleted data cannot be restored, which is why the data plan comes first."
    ]
   },
   "when": {
-   "answer": "It applies whenever a product or service is replaced or withdrawn, its pilot or program ends, or its use drops to nearly nothing.",
+   "answer": "It applies whenever a product is replaced or withdrawn, its pilot or program ends, or its use drops to nearly nothing.",
    "fit": [
-    "A new service replaces an old one",
-    "A pilot, grant or contract that funded a service ends",
+    "A new product replaces an old one",
+    "A pilot, grant or contract that funded a product ends",
     "Usage or revenue has dropped so low that running costs outweigh value",
     "A pilot that did not work and should not linger"
    ],
    "nofit": [
     "Temporary downtime for maintenance",
-    "Removing a single feature from a live service",
+    "Removing a single feature from a live product",
     "A sandbox experiment that never held real data"
    ],
    "alternative": "For removing one feature, teams use a [[feature-flag|feature flag]] to turn it off, then delete the code once nobody needs it."
@@ -218,10 +218,10 @@
   "example": {
    "answer": "Larkway retired an old business pilot sign-up site cleanly, keeping the records its schedule required and ending a monthly bill nobody had noticed.",
    "story": [
-    "In its first year, Larkway ran a small pilot for company accounts on a separate sign-up site. Scheduled rides for business now replaces it. The email booking desk is a separate case: its rides moved to the new service at launch (4.15). The old site is still live and holds a year of company contacts, staff email addresses and signed pilot agreements.",
-    "The Head of Larkway for Business, as business owner, sets a retirement date 60 days out. The product lead opens the checklist. Pilot customers get an email and a banner pointing to the new service, and their account managers tell them in person.",
+    "In its first year, Larkway ran a small pilot for company accounts on a separate sign-up site. Scheduled rides for business now replaces it. The email booking desk is a separate case: its rides moved to the new product at launch (4.15). The old site is still live and holds a year of company contacts, staff email addresses and signed pilot agreements.",
+    "The Head of Larkway for Business, as business owner, sets a retirement date 60 days out. The product lead opens the checklist. Pilot customers get an email and a banner pointing to the new product, and their account managers tell them in person.",
     "The privacy lead reviews the data. Signed agreements must be kept for a set period under Larkway's schedule; old staff email addresses from the pilot can be destroyed. The developer exports the agreements to the approved records store and gets written approval.",
-    "On the date, the old address [[redirect|redirects]] to the new service and the [[repository|repository]] is archived. Two weeks later, with nothing broken, the developer deletes the site's cloud resources, keys and old address records. A forgotten test database turns up among the resources, still holding a copy of the data.",
+    "On the date, the old address [[redirect|redirects]] to the new product and the [[repository|repository]] is archived. Two weeks later, with nothing broken, the developer deletes the site's cloud resources, keys and old address records. A forgotten test database turns up among the resources, still holding a copy of the data.",
     "Without the checklist, the test database would have kept customers' personal details indefinitely, outside any retention control."
    ],
    "timeline": [
@@ -251,7 +251,7 @@
    {
     "slug": "business-owner",
     "term": "Business owner",
-    "def": "The named person on the business side who owns a service's outcome and decides its future."
+    "def": "The named person on the business side who owns a product's outcome and decides its future."
    },
    {
     "slug": "retention-schedule",
@@ -276,7 +276,7 @@
    {
     "slug": "feature-flag",
     "term": "Feature flag",
-    "def": "A setting that turns part of a service on or off without deploying new code."
+    "def": "A setting that turns part of a product on or off without deploying new code."
    }
   ],
   "sources": [
@@ -348,6 +348,10 @@
    {
     "date": "2027-01-01",
     "change": "The privacy lead, not the records lead, decides or approves retention here: the records lead is a government role and now appears only where a capability is for public bodies."
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product. Renamed from 'Service retirement'."
    }
   ]
  },
@@ -386,20 +390,20 @@
  },
  "practice": {
   "anti_patterns": [
-   "Old services left running because nobody decides to stop them",
+   "Old products left running because nobody decides to stop them",
    "Shutting down without telling users",
    "Data deleted or kept with no plan",
    "Keys, address records or vendor accounts left live after shutdown"
   ],
   "key_questions": [
-   "Which services would we not build again today?",
+   "Which products would we not build again today?",
    "Who uses it, and where will they go?"
   ],
   "signs": [
-   "Retired services have a dated plan with users told",
+   "Retired products have a dated plan with users told",
    "Retired systems' data is kept or deleted on schedule"
   ],
-  "measure": "Number of services past their planned retirement date",
+  "measure": "Number of products past their planned retirement date",
   "depends_on": [
    "C138"
   ]
@@ -408,11 +412,11 @@
   "in_place": [
    {
     "kind": "Written rule",
-    "text": "A retirement checklist that covers each service, drafted at launch. It lists users, web addresses, data, code, hosting resources, keys and vendor accounts."
+    "text": "A retirement checklist that covers each product, drafted at launch. It lists users, web addresses, data, code, hosting resources, keys and vendor accounts."
    },
    {
     "kind": "People",
-    "text": "A business owner who records why and when a service ends, and a privacy lead who approves the data plan. In a public body that is often the records lead."
+    "text": "A business owner who records why and when a product ends, and a privacy lead who approves the data plan. In a public body that is often the records lead."
    },
    {
     "kind": "Written rule",
@@ -428,28 +432,28 @@
    }
   ],
   "status": {
-   "have": "A checklist covers every live service. Any service being retired is on schedule, with an owner, notice to its users and a data plan approved by the privacy lead. After shutdown, the data plan is followed and nothing is left live by mistake.",
-   "partial": "Some or all services have no checklist or it skips a part. Or a service is still running past its retirement date, is ending without an owner, user notice or an approved data plan, or left keys, data or accounts behind.",
-   "missing": "There is no checklist or habit for ending a service. Old ones stay on, or are switched off with no plan."
+   "have": "A checklist covers every live product. Any product being retired is on schedule, with an owner, notice to its users and a data plan approved by the privacy lead. After shutdown, the data plan is followed and nothing is left live by mistake.",
+   "partial": "Some or all products have no checklist or it skips a part. Or a product is still running past its retirement date, is ending without an owner, user notice or an approved data plan, or left keys, data or accounts behind.",
+   "missing": "There is no checklist or habit for ending a product. Old ones stay on, or are switched off with no plan."
   },
   "proof": [
    {
     "look_at": "Leftovers",
-    "how": "For the last retired service, look for live resources, test copies, keys, vendor accounts and costs. If none has been retired since the last check, talk through the checklist for one live service and note the gaps.",
+    "how": "For the last retired product, look for live resources, test copies, keys, vendor accounts and costs. If none has been retired since the last check, talk through the checklist for one live product and note the gaps.",
     "when": "Every 3 months"
    },
    {
-    "look_at": "Overdue services",
-    "how": "List every service past its planned retirement date. Each has a reason, an owner and a new date.",
+    "look_at": "Overdue products",
+    "how": "List every product past its planned retirement date. Each has a reason, an owner and a new date.",
     "when": "Every 3 months"
    },
    {
     "look_at": "Data plan followed",
-    "how": "The privacy lead confirms, yes or no, that the last retired service's data was kept or destroyed as planned. If none since the last check, they review one live service's data plan.",
+    "how": "The privacy lead confirms, yes or no, that the last retired product's data was kept or destroyed as planned. If none since the last check, they review one live product's data plan.",
     "when": "Every 3 months"
    }
   ],
-  "proof_example": "The last retired site had one key still live, now removed, and no costs. One service is past its date and closes on 30 June. The privacy lead confirmed the data plan was followed."
+  "proof_example": "The last retired site had one key still live, now removed, and no costs. One product is past its date and closes on 30 June. The privacy lead confirmed the data plan was followed."
  },
  "see_also": [
   {

@@ -16,7 +16,7 @@
  },
  "card": {
   "story": "As a support agent, I want plain-language notes on what changed so that I can tell customers about new features without asking the developers.",
-  "description": "Short, jargon-free summaries of each meaningful change, written for users rather than engineers. They are posted in a predictable place and linked from the service itself. Big changes also reach existing users directly: an in-app notice, or an email or text to people who signed up for updates. The technical change log they are written from is a separate item (4.10).",
+  "description": "Short, jargon-free summaries of each meaningful change, written for users rather than engineers. They are posted in a predictable place and linked from the product itself. Big changes also reach existing users directly: an in-app notice, or an email or text to people who signed up for updates. The technical change log they are written from is a separate item (4.10).",
   "common": [
    "In-app \"What's new\" page",
    "Email or text updates to users who opted in",
@@ -27,17 +27,17 @@
   "open_source": [
    "listmonk (AGPL 3.0) sends updates to people who signed up"
   ],
-  "decision": "Choose how notes for users get written and where people will see them. The usual default is for the product lead to take the user-facing items from the technical change log (4.10) and rewrite them in plain language for a What's new page, with an in-app notice for big changes. For a service that rarely changes, a dated note on the help page is enough. The tradeoff: a person has to spend a few minutes on every release, but a list written by developers is one most users will not read."
+  "decision": "Choose how notes for users get written and where people will see them. The usual default is for the product lead to take the user-facing items from the technical change log (4.10) and rewrite them in plain language for a What's new page, with an in-app notice for big changes. For a product that rarely changes, a dated note on the help page is enough. The tradeoff: a person has to spend a few minutes on every release, but a list written by developers is one most users will not read."
  },
  "explainer": {
   "setting": "neutral",
   "nid": "1.10",
   "name": "Release notes for users",
   "what": {
-   "answer": "User release notes are short, plain-language summaries of what changed in a service, written for customers and front-line staff rather than engineers, and posted in the same place every time.",
+   "answer": "User release notes are short, plain-language summaries of what changed in a product, written for customers and front-line staff rather than engineers, and posted in the same place every time.",
    "category": "It is a communication practice backed by a simple tool. It sits at the end of the release process, after the [[pipeline|pipeline]] deploys a change, and draws on the change log (4.10), the technical record of what went out. These notes are the version people read. The notes then reach people where they already are: the What's new page, an in-app notice for a big change, and an email or text to people who opted in.",
    "analogy": "It is like the notice a library posts when it changes its opening hours: short, dated and about what you need to do differently.",
-   "analogy_breaks": "A library posts one notice, while a service may change every week, so notes must be quick to write and easy to scan as a running list."
+   "analogy_breaks": "A library posts one notice, while a product may change every week, so notes must be quick to write and easy to scan as a running list."
   },
   "context": {
    "center": "Release notes",
@@ -70,14 +70,14 @@
    ]
   },
   "why": {
-   "answer": "Without user release notes, support staff learn about changes from confused customers, and customers see a service change with no explanation.",
+   "answer": "Without user release notes, support staff learn about changes from confused customers, and customers see a product change with no explanation.",
    "paragraphs": [
     "A team that deploys often changes things people rely on: a button moves, a step is added, a rule changes. Developers know because they made the change. Support agents, account managers and customers do not. The first they hear is a message asking where something went.",
     "Developer change lists do not solve this. They say things like \"refactor booking validation.\" User notes say \"You can now cancel a scheduled ride for free up to two hours before pickup.\" The [[keep-a-changelog|Keep a Changelog]] guide makes the same point: changelogs are for humans, not machines."
    ],
    "gains": [
     "Support staff can explain changes before customers ask",
-    "Customers see the service improving",
+    "Customers see the product improving",
     "Fewer support calls after each release",
     "A dated, readable record of what changed"
    ],
@@ -178,7 +178,7 @@
     "The product lead rewrites each user-facing item as one sentence about what people can now do, using headings like Added, Changed and Fixed.",
     "A colleague outside the team reads it. If they need to ask what something means, it gets rewritten.",
     "Support staff get the note before customers do, on the same day at the latest.",
-    "The notes go on the service's What's new page, newest first, with the date. A big change also gets an in-app notice, and people who signed up for updates get an email or text. A change to a rule, price or key step is announced ahead of time to everyone it affects, not only to people who signed up for updates."
+    "The notes go on the product's What's new page, newest first, with the date. A big change also gets an in-app notice, and people who signed up for updates get an email or text. A change to a rule, price or key step is announced ahead of time to everyone it affects, not only to people who signed up for updates."
    ],
    "edge_cases": [
     "What if a release has no user-facing changes? No user note is needed; the change log still records it.",
@@ -187,13 +187,13 @@
    ]
   },
   "when": {
-   "answer": "It fits any service that changes often and is used by people outside the team.",
+   "answer": "It fits any product that changes often and is used by people outside the team.",
    "fit": [
-    "Customer-facing services with regular releases",
+    "Customer-facing products with regular releases",
     "Internal tools that change how people work",
     "Changes that alter rules, deadlines or steps",
-    "Services with call centers or front desks behind them",
-    "Services where users have signed up for email or text updates"
+    "Products with call centers or front desks behind them",
+    "Products where users have signed up for email or text updates"
    ],
    "nofit": [
     "Purely internal changes that nobody outside the team notices",
@@ -201,7 +201,7 @@
     "Company announcements, which belong to communications staff",
     "The technical list of every change, which is the change log (4.10)"
    ],
-   "alternative": "For services that change rarely, teams skip a running list and add a dated note to the help page when something changes."
+   "alternative": "For products that change rarely, teams skip a running list and add a dated note to the help page when something changes."
   },
   "example": {
    "answer": "At Larkway, a plain-language note warned support agents about a cancellation rule change, and the expected flood of confused messages did not happen.",
@@ -319,6 +319,10 @@
    {
     "date": "2026-12-30",
     "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
    }
   ]
  },
@@ -389,7 +393,7 @@
    },
    {
     "kind": "Tool",
-    "text": "One place where users look, such as a What's new page, with an in-app notice for big changes. A service that rarely changes can use a dated note on its help page."
+    "text": "One place where users look, such as a What's new page, with an in-app notice for big changes. A product that rarely changes can use a dated note on its help page."
    },
    {
     "kind": "Routine",

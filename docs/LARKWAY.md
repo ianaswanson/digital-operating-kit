@@ -3,7 +3,7 @@
 Every example and the journey use these facts. Check here before writing a date, a number or a name. If a page needs a different fact, change it here first and then on every page that uses it. Larkway and Alder Falls are fictional.
 
 ## The company
-- A ride-hailing app in its second year: about 40 staff, three product teams, nineteen services. Brand color: teal.
+- A ride-hailing app in its second year: about 40 staff, three product teams, nineteen products. Brand color: teal.
 - The project is Scheduled rides for business. A company books airport rides for its staff up to seven days ahead, at an upfront price, on one monthly invoice.
 - Three small first wins shipped before it (C005): a business sign-up page, a sales report and a cleaned airport pickup dataset. It is not a first win itself.
 
@@ -61,16 +61,16 @@ By role only: platform lead, security reviewer, support lead, finance lead, lega
 - "Booked rides" are all bookings; "completed rides" (also "trips") had a rider on board. They differ by about a tenth.
 
 ## Added on 25 December (list decisions 20 to 58)
-- Hosting: the booking service was confirmed in late November in the US region that already holds trip data; the list of where data sits was made in December and published before the pilot (C223). It runs in managed containers; its message queue is specific to that provider (C068).
+- Hosting: the booking product was confirmed in late November in the US region that already holds trip data; the list of where data sits was made in December and published before the pilot (C223). It runs in managed containers; its message queue is specific to that provider (C068).
 - Database: managed PostgreSQL with a standby from December. Update hour Wednesdays, 3am to 4am. Failover practice in staging in January. A real switch on a Wednesday in June at 3:12am takes about a minute and pages nobody. Invoice PDFs in file storage from April (C235).
 - Driver app: new version starts 11 February, paused at 5 percent on 13 February (crashes on older iPhones), fixed version 17 to 23 February. Old versions work for six months. Business rides go only to drivers whose app can show them (C237).
 - Booking page speed: target 2.5 seconds for three of four phone visits. 5.2 seconds after launch, 2.3 by the end of April. In June the check stops a chat button at 3.9 seconds (C241).
-- Email booking desk: about 600 emails a month. Practice move on 19 February, 11 of 160 rides fail. Sheet locked 1 March, 6pm; 148 rides moved. Upcoming rides are saved every hour in the old layout until 15 March, the last day to go back. The desk still enters emailed requests in the new service (C248), so the take-up target counts only bookings companies make themselves (C210).
+- Email booking desk: about 600 emails a month. Practice move on 19 February, 11 of 160 rides fail. Sheet locked 1 March, 6pm; 148 rides moved. Upcoming rides are saved every hour in the old layout until 15 March, the last day to go back. The desk still enters emailed requests in the new product (C248), so the take-up target counts only bookings companies make themselves (C210).
 - Lost day of booking changes: caused by a script run by hand, which the standby copied at once (C091).
-- Invoicing: compared in mid-December for 200 companies over three years, at $40 an hour: the finance tool $72,000, a billing product $58,000 with hand fixes, own grouping service on the payment provider $57,000; the last is chosen, and the finance tool is the fallback (C240). On 9 March, 20 tasks are left after weeks of 3, 5, 2, 6 and 4: better than even by 10 April, nine in ten by 17 April. The contract developer gives notice on 17 March, and four tasks, including company logos on invoices, move later; the payment provider approves automatic invoices on 27 March; live on 15 April (C243).
+- Invoicing: compared in mid-December for 200 companies over three years, at $40 an hour: the finance tool $72,000, a billing product $58,000 with hand fixes, own grouping code on the payment provider $57,000; the last is chosen, and the finance tool is the fallback (C240). On 9 March, 20 tasks are left after weeks of 3, 5, 2, 6 and 4: better than even by 10 April, nine in ten by 17 April. The contract developer gives notice on 17 March, and four tasks, including company logos on invoices, move later; the payment provider approves automatic invoices on 27 March; live on 15 April (C243).
 - Second developer: in the May budget, 90 applicants, five finalists, accepts in June, starts in July (C244). First fix: a terminal missing from confirmation emails (C125).
-- Portfolio review, October: nineteen services. Three grow, twelve stay, two receipt services merge, two stop. Sixteen by spring (C246).
-- Coding agents: March spend up 30 percent; on the invoicing service it doubled while merges fell. Short specs and a second reviewer from April. By May, spend there is down a third; by the June invoices, disputed lines are down a fifth, helped by clearer terms (C023, C164).
+- Portfolio review, October: nineteen products. Three grow, twelve stay, two receipt products merge, two stop. Sixteen by spring (C246).
+- Coding agents: March spend up 30 percent; on the invoicing product it doubled while merges fell. Short specs and a second reviewer from April. By May, spend there is down a third; by the June invoices, disputed lines are down a fifth, helped by clearer terms (C023, C164).
 - June: an address box change triples the maps cost per booked ride; alert on day 4, fixed on day 6 (C013). First savings review cuts the monthly cloud bill by 12 percent (C074).
 - Release 2.3.0 set some pickups half an hour early; fixed in 2.5.1 (C063).
 - Booking assistant, actions: only answers at launch. From September it acts: alone, it resends a receipt or moves a pickup by up to an hour if no driver is assigned. It asks the booker before any cancellation or a change to more than three rides. Refunds wait for a person in support. It never changes a payment card or closes an account. One Thursday it finds 14 Friday rides to cancel and asks; the booker picks two (C249).
