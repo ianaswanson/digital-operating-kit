@@ -90,7 +90,7 @@
    "after": "The data engineer asks for a restore to 9:55am, just before the 10am import, and the data is back by early afternoon."
   },
   "who": {
-   "answer": "The platform lead decides how each data store is backed up and sets it up, the records lead approves how long copies are kept, and data staff are the ones who usually need restores.",
+   "answer": "The platform lead decides how each data store is backed up and sets it up, the privacy lead approves how long copies are kept, and data staff are the ones who usually need restores.",
    "personas": [
     {
      "role": "Platform lead",
@@ -114,7 +114,7 @@
      "frequency": "Quarterly"
     },
     {
-     "role": "Records lead",
+     "role": "Privacy lead",
      "icon": "doc",
      "interaction": "approves how long copies are kept, and when they must go",
      "cares": "That copies are kept long enough, and deleted when privacy law and contracts say they must go.",
@@ -135,7 +135,7 @@
      "icon": "database",
      "title": "Database backups",
      "detail": "PostgreSQL: 35-day retention",
-     "person": "Records lead approves"
+     "person": "Privacy lead approves"
     },
     {
      "zone": 0,
@@ -182,7 +182,7 @@
     }
    ],
    "walk": [
-    "The managed database keeps backups automatically. Azure Database for PostgreSQL, for example, defaults to 7 days and allows up to 35, and the team raises it for important data. The records lead approves how long each store's copies are kept.",
+    "The managed database keeps backups automatically. Azure Database for PostgreSQL, for example, defaults to 7 days and allows up to 35, and the team raises it for important data. The privacy lead approves how long each store's copies are kept.",
     "File storage turns on [[blob-soft-delete|versioning and soft delete]], so overwritten or deleted files can be recovered for a set number of days.",
     "For data that must survive an attack or be kept longer, a [[azure-backup|backup service]] copies it to a [[backup-vault|vault]] in a separate cloud account with [[immutability|immutability]] turned on, such as AWS Backup Vault Lock in compliance mode.",
     "Destructive changes to the vault, such as removing a lock, are limited to a separate admin role, and some services require a [[mua|second approver]], so one stolen account cannot do it.",
@@ -341,6 +341,10 @@
    {
     "date": "2026-12-31",
     "change": "Small wording changes so the short text reads true for any kind of group and does not lean on the example company"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "The privacy lead, not the records lead, decides or approves retention here: the records lead is a government role and now appears only where a capability is for public bodies."
    }
   ]
  },
@@ -364,7 +368,7 @@
  "roles": {
   "decides": "plat",
   "does": "plat",
-  "approves": "rec",
+  "approves": "priv",
   "works_with": [
    "sec",
    "de"

@@ -60,7 +60,7 @@
      "side": "right"
     },
     {
-     "label": "Records lead",
+     "label": "Privacy lead",
      "relation": "answers requests",
      "side": "right"
     }
@@ -87,7 +87,7 @@
    "after": "A daily chart shows one background agent looping overnight, and it is fixed the next morning."
   },
   "who": {
-   "answer": "The platform lead decides what is recorded and builds and locks the export, the tech lead and finance use the data, and the records and security leads rely on it.",
+   "answer": "The platform lead decides what is recorded and builds and locks the export, the tech lead and finance use the data, and the privacy and security leads rely on it.",
    "personas": [
     {
      "role": "Platform lead",
@@ -111,7 +111,7 @@
      "frequency": "When something happens"
     },
     {
-     "role": "Records lead",
+     "role": "Privacy lead",
      "icon": "doc",
      "interaction": "agrees how long logs are kept and answers requests",
      "cares": "Keeping what the law requires, and no more.",
@@ -188,7 +188,7 @@
     "Each agent session sends cost, [[token|token]] counts, session counts and every tool decision, accepted or rejected, with the reason. Each record names the agent and the person or schedule that started it.",
     "The data goes to a collector the organization runs, using the standard [[otlp|OTLP]] protocol, not to a vendor's dashboard alone.",
     "The collector can remove fields the team chose not to keep, such as passwords in commands. Prompt text stays off unless there is an approved reason. Tool details, which show the actual commands, are decided separately, because an incident review usually needs them.",
-    "Records go into the [[log-analytics|log store]], with a retention period agreed with the records lead and the privacy lead.",
+    "Records go into the [[log-analytics|log store]], with a retention period agreed with the privacy lead.",
     "Dashboards show spend by project and agent, and how often risky actions were approved or denied.",
     "Alerts fire on unusual patterns, such as one agent's daily spend crossing a set limit."
    ],
@@ -335,6 +335,10 @@
    {
     "date": "2026-12-30",
     "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "The privacy lead, not the records lead, decides or approves retention here: the records lead is a government role and now appears only where a capability is for public bodies."
    }
   ]
  },
@@ -361,7 +365,7 @@
   "approves": "",
   "works_with": [
    "sec",
-   "rec"
+   "priv"
   ]
  },
  "fit": {
@@ -399,7 +403,7 @@
    },
    {
     "kind": "Written rule",
-    "text": "What is recorded and how long it is kept, agreed with the records lead and the privacy lead. Prompt text stays off unless there is an approved reason."
+    "text": "What is recorded and how long it is kept, agreed with the privacy lead. Prompt text stays off unless there is an approved reason."
    },
    {
     "kind": "People",

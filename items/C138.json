@@ -10,7 +10,7 @@
  "name": "Records retention and legal holds",
  "what": "Each kind of record has a set time to be kept, and every tool can keep, delete, hold and export records to match",
  "needed_by": "Before first launch",
- "owner_role": "Records lead",
+ "owner_role": "Privacy lead",
  "notes": "",
  "risk": {
   "level": "High",
@@ -26,7 +26,7 @@
    "Database and storage lifecycle rules"
   ],
   "open_source": [],
-  "decision": "Choose how long each kind of record is kept, and how each tool keeps, deletes and holds it. The usual default is a written retention schedule, a map from each record type to a period in it, each tool's retention set to match, and an export routine where a tool cannot hold. The records lead agrees on the map: in a company that is often legal counsel or the privacy lead, and in a public body a records officer. The tradeoff: the mapping takes that person's time, and some convenient tools need workarounds or are ruled out."
+  "decision": "Choose how long each kind of record is kept, and how each tool keeps, deletes and holds it. The usual default is a written retention schedule, a map from each record type to a period in it, each tool's retention set to match, and an export routine where a tool cannot hold. The privacy lead agrees on the map. In a public body that is often the records officer. The tradeoff: the mapping takes that person's time, and some convenient tools need workarounds or are ruled out."
  },
  "explainer": {
   "setting": "neutral",
@@ -34,7 +34,7 @@
   "name": "Records retention and legal holds",
   "what": {
    "answer": "Records retention means keeping each type of record for the period the approved [[retention-schedule|retention schedule]] sets, then disposing of it properly. A [[legal-hold|legal hold]] pauses deletion of specific records while a lawsuit, investigation or, in government, a records request is pending.",
-   "category": "It is a legal obligation drawn from tax and financial rules, employment rules, [[privacy-law|privacy law]] that limits how long personal data is kept, and in government, archives rules. The records lead owns the schedule: in a company that is often legal counsel or the privacy lead, and in a public body a records officer. The team configures the tools. It sits next to [[public-records|public records]] law for public bodies."
+   "category": "It is a legal obligation drawn from tax and financial rules, employment rules, [[privacy-law|privacy law]] that limits how long personal data is kept, and in government, archives rules. The privacy lead owns the schedule. In a public body that is often the records officer. The team configures the tools. It sits next to [[public-records|public records]] law for public bodies."
   },
   "context": {
    "center": "Retention and holds",
@@ -45,7 +45,7 @@
      "side": "left"
     },
     {
-     "label": "Records lead",
+     "label": "Privacy lead",
      "relation": "maps record types",
      "side": "left"
     },
@@ -78,16 +78,16 @@
     "Holds can be placed in hours when legal asks"
    ],
    "costs": [
-    "Mapping each tool's content to record types takes work with the records lead",
+    "Mapping each tool's content to record types takes work with the privacy lead",
     "Some tools lack retention or hold features",
     "Settings must be rechecked when vendors change how features work"
    ]
   },
   "who": {
-   "answer": "The records lead decides how each tool keeps, deletes and holds records and maps record types to the schedule, legal counsel starts and ends holds, and the platform lead sets up the tools to match.",
+   "answer": "The privacy lead decides how each tool keeps, deletes and holds records and maps record types to the schedule, legal counsel starts and ends holds, and the platform lead sets up the tools to match.",
    "personas": [
     {
-     "role": "Records lead",
+     "role": "Privacy lead",
      "icon": "doc",
      "interaction": "decides how tools keep records and maps types to the schedule",
      "cares": "That every tool's settings match an approved retention period.",
@@ -124,7 +124,7 @@
    ]
   },
   "how": {
-   "answer": "The records lead maps each tool's content to the schedule, the team sets retention to match, and a legal hold stops deletion until legal releases it.",
+   "answer": "The privacy lead maps each tool's content to the schedule, the team sets retention to match, and a legal hold stops deletion until legal releases it.",
    "zones": [
     "Schedule",
     "Tool settings",
@@ -143,7 +143,7 @@
      "title": "Map to schedule",
      "detail": "Each type to a schedule item",
      "arrow": "match",
-     "person": "Records lead"
+     "person": "Privacy lead"
     },
     {
      "zone": 1,
@@ -199,7 +199,7 @@
    ],
    "walk": [
     "The team lists what its tools hold: chat, email, documents, code and [[issue|issues]], work board items, AI agent prompts and logs.",
-    "The records lead maps each type to an item in the approved [[retention-schedule|retention schedule]]. Some content is [[transitory|transitory]] and needs only short retention; some is kept for years.",
+    "The privacy lead maps each type to an item in the approved [[retention-schedule|retention schedule]]. Some content is [[transitory|transitory]] and needs only short retention; some is kept for years.",
     "The platform lead or central IT sets retention in each tool. In a workplace suite, the [[purview|compliance suite]], such as Microsoft Purview or Google Vault, sets a rule for each place content lives, such as chats, shared drives or AI assistant conversations.",
     "Gaps are filled outside the suite. For example, the code host's audit events can be copied as they happen to the organization's own storage, so they outlast the host's limit.",
     "Settings are rechecked yearly and when a vendor changes a feature. For example, Microsoft has said that from 15 January 2027 its older combined Teams and Copilot retention policies will cover Teams chats only, so AI assistant conversations, including ones already kept, need their own policy.",
@@ -224,7 +224,7 @@
     "Any pending lawsuit, investigation or, in a public body, records request"
    ],
    "nofit": [
-    "Deciding what a schedule item says, which the records lead and legal counsel decide",
+    "Deciding what a schedule item says, which the privacy lead and legal counsel decide",
     "Deciding whether a hold is needed, which legal counsel decides",
     "Short-lived drafts the schedule says are not records"
    ],
@@ -233,7 +233,7 @@
   "example": {
    "answer": "Early retention mapping and a same-day hold kept the chat and code history behind a disputed invoice run intact.",
    "story": [
-    "Before launch, the records lead worked with Wen, the data lead, to map the team's content to the retention schedule: invoices and pricing records kept for the tax period, rider trip details deleted sooner under [[privacy-law|privacy law]]. Omar, the tech lead, set the [[purview|compliance suite]] chat retention to match and began copying code host audit events to the company's own storage as they happened.",
+    "Before launch, the privacy lead worked with Wen, the data lead, to map the team's content to the retention schedule: invoices and pricing records kept for the tax period, rider trip details deleted sooner under [[privacy-law|privacy law]]. Omar, the tech lead, set the [[purview|compliance suite]] chat retention to match and began copying code host audit events to the company's own storage as they happened.",
     "Eight months later, a large business customer disputed a run of invoices and threatened to sue. Legal counsel ordered a [[legal-hold|hold]] on everything about the account, including messages from Nadia, the head of Larkway for Business, two of her staff, and the invoicing code.",
     "Within hours, staff placed an [[ediscovery|eDiscovery]] hold on the three people's mailboxes and chats. Jess, a developer, exported the invoicing [[repository|repository]] and its [[issue|issues]] to protected storage, with its history.",
     "Weeks later, chats from the account's first month proved central to how the upfront prices had been explained. Under a 90-day chat default they would have been gone, and without that copy the old audit events would have expired.",
@@ -266,7 +266,7 @@
    {
     "slug": "retention-schedule",
     "term": "Retention schedule",
-    "def": "The organization's official list of how long each type of record must be kept before it can be destroyed. It is built from the laws that apply, such as tax, employment and privacy law, and approved by the records lead."
+    "def": "The organization's official list of how long each type of record must be kept before it can be destroyed. It is built from the laws that apply, such as tax, employment and privacy law, and approved by the privacy lead."
    },
    {
     "slug": "legal-hold",
@@ -396,11 +396,15 @@
    {
     "date": "2026-12-31",
     "change": "Fixes from review of the neutral rewording: setup and how-it-works text brought in line with the card"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "The privacy lead, not the records lead, decides or approves retention here: the records lead is a government role and now appears only where a capability is for public bodies."
    }
   ]
  },
  "stewardship": {
-  "owner": "Records lead",
+  "owner": "Privacy lead",
   "last_reviewed": "2026-12-24",
   "review_every_months": 6,
   "facts_to_recheck": [
@@ -419,11 +423,10 @@
   "travels": "As code: machine-enforced"
  },
  "roles": {
-  "decides": "rec",
-  "does": "rec",
+  "decides": "priv",
+  "does": "priv",
   "approves": "",
   "works_with": [
-   "priv",
    "legal",
    "plat",
    "dl",
@@ -461,7 +464,7 @@
   "in_place": [
    {
     "kind": "Record",
-    "text": "A map from each kind of record to an item in the retention schedule, agreed with the records lead. It covers chat, email, documents, code, tickets, agent logs, service data and backups."
+    "text": "A map from each kind of record to an item in the retention schedule, agreed with the privacy lead. It covers chat, email, documents, code, tickets, agent logs, service data and backups."
    },
    {
     "kind": "Setting",
