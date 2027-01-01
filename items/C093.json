@@ -9,7 +9,7 @@
  "what": "Restore a backup on a schedule and practice an incident at least twice a year",
  "needed_by": "Before first launch",
  "owner_role": "Platform lead",
- "notes": "A practice incident on a test service can be the first drill",
+ "notes": "A practice incident on a test system can be the first drill",
  "risk": {
   "level": "High",
   "text": "Backups turn out to be broken only when they are needed, and the team panics through its first real incident."
@@ -33,7 +33,7 @@
   "name": "Restore and incident drills",
   "what": {
    "answer": "Restore and incident drills mean the team regularly practices its worst days on purpose: actually restoring a backup to prove it works, and walking through a pretend incident to see whether people, [[runbook|runbooks]] and access hold up.",
-   "category": "It is a practice with a schedule. Restore tests use the backup tools the service already has, such as [[point-in-time-restore|point-in-time restore]] in managed databases like Amazon RDS, Google Cloud SQL or Azure SQL. Incident practice ranges from a [[tabletop-exercise|tabletop exercise]] in a meeting room to a [[game-day|game day]] that breaks a test system for real. It sits next to backups, [[runbook|runbooks]] and the incident process, and tests all three.",
+   "category": "It is a practice with a schedule. Restore tests use the backup tools the product already has, such as [[point-in-time-restore|point-in-time restore]] in managed databases like Amazon RDS, Google Cloud SQL or Azure SQL. Incident practice ranges from a [[tabletop-exercise|tabletop exercise]] in a meeting room to a [[game-day|game day]] that breaks a test system for real. It sits next to backups, [[runbook|runbooks]] and the incident process, and tests all three.",
    "analogy": "It is like a fire drill: the building already has alarms and exits, and the drill finds out whether people know where they are.",
    "analogy_breaks": "A fire drill tests one familiar route, while a software drill often discovers that a step is missing entirely, such as a password nobody has."
   },
@@ -197,7 +197,7 @@
    "answer": "Run one restore test and one short tabletop before launch, while no real customer data is at stake, and keep a fixed rhythm after that.",
    "fit": [
     "Any database or file store holding data you cannot recreate",
-    "Services with an out-of-hours on-call [[rotation|rotation]]",
+    "Products with an out-of-hours on-call [[rotation|rotation]]",
     "After a new team member joins the [[rotation|rotation]]",
     "After major changes to hosting or backups"
    ],
@@ -263,7 +263,7 @@
    {
     "slug": "rto",
     "term": "RTO",
-    "def": "Recovery time objective: the longest a service can be down before recovery must be finished."
+    "def": "Recovery time objective: the longest a product can be down before recovery must be finished."
    },
    {
     "slug": "rpo",
@@ -331,6 +331,10 @@
    {
     "date": "2026-12-30",
     "change": "Added practice scenarios beyond an outage"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
    }
   ]
  },

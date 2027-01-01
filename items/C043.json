@@ -16,7 +16,7 @@
  },
  "card": {
   "story": "As a developer, I want a one-page technical strategy and approved stack so that I know what to build with and how to ask for an exception.",
-  "description": "A short document naming what the team optimizes for, such as simplicity or low running cost, the approved languages and services, and the route for proposing something new.",
+  "description": "A short document naming what the team optimizes for, such as simplicity or low running cost, the approved languages and cloud services, and the route for proposing something new.",
   "common": [
    "Thoughtworks Technology Radar format",
    "Decision records for exceptions"
@@ -60,20 +60,20 @@
      "side": "right"
     },
     {
-     "label": "Service template",
+     "label": "Starter template",
      "relation": "puts it into code",
      "side": "right"
     }
    ]
   },
   "why": {
-   "answer": "Without it, each project picks its own languages and services, a small engineering group ends up supporting a dozen stacks, and nobody can say whether a new tool is allowed.",
+   "answer": "Without it, each project picks its own languages and cloud services, a small engineering group ends up supporting a dozen stacks, and nobody can say whether a new tool is allowed.",
    "paragraphs": [
-    "Small teams often get into trouble by running too many different tools. One developer builds a service in Python on a managed app platform. Another picks Node on a container service. An AI agent suggests a database nobody else knows. Each choice is fine alone. Together they mean every on-call shift, security patch and handover covers more ground than three product teams can hold.",
+    "Small teams often get into trouble by running too many different tools. One developer builds a product in Python on a managed app platform. Another picks Node on a container service. An AI agent suggests a database nobody else knows. Each choice is fine alone. Together they mean every on-call shift, security patch and handover covers more ground than three product teams can hold.",
     "A short strategy turns most choices into defaults. It names two or three things the team values above others, such as easy on-call support or low running cost, so trade-offs have a tiebreaker. It lists approved tools in rings, from adopt to avoid. And it gives a simple route for exceptions, so a good new idea gets a hearing instead of being smuggled in."
    ],
    "gains": [
-    "New services start fast, because the default answers are known",
+    "New products start fast, because the default answers are known",
     "Fewer stacks to patch, monitor and train people on",
     "Exceptions are visible and recorded, not accidental",
     "AI agents can be told the approved stack and stop suggesting others"
@@ -83,8 +83,8 @@
     "The list goes stale unless someone reviews it on a schedule",
     "Saying no to a popular tool can feel like friction"
    ],
-   "before": "A service moves to another team and stalls, because it uses a framework nobody there knows.",
-   "after": "The service uses the approved stack, and the handover checklist already covers it."
+   "before": "A product moves to another team and stalls, because it uses a framework nobody there knows.",
+   "after": "The product uses the approved stack, and the handover checklist already covers it."
   },
   "who": {
    "answer": "The tech lead decides the stack and writes the page with the engineers, the security lead approves it against the company's security rules, and every builder, human or agent, works within it.",
@@ -101,7 +101,7 @@
      "icon": "code",
      "interaction": "builds within it and proposes exceptions",
      "cares": "A fast, fair answer when the default does not fit.",
-     "frequency": "Each new service"
+     "frequency": "Each new product"
     },
     {
      "role": "Data engineer",
@@ -191,9 +191,9 @@
     "The tech lead checks the outer limits first, such as security rules and what business customers' contracts require, so the strategy only narrows what is already allowed.",
     "The page lists one default for each layer: language, web framework, hosting service, database, [[ci|pipeline]] tool. The security lead approves the page before it is used.",
     "Tools are sorted into rings, borrowing the shape of the Thoughtworks [[tech-radar|Technology Radar]]: adopt for defaults, trial for approved pilots, assess for things to watch, caution for things to avoid in new work.",
-    "A new project starts from the [[service-template|service template]], which already uses the default stack.",
+    "A new project starts from the [[service-template|starter template]], which already uses the default stack.",
     "If the default does not fit, the developer writes a one-page [[adr|decision record]] saying why. The tech lead approves or declines it, and the record stays in the [[repository|repository]].",
-    "Each quarter the team reviews the rings. A trial that went well moves to adopt; a tool that caused pain moves to caution. For a tool in caution, the page names what replaces it and when existing services will move, or says plainly that they will stay."
+    "Each quarter the team reviews the rings. A trial that went well moves to adopt; a tool that caused pain moves to caution. For a tool in caution, the page names what replaces it and when existing products will move, or says plainly that they will stay."
    ],
    "edge_cases": [
     "What if a customer contract or the security team requires a tool the engineers would not choose? The requirement wins. The strategy notes it and the reason.",
@@ -202,10 +202,10 @@
    ]
   },
   "when": {
-   "answer": "It is most useful before the team's second service, when choices start to multiply.",
+   "answer": "It is most useful before the team's second product, when choices start to multiply.",
    "fit": [
-    "A small team that will run several services for years",
-    "Services likely to be handed to another team later",
+    "A small team that will run several products for years",
+    "Products likely to be handed to another team later",
     "Work done partly by AI agents that will suggest any tool they know",
     "Budgets that need predictable cloud and license costs"
    ],
@@ -220,7 +220,7 @@
    "answer": "The strategy settled a framework debate for the business booking portal in a day, and recorded one justified exception.",
    "story": [
     "The business team at Larkway needs a web portal where travel managers book and track scheduled rides for staff. A developer proposes a new web framework they used in a past job. An AI agent, asked for a plan, suggests a third option.",
-    "The strategy page answers most of it. The adopt ring names one framework and one hosting service, both already in the [[service-template|service template]]. The developer starts from the template and has a working page that afternoon.",
+    "The strategy page answers most of it. The adopt ring names one framework and one hosting service, both already in the [[service-template|starter template]]. The developer starts from the template and has a working page that afternoon.",
     "One need does not fit. Business customers want each monthly invoice as a PDF with their cost centers split out. The developer writes a [[adr|decision record]] proposing a small, well-known PDF library from the trial ring. The tech lead approves it with a note to review in three months.",
     "At the quarterly review the library has worked well, so it moves to adopt. The data engineer notes that a reporting tool in trial has not been used, and it moves to assess.",
     "Without the strategy, the team would have argued for a week, and the portal would have ended up on a stack only one person understood."
@@ -266,7 +266,7 @@
    },
    {
     "slug": "service-template",
-    "term": "Service template",
+    "term": "Starter template",
     "def": "A starter repository that new projects copy, with the approved stack, pipeline and settings already in place."
    },
    {
@@ -328,6 +328,10 @@
    {
     "date": "2026-12-30",
     "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
    }
   ]
  },
@@ -376,10 +380,10 @@
    "What would make us choose differently?"
   ],
   "signs": [
-   "New services use the default stack unless a record says why not",
+   "New products use the default stack unless a record says why not",
    "The tool list is reviewed each quarter"
   ],
-  "measure": "New services outside the default stack",
+  "measure": "New products outside the default stack",
   "depends_on": [
    "C042"
   ]
@@ -400,18 +404,18 @@
    },
    {
     "kind": "Record",
-    "text": "For each tool in caution, what replaces it and when existing services move, or a plain statement that they stay."
+    "text": "For each tool in caution, what replaces it and when existing products move, or a plain statement that they stay."
    }
   ],
   "status": {
-   "have": "The page names the priorities and an approved option for each layer. New services use it or have an approved record saying why not, and the list is reviewed each quarter.",
-   "partial": "There is a page or an informal default, but layers are missing, services differ with no record, or the list is not reviewed each quarter.",
+   "have": "The page names the priorities and an approved option for each layer. New products use it or have an approved record saying why not, and the list is reviewed each quarter.",
+   "partial": "There is a page or an informal default, but layers are missing, products differ with no record, or the list is not reviewed each quarter.",
    "missing": "No stack is agreed, and each project picks its own tools."
   },
   "proof": [
    {
-    "look_at": "New services against list",
-    "how": "For each service started in the past six months, compare its tools with the page. Every difference has an approved record.",
+    "look_at": "New products against list",
+    "how": "For each product started in the past six months, compare its tools with the page. Every difference has an approved record.",
     "when": "Every 6 months"
    },
    {
@@ -425,7 +429,7 @@
     "when": "Every 6 months"
    }
   ],
-  "proof_example": "Three services started since spring. Two use the default stack and one has an approved record for a document library. The last two reviews moved two tools, both with reasons, and our newest developer knew how to ask for an exception.",
+  "proof_example": "Three products started since spring. Two use the default stack and one has an approved record for a document library. The last two reviews moved two tools, both with reasons, and our newest developer knew how to ask for an exception.",
   "small_team": "One to three people can fit this on half a page. Ask someone outside the team to question any exception, since the person asking may also be the one approving."
  },
  "see_also": [

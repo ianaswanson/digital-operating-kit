@@ -6,16 +6,16 @@
  "step": "Design",
  "importance": "Important",
  "name": "Fallback when AI fails",
- "what": "The service still works, or fails safely, when the model is wrong or down",
+ "what": "The product still works, or fails safely, when the model is wrong or down",
  "needed_by": "Before first launch",
  "owner_role": "Product lead",
  "notes": "",
  "risk": {
   "level": "High",
-  "text": "When the model is down or wrong, the customer-facing service breaks outright instead of failing safely."
+  "text": "When the model is down or wrong, the customer-facing product breaks outright instead of failing safely."
  },
  "card": {
-  "story": "As a customer, I want the service to still work, or fail clearly, when the AI is down or wrong so that I am never stuck with no answer.",
+  "story": "As a customer, I want the product to still work, or fail clearly, when the AI is down or wrong so that I am never stuck with no answer.",
   "description": "A fallback is what happens when the model is slow, unavailable or produces bad output. Options include a backup model, a simpler non-AI path, or a clear message pointing to a person.",
   "common": [
    "Backup model deployment or second region",
@@ -32,7 +32,7 @@
   "nid": "12.4",
   "name": "Fallback when AI fails",
   "what": {
-   "answer": "A fallback is the planned thing a service does when its AI model is slow, unavailable or giving bad answers, so customers still get a working service or a clear route to a person.",
+   "answer": "A fallback is the planned thing a product does when its AI model is slow, unavailable or giving bad answers, so customers still get a working product or a clear route to a person.",
    "category": "It is a design and operations pattern. It is built from a [[feature-flag|feature flag]] that can switch the AI off, a [[gateway|gateway]] that can send calls to a backup model, and a simple non-AI path. It sits next to the incident process and the AI monitoring that detects the failure.",
    "analogy": "It is like a traffic signal that switches to flashing red when its controller fails: the intersection still works, more slowly, instead of going dark.",
    "analogy_breaks": "A dead signal is obvious, but an AI that is up and giving wrong answers looks healthy, so the fallback also needs a person or a quality check able to trigger it."
@@ -68,13 +68,13 @@
    ]
   },
   "why": {
-   "answer": "Without a fallback, the customer-facing service breaks outright when the model goes down, slows to a crawl, or starts answering badly.",
+   "answer": "Without a fallback, the customer-facing product breaks outright when the model goes down, slows to a crawl, or starts answering badly.",
    "paragraphs": [
     "AI models fail in more ways than ordinary services. The provider can have an outage. The team can hit its [[rate-limit|rate limit]] on a busy day. A model version can be retired: on Anthropic's API, for example, requests to a retired model simply fail, after at least 60 days' notice that is easy to miss. Or the model can stay up while a bad change makes it confidently wrong. Each one leaves a customer staring at an error or, worse, a wrong answer.",
-    "A fallback decides in advance what happens instead. Sometimes a second model or region can take over. Sometimes the right move is to turn the AI off and use the simple rule or form that existed before. Either way, the service fails safely: it gets less clever, not broken, and it tells people how to reach a person."
+    "A fallback decides in advance what happens instead. Sometimes a second model or region can take over. Sometimes the right move is to turn the AI off and use the simple rule or form that existed before. Either way, the product fails safely: it gets less clever, not broken, and it tells people how to reach a person."
    ],
    "gains": [
-    "A model outage becomes a slower service, not a dead one",
+    "A model outage becomes a slower product, not a dead one",
     "Staff can switch the AI off in seconds without a release",
     "Retired model versions do not cause surprise errors",
     "Customers always have a non-AI route"
@@ -107,7 +107,7 @@
     {
      "role": "Product lead",
      "icon": "flag",
-     "interaction": "decides what the degraded service looks like",
+     "interaction": "decides what the degraded product looks like",
      "cares": "That the fallback still meets customers' needs.",
      "frequency": "Before launch"
     },
@@ -213,7 +213,7 @@
    "story": [
     "On the Monday after a holiday weekend, many companies are booking staff airport rides for the week. At 10am the primary model region starts returning errors.",
     "Within a minute the [[circuit-breaker|circuit breaker]] trips and the [[gateway|gateway]] sends calls to the backup deployment in a second region. Prices continue, a little slower.",
-    "At 10:40 the backup hits its [[rate-limit|rate limit]] too. The app switches by itself to the fixed rate table, with a note that standard rates are in use, and the business desk chat link. The monitoring alert reaches the person on call, who turns the [[feature-flag|feature flag]] off from a phone so the service does not jump back and forth while the provider recovers.",
+    "At 10:40 the backup hits its [[rate-limit|rate limit]] too. The app switches by itself to the fixed rate table, with a note that standard rates are in use, and the business desk chat link. The monitoring alert reaches the person on call, who turns the [[feature-flag|feature flag]] off from a phone so the app does not jump back and forth while the provider recovers.",
     "At 12:15 the provider recovers. The person on call turns the flag back on, and the incident note records two hours of reduced service with no outage.",
     "Without the fallback, bookers would have seen a broken page all morning on one of the busiest booking days of the quarter."
    ],
@@ -307,6 +307,10 @@
    {
     "date": "2026-12-30",
     "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
    }
   ]
  },
@@ -345,7 +349,7 @@
  },
  "practice": {
   "anti_patterns": [
-   "The whole service fails when the model is down",
+   "The whole product fails when the model is down",
    "Falling back to something worse without telling users",
    "Fallback never tested"
   ],
@@ -354,7 +358,7 @@
    "When did we last test the fallback?"
   ],
   "signs": [
-   "A tested fallback keeps the service working",
+   "A tested fallback keeps the product working",
    "Users are told when the fallback is in use"
   ],
   "measure": "Minutes of full outage caused by model failures",
@@ -403,7 +407,7 @@
    },
    {
     "look_at": "The last real failure",
-    "how": "Read the incident note. Count the minutes customers had no working service, and compare what they saw with the plan. If there was none, use the last test.",
+    "how": "Read the incident note. Count the minutes customers had no working product, and compare what they saw with the plan. If there was none, use the last test.",
     "when": "After each failure, or every 3 months"
    }
   ],

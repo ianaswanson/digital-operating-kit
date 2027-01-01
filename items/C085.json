@@ -6,7 +6,7 @@
  "step": "Run",
  "importance": "Useful",
  "name": "Support hours and paging policy",
- "what": "Each service's support hours; page a person out of hours only where its target truly needs it, with a real paging tool",
+ "what": "Each product's support hours; page a person out of hours only where its target truly needs it, with a real paging tool",
  "needed_by": "Before first launch",
  "owner_role": "Technology executive",
  "notes": "Labor and pay question for leadership and HR. Review suggested combining with 6.6",
@@ -15,26 +15,26 @@
   "text": "Out-of-hours failures wait until morning, or the same person is always called, leading to burnout and disputes over pay."
  },
  "card": {
-  "story": "As a developer, I want clear support hours for each service so that I only get paged at night for services that truly need it, and that is agreed and paid fairly.",
-  "description": "Each service gets defined support hours based on the harm if it is down, and on its reliability target once it has one. Out-of-hours paging is used only where justified, with a fair rotation agreed with leadership and HR.",
+  "story": "As a developer, I want clear support hours for each product so that I only get paged at night for products that truly need it, and that is agreed and paid fairly.",
+  "description": "Each product gets defined support hours based on the harm if it is down, and on its reliability target once it has one. Out-of-hours paging is used only where justified, with a fair rotation agreed with leadership and HR.",
   "common": [
-   "Support tiers documented in the service catalog",
+   "Support tiers documented in the product list",
    "On-call rotation with a compensation policy agreed with HR and labor",
    "PagerDuty or Jira Service Management on-call schedules",
    "Google SRE guidance on being on call"
   ],
   "open_source": [],
-  "decision": "Choose which services, if any, wake a person out of hours, and who covers those hours. The usual default is business-hours support for every service, with paging only where the harm of being down justifies it, decided by the technology executive, approved by HR, recorded in the service catalog and reviewed yearly. The tradeoff: without night cover some services stay down until morning, but round-the-clock cover needs enough people for a fair, paid rotation, or a central operations group or vendor to take the nights."
+  "decision": "Choose which products, if any, wake a person out of hours, and who covers those hours. The usual default is business-hours support for every product, with paging only where the harm of being down justifies it, decided by the technology executive, approved by HR, recorded in the product list and reviewed yearly. The tradeoff: without night cover some products stay down until morning, but round-the-clock cover needs enough people for a fair, paid rotation, or a central operations group or vendor to take the nights."
  },
  "explainer": {
   "setting": "neutral",
   "nid": "6.5",
   "name": "Support hours and paging policy",
   "what": {
-   "answer": "A support hours and paging policy is a written agreement, per service, on when the team will respond to problems, and the narrow cases where someone is woken outside those hours.",
-   "category": "It is a policy, decided by the technology executive and approved by HR. It sits next to the [[slo|reliability target]] that justifies it, the paging tool that carries it out, such as PagerDuty, incident.io or Jira Service Management, and the service catalog where each service's hours are written down.",
+   "answer": "A support hours and paging policy is a written agreement, per product, on when the team will respond to problems, and the narrow cases where someone is woken outside those hours.",
+   "category": "It is a policy, decided by the technology executive and approved by HR. It sits next to the [[slo|reliability target]] that justifies it, the paging tool that carries it out, such as PagerDuty, incident.io or Jira Service Management, and the product list where each product's hours are written down.",
    "analogy": "It is like a clinic's posted hours plus a separate after-hours line that only takes true emergencies.",
-   "analogy_breaks": "A clinic hires a night staff for its after-hours line, while a small engineering team usually cannot, so many of its services simply have no after-hours line."
+   "analogy_breaks": "A clinic hires a night staff for its after-hours line, while a small engineering team usually cannot, so many of its products simply have no after-hours line."
   },
   "context": {
    "center": "Support hours policy",
@@ -50,7 +50,7 @@
      "side": "left"
     },
     {
-     "label": "Service catalog",
+     "label": "Product list",
      "relation": "records hours",
      "side": "left"
     },
@@ -69,39 +69,39 @@
   "why": {
    "answer": "Without a written policy, the team either drifts into answering messages at midnight for everything, or promises nothing while the business assumes someone is always there.",
    "paragraphs": [
-    "New teams rarely decide this on purpose. A developer answers one weekend message to be helpful, and from then on the business expects weekend help. Nobody has agreed on it, nobody is paid for it, and it rests on one person. When that person is on vacation, the service has no cover at all.",
-    "Real round-the-clock cover is expensive. Google's SRE book says a team needs at least eight engineers at one site, or six at each of two sites, to run a 24/7 [[on-call|on-call]] [[rotation|rotation]] with a main person and a backup. A product team with three developers cannot meet that alone, so the policy has to say which services truly need out-of-hours response, and how the rest will wait for business hours."
+    "New teams rarely decide this on purpose. A developer answers one weekend message to be helpful, and from then on the business expects weekend help. Nobody has agreed on it, nobody is paid for it, and it rests on one person. When that person is on vacation, the product has no cover at all.",
+    "Real round-the-clock cover is expensive. Google's SRE book says a team needs at least eight engineers at one site, or six at each of two sites, to run a 24/7 [[on-call|on-call]] [[rotation|rotation]] with a main person and a backup. A product team with three developers cannot meet that alone, so the policy has to say which products truly need out-of-hours response, and how the rest will wait for business hours."
    ],
    "gains": [
     "Business owners know what to expect before launch, not during an outage",
     "Out-of-hours work is rare, planned and paid",
-    "The few services that need night cover get real cover",
+    "The few products that need night cover get real cover",
     "Staff can plan their evenings and vacations"
    ],
    "costs": [
-    "Some services will knowingly stay down overnight until morning",
+    "Some products will knowingly stay down overnight until morning",
     "Pay and labor rules, including any union agreement, take time to settle with HR",
-    "The policy must be revisited as services and staffing change"
+    "The policy must be revisited as products and staffing change"
    ],
    "before": "A developer gets a chat message from a sales manager at 10pm on a Saturday and feels unable to ignore it.",
    "after": "The sales manager knows the invoice portal is supported 8am to 6pm on weekdays, and support tells business customers the same."
   },
   "who": {
-   "answer": "The technology executive, such as the CTO, decides which services may wake someone, and human resources approves the terms. The product lead does the work of agreeing hours with each business owner, and developers live by the result.",
+   "answer": "The technology executive, such as the CTO, decides which products may wake someone, and human resources approves the terms. The product lead does the work of agreeing hours with each business owner, and developers live by the result.",
    "personas": [
     {
      "role": "Technology executive",
      "icon": "shield",
-     "interaction": "decides which services page a person out of hours",
+     "interaction": "decides which products page a person out of hours",
      "cares": "That the promise to customers is one the team can keep.",
-     "frequency": "Once a year and per new service"
+     "frequency": "Once a year and per new product"
     },
     {
      "role": "Product lead",
      "icon": "flag",
-     "interaction": "lists the services, agrees on hours and keeps them recorded",
-     "cares": "Hours that match the harm if a service is down.",
-     "frequency": "Per new service, then yearly"
+     "interaction": "lists the products, agrees on hours and keeps them recorded",
+     "cares": "Hours that match the harm if a product is down.",
+     "frequency": "Per new product, then yearly"
     },
     {
      "role": "Human resources",
@@ -120,14 +120,14 @@
     {
      "role": "Business owner",
      "icon": "building",
-     "interaction": "agrees on the hours for their service",
+     "interaction": "agrees on the hours for their product",
      "cares": "That customers get help when they most need it.",
      "frequency": "Before launch"
     }
    ]
   },
   "how": {
-   "answer": "Each service is placed in a [[support-tier|support tier]] based on its target and its harm if down, the tier sets hours and response times, and only the top tier pages a person (calls their phone until they answer) out of hours.",
+   "answer": "Each product is placed in a [[support-tier|support tier]] based on its target and its harm if down, the tier sets hours and response times, and only the top tier pages a person (calls their phone until they answer) out of hours.",
    "zones": [
     "Agree",
     "Record",
@@ -137,7 +137,7 @@
     {
      "zone": 0,
      "icon": "list",
-     "title": "List services",
+     "title": "List products",
      "detail": "Name, users, harm if down"
     },
     {
@@ -168,7 +168,7 @@
      "zone": 1,
      "icon": "doc",
      "title": "Record hours",
-     "detail": "Service catalog entry",
+     "detail": "Product list entry",
      "arrow": "write down"
     },
     {
@@ -187,42 +187,42 @@
     }
    ],
    "walk": [
-    "The product lead lists every service, who uses it, and the harm if it is down overnight. A help article page being down for a night is an annoyance. If the system that matches riders with drivers is down for a night, people are stranded.",
-    "Each service gets a [[support-tier|support tier]]. A common pattern is tier 1 for round-the-clock response, tier 2 for business hours only, and tier 3 for best effort.",
-    "The product lead agrees on the tier with the business owner, including what customers should do if it breaks out of hours. The technology executive decides which services, if any, get tier 1.",
-    "Where any service needs tier 1, the technology executive decides how [[on-call|on-call]] time is paid, and HR approves it. Google offers either cash or [[time-off-in-lieu|time off in lieu]], capped as a share of salary.",
-    "The hours go into the service catalog so support and the team see the same answer.",
+    "The product lead lists every product, who uses it, and the harm if it is down overnight. A help article page being down for a night is an annoyance. If the system that matches riders with drivers is down for a night, people are stranded.",
+    "Each product gets a [[support-tier|support tier]]. A common pattern is tier 1 for round-the-clock response, tier 2 for business hours only, and tier 3 for best effort.",
+    "The product lead agrees on the tier with the business owner, including what customers should do if it breaks out of hours. The technology executive decides which products, if any, get tier 1.",
+    "Where any product needs tier 1, the technology executive decides how [[on-call|on-call]] time is paid, and HR approves it. Google offers either cash or [[time-off-in-lieu|time off in lieu]], capped as a share of salary.",
+    "The hours go into the product list so support and the team see the same answer.",
     "If there is a [[rotation|rotation]], it is set up in the paging tool with a weekly handoff.",
     "Alert routing follows the tier. Tier 1 alerts page the person [[on-call|on call]]. Tier 2 alerts open a ticket for the next working morning."
    ],
    "edge_cases": [
-    "What if a tier 2 service breaks badly on a Saturday? The policy should name one escalation path, for example the CTO, who can decide to call someone in as a one-off. A suspected break-in or data leak uses that path whatever the tier, because legal deadlines may already be running.",
-    "What if only one person knows how to fix a tier 1 service? That service is not really tier 1 yet. Runbooks and training come first.",
+    "What if a tier 2 product breaks badly on a Saturday? The policy should name one escalation path, for example the CTO, who can decide to call someone in as a one-off. A suspected break-in or data leak uses that path whatever the tier, because legal deadlines may already be running.",
+    "What if only one person knows how to fix a tier 1 product? That product is not really tier 1 yet. Runbooks and training come first.",
     "What if the team is part of a larger organization? A central operations group or a vendor may cover nights, and the policy says when the team is called in."
    ]
   },
   "when": {
    "answer": "It should be written before the first public launch, because that is when customers and the business start forming expectations.",
    "fit": [
-    "Any team running services people use after 5pm",
+    "Any team running products people use after 5pm",
     "Teams too small to staff a full 24/7 [[rotation|rotation]]",
-    "Services with a safety or time-critical use, such as dispatching rides",
+    "Products with a safety or time-critical use, such as dispatching rides",
     "Workplaces where [[on-call|on-call]] pay must follow labor rules or a union agreement"
    ],
    "nofit": [
     "Purely internal tools used only in office hours",
     "Rented software where the vendor provides round-the-clock support under contract"
    ],
-   "alternative": "Where a service truly needs 24/7 cover the team cannot staff, organizations contract a managed service provider or the vendor's own support for the overnight hours."
+   "alternative": "Where a product truly needs 24/7 cover the team cannot staff, organizations contract a managed service provider or the vendor's own support for the overnight hours."
   },
   "example": {
-   "answer": "A written policy let the team cover business bookings during a large conference week without turning every service into a 24/7 promise.",
+   "answer": "A written policy let the team cover business bookings during a large conference week without turning every product into a 24/7 promise.",
    "story": [
     "The head of Larkway for Business signs a contract to handle airport rides for a large industry conference. Hundreds of attendees will book rides for early on Saturday and Sunday, when the business booking team has no on-call cover.",
     "The product lead checks the policy. The business booking portal has on-call cover on weekdays only, from 3am to midnight, but the conference makes this weekend different. The product lead and the head of Larkway for Business ask for tier 1, and the CTO agrees to it for that weekend only, with one developer [[on-call|on call]] and the tech lead as backup, both paid under the rules HR approved.",
     "At 4:50am on Saturday the portal's ride list fails to load for the conference organizer. The developer [[on-call|on call]] is out of signal, so after ten minutes the paging tool calls the tech lead, who follows the runbook. The list is back by 5:15am. The rest of the weekend is quiet.",
-    "On Monday the portal returns to weekday cover. That same weekend the monthly invoice export also had a problem; it waited until Monday morning, as its catalog entry said it would, and support had a prepared answer for anyone who asked.",
-    "Without the policy, either nobody would have covered the conference, or every service would have quietly become a weekend duty for the same two developers."
+    "On Monday the portal returns to weekday cover. That same weekend the monthly invoice export also had a problem; it waited until Monday morning, as its product list entry said it would, and support had a prepared answer for anyone who asked.",
+    "Without the policy, either nobody would have covered the conference, or every product would have quietly become a weekend duty for the same two developers."
    ],
    "timeline": [
     {
@@ -251,12 +251,12 @@
    {
     "slug": "slo",
     "term": "Reliability target (SLO)",
-    "def": "A service level objective: an agreed goal for how often a service should work and how fast. A tighter target usually means longer support hours."
+    "def": "A service level objective: an agreed goal for how often a product should work and how fast. A tighter target usually means longer support hours."
    },
    {
     "slug": "on-call",
     "term": "On call",
-    "def": "Being the named person who must respond to alerts during a set period, including nights or weekends if the service needs it."
+    "def": "Being the named person who must respond to alerts during a set period, including nights or weekends if the product needs it."
    },
    {
     "slug": "rotation",
@@ -266,7 +266,7 @@
    {
     "slug": "support-tier",
     "term": "Support tier",
-    "def": "A label that groups services by how quickly and at what hours the team will respond.",
+    "def": "A label that groups products by how quickly and at what hours the team will respond.",
     "example": "for example, tier 1 is 24/7 with a 15-minute response, tier 2 is weekdays 8am to 6pm"
    },
    {
@@ -324,6 +324,10 @@
    {
     "date": "2026-12-31",
     "change": "Reworded 'the public' where it meant the people who use the product, so it reads true for a company too"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
    }
   ]
  },
@@ -382,11 +386,11 @@
   "in_place": [
    {
     "kind": "Record",
-    "text": "Support hours and response times for every service, in the service catalog (6.14), with what users should do when it breaks outside those hours."
+    "text": "Support hours and response times for every product, in the product list (6.14), with what users should do when it breaks outside those hours."
    },
    {
     "kind": "Written rule",
-    "text": "Which services, if any, page someone out of hours, and the harm that justifies it. The technology executive has decided it, HR has approved it, and both look at it again each year."
+    "text": "Which products, if any, page someone out of hours, and the harm that justifies it. The technology executive has decided it, HR has approved it, and both look at it again each year."
    },
    {
     "kind": "Written rule",
@@ -394,7 +398,7 @@
    },
    {
     "kind": "People",
-    "text": "A shared rotation for any service that pages out of hours, or another group or vendor that covers the nights."
+    "text": "A shared rotation for any product that pages out of hours, or another group or vendor that covers the nights."
    },
    {
     "kind": "People",
@@ -402,14 +406,14 @@
    }
   ],
   "status": {
-   "have": "Every service has written support hours agreed with its owner, and one person can approve a one-off call-in. Any out-of-hours paging is justified, agreed with leadership and HR, shared fairly, paid or given back, and followed by rest.",
-   "partial": "Some services have no written hours agreed with their owner, no one is named for one-off call-ins, or people are paged out of hours without agreement, a fair rotation, pay or time back, or rest.",
-   "missing": "No service has agreed hours, and whoever happens to notice a problem deals with it."
+   "have": "Every product has written support hours agreed with its owner, and one person can approve a one-off call-in. Any out-of-hours paging is justified, agreed with leadership and HR, shared fairly, paid or given back, and followed by rest.",
+   "partial": "Some products have no written hours agreed with their owner, no one is named for one-off call-ins, or people are paged out of hours without agreement, a fair rotation, pay or time back, or rest.",
+   "missing": "No product has agreed hours, and whoever happens to notice a problem deals with it."
   },
   "proof": [
    {
     "look_at": "Where alerts go",
-    "how": "Pick up to three services, with different hours if you have them. Warn whoever is on duty, send each a test alert and see whether it pages someone or opens a ticket, as its entry says.",
+    "how": "Pick up to three products, with different hours if you have them. Warn whoever is on duty, send each a test alert and see whether it pages someone or opens a ticket, as its entry says.",
     "when": "Every 3 months"
    },
    {
@@ -419,12 +423,12 @@
    },
    {
     "look_at": "The yearly review",
-    "how": "Leadership and HR confirm which services still need out-of-hours paging. The date and any changes are recorded.",
+    "how": "Leadership and HR confirm which products still need out-of-hours paging. The date and any changes are recorded.",
     "when": "Yearly"
    }
   ],
   "proof_example": "All three test alerts followed the written hours: one paged, two opened tickets. Shifts were even, and both night pages were paid and followed by rest. Leadership and HR renewed the list in January.",
-  "small_team": "Two or three people cannot cover every night fairly. Keep business hours for everything, say so to users, and pay another group or a vendor if a service truly needs nights."
+  "small_team": "Two or three people cannot cover every night fairly. Keep business hours for everything, say so to users, and pay another group or a vendor if a product truly needs nights."
  },
  "see_also": [
   {

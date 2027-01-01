@@ -16,7 +16,7 @@
  },
  "card": {
   "story": "As a tech lead, I want to know which team owns what and how to ask for help, so that changes do not stall waiting for someone.",
-  "description": "Each team has a clear area it owns, ideally a product or service it can change and release on its own. How teams interact is named: one team provides a service, two teams collaborate for a time, or one team helps another learn. Load is reviewed when systems are added.",
+  "description": "Each team has a clear area it owns, ideally a product, or a part of one, that it can change and release on its own. How teams interact is named: one team provides a service, two teams collaborate for a time, or one team helps another learn. Load is reviewed when systems are added.",
   "common": [
    "A team map showing what each team owns",
    "Team APIs: how to ask a team for something and what to expect",
@@ -26,14 +26,14 @@
   "open_source": [
    "Team Topologies shapes and templates (CC BY-SA 4.0)"
   ],
-  "decision": "Choose how teams are split: by product or customer journey, by platform layer, or by skill. The usual default is to split by product or service, so each team can release on its own, with a small platform team for shared plumbing. The tradeoff: product teams move faster but may duplicate work; skill teams share expertise but create handoffs."
+  "decision": "Choose how teams are split: by product or customer journey, by platform layer, or by skill. The usual default is to split by product, so each team can release on its own, with a small platform team for shared plumbing. The tradeoff: product teams move faster but may duplicate work; skill teams share expertise but create handoffs."
  },
  "explainer": {
   "setting": "neutral",
   "name": "Team boundaries and interactions",
   "what": {
    "answer": "Team boundaries and interactions is a written view of what each team owns, how teams work together, and whether each team's [[cognitive-load|load]] is manageable.",
-   "category": "It is an organization design practice. It shapes the [[reference-architecture|reference architecture]] (3.19) and the [[service-catalog|service catalog]] (6.14), because systems tend to mirror the teams that build them.",
+   "category": "It is an organization design practice. It shapes the [[reference-architecture|reference architecture]] (3.19) and the [[service-catalog|product list]] (6.14), because systems tend to mirror the teams that build them.",
    "analogy": "It is like a kitchen where each station owns its dishes and knows how to call for what it needs from the others.",
    "analogy_breaks": "A kitchen's stations rarely change; software teams take on and hand off systems all the time, so boundaries need regular review."
   },
@@ -42,7 +42,7 @@
    "boxes": [
     {
      "label": "Product teams",
-     "relation": "own services",
+     "relation": "own products",
      "side": "left"
     },
     {
@@ -51,7 +51,7 @@
      "side": "left"
     },
     {
-     "label": "Service catalog",
+     "label": "Product list",
      "relation": "shows owners",
      "side": "right"
     },
@@ -66,7 +66,7 @@
    "answer": "Without clear boundaries, changes stall waiting on other teams, work falls between them, and some teams carry too much to do well.",
    "paragraphs": [
     "As a company grows from one team to four, nobody redraws who owns what. A simple change to the booking flow needs the payments team, the notifications team and the [[platform-team|platform team]]. Each has its own priorities, so the change takes a month.",
-    "Drawing the boundaries on purpose helps. Each team owns a product or service it can change and release mostly on its own. Interactions are named: the [[platform-team|platform team]] provides a service, two teams collaborate on a new feature for six weeks, an expert team coaches another. Load is reviewed when a team takes on another system."
+    "Drawing the boundaries on purpose helps. Each team owns a product, or a part of one, that it can change and release mostly on its own. Interactions are named: the [[platform-team|platform team]] provides a service, two teams collaborate on a new feature for six weeks, an expert team coaches another. Load is reviewed when a team takes on another system."
    ],
    "gains": [
     "Most changes need only one team",
@@ -125,7 +125,7 @@
      "zone": 0,
      "icon": "list",
      "title": "Map ownership",
-     "detail": "Each service, one team"
+     "detail": "Each product, one team"
     },
     {
      "zone": 0,
@@ -158,7 +158,7 @@
     }
    ],
    "walk": [
-    "Each service and system is assigned to exactly one team, shown on a team map and in the [[service-catalog|service catalog]].",
+    "Each product and system is assigned to exactly one team, shown on a team map and in the [[service-catalog|product list]].",
     "How teams work together is named: one provides a service, two collaborate for a set time, or one coaches another.",
     "Each team's load is checked: how many systems it owns and how much on-call it carries.",
     "Leaders look for changes that regularly need several teams, and for teams that are overloaded.",
@@ -187,7 +187,7 @@
    "story": [
     "Larkway has three product teams and a platform team. Months after scheduled rides launch, Omar, the Business team's tech lead, notices that most booking changes also need the rider app team, which is busy with the app's home screen.",
     "The team manager checks the team map and sees that booking messages, such as \"your driver is matched\", sit with the wrong team. The CTO decides to move that code to the Business team. A rider app developer coaches Jess, who takes it on, for two weeks.",
-    "The rider app team now provides only the sending service. Booking changes ship in a week instead of a month.",
+    "The rider app team now provides only the part that sends messages. Booking changes ship in a week instead of a month.",
     "Without the map, the delay would have been blamed on the rider app team's speed."
    ],
    "timeline": [
@@ -223,8 +223,8 @@
    },
    {
     "slug": "service-catalog",
-    "term": "Service catalog",
-    "def": "A list of every service, with its owner and links to its code and instructions."
+    "term": "Product list",
+    "def": "A list of every product and, for a large product, its parts, with the owner of each and links to its code and instructions."
    },
    {
     "slug": "lead-time",
@@ -281,6 +281,10 @@
    {
     "date": "2026-12-30",
     "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
    }
   ]
  },
@@ -344,7 +348,7 @@
   "in_place": [
    {
     "kind": "Record",
-    "text": "A team map that gives every service and system exactly one owning team."
+    "text": "A team map that gives every product and system exactly one owning team."
    },
    {
     "kind": "Written rule",
@@ -372,7 +376,7 @@
    },
    {
     "look_at": "Five systems",
-    "how": "Pick five systems from the bill or the service catalog. Each has one team on the map, and that team agrees.",
+    "how": "Pick five systems from the bill or the product list. Each has one team on the map, and that team agrees.",
     "when": "Every 6 months"
    }
   ],

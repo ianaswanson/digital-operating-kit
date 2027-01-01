@@ -6,31 +6,31 @@
  "step": "Data and documents",
  "importance": "Essential",
  "name": "Personal data handling",
- "what": "What personal data a service collects, why, and how it's protected",
+ "what": "What personal data a product collects, why, and how it's protected",
  "needed_by": "Before first launch",
  "owner_role": "Privacy lead",
  "notes": "",
  "risk": {
   "level": "High",
-  "text": "Services collect more personal data than needed and protect it unevenly, inviting a privacy breach, complaints and legal penalties."
+  "text": "Products collect more personal data than needed and protect it unevenly, inviting a privacy breach, complaints and legal penalties."
  },
  "card": {
-  "story": "As a designer, I want a clear record of what personal data a service collects and why so that we only ask people for what we truly need.",
-  "description": "For each service, the team writes down which personal data it collects, the purpose, who can see it, how long it is kept and how it is protected. Collecting less is the first protection.",
+  "story": "As a designer, I want a clear record of what personal data a product collects and why so that we only ask people for what we truly need.",
+  "description": "For each product, the team writes down which personal data it collects, the purpose, who can see it, how long it is kept and how it is protected. Collecting less is the first protection.",
   "common": [
    "Privacy impact assessment",
    "Fair Information Practice Principles (data minimization)"
   ],
   "open_source": [],
-  "decision": "Choose how much personal data each service collects and how strictly that is checked. The usual default is not to collect a field without a written purpose, and to keep a short record per service of fields, purpose, who sees them, retention and protection, plus the legal ground where the law asks for one, reviewed at design time and on change. Personal data stays out of logs and test environments and is encrypted at rest. Public bodies also check what public records law could make them release. The tradeoff: the review takes time and rules out some later uses of the data, but there is less to protect, leak or explain."
+  "decision": "Choose how much personal data each product collects and how strictly that is checked. The usual default is not to collect a field without a written purpose, and to keep a short record per product of fields, purpose, who sees them, retention and protection, plus the legal ground where the law asks for one, reviewed at design time and on change. Personal data stays out of logs and test environments and is encrypted at rest. Public bodies also check what public records law could make them release. The tradeoff: the review takes time and rules out some later uses of the data, but there is less to protect, leak or explain."
  },
  "explainer": {
   "setting": "neutral",
   "nid": "8.2",
   "name": "Personal data handling",
   "what": {
-   "answer": "Personal data handling means writing down, for each service, which personal details it collects about people, why, who can see them, how long they are kept and how they are protected, and collecting nothing beyond what the purpose needs.",
-   "category": "It is a practice with two documents: a short record per service of the [[personal-data|personal data]] it holds, and, for new or riskier uses, a [[pia|privacy impact assessment]] that weighs the risks to people before the work goes ahead. It builds on [[data-classification|data classification]] and feeds the retention schedule and the breach reporting plan.",
+   "answer": "Personal data handling means writing down, for each product, which personal details it collects about people, why, who can see them, how long they are kept and how they are protected, and collecting nothing beyond what the purpose needs.",
+   "category": "It is a practice with two documents: a short record per product of the [[personal-data|personal data]] it holds, and, for new or riskier uses, a [[pia|privacy impact assessment]] that weighs the risks to people before the work goes ahead. It builds on [[data-classification|data classification]] and feeds the retention schedule and the breach reporting plan.",
    "analogy": "It is like a packing list for a trip where every item must justify its weight: if you cannot say why you need it, it stays home.",
    "analogy_breaks": "A packing list is private, but this list becomes a public commitment in the privacy notice, and privacy law lets people ask what you hold about them."
   },
@@ -48,7 +48,7 @@
      "side": "left"
     },
     {
-     "label": "Service form",
+     "label": "Product form",
      "relation": "collects the data",
      "side": "right"
     },
@@ -65,10 +65,10 @@
    ]
   },
   "why": {
-   "answer": "Without it, services collect more customer data than they need, protect it unevenly, and keep it forever, which invites breaches, complaints and legal trouble.",
+   "answer": "Without it, products collect more customer data than they need, protect it unevenly, and keep it forever, which invites breaches, complaints and legal trouble.",
    "paragraphs": [
     "Forms grow. Someone adds date of birth because it might be useful, and an employee ID in case. A year later a booking system holds birthdays and home addresses for thousands of people, much of which the booking never needed. Each extra field is something to protect, something that can leak, and something people can ask about under privacy law such as the EU's GDPR or a US state privacy law.",
-    "The simplest protection is not collecting the data at all, a principle called [[data-minimization|data minimization]]. GDPR puts it as data being limited to what is necessary for the purpose. A short record per service makes the team justify each field, state its purpose, decide how long it is kept and who can see it."
+    "The simplest protection is not collecting the data at all, a principle called [[data-minimization|data minimization]]. GDPR puts it as data being limited to what is necessary for the purpose. A short record per product makes the team justify each field, state its purpose, decide how long it is kept and who can see it."
    ],
    "gains": [
     "Less data to protect, and less to lose in a breach",
@@ -77,9 +77,9 @@
     "Retention and deletion are planned, not forgotten"
    ],
    "costs": [
-    "Each service needs a short assessment before launch",
+    "Each product needs a short assessment before launch",
     "Business staff may push back on dropping fields they want",
-    "The record must be updated when the service changes"
+    "The record must be updated when the product changes"
    ],
    "before": "A business booking form asks for each traveler's date of birth, which nobody uses.",
    "after": "The field is cut at design, and the booking stores a name, phone, pickup address and flight only."
@@ -97,39 +97,39 @@
     {
      "role": "Data lead",
      "icon": "database",
-     "interaction": "keeps the record for each service",
+     "interaction": "keeps the record for each product",
      "cares": "A complete, current list of [[personal-data|personal data]] held.",
-     "frequency": "Each new service"
+     "frequency": "Each new product"
     },
     {
      "role": "Developer",
      "icon": "code",
      "interaction": "builds access limits and deletion",
      "cares": "Knowing which fields need extra protection.",
-     "frequency": "Each new service"
+     "frequency": "Each new product"
     },
     {
      "role": "Privacy lead",
      "icon": "shield",
      "interaction": "decides what may be collected and how it is checked",
      "cares": "A clear purpose, and a legal reason where one is needed, for each field.",
-     "frequency": "Each new service or change"
+     "frequency": "Each new product or change"
     },
     {
      "role": "Users and customers",
      "icon": "person",
      "interaction": "reads a clear privacy notice and can ask questions",
      "cares": "Knowing why the company wants their details.",
-     "frequency": "Each time they use a service"
+     "frequency": "Each time they use a product"
     }
    ]
   },
   "how": {
-   "answer": "For each service the team lists every personal field, states its purpose, cuts what is not needed, sets access and retention, and writes a plain notice for users.",
+   "answer": "For each product the team lists every personal field, states its purpose, cuts what is not needed, sets access and retention, and writes a plain notice for users.",
    "zones": [
     "Design",
     "Build",
-    "Live service"
+    "Live product"
    ],
    "steps": [
     {
@@ -183,7 +183,7 @@
     }
    ],
    "walk": [
-    "The team lists every piece of [[personal-data|personal data]] the service will collect, including hidden ones such as IP addresses in logs and location from the app.",
+    "The team lists every piece of [[personal-data|personal data]] the product will collect, including hidden ones such as IP addresses in logs and location from the app.",
     "Each field gets a purpose. If nobody can say what a field is for, that is a sign it should go. Under laws such as GDPR, each use also needs a legal ground, for example that the person agreed or that the booking cannot be made without it. Both are checked again before any new use. How to ask people to agree is covered separately (8.14).",
     "The designer challenges each field with the business staff who asked for it, and the privacy lead decides. Fields that are 'nice to have' are removed. Sometimes a less sensitive version works, such as a postcode instead of a full address.",
     "The team sets the [[data-classification|classification]] level and how long the data is kept, using the company's retention schedule. Some kinds carry stricter rules in many countries, such as health data, fingerprints, face scans and data about children, and in some places precise location. Those go to legal counsel early (8.15).",
@@ -198,7 +198,7 @@
    ]
   },
   "when": {
-   "answer": "It applies to every service that collects anything about a person, and it should happen at design time, before the form is built.",
+   "answer": "It applies to every product that collects anything about a person, and it should happen at design time, before the form is built.",
    "fit": [
     "Sign-up, booking and payment forms",
     "Surveys and research interviews",
@@ -206,10 +206,10 @@
     "Analytics and logs that record IP addresses, locations or user IDs"
    ],
    "nofit": [
-    "Services that collect nothing about people",
+    "Products that collect nothing about people",
     "Fully aggregated statistics with no way to identify anyone"
    ],
-   "alternative": "For low-risk services, such as a newsletter sign-up, a few privacy questions in the design checklist can stand in for a full assessment, but a small service that handles sensitive data may still need one by law."
+   "alternative": "For low-risk products, such as a newsletter sign-up, a few privacy questions in the design checklist can stand in for a full assessment, but a small product that handles sensitive data may still need one by law."
   },
   "example": {
    "answer": "A review of Larkway's new business traveler form cut it from twelve personal fields to six and set a deletion date for the rest.",
@@ -243,7 +243,7 @@
    {
     "slug": "pia",
     "term": "Privacy impact assessment",
-    "def": "An assessment, done before a service or change goes live, of the risks its use of personal data creates for people and how to reduce them. GDPR calls it a data protection impact assessment and requires it when the risk to people is likely to be high."
+    "def": "An assessment, done before a product or change goes live, of the risks its use of personal data creates for people and how to reduce them. GDPR calls it a data protection impact assessment and requires it when the risk to people is likely to be high."
    },
    {
     "slug": "data-classification",
@@ -331,6 +331,10 @@
    {
     "date": "2026-12-31",
     "change": "Label \"Comes from\" changed from Government to General practice: the capability applies to groups of every kind"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
    }
   ]
  },
@@ -378,7 +382,7 @@
    "Where are copies of it?"
   ],
   "signs": [
-   "Each service has a current record of what personal data it holds and why",
+   "Each product has a current record of what personal data it holds and why",
    "Only needed personal data is collected",
    "Copies outside production are masked",
    "Records past their retention date are gone"
@@ -392,7 +396,7 @@
   "in_place": [
    {
     "kind": "Record",
-    "text": "One short record per service: each personal field, including those in logs and vendor tools, its purpose, who sees it, how long it is kept, how it is protected, and the legal ground where one is needed."
+    "text": "One short record per product: each personal field, including those in logs and vendor tools, its purpose, who sees it, how long it is kept, how it is protected, and the legal ground where one is needed."
    },
    {
     "kind": "Written rule",
@@ -412,15 +416,15 @@
    }
   ],
   "status": {
-   "have": "Every service has a current record and collects only fields with a purpose, and people are told. Access is limited, logs hold nothing unexplained, copies outside production are masked, vendors have signed terms, and old records are deleted on time.",
-   "partial": "Some of this is done, but a service has no current record, collects fields nobody can explain, has personal data in logs without a reason, holds unmasked copies, or keeps data past its date.",
+   "have": "Every product has a current record and collects only fields with a purpose, and people are told. Access is limited, logs hold nothing unexplained, copies outside production are masked, vendors have signed terms, and old records are deleted on time.",
+   "partial": "Some of this is done, but a product has no current record, collects fields nobody can explain, has personal data in logs without a reason, holds unmasked copies, or keeps data past its date.",
    "missing": "Nobody has written down what personal data is held or why, and nothing limits what is collected, copied or kept."
   },
   "proof": [
    {
-    "look_at": "Service against record",
-    "how": "For one service, compare the live form, the names of logged fields and the vendor tools with its record. Nothing is missing from the record, and every field has a purpose.",
-    "when": "Every 3 months, a different service each time"
+    "look_at": "Product against record",
+    "how": "For one product, compare the live form, the names of logged fields and the vendor tools with its record. Nothing is missing from the record, and every field has a purpose.",
+    "when": "Every 3 months, a different product each time"
    },
    {
     "look_at": "A test deletion",

@@ -6,17 +6,17 @@
  "step": "Release",
  "importance": "Useful",
  "name": "Launch readiness review",
- "what": "One short checklist per service before go-live: monitoring, runbook, support route, security, privacy, accessibility, rollback, backups, expected load, owner and comms sign-off",
+ "what": "One short checklist per product before go-live: monitoring, runbook, support route, security, privacy, accessibility, rollback, backups, expected load, owner and comms sign-off",
  "needed_by": "Before first launch",
  "owner_role": "Product lead",
  "notes": "Review suggested combining with 10.8",
  "risk": {
   "level": "Medium",
-  "text": "A service goes live with gaps nobody owned, such as no alerts, no support route or a failed accessibility check, and the first users find them."
+  "text": "A product goes live with gaps nobody owned, such as no alerts, no support route or a failed accessibility check, and the first users find them."
  },
  "card": {
   "story": "As a product lead, I want one short checklist before each go-live so that monitoring, runbook, support, security, accessibility and owner are all in place.",
-  "description": "A launch readiness review walks through a standard checklist before a service goes live. Each item has an owner and a yes or no, including communications sign-off.",
+  "description": "A launch readiness review walks through a standard checklist before a product goes live. Each item has an owner and a yes or no, including communications sign-off.",
   "common": [
    "Production readiness checklist",
    "GOV.UK Service Standard as a reference",
@@ -26,15 +26,15 @@
    "Mercari's production readiness checklist (MIT)",
    "Operational readiness review template by Adrian Hornsby (MIT)"
   ],
-  "decision": "Choose how deep the review goes and who makes the final call. The usual default is one checklist per launch, a named owner and a yes or no on each line, a one-hour meeting a week before, and the business owner deciding go or no-go. The tradeoff: a longer list catches more but gets skimmed, so many teams scale it to the service's risk."
+  "decision": "Choose how deep the review goes and who makes the final call. The usual default is one checklist per launch, a named owner and a yes or no on each line, a one-hour meeting a week before, and the business owner deciding go or no-go. The tradeoff: a longer list catches more but gets skimmed, so many teams scale it to the product's risk."
  },
  "explainer": {
   "setting": "neutral",
   "nid": "13.8",
   "name": "Launch readiness review",
   "what": {
-   "answer": "A launch readiness review is a short meeting before a service goes live, where the team walks a standard checklist and every item gets a named owner and a clear yes or no.",
-   "category": "It is a process, also called a production readiness review. It sits at the end of building a service, just before the first public deploy, and checks work done earlier: monitoring, the [[runbook|runbook]], support, security and accessibility.",
+   "answer": "A launch readiness review is a short meeting before a product goes live, where the team walks a standard checklist and every item gets a named owner and a clear yes or no.",
+   "category": "It is a process, also called a production readiness review. It sits at the end of building a product, just before the first public deploy, and checks work done earlier: monitoring, the [[runbook|runbook]], support, security and accessibility.",
    "analogy": "It is like a pilot's preflight checklist: the crew already knows how to fly, and the list exists so that nothing obvious is skipped under time pressure.",
    "analogy_breaks": "A preflight checklist is the same every flight, but a launch checklist is pruned and updated after each launch based on what went wrong."
   },
@@ -69,7 +69,7 @@
    ]
   },
   "why": {
-   "answer": "Without it, services go live with gaps nobody owned: no alert when the site fails, no one to answer customers' questions, or a form a [[screen-reader|screen reader]] cannot use.",
+   "answer": "Without it, products go live with gaps nobody owned: no alert when the site fails, no one to answer customers' questions, or a form a [[screen-reader|screen reader]] cannot use.",
    "paragraphs": [
     "Launch pressure focuses everyone on features. The quieter pieces slip. Who gets the alert at 2am? Where do customers send complaints? Does the booking form work with a keyboard alone? Has communications approved the announcement? Each piece is somebody's job, but nobody checks them all together until something breaks in public.",
     "Google's Site Reliability Engineering book describes a team of about five engineers that, by its own estimate, took over 1,500 launches through a checklist in three and a half years. It warns that every question must earn its place, ideally because a past launch went wrong without it."
@@ -110,7 +110,7 @@
      "icon": "building",
      "interaction": "makes the final go or no-go call",
      "cares": "That staff know what changes for customers and who answers them.",
-     "frequency": "Each service they own"
+     "frequency": "Each product they own"
     },
     {
      "role": "Communications",
@@ -210,15 +210,15 @@
    ]
   },
   "when": {
-   "answer": "It fits new services and big changes to existing ones, not every deploy.",
+   "answer": "It fits new products and big changes to existing ones, not every deploy.",
    "fit": [
-    "A new customer-facing service or major feature",
-    "Moving an existing service to a new platform",
+    "A new customer-facing product or major feature",
+    "Moving an existing product to a new platform",
     "Anything that adds a new support route or collects new personal data",
     "Launches tied to a public announcement or a fixed date"
    ],
    "nofit": [
-    "Routine weekly updates to a service already live",
+    "Routine weekly updates to a product already live",
     "Internal prototypes with a handful of staff users",
     "Emergency fixes, which follow the [[incident-process|incident process]] instead"
    ],
@@ -264,7 +264,7 @@
    {
     "slug": "runbook",
     "term": "Runbook",
-    "def": "A short written guide for running a service: how to tell it is broken, and the first steps to fix it. Written so someone who did not build the service can follow it at 2am."
+    "def": "A short written guide for running a product: how to tell it is broken, and the first steps to fix it. Written so someone who did not build the product can follow it at 2am."
    },
    {
     "slug": "issue-template",
@@ -295,12 +295,12 @@
    {
     "slug": "soft-launch",
     "term": "Soft launch",
-    "def": "Opening a service to a small, known group first, such as staff or a few pilot customers, before announcing it to everyone."
+    "def": "Opening a product to a small, known group first, such as staff or a few pilot customers, before announcing it to everyone."
    },
    {
     "slug": "incident-process",
     "term": "Incident process",
-    "def": "The team's agreed steps for when a live service is broken: who leads, who fixes, who tells customers, and how the review afterward happens."
+    "def": "The team's agreed steps for when a live product is broken: who leads, who fixes, who tells customers, and how the review afterward happens."
    }
   ],
   "sources": [
@@ -368,6 +368,10 @@
    {
     "date": "2026-12-31",
     "change": "Reworded 'the public' where it meant the people who use the product, so it reads true for a company too"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
    }
   ]
  },
@@ -429,7 +433,7 @@
   "in_place": [
    {
     "kind": "Record",
-    "text": "One checklist: monitoring, runbook, support route, security, privacy, accessibility, rollback, tested backups, expected load, business owner and communications sign-off. If the service uses AI, add the AI use list (12.8)."
+    "text": "One checklist: monitoring, runbook, support route, security, privacy, accessibility, rollback, tested backups, expected load, business owner and communications sign-off. If the product uses AI, add the AI use list (12.8)."
    },
    {
     "kind": "People",
@@ -445,11 +449,11 @@
    },
    {
     "kind": "Written rule",
-    "text": "Which launches need the review: new services and big changes, not routine updates."
+    "text": "Which launches need the review: new products and big changes, not routine updates."
    }
   ],
   "status": {
-   "have": "Every new service or big change goes through the full checklist. Each line has one owner, an answer and evidence, risky gaps are agreed by the person responsible, and the business owner records go or no-go.",
+   "have": "Every new product or big change goes through the full checklist. Each line has one owner, an answer and evidence, risky gaps are agreed by the person responsible, and the business owner records go or no-go.",
    "partial": "A checklist exists, but it leaves out areas such as privacy or accessibility, some launches skip it, lines have no owner or evidence, risky gaps go through without the right person's yes, or nobody records the decision.",
    "missing": "The date decides. No list says what must be ready, and nobody is asked for a go or no-go."
   },

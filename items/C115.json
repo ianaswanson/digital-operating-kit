@@ -6,35 +6,35 @@
  "step": "Learn",
  "importance": "Useful",
  "name": "Product analytics",
- "what": "How we learn what users do in our services, within privacy rules",
+ "what": "How we learn what users do in our products, within privacy rules",
  "needed_by": "First 90 days",
  "owner_role": "Product lead",
  "notes": "",
  "risk": {
   "level": "Medium",
-  "text": "The team guesses what users actually do and keeps improving the wrong parts of a service."
+  "text": "The team guesses what users actually do and keeps improving the wrong parts of a product."
  },
  "card": {
-  "story": "As a product lead, I want to see how people use our services, without tracking individuals, so that we improve what matters and respect privacy.",
+  "story": "As a product lead, I want to see how people use our products, without tracking individuals, so that we improve what matters and respect privacy.",
   "description": "Product analytics measures things like page views, task completion and drop-off points. It is set up to collect as little personal data as possible and to follow the organization's privacy rules.",
   "common": [
    "Analytics tools, for example Google Analytics 4, Amplitude or PostHog (weigh privacy and cookie consent)",
    "Cookieless, aggregated metrics by design",
-   "Task completion and drop-off measures tied to service goals"
+   "Task completion and drop-off measures tied to product goals"
   ],
   "open_source": [
    "Plausible Community Edition (AGPL 3.0), cookieless page analytics",
    "Matomo (GPL 3.0), self-hosted web analytics",
    "Umami (MIT), lightweight cookieless analytics"
   ],
-  "decision": "Choose how much to record about each user: aggregated counts, or detailed tracking tied to cookies or accounts. The usual default is cookieless, aggregated analytics on a few key tasks per service, with no ad trackers or session recording, in a tool that keeps data where your privacy rules require. Detailed tracking fits only when a named question needs it and legal counsel has confirmed the consent rules. The tradeoff: less detail on individual journeys, which user research has to fill."
+  "decision": "Choose how much to record about each user: aggregated counts, or detailed tracking tied to cookies or accounts. The usual default is cookieless, aggregated analytics on a few key tasks per product, with no ad trackers or session recording, in a tool that keeps data where your privacy rules require. Detailed tracking fits only when a named question needs it and legal counsel has confirmed the consent rules. The tradeoff: less detail on individual journeys, which user research has to fill."
  },
  "explainer": {
   "setting": "neutral",
   "nid": "8.7",
   "name": "Product analytics",
   "what": {
-   "answer": "Product analytics is measuring how people use the team's services, such as which screens they visit, where they give up and how many finish a task, set up to collect as little personal data as possible.",
+   "answer": "Product analytics is measuring how people use the team's products, such as which screens they visit, where they give up and how many finish a task, set up to collect as little personal data as possible.",
    "category": "It is a practice backed by a measurement tool added to a website or app. It sits next to user research: research explains why people struggle, analytics shows where and how often.",
    "analogy": "It is like counting how many shoppers walk into each aisle of a store and where they put the basket down, without asking anyone's name.",
    "analogy_breaks": "Aisle counts are anonymous by nature, but web and app tools can easily collect far more than counts, so the limits must be chosen on purpose."
@@ -48,7 +48,7 @@
      "side": "left"
     },
     {
-     "label": "Our service",
+     "label": "Our product",
      "relation": "sends task events",
      "side": "left"
     },
@@ -70,16 +70,16 @@
    ]
   },
   "why": {
-   "answer": "Without it, the team guesses what users actually do and keeps improving the parts of a service that were never the problem.",
+   "answer": "Without it, the team guesses what users actually do and keeps improving the parts of a product that were never the problem.",
    "paragraphs": [
     "A team launches a self-service sign-up for business customers. Sales calls asking for help do not drop. Is the sign-up hard to find? Do people start it and give up? Which step loses them? Without measurement, the team debates opinions. With it, they see that of the people who give up, 60 percent do so at the step where they add travelers.",
     "Measurement also carries duties. Privacy law such as the EU's GDPR or a US state privacy law limits what can be collected and may require consent for tracking, and users notice when an app follows them. That points to counting rather than tracking: no advertising tools, no following people across sites, no storing more than the question needs. Several tools are built this way, counting visits without [[cookie|cookies]] or stored IP addresses."
    ],
    "gains": [
-    "Evidence of where a service loses people",
+    "Evidence of where a product loses people",
     "A way to see whether a change actually helped",
     "Fewer debates based on opinion",
-    "Numbers to report on service use to leaders"
+    "Numbers to report on product use to leaders"
    ],
    "costs": [
     "Someone must decide what to measure and read the results",
@@ -123,7 +123,7 @@
     {
      "role": "Users and customers",
      "icon": "person",
-     "interaction": "uses the service and is counted, not tracked",
+     "interaction": "uses the product and is counted, not tracked",
      "cares": "Not being followed around the web.",
      "frequency": "Each visit"
     }
@@ -195,18 +195,18 @@
    ]
   },
   "when": {
-   "answer": "It fits any service where the team wants to know if people can complete their task, with a count of the main task from launch day as a baseline and fuller measurement within the first 90 days.",
+   "answer": "It fits any product where the team wants to know if people can complete their task, with a count of the main task from launch day as a baseline and fuller measurement within the first 90 days.",
    "fit": [
     "Sign-up, booking and checkout flows",
     "Help pages that should reduce support calls",
-    "Comparing a service before and after a change",
+    "Comparing a product before and after a change",
     "Reporting on how much a feature is used"
    ],
    "nofit": [
     "Screens with very little traffic, where numbers are too small to mean much",
     "Questions about why people behave as they do, which need research"
    ],
-   "alternative": "For low-traffic or sensitive services, the team uses server-side counts of completed tasks, which need no script at all."
+   "alternative": "For low-traffic or sensitive products, the team uses server-side counts of completed tasks, which need no script at all."
   },
   "example": {
    "answer": "A [[funnel|funnel]] showed that most of the companies that gave up on Larkway's business sign-up did so at the traveler step, and a simpler upload raised completions by a third.",
@@ -249,7 +249,7 @@
    {
     "slug": "event",
     "term": "Event",
-    "def": "A named action that the service records when it happens, such as 'travellers_added', counted without recording what the person typed."
+    "def": "A named action that the product records when it happens, such as 'travellers_added', counted without recording what the person typed."
    },
    {
     "slug": "funnel",
@@ -324,6 +324,10 @@
    {
     "date": "2026-12-30",
     "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
    }
   ]
  },
@@ -368,7 +372,7 @@
    "Tracking personal data without need"
   ],
   "key_questions": [
-   "Which user actions tell us if the service works?",
+   "Which user actions tell us if the product works?",
    "Is event tracking documented?",
    "Do we need consent for this in the countries we serve, and does our privacy notice cover it?"
   ],
@@ -422,7 +426,7 @@
    }
   ],
   "proof_example": "The test visit sent eight actions, all on the list, with no personal details. Two of the last three changes started from the numbers, and one raised completed sign-ups from 40 to 52 percent.",
-  "small_team": "For a low-traffic or sensitive service, counting completed tasks on the server is enough, with no script on the page. Write one line on what is counted and why."
+  "small_team": "For a low-traffic or sensitive product, counting completed tasks on the server is enough, with no script on the page. Write one line on what is counted and why."
  },
  "see_also": [
   {

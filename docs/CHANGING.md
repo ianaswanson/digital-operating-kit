@@ -66,13 +66,13 @@ News about one release or one outage stays on the path, with the work it reports
 | Who does the work | People | Roles, hiring, skills, growth and how the group works together |
 | | AI agents | Which agents may work here, what they may reach or do, and the record of it |
 | | Suppliers | Vendors, tools the group pays for, contracts and outside help |
-| What the work uses | Hosting and systems | Accounts, hosting, network and shared setup that many services sit on |
+| What the work uses | Hosting and systems | Accounts, hosting, network and shared setup that many products sit on |
 | | Security | Who and what can get into the group's systems, and the proof of it |
 | | Data and documents | What data the group holds, what it means, who owns it, who may see it and how long it is kept. Also where the group's documents live |
 
 ### The eight steps
 
-Picture one piece of work moving from an idea to a live service. **At which step does this capability do its job?** Not when it is first set up, and not who does it.
+Picture one piece of work moving from an idea to a live product. **At which step does this capability do its job?** Not when it is first set up, and not who does it.
 
 | Step | What happens there |
 |---|---|
@@ -82,12 +82,12 @@ Picture one piece of work moving from an idea to a live service. **At which step
 | Build | Make it: the code, the pipelines and the working habits of the people and agents making it |
 | Check | Prove it works and is safe before people get it |
 | Release | Put it in front of people, or switch them over to it |
-| Run | Keep the live service working, affordable and safe |
+| Run | Keep the live product working, affordable and safe |
 | Learn | See what happened, then improve it or retire it |
 
 Stop at the first that answers:
 
-1. **Is it about the live service, day to day?** Watching it, fixing it, restoring it, paying for it, or a target it has to meet once live: Run.
+1. **Is it about the live product, day to day?** Watching it, fixing it, restoring it, paying for it, or a target it has to meet once live: Run.
 2. **Can it stop a change or a launch with a pass or a fail?** Check, even when it runs automatically on every change. A review of a plan before building is Design. People reviewing each other's code is a working habit: Build.
 3. **Is it a rule or a setup used mainly at one step?** Put it where it is used, not where it was written. Coding standards: Build. A design system: Design. A place to store finished builds: Release.
 4. **Is it a part of the product, such as search or an AI safeguard?** Put it where the choice is settled: Design.
@@ -99,8 +99,8 @@ The whole-organization view shows this loop as four boxes: Choose (with Understa
 ### Places people get stuck
 
 - **Leadership or Choose.** Who decides, and why the group exists, is Leadership. Which work comes next is Choose.
-- **Data pipelines** are treated like any other service. Making them is Build and keeping them going is Run. Only rules about the data itself are Data and documents.
-- **Cost.** What one live service costs is Run. Budgets and limits for the whole group are Money.
+- **Data pipelines** are treated like any other product. Making them is Build and keeping them going is Run. Only rules about the data itself are Data and documents.
+- **Cost.** What one live product costs is Run. Budgets and limits for the whole group are Money.
 - **AI.** How agents work on code is Build. What agents may reach or do, and who they sign in as, is AI agents. AI inside the product is a part of the product, so it follows the eight steps.
 
 Some items could sit in two places. Pick one: the map shows each item once.
@@ -114,7 +114,7 @@ The names and short descriptions are in `lib/items.py`: `STEPS`, `LOOP`, `SERVE`
 - **High**: without it, one ordinary mistake, attack or absence could directly cause serious harm that is hard to undo:
   1. Private data is exposed, or someone gets in who shouldn't.
   2. A law is broken, or people are shut out, charged wrongly or treated unfairly.
-  3. Data, access or control is lost for good, or a service people rely on is down for a day or more.
+  3. Data, access or control is lost for good, or a product people rely on is down for a day or more.
   4. A harmful change, by a person or an AI, reaches users with nothing to catch it.
 - **Medium**: it costs real time, money or trust, but the group can recover. Months of wasted work is Medium.
 - **Low**: work is slower or messier, and few people outside the team would notice.

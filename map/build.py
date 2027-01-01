@@ -23,7 +23,7 @@ WORDS = {
     'sdlc': ['SDLC', [['Formation', 1], ['Requirements', 1], ['Design', 1], ['Construct', 1], ['Test', 1], ['Release', 1], ['Post implementation', 2]],
              'SDLC, the software development life cycle, is about one project from start to handover. It matches the path almost step for step, but is usually drawn running once instead of looping.'],
     'pdp': ['Product development', [['Framing', 1], ['Insights, focus', 1], ['Ideation, prototype, plan', 1], ['Deliver', 3], ['', 1], ['Evaluate', 1]],
-            'Product development is about one idea. It has six words for the first three steps, one word, deliver, for the next three, and nothing for running the service.'],
+            'Product development is about one idea. It has six words for the first three steps, one word, deliver, for the next three, and nothing for running the product.'],
     'dd': ['Double Diamond', [['Discover, define', 2], ['Develop', 1], ['Deliver', 3], ['', 2]],
            'The Double Diamond is a design and research model. It learns about people first, then chooses which problem to solve, and it stops at delivery.']}
 for w in WORDS.values():

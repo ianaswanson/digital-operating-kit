@@ -8,44 +8,44 @@
  "step": "Run",
  "importance": "Important",
  "name": "Long-term ownership",
- "what": "Who maintains a service after launch, and after its builder leaves",
+ "what": "Who maintains a product after launch, and after its builder leaves",
  "needed_by": "Before first launch",
  "owner_role": "Technology executive",
  "notes": "Review suggested combining into 1.1",
  "risk": {
   "level": "High",
-  "text": "Launched services go unpatched and decay once their builder moves on, until one breaks and nobody can fix it."
+  "text": "Launched products go unpatched and decay once their builder moves on, until one breaks and nobody can fix it."
  },
  "card": {
-  "story": "As a business owner, I want a named owner for each service after launch so that it keeps working after the person who built it leaves.",
-  "description": "Long-term ownership names who maintains, patches and funds a service once it is live. It covers handover when the builder leaves and when a service should be retired.",
+  "story": "As a business owner, I want a named owner for each product after launch so that it keeps working after the person who built it leaves.",
+  "description": "Long-term ownership names who maintains, patches and funds a product once it is live. It covers handover when the builder leaves and when a product should be retired.",
   "common": [
    "Business ownership register",
    "CODEOWNERS files on the code host (GitHub, GitLab)",
    "Handover pack and runbook",
-   "Service retirement plan"
+   "Product retirement plan"
   ],
   "open_source": [
-   "Backstage (Apache 2.0), software catalog with an owner per service"
+   "Backstage (Apache 2.0), software catalog with an owner per product"
   ],
-  "decision": "The choice is how each live service gets an owner and a budget. The usual default is a named owning team and contact in a register and a CODEOWNERS file, upkeep funding agreed before launch, and a review each year and on every departure; a spreadsheet register works until there are many services. The tradeoff: every service becomes a standing cost someone must fund, and the register goes stale without reviews."
+  "decision": "The choice is how each live product gets an owner and a budget. The usual default is a named owning team and contact in a register and a CODEOWNERS file, upkeep funding agreed before launch, and a review each year and on every departure; a spreadsheet register works until there are many products. The tradeoff: every product becomes a standing cost someone must fund, and the register goes stale without reviews."
  },
  "explainer": {
   "setting": "neutral",
   "nid": "1.21",
   "name": "Long-term ownership",
   "what": {
-   "answer": "Long-term ownership means every live service has a named team and person who maintain, patch and fund it, written down where anyone can find it, and kept current when people leave.",
-   "category": "It is a practice backed by a record, usually a [[service-register|service register]] or [[software-catalog|software catalog]]. It sits after launch, next to the [[handover-pack|handover pack]] and the [[runbook|runbook]], and it connects the team to the business owner who asked for the service.",
+   "answer": "Long-term ownership means every live product has a named team and person who maintain, patch and fund it, written down where anyone can find it, and kept current when people leave.",
+   "category": "It is a practice backed by a record, usually a [[service-register|product list]] or [[software-catalog|software catalog]]. It sits after launch, next to the [[handover-pack|handover pack]] and the [[runbook|runbook]], and it connects the team to the business owner who asked for the product.",
    "analogy": "It is like a vehicle fleet register: every truck has an assigned unit, a maintenance schedule and a budget line, and a truck with no owner is pulled off the road.",
-   "analogy_breaks": "A truck wears out visibly, but software decays silently as libraries age and security holes are found, so an unowned service can look fine until it fails."
+   "analogy_breaks": "A truck wears out visibly, but software decays silently as libraries age and security holes are found, so an unowned product can look fine until it fails."
   },
   "context": {
    "center": "Business ownership",
    "boxes": [
     {
      "label": "Business owner",
-     "relation": "funds the service",
+     "relation": "funds the product",
      "side": "left"
     },
     {
@@ -54,7 +54,7 @@
      "side": "left"
     },
     {
-     "label": "Service register",
+     "label": "Product list",
      "relation": "records the owner",
      "side": "right"
     },
@@ -71,28 +71,28 @@
    ]
   },
   "why": {
-   "answer": "Without it, a service keeps running after its builder leaves, nobody patches it, and the first sign is an outage or a security hole.",
+   "answer": "Without it, a product keeps running after its builder leaves, nobody patches it, and the first sign is an outage or a security hole.",
    "paragraphs": [
-    "Services often outlive the people and budgets that created them. A small team that ships five services in two years will, by year three, have people who have moved on and services nobody remembers building. When a library needs a security update or a customer reports a bug, someone has to know whose job it is.",
-    "Ownership answers four questions for each service. Which team maintains it? Which person is the contact? Which budget pays for its hosting and upkeep? When will it be reviewed for retirement? The answers live in one register, and the code itself carries the same names in a [[codeowners|CODEOWNERS]] file.",
-    "In government, many services are built with one-time project or grant money that stops at launch. Ownership then means moving the service onto an operating budget before that money ends, and making sure the organization, not a vendor, holds the code, hosting accounts and data."
+    "Products often outlive the people and budgets that created them. A small team that ships five products in two years will, by year three, have people who have moved on and products nobody remembers building. When a library needs a security update or a customer reports a bug, someone has to know whose job it is.",
+    "Ownership answers four questions for each product. Which team maintains it? Which person is the contact? Which budget pays for its hosting and upkeep? When will it be reviewed for retirement? The answers live in one register, and the code itself carries the same names in a [[codeowners|CODEOWNERS]] file.",
+    "In government, many products are built with one-time project or grant money that stops at launch. Ownership then means moving the product onto an operating budget before that money ends, and making sure the organization, not a vendor, holds the code, hosting accounts and data."
    ],
    "gains": [
     "Security updates and bugs reach a named person, not a shared inbox",
     "Hosting costs are tied to a named budget",
     "Staff changes trigger a planned handover instead of a gap",
-    "Old services are retired on purpose instead of left running"
+    "Old products are retired on purpose instead of left running"
    ],
    "costs": [
     "The register must be reviewed regularly or it goes stale",
-    "Every service carries an ongoing cost that a budget owner must agree to fund",
-    "Retiring a service customers rely on takes planning and communication"
+    "Every product carries an ongoing cost that a budget owner must agree to fund",
+    "Retiring a product customers rely on takes planning and communication"
    ],
    "before": "A driver referral form breaks two years after launch and nobody knows who built it.",
    "after": "The register names the owner, the alert reaches her, and the fix is in by the afternoon."
   },
   "who": {
-   "answer": "The technology executive decides the rule, the product lead keeps each service's entry current, and the business owner funds and relies on what it protects.",
+   "answer": "The technology executive decides the rule, the product lead keeps each product's entry current, and the business owner funds and relies on what it protects.",
    "personas": [
     {
      "role": "Technology executive",
@@ -104,22 +104,22 @@
     {
      "role": "Product lead",
      "icon": "list",
-     "interaction": "keeps each service's entry current",
+     "interaction": "keeps each product's entry current",
      "cares": "That handover happens before someone leaves, not after.",
      "frequency": "Monthly"
     },
     {
      "role": "Developer",
      "icon": "code",
-     "interaction": "named in [[codeowners|CODEOWNERS]] and on call for the service",
-     "cares": "Knowing which services are theirs to patch.",
+     "interaction": "named in [[codeowners|CODEOWNERS]] and on call for the product",
+     "cares": "Knowing which products are theirs to patch.",
      "frequency": "Weekly"
     },
     {
      "role": "Business owner",
      "icon": "money",
      "interaction": "agrees to fund upkeep",
-     "cares": "Knowing the yearly cost before saying yes to a new service.",
+     "cares": "Knowing the yearly cost before saying yes to a new product.",
      "frequency": "Once a year"
     },
     {
@@ -132,7 +132,7 @@
    ]
   },
   "how": {
-   "answer": "Each service gets an entry before launch, the code repository carries matching owner names, and scheduled reviews keep both current through staff changes and retirement.",
+   "answer": "Each product gets an entry before launch, the code repository carries matching owner names, and scheduled reviews keep both current through staff changes and retirement.",
    "zones": [
     "Before launch",
     "Source host",
@@ -184,31 +184,31 @@
     {
      "zone": 2,
      "icon": "flag",
-     "title": "Retire service",
+     "title": "Retire product",
      "detail": "Notice, redirect, archive data",
      "arrow": "if retiring"
     }
    ],
    "walk": [
-    "Before launch, the product lead creates an entry in the [[service-register|service register]] naming the team, a contact person, the budget owner and a review date.",
-    "The business owner agrees to pay hosting and an estimate of ongoing upkeep from their budget, so the service does not become an unfunded cost.",
+    "Before launch, the product lead creates an entry in the [[service-register|product list]] naming the team, a contact person, the budget owner and a review date.",
+    "The business owner agrees to pay hosting and an estimate of ongoing upkeep from their budget, so the product does not become an unfunded cost.",
     "The [[repository|repository]] gets a [[codeowners|CODEOWNERS]] file with the same team, so the code host asks the right people to review changes.",
     "Automated [[dependency|dependency]] update requests, such as those from [[dependabot|Dependabot]], go to the owners for review.",
     "When an owner plans to leave, the [[handover-pack|handover pack]] is updated and a new name goes in the register before their last day.",
-    "Once a year the product lead and business owner check that the owner, contact and budget are still right. A group with many services decides which to grow, keep, merge or stop in a portfolio review (1.23). With only a few, they decide it here.",
+    "Once a year the product lead and business owner check that the owner, contact and budget are still right. A group with many products decides which to grow, keep, merge or stop in a portfolio review (1.23). With only a few, they decide it here.",
     "Retiring means telling users, redirecting the address, and keeping or deleting data under the retention schedule."
    ],
    "edge_cases": [
-    "What if no budget owner will fund upkeep? The service either is not built, or launches with an agreed end date.",
+    "What if no budget owner will fund upkeep? The product either is not built, or launches with an agreed end date.",
     "What if the whole team changes? The register still names the business owner, who becomes the escalation point.",
-    "What if a service is rented software rather than built? It still gets an entry, with the vendor contract and renewal date as the key fields."
+    "What if the software is rented rather than built? It still gets an entry, with the vendor contract and renewal date as the key fields."
    ]
   },
   "when": {
-   "answer": "It is needed before the first launch and matters more with every service the team adds.",
+   "answer": "It is needed before the first launch and matters more with every product the team adds.",
    "fit": [
-    "Any service customers or staff rely on after launch",
-    "Services built by contractors who will leave",
+    "Any product customers or staff rely on after launch",
+    "Products built by contractors who will leave",
     "Small teams where one person may be the only one who knows a system",
     "Anything with a yearly hosting or license cost"
    ],
@@ -220,10 +220,10 @@
    "alternative": "For prototypes and one-off analyses, teams record an end date in the project's readme and archive the [[repository|repository]] when it passes."
   },
   "example": {
-   "answer": "When a developer left, the ownership register turned a likely orphaned invoicing service into a planned handover.",
+   "answer": "When a developer left, the ownership register turned a likely orphaned invoicing product into a planned handover.",
    "story": [
-    "Larkway's business rides team built the service that sends each business customer one monthly invoice. A contract developer did most of the work and was the only one who knew its payment integration.",
-    "When she gave two weeks' notice, Priya, the product lead, checked the [[service-register|service register]]. It listed her as the only contact for the invoicing service, and the next invoice run, the first to include several new large customers, was six weeks away.",
+    "Larkway's business rides team built the product that sends each business customer one monthly invoice. A contract developer did most of the work and was the only one who knew its payment integration.",
+    "When she gave two weeks' notice, Priya, the product lead, checked the [[service-register|product list]]. It listed her as the only contact for the invoicing product, and the next invoice run, the first to include several new large customers, was six weeks away.",
     "The contractor spent her last two weeks updating the [[handover-pack|handover pack]] and pairing with Omar, the tech lead. Omar became the new contact, and his name replaced hers in the register and the [[codeowners|CODEOWNERS]] file.",
     "Before the invoice run a [[dependency|dependency]] security update arrived. [[dependabot|Dependabot]] opened a request, the code host assigned it to the new owner, and it was merged the same day.",
     "Without the register, nobody would have linked her departure to the invoice run, and the security update would have sat unreviewed in a [[repository|repository]] no one was watching."
@@ -254,13 +254,13 @@
   "glossary": [
    {
     "slug": "service-register",
-    "term": "Service register",
-    "def": "A single list of every live service with its owner, contact, funder and review date. It can be a spreadsheet, a page in the docs, or a tool."
+    "term": "Product list",
+    "def": "A single list of every live product with its owner, contact, funder and review date. It can be a spreadsheet, a page in the docs, or a tool."
    },
    {
     "slug": "software-catalog",
     "term": "Software catalog",
-    "def": "A tool that lists a team's services with their owners, documentation and dependencies, often read from files in each repository.",
+    "def": "A tool that lists a team's products, and the parts of large ones, with their owners, documentation and dependencies, often read from files in each repository.",
     "example": "for example, Backstage, an open source project hosted by the Cloud Native Computing Foundation"
    },
    {
@@ -276,7 +276,7 @@
    {
     "slug": "dependency",
     "term": "Dependency",
-    "def": "Code written by someone else that a service relies on, such as a library for dates or payments. Dependencies need regular updates for security fixes."
+    "def": "Code written by someone else that a product relies on, such as a library for dates or payments. Dependencies need regular updates for security fixes."
    },
    {
     "slug": "dependabot",
@@ -286,12 +286,12 @@
    {
     "slug": "handover-pack",
     "term": "Handover pack",
-    "def": "The notes, access list and runbooks a new owner needs to take over a service."
+    "def": "The notes, access list and runbooks a new owner needs to take over a product."
    },
    {
     "slug": "runbook",
     "term": "Runbook",
-    "def": "Step-by-step instructions for running a service and fixing its common problems."
+    "def": "Step-by-step instructions for running a product and fixing its common problems."
    }
   ],
   "sources": [
@@ -355,6 +355,10 @@
    {
     "date": "2026-12-30",
     "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
    }
   ]
  },
@@ -391,19 +395,19 @@
  },
  "practice": {
   "anti_patterns": [
-   "Nobody owns the service after launch",
+   "Nobody owns the product after launch",
    "The builders leave and nobody can change it",
    "No budget for running it"
   ],
   "key_questions": [
-   "Who owns this service in two years?",
+   "Who owns this product in two years?",
    "Who pays to keep it running?"
   ],
   "signs": [
-   "Each service has a long-term owner and budget",
+   "Each product has a long-term owner and budget",
    "Changes can still be made after handover"
   ],
-  "measure": "Live services without a long-term owner",
+  "measure": "Live products without a long-term owner",
   "depends_on": [
    "C001"
   ]
@@ -412,7 +416,7 @@
   "in_place": [
    {
     "kind": "Record",
-    "text": "An entry for every live service, made before launch: the owning team, a contact, the budget owner and a review date. Rented software also has its contract and renewal date."
+    "text": "An entry for every live product, made before launch: the owning team, a contact, the budget owner and a review date. Rented software also has its contract and renewal date."
    },
    {
     "kind": "Setting",
@@ -420,7 +424,7 @@
    },
    {
     "kind": "Written rule",
-    "text": "The business owner agrees to pay for hosting and upkeep before launch. A service nobody will fund is not built, or launches with an agreed end date."
+    "text": "The business owner agrees to pay for hosting and upkeep before launch. A product nobody will fund is not built, or launches with an agreed end date."
    },
    {
     "kind": "Routine",
@@ -432,28 +436,28 @@
    }
   ],
   "status": {
-   "have": "Every live service has an owning team that keeps it updated, a contact and an agreed budget in the register. Any code names the same team. Owners are replaced before they leave, and every entry is checked each year.",
-   "partial": "Some live services have no owner or budget, owners are known but not written down, the register is out of date or disagrees with the code, security updates wait, or a new owner is found only after the old one has gone.",
-   "missing": "There is no register and no agreed owner for any service. Each one rests on whoever built it."
+   "have": "Every live product has an owning team that keeps it updated, a contact and an agreed budget in the register. Any code names the same team. Owners are replaced before they leave, and every entry is checked each year.",
+   "partial": "Some live products have no owner or budget, owners are known but not written down, the register is out of date or disagrees with the code, security updates wait, or a new owner is found only after the old one has gone.",
+   "missing": "There is no register and no agreed owner for any product. Each one rests on whoever built it."
   },
   "proof": [
    {
-    "look_at": "Services without owners",
-    "how": "Compare the register with the hosting bill and the current staff list. Count live services with no entry, no budget, or an owner who has left.",
+    "look_at": "Products without owners",
+    "how": "Compare the register with the hosting bill and the current staff list. Count live products with no entry, no budget, or an owner who has left.",
     "when": "Every 3 months"
    },
    {
     "look_at": "Contacts who answer",
-    "how": "Message the contacts for five services. Each one confirms that the service is theirs and can say who pays for it.",
+    "how": "Message the contacts for five products. Each one confirms that the product is theirs and can say who pays for it.",
     "when": "Every 3 months"
    },
    {
     "look_at": "A recent update",
-    "how": "Pick a service that has changed hands, or any service if none has. Its latest security update was reviewed and released by the owner named today.",
+    "how": "Pick a product that has changed hands, or any product if none has. Its latest security update was reviewed and released by the owner named today.",
     "when": "Every 3 months"
    }
   ],
-  "proof_example": "One of fourteen live services had an owner who has left, and it has a new name now. All five contacts confirmed. The invoicing service's last security update was released by its new owner.",
+  "proof_example": "One of fourteen live products had an owner who has left, and it has a new name now. All five contacts confirmed. The invoicing product's last security update was released by its new owner.",
   "small_team": "A spreadsheet is enough. Name the business owner on every line, because they are who people turn to if the whole team changes."
  },
  "see_also": []

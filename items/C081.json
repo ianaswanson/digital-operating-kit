@@ -6,7 +6,7 @@
  "step": "Run",
  "importance": "Essential",
  "name": "Logging and tracing",
- "what": "Every service sends logs and traces to one searchable place, so one request can be followed from start to finish",
+ "what": "Every product sends logs and traces to one searchable place, so one request can be followed from start to finish",
  "needed_by": "Before first launch",
  "owner_role": "Platform lead",
  "notes": "",
@@ -15,8 +15,8 @@
   "text": "When something breaks, the team has no record of what happened or where a request got stuck, so fixes are slow guesses and incidents cannot be investigated."
  },
  "card": {
-  "story": "As a developer, I want every service's logs and traces in one searchable place so that I can follow a user's failed or slow request across services in minutes.",
-  "description": "Logs are timestamped records of what each service did, written as named fields so they can be searched. A trace follows one request across every service it touches and shows how long each step took. A shared ID links the two, so a slow step on a trace leads straight to the log lines behind it.",
+  "story": "As a developer, I want every product's logs and traces in one searchable place so that I can follow a user's failed or slow request across every part of the product it touches in minutes.",
+  "description": "Logs are timestamped records of what each product did, written as named fields so they can be searched. A trace follows one request across every part of the product it touches and shows how long each step took. A shared ID links the two, so a slow step on a trace leads straight to the log lines behind it.",
   "common": [
    "Cloud log services, for example Amazon CloudWatch Logs, Azure Monitor Logs or Google Cloud Logging",
    "Hosted tools for logs and traces, for example Datadog, Splunk or Elastic",
@@ -29,15 +29,15 @@
    "Jaeger (Apache 2.0, stores and shows traces)",
    "Grafana Tempo (AGPL 3.0, self-hosted trace store)"
   ],
-  "decision": "Choose what each service logs and traces, where the records go, and how long they stay. The usual default is structured logs and automatic tracing through an open standard such as OpenTelemetry, joined by one ID, in one store per environment, with personal data left out and retention set on purpose, often 30 to 90 days. A single app can start with logs and a request ID. The tradeoff: more detail and longer retention make problems easier to trace, but most stores charge by volume, so busy services often keep only a sample of traces."
+  "decision": "Choose what each product logs and traces, where the records go, and how long they stay. The usual default is structured logs and automatic tracing through an open standard such as OpenTelemetry, joined by one ID, in one store per environment, with personal data left out and retention set on purpose, often 30 to 90 days. A single app can start with logs and a request ID. The tradeoff: more detail and longer retention make problems easier to trace, but most stores charge by volume, so busy products often keep only a sample of traces."
  },
  "explainer": {
   "setting": "neutral",
   "nid": "6.1",
   "name": "Logging and tracing",
   "what": {
-   "answer": "Logging means every service writes short timestamped records of what it did, [[trace|tracing]] follows one request through every service and times each step, and both go to one place where the team can search them.",
-   "category": "It is a practice backed by a service. The central place is a [[log-store|log store]] and a trace store, often one product, such as Grafana Loki with Tempo, Elastic, Datadog, or a cloud provider's own tools. It sits next to monitoring (6.2), which turns the same data into charts and alerts (6.3).",
+   "answer": "Logging means every product writes short timestamped records of what it did, [[trace|tracing]] follows one request through every part of the product it touches and times each step, and both go to one place where the team can search them.",
+   "category": "It is a practice backed by a tool. The central place is a [[log-store|log store]] and a trace store, often one product, such as Grafana Loki with Tempo, Elastic, Datadog, or a cloud provider's own tools. It sits next to monitoring (6.2), which turns the same data into charts and alerts (6.3).",
    "analogy": "It is like tracking a parcel: the trace is the list of stops with a time at each, and the logs are the notes each depot wrote.",
    "analogy_breaks": "A parcel makes a few stops over days, while one request can make dozens in under a second, all recorded automatically."
   },
@@ -72,13 +72,13 @@
    ]
   },
   "why": {
-   "answer": "Without them, a developer chasing a customer's failed or slow request has to sign in to each service separately and guess which records belong together.",
+   "answer": "Without them, a developer chasing a customer's failed or slow request has to check each part of the product separately and guess which records belong together.",
    "paragraphs": [
-    "A single tap in a ride app can touch a mobile API, a pricing service, a database and an outside payment service. When it fails, the clue might be in any of them, and the developer has to visit each one and line up the times by hand.",
-    "Central logging puts every record in one store with one search language. When each record carries a [[request-id|request ID]], one search finds them all. [[trace|Tracing]] adds the shape: which service called which, in what order, and how long each [[span|step]] took. Logs say what went wrong; a trace says where the time went."
+    "A single tap in a ride app can touch a mobile API, the pricing code, a database and an outside payment service. When it fails, the clue might be in any of them, and the developer has to visit each one and line up the times by hand.",
+    "Central logging puts every record in one store with one search language. When each record carries a [[request-id|request ID]], one search finds them all. [[trace|Tracing]] adds the shape: which part called which, in what order, and how long each [[span|step]] took. Logs say what went wrong; a trace says where the time went."
    ],
    "gains": [
-    "One search across every service instead of one per server",
+    "One search across every product instead of one per server",
     "A request can be followed end to end, with the slow step in plain sight",
     "Logs survive after a container or server is replaced",
     "The same records feed dashboards, alerts and audits"
@@ -105,7 +105,7 @@
      "role": "Platform lead",
      "icon": "gear",
      "interaction": "decides what is recorded, and sets the store, access and [[retention|retention]]",
-     "cares": "That every service sends its records and costs stay predictable.",
+     "cares": "That every product sends its records and costs stay predictable.",
      "frequency": "Monthly"
     },
     {
@@ -125,7 +125,7 @@
    ]
   },
   "how": {
-   "answer": "Code writes [[structured-log|structured log]] records, a library times each step and passes one ID from service to service, and a central store lets people search it all.",
+   "answer": "Code writes [[structured-log|structured log]] records, a library times each step and passes one ID from part to part, and a central store lets people search it all.",
    "zones": [
     "Code",
     "Cloud services",
@@ -185,27 +185,27 @@
    ],
    "walk": [
     "The code writes a [[structured-log|structured log]] record for each important event: a level such as error or info, a short message, and named fields like the [[request-id|request ID]] and the [[trace-id|trace ID]].",
-    "The team adds [[opentelemetry|OpenTelemetry]] to the app, in one standard format that most vendors accept. For common frameworks it records traces with little or no new code: each incoming request, database query and outside call becomes a [[span|span]], and a [[trace-id|trace ID]] travels with the request to the next service.",
+    "The team adds [[opentelemetry|OpenTelemetry]] to the app, in one standard format that most vendors accept. For common frameworks it records traces with little or no new code: each incoming request, database query and outside call becomes a [[span|span]], and a [[trace-id|trace ID]] travels with the request to the next part.",
     "A small program called a collector, or the library itself, sends those records to the [[log-store|log store]].",
     "Cloud resources such as databases, load balancers and storage send their own logs, usually turned on with a setting per resource.",
-    "Everything lands in one [[log-store|log store]] per environment, so all services share one store and one clock.",
+    "Everything lands in one [[log-store|log store]] per environment, so all products share one store and one clock.",
     "A developer searches with the store's query language, filtering by [[request-id|request ID]], time or error level, then opens the trace to see each step as a bar on a timeline.",
     "Each kind of record has a [[retention|retention]] period. Records older than that are deleted or moved to cheaper long-term storage."
    ],
    "edge_cases": [
     "What if it gets too expensive? Turn off noisy debug lines in production, and keep only a [[sampling|sample]] of traces. Many teams keep every failed or slow one and a small share of the rest.",
-    "What if the app is one service and one database? Start with logs and a request ID, and turn on tracing when there is a second service or an outside call to follow.",
+    "What if the product is one app and one database? Start with logs and a request ID, and turn on tracing when there is a second part or an outside call to follow.",
     "What if a developer logs a rider's email by mistake? The team stops the code from writing it, tells the privacy lead, and deletes the stored records. If the store cannot delete single records, access is limited until they expire.",
     "What if the team changes log vendors? Because the code uses [[opentelemetry|OpenTelemetry]], the app stays the same and the collector points at the new store. Dashboards and alert rules still have to be rebuilt."
    ]
   },
   "when": {
-   "answer": "Every service the team runs in production needs it from the first deploy, because the first incident is when you discover you have no logs.",
+   "answer": "Every product the team runs in production needs it from the first deploy, because the first incident is when you discover you have no logs.",
    "fit": [
     "Public apps and APIs used by customers",
     "Nightly data jobs that can fail silently",
     "Anything with several parts that call each other",
-    "Services an auditor may ask questions about"
+    "Products an auditor may ask questions about"
    ],
    "nofit": [
     "A throwaway prototype that runs on one laptop",
@@ -218,10 +218,10 @@
    "answer": "Logs and a trace let a developer find, in minutes, why some scheduled business ride bookings were failing.",
    "story": [
     "A travel manager at one of Larkway's business customers tells support that booking an airport ride for a colleague keeps saying \"something went wrong.\" Most bookings work. The support lead passes the ticket to the team with the time of the attempt.",
-    "A developer opens the [[log-store|log store]] and searches for errors from the booking service in that five-minute window. One error stands out. It carries a [[trace-id|trace ID]], so the developer opens the trace.",
+    "A developer opens the [[log-store|log store]] and searches for errors from the booking product in that five-minute window. One error stands out. It carries a [[trace-id|trace ID]], so the developer opens the trace.",
     "The trace shows the whole path as five bars. The booking API took a tenth of a second. The address lookup took three seconds, tried three times and failed. The log lines for that step show why: it cannot read a suite number such as \"Suite 400.\" The fix is a one-line change to how the address is sent.",
     "The data lead then runs a query to count how many bookings failed the same way that month. The answer, 41, goes into the ticket so the product lead can contact those companies.",
-    "Without them, the developer would have had to check three services separately and guess which records belonged together."
+    "Without them, the developer would have had to check three parts of the product separately and guess which records belonged together."
    ],
    "timeline": [
     {
@@ -250,7 +250,7 @@
    {
     "slug": "log-store",
     "term": "Log store",
-    "def": "A central service that receives log records from many systems, keeps them for a set time and lets people search them, for example Grafana Loki, Elasticsearch or Datadog."
+    "def": "A central place that receives log records from many systems, keeps them for a set time and lets people search them, for example Grafana Loki, Elasticsearch or Datadog."
    },
    {
     "slug": "structured-log",
@@ -281,17 +281,17 @@
    {
     "slug": "trace",
     "term": "Trace",
-    "def": "The path of one request through every service it touches, with the time each step took. Collecting these is called tracing."
+    "def": "The path of one request through every part of the product it touches, with the time each step took. Collecting these is called tracing."
    },
    {
     "slug": "span",
     "term": "Span",
-    "def": "One timed step in a trace, such as a database query or a call to another service."
+    "def": "One timed step in a trace, such as a database query or a call to another part of the product."
    },
    {
     "slug": "trace-id",
     "term": "Trace ID",
-    "def": "The label shared by every span of one trace and passed from service to service. Written on log lines too, it can double as the request ID."
+    "def": "The label shared by every span of one trace and passed from one part of the product to the next. Written on log lines too, it can double as the request ID."
    },
    {
     "slug": "sampling",
@@ -372,6 +372,10 @@
    {
     "date": "2026-12-30",
     "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
    }
   ]
  },
@@ -407,7 +411,7 @@
    "Logs as free text nobody can search",
    "Personal data, passwords or access tokens written to logs",
    "Logs kept nowhere central",
-   "Tracing that stops at the first service because the ID is not passed on"
+   "Tracing that stops at the first part because the ID is not passed on"
   ],
   "key_questions": [
    "Can we follow one request from start to finish, and see how long each step took?",
@@ -415,7 +419,7 @@
   ],
   "signs": [
    "Logs are structured, central and searchable",
-   "A request can be traced across services"
+   "A request can be traced from part to part"
   ],
   "measure": "Minutes from a reported error to its log lines and trace",
   "depends_on": []
@@ -424,11 +428,11 @@
   "in_place": [
    {
     "kind": "Tool",
-    "text": "One searchable store per environment. Every service sends its logs there, and so do databases and load balancers."
+    "text": "One searchable store per environment. Every product sends its logs there, and so do databases and load balancers."
    },
    {
     "kind": "Setting",
-    "text": "Logs are written as named fields, not free text. One ID joins a request's log lines to its trace and is passed on to each service it touches."
+    "text": "Logs are written as named fields, not free text. One ID joins a request's log lines to its trace and is passed on to each part it touches."
    },
    {
     "kind": "Written rule",
@@ -440,14 +444,14 @@
    }
   ],
   "status": {
-   "have": "Every live service sends logs with named fields to one searchable store, and one ID follows a request across all of them. Personal data and secrets are kept out, and retention is set. A single app needs only logs and a request ID, not traces.",
-   "partial": "A plan is agreed but not built, or logs are collected but some services are left out, the ID stops partway, records are free text, retention was never chosen, or nothing keeps personal data and secrets out.",
+   "have": "Every live product sends logs with named fields to one searchable store, and one ID follows a request through every part of the product it touches. Personal data and secrets are kept out, and retention is set. A single app needs only logs and a request ID, not traces.",
+   "partial": "A plan is agreed but not built, or logs are collected but some products are left out, the ID stops partway, records are free text, retention was never chosen, or nothing keeps personal data and secrets out.",
    "missing": "Logs stay on each machine or are not written at all, and nobody has agreed on what to record."
   },
   "proof": [
    {
     "look_at": "One followed request",
-    "how": "Use a test account to make a request that crosses several services. Someone who did not build them finds its log lines and trace from the ID. Note the minutes it took.",
+    "how": "Use a test account to make a request that crosses several parts. Someone who did not build them finds its log lines and trace from the ID. Note the minutes it took.",
     "when": "Every 3 months"
    },
    {
@@ -461,7 +465,7 @@
     "when": "Every 6 months"
    }
   ],
-  "proof_example": "A new developer followed a test booking through three services in four minutes. The invented name, email and password appeared nowhere, and the oldest log was 30 days old, as set."
+  "proof_example": "A new developer followed a test booking through three parts of the booking product in four minutes. The invented name, email and password appeared nowhere, and the oldest log was 30 days old, as set."
  },
  "see_also": [
   {

@@ -19,7 +19,7 @@
   "description": "Budgets set an expected monthly spend, and alerts tell the team as spending approaches or passes it. That catches a sudden jump. A steady bill needs a second habit: delete what nobody uses, shrink what is too big, and take a discount for usage you are sure of.",
   "common": [
    "Budgets with alerts at 50, 80 and 100 percent, plus alerts for unusual jumps",
-   "Spend limits that pause or cap usage on platform services",
+   "Spend limits that pause or cap usage on app platforms",
    "A monthly look for unused resources",
    "Sizing advice from the cloud, for example AWS Compute Optimizer or Azure Advisor",
    "One-year or three-year commitments for steady usage"
@@ -27,7 +27,7 @@
   "open_source": [
    "Infracost command-line tool (Apache 2.0, cost estimates in pull requests; needs a login and downloads extra plugins)"
   ],
-  "decision": "Choose how tight spending limits are, what happens when one is crossed, and how often you look for savings. The usual default is a budget on every account with alerts at 50, 80 and 100 percent plus a forecast alert, sent to a team channel, and low budgets on development accounts. Most budgets only alert, so a runaway agent also needs a quota or a cap. After launch, delete unused resources monthly, resize quarterly, and consider commitments yearly. The tradeoff: a hard stop can take a live service down, and a commitment is cheaper only if you keep using it."
+  "decision": "Choose how tight spending limits are, what happens when one is crossed, and how often you look for savings. The usual default is a budget on every account with alerts at 50, 80 and 100 percent plus a forecast alert, sent to a team channel, and low budgets on development accounts. Most budgets only alert, so a runaway agent also needs a quota or a cap. After launch, delete unused resources monthly, resize quarterly, and consider commitments yearly. The tradeoff: a hard stop can take a live product down, and a commitment is cheaper only if you keep using it."
  },
  "explainer": {
   "setting": "neutral",
@@ -35,7 +35,7 @@
   "name": "Cost limits, alerts and savings",
   "what": {
    "answer": "Every cloud [[subscription|account]] and environment has a monthly [[budget|budget]] with alerts at set thresholds, plus [[anomaly-alert|anomaly alerts]] for sudden jumps, so the team hears about runaway spending in days. A regular savings review then brings the steady bill down.",
-   "category": "It is a practice using the cloud provider's [[cost-management|cost tools]], such as AWS Budgets, Google Cloud budgets or Azure Cost Management, often with a [[action-group|notification route]] to email or chat, and sometimes with tools like Infracost that estimate the cost of a change before it is merged. It relies on good tags (5.12) to say which service is spending. What each service costs to run is 1.13, and token budgets for AI tools are 11.11.",
+   "category": "It is a practice using the cloud provider's [[cost-management|cost tools]], such as AWS Budgets, Google Cloud budgets or Azure Cost Management, often with a [[action-group|notification route]] to email or chat, and sometimes with tools like Infracost that estimate the cost of a change before it is merged. It relies on good tags (5.12) to say which product is spending. What each product costs to run is 1.13, and token budgets for AI tools are 11.11.",
    "analogy": "It is like the low-balance text a bank sends when a checking account drops below a set amount: it does not stop you spending, but it tells you in time to act.",
    "analogy_breaks": "A bank balance updates almost at once, but cloud cost data arrives hours late, and on some accounts up to three days late, so alerts trail the spending."
   },
@@ -89,7 +89,7 @@
    "after": "The forecast alert fires on day three, and the developer shrinks the database that morning."
   },
   "who": {
-   "answer": "The platform lead decides the limits, sets the budgets and leads the savings review. The product lead watches what each service costs, developers act on alerts, and finance reads the reports.",
+   "answer": "The platform lead decides the limits, sets the budgets and leads the savings review. The product lead watches what each product costs, developers act on alerts, and finance reads the reports.",
    "personas": [
     {
      "role": "Platform lead",
@@ -101,7 +101,7 @@
     {
      "role": "Product lead",
      "icon": "money",
-     "interaction": "watches the monthly cost of each service",
+     "interaction": "watches the monthly cost of each product",
      "cares": "No surprise bills and an honest running cost (1.13).",
      "frequency": "Monthly"
     },
@@ -205,11 +205,11 @@
    ]
   },
   "when": {
-   "answer": "Budgets fit every cloud account from the day it is created, before launch. The savings rhythm starts once the service is live and there is real usage to look at.",
+   "answer": "Budgets fit every cloud account from the day it is created, before launch. The savings rhythm starts once the product is live and there is real usage to look at.",
    "fit": [
     "Every cloud account and environment",
-    "Services with autoscaling or pay-per-use AI calls",
-    "A live service whose bill is steady and has never been questioned"
+    "Products with autoscaling or pay-per-use AI calls",
+    "A live product whose bill is steady and has never been questioned"
    ],
    "nofit": [
     "Rented software billed by seat, which is tracked through procurement",
@@ -363,6 +363,10 @@
    {
     "date": "2026-12-30",
     "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
    }
   ]
  },
@@ -436,7 +440,7 @@
    },
    {
     "kind": "Written rule",
-    "text": "What happens at each alert, and what may be stopped automatically, since a hard stop can take a live service down."
+    "text": "What happens at each alert, and what may be stopped automatically, since a hard stop can take a live product down."
    },
    {
     "kind": "Routine",
@@ -445,7 +449,7 @@
   ],
   "status": {
    "have": "Every account has a budget with alerts that reach the team, work that can run away has a cap, and jumps are looked into within days. Once live, unused resources go monthly and sizes are checked quarterly.",
-   "partial": "Some of this is in place, but an account has no budget, alerts go to nobody who acts, work that can run away has no cap, jumps go unexplained for weeks, or a live service's savings checks are missing or too rare.",
+   "partial": "Some of this is in place, but an account has no budget, alerts go to nobody who acts, work that can run away has no cap, jumps go unexplained for weeks, or a live product's savings checks are missing or too rare.",
    "missing": "There are no budgets and no savings review. The team finds out what it spent when the bill arrives."
   },
   "proof": [

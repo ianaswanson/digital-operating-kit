@@ -36,7 +36,7 @@
    "answer": "A severity scale is one written set of levels, such as Sev 1 to Sev 4, used for bugs, incidents and support tickets alike, and [[bug-triage|bug triage]] is the regular meeting where the team gives every new bug a level, an owner and a decision.",
    "category": "It is a team standard plus a short routine. The levels are labels or fields in an issue tracker or ticket system. The [[bug-triage|triage]] keeps them honest. It sits next to the [[incident-process|incident process]], which handles what is broken right now.",
    "analogy": "It is like the triage colors in an emergency room: everyone from the paramedic to the surgeon reads 'red' the same way, without discussion.",
-   "analogy_breaks": "Hospital triage is set by medical standards, while a team writes its own levels and must tune them to its own services."
+   "analogy_breaks": "Hospital triage is set by medical standards, while a team writes its own levels and must tune them to its own products."
   },
   "context": {
    "center": "Severity and bug triage",
@@ -195,8 +195,8 @@
     }
    ],
    "walk": [
-    "The tech lead drafts four levels, each with a one-line impact and two examples from the team's own services. Sev 1: booking is down or data is exposed. Sev 2: a main task fails for some users. Sev 3: a problem with a workaround. Sev 4: cosmetic.",
-    "Each level gets two times: how soon someone starts, and how soon it should be fixed or eased. Sev 1 starts within 15 minutes, at any hour the team covers, and work goes on until service is back. Sev 4 waits for normal planning.",
+    "The tech lead drafts four levels, each with a one-line impact and two examples from the team's own products. Sev 1: booking is down or data is exposed. Sev 2: a main task fails for some users. Sev 3: a problem with a workaround. Sev 4: cosmetic.",
+    "Each level gets two times: how soon someone starts, and how soon it should be fixed or eased. Sev 1 starts within 15 minutes, at any hour the team covers, and work continues until the product is back. Sev 4 waits for normal planning.",
     "The levels become labels in the issue tracker, such as GitHub Issues, GitLab or Jira, and a severity field in the support tool, such as Zendesk or Freshdesk. Same words in both.",
     "Every bug, ticket and incident gets a level when filed. An [[issue-template|issue template]] asks for it, with the definitions shown.",
     "Sev 1 and Sev 2 trigger the [[on-call|on-call]] alert. Lower levels go to the backlog.",
@@ -212,11 +212,11 @@
    ]
   },
   "when": {
-   "answer": "It is useful from the first live service, and becomes essential once there is any [[on-call|on-call]] duty.",
+   "answer": "It is useful from the first live product, and becomes essential once there is any [[on-call|on-call]] duty.",
    "fit": [
     "Any team that takes reports from customers, staff and monitoring",
     "Teams with an [[on-call|on-call]] rotation",
-    "Services with outside support contracts that use their own levels",
+    "Products with outside support contracts that use their own levels",
     "Teams that want to measure quality over time"
    ],
    "nofit": [
@@ -229,9 +229,9 @@
   "example": {
    "answer": "A shared scale sorted three reports in one morning, and that Friday's triage found a bug that had waited six weeks.",
    "story": [
-    "On a Monday morning three problems arrive at Larkway. Support logs a call: a travel manager cannot submit a scheduled ride booking. Monitoring sends an alert: the price quote service is returning errors for everyone. A business customer emails: their company name is misspelled on the monthly invoice.",
+    "On a Monday morning three problems arrive at Larkway. Support logs a call: a travel manager cannot submit a scheduled ride booking. Monitoring sends an alert: price quotes are failing with errors for everyone. A business customer emails: their company name is misspelled on the monthly invoice.",
     "The alert is Sev 1, because no one can get a price, so no one can book. The submission problem is Sev 2: one form fails for some users. The spelling is Sev 4.",
-    "The [[on-call|on-call]] developer starts on the quote service within ten minutes. It is a database certificate that expired; it is back in 40 minutes. The Sev 2 turns out to be the same cause and closes with it. The spelling fix goes into Thursday's release.",
+    "The [[on-call|on-call]] developer starts on the quote errors within ten minutes. It is a database certificate that expired; quotes are back in 40 minutes. The Sev 2 turns out to be the same cause and closes with it. The spelling fix goes into Thursday's release.",
     "At Friday's [[bug-triage|bug triage]], the tech lead, product lead and support lead go through nine new bugs in 25 minutes. Four get a fix date, three go to the backlog and two are duplicates and are closed. Then they look at the oldest: a Sev 3 open for six weeks, which support says drivers now ask about daily. It stays a Sev 3, because there is a workaround, but it moves to the top of next week's work."
    ],
    "timeline": [
@@ -261,7 +261,7 @@
    {
     "slug": "incident-process",
     "term": "Incident process",
-    "def": "The team's agreed steps for when a live service is broken: who leads, who fixes, who tells people, and how the review afterward happens."
+    "def": "The team's agreed steps for when a live product is broken: who leads, who fixes, who tells people, and how the review afterward happens."
    },
    {
     "slug": "bug-triage",
@@ -353,6 +353,10 @@
    {
     "date": "2026-12-30",
     "change": "Added open reference material to the card, from the review of open source repos"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
    }
   ]
  },
@@ -412,7 +416,7 @@
   "in_place": [
    {
     "kind": "Written rule",
-    "text": "A set of levels, usually four, defined by impact on customers with examples from your own services. Each says how soon someone starts and how soon it is fixed."
+    "text": "A set of levels, usually four, defined by impact on customers with examples from your own products. Each says how soon someone starts and how soon it is fixed."
    },
    {
     "kind": "Setting",

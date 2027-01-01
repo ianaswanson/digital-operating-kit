@@ -207,7 +207,7 @@
    "answer": "Decide it before the first launch, because the first real customer record is what makes the choice hard to change.",
    "fit": [
     "A product that stores accounts, orders, bookings or cases",
-    "A service people expect to work every day",
+    "A product people expect to work every day",
     "A team about to add its second or third kind of data service"
    ],
    "nofit": [
@@ -220,9 +220,9 @@
   "example": {
    "answer": "At Larkway, practicing a database failure in January showed that the app would not reconnect by itself, so a real switch in June passed unnoticed.",
    "story": [
-    "By December the tech lead has settled that the booking service will use PostgreSQL. The platform lead does the work of setting it up and keeping it healthy. The team picks a managed service and pays for a [[standby|standby]] in a second data center. The head of Larkway for Business agrees: a company that cannot book for an afternoon may not come back.",
+    "By December the tech lead has settled that the booking product will use PostgreSQL. The platform lead does the work of setting it up and keeping it healthy. The team picks a managed service and pays for a [[standby|standby]] in a second data center. The head of Larkway for Business agrees: a company that cannot book for an afternoon may not come back.",
     "Next is the [[maintenance-window|maintenance window]]. Sunday night looks quietest, but nobody is on call then. The platform lead picks Wednesday from 3am to 4am, when few people book and on-call has started.",
-    "In January the platform lead forces a [[failover|failover]] in staging. The database is back in just over a minute. The booking service still fails 14 minutes later, because it keeps using connections to the server that is gone. A developer makes it drop dead connections and try again. The second practice recovers with no one touching it.",
+    "In January the platform lead forces a [[failover|failover]] in staging. The database is back in just over a minute. The booking product still fails 14 minutes later, because it keeps using connections to the server that is gone. A developer makes it drop dead connections and try again. The second practice recovers with no one touching it.",
     "In February a load test finds slow price searches, and a developer suggests a [[cache|cache]]. An index fixes the search, so the team adds nothing. In April, when invoices are automated, the PDF files do go to [[file-storage|file storage]].",
     "On a Wednesday in June, an operating system update moves the database to its standby at 3:12am. Booking pauses for about a minute and nobody is paged. Without the practice, booking would have stayed down until someone restarted it."
    ],
@@ -346,6 +346,10 @@
    {
     "date": "2026-12-30",
     "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
    }
   ]
  },

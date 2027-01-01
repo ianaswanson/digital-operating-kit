@@ -73,7 +73,7 @@
   "why": {
    "answer": "Without it, critical flaws sit unpatched for weeks, and an outsider who spots one has no safe way to tell the team.",
    "paragraphs": [
-    "Every service depends on hundreds of open source packages, and new flaws in them are published every day. A [[dependency-scanner|dependency scanner]] can flag them automatically, but alerts alone change nothing. Without an agreed deadline, a critical alert competes with feature work and loses. Weeks later it is still open, and some flaws are attacked within days of being announced.",
+    "Every product depends on hundreds of open source packages, and new flaws in them are published every day. A [[dependency-scanner|dependency scanner]] can flag them automatically, but alerts alone change nothing. Without an agreed deadline, a critical alert competes with feature work and loses. Weeks later it is still open, and some flaws are attacked within days of being announced.",
     "Some flaws are found by outsiders: a student, a customer who is also a security researcher, a vendor. If there is no published way to report, they may email a general inbox that nobody reads, give up, or post it publicly. A short policy tells them where to write, what to include, and that the company will not take legal action against good-faith reports."
    ],
    "gains": [
@@ -87,7 +87,7 @@
     "Someone must watch the reporting inbox and reply on time",
     "Some reports will be noise and still need a polite answer"
    ],
-   "before": "A critical alert in the booking service sits unread for six weeks.",
+   "before": "A critical alert in the booking product sits unread for six weeks.",
    "after": "The same alert gets an owner the same day and is fixed within the week."
   },
   "who": {
@@ -191,7 +191,7 @@
    "walk": [
     "A [[dependency-scanner|dependency scanner]] compares the packages a [[repository|repository]] uses with a database of published advisories and raises an alert when one has a known flaw. Code scanning tools look for flaws in the team's own code.",
     "An outsider finds the reporting route through a [[security-txt|security.txt]] file on the website, or through the code host's private route on a public repository, such as GitHub private vulnerability reporting or a GitLab confidential issue. If the company already has a disclosure page, the team links to it.",
-    "The tech lead sets a severity, often starting from the [[cvss|CVSS]] score and adjusting for whether the flaw is reachable in this service and whether it is being exploited, for example if it is on the [[kev|Known Exploited Vulnerabilities]] list or has a high [[epss|EPSS]] score.",
+    "The tech lead sets a severity, often starting from the [[cvss|CVSS]] score and adjusting for whether the flaw is reachable in this product and whether it is being exploited, for example if it is on the [[kev|Known Exploited Vulnerabilities]] list or has a high [[epss|EPSS]] score.",
     "Each severity has a deadline the security lead set in advance. For example, the deadlines might be 7 days for critical, 30 for high and 90 for medium.",
     "A developer fixes it, often by merging the update [[pull-request|pull request]] the scanner opens, then deploys.",
     "For outside reports, someone replies within the promised time. A template from CISA, the US government's cybersecurity agency, written for federal agencies, uses three business days. The same person keeps the reporter updated and thanks them once it is fixed.",
@@ -205,12 +205,12 @@
    ]
   },
   "when": {
-   "answer": "Fix deadlines apply from the first repository with dependencies, and the public reporting page is needed before the first service for outside users launches.",
+   "answer": "Fix deadlines apply from the first repository with dependencies, and the public reporting page is needed before the first product for outside users launches.",
    "fit": [
     "Every repository with third-party packages",
     "Public websites, apps and APIs",
     "Open source code the team publishes",
-    "Services built by vendors on the team's behalf"
+    "Products built by vendors on the team's behalf"
    ],
    "nofit": [
     "Prototypes that never leave a sandbox",
@@ -224,7 +224,7 @@
     "A university student on a security internship books an airport ride through their employer's account on Larkway's new business booking site. They notice a debug page that shows server settings. They find the [[security-txt|security.txt]] file, which points to a reporting form and a short policy promising no legal action for good-faith reports.",
     "The report arrives on a Monday. The tech lead replies the same day, confirms the page is real, and rates it medium: it reveals internal hostnames and server settings, but no secrets and no rider or business customer data.",
     "The team's deadline for medium is 90 days, but the fix is small. A developer removes the debug page and adds a test that fails if it ever returns. It ships on Wednesday.",
-    "That same week a [[dependency-scanner|dependency scanner]] alert for a critical flaw in an image library used by the booking service is fixed in two days.",
+    "That same week a [[dependency-scanner|dependency scanner]] alert for a critical flaw in an image library used by the booking product is fixed in two days.",
     "Without a published route, the student would likely have posted about it online, and the alert would have waited behind the launch work."
    ],
    "timeline": [
@@ -255,7 +255,7 @@
    {
     "slug": "incident-process",
     "term": "Incident process",
-    "def": "The team's standard steps for handling anything that breaks or goes wrong in a live service."
+    "def": "The team's standard steps for handling anything that breaks or goes wrong in a live product."
    },
    {
     "slug": "dependency-scanner",
@@ -359,6 +359,10 @@
    {
     "date": "2026-12-31",
     "change": "Reworded 'the public' where it meant the people who use the product, so it reads true for a company too"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
    }
   ]
  },

@@ -12,7 +12,7 @@
  "notes": "",
  "risk": {
   "level": "High",
-  "text": "A service fails overnight and nobody is told, so users face an outage for hours before the team notices."
+  "text": "A product fails overnight and nobody is told, so users face an outage for hours before the team notices."
  },
  "card": {
   "story": "As a developer, I want alerts only for real, user-facing problems that reach a named person so that I trust them and don't learn to ignore the noise.",
@@ -32,7 +32,7 @@
   "nid": "6.3",
   "name": "Alerting",
   "what": {
-   "answer": "Alerting is a set of rules that watch a service's numbers and notify a named person when something has gone wrong for users, not just when a number twitches.",
+   "answer": "Alerting is a set of rules that watch a product's numbers and notify a named person when something has gone wrong for users, not just when a number twitches.",
    "category": "It is a practice built on a tool. The [[alert-rule|alert rules]] live in a monitoring tool such as Prometheus with Alertmanager, Datadog or a cloud provider's monitoring service, which sends notices through a [[notification-route|notification route]] to email, chat, text or a paging tool. It sits between monitoring, which produces the numbers, and the [[on-call|on-call]] person and incident process, which respond.",
    "analogy": "It is like a smoke alarm: silent nearly all the time, loud when there is a real fire, and useless if it goes off every time someone makes toast.",
    "analogy_breaks": "A smoke alarm only knows one thing, while a good [[alert-rule|alert rule]] can tell a short blip from a slow problem that will use up a month's allowance of failures."
@@ -71,7 +71,7 @@
    "answer": "Without good alerting, problems sit unseen in a dashboard or a busy chat channel, or the team gets so many false alarms that it stops reading them.",
    "paragraphs": [
     "There are two ways to get alerting wrong. The first is too little: nothing tells anyone, so an outage runs until a customer complains. The second is too much: every brief spike sends a message, people learn the messages mean nothing, and the real one is missed. This second failure is called [[alert-fatigue|alert fatigue]], and it is common.",
-    "Google's SRE guidance says every page should need a human to act, and act soon. Its workbook suggests tying alerts to the service's [[slo|reliability target]] and measuring how fast the [[error-budget|error budget]] is being used, called the [[burn-rate|burn rate]]. A fast burn wakes someone. A slow burn opens a ticket for working hours."
+    "Google's SRE guidance says every page should need a human to act, and act soon. Its workbook suggests tying alerts to the product's [[slo|reliability target]] and measuring how fast the [[error-budget|error budget]] is being used, called the [[burn-rate|burn rate]]. A fast burn wakes someone. A slow burn opens a ticket for working hours."
    ],
    "gains": [
     "A named person learns about a real problem within minutes",
@@ -81,7 +81,7 @@
    ],
    "costs": [
     "Tuning [[threshold|thresholds]] takes several rounds after launch",
-    "Every [[alert-rule|alert rule]] is something to maintain when the service changes",
+    "Every [[alert-rule|alert rule]] is something to maintain when the product changes",
     "Alerts that reach phones at night raise pay and fairness questions"
    ],
    "before": "A shared channel gets forty automated messages a day, and nobody notices the one that mattered.",
@@ -109,7 +109,7 @@
      "icon": "flag",
      "interaction": "approves which problems are urgent",
      "cares": "That riders' and business customers' biggest pain points are covered.",
-     "frequency": "Each new service"
+     "frequency": "Each new product"
     },
     {
      "role": "Business owner",
@@ -181,7 +181,7 @@
    ],
    "walk": [
     "The team picks a signal users would feel, such as the share of bookings that fail, rather than something internal like memory use. The product lead approves which problems count as urgent.",
-    "They set a [[threshold|threshold]] and a duration, so a single bad minute does not fire but ten bad minutes do. On a quiet service they also set a minimum count, so one failed booking out of five at 3am pages nobody.",
+    "They set a [[threshold|threshold]] and a duration, so a single bad minute does not fire but ten bad minutes do. On a quiet product they also set a minimum count, so one failed booking out of five at 3am pages nobody.",
     "The monitoring tool checks the rule on a schedule. When the condition is met, the alert fires with a severity, such as critical or warning.",
     "A [[notification-route|notification route]] groups related alerts and sends them to the right team. Critical alerts go to a paging tool; warnings go only to email, chat or a ticket.",
     "The alert text includes a link to the [[runbook|runbook]], so the person knows where to start.",
@@ -196,9 +196,9 @@
    ]
   },
   "when": {
-   "answer": "Every production service needs at least one alert on what users feel, set up before launch and tuned in the first month.",
+   "answer": "Every product in production needs at least one alert on what users feel, set up before launch and tuned in the first month.",
    "fit": [
-    "Public services with a [[slo|reliability target]]",
+    "External products with a [[slo|reliability target]]",
     "Nightly data loads that must finish before staff arrive",
     "Certificates and domain names that expire on a date",
     "Cost spikes, such as a sudden jump in AI model spend",
@@ -211,9 +211,9 @@
    "alternative": "For numbers worth watching but not worth interrupting anyone for, teams use a dashboard or a weekly report instead of an alert."
   },
   "example": {
-   "answer": "A tuned alert caught a payment failure on the business booking service early on a Monday, after the team had removed the noisy alerts that had been ignored.",
+   "answer": "A tuned alert caught a payment failure on the business booking product early on a Monday, after the team had removed the noisy alerts that had been ignored.",
    "story": [
-    "In its first month, Larkway's business booking service sent a dozen alert emails a day, mostly about brief CPU spikes. The developers stopped reading them. The platform lead deleted most of the rules and replaced them with one: more than two percent of booking attempts failing for ten minutes.",
+    "In its first month, Larkway's business booking product sent a dozen alert emails a day, mostly about brief CPU spikes. The developers stopped reading them. The platform lead deleted most of the rules and replaced them with one: more than two percent of booking attempts failing for ten minutes.",
     "Three weeks later, at 6:40am on a Monday, the outside payment service starts rejecting company cards. Booking failures climb to thirty percent. The rule fires at 6:50am and the developer [[on-call|on call]] gets a text and a phone call.",
     "The alert links to the [[runbook|runbook]] for payment failures. Step one is to check the payment provider's status page, which shows an outage. The developer turns on the banner that says bookings are accepted and cards will be charged later.",
     "The payment provider recovers at 7:30am, the alert resolves on its own, and the held charges go through. The head of Larkway for Business reads a short summary that morning.",
@@ -256,7 +256,7 @@
    {
     "slug": "on-call",
     "term": "On call",
-    "def": "Being the named person responsible for responding to alerts during a set period, including outside working hours if the service needs it."
+    "def": "Being the named person responsible for responding to alerts during a set period, including outside working hours if the product needs it."
    },
    {
     "slug": "alert-fatigue",
@@ -266,7 +266,7 @@
    {
     "slug": "slo",
     "term": "Reliability target (SLO)",
-    "def": "A service level objective: an agreed goal for how often a service should work, such as 99.5 percent of requests succeeding over 30 days."
+    "def": "A service level objective: an agreed goal for how often a product should work, such as 99.5 percent of requests succeeding over 30 days."
    },
    {
     "slug": "error-budget",
@@ -276,7 +276,7 @@
    {
     "slug": "burn-rate",
     "term": "Burn rate",
-    "def": "How fast a service is using up its error budget compared with a steady pace. A burn rate of 1 uses exactly the whole budget by the end of the period; 14 uses it in about two days."
+    "def": "How fast a product is using up its error budget compared with a steady pace. A burn rate of 1 uses exactly the whole budget by the end of the period; 14 uses it in about two days."
    },
    {
     "slug": "threshold",
@@ -342,6 +342,10 @@
    {
     "date": "2026-12-30",
     "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
    }
   ]
  },
@@ -418,9 +422,9 @@
    }
   ],
   "status": {
-   "have": "Every live service has at least one alert on what users feel, and only such problems interrupt a named person. Every alert has an owner and a linked runbook, and the team reviews alerts monthly.",
-   "partial": "Alerts exist, but some services have none, urgent ones go to a chat nobody is named to watch, minor ones page people, or some have no owner, runbook or regular review.",
-   "missing": "No service has alerts, so the team finds out about a failure when someone happens to look or a user complains."
+   "have": "Every live product has at least one alert on what users feel, and only such problems interrupt a named person. Every alert has an owner and a linked runbook, and the team reviews alerts monthly.",
+   "partial": "Alerts exist, but some products have none, urgent ones go to a chat nobody is named to watch, minor ones page people, or some have no owner, runbook or regular review.",
+   "missing": "No product has alerts, so the team finds out about a failure when someone happens to look or a user complains."
   },
   "proof": [
    {

@@ -27,7 +27,7 @@
    "dbt OSS or dbt Core v1 (Apache 2.0; the default dbt v2 is proprietary), enforced model contracts",
    "Pydantic (MIT), schema validation in Python pipelines"
   ],
-  "decision": "Choose which incoming feeds need a formal contract and what happens when a load breaks it. The usual default for any regular feed behind a report, model or service is a versioned file in the repo, agreed with the sending team, that the pipeline checks on every load, holding the load and alerting on a breaking change. A one-off file needs only a short README. The tradeoff: strict checks can stop a harmless load, and a contract only helps if the sender agrees to give notice of changes."
+  "decision": "Choose which incoming feeds need a formal contract and what happens when a load breaks it. The usual default for any regular feed behind a report, model or product is a versioned file in the repo, agreed with the sending team, that the pipeline checks on every load, holding the load and alerting on a breaking change. A one-off file needs only a short README. The tradeoff: strict checks can stop a harmless load, and a contract only helps if the sender agrees to give notice of changes."
  },
  "explainer": {
   "setting": "neutral",
@@ -72,7 +72,7 @@
   "why": {
    "answer": "Without it, an upstream system changes its format, and dashboards and models silently break or show wrong numbers until a customer notices.",
    "paragraphs": [
-    "The data team's data comes from systems it does not control: another product team's trip service, a payments provider, a vendor's flight data feed. Those teams change things for good reasons. They rename a column, switch kilometers to meters, or move a nightly export from 2am to 6am. Nobody tells the data team, because nobody knew anyone depended on it.",
+    "The data team's data comes from systems it does not control: another team's trip product, a payments provider, a vendor's flight data feed. Those teams change things for good reasons. They rename a column, switch kilometers to meters, or move a nightly export from 2am to 6am. Nobody tells the data team, because nobody knew anyone depended on it.",
     "The next morning a dashboard shows trips a thousand times longer than yesterday, or shows nothing at all. A contract makes the dependency visible. Both sides agree on what the data looks like, the [[data-pipeline|pipeline]] checks every delivery against it, and a change becomes a conversation before it happens instead of a surprise after."
    ],
    "gains": [
@@ -203,11 +203,11 @@
    ]
   },
   "when": {
-   "answer": "It fits any regular data feed from another system that drives a dashboard, report, model or service customers see.",
+   "answer": "It fits any regular data feed from another system that drives a dashboard, report, model or product customers see.",
    "fit": [
     "Nightly or hourly feeds from other teams' systems",
     "Data supplied by vendors and partners",
-    "APIs the team's services depend on",
+    "APIs the team's products depend on",
     "Data the team sends for others to use"
    ],
    "nofit": [
@@ -219,9 +219,9 @@
   "example": {
    "answer": "A contract on trip data from Larkway's dispatch team stopped a units change from reaching business customers' monthly invoices and the AI price model.",
    "story": [
-    "Scheduled rides for business sends each company a dashboard of its airport trips and a monthly invoice, and the AI price model learns from past trips. The trip data comes from the dispatch service, run by another of Larkway's product teams.",
+    "Scheduled rides for business sends each company a dashboard of its airport trips and a monthly invoice, and the AI price model learns from past trips. The trip data comes from the dispatch product, run by another of Larkway's product teams.",
     "After a confusing week where a renamed column broke the dashboard, the data lead decides this feed needs a contract. The data engineer writes it with the dispatch tech lead: field names, distance in kilometers as a number from 0 to 300 per trip, delivery by 4am, and two weeks' notice of changes. Both sides approve it in a [[pull-request|pull request]].",
-    "In October the dispatch team upgrades its service, and the export switches to meters. At 4:10am the [[data-pipeline|pipeline]] check fails: distance values are up to 85,000, outside the range of 0 to 300. The load is held and the data engineer, as steward, is alerted.",
+    "In October the dispatch team upgrades its product, and the export switches to meters. At 4:10am the [[data-pipeline|pipeline]] check fails: distance values are up to 85,000, outside the range of 0 to 300. The load is held and the data engineer, as steward, is alerted.",
     "The dashboard keeps showing the previous day with a 'data delayed' note. By 9am the steward has spoken to the dispatch team, who confirm the change and that they forgot to give notice. The data engineer adds a conversion, both sides approve contract [[schema-version|version]] 2.0 with distance in meters, and the held load goes through.",
     "Without the contract, business customers would have seen airport runs of 40,000 kilometers or more, and the price model would have learned from them that night."
    ],
@@ -335,6 +335,10 @@
    {
     "date": "2026-12-30",
     "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
    }
   ]
  },
@@ -394,7 +398,7 @@
   "in_place": [
    {
     "kind": "Written rule",
-    "text": "Which feeds need a contract: any regular one behind a report, model or service. A one-off file needs only a short README."
+    "text": "Which feeds need a contract: any regular one behind a report, model or product. A one-off file needs only a short README."
    },
    {
     "kind": "Record",
@@ -414,7 +418,7 @@
    }
   ],
   "status": {
-   "have": "Every regular feed behind a report, model or service has a contract both teams agreed to, and breaking changes are announced ahead. Every load is checked, and one that breaks the contract is held and flagged.",
+   "have": "Every regular feed behind a report, model or product has a contract both teams agreed to, and breaking changes are announced ahead. Every load is checked, and one that breaks the contract is held and flagged.",
    "partial": "Some of those feeds have no contract, the sending team has not agreed to it, breaking changes come without notice, or the contract does not stop a bad load.",
    "missing": "No feed has an agreed format or a check, and changes come to light when a report breaks."
   },

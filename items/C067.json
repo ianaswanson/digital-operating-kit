@@ -15,7 +15,7 @@
   "text": "A mistake in dev can delete or expose production resources because nothing separates them."
  },
  "card": {
-  "story": "As a developer, I want separate dev, staging and production environments so that I can try changes freely without any risk of breaking the live service.",
+  "story": "As a developer, I want separate dev, staging and production environments so that I can try changes freely without any risk of breaking the live product.",
   "description": "Production gets its own cloud account or project, with its own access and budget, and the other environments are kept apart from it. Changes are tested in dev and staging first, and production access is kept tight.",
   "common": [
    "Deployment environments with required reviewers on the source host, for example GitHub or GitLab",
@@ -31,7 +31,7 @@
   "nid": "5.2",
   "name": "Separate accounts per environment",
   "what": {
-   "answer": "Each service runs in separate environments, usually dev, staging and production, and each environment gets its own cloud [[subscription|account]] or [[resource-group|resource group]] with its own access, budget and [[pipeline|pipeline]] identity.",
+   "answer": "Each product runs in separate environments, usually dev, staging and production, and each environment gets its own cloud [[subscription|account]] or [[resource-group|resource group]] with its own access, budget and [[pipeline|pipeline]] identity.",
    "category": "It is a design pattern for organizing cloud resources. It builds on the hosting accounts the organization owns (5.1) and gives the environments described in 4.3 a firm boundary. It pairs with [[github-environments|deployment environments]] on the source host, which hold the approval rules and secrets for deploying into each one. How closely staging matches production is also covered in 4.3.",
    "analogy": "It is like a theater having a rehearsal room, a dress rehearsal on the real stage, and opening night: the same show moves through each, but only opening night has a paying audience.",
    "analogy_breaks": "A theater reuses one stage, but cloud environments are separate copies, so mistakes in one cannot spill into another unless someone wires them together."
@@ -67,19 +67,19 @@
    ]
   },
   "why": {
-   "answer": "Without it, test work and live services share one space, so a test script can delete production data, a developer's broad access reaches live systems, and nobody can tell test costs from real ones.",
+   "answer": "Without it, test work and live products share one space, so a test script can delete production data, a developer's broad access reaches live systems, and nobody can tell test costs from real ones.",
    "paragraphs": [
     "When everything lives in one place, small mistakes have large effects. A developer runs a cleanup script meant for test data and points it at the wrong database. A load test fills the same storage that riders' receipts are saved to. Everyone needs wide access to do their daily work, so everyone also has wide access to production.",
-    "Separate environments put a wall between trying things and running things. Developers have broad rights in dev and narrow rights in production. The [[pipeline|pipeline]] that deploys to production uses its own identity, which can only reach the production [[subscription|account]]. Each environment has its own budget, so a runaway test shows up on the dev line, not the live service."
+    "Separate environments put a wall between trying things and running things. Developers have broad rights in dev and narrow rights in production. The [[pipeline|pipeline]] that deploys to production uses its own identity, which can only reach the production [[subscription|account]]. Each environment has its own budget, so a runaway test shows up on the dev line, not the live product."
    ],
    "gains": [
-    "A mistake in dev cannot touch live services or real data",
+    "A mistake in dev cannot touch live products or real data",
     "Production access stays narrow without slowing daily work",
     "Costs are visible per environment",
     "Changes are proven in staging before customers see them"
    ],
    "costs": [
-    "Running three copies of a service costs more than one",
+    "Running three copies of a product costs more than one",
     "Keeping environments alike takes discipline, ideally [[iac|infrastructure as code]]",
     "Some platform features, such as swapping between staging and live copies of an app, only work inside one account"
    ],
@@ -94,7 +94,7 @@
      "icon": "cloud",
      "interaction": "designs the environments and who can reach each",
      "cares": "That production access stays tight.",
-     "frequency": "Per new service"
+     "frequency": "Per new product"
     },
     {
      "role": "Developer",
@@ -179,7 +179,7 @@
     }
    ],
    "walk": [
-    "The [[pipeline|pipeline]] builds the service once. The same build moves through every environment, so what was tested is what goes live.",
+    "The [[pipeline|pipeline]] builds the product once. The same build moves through every environment, so what was tested is what goes live.",
     "On merge, it deploys automatically to the dev [[subscription|account]], where developers have broad rights.",
     "If automated tests pass, it deploys the same build to staging, which is set up like production.",
     "Quick checks that the main functions work, called smoke tests, run in staging, and the team looks at anything risky.",
@@ -188,16 +188,16 @@
     "Each [[subscription|account]] has its own budget, so test spending and live spending are reported separately."
    ],
    "edge_cases": [
-    "What if a service needs features that only work in one account? Teams can use one account with separate [[resource-group|resource groups]] and tight access for that case, accepting a weaker wall.",
+    "What if a product needs features that only work in one account? Teams can use one account with separate [[resource-group|resource groups]] and tight access for that case, accepting a weaker wall.",
     "Should dev have looser security rules than production? One common approach, used in Microsoft's setup guide, is the same rules in dev, staging and production, so problems appear early, with a separate sandbox for loose experiments.",
     "What if the repository is private? Some source hosts limit required reviewers on [[github-environments|deployment environments]] to higher plans. On GitHub, private repositories need the Enterprise plan for this."
    ]
   },
   "when": {
-   "answer": "Separate environments fit any service that will hold real data or serve real users.",
+   "answer": "Separate environments fit any product that will hold real data or serve real users.",
    "fit": [
-    "Customer-facing services and anything with personal data",
-    "Services with more than one developer",
+    "Customer-facing products and anything with personal data",
+    "Products with more than one developer",
     "Changes to data structures that must be rehearsed",
     "Anything with a launch date and a business sign-off"
    ],
@@ -206,7 +206,7 @@
     "A static information page with no data, where dev plus production may be enough",
     "Rented software, where the vendor provides any test copy"
    ],
-   "alternative": "For very small or static services, teams often run just dev and production in separate [[resource-group|resource groups]] of one [[subscription|account]], and add staging when the service grows."
+   "alternative": "For very small or static products, teams often run just dev and production in separate [[resource-group|resource groups]] of one [[subscription|account]], and add staging when the product grows."
   },
   "example": {
    "answer": "Separate environments meant a broken test script hit only dev, while Larkway's live business booking page kept running.",
@@ -215,7 +215,7 @@
     "During development, Jess, a developer, writes a script to reset test bookings every night. A typo makes it delete every booking, not just test ones. It runs in dev, wipes the dev data, and Jess fixes it the next morning. The production database was never reachable from that script's identity.",
     "Before launch, Nadia tries the new page in staging and asks for a clearer cancellation message. The change goes through dev and staging again. Omar, the tech lead, approves, and the production deploy runs.",
     "The first monthly bill after launch shows the dev environment cost more than expected because a test database was left at a large size. Because it is on its own budget line, the platform lead spots it and shrinks it.",
-    "Had everything lived in one account, the nightly script would have deleted real bookings, and the oversized test database would have been hidden inside the live service's costs."
+    "Had everything lived in one account, the nightly script would have deleted real bookings, and the oversized test database would have been hidden inside the live product's costs."
    ],
    "timeline": [
     {
@@ -316,6 +316,10 @@
    {
     "date": "2026-12-30",
     "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
    }
   ]
  },
@@ -373,7 +377,7 @@
   "in_place": [
    {
     "kind": "Setting",
-    "text": "Production has its own cloud account or project, access and budget. Development and staging share a second or have one each. A very small service may use separate groups in one account, with the weaker wall written down."
+    "text": "Production has its own cloud account or project, access and budget. Development and staging share a second or have one each. A very small product may use separate groups in one account, with the weaker wall written down."
    },
    {
     "kind": "Setting",
@@ -393,7 +397,7 @@
    }
   ],
   "status": {
-   "have": "Production has its own account, budget and credentials (a very small service may use a separate group, with the weaker wall written down). Development cannot reach it, access is limited and logged, deployments are approved, and development holds no real customer data.",
+   "have": "Production has its own account, budget and credentials (a very small product may use a separate group, with the weaker wall written down). Development cannot reach it, access is limited and logged, deployments are approved, and development holds no real customer data.",
    "partial": "Environments are separate in some ways, but they share an account with no written reason, share a credential, or one identity reaches them all. Or production access is loose or not logged, deployments go out unapproved, or real customer data sits in development.",
    "missing": "Development and production run in the same place with the same credentials, or there is only production."
   },
@@ -415,7 +419,7 @@
    }
   ],
   "proof_example": "The development identity and a developer's account were both refused. No credential was shared, and all 22 entries in last month's log were expected.",
-  "small_team": "A very small service can skip staging and keep development and production as two separate groups in one account, each with its own access. Write down that this wall is weaker, and split them as the service grows."
+  "small_team": "A very small product can skip staging and keep development and production as two separate groups in one account, each with its own access. Write down that this wall is weaker, and split them as the product grows."
  },
  "see_also": [
   {

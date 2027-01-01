@@ -33,7 +33,7 @@
   "name": "Delivery measures",
   "what": {
    "answer": "Delivery measures are five numbers, defined by the [[dora|DORA]] research program, that show how fast and how safely a team gets changes to production, reviewed together once a month.",
-   "category": "It is a measurement practice. The five measures come from source host and deploy history, either by a small script or a tool such as Apache DevLake. It sits next to [[slo|service level objectives]], which measure how well a running service behaves, while these measure how well the team changes it.",
+   "category": "It is a measurement practice. The five measures come from source host and deploy history, either by a small script or a tool such as Apache DevLake. It sits next to [[slo|service level objectives]], which measure how well a running product behaves, while these measure how well the team changes it.",
    "analogy": "It is like a clinic tracking wait times and repeat visits: the numbers do not treat anyone, but a rising trend tells the staff where to look.",
    "analogy_breaks": "Clinic numbers are often compared between clinics, while [[dora|DORA]] measures are meant for a team to compare with itself over time, not to rank teams or people."
   },
@@ -211,7 +211,7 @@
   "when": {
    "answer": "Start once the team deploys through a [[pipeline|pipeline]] regularly, usually within the first 90 days.",
    "fit": [
-    "Teams that deploy their own services through automated [[pipeline|pipelines]]",
+    "Teams that deploy their own products through automated [[pipeline|pipelines]]",
     "Checking whether a process change actually helped",
     "Giving leaders an honest view of delivery health",
     "Spotting a slow rise in failed deploys"
@@ -219,14 +219,14 @@
    "nofit": [
     "Ranking or rating individual people",
     "Comparing very different teams against each other",
-    "Services the team does not deploy itself, such as rented software"
+    "Tools the team does not deploy itself, such as rented software"
    ],
    "alternative": "Before automated deploys exist, teams use [[dora|DORA]]'s short online Quick Check survey to get a rough starting picture."
   },
   "example": {
-   "answer": "The monthly look showed rising rework on Larkway's business booking service, which led the team to fix its test copy and bring rework back down.",
+   "answer": "The monthly look showed rising rework on Larkway's business booking product, which led the team to fix its test copy and bring rework back down.",
    "story": [
-    "The team deployed the scheduled rides for business service several times a week. In the June review, [[deployment-frequency|deployment frequency]] looked fine, but [[rework-rate|rework rate]] had climbed: one in three deploys was an unplanned fix for a production problem.",
+    "The team deployed the business booking product several times a week. In the June review, [[deployment-frequency|deployment frequency]] looked fine, but [[rework-rate|rework rate]] had climbed: one in three deploys was an unplanned fix for a production problem.",
     "The tech lead traced the fix deploys. Most followed changes to the price step. In the test copy, a stand-in for the AI price model never returned a high estimate, so the path that sends high prices to a person for review was never exercised before release.",
     "The team agreed on one change: make the stand-in return a spread of prices, including high ones, and add an automated test for the review path. A developer did it in the next cycle.",
     "By August, [[rework-rate|rework rate]] was back to about one in ten, and the summary to the CTO showed the trend with the reason.",
@@ -264,7 +264,7 @@
    {
     "slug": "slo",
     "term": "Service level objective (SLO)",
-    "def": "A target for how well a running service behaves, such as 99.5 percent of page loads under two seconds."
+    "def": "A target for how well a running product behaves, such as 99.5 percent of page loads under two seconds."
    },
    {
     "slug": "pipeline",
@@ -294,7 +294,7 @@
    {
     "slug": "recovery-time",
     "term": "Failed deployment recovery time",
-    "def": "How long it takes to get the service working again after a deploy causes a problem."
+    "def": "How long it takes to get the product working again after a deploy causes a problem."
    }
   ],
   "sources": [
@@ -350,6 +350,10 @@
    {
     "date": "2026-12-30",
     "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
    }
   ]
  },

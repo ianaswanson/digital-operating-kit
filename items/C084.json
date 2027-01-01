@@ -6,16 +6,16 @@
  "step": "Run",
  "importance": "Useful",
  "name": "Uptime checks",
- "what": "An outside test that loads each public service every few minutes, the way a user would, and raises an alarm when it fails",
+ "what": "An outside test that loads each product with a public address every few minutes, the way a user would, and raises an alarm when it fails",
  "needed_by": "Before first launch",
  "owner_role": "Platform lead",
- "notes": "The view from inside the service is 6.2",
+ "notes": "The view from inside the product is 6.2",
  "risk": {
   "level": "Medium",
-  "text": "A public service can be down from the outside while internal checks look fine, and nobody finds out until complaints arrive."
+  "text": "A product with a public address can be down from the outside while internal checks look fine, and nobody finds out until complaints arrive."
  },
  "card": {
-  "story": "As a product lead, I want an outside check hitting each public service every few minutes so that we know a site is down even when internal metrics look fine.",
+  "story": "As a product lead, I want an outside check hitting each product with a public address every few minutes so that we know a site is down even when internal metrics look fine.",
   "description": "An uptime check is a small robot that loads a page or endpoint from outside the network on a schedule. If it fails from several locations, it raises an alert.",
   "common": [
    "Hosted checkers, for example Better Stack or UptimeRobot",
@@ -35,7 +35,7 @@
   "name": "Uptime checks",
   "what": {
    "answer": "An [[uptime-check|uptime check]] is a small automated test that loads a public page or endpoint from several places on the internet every few minutes and raises an alarm if it stops answering correctly.",
-   "category": "It is a tool-backed practice, also called synthetic monitoring or an availability test. Hosted options include Better Stack, UptimeRobot and the checks built into cloud monitoring services; open source options include [[uptime-kuma|Uptime Kuma]], [[upptime|Upptime]] and Gatus. It is the one test that works when nothing reaches the service, or when the hosting itself is down. The numbers a service reports about itself are monitoring (6.2).",
+   "category": "It is a tool-backed practice, also called synthetic monitoring or an availability test. Hosted options include Better Stack, UptimeRobot and the checks built into cloud monitoring services; open source options include [[uptime-kuma|Uptime Kuma]], [[upptime|Upptime]] and Gatus. It is the one test that works when nothing reaches the product, or when the hosting itself is down. The numbers a product reports about itself are monitoring (6.2).",
    "analogy": "It is like a mystery shopper who visits the store every five minutes from different neighborhoods and calls the manager if the door is locked.",
    "analogy_breaks": "A mystery shopper judges the whole visit, while an [[uptime-check|uptime check]] usually tests one page or one request and knows nothing about the rest of the site."
   },
@@ -72,11 +72,11 @@
   "why": {
    "answer": "Without an outside check, a site can be unreachable for customers while every internal number looks normal, because a broken site sends no data at all.",
    "paragraphs": [
-    "Inside monitoring measures requests that reach the service. If nothing reaches it, the charts simply go quiet, which can look like a slow night. Many real outages happen outside the code: an expired [[tls-certificate|TLS certificate]], a lapsed domain name, a broken [[dns|DNS]] record, a misconfigured firewall. None of these produce an error inside the app.",
+    "Inside monitoring measures requests that reach the product. If nothing reaches it, the charts simply go quiet, which can look like a slow night. Many real outages happen outside the code: an expired [[tls-certificate|TLS certificate]], a lapsed domain name, a broken [[dns|DNS]] record, a misconfigured firewall. None of these produce an error inside the app.",
     "An [[uptime-check|uptime check]] behaves like a customer's browser or phone. It asks for the page from outside and checks the answer. Testing from several locations at once separates a real outage from one bad network path. Running at least one check from outside the team's hosting provider means a provider-wide problem still gets noticed."
    ],
    "gains": [
-    "Catches outages that leave no trace inside the service",
+    "Catches outages that leave no trace inside the product",
     "Warns before a [[tls-certificate|certificate]] expires",
     "Gives a simple uptime percentage for reports",
     "Cheap and quick to set up for every public address"
@@ -96,8 +96,8 @@
      "role": "Platform lead",
      "icon": "gear",
      "interaction": "configures a check for each public address",
-     "cares": "That no public service is launched without one.",
-     "frequency": "Each new service"
+     "cares": "That no product with a public address is launched without one.",
+     "frequency": "Each new product"
     },
     {
      "role": "Person on call",
@@ -126,7 +126,7 @@
    "answer": "A scheduler in several regions sends a request to the address, checks the status code, response time and certificate, retries on failure, and fires an alert when enough locations fail together.",
    "zones": [
     "Test locations",
-    "Public service",
+    "Public address",
     "Monitoring"
    ],
    "steps": [
@@ -186,7 +186,7 @@
     "The check also reads the [[tls-certificate|TLS certificate]] and can warn when it is close to expiry.",
     "A failure at one location is retried, so a single dropped connection does not count as an outage.",
     "The alert fires only when several locations fail together, for example three of five. This filters out one bad network path.",
-    "Results are stored, giving an availability percentage per day and month. Many teams show them beside the service's own numbers on the team dashboard (6.2)."
+    "Results are stored, giving an availability percentage per day and month. Many teams show them beside the product's own numbers on the team dashboard (6.2)."
    ],
    "edge_cases": [
     "What if the checker runs on the same provider as the app? A provider-wide outage could take both down at once, so at least one check runs somewhere else. It helps to know where the checker itself runs: [[upptime|Upptime]], for example, uses GitHub Actions, whose Linux machines run on Azure or AWS.",
@@ -203,7 +203,7 @@
     "Webhook endpoints that partners call"
    ],
    "nofit": [
-    "Internal services with no outside address, which need monitoring from the inside (6.2)",
+    "Internal products with no outside address, which need monitoring from the inside (6.2)",
     "Multi-step journeys such as a full booking, which need scripted browser tests"
    ],
    "alternative": "For multi-step journeys, teams run a scheduled browser test with a tool such as Playwright or Cypress that clicks through the real flow."
@@ -328,6 +328,10 @@
    {
     "date": "2026-12-30",
     "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
    }
   ]
  },
@@ -385,7 +389,7 @@
   "in_place": [
    {
     "kind": "Tool",
-    "text": "An automatic check that loads each public service from several regions every few minutes. At least one check runs outside your hosting provider."
+    "text": "An automatic check that loads each product with a public address from several regions every few minutes. At least one check runs outside your hosting provider."
    },
    {
     "kind": "Setting",
@@ -401,9 +405,9 @@
    }
   ],
   "status": {
-   "have": "Every public service has an outside check every few minutes on the pages and sign-in users rely on. At least one runs outside your hosting provider, and when several locations fail together, the person on call is told.",
-   "partial": "Checks run, but they cover only the home page or some services, run too rarely, all sit with your hosting provider, raise an alarm on a single failure, or alert nobody in particular.",
-   "missing": "Nothing tests the services from outside, so a user is the first to know that a site cannot be reached."
+   "have": "Every product with a public address has an outside check every few minutes on the pages and sign-in users rely on. At least one runs outside your hosting provider, and when several locations fail together, the person on call is told.",
+   "partial": "Checks run, but they cover only the home page or some products, run too rarely, all sit with your hosting provider, raise an alarm on a single failure, or alert nobody in particular.",
+   "missing": "Nothing tests the products from outside, so a user is the first to know that a site cannot be reached."
   },
   "proof": [
    {
@@ -413,7 +417,7 @@
    },
    {
     "look_at": "Addresses and checks",
-    "how": "Put the list of public addresses beside the list of checks. Every service has one on its key page and one on sign-in, if it has sign-in.",
+    "how": "Put the list of public addresses beside the list of checks. Every product has one on its key page and one on sign-in, if it has sign-in.",
     "when": "Every 6 months"
    },
    {
@@ -422,7 +426,7 @@
     "when": "After each outage, or every 6 months"
    }
   ],
-  "proof_example": "The copied check raised an alert in six minutes. All seven public services have checks on their key page and sign-in, and the one real outage was flagged after five minutes."
+  "proof_example": "The copied check raised an alert in six minutes. All seven products with a public address have checks on their key page and sign-in, and the one real outage was flagged after five minutes."
  },
  "see_also": [
   {

@@ -24,7 +24,7 @@
    "Publishing rights in the design tool limited to the owner"
   ],
   "open_source": [],
-  "decision": "Choose who approves changes to the design system: one owner or any two people on the team. The usual default once a second service uses it is one named owner, often a designer with a developer as backup, who judges proposals against short published criteria and answers within a set time, such as two weeks. Before that, any two people approving together is enough. The tradeoff: a single owner keeps the system coherent but can become a bottleneck, which is why the backup matters."
+  "decision": "Choose who approves changes to the design system: one owner or any two people on the team. The usual default once a second product uses it is one named owner, often a designer with a developer as backup, who judges proposals against short published criteria and answers within a set time, such as two weeks. Before that, any two people approving together is enough. The tradeoff: a single owner keeps the system coherent but can become a bottleneck, which is why the backup matters."
  },
  "explainer": {
   "setting": "neutral",
@@ -76,7 +76,7 @@
     "A clear answer to 'who do I ask?'",
     "Requests decided by [[contribution-criteria|criteria]], not by who argues hardest",
     "The system keeps up with real needs instead of freezing",
-    "Changes are reviewed before they reach every service"
+    "Changes are reviewed before they reach every product"
    ],
    "costs": [
     "The owner needs protected time, often a few hours a week",
@@ -87,7 +87,7 @@
    "after": "The developer proposes the change, the owner checks it, and only an approved version ships."
   },
   "who": {
-   "answer": "The product lead decides who owns the design system and how changes are approved, the designer usually does the work as owner with a developer as backup, anyone on the team can propose changes, and every service relies on the result.",
+   "answer": "The product lead decides who owns the design system and how changes are approved, the designer usually does the work as owner with a developer as backup, anyone on the team can propose changes, and every product relies on the result.",
    "personas": [
     {
      "role": "Designer",
@@ -179,22 +179,22 @@
     }
    ],
    "walk": [
-    "Anyone on the team opens a [[proposal|proposal]] using a short template: what problem they found, which services need it, and what evidence they have.",
-    "The owner checks two things: is it useful to more than one service, and is it unique, not a duplicate of something already in the system? They answer within a set time.",
+    "Anyone on the team opens a [[proposal|proposal]] using a short template: what problem they found, which products need it, and what evidence they have.",
+    "The owner checks two things: is it useful to more than one product, and is it unique, not a duplicate of something already in the system? They answer within a set time.",
     "If accepted, the requester builds it with the owner's help, using existing [[design-token|tokens]] and [[component|components]] where possible.",
     "A new part, or a change to how one behaves, is tested with users, including people who use [[assistive-technology|assistive technology]]. A small fix needs only the usual keyboard and screen reader check.",
-    "The change arrives as a [[pull-request|pull request]]. A [[codeowners|CODEOWNERS]] file asks the owner for a review automatically, and a branch rule makes that approval required. The owner checks it is usable, consistent with the rest of the system and versatile enough for other services.",
-    "The owner publishes a new version with [[release-notes|release notes]] so every service knows what changed.",
+    "The change arrives as a [[pull-request|pull request]]. A [[codeowners|CODEOWNERS]] file asks the owner for a review automatically, and a branch rule makes that approval required. The owner checks it is usable, consistent with the rest of the system and versatile enough for other products.",
+    "The owner publishes a new version with [[release-notes|release notes]] so every product knows what changed.",
     "The [[proposal|proposal]] is closed with the decision and the reason, so the next person with the same idea can find it."
    ],
    "edge_cases": [
     "What if the [[proposal|proposal]] is declined? The owner explains which [[contribution-criteria|criterion]] it failed, and the requester can build it locally as a labeled exception.",
     "What if the owner is away? The backup owner is also listed in [[codeowners|CODEOWNERS]] and can approve in their place.",
-    "How is a part retired? The owner marks it as outdated in the docs, names the replacement and gives services a date to switch before it is removed in a major version."
+    "How is a part retired? The owner marks it as outdated in the docs, names the replacement and gives each product a date to switch before it is removed in a major version."
    ]
   },
   "when": {
-   "answer": "It is needed as soon as the [[design-system|design system]] is used by more than one service or more than two or three people.",
+   "answer": "It is needed as soon as the [[design-system|design system]] is used by more than one product or more than two or three people.",
    "fit": [
     "Several apps or teams sharing one [[component|component]] package",
     "Teams with designers, developers and agents all changing screens",
@@ -206,7 +206,7 @@
     "Very early days, before the first shared [[component|component]] exists",
     "Vendor [[design-system|design systems]] the team cannot change"
    ],
-   "alternative": "Very small teams sometimes let any two people approve a change together, and add a formal owner once a second service adopts the system."
+   "alternative": "Very small teams sometimes let any two people approve a change together, and add a formal owner once a second product adopts the system."
   },
   "example": {
    "answer": "A [[proposal|proposal]] for a new 'status tracker' [[component|component]] was accepted, tested and published in three weeks, and later reused by two other teams.",
@@ -244,7 +244,7 @@
    {
     "slug": "design-system",
     "term": "Design system",
-    "def": "A shared set of reusable screen parts, rules and code that a team uses so every service looks and works the same way."
+    "def": "A shared set of reusable screen parts, rules and code that a team uses so every product looks and works the same way."
    },
    {
     "slug": "proposal",
@@ -337,6 +337,10 @@
    {
     "date": "2026-12-30",
     "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
    }
   ]
  },
@@ -401,7 +405,7 @@
    },
    {
     "kind": "Written rule",
-    "text": "Short published criteria: useful to more than one service, not a duplicate, usable, consistent and versatile."
+    "text": "Short published criteria: useful to more than one product, not a duplicate, usable, consistent and versatile."
    },
    {
     "kind": "Written rule",
@@ -417,8 +421,8 @@
    }
   ],
   "status": {
-   "have": "One owner and a backup approve changes, judge proposals against published criteria and answer within the set time. While only one service uses the system, any two people approving each change together is enough.",
-   "partial": "Changes get approved, but not every time. Or they always do, but a second service uses the system and there is still no named owner, backup, criteria or set time, or proposals wait too long.",
+   "have": "One owner and a backup approve changes, judge proposals against published criteria and answer within the set time. While only one product uses the system, any two people approving each change together is enough.",
+   "partial": "Changes get approved, but not every time. Or they always do, but a second product uses the system and there is still no named owner, backup, criteria or set time, or proposals wait too long.",
    "missing": "Nobody is named, there is no way to propose a change, and each project changes the system on its own."
   },
   "proof": [
@@ -439,7 +443,7 @@
    }
   ],
   "proof_example": "Four of the last five proposals were answered within two weeks, and the fifth took three. The unapproved change was refused. One request is older than 30 days, with a decision due Friday.",
-  "small_team": "While one service uses the system, any two people approve a change together. Name an owner and a backup when a second service starts using it."
+  "small_team": "While one product uses the system, any two people approve a change together. Name an owner and a backup when a second product starts using it."
  },
  "see_also": []
 }

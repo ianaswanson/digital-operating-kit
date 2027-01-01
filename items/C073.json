@@ -72,7 +72,7 @@
   "why": {
    "answer": "Without it, images come from public sources, laptops or personal accounts, anyone with access can overwrite a tag, and nobody is sure what is running in production.",
    "paragraphs": [
-    "A tag such as booking-api:latest is just a label, and labels can be moved. If several people can push to the registry, or if the [[pipeline|pipeline]] pulls a [[base-image|base image]] from a public site that is later tampered with, the running service may not be what anyone reviewed. Public registries can also limit downloads. Docker Hub, for example, caps them for people who are not signed in or are on a free personal account, which can stall a busy deploy.",
+    "A tag such as booking-api:latest is just a label, and labels can be moved. If several people can push to the registry, or if the [[pipeline|pipeline]] pulls a [[base-image|base image]] from a public site that is later tampered with, the running product may not be what anyone reviewed. Public registries can also limit downloads. Docker Hub, for example, caps them for people who are not signed in or are on a free personal account, which can stall a busy deploy.",
     "A private registry with tight access closes most of these gaps. Only the pipeline can push, people can only pull, and the hosting platform runs images from this registry and nowhere else. Production tags are locked, so version 2.0.1 always means the same thing."
    ],
    "gains": [
@@ -200,7 +200,7 @@
     "Rented software the vendor hosts",
     "Personal experiments, which can use a sandbox registry"
    ],
-   "alternative": "For apps deployed as code to a platform service, the build package is stored by the [[pipeline|pipeline]] or the platform instead, and the same question applies: who can add one?"
+   "alternative": "For apps deployed as code to an app platform, the build package is stored by the [[pipeline|pipeline]] or the platform instead, and the same question applies: who can add one?"
   },
   "example": {
    "answer": "One locked registry stopped a hand-built test image from replacing Larkway's driver assignment tool in production.",
@@ -331,6 +331,10 @@
    {
     "date": "2026-12-30",
     "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
    }
   ]
  },

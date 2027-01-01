@@ -16,7 +16,7 @@
  },
  "card": {
   "story": "As a developer, I want one named owner who has the final say on scope so that I stop rebuilding features when two people with a stake disagree.",
-  "description": "A product owner on the team decides what gets built, and a business owner answers for the outcome and keeps the product alive after launch. In a product company the business owner is often the head of that product line or a founder. In a team that serves other departments it is a leader in the department the service is for. Both names are written down before work starts.",
+  "description": "A product owner on the team decides what gets built, and a business owner answers for the outcome and keeps the product alive after launch. In a product company the business owner is often the head of that product line or a founder. In a team that serves other departments it is a leader in the department the product is for. Both names are written down before work starts.",
   "common": [
    "Scrum Guide product owner role",
    "GOV.UK Service Manual business owner role",
@@ -24,17 +24,17 @@
    "One-page project charter in the team wiki, shared drive or code repo"
   ],
   "open_source": [],
-  "decision": "Choose whether one person or two own each product or service, and which decisions each one makes. The usual default is two named people, chosen by the executive sponsor: a product owner on the team with final say on scope, and a business owner who answers for the outcome and funds upkeep after launch, both written in a one-page charter before work starts. One person can hold both roles for a small internal tool, and in a small company a founder often does. The tradeoff: a single decider on scope is faster, but needs the sponsor's backing when others with a stake disagree."
+  "decision": "Choose whether one person or two own each product, and which decisions each one makes. The usual default is two named people, chosen by the executive sponsor: a product owner on the team with final say on scope, and a business owner who answers for the outcome and funds upkeep after launch, both written in a one-page charter before work starts. One person can hold both roles for a small internal tool, and in a small company a founder often does. The tradeoff: a single decider on scope is faster, but needs the sponsor's backing when others with a stake disagree."
  },
  "explainer": {
   "setting": "neutral",
   "nid": "1.1",
   "name": "Business and product owner",
   "what": {
-   "answer": "Every product or service has two named people: a product owner on the team who has the final say on what gets built, and a business owner who answers for the outcome and keeps it alive after launch. The business owner sits wherever the outcome is felt: the head of a product line, a founder, or a leader in the department the service is for.",
+   "answer": "Every product has two named people: a product owner on the team who has the final say on what gets built, and a business owner who answers for the outcome and keeps it alive after launch. The business owner sits wherever the outcome is felt: the head of a product line, a founder, or a leader in the department the product is for.",
    "category": "It is a governance practice: a written agreement about roles, not a tool. It sits next to [[intake|intake]] and prioritization, which decide what the team works on, and next to the [[backlog|backlog]], where the product owner's decisions show up.",
    "analogy": "It is like a building project with a client and a site manager: the client decides what the building is for and lives with it afterward, and the site manager decides the daily order of work.",
-   "analogy_breaks": "A building is handed over and finished, but a digital service keeps changing after launch, so both roles continue for as long as the service runs."
+   "analogy_breaks": "A building is handed over and finished, but a product keeps changing after launch, so both roles continue for as long as the product runs."
   },
   "context": {
    "center": "Named owners",
@@ -60,7 +60,7 @@
      "side": "right"
     },
     {
-     "label": "Live service",
+     "label": "Live product",
      "relation": "kept up by owner",
      "side": "right"
     }
@@ -99,7 +99,7 @@
      "role": "Business owner",
      "icon": "building",
      "interaction": "approves the charter, looks after the outcome and approves what launches",
-     "cares": "That the service does what the business needs and stays maintained.",
+     "cares": "That the product does what the business needs and stays maintained.",
      "frequency": "Weekly during build, monthly after"
     },
     {
@@ -175,7 +175,7 @@
      "zone": 2,
      "icon": "building",
      "title": "Hand over",
-     "detail": "Owner named on the service page",
+     "detail": "Owner named on the product page",
      "arrow": "launch"
     },
     {
@@ -193,7 +193,7 @@
     "When anyone, including a senior manager, wants a change, the question goes on the relevant [[backlog|backlog]] item, not into a hallway conversation.",
     "The product owner decides, usually within two days, and writes the decision and the reason on the item.",
     "If the product owner and business owner disagree and cannot settle it, they take both options to the sponsor together.",
-    "At launch, the business owner's name goes on the internal service page as the person who answers for the service.",
+    "At launch, the business owner's name goes on the product's internal page as the person who answers for the product.",
     "Once a year, the team confirms the business owner is still in that job. People move, and a stale name is as bad as none."
    ],
    "edge_cases": [
@@ -203,11 +203,11 @@
    ]
   },
   "when": {
-   "answer": "It is needed for every product or service the team builds for someone else, whether paying customers, the public or another department, and it must be in place before the first line of code.",
+   "answer": "It is needed for every product the team builds for someone else, whether paying customers, the public or another department, and it must be in place before the first line of code.",
    "fit": [
-    "Any product or service built for customers, the public or another department",
+    "Any product built for customers, the public or another department",
     "Projects where several people with a stake give input",
-    "Services expected to run for more than a year",
+    "Products expected to run for more than a year",
     "Work that will need policy or rule changes over time"
    ],
    "nofit": [
@@ -218,12 +218,12 @@
    "alternative": "For throwaway prototypes, a single team member acts as owner for the duration and the prototype is deleted at the end."
   },
   "example": {
-   "answer": "Scheduled rides for business stalled over conflicting rules until named owners settled scope, and the named business owner later kept the service running through a pricing change.",
+   "answer": "Scheduled rides for business stalled over conflicting rules until named owners settled scope, and the named business owner later kept the product running through a pricing change.",
    "story": [
     "Larkway starts building scheduled rides for business: companies book airport rides for their staff up to seven days ahead and get one monthly invoice. In the first two weeks, a sales lead and a finance lead give the developer different rules for how late a company may cancel a booked ride without paying.",
     "The developer builds one version, then is asked to change it. The product lead notices the rework and calls a short meeting. The CTO, as sponsor, decides that the Head of Larkway for Business will be the business owner and the product lead will be the product owner. The charter says the business owner decides pricing and cancellation rules, and the product lead decides screen design and order of work.",
     "From then on, each disagreement lands on a [[backlog|backlog]] item. The product lead settles the cancellation window by asking the business owner which rule is company policy. The answer takes one day instead of a week of back and forth.",
-    "Eight months after launch, Larkway changes how it charges for waiting time at airports. Because the business owner is named on the service page, the support team knows who to ask, and the business owner asks the team for the change through [[intake|intake]].",
+    "Eight months after launch, Larkway changes how it charges for waiting time at airports. Because the business owner is named on the product's internal page, the support team knows who to ask, and the business owner asks the team for the change through [[intake|intake]].",
     "Without named owners, the developer would have kept switching rules, and after launch the pricing change would have landed on whoever happened to answer the support queue."
    ],
    "timeline": [
@@ -320,6 +320,10 @@
    {
     "date": "2026-12-31",
     "change": "Fixes from review of the neutral rewording: setup and how-it-works text brought in line with the card"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
    }
   ]
  },
@@ -375,7 +379,7 @@
   "in_place": [
    {
     "kind": "Written rule",
-    "text": "A one-page charter for each product or service, written before work starts. It names a product owner on the team and a business owner who answers for the outcome. If one person holds both roles, it says so."
+    "text": "A one-page charter for each product, written before work starts. It names a product owner on the team and a business owner who answers for the outcome. If one person holds both roles, it says so."
    },
    {
     "kind": "Record",
@@ -395,8 +399,8 @@
    }
   ],
   "status": {
-   "have": "Every product or service has a product owner who can decide scope and a business owner who has agreed to answer for the outcome. The charter shows both names, or one person in both roles, and who decides what.",
-   "partial": "Some products or services have no owner, a name is out of date or not written down, the business owner has not agreed, it is unclear who decides what, or the product owner must ask someone else before each answer.",
+   "have": "Every product has a product owner who can decide scope and a business owner who has agreed to answer for the outcome. The charter shows both names, or one person in both roles, and who decides what.",
+   "partial": "Some products have no owner, a name is out of date or not written down, the business owner has not agreed, it is unclear who decides what, or the product owner must ask someone else before each answer.",
    "missing": "Nothing the team builds has a named owner, and scope is settled by whoever speaks loudest."
   },
   "proof": [

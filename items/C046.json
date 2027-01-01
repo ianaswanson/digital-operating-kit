@@ -5,17 +5,17 @@
  "area": "Engineering",
  "step": "Build",
  "importance": "Useful",
- "name": "Service template",
+ "name": "Starter template",
  "what": "A starter repo with CI, logging, security and agent instructions already set up",
  "needed_by": "First 90 days",
  "owner_role": "Tech lead",
  "notes": "Practice repo is a starting point",
  "risk": {
   "level": "Medium",
-  "text": "Every new service starts without logging, security checks or CI, so gaps are discovered only after launch."
+  "text": "Every new product starts without logging, security checks or CI, so gaps are discovered only after launch."
  },
  "card": {
-  "story": "As a developer, I want a starter repo with CI, logging, security and agent instructions built in so that new services begin compliant on day one.",
+  "story": "As a developer, I want a starter repo with CI, logging, security and agent instructions built in so that new products begin compliant on day one.",
   "description": "A template repository that new projects copy. It includes working pipelines, logging, security scanning, a dev container and agent instructions, so teams skip the setup and inherit good defaults.",
   "common": [
    "Template repositories on the code host, for example GitHub or GitLab",
@@ -26,20 +26,20 @@
    "Cookiecutter (BSD 3): one-time project scaffolding",
    "Backstage (Apache 2.0): software templates inside a developer portal"
   ],
-  "decision": "The choice is how new services start and how they keep up with later changes. The usual default is a template repository plus pipeline steps kept in one shared place, so a pipeline fix reaches every service. The tradeoff: copied files drift from day one. A generator such as Copier can carry later changes over, but only to services created with it, and a developer portal such as Backstage suits larger groups with people to run it."
+  "decision": "The choice is how new products start and how they keep up with later changes. The usual default is a template repository plus pipeline steps kept in one shared place, so a pipeline fix reaches every product. The tradeoff: copied files drift from day one. A generator such as Copier can carry later changes over, but only to products created with it, and a developer portal such as Backstage suits larger groups with people to run it."
  },
  "explainer": {
   "setting": "neutral",
   "nid": "3.12",
-  "name": "Service template",
+  "name": "Starter template",
   "what": {
-   "answer": "A service template is a starter [[repository|repository]] that every new project copies, with a working [[pipeline|pipeline]], logging, security scanning, a [[dev-container|dev container]] and agent instructions already set up.",
-   "category": "It is a reusable starting point, kept as a [[template-repository|template repository]] on the source host or as a [[project-generator|project generator]]. It turns the team's standards into files, and sits between the written strategy and each new service. Larger companies sometimes offer templates through a developer portal such as Backstage.",
+   "answer": "A starter template is a [[repository|repository]] that every new project copies, with a working [[pipeline|pipeline]], logging, security scanning, a [[dev-container|dev container]] and agent instructions already set up.",
+   "category": "It is a reusable starting point, kept as a [[template-repository|template repository]] on the source host or as a [[project-generator|project generator]]. It turns the team's standards into files, and sits between the written strategy and each new product. Larger companies sometimes offer templates through a developer portal such as Backstage.",
    "analogy": "It is like the standard fit-out kit for a chain's new stores: wiring, lighting and accessible entrances are already in the plans, so each site only designs what is unique to it.",
-   "analogy_breaks": "A finished store rarely changes its plans again, but services keep changing, so the hard part is passing template improvements to services that were copied earlier."
+   "analogy_breaks": "A finished store rarely changes its plans again, but products keep changing, so the hard part is passing template improvements to products that were copied earlier."
   },
   "context": {
-   "center": "Service template",
+   "center": "Starter template",
    "boxes": [
     {
      "label": "Technical strategy",
@@ -52,7 +52,7 @@
      "side": "left"
     },
     {
-     "label": "New service repo",
+     "label": "New product repo",
      "relation": "is copied from it",
      "side": "right"
     },
@@ -69,27 +69,27 @@
    ]
   },
   "why": {
-   "answer": "Without a template, each new service starts from an empty folder, setup takes weeks, and services quietly miss pieces such as security scanning or logging that the team agreed to.",
+   "answer": "Without a template, each new product starts from an empty folder, setup takes weeks, and products quietly miss pieces such as security scanning or logging that the team agreed to.",
    "paragraphs": [
-    "Starting a service by hand means rebuilding the same things every time: the [[ci|continuous integration]] workflow, the linter settings, the logging setup, the secret scanning, the README sections, the agent instruction file. Under deadline, some of it gets skipped. Six months later one service has no logging and another has no scanning, and nobody chose that.",
-    "A template makes the agreed defaults the easy path. A new [[repository|repository]] starts with all of it working, and a \"hello world\" page deploys to a test environment on the first day. Teams then spend their time on what is unique to the service, and reviewers can assume the basics are there."
+    "Starting a product by hand means rebuilding the same things every time: the [[ci|continuous integration]] workflow, the linter settings, the logging setup, the secret scanning, the README sections, the agent instruction file. Under deadline, some of it gets skipped. Six months later one product has no logging and another has no scanning, and nobody chose that.",
+    "A template makes the agreed defaults the easy path. A new [[repository|repository]] starts with all of it working, and a \"hello world\" page deploys to a test environment on the first day. Teams then spend their time on what is unique to the product, and reviewers can assume the basics are there."
    ],
    "gains": [
-    "A new service deploys to test on day one",
+    "A new product deploys to test on day one",
     "Security, logging and accessibility checks are present from the start",
-    "Every service has the same layout, so anyone can find their way around",
+    "Every product has the same layout, so anyone can find their way around",
     "AI agents start with the right instructions and stack"
    ],
    "costs": [
     "The template needs an owner and regular updates",
-    "Changes to the template do not flow automatically to existing services",
+    "Changes to the template do not flow automatically to existing products",
     "A template that tries to cover every case becomes hard to understand"
    ],
-   "before": "A new driver payouts service spends three weeks on setup and launches without error alerts.",
-   "after": "The service is created from the template in an hour and has alerts, scanning and a test deploy before lunch."
+   "before": "A new driver payouts product spends three weeks on setup and launches without error alerts.",
+   "after": "The product is created from the template in an hour and has alerts, scanning and a test deploy before lunch."
   },
   "who": {
-   "answer": "The tech lead decides what the template includes, one named person, often the tech lead, keeps it current, developers create services from it, and everyone who later supports those services benefits.",
+   "answer": "The tech lead decides what the template includes, one named person, often the tech lead, keeps it current, developers create products from it, and everyone who later supports those products benefits.",
    "personas": [
     {
      "role": "Tech lead",
@@ -101,9 +101,9 @@
     {
      "role": "Developer",
      "icon": "code",
-     "interaction": "creates each new service from it",
+     "interaction": "creates each new product from it",
      "cares": "Skipping setup and starting on the real problem.",
-     "frequency": "Each new service"
+     "frequency": "Each new product"
     },
     {
      "role": "Data engineer",
@@ -115,24 +115,24 @@
     {
      "role": "Security lead",
      "icon": "shield",
-     "interaction": "reviews the template once instead of each service",
-     "cares": "That every service starts with scanning turned on.",
+     "interaction": "reviews the template once instead of each product",
+     "cares": "That every product starts with scanning turned on.",
      "frequency": "When the template changes"
     },
     {
      "role": "Person on call",
      "icon": "alert",
      "interaction": "finds logs and health checks in the same place at night",
-     "cares": "That every service logs and alerts the same way.",
+     "cares": "That every product logs and alerts the same way.",
      "frequency": "Each on-call shift"
     }
    ]
   },
   "how": {
-   "answer": "The team keeps one [[repository|repository]] marked as a template, creates each new service from it, and periodically carries template improvements over to older services.",
+   "answer": "The team keeps one [[repository|repository]] marked as a template, creates each new product from it, and periodically carries template improvements over to older products.",
    "zones": [
     "Template repo",
-    "New service repo",
+    "New product repo",
     "Test environment"
    ],
    "steps": [
@@ -168,7 +168,7 @@
      "zone": 1,
      "icon": "gear",
      "title": "Fill placeholders",
-     "detail": "Service name, owner, cost tag",
+     "detail": "Product name, owner, cost tag",
      "arrow": "rename"
     },
     {
@@ -190,40 +190,40 @@
     "The tech lead builds a [[repository|repository]] with a working [[pipeline|pipeline]], linter settings, logging, secret and dependency scanning, a [[dev-container|dev container]] and [[infrastructure-as-code|infrastructure code]].",
     "It includes short agent instruction files, so AI agents know the stack and rules from the first session.",
     "On the source host the [[repository|repository]] is marked as a [[template-repository|template repository]]; on GitHub this adds a Use this template button.",
-    "A developer creates the new service from it. The host copies the files into a fresh [[repository|repository]] with one starting commit and no history.",
-    "They replace placeholder values, such as the service name, owner and cost tags. A [[project-generator|project generator]] such as [[copier|Copier]] can ask for these and fill them in.",
+    "A developer creates the new product from it. The host copies the files into a fresh [[repository|repository]] with one starting commit and no history.",
+    "They replace placeholder values, such as the product name, owner and cost tags. A [[project-generator|project generator]] such as [[copier|Copier]] can ask for these and fill them in.",
     "The first push runs the [[pipeline|pipeline]] and deploys a placeholder page to the test environment, proving the setup works before any real code.",
-    "When the template improves, older services need the change too. [[copier|Copier]] can carry it over, but only to projects first created with [[copier|Copier]]. With a plain [[template-repository|template repository]], the team copies changes by hand or with an agent. Many teams also keep the [[pipeline|pipeline]] steps in one shared file that every service calls, so a fix there reaches them all."
+    "When the template improves, older products need the change too. [[copier|Copier]] can carry it over, but only to projects first created with [[copier|Copier]]. With a plain [[template-repository|template repository]], the team copies changes by hand or with an agent. Many teams also keep the [[pipeline|pipeline]] steps in one shared file that every product's pipeline calls, so a fix there reaches them all."
    ],
    "edge_cases": [
-    "What if a service needs something the template lacks? Add it to the service, and if a second service needs it too, add it to the template.",
-    "What if the template's [[pipeline|pipeline]] breaks? Every new service inherits the break, so the template has its own test run that creates a throwaway service each week.",
-    "Why not one template per kind of service? A few variants, such as web app and data job, are common. More than three or four become hard to keep current."
+    "What if a product needs something the template lacks? Add it to the product, and if a second product needs it too, add it to the template.",
+    "What if the template's [[pipeline|pipeline]] breaks? Every new product inherits the break, so the template has its own test run that creates a throwaway project each week.",
+    "Why not one template per kind of product? A few variants, such as web app and data job, are common. More than three or four become hard to keep current."
    ]
   },
   "when": {
-   "answer": "It pays off once a team expects to create more than two or three services that share a stack.",
+   "answer": "It pays off once a team expects to create more than two or three products that share a stack.",
    "fit": [
-    "Teams that create new services or data jobs several times a year",
-    "Organizations with security or accessibility checks every service must have",
+    "Teams that create new products or data jobs several times a year",
+    "Organizations with security or accessibility checks every product must have",
     "Teams that rely on AI agents to scaffold new code",
-    "Services that will be handed over and must look alike"
+    "Products that will be handed over and must look alike"
    ],
    "nofit": [
     "A team that runs one large application",
-    "Services built on very different stacks with little in common",
+    "Products built on very different stacks with little in common",
     "Software bought from a vendor and configured, not built"
    ],
    "alternative": "For one large application, teams keep standards in a shared library and a checklist instead of a template."
   },
   "example": {
-   "answer": "A new flight delay service for scheduled rides went from idea to a live test page in one morning because it started from the template.",
+   "answer": "A new part of scheduled rides, for flight delays, went from idea to a live test page in one morning because it started from the template.",
    "story": [
     "Scheduled rides for business are mostly airport trips. Nadia, who runs Larkway for Business, wants pickups to move automatically when a staff member's flight is delayed. The developer has two weeks before the holiday travel season starts.",
     "They create the [[repository|repository]] from the team template at 9am. By 10am the placeholders are filled in, and the first push deploys a placeholder page to the test environment. Logging, error alerts and secret scanning are already on.",
     "The developer and an AI agent spend the two weeks on the flight data feed and the rules for moving pickups, not on setup. The agent follows the template's instruction file and uses the approved framework without being told.",
-    "In the quarterly update, the tech lead adds a new dependency check to the template and opens a pull request that adds it to each older service. In the flight delay service, it flags one outdated library to upgrade.",
-    "Without the template, setup would have eaten the first week, and the service might have launched without alerts, as an earlier hand-built service did."
+    "In the quarterly update, the tech lead adds a new dependency check to the template and opens a pull request that adds it to each older product. In the flight delay repository, it flags one outdated library to upgrade.",
+    "Without the template, setup would have eaten the first week, and the new part might have launched without alerts, as an earlier hand-built product did."
    ],
    "timeline": [
     {
@@ -240,7 +240,7 @@
     },
     {
      "when": "Launch day",
-     "what": "Service live for holiday travel"
+     "what": "Live for holiday travel"
     },
     {
      "when": "Next quarter",
@@ -336,6 +336,10 @@
    {
     "date": "2026-12-30",
     "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product. Renamed from 'Service template'."
    }
   ]
  },
@@ -375,19 +379,19 @@
  },
  "practice": {
   "anti_patterns": [
-   "Every new service starts from scratch",
+   "Every new product starts from scratch",
    "A template that drifts from current practice",
    "Templates nobody maintains"
   ],
   "key_questions": [
-   "How long does it take to start a new service?",
+   "How long does it take to start a new product?",
    "Does the template include logging, tests and the pipeline?"
   ],
   "signs": [
-   "New services start from the template",
+   "New products start from the template",
    "The template is updated when practice changes"
   ],
-  "measure": "Hours to create a deployable new service",
+  "measure": "Hours to create a deployable new product",
   "depends_on": [
    "C043"
   ]
@@ -396,7 +400,7 @@
   "in_place": [
    {
     "kind": "Tool",
-    "text": "A starting point that new services are created from, such as a template repository or a project generator. It has a working pipeline, tests, logging, security scanning, a dev environment and agent instructions."
+    "text": "A starting point that new products are created from, such as a template repository or a project generator. It has a working pipeline, tests, logging, security scanning, a dev environment and agent instructions."
    },
    {
     "kind": "People",
@@ -404,31 +408,31 @@
    },
    {
     "kind": "Setting",
-    "text": "The template has its own test run, which regularly creates a throwaway service to prove it still works."
+    "text": "The template has its own test run, which regularly creates a throwaway project to prove it still works."
    },
    {
     "kind": "Routine",
-    "text": "Each quarter, improvements to the template are carried over to older services. Pipeline steps kept in one shared place reach them all at once."
+    "text": "Each quarter, improvements to the template are carried over to older products. Pipeline steps kept in one shared place reach them all at once."
    }
   ],
   "status": {
-   "have": "New services start from a maintained template that includes the pipeline, tests, logging, security scanning and agent instructions. Improvements reach older services each quarter.",
-   "partial": "There is a template, but it lacks one of those parts, new services do not always use it, nobody keeps it current, or older services never get the improvements.",
-   "missing": "There is no template. Each new service is set up from scratch or copied from whichever one is handy."
+   "have": "New products start from a maintained template that includes the pipeline, tests, logging, security scanning and agent instructions. Improvements reach older products each quarter.",
+   "partial": "There is a template, but it lacks one of those parts, new products do not always use it, nobody keeps it current, or older products never get the improvements.",
+   "missing": "There is no template. Each new product is set up from scratch or copied from whichever one is handy."
   },
   "proof": [
    {
-    "look_at": "A throwaway service",
-    "how": "Create a service from the template and push it to the test environment. A page loads, a log entry arrives and the scans run. Note the hours, then delete it.",
+    "look_at": "A throwaway project",
+    "how": "Create a project from the template and push it to the test environment. A page loads, a log entry arrives and the scans run. Note the hours, then delete it.",
     "when": "Every 6 months"
    },
    {
-    "look_at": "Services against the template",
-    "how": "List the services created in the past six months and whether each started from the template. Then pick two older ones and look for the latest improvement.",
+    "look_at": "Products against the template",
+    "how": "List the products created in the past six months and whether each started from the template. Then pick two older ones and look for the latest improvement.",
     "when": "Every 6 months"
    }
   ],
-  "proof_example": "The throwaway service was live in the test environment in two hours, with logs and scans working. All three new services came from the template, and both older ones had the latest dependency check.",
+  "proof_example": "The throwaway project was live in the test environment in two hours, with logs and scans working. All three new products came from the template, and both older ones had the latest dependency check.",
   "small_team": "A team that runs one large application does not need a template. Keep the same standards in a shared library and a short checklist."
  },
  "see_also": [

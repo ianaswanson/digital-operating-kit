@@ -6,17 +6,17 @@
  "step": "Design",
  "importance": "Useful",
  "name": "Design system setup and theme",
- "what": "One design system for every service: chosen before the first screen, installed as a shared package, themed with the brand, with a named owner and one way to ask for changes",
+ "what": "One design system for every product: chosen before the first screen, installed as a shared package, themed with the brand, with a named owner and one way to ask for changes",
  "needed_by": "Before first launch",
  "owner_role": "Designer",
  "notes": "Review suggested combining with 2.12, 2.19",
  "risk": {
   "level": "Medium",
-  "text": "Every service looks and behaves differently, users find the organization confusing, and each team rebuilds the same pieces."
+  "text": "Every product looks and behaves differently, users find the organization confusing, and each team rebuilds the same pieces."
  },
  "card": {
   "story": "As a developer, I want one design system, already chosen and set up with our theme and a named owner, so that I use one set of parts and know who approves changes.",
-  "description": "The team picks one design system to build on, usually a public one, and sets it up so every service can use it. The brand's colors and fonts go into its theme settings, one shared package carries it to each service, and a named owner handles change requests.",
+  "description": "The team picks one design system to build on, usually a public one, and sets it up so every product can use it. The brand's colors and fonts go into its theme settings, one shared package carries it to each product, and a named owner handles change requests.",
   "common": [
    "Theme settings in a public design system, such as Material Design, Carbon or USWDS",
    "A shared package in a private package registry, such as GitHub Packages, GitLab or npm",
@@ -29,14 +29,14 @@
    "ReactUSWDS by Trussworks (Apache 2.0) React components for USWDS",
    "GOV.UK Frontend (MIT) form components for public services"
   ],
-  "decision": "Choose which design system to build on, where the theme lives, how services get it, and who approves changes. The usual default is a public system with tested accessible components, picked before the first screen, with the brand in its theme settings. It reaches services as one shared package with a named owner, one route for changes and scheduled upgrades. Building your own fits only when you need a very custom look and can maintain it. The tradeoff: a public system brings tested parts but looks generic unless themed with care, and someone must own the package and test each upgrade."
+  "decision": "Choose which design system to build on, where the theme lives, how products get it, and who approves changes. The usual default is a public system with tested accessible components, picked before the first screen, with the brand in its theme settings. It reaches products as one shared package with a named owner, one route for changes and scheduled upgrades. Building your own fits only when you need a very custom look and can maintain it. The tradeoff: a public system brings tested parts but looks generic unless themed with care, and someone must own the package and test each upgrade."
  },
  "explainer": {
   "setting": "neutral",
   "nid": "2.8",
   "name": "Design system setup and theme",
   "what": {
-   "answer": "Design system setup and theme means choosing one [[design-system|design system]] for every service, installing it, putting the brand's colors and fonts in its [[theme-settings|theme settings]], and naming one owner and one route for [[change-request|change requests]].",
+   "answer": "Design system setup and theme means choosing one [[design-system|design system]] for every product, installing it, putting the brand's colors and fonts in its [[theme-settings|theme settings]], and naming one owner and one route for [[change-request|change requests]].",
    "category": "It is a shared foundation plus a small process: a code [[package|package]], a settings file, a named person and a request form. It starts with the choice of which system to build on, usually a [[public-design-system|public design system]]. [[design-token|Design tokens]], shared [[component|components]] and the design library are built on it.",
    "analogy": "It is like a city that picks a standard street sign system and sets it up: its own colors and typeface, one workshop that makes the signs, and one office that approves new types.",
    "analogy_breaks": "Street signs change slowly, while a [[public-design-system|public design system]] publishes several releases a year that the team must choose to take."
@@ -60,7 +60,7 @@
      "side": "left"
     },
     {
-     "label": "Every service",
+     "label": "Every product",
      "relation": "uses the theme",
      "side": "right"
     },
@@ -72,13 +72,13 @@
    ]
   },
   "why": {
-   "answer": "Without it, every service looks and behaves differently, each project rebuilds the same buttons and forms, and nobody can say who approves a change.",
+   "answer": "Without it, every product looks and behaves differently, each project rebuilds the same buttons and forms, and nobody can say who approves a change.",
    "paragraphs": [
     "[[brand-guidelines|Brand guidelines]] say which colors, logo and typefaces to use, not how a date field or an error message should work. If nobody picks a system that does, one designer draws custom buttons, a developer installs a different [[component|component]] library, and an AI coding agent invents a third style.",
     "Picking a system is only half the job. The team also has to install it, set the brand's look in one place, and name who decides on new parts. Keeping the brand in the [[theme-settings|theme settings]], not in edits to [[component|components]], lets the team take new releases without redoing its work."
    ],
    "gains": [
-    "Customers get the same familiar parts across every service",
+    "Customers get the same familiar parts across every product",
     "Accessible [[component|components]] come tested by the system's own team",
     "A brand color change is one edit to the [[theme-settings|theme file]]",
     "Everyone knows who to ask about a new pattern"
@@ -86,14 +86,14 @@
    "costs": [
     "A week or two to compare options before the first screen is designed",
     "Someone must spend time owning the system and reviewing requests",
-    "Each upgrade of the [[public-design-system|public design system]] needs a test pass before services take it",
+    "Each upgrade of the [[public-design-system|public design system]] needs a test pass before products take it",
     "Some brand ideas may be refused because they break accessibility"
    ],
    "before": "A developer copies a button style from last year's project and changes the teal slightly.",
    "after": "The developer uses the system's button, which already carries the brand color from the [[theme-settings|theme file]]."
   },
   "who": {
-   "answer": "The designer picks the system and decides where the theme lives and how services get it, a developer sets it up and maintains the [[package|package]], communications approves the colors and fonts, and every project uses it without having to think about it.",
+   "answer": "The designer picks the system and decides where the theme lives and how products get it, a developer sets it up and maintains the [[package|package]], communications approves the colors and fonts, and every project uses it without having to think about it.",
    "personas": [
     {
      "role": "Designer",
@@ -127,7 +127,7 @@
      "role": "Users and customers",
      "icon": "people",
      "interaction": "never sees it but feels it when it fails",
-     "cares": "Forms that look and work the same in every part of the service.",
+     "cares": "Forms that look and work the same in every product.",
      "frequency": "Every visit"
     }
    ]
@@ -137,7 +137,7 @@
    "zones": [
     "Laptop",
     "Source host",
-    "Every service"
+    "Every product"
    ],
    "steps": [
     {
@@ -177,7 +177,7 @@
     {
      "zone": 2,
      "icon": "cloud",
-     "title": "Services install",
+     "title": "Products install",
      "detail": "Rider, business, driver sites",
      "arrow": "install"
     },
@@ -203,7 +203,7 @@
     "They set the brand's primary color, fonts and spacing in the [[theme-settings|theme settings file]]. Most systems store these as [[design-token|design tokens]].",
     "A build step turns the settings into a stylesheet, so every [[component|component]] uses the brand's look.",
     "The theme is published once as a [[package|shared package]], with a version number.",
-    "Each service installs that [[package|package]] instead of copying styles, so a fix or a color change reaches all of them.",
+    "Each product installs that [[package|package]] instead of copying styles, so a fix or a color change reaches all of them.",
     "When the system lacks something, people fill in a short [[change-request|change request]] that says what problem they found and what evidence they have.",
     "The [[design-system|design system]] owner decides against simple criteria. Accepted changes go into a new version of the [[package|package]]."
    ],
@@ -214,12 +214,12 @@
    ]
   },
   "when": {
-   "answer": "Choose the system before the first customer screen is designed, and set it up before a second service starts copying styles from the first.",
+   "answer": "Choose the system before the first customer screen is designed, and set it up before a second product starts copying styles from the first.",
    "fit": [
     "Customer-facing web forms, such as sign-ups and bookings",
     "Teams too small to build and maintain their own [[component|component]] library",
-    "Services that must meet accessibility law and want tested parts",
-    "Organizations with several services that should feel like one",
+    "Products that must meet accessibility law and want tested parts",
+    "Organizations with several products that should feel like one",
     "Organizations with [[brand-guidelines|brand guidelines]] but no [[component|component]] library"
    ],
    "nofit": [
@@ -227,16 +227,16 @@
     "Vendor products whose look cannot be changed",
     "Marketing or event sites that need a distinctive look"
    ],
-   "alternative": "A single small service can keep its theme settings in its own code, and move them to a shared package when a second service appears."
+   "alternative": "A single small product can keep its theme settings in its own code, and move them to a shared package when a second product appears."
   },
   "example": {
-   "answer": "At Larkway, a brand color refresh reached three live services in one day because the colors lived in one [[theme-settings|theme file]].",
+   "answer": "At Larkway, a brand color refresh reached three live products in one day because the colors lived in one [[theme-settings|theme file]].",
    "story": [
     "In its first year, Larkway finds two people building the same booking form on different foundations. The team tries three options: the brand alone fails several accessibility checks, a plain [[public-design-system|public design system]] looks like someone else's app, and the public system in Larkway's colors and fonts passes the checks and looks like Larkway. The designer picks the third.",
-    "Eight months later, the communications team moves the brand's teal to a bluer shade with the same [[contrast|contrast]]. Three web services use the theme: rider booking, scheduled rides for business and driver sign-up.",
-    "Because the color lives only in the [[theme-settings|theme settings file]], a developer changes one value and publishes a new version of the [[package|shared package]]. Each service takes it in a small [[pull-request|pull request]], and all three show the new teal by the end of the day.",
+    "Eight months later, the communications team moves the brand's teal to a bluer shade with the same [[contrast|contrast]]. Three web products use the theme: rider booking, scheduled rides for business and driver sign-up.",
+    "Because the color lives only in the [[theme-settings|theme settings file]], a developer changes one value and publishes a new version of the [[package|shared package]]. Each product takes it in a small [[pull-request|pull request]], and all three show the new teal by the end of the day.",
     "The same day, a driver sign-up developer files a [[change-request|change request]] for a multi-file upload. The owner shows that the system's file input already does it, and closes the request without new code.",
-    "Without the shared theme, the teal would have been hard-coded in dozens of places in each service."
+    "Without the shared theme, the teal would have been hard-coded in dozens of places in each product."
    ],
    "timeline": [
     {
@@ -249,7 +249,7 @@
     },
     {
      "when": "1pm",
-     "what": "Three services update the package"
+     "what": "Three products update the package"
     },
     {
      "when": "3pm",
@@ -271,7 +271,7 @@
    {
     "slug": "design-system",
     "term": "Design system",
-    "def": "A shared set of reusable screen parts, rules and code that a team uses so every service looks and works the same way."
+    "def": "A shared set of reusable screen parts, rules and code that a team uses so every product looks and works the same way."
    },
    {
     "slug": "theme-settings",
@@ -407,6 +407,10 @@
    {
     "date": "2026-12-30",
     "change": "Now covers choosing the system too, from C020: card, page, practice notes and setup. Needed before first launch"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
    }
   ]
  },
@@ -445,23 +449,23 @@
  "practice": {
   "anti_patterns": [
    "Brand colors edited inside components instead of the theme file",
-   "Each service copying styles by hand",
+   "Each product copying styles by hand",
    "No named owner, so requests go unanswered",
    "Designing from a blank page each time",
    "Copying another organization's system without checking fit"
   ],
   "key_questions": [
    "Which design system do we build on, and where is that written down?",
-   "Where is the brand set, once, for every service?",
+   "Where is the brand set, once, for every product?",
    "Who approves a change or a new part, and how do we ask?"
   ],
   "signs": [
-   "Every service installs the same themed package",
+   "Every product installs the same themed package",
    "A brand change is one edit",
    "Change requests get an answer",
    "New screens use its components by default"
   ],
-  "measure": "Services on the current version of the shared theme",
+  "measure": "Products on the current version of the shared theme",
   "depends_on": []
  },
  "setup": {
@@ -476,7 +480,7 @@
    },
    {
     "kind": "Tool",
-    "text": "One shared package with a version number, which every service installs instead of copying styles."
+    "text": "One shared package with a version number, which every product installs instead of copying styles."
    },
    {
     "kind": "People",
@@ -488,9 +492,9 @@
    }
   ],
   "status": {
-   "have": "One system is chosen and the reasons are written down. Every service gets the same theme from one place. A named owner answers change requests, and each upgrade is scheduled and tested. Contrast and visible focus are checked after any theme change.",
-   "partial": "A system is chosen, but the choice is not written down, there is no shared theme, some services copy or change it by hand, nobody owns it, requests go unanswered, upgrades are skipped or untested, or theme changes skip the contrast check.",
-   "missing": "No design system is chosen, and each service sets its own colors and fonts."
+   "have": "One system is chosen and the reasons are written down. Every product gets the same theme from one place. A named owner answers change requests, and each upgrade is scheduled and tested. Contrast and visible focus are checked after any theme change.",
+   "partial": "A system is chosen, but the choice is not written down, there is no shared theme, some products copy or change it by hand, nobody owns it, requests go unanswered, upgrades are skipped or untested, or theme changes skip the contrast check.",
+   "missing": "No design system is chosen, and each product sets its own colors and fonts."
   },
   "proof": [
    {
@@ -500,7 +504,7 @@
    },
    {
     "look_at": "Versions in use",
-    "how": "List the theme version each service has installed. Compare it with the current one.",
+    "how": "List the theme version each product has installed. Compare it with the current one.",
     "when": "Every 3 months"
    },
    {
@@ -509,8 +513,8 @@
     "when": "Every 6 months"
    }
   ],
-  "proof_example": "The trial color reached every test screen except one icon, now fixed. Two of three services are on the current version, and the third updates next week. All five requests had an answer.",
-  "small_team": "With one service, keep the theme file in that service. Move it to a shared package when a second service appears."
+  "proof_example": "The trial color reached every test screen except one icon, now fixed. Two of three products are on the current version, and the third updates next week. All five requests had an answer.",
+  "small_team": "With one product, keep the theme file in that product. Move it to a shared package when a second product appears."
  },
  "see_also": [
   {

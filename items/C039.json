@@ -72,7 +72,7 @@
   "why": {
    "answer": "Without it, each laptop has a slightly different set of tools, so code that works for one person fails for the next, and a new teammate loses days to setup.",
    "paragraphs": [
-    "A typical service needs a language runtime, a database client, the cloud provider's command line tool, code-checking tools and a few scripts. Installed by hand, they drift apart. One person has Python 3.12, another 3.14. A test passes on one laptop and fails on another, and an afternoon goes to finding out why. That is the classic \"works on my machine\" problem.",
+    "A typical product needs a language runtime, a database client, the cloud provider's command line tool, code-checking tools and a few scripts. Installed by hand, they drift apart. One person has Python 3.12, another 3.14. A test passes on one laptop and fails on another, and an afternoon goes to finding out why. That is the classic \"works on my machine\" problem.",
     "A [[dev-container|dev container]] moves the setup into a file in the [[repository|repository]]. The editor reads [[devcontainer-json|devcontainer.json]], starts a [[container|container]] from it and opens the code inside. Changing a tool version becomes a reviewed [[pull-request|pull request]], and the next person who opens the project gets the change."
    ],
    "gains": [
@@ -205,7 +205,7 @@
   "when": {
    "answer": "It pays off as soon as more than one person, or any AI agent, works on the same code.",
    "fit": [
-    "Services with several tools and exact version needs",
+    "Products with several tools and exact version needs",
     "Teams that onboard new people or contractors often",
     "Projects where AI agents run tests and commands",
     "Workshops where everyone must start from the same setup"
@@ -356,6 +356,10 @@
    {
     "date": "2026-12-30",
     "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
    }
   ]
  },
@@ -395,15 +399,15 @@
    "Developers test against production data"
   ],
   "key_questions": [
-   "How long does it take a new person to run the service?",
+   "How long does it take a new person to get the product running?",
    "Can tests run locally?",
    "How do developers get the test passwords and keys they need?"
   ],
   "signs": [
-   "A new person runs the service within an hour",
+   "A new person has the product running within an hour",
    "Local setup uses test data only"
   ],
-  "measure": "Hours from laptop to running service",
+  "measure": "Hours from laptop to running product",
   "depends_on": [
    "C038"
   ]
@@ -432,14 +436,14 @@
    }
   ],
   "status": {
-   "have": "People and agents work on shared code in an environment built from a reviewed file with pinned versions. Heavy data work may use a managed notebook. It uses test data only, and a new person can run the service within an hour.",
+   "have": "People and agents work on shared code in an environment built from a reviewed file with pinned versions. Heavy data work may use a managed notebook. It uses test data only, and a new person can get the product running within an hour.",
    "partial": "A shared setup exists, but some repositories lack it, versions are not pinned, it takes a new person more than an hour, or live data is used.",
    "missing": "Everyone sets up their own machine by hand, from memory or a written page."
   },
   "proof": [
    {
     "look_at": "A fresh start",
-    "how": "Someone saves their work, deletes their environment and builds it again from the file, then runs the tests. Time it from start to a running service.",
+    "how": "Someone saves their work, deletes their environment and builds it again from the file, then runs the tests. Time it from start to a running product.",
     "when": "Every 12 months, and with each new person"
    },
    {
@@ -448,7 +452,7 @@
     "when": "Every 12 months"
    }
   ],
-  "proof_example": "Our newest developer had the service running and tests passing in 35 minutes. The environment connects to a local database of made-up bookings, and no live password was in the files.",
+  "proof_example": "Our newest developer had the product running and tests passing in 35 minutes. The environment connects to a local database of made-up bookings, and no live password was in the files.",
   "small_team": "A lone developer still gains from this if an AI agent or a contractor will work on the code. Test it by building the environment once on a clean machine."
  },
  "see_also": [

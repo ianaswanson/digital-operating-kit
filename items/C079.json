@@ -12,10 +12,10 @@
  "notes": "",
  "risk": {
   "level": "High",
-  "text": "A certificate or domain quietly expires and a public service goes offline or shows security warnings to its users."
+  "text": "A certificate or domain quietly expires and a product goes offline or shows security warnings to its users."
  },
  "card": {
-  "story": "As a platform lead, I want every domain and certificate listed with an owner and auto-renewal so that a service never goes dark because a certificate quietly expired.",
+  "story": "As a platform lead, I want every domain and certificate listed with an owner and auto-renewal so that a product never goes dark because a certificate quietly expired.",
   "description": "This is an inventory of web addresses and certificates, owned by a team account rather than a person. Renewals are automatic where possible, and the team gets its own alerts before anything expires.",
   "common": [
    "One list of domains and certificates, with owner and expiry",
@@ -70,7 +70,7 @@
    ]
   },
   "why": {
-   "answer": "Without it, a service goes dark because a certificate quietly expired or a domain lapsed on the card of someone who left, and browsers show users a scary security warning instead of the page.",
+   "answer": "Without it, a product goes dark because a certificate quietly expired or a domain lapsed on the card of someone who left, and browsers show users a scary security warning instead of the page.",
    "paragraphs": [
     "Every public web address needs two things kept alive: the domain name itself, renewed with a [[registrar|registrar]], and a [[tls-certificate|certificate]] that lets browsers connect securely. Both expire. When a certificate expires, browsers block the site with a full-page warning. When a domain lapses, the site disappears and the name can even be bought by someone else. These failures are common because renewals happen rarely and the reminder emails go to whoever set things up.",
     "An inventory fixes the who and the when. Each domain and certificate is listed with an owner, a renewal method and an expiry date, under a team account and a shared mailbox. [[managed-certificate|Managed certificates]] renew themselves as long as their [[dns|DNS]] settings stay correct. The team adds its own outside check, so it hears about a failing renewal weeks before users do."
@@ -102,9 +102,9 @@
     {
      "role": "Developer",
      "icon": "code",
-     "interaction": "adds a custom domain and certificate to a new service",
+     "interaction": "adds a custom domain and certificate to a new product",
      "cares": "That setup is a known recipe.",
-     "frequency": "Per new service"
+     "frequency": "Per new product"
     },
     {
      "role": "Communications",
@@ -192,7 +192,7 @@
    "edge_cases": [
     "What if a content delivery network or another go-between (a proxy) sits in front of the app, or the team needs a wildcard certificate, one that covers every name under a domain? The usual check by the issuer may then fail or not be allowed, so the team uses a [[dns|DNS]] check, or lets the proxy hold the certificate.",
     "What if a domain is still in a former employee's personal registrar account? The team asks for a transfer to the company account while the person can still be reached, and records it in the inventory.",
-    "What happens to the name when a service is shut down? Its [[dns|DNS]] record is removed before the app is deleted. A record left pointing at a deleted app can let a stranger claim that address and show their own page under the team's domain.",
+    "What happens to the name when a product is shut down? Its [[dns|DNS]] record is removed before the app is deleted. A record left pointing at a deleted app can let a stranger claim that address and show their own page under the team's domain.",
     "What about email sent from the domain? That is covered in Email sending and domain protection (5.20)."
    ]
   },
@@ -328,6 +328,10 @@
    {
     "date": "2026-12-30",
     "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
    }
   ]
  },
@@ -366,7 +370,7 @@
    "Domains registered by a person who left",
    "Certificates that expire by surprise",
    "DNS changes by hand",
-   "DNS records left pointing at a service that was deleted, which lets a stranger claim the address"
+   "DNS records left pointing at an app that was deleted, which lets a stranger claim the address"
   ],
   "key_questions": [
    "Who owns our domains, and when do they renew?",
@@ -402,11 +406,11 @@
    },
    {
     "kind": "Routine",
-    "text": "DNS changes are reviewed, not made by hand. When a service closes, its DNS record is removed before the app is deleted."
+    "text": "DNS changes are reviewed, not made by hand. When a product closes, its DNS record is removed before the app is deleted."
    }
   ],
   "status": {
-   "have": "Every domain and certificate is listed and held by the organization, with two owners and a protected login. Renewal is automatic wherever possible, the team's own check watches expiry, and DNS records of closed services are removed.",
+   "have": "Every domain and certificate is listed and held by the organization, with two owners and a protected login. Renewal is automatic wherever possible, the team's own check watches expiry, and DNS records of closed products are removed.",
    "partial": "Some of this is done, but a domain or certificate is unlisted, a login is personal, unprotected or held by one person, renewals are needlessly done by hand, no outside check watches expiry, or old DNS records are left behind.",
    "missing": "There is no list. Domains belong to whoever bought them, and the team learns about an expiry when a site stops working."
   },
@@ -427,7 +431,7 @@
     "when": "Every 3 months"
    }
   ],
-  "proof_example": "The test alert arrived in four minutes. The nearest certificate expiry is 41 days away, and every renewal is on time. Of 30 DNS records, one pointed at a closed service and was removed."
+  "proof_example": "The test alert arrived in four minutes. The nearest certificate expiry is 41 days away, and every renewal is on time. Of 30 DNS records, one pointed at a closed product and was removed."
  },
  "see_also": []
 }
