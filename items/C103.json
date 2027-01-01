@@ -61,7 +61,7 @@
      "side": "right"
     },
     {
-     "label": "Records or legal",
+     "label": "Privacy or legal",
      "relation": "advise on how long",
      "side": "right"
     }
@@ -112,7 +112,7 @@
      "frequency": "Weekly"
     },
     {
-     "role": "Records lead",
+     "role": "Privacy lead",
      "icon": "doc",
      "interaction": "advises on how long records are kept",
      "cares": "That retention meets contracts and the law.",
@@ -192,7 +192,7 @@
     "Platforms keep these logs for a limited time, and some only on higher-priced plans, so the team copies them out, by streaming or a scheduled export.",
     "Everything lands in storage with an [[immutable-storage|immutable]] policy. Once the policy is locked, nobody, not even an admin, can edit or delete the records before the period ends. The copy lives in a separate account run by different admins (often security), in a mode no one can override, and switching off any audit log raises an alert.",
     "The security lead can search the records, in a log search tool or a [[siem|SIEM]], and set alerts for unusual patterns.",
-    "When the retention period agreed with records or legal ends, the records are deleted, unless legal has told the team to keep them for a lawsuit or investigation, called a legal hold."
+    "When the retention period agreed with the privacy lead or legal counsel ends, the records are deleted, unless legal has told the team to keep them for a lawsuit or investigation, called a legal hold."
    ],
    "edge_cases": [
     "What about read actions? Most platform audit logs record admin changes, not who read which row of data. The service itself must record who viewed sensitive records.",
@@ -336,6 +336,10 @@
    {
     "date": "2026-12-31",
     "change": "Small wording changes so the short text reads true for any kind of group and does not lean on the example company"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "The privacy lead, not the records lead, now advises on retention here: the records lead is a government role."
    }
   ]
  },
@@ -361,7 +365,7 @@
   "does": "plat",
   "approves": "",
   "works_with": [
-   "rec",
+   "priv",
    "dev"
   ]
  },
@@ -396,7 +400,7 @@
   "in_place": [
    {
     "kind": "Written rule",
-    "text": "Which actions are recorded, how long records are kept (a year or more, agreed with records or legal staff), who may read them, and how legal can pause deletion."
+    "text": "Which actions are recorded, how long records are kept (a year or more, agreed with the privacy lead or legal counsel), who may read them, and how legal can pause deletion."
    },
    {
     "kind": "Setting",
