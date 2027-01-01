@@ -27,7 +27,7 @@
    "OpenCost (Apache 2.0) Kubernetes cost allocation",
    "Infracost command-line tool (Apache 2.0): cost estimates on pull requests; needs a login and downloads extra plugins"
   ],
-  "decision": "Choose how finely to track what each service costs, and how to split what services share. The usual default is a service label on every hosting resource, set in infrastructure code, a separate key per service for vendors that bill by use, a written rule for shared costs, and a monthly report. Flat yearly licenses are added by hand. The tradeoff: labels are cheap at the start and painful to add later, but they take discipline, and shared costs remain an estimate."
+  "decision": "Choose how finely to track what each service costs, and how to split what services share. Where customers pay, set the cost to serve one customer beside what that customer pays, for each plan (1.17). The usual default is a service label on every hosting resource, set in infrastructure code, a separate key per service for vendors that bill by use, a written rule for shared costs, and a monthly report. Flat yearly licenses are added by hand. The tradeoff: labels are cheap at the start and painful to add later, but they take discipline, and shared costs remain an estimate."
  },
  "explainer": {
   "setting": "neutral",
@@ -191,7 +191,8 @@
    "edge_cases": [
     "What if a resource is shared by several services, like one database server? Split its cost by an agreed rule, such as share of storage, and write the rule down.",
     "What if tags were missing for past months? Tags usually count only from when they were added, so older months may stay untagged unless the provider can apply tags to past costs.",
-    "What if a vendor offers only one key? Split its bill by each service's share of requests, and say it is an estimate."
+    "What if a vendor offers only one key? Split its bill by each service's share of requests, and say it is an estimate.",
+    "What if customers pay for the service? Set the cost to serve one customer beside what that customer pays on each plan (1.17). A plan that costs more to serve than it brings in shows up here first."
    ]
   },
   "when": {
@@ -331,6 +332,10 @@
    {
     "date": "2026-12-31",
     "change": "Small wording changes so the short text reads true for any kind of group and does not lean on the example company"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "For groups that charge, sets the cost per user beside what one customer pays on each plan"
    }
   ]
  },
@@ -378,7 +383,8 @@
   ],
   "key_questions": [
    "What does this service cost each month, all in?",
-   "What does it cost per user or per transaction?"
+   "What does it cost per user or per transaction?",
+   "Where customers pay, does each plan bring in more than it costs to serve?"
   ],
   "signs": [
    "Each service has a monthly running cost",

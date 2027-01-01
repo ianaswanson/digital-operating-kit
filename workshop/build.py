@@ -77,7 +77,6 @@ FLOW = [('Describe the group', '12 yes or no questions'), ('Decide', 'the riskie
 BEFORE = [
     ('Two weeks before', [
         'Pick the lead: the person who will own the result. Usually that is the group\'s own manager, product lead or tech lead.',
-        'Agree what you count as a product, and list them. A product is one built thing that someone uses. A large product can have parts that different teams work on, and all your products together are your portfolio. Where you draw the line is your choice, but keep to it: the decisions say "each product", and they mean the things on this list.',
         'Pick a timekeeper who has no stake in the answers. Someone from a neighboring team is fine. They run the clock and ask the questions, so the lead is free to argue.',
         'Answer the 12 questions above with the sponsor. If you disagree on one, answer yes. A capability you do not need is easy to skip on the day.',
         'Get your own copy of the inventory sheet from whoever gave you this guide, and keep it where your group keeps its records. Your answers never go back into the kit.',
@@ -94,7 +93,7 @@ BEFORE = [
 ]
 DAYS = [
     ('Day 1: decide', 'By the end, most of the decisions are written in the sheet, each with a name beside it.', [
-        ('9:00', 30, 'Open', 'The sponsor says why the group is doing this and which calls are theirs alone. The lead reads out the 12 answers and the list of products, and corrects any that are wrong.',
+        ('9:00', 30, 'Open', 'The sponsor says why the group is doing this and which calls are theirs alone. The lead reads out the 12 answers and corrects any that are wrong.',
          '"We are not writing a policy. We are choosing how we will work, and writing it down so we can tell whether we do it."'),
         ('9:30', 45, 'Make one decision together', f'Everyone decides {link(TOGETHER)}. It shows the method, and other answers depend on it.',
          '"Which hours do we promise? Who gets the call? What happens outside those hours?"'),
@@ -230,7 +229,6 @@ page = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name
 <ol class="flow">{flow}</ol>
 <p>It works for a new group and for one that has been running for years. A new group decides ahead of time. An older one finds out which decisions it never made.</p>
 <p>A <b>capability</b> is something a group has to be able to do, such as restore a backup. The <b>Digital Operating Kit</b> is this guide, the <a href="index.html">map</a> of {len(items)} capabilities with a page for each, and a sheet where the group writes its answers.</p>
-<p>A <b>product</b> is one built thing that someone uses, such as a booking app or a staff scheduling tool. A <b>service</b> is everything that works together so that someone gets something done: products, people, steps and suppliers. Renewing a permit is a service, and the permits website is one product inside it. Both can be for your own staff or for people outside.</p>
 
 <h2 id="group">1. Describe your group</h2>
 <p>The lists on this page change to fit your answers.</p>

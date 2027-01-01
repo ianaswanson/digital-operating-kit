@@ -1,0 +1,445 @@
+{
+ "id": "C253",
+ "number": "9.25",
+ "previous_numbers": [],
+ "area": "Running the team",
+ "step": "Money",
+ "importance": "Useful",
+ "name": "Budget and who may spend",
+ "what": "One budget for the group for the year, who may approve a purchase and up to what amount, and a monthly look at what was really spent",
+ "needed_by": "First 90 days",
+ "owner_role": "Executive sponsor",
+ "notes": "Funding model (1.9) asks where the money comes from. This asks how it is split and who may spend it. Cost limits (5.9) and token budgets (11.11) set limits inside it",
+ "risk": {
+  "level": "Medium",
+  "text": "Nobody knows how much the group may spend or who can say yes, so purchases stall, people pay for tools themselves, and a bill that grows with use is noticed only when the money has run out."
+ },
+ "card": {
+  "story": "As an executive sponsor, I want one budget for the year and a clear rule for who may spend what so that small purchases do not wait for me and no bill takes us by surprise.",
+  "description": "One budget for the group for the year covers people, tools, hosting, AI use and outside help. It says who may approve a purchase and up to what amount. Each month the group compares the plan with what was really spent.",
+  "common": [
+   "A budget sheet with a row per line: plan, spent so far and forecast",
+   "A table of approval limits, often called a delegation of authority",
+   "A rolling forecast, updated every month or quarter",
+   "FinOps Framework budgeting and forecasting, for costs that grow with use",
+   "Company cards with limits and approval rules, for example Ramp or Brex"
+  ],
+  "open_source": [
+   "ERPNext (GPL 3.0), budgets that can warn about or stop a purchase over the limit",
+   "GnuCash (GPL 2.0 or 3.0), budgets and budget reports for a small group"
+  ],
+  "decision": "Choose how the year's money is split, who may spend how much without asking, and how often the plan is compared with the bills. The usual default is one budget owner, a split agreed on before the year starts, a set amount a lead may approve alone, and a monthly look at spending. Costs that grow with use, such as hosting and AI, get a forecast, not a fixed sum. A team of three needs only one sheet. The tradeoff: low limits keep control but slow small purchases, and people then pay for tools themselves."
+ },
+ "explainer": {
+  "setting": "neutral",
+  "nid": "9.25",
+  "name": "Budget and who may spend",
+  "what": {
+   "answer": "This is one plan for the group's money for the year, a rule for who may approve a purchase and up to what amount, and a monthly comparison of the plan with what was really spent.",
+   "category": "It is a money practice, run with finance. The funding model (1.9) settles where the money comes from. This settles how it is split into [[budget-line|lines]] and who may spend it. Cost limits on hosting (5.9) and AI tools (11.11) are set first, from expected use. Once there is a budget, they are checked against it.",
+   "analogy": "It is like a household that plans the year's money by category, agrees on how much either adult may spend without asking, and reads the bank statement together each month.",
+   "analogy_breaks": "A household's bills are mostly steady, while hosting and AI bills rise with every new user, so part of the plan is a running estimate."
+  },
+  "context": {
+   "center": "Group budget",
+   "boxes": [
+    {
+     "label": "Funding model",
+     "relation": "supplies the money",
+     "side": "left"
+    },
+    {
+     "label": "Finance",
+     "relation": "brings the real bills",
+     "side": "left"
+    },
+    {
+     "label": "Leads",
+     "relation": "approve small buys",
+     "side": "left"
+    },
+    {
+     "label": "Hosting and AI limits",
+     "relation": "are set from it",
+     "side": "right"
+    },
+    {
+     "label": "Hiring and tools",
+     "relation": "are paid from it",
+     "side": "right"
+    }
+   ]
+  },
+  "why": {
+   "answer": "Without it, nobody knows how much the group may spend or who can say yes, so purchases stall, people pay for tools themselves, and a growing bill is noticed only when the money has run out.",
+   "paragraphs": [
+    "Money rules often exist in pieces. A hosting account has a spending alert. The AI tools have a monthly cap. Each needs a number to start from, and once there is a [[budget|budget]], that number is checked against it. Without one, nobody can say whether a rising bill is a problem.",
+    "The second gap is permission. If every purchase needs the most senior person, a $40 tool waits a week, and someone puts it on their own card. An [[approval-limit|approval limit]] draws the line: a lead approves small amounts alone, and larger ones go up."
+   ],
+   "gains": [
+    "A lead can buy a small tool the same day",
+    "A growing bill shows up within a month",
+    "Limits on hosting and AI spending start from an agreed number"
+   ],
+   "costs": [
+    "Agreeing on the split takes leaders and finance several days a year",
+    "A plan made a year ahead will be wrong in places"
+   ],
+   "before": "A developer pays for a testing tool on a personal card, because nobody knows who could approve it.",
+   "after": "The tech lead approves the tool the same day, and it shows at the next monthly look."
+  },
+  "who": {
+   "answer": "The executive sponsor decides the split and the limits, the team manager keeps the [[budget|budget]] and runs the monthly look, finance brings the real figures, and leads spend within their limits.",
+   "personas": [
+    {
+     "role": "Executive sponsor",
+     "icon": "flag",
+     "interaction": "decides the split and the limits",
+     "cares": "No surprises at the end of the year.",
+     "frequency": "Yearly, then monthly"
+    },
+    {
+     "role": "Team manager",
+     "icon": "people",
+     "interaction": "keeps the [[budget|budget]] and runs the monthly look",
+     "cares": "Knowing which lines are off track.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "Finance",
+     "icon": "money",
+     "interaction": "brings what was really spent",
+     "cares": "Figures that match the accounts.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "Platform lead",
+     "icon": "cloud",
+     "interaction": "estimates costs that grow with use",
+     "cares": "An estimate good enough to set alerts from.",
+     "frequency": "Monthly"
+    },
+    {
+     "role": "Product lead",
+     "icon": "list",
+     "interaction": "approves small purchases alone",
+     "cares": "Buying what the team needs without a long wait.",
+     "frequency": "When something is needed"
+    }
+   ]
+  },
+  "how": {
+   "answer": "Before the year starts, the group splits its money into a few lines and sets who may approve what. Each month it compares the plan with the bills and changes the plan in the open.",
+   "zones": [
+    "Before the year",
+    "Each purchase",
+    "Each month"
+   ],
+   "steps": [
+    {
+     "zone": 0,
+     "icon": "list",
+     "title": "List the costs",
+     "detail": "People, tools, hosting, AI, help"
+    },
+    {
+     "zone": 0,
+     "icon": "chart",
+     "title": "Forecast by use",
+     "detail": "Hosting and AI: expected and high",
+     "arrow": "estimate"
+    },
+    {
+     "zone": 0,
+     "icon": "money",
+     "title": "Agree on the split",
+     "detail": "One owner; some kept in reserve",
+     "arrow": "add up",
+     "person": "Sponsor decides"
+    },
+    {
+     "zone": 0,
+     "icon": "key",
+     "title": "Set the limits",
+     "detail": "Who may approve up to how much",
+     "arrow": "then"
+    },
+    {
+     "zone": 1,
+     "icon": "check",
+     "title": "Approve a purchase",
+     "detail": "Lead alone, or passed up",
+     "arrow": "a need comes up",
+     "person": "Lead approves"
+    },
+    {
+     "zone": 2,
+     "icon": "search",
+     "title": "Compare with bills",
+     "detail": "Plan against spent, line by line",
+     "arrow": "month ends",
+     "person": "Finance brings bills"
+    },
+    {
+     "zone": 2,
+     "icon": "clock",
+     "title": "Update forecasts",
+     "detail": "Where will each line end the year",
+     "arrow": "then"
+    },
+    {
+     "zone": 2,
+     "icon": "doc",
+     "title": "Move or cut",
+     "detail": "Write down what moved and why",
+     "arrow": "if off track",
+     "person": "Sponsor decides"
+    }
+   ],
+   "walk": [
+    "The team manager lists what the group will pay for in the year, in a few [[budget-line|lines]]: people, tools, hosting, AI use and outside help. The funding model (1.9) says how much there is.",
+    "Hosting and AI models cost more as use grows. For these, the platform lead writes a [[forecast|forecast]] from past bills (1.13): the cost if use grows as expected, and if it grows much faster.",
+    "The sponsor agrees on the split with finance and names one [[budget-owner|budget owner]]. Many groups keep a small [[reserve|reserve]] outside every line, for surprises.",
+    "The sponsor sets the [[approval-limit|approval limits]]: what a lead may approve alone, and who approves anything larger.",
+    "When someone needs to buy something, a lead checks the amount. Below the limit, the lead answers that day. Above it, the [[budget-owner|budget owner]] does.",
+    "Each month, finance brings what was really spent, including expense claims. The team manager sets it beside the plan, line by line.",
+    "For each line, they ask where it will end the year. Limits on hosting accounts (5.9) and AI tools (11.11) change to match.",
+    "If a line is heading over, the [[budget-owner|budget owner]] spends less, moves money from another line or the [[reserve|reserve]], or asks for more, and writes down the reason."
+   ],
+   "edge_cases": [
+    "What if a bill jumps in the middle of a month? Alerts on the account (5.9) catch that. The monthly look then decides whether the plan changes.",
+    "What if someone splits one purchase in two to stay under the limit? Written rules usually count the whole cost, such as a full year of a subscription."
+   ]
+  },
+  "when": {
+   "answer": "It fits any group with money of its own to spend, and matters more when several teams draw on one pot.",
+   "fit": [
+    "A group with its own money to spend, whatever its size",
+    "Bills that grow with use, such as hosting or AI",
+    "Several leads or teams who each need to buy things"
+   ],
+   "nofit": [
+    "Deciding where the money comes from (1.9)",
+    "Working out what one service costs to run (1.13)",
+    "Choosing the route for a large purchase (10.9)"
+   ],
+   "alternative": "A very new or very small group often starts with a rolling plan: the next three months of spending, rewritten each month, with one person approving every purchase."
+  },
+  "example": {
+   "answer": "At Larkway, the monthly look in April showed spending on coding agents up 30 percent, and the CTO covered it with unspent contractor money while there was still time to act.",
+   "story": [
+    "Larkway's [[budget|budget]] year runs from July to June. Each May, the CTO, who sponsors the product teams, agrees on one [[budget|budget]] with the finance lead. It has five [[budget-line|lines]]: people, tools, hosting, AI use and outside help. Hosting and AI use are [[forecast|forecasts]]. Each lead may approve a purchase of up to $500 alone. Anything larger goes to the CTO, the [[budget-owner|budget owner]].",
+    "In January, Omar, the tech lead, needs a contract developer to build invoicing. That is far above his [[approval-limit|limit]], so the CTO approves it from the outside help line. In February, Omar approves $300 for a load testing tool the same afternoon, without asking anyone.",
+    "In April, the team manager and the finance lead hold the monthly look at March. Spending on coding agents is up 30 percent, and on the invoicing service it has doubled. At that rate, the AI use line will be spent before the year ends. But the contract developer left on 31 March, sooner than planned, so the outside help line has money left.",
+    "The CTO moves part of that money to AI use and writes down the reason. The next [[budget|budget]], agreed in May, starts from these real figures and adds a second developer from July.",
+    "Without the [[budget|budget]], the AI bill would have been one more invoice that finance paid, and nobody would have asked until the money was gone."
+   ],
+   "timeline": [
+    {
+     "when": "Last May",
+     "what": "Budget agreed: five lines, $500 limit"
+    },
+    {
+     "when": "January",
+     "what": "CTO approves a contract developer"
+    },
+    {
+     "when": "February",
+     "what": "Tech lead approves a $300 tool alone"
+    },
+    {
+     "when": "April",
+     "what": "Monthly look: agent spending up 30%"
+    },
+    {
+     "when": "April",
+     "what": "Contractor money moved to AI use"
+    },
+    {
+     "when": "May",
+     "what": "Next budget built from real figures"
+    }
+   ]
+  },
+  "glossary": [
+   {
+    "slug": "budget",
+    "term": "Budget",
+    "def": "A plan for how much a group may spend over a set time, usually a year, and on what."
+   },
+   {
+    "slug": "budget-line",
+    "term": "Budget line",
+    "def": "One named part of a budget with its own amount.",
+    "example": "for example, tools or hosting"
+   },
+   {
+    "slug": "budget-owner",
+    "term": "Budget owner",
+    "def": "The one person who answers for the budget and decides when money moves between lines."
+   },
+   {
+    "slug": "approval-limit",
+    "term": "Approval limit",
+    "def": "The largest purchase a person may approve alone. Anything above it needs someone more senior."
+   },
+   {
+    "slug": "forecast",
+    "term": "Forecast",
+    "def": "An estimate of what something will cost, based on past bills and expected use, and updated as real figures arrive."
+   },
+   {
+    "slug": "reserve",
+    "term": "Reserve",
+    "def": "Money in the budget that is given to no line, kept to cover surprises."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Budgeting (FinOps Framework capability)",
+    "url": "https://www.finops.org/framework/capabilities/budgeting/"
+   },
+   {
+    "title": "Forecasting (FinOps Framework capability)",
+    "url": "https://www.finops.org/framework/capabilities/forecasting/"
+   },
+   {
+    "title": "Financial Policy Guidelines and Example (Propel Nonprofits)",
+    "url": "https://propelnonprofits.org/resources/financial-policy-guidelines-example/"
+   },
+   {
+    "title": "Budget (ERPNext documentation)",
+    "url": "https://docs.frappe.io/erpnext/user/manual/en/budgeting"
+   },
+   {
+    "title": "Chapter 14. Budgets (GnuCash Tutorial and Concepts Guide)",
+    "url": "https://www.gnucash.org/docs/v5/C/gnucash-guide/chapter_budgets.html"
+   }
+  ],
+  "source_note": "Drawn from the FinOps Framework pages on budgeting and forecasting, an example financial policy from Propel Nonprofits, and the ERPNext and GnuCash manuals, read 1 January 2027."
+ },
+ "lifecycle": {
+  "status": "active",
+  "date": null,
+  "reason": null,
+  "replaced_by": [],
+  "history": [
+   {
+    "date": "2027-01-01",
+    "change": "Added to the inventory"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Content written. Approved on 1 January 2027, after a review of the thin sections"
+   }
+  ]
+ },
+ "stewardship": {
+  "owner": "Executive sponsor",
+  "last_reviewed": "2027-01-01",
+  "review_every_months": 6,
+  "facts_to_recheck": [
+   "GnuCash license version: written as GPL 2.0 or 3.0 from memory; its website says only GNU GPL"
+  ]
+ },
+ "assessment": {
+  "status": "Not assessed",
+  "phase": "Phase 2: first 90 days",
+  "how_we_know": null,
+  "updated": "2026-12-22"
+ },
+ "lens": {
+  "comes_from": "General practice",
+  "reach": "Any team",
+  "travels": "Human work"
+ },
+ "roles": {
+  "decides": "sp",
+  "does": "tm",
+  "approves": "",
+  "works_with": [
+   "fin",
+   "pl",
+   "plat",
+   "te"
+  ]
+ },
+ "fit": {
+  "applies_if": {},
+  "matters_more": [
+   "parent_org",
+   "many_teams"
+  ]
+ },
+ "practice": {
+  "anti_patterns": [
+   "Every purchase, however small, waits for the most senior person",
+   "A budget set once and not looked at again until the year ends",
+   "A fixed sum for a bill that grows with use, so it is wrong within months",
+   "People pay for work tools themselves because asking is slower"
+  ],
+  "key_questions": [
+   "How much may we spend this year, and on what?",
+   "Who can approve this purchase today, and up to what amount?",
+   "Which lines grow with use, and where will they end the year?"
+  ],
+  "signs": [
+   "Any lead can say what they may approve alone",
+   "A line heading over plan is noticed within a month",
+   "Money moved between lines has a written reason"
+  ],
+  "measure": "Gap between planned and real spending for the year so far, by line",
+  "depends_on": [
+   "C009"
+  ]
+ },
+ "setup": {
+  "in_place": [
+   {
+    "kind": "Record",
+    "text": "One budget for the year, split into lines such as people, tools, hosting, AI use and outside help. Lines that grow with use carry a forecast, not a fixed sum."
+   },
+   {
+    "kind": "People",
+    "text": "One budget owner, and a named person who keeps the budget and runs the monthly look."
+   },
+   {
+    "kind": "Written rule",
+    "text": "The amount a lead may approve alone, who approves anything larger, and that the limit counts the whole cost of a purchase."
+   },
+   {
+    "kind": "Routine",
+    "text": "A monthly look that sets real spending, expense claims included, beside the plan for each line and updates the forecasts."
+   },
+   {
+    "kind": "Record",
+    "text": "A note of each move of money between lines, with the reason."
+   }
+  ],
+  "status": {
+   "have": "The year's money is split and has one owner. Leads know what they may approve alone. Each month the plan is compared with the bills, lines that grow with use are forecast again, and moves between lines are written down.",
+   "partial": "There is a budget or a spending rule, but one of the two is missing, lines that grow with use have fixed sums, the comparison happens less often than monthly, or leads are unsure what they may approve.",
+   "missing": "Nobody has split the year's money or said who may approve a purchase. The group learns what it spent when finance asks."
+  },
+  "proof": [
+   {
+    "look_at": "The last three months",
+    "how": "Find the note from each monthly look. It shows plan against real spending for every line, and a fresh forecast for the lines that grow with use.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Five recent purchases",
+    "how": "Pick five from the past six months, small and large. Each was approved by someone whose limit covered it. Then ask finance how many expense claims were for work tools.",
+    "when": "Every 6 months"
+   },
+   {
+    "look_at": "Asking the leads",
+    "how": "Ask each lead what they may approve alone, and compare the answers with the written rule. Share how many matched, never who said what.",
+    "when": "Every 6 months"
+   }
+  ],
+  "proof_example": "All three monthly looks had a note, and hosting was forecast again each time. Four of five purchases were approved within the limit, and one tool had been paid for on an expense claim. Three of four leads named the right amount.",
+  "small_team": "A team of three can keep one sheet with a few lines, one owner and one limit. The monthly look is a few minutes with the bank statement."
+ },
+ "see_also": []
+}
