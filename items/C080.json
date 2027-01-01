@@ -6,7 +6,7 @@
  "step": "Run",
  "importance": "Important",
  "name": "Disaster recovery plan",
- "what": "What happens if a region or a key outside service fails, and how long recovery takes",
+ "what": "What happens if a region or a cloud service fails, and how long recovery takes",
  "needed_by": "First 90 days",
  "owner_role": "Product lead",
  "notes": "",
@@ -15,7 +15,7 @@
   "text": "A regional cloud outage takes products down with no plan, so recovery is improvised and takes days."
  },
  "card": {
-  "story": "As a product lead, I want a written plan for losing a region or a key outside service so that we know how long recovery takes and customers get an honest answer.",
+  "story": "As a product lead, I want a written plan for losing a region or a cloud service so that we know how long recovery takes and customers get an honest answer.",
   "description": "A disaster recovery plan sets how much data the team can afford to lose and how fast each product must return. It then names the steps, such as restoring to another region, and is tested.",
   "common": [
    "Recovery time and recovery point objectives (RTO and RPO) per product",
@@ -70,7 +70,7 @@
   "why": {
    "answer": "Without it, a large outage turns into hours of improvised decisions under pressure, nobody knows what customers were promised, and the recovery may lose more data than anyone expected.",
    "paragraphs": [
-    "Everyday problems, like a bad deploy or a deleted file, are handled by rollbacks and backups. A disaster is bigger: a whole cloud [[region|region]] has trouble, a key outside service is down for a day, or ransomware locks a database. In those moments people need to know, in advance, whether to wait or to move, who decides, and what to tell customers.",
+    "Everyday problems, like a bad deploy or a deleted file, are handled by rollbacks and backups. A disaster is bigger: a whole cloud [[region|region]] has trouble, a cloud service is down for a day, or ransomware locks a database. In those moments people need to know, in advance, whether to wait or to move, who decides, and what to tell customers.",
     "The plan starts with two numbers agreed with the business owner. [[rto|RTO]] is how long the product may be down. [[rpo|RPO]] is how much recent data it may lose, measured in time. A booking product might accept four hours down and one hour of lost data. A help page might accept a day. Those numbers decide how much to spend, from simply restoring backups in another region to running a second copy all the time."
    ],
    "gains": [
@@ -220,7 +220,7 @@
    "story": [
     "The product lead decides that scheduled business bookings may be down for at most four hours and may lose at most one hour of new bookings. The head of Larkway for Business approves, and the numbers become the product's [[rto|RTO]] and [[rpo|RPO]].",
     "With the product lead's agreement, the platform lead sets up a [[cold-standby|cold standby]] in a second [[region|region]], turns on [[geo-redundant|geo-redundant]] database backup and writes the recovery steps.",
-    "In the first drill, the team rebuilds a copy of the product in the second region. It takes five hours and forty minutes, and the restored data is 35 minutes old, inside the one-hour limit. Most of the time goes on waiting for the one person with access to the DNS host, and on finding a key for the pricing part that existed only in the main region's secrets store.",
+    "In the first drill, the team rebuilds a copy of the product in the second region. It takes five hours and forty minutes, and the restored data is 35 minutes old, inside the one-hour limit. Most of the time goes on waiting for the one person with access to the DNS host, and on finding a key for the pricing code that existed only in the main region's secrets store.",
     "The team gives a second owner DNS access and copies the needed secrets to the second region. The next drill takes three hours and ten minutes. The communications lead also adds a message template for the status page and for business customers' travel managers.",
     "Without the drill, the team would have discovered that recovery took nearly six hours during a real outage, on a morning full of booked airport rides."
    ],

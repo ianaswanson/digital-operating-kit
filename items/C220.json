@@ -192,7 +192,7 @@
   "example": {
    "answer": "Larkway's deployment refused an image pushed with a stolen password.",
    "story": [
-    "The laptop of a contractor working on Larkway's billing product is compromised. An attacker finds an old registry password on it, one that should have been turned off when pushing was limited to the pipeline, and pushes a changed image of it.",
+    "The laptop of a contractor working on Larkway's invoicing product is compromised. An attacker finds an old registry password on it, one that should have been turned off when pushing was limited to the pipeline, and pushes a changed image of the product.",
     "At the next deploy, the check finds no pipeline signature on the image and refuses it. An alert goes to the platform lead.",
     "The platform lead rotates the password and removes the image. The tech lead uses provenance records to confirm that every running build came from main.",
     "In the review afterwards, the team turns on signed commits for main, turns off every remaining registry password, and adds an alert for any push to the registry that did not come from the pipeline.",

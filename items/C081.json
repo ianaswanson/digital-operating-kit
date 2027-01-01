@@ -15,7 +15,7 @@
   "text": "When something breaks, the team has no record of what happened or where a request got stuck, so fixes are slow guesses and incidents cannot be investigated."
  },
  "card": {
-  "story": "As a developer, I want every product's logs and traces in one searchable place so that I can follow a user's failed or slow request across every part it touches in minutes.",
+  "story": "As a developer, I want every product's logs and traces in one searchable place so that I can follow a user's failed or slow request across every part of the product it touches in minutes.",
   "description": "Logs are timestamped records of what each product did, written as named fields so they can be searched. A trace follows one request across every part of the product it touches and shows how long each step took. A shared ID links the two, so a slow step on a trace leads straight to the log lines behind it.",
   "common": [
    "Cloud log services, for example Amazon CloudWatch Logs, Azure Monitor Logs or Google Cloud Logging",
@@ -36,7 +36,7 @@
   "nid": "6.1",
   "name": "Logging and tracing",
   "what": {
-   "answer": "Logging means every product writes short timestamped records of what it did, [[trace|tracing]] follows one request through every part it touches and times each step, and both go to one place where the team can search them.",
+   "answer": "Logging means every product writes short timestamped records of what it did, [[trace|tracing]] follows one request through every part of the product it touches and times each step, and both go to one place where the team can search them.",
    "category": "It is a practice backed by a tool. The central place is a [[log-store|log store]] and a trace store, often one product, such as Grafana Loki with Tempo, Elastic, Datadog, or a cloud provider's own tools. It sits next to monitoring (6.2), which turns the same data into charts and alerts (6.3).",
    "analogy": "It is like tracking a parcel: the trace is the list of stops with a time at each, and the logs are the notes each depot wrote.",
    "analogy_breaks": "A parcel makes a few stops over days, while one request can make dozens in under a second, all recorded automatically."
@@ -281,17 +281,17 @@
    {
     "slug": "trace",
     "term": "Trace",
-    "def": "The path of one request through every part it touches, with the time each step took. Collecting these is called tracing."
+    "def": "The path of one request through every part of the product it touches, with the time each step took. Collecting these is called tracing."
    },
    {
     "slug": "span",
     "term": "Span",
-    "def": "One timed step in a trace, such as a database query or a call to another part."
+    "def": "One timed step in a trace, such as a database query or a call to another part of the product."
    },
    {
     "slug": "trace-id",
     "term": "Trace ID",
-    "def": "The label shared by every span of one trace and passed from part to part. Written on log lines too, it can double as the request ID."
+    "def": "The label shared by every span of one trace and passed from one part of the product to the next. Written on log lines too, it can double as the request ID."
    },
    {
     "slug": "sampling",
@@ -444,7 +444,7 @@
    }
   ],
   "status": {
-   "have": "Every live product sends logs with named fields to one searchable store, and one ID follows a request through every part it touches. Personal data and secrets are kept out, and retention is set. A single app needs only logs and a request ID, not traces.",
+   "have": "Every live product sends logs with named fields to one searchable store, and one ID follows a request through every part of the product it touches. Personal data and secrets are kept out, and retention is set. A single app needs only logs and a request ID, not traces.",
    "partial": "A plan is agreed but not built, or logs are collected but some products are left out, the ID stops partway, records are free text, retention was never chosen, or nothing keeps personal data and secrets out.",
    "missing": "Logs stay on each machine or are not written at all, and nobody has agreed on what to record."
   },
@@ -465,7 +465,7 @@
     "when": "Every 6 months"
    }
   ],
-  "proof_example": "A new developer followed a test booking through three parts in four minutes. The invented name, email and password appeared nowhere, and the oldest log was 30 days old, as set."
+  "proof_example": "A new developer followed a test booking through three parts of the booking product in four minutes. The invented name, email and password appeared nowhere, and the oldest log was 30 days old, as set."
  },
  "see_also": [
   {

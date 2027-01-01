@@ -6,16 +6,16 @@
  "step": "Check",
  "importance": "Useful",
  "name": "Penetration testing",
- "what": "An outside test of external products",
+ "what": "An outside test of products reachable from the internet",
  "needed_by": "First year",
  "owner_role": "Security lead",
  "notes": "",
  "risk": {
   "level": "Medium",
-  "text": "Weaknesses in external products are found first by real attackers rather than by a hired tester."
+  "text": "Weaknesses in products reachable from the internet are found first by real attackers rather than by a hired tester."
  },
  "card": {
-  "story": "As a product lead, I want an outside expert to attack our external products so that we find serious weaknesses before someone else does.",
+  "story": "As a product lead, I want an outside expert to attack the products we have on the internet so that we find serious weaknesses before someone else does.",
   "description": "A penetration test is a scoped, authorized attempt by an independent tester to break into a product. The report lists findings by severity, and fixes are tracked and retested.",
   "common": [
    "Independent pen test vendor (CREST or similar accreditation)",
@@ -27,7 +27,7 @@
    "ZAP (Apache 2.0), routine automated scans between tests",
    "Nuclei (MIT), template based checks for known issues"
   ],
-  "decision": "Choose which products get an outside test, how often, and what is in scope. The usual default is a test before an external product with personal data launches, then yearly or after a major change, covering the product and its APIs under the hosting provider's testing rules, with a retest of the fixes. Automated scans run in between. The tradeoff: a skilled tester finds logic flaws that scanners miss, but cost limits how many products get a full test, so spend it where the harm would be greatest."
+  "decision": "Choose which products get an outside test, how often, and what is in scope. The usual default is a test before a product that is reachable from the internet and holds personal data launches, then yearly or after a major change, covering the product and its APIs under the hosting provider's testing rules, with a retest of the fixes. Automated scans run in between. The tradeoff: a skilled tester finds logic flaws that scanners miss, but cost limits how many products get a full test, so spend it where the harm would be greatest."
  },
  "explainer": {
   "setting": "neutral",
@@ -58,7 +58,7 @@
      "side": "right"
     },
     {
-     "label": "External product",
+     "label": "Product on the internet",
      "relation": "is the target",
      "side": "right"
     },
@@ -70,7 +70,7 @@
    ]
   },
   "why": {
-   "answer": "Without it, weaknesses in external products are found first by real attackers rather than by a hired tester.",
+   "answer": "Without it, weaknesses in products reachable from the internet are found first by real attackers rather than by a hired tester.",
    "paragraphs": [
     "The team checks its own work: code review, dependency alerts, automated scans. But people miss the flaws they did not imagine, and scanners miss flaws in business logic. A scanner will not notice that changing one number in a booking address shows someone else's booking. A skilled tester often will, because they think about how the pieces fit together.",
     "A test also gives evidence. Leaders, auditors, investors and large customers can see that an independent expert tried to break in and what happened. The UK's National Cyber Security Centre describes it as similar to a financial audit, and also warns of its limit: a clean result covers only the problems known about when the test was run."
@@ -211,9 +211,9 @@
    ]
   },
   "when": {
-   "answer": "It fits before a major public launch, after a big change to an external product, and on a regular cycle, often yearly, for products holding personal data.",
+   "answer": "It fits before a major public launch, after a big change to a product reachable from the internet, and on a regular cycle, often yearly, for products holding personal data.",
    "fit": [
-    "External products with sign-in or personal data",
+    "Products reachable from the internet, with sign-in or personal data",
     "Products that take payments",
     "Big redesigns of how a product handles accounts or files",
     "When a customer, investor or auditor asks for independent evidence"
@@ -222,7 +222,7 @@
     "Internal prototypes with fake data",
     "Finding routine known flaws, which automated scanning does more cheaply"
    ],
-   "alternative": "Between tests, the team runs automated [[dast|dynamic scanning]] with a tool such as ZAP on every release, and some external products also run a [[bug-bounty|bug bounty]]."
+   "alternative": "Between tests, the team runs automated [[dast|dynamic scanning]] with a tool such as ZAP on every release, and some of those products also run a [[bug-bounty|bug bounty]]."
   },
   "example": {
    "answer": "A five-day test of Larkway's scheduled rides for business found a flaw that let a travel manager raise their company's own spending limit, and it was fixed and retested before launch.",
@@ -410,7 +410,7 @@
   "in_place": [
    {
     "kind": "Written rule",
-    "text": "Which products get an outside test and when: before an external product with personal data launches, then yearly or after a major change."
+    "text": "Which products get an outside test and when: before a product that is reachable from the internet and holds personal data launches, then yearly or after a major change."
    },
    {
     "kind": "Record",
@@ -430,9 +430,9 @@
    }
   ],
   "status": {
-   "have": "Every external product with personal data has had an independent test within the past year and since its last major change. Findings are fixed on schedule and retested, or accepted by the business owner.",
+   "have": "Every product that is reachable from the internet and holds personal data has had an independent test within the past year and since its last major change. Findings are fixed on schedule and retested, or accepted by the business owner.",
    "partial": "A test is booked or has been done, but it is over a year old, missed a product or a major change, or left findings open past their deadline.",
-   "missing": "No outsider has tested your external products, and no test is planned."
+   "missing": "No outsider has tested the products you have on the internet, and no test is planned."
   },
   "proof": [
    {
@@ -447,7 +447,7 @@
    },
    {
     "look_at": "Scope against products",
-    "how": "Compare your current external products and their riskiest parts with what the last test covered and when. Nothing important was left out.",
+    "how": "Compare the products you now have on the internet and their riskiest parts with what the last test covered and when. Nothing important was left out.",
     "when": "Every 6 months"
    }
   ],
