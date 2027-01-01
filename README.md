@@ -1,6 +1,6 @@
 # Digital Operating Kit
 
-A free kit for deciding how your digital team will work. It lists 241 things a group needs to build, run, govern and staff digital products, in 14 areas, and the decision each one asks you to make.
+A free kit for deciding how your digital team will work. It lists 246 things a group needs to build, run, govern and staff digital products, in 14 areas, and the decision each one asks you to make.
 
 Use it for a whole company or one part of one. You tell it what kind of group you are, and it shows which capabilities apply to you.
 
@@ -14,6 +14,15 @@ Use it for a whole company or one part of one. You tell it what kind of group yo
 - **Checks**: find gaps and clashing choices in your answers, and show your model on one page.
 
 It explains choices. It does not recommend products, and it is not legal advice. Laws and tools change, so check anything that matters to you against its source.
+
+## What it leaves out
+
+The kit covers building, running, governing and staffing digital products. It leaves out what any business needs, with or without a digital product:
+
+- Bookkeeping, cash, payroll and company tax. Sales tax on what the product sells is in Billing and payments.
+- Insurance.
+- Marketing as a function: advertising, brand, the company name and trademarks. Launching a product and its website are in.
+- Rights to the pictures, fonts and text a product uses. Code licenses and AI output are in.
 
 ## See it
 

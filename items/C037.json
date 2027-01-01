@@ -24,7 +24,7 @@
    "A filter or notice for suggestions that match public code, for example in GitHub Copilot"
   ],
   "open_source": [],
-  "decision": "Choose which rules for AI coding tools are locked centrally and which each project may set. The usual default is to lock the important ones: approved tools and account types, off-limits files and secrets, no direct pushes, the same review as human code, and a rule for code that matches public code. If a tool has no central settings, use a shared settings file in each repo. The tradeoff: tight limits lower the risk but slow experiments, so keep a sandbox with looser rules."
+  "decision": "Choose which rules for AI coding tools are locked centrally and which each project may set. Also choose what the team does when its AI tool is down, is withdrawn, or changes its price or terms: a second approved tool, or working without one for a time. The usual default is to lock the important ones: approved tools and account types, off-limits files and secrets, no direct pushes, the same review as human code, and a rule for code that matches public code. If a tool has no central settings, use a shared settings file in each repo. The tradeoff: tight limits lower the risk but slow experiments, so keep a sandbox with looser rules."
  },
  "explainer": {
   "setting": "neutral",
@@ -200,7 +200,8 @@
     "What if the tool has no check for public code? Even in Copilot, some features cannot block a match. Tell agents not to copy from outside projects, and have reviewers ask where long blocks came from.",
     "Who owns code an agent wrote? The vendor's terms usually give you whatever rights the vendor has, but copyright law may not protect code that no person shaped. So you may use it, but may not be able to stop others from using it. Ask legal counsel if the code is what you sell (12.7).",
     "What if someone wants an unapproved tool? It needs a security review first, including where it sends code and data.",
-    "What if a page the [[ai-coding-agent|agent]] reads contains hidden instructions? It may follow them, so limit what it can reach (11.5)."
+    "What if a page the [[ai-coding-agent|agent]] reads contains hidden instructions? It may follow them, so limit what it can reach (11.5).",
+    "What if the approved tool is down, is withdrawn, or changes its price or terms? The policy says which: a second approved tool kept ready, or working without one for a time. A second tool costs money and a second set of settings. Working without one only holds if people can still do the work by hand (9.2)."
    ]
   },
   "when": {
@@ -380,6 +381,10 @@
    {
     "date": "2026-12-31",
     "change": "Reworded 'the public' where it meant the people who use the product, so it reads true for a company too"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Asks what the team does when its AI tool is down, withdrawn, or changes price or terms"
    }
   ]
  },
@@ -423,7 +428,8 @@
   "key_questions": [
    "Which AI coding tools may we use, and on what code?",
    "What must never be pasted into them?",
-   "May our tools suggest code that matches public code, and who checks the license?"
+   "May our tools suggest code that matches public code, and who checks the license?",
+   "What do we do on a day the AI tool is down, or if it is withdrawn or its terms change?"
   ],
   "signs": [
    "Everyone knows the approved tools and limits",
@@ -438,7 +444,7 @@
   "in_place": [
    {
     "kind": "Written rule",
-    "text": "A one-page policy, approved by the security lead. It names the approved tools, who may use them, on which code and data, how work is reviewed, and what to do about code that matches public code."
+    "text": "A one-page policy, approved by the security lead. It names the approved tools, who may use them, on which code and data, how work is reviewed, what to do about code that matches public code, and what the team does when a tool is down or withdrawn."
    },
    {
     "kind": "Setting",

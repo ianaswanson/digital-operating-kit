@@ -28,7 +28,7 @@
    "Trivy (Apache 2.0), container and infrastructure scanning",
    "Checkov (Apache 2.0), infrastructure as code checks"
   ],
-  "decision": "Choose which security standard services are checked against, how strict a level each one needs, and who may accept a risk. The usual default for web apps is OWASP ASVS, at Level 2 for anything with sign-in or personal data and Level 1 otherwise, with automated checks in the pipeline and a security review before launch. Risks left open go on one list, each with an owner and a review date. The tradeoff: a higher level closes more gaps but takes days of work per service, and automated checks run on every change but catch less than a person does."
+  "decision": "Choose which security standard services are checked against, how strict a level each one needs, and who may accept a risk. Also choose who reports on security to the group's leaders, how often, and with which few numbers. The usual default for web apps is OWASP ASVS, at Level 2 for anything with sign-in or personal data and Level 1 otherwise, with automated checks in the pipeline and a security review before launch. Risks left open go on one list, each with an owner and a review date. The tradeoff: a higher level closes more gaps but takes days of work per service, and automated checks run on every change but catch less than a person does."
  },
  "explainer": {
   "setting": "neutral",
@@ -373,6 +373,10 @@
    {
     "date": "2026-12-30",
     "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Asks who reports on security to the group's leaders, how often, and with which few numbers"
    }
   ]
  },
@@ -416,7 +420,8 @@
   "key_questions": [
    "Which security standard do we check against, and at what level?",
    "Who reviews the results?",
-   "Which risks have we accepted, who owns each, and when do we look again?"
+   "Which risks have we accepted, who owns each, and when do we look again?",
+   "Who reports on security to the group's leaders, how often, and with which few numbers?"
   ],
   "signs": [
    "Each service is checked against the baseline",
@@ -432,7 +437,7 @@
   "in_place": [
    {
     "kind": "Written rule",
-    "text": "Which security standard services are checked against, how the data a service holds sets its level, and who may accept a risk."
+    "text": "Which security standard services are checked against, how the data a service holds sets its level, who may accept a risk, and who reports on security to the group's leaders, how often and with which numbers."
    },
    {
     "kind": "Record",

@@ -1,6 +1,7 @@
 """Write small redirect pages so no old link breaks.
 
   explain/3-17.html  -> explain/C052.html        current display number (links shared before 22 Dec 2026)
+                     Items added after that date never had a number link, so they get none.
   explain/3-9.html   -> the item that holds 3.9 now, or the one it moved to
   explain/C031.html  for a merged, split or retired item: a short note, with links to what replaced it
 """
@@ -12,6 +13,7 @@ from lib.items import load_all, active, page_name
 
 E = html.escape
 OUT = ROOT / 'site/explain'
+NUMBER_LINKS_UNTIL = '2026-12-22'
 
 
 def redirect(target, label):
@@ -48,7 +50,8 @@ def resolve(d, by_id, seen=()):
 def main():
     items = load_all()
     by_id = {d['id']: d for d in items}
-    act = active(items)
+    # Number links were shared only before 22 Dec 2026. An item added later has none to keep alive.
+    act = [d for d in active(items) if d['lifecycle']['history'][0]['date'] <= NUMBER_LINKS_UNTIL]
     taken = {page_name(d['number']) for d in act}
     n = 0
     for d in act:                                     # current number -> canonical page
