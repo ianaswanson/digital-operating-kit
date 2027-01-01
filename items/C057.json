@@ -33,7 +33,7 @@
   "nid": "4.4",
   "name": "Release pipeline with approval",
   "what": {
-   "answer": "A release [[pipeline|pipeline]] puts a change into production automatically once it has passed peer review and all checks, runs a quick [[smoke-test|smoke test]] on the new version, and keeps customers on the old version if the test fails.",
+   "answer": "A release [[pipeline|pipeline]] puts a change into production automatically once it has passed peer review and all checks, runs a quick [[smoke-test|smoke test]] on the new version, and keeps users on the old version if the test fails.",
    "category": "It is a practice and a set of workflows in a [[github-actions|CI service]] such as GitHub Actions, GitLab CI/CD or CircleCI. It is the second half of the delivery [[pipeline|pipeline]], after [[ci|continuous integration]]. The approval is the reviewed, green [[pull-request|pull request]], not a separate sign-off meeting.",
    "analogy": "It is like a well-run kitchen pass: the head chef checks each plate once before it leaves, and a server who sees something wrong at the table brings it straight back.",
    "analogy_breaks": "A kitchen cannot un-serve a meal, but a release can be pulled back in seconds, which is why fast rollback can replace slow sign-offs."
@@ -72,10 +72,10 @@
    "answer": "Without it, releases wait for manual sign-offs that slow everything down without making it safer, so changes pile up into big, risky releases done by hand.",
    "paragraphs": [
     "Many organizations add a manager's or board's approval before each production release. It feels safe. Research says otherwise. Google's [[dora|DORA]] program found that heavyweight external approval slows delivery and found no evidence that it lowers the rate of failed changes. Slow approvals push teams to bundle many changes together, and big batches fail more often and are harder to untangle.",
-    "This [[pipeline|pipeline]] puts the safety where it works. A teammate reviews the code. Automated checks prove it builds and passes tests. The [[pipeline|pipeline]] deploys the same build that passed staging, then checks the new version with a [[smoke-test|smoke test]] before customers reach it. If the [[smoke-test|smoke test]] fails, customers stay on the previous version. If a problem shows up later, traffic goes back in one step. Each release is small, so each failure is small and easy to explain."
+    "This [[pipeline|pipeline]] puts the safety where it works. A teammate reviews the code. Automated checks prove it builds and passes tests. The [[pipeline|pipeline]] deploys the same build that passed staging, then checks the new version with a [[smoke-test|smoke test]] before users reach it. If the [[smoke-test|smoke test]] fails, users stay on the previous version. If a problem shows up later, traffic goes back in one step. Each release is small, so each failure is small and easy to explain."
    ],
    "gains": [
-    "Changes reach riders and customers in hours, not weeks",
+    "Changes reach users in hours, not weeks",
     "Small releases fail less often and are easier to fix",
     "A failed release is reversed automatically, often before anyone notices",
     "Every release has a clear record: who reviewed, which checks, which build"
@@ -89,7 +89,7 @@
    "after": "Each change ships on its own the day it is approved, and a bad one rolls itself back in three minutes."
   },
   "who": {
-   "answer": "The tech lead decides what counts as approval, the platform lead builds the [[pipeline|pipeline]], developers trigger it by merging, reviewers approve each change, and the business sees faster, steadier releases.",
+   "answer": "The tech lead decides what counts as approval, the platform lead builds the [[pipeline|pipeline]], developers trigger it by merging, reviewers approve each change, and the business owner sees faster, steadier releases.",
    "personas": [
     {
      "role": "Platform lead",
@@ -129,7 +129,7 @@
    ]
   },
   "how": {
-   "answer": "Merging a reviewed, green [[pull-request|pull request]] starts a workflow that deploys the tested build to staging, then to production as a new [[revision|revision]] with no traffic, runs [[smoke-test|smoke tests]] on it, and moves customers over only if they pass.",
+   "answer": "Merging a reviewed, green [[pull-request|pull request]] starts a workflow that deploys the tested build to staging, then to production as a new [[revision|revision]] with no traffic, runs [[smoke-test|smoke tests]] on it, and moves users over only if they pass.",
    "zones": [
     "Source host",
     "Staging",
@@ -198,13 +198,13 @@
     "Merging to main starts the release workflow automatically. Nobody runs commands by hand. Releases run one at a time, in order, so two quick merges cannot overwrite each other.",
     "The workflow deploys the exact build that passed [[ci|continuous integration]], labeled with its commit ID, to staging.",
     "Automated browser tests, written with [[playwright|Playwright]], walk through the main user journeys in staging.",
-    "If they pass, the same build goes to production as a new [[revision|revision]] on the hosting platform, at first receiving no customer traffic.",
+    "If they pass, the same build goes to production as a new [[revision|revision]] on the hosting platform, at first receiving no user traffic.",
     "A [[smoke-test|smoke test]] calls a few key pages and a health endpoint, an address that reports whether the app is working, on the new [[revision|revision]].",
     "If the [[smoke-test|smoke test]] passes, traffic moves to the new [[revision|revision]], and the old one stays ready for a while. Riskier changes go to a small share of traffic first, called a canary release. The team or the workflow watches error rates as traffic grows, because some faults only show with real users.",
     "If the [[smoke-test|smoke test]] fails, or errors climb after traffic moves, the workflow keeps or sends traffic back to the old [[revision|revision]] and alerts the team. Platforms without [[revision|revisions]] get the same effect with a [[blue-green|blue-green]] swap back."
    ],
    "edge_cases": [
-    "What if the company requires a change record? The [[pipeline|pipeline]] can open the record automatically with links to the review and test results, so the paperwork comes from evidence rather than a meeting.",
+    "What if the organization requires a change record? The [[pipeline|pipeline]] can open the record automatically with links to the review and test results, so the paperwork comes from evidence rather than a meeting.",
     "What if the change includes a database update? Rolling back code is easy, but rolling back data is not, so database changes follow their own expand-then-contract steps.",
     "What if the team wants a person to press go for some releases? A [[github-environment|deployment environment]] can require a reviewer, though some hosts limit this to higher plans. The team can also simply delay merging."
    ]
@@ -215,7 +215,7 @@
     "Web products and APIs on a container or app hosting platform",
     "Teams shipping small changes several times a week",
     "Products with good automated tests on key journeys",
-    "Fixes that customers or the business are waiting for"
+    "Fixes that users or the business owner are waiting for"
    ],
    "nofit": [
     "Changes that cannot be undone, such as a one-way data migration",
@@ -225,12 +225,12 @@
    "alternative": "For date-bound or irreversible changes, teams merge early behind a [[feature-flag|feature flag]] and switch it on at the agreed moment, or schedule a reviewed manual step. Installed apps follow mobile app releases (4.14)."
   },
   "example": {
-   "answer": "A Larkway release that would have broken the business invoice page was stopped before any customer saw it, and the fixed version shipped the same afternoon.",
+   "answer": "A Larkway release that would have broken the business invoice page was stopped before any user saw it, and the fixed version shipped the same afternoon.",
    "story": [
     "Nadia, who runs Larkway for Business, asks for a clearer message when a travel manager downloads the monthly invoice for a month with no rides. Jess, a developer, makes the change, Omar approves it, and all checks pass at 10am.",
     "The merge starts the release. Staging tests pass. The new [[revision|revision]] starts in production with no traffic, and the [[smoke-test|smoke test]] tries the invoice page. It returns an error: a setting for the new message is missing in production.",
-    "The workflow keeps all traffic on the old [[revision|revision]] and posts an alert in the team channel. No customer sees the error. Jess adds the missing setting through a new [[pull-request|pull request]], which ships at 1pm and passes.",
-    "At the monthly review, the team counts 46 releases. Two were stopped by the [[smoke-test|smoke test]] before customers saw them, and one was rolled back after traffic had moved. The team counts only that last one as a failed change in its [[dora|DORA]] measures.",
+    "The workflow keeps all traffic on the old [[revision|revision]] and posts an alert in the team channel. No user sees the error. Jess adds the missing setting through a new [[pull-request|pull request]], which ships at 1pm and passes.",
+    "At the monthly review, the team counts 46 releases. Two were stopped by the [[smoke-test|smoke test]] before users saw them, and one was rolled back after traffic had moved. The team counts only that last one as a failed change in its [[dora|DORA]] measures.",
     "With a sign-off meeting every two weeks, the message change would have waited ten days and shipped with twenty others, and the missing setting would have broken invoices for every business customer until someone traced it."
    ],
    "timeline": [
@@ -374,6 +374,10 @@
    {
     "date": "2027-01-01",
     "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: organization, group, team, user, customer and requester each have one meaning."
    }
   ]
  },
@@ -440,11 +444,11 @@
    },
    {
     "kind": "Setting",
-    "text": "A smoke test tries a few key pages on each new version, before customers reach it where the platform allows. If it fails, customers stay on the old version or go back to it, and the team gets an alert."
+    "text": "A smoke test tries a few key pages on each new version, before users reach it where the platform allows. If it fails, users stay on the old version or go back to it, and the team gets an alert."
    },
    {
     "kind": "Setting",
-    "text": "One step sends customers back to the previous version (4.5)."
+    "text": "One step sends users back to the previous version (4.5)."
    },
    {
     "kind": "Routine",
@@ -452,7 +456,7 @@
    }
   ],
   "status": {
-   "have": "Once approved, every release deploys itself, using the build that was tested. A smoke test runs each time, and a failure keeps customers on the old version or sends them back. Risky changes go out gradually.",
+   "have": "Once approved, every release deploys itself, using the build that was tested. A smoke test runs each time, and a failure keeps users on the old version or sends them back. Risky changes go out gradually.",
    "partial": "Only some of this works: approval is agreed but people still deploy by hand, there is no smoke test or quick way back, or risky changes reach everyone at once.",
    "missing": "Releases go out by hand, with no agreed approval and no check afterward."
   },
@@ -469,7 +473,7 @@
    },
    {
     "look_at": "Releases and failures",
-    "how": "Count last month's releases, and how many caused a problem after customers reached them.",
+    "how": "Count last month's releases, and how many caused a problem after users reached them.",
     "when": "Monthly"
    }
   ],

@@ -12,10 +12,10 @@
  "notes": "",
  "risk": {
   "level": "High",
-  "text": "When the model is down or wrong, the customer-facing product breaks outright instead of failing safely."
+  "text": "When the model is down or wrong, the external product breaks outright instead of failing safely."
  },
  "card": {
-  "story": "As a customer, I want the product to still work, or fail clearly, when the AI is down or wrong so that I am never stuck with no answer.",
+  "story": "As a user, I want the product to still work, or fail clearly, when the AI is down or wrong so that I am never stuck with no answer.",
   "description": "A fallback is what happens when the model is slow, unavailable or produces bad output. Options include a backup model, a simpler non-AI path, or a clear message pointing to a person.",
   "common": [
    "Backup model deployment or second region",
@@ -25,14 +25,14 @@
    "OpenFeature (Apache 2.0) as a vendor-neutral flag SDK",
    "Unleash (AGPL v3 since version 8; official Docker images stay Apache 2.0) as a self-hosted flag service"
   ],
-  "decision": "Choose what users get when the AI is down or wrong: a backup model, a simpler path without AI, or a clear message and a person. The usual default for a customer-facing feature is a time limit, output checks, an off switch and a tested non-AI path, such as a form or a person, with a backup model or region where downtime is costly. Internal tools can often just show a message. The tradeoff: a second model keeps the feature running, but it costs more and needs its own evals."
+  "decision": "Choose what users get when the AI is down or wrong: a backup model, a simpler path without AI, or a clear message and a person. The usual default for an external feature is a time limit, output checks, an off switch and a tested non-AI path, such as a form or a person, with a backup model or region where downtime is costly. Internal tools can often just show a message. The tradeoff: a second model keeps the feature running, but it costs more and needs its own evals."
  },
  "explainer": {
   "setting": "neutral",
   "nid": "12.4",
   "name": "Fallback when AI fails",
   "what": {
-   "answer": "A fallback is the planned thing a product does when its AI model is slow, unavailable or giving bad answers, so customers still get a working product or a clear route to a person.",
+   "answer": "A fallback is the planned thing a product does when its AI model is slow, unavailable or giving bad answers, so users still get a working product or a clear route to a person.",
    "category": "It is a design and operations pattern. It is built from a [[feature-flag|feature flag]] that can switch the AI off, a [[gateway|gateway]] that can send calls to a backup model, and a simple non-AI path. It sits next to the incident process and the AI monitoring that detects the failure.",
    "analogy": "It is like a traffic signal that switches to flashing red when its controller fails: the intersection still works, more slowly, instead of going dark.",
    "analogy_breaks": "A dead signal is obvious, but an AI that is up and giving wrong answers looks healthy, so the fallback also needs a person or a quality check able to trigger it."
@@ -41,7 +41,7 @@
    "center": "AI fallback",
    "boxes": [
     {
-     "label": "Customer app",
+     "label": "User app",
      "relation": "calls the AI",
      "side": "left"
     },
@@ -68,16 +68,16 @@
    ]
   },
   "why": {
-   "answer": "Without a fallback, the customer-facing product breaks outright when the model goes down, slows to a crawl, or starts answering badly.",
+   "answer": "Without a fallback, the external product breaks outright when the model goes down, slows to a crawl, or starts answering badly.",
    "paragraphs": [
-    "AI models fail in more ways than ordinary services. The provider can have an outage. The team can hit its [[rate-limit|rate limit]] on a busy day. A model version can be retired: on Anthropic's API, for example, requests to a retired model simply fail, after at least 60 days' notice that is easy to miss. Or the model can stay up while a bad change makes it confidently wrong. Each one leaves a customer staring at an error or, worse, a wrong answer.",
+    "AI models fail in more ways than ordinary services. The provider can have an outage. The team can hit its [[rate-limit|rate limit]] on a busy day. A model version can be retired: on Anthropic's API, for example, requests to a retired model simply fail, after at least 60 days' notice that is easy to miss. Or the model can stay up while a bad change makes it confidently wrong. Each one leaves a user staring at an error or, worse, a wrong answer.",
     "A fallback decides in advance what happens instead. Sometimes a second model or region can take over. Sometimes the right move is to turn the AI off and use the simple rule or form that existed before. Either way, the product fails safely: it gets less clever, not broken, and it tells people how to reach a person."
    ],
    "gains": [
     "A model outage becomes a slower product, not a dead one",
     "Staff can switch the AI off in seconds without a release",
     "Retired model versions do not cause surprise errors",
-    "Customers always have a non-AI route"
+    "Users always have a non-AI route"
    ],
    "costs": [
     "A backup model or region costs money and must also be tested",
@@ -88,7 +88,7 @@
    "after": "The gateway moves calls to a backup, and when that is busy too, the app prices rides with the old fixed rate table."
   },
   "who": {
-   "answer": "The product lead decides what users get when the AI fails, the tech lead designs and builds it, the person on call triggers it, and customers rely on it without knowing it exists.",
+   "answer": "The product lead decides what users get when the AI fails, the tech lead designs and builds it, the person on call triggers it, and users rely on it without knowing it exists.",
    "personas": [
     {
      "role": "Tech lead",
@@ -108,11 +108,11 @@
      "role": "Product lead",
      "icon": "flag",
      "interaction": "decides what the degraded product looks like",
-     "cares": "That the fallback still meets customers' needs.",
+     "cares": "That the fallback still meets users' needs.",
      "frequency": "Before launch"
     },
     {
-     "role": "Users and customers",
+     "role": "Users",
      "icon": "globe",
      "interaction": "never sees it but feels it when it fails",
      "cares": "Getting a price and a booking, even a plainer one.",
@@ -123,7 +123,7 @@
   "how": {
    "answer": "Calls go through a gateway that retries a backup model when the primary errors, a feature flag can turn AI off entirely, and the app then uses a non-AI path and a contact route.",
    "zones": [
-    "Customer app",
+    "User app",
     "AI gateway",
     "Models"
    ],
@@ -184,21 +184,21 @@
     "The call goes to the [[gateway|gateway]], which holds a list of model deployments in priority order.",
     "The app waits only a set time, such as ten seconds, for an answer. If the primary is too slow, returns errors or sends a rate-limit response, a [[circuit-breaker|circuit breaker]] rule stops sending it traffic for a set time.",
     "Calls move to the next deployment in the list, often the same model in another region or on another cloud, so answers stay consistent.",
-    "If every model fails or takes too long, the app moves to the non-AI path by itself: it prices rides from the fixed rate table it used before AI. If the models answer but the answers are bad, the person on call turns the flag off and customers get the same path.",
+    "If every model fails or takes too long, the app moves to the non-AI path by itself: it prices rides from the fixed rate table it used before AI. If the models answer but the answers are bad, the person on call turns the flag off and users get the same path.",
     "In every state, the app shows a way to reach a person."
    ],
    "edge_cases": [
-    "What if the model is up but wrong? Simple output checks, such as rejecting a price far outside the normal range, can trigger the fallback automatically. For subtler errors, monitoring and customer feedback prompt a person to flip the flag.",
-    "What if the backup is a different model, region or provider? Run the eval suite on it too, and check first that the contract and privacy promises let customer data go there. An outage does not suspend them.",
+    "What if the model is up but wrong? Simple output checks, such as rejecting a price far outside the normal range, can trigger the fallback automatically. For subtler errors, monitoring and user feedback prompt a person to flip the flag.",
+    "What if the backup is a different model, region or provider? Run the eval suite on it too, and check first that the contract and privacy promises let user data go there. An outage does not suspend them.",
     "How does the team know the fallback works? It turns the AI off on purpose, first in a test environment and then at a quiet time, and checks that people can still finish the task.",
     "What about payments, maps or sign-in? Those are covered in When something you depend on fails (3.21)."
    ]
   },
   "when": {
-   "answer": "Every customer-facing AI feature needs a fallback before launch; internal tools can usually accept a simple error message.",
+   "answer": "Every external AI feature needs a fallback before launch; internal tools can usually accept a simple error message.",
    "fit": [
-    "Customer chat assistants and lookups",
-    "AI steps inside a flow customers must complete, such as booking or checkout",
+    "Chat assistants and lookups for outside users",
+    "AI steps inside a flow users must complete, such as booking or checkout",
     "Features with busy days, such as holidays or big events",
     "Any feature tied to a model version with a retirement date"
    ],
@@ -311,6 +311,10 @@
    {
     "date": "2027-01-01",
     "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: organization, group, team, user, customer and requester each have one meaning."
    }
   ]
  },
@@ -390,8 +394,8 @@
    }
   ],
   "status": {
-   "have": "Each customer-facing AI feature has a time limit, output checks, an off switch and a tested way to carry on without AI, even if that is a person. Users are told when it is in use. Internal tools show a clear message.",
-   "partial": "A fallback is planned or built, but it is untested, lacks one of these parts, handles a model that is down but not one that is wrong, or leaves out some customer-facing features.",
+   "have": "Each external AI feature has a time limit, output checks, an off switch and a tested way to carry on without AI, even if that is a person. Users are told when it is in use. Internal tools show a clear message.",
+   "partial": "A fallback is planned or built, but it is untested, lacks one of these parts, handles a model that is down but not one that is wrong, or leaves out some external features.",
    "missing": "Nobody has decided what happens when the model fails, so the feature breaks or shows an error."
   },
   "proof": [
@@ -407,7 +411,7 @@
    },
    {
     "look_at": "The last real failure",
-    "how": "Read the incident note. Count the minutes customers had no working product, and compare what they saw with the plan. If there was none, use the last test.",
+    "how": "Read the incident note. Count the minutes users had no working product, and compare what they saw with the plan. If there was none, use the last test.",
     "when": "After each failure, or every 3 months"
    }
   ],

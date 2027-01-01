@@ -15,7 +15,7 @@
   "text": "A regional cloud outage takes products down with no plan, so recovery is improvised and takes days."
  },
  "card": {
-  "story": "As a product lead, I want a written plan for losing a region or a cloud service so that we know how long recovery takes and customers get an honest answer.",
+  "story": "As a product lead, I want a written plan for losing a region or a cloud service so that we know how long recovery takes and users get an honest answer.",
   "description": "A disaster recovery plan sets how much data the team can afford to lose and how fast each product must return. It then names the steps, such as restoring to another region, and is tested.",
   "common": [
    "Recovery time and recovery point objectives (RTO and RPO) per product",
@@ -62,15 +62,15 @@
     },
     {
      "label": "Status page",
-     "relation": "tells customers",
+     "relation": "tells users",
      "side": "right"
     }
    ]
   },
   "why": {
-   "answer": "Without it, a large outage turns into hours of improvised decisions under pressure, nobody knows what customers were promised, and the recovery may lose more data than anyone expected.",
+   "answer": "Without it, a large outage turns into hours of improvised decisions under pressure, nobody knows what users were promised, and the recovery may lose more data than anyone expected.",
    "paragraphs": [
-    "Everyday problems, like a bad deploy or a deleted file, are handled by rollbacks and backups. A disaster is bigger: a whole cloud [[region|region]] has trouble, a cloud service is down for a day, or ransomware locks a database. In those moments people need to know, in advance, whether to wait or to move, who decides, and what to tell customers.",
+    "Everyday problems, like a bad deploy or a deleted file, are handled by rollbacks and backups. A disaster is bigger: a whole cloud [[region|region]] has trouble, a cloud service is down for a day, or ransomware locks a database. In those moments people need to know, in advance, whether to wait or to move, who decides, and what to tell users.",
     "The plan starts with two numbers agreed with the business owner. [[rto|RTO]] is how long the product may be down. [[rpo|RPO]] is how much recent data it may lose, measured in time. A booking product might accept four hours down and one hour of lost data. A help page might accept a day. Those numbers decide how much to spend, from simply restoring backups in another region to running a second copy all the time."
    ],
    "gains": [
@@ -88,13 +88,13 @@
    "after": "The on-call lead opens the plan, sees the four-hour target, and starts the documented restore in the second region."
   },
   "who": {
-   "answer": "The product lead decides the targets, the business owner approves them, the platform lead designs and drills the recovery, the person on call follows it, and customers feel the result.",
+   "answer": "The product lead decides the targets, the business owner approves them, the platform lead designs and drills the recovery, the person on call follows it, and users feel the result.",
    "personas": [
     {
      "role": "Product lead",
      "icon": "person",
      "interaction": "decides the recovery targets for each product",
-     "cares": "That promises to customers are honest.",
+     "cares": "That promises to users are honest.",
      "frequency": "Yearly per product"
     },
     {
@@ -122,7 +122,7 @@
      "role": "Communications",
      "icon": "chat",
      "interaction": "uses the plan's message templates in an outage",
-     "cares": "Telling customers something accurate, quickly.",
+     "cares": "Telling users something accurate, quickly.",
      "frequency": "Each major outage"
     }
    ]
@@ -201,7 +201,7 @@
    ]
   },
   "when": {
-   "answer": "Every product in production needs at least a short plan, with more investment for products customers depend on at urgent or time-bound moments.",
+   "answer": "Every product in production needs at least a short plan, with more investment for products users depend on at urgent or time-bound moments.",
    "fit": [
     "Products with deadlines, such as a booked airport ride",
     "Products holding data that cannot be recreated",
@@ -338,6 +338,10 @@
    {
     "date": "2027-01-01",
     "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: organization, group, team, user, customer and requester each have one meaning."
    }
   ]
  },

@@ -69,14 +69,14 @@
    ]
   },
   "why": {
-   "answer": "Without a target, nobody can say whether a product is reliable enough, so the team either chases perfection it cannot afford or keeps shipping features while customers quietly suffer.",
+   "answer": "Without a target, nobody can say whether a product is reliable enough, so the team either chases perfection it cannot afford or keeps shipping features while users quietly suffer.",
    "paragraphs": [
     "\"The app should always work\" sounds right but is not a goal anyone can meet or measure. Every system fails sometimes. Without a number, every outage feels like a crisis and every quiet month feels like success, even if the app was slow the whole time.",
     "A target turns reliability into a shared, measured decision. The business owner and the team agree on what good enough looks like. The [[error-budget|error budget]] then guides choices. Plenty of budget left means the team can take risks and ship. Budget nearly spent means reliability work moves to the top of the backlog, as agreed in an [[error-budget-policy|error budget policy]]."
    ],
    "gains": [
     "A clear, agreed answer to \"is it reliable enough?\"",
-    "Alerts tied to what customers feel, not internal noise",
+    "Alerts tied to what users feel, not internal noise",
     "An objective reason to pause features for reliability work",
     "Support hours sized to the real need"
    ],
@@ -85,8 +85,8 @@
     "Measuring it well takes monitoring work per product",
     "A target nobody acts on is just another dashboard"
    ],
-   "before": "After every outage, the business asks for \"100 percent uptime\" and the team cannot say no or yes.",
-   "after": "The business and team agree 99.5 percent, see it was 99.7 last month, and decide together what to do with the margin."
+   "before": "After every outage, the business owner asks for \"100 percent uptime\" and the team cannot say no or yes.",
+   "after": "The business owner and the team agree 99.5 percent, see it was 99.7 last month, and decide together what to do with the margin."
   },
   "who": {
    "answer": "The product lead decides the targets, each business owner approves the one for their product, the platform lead does the work of measuring them, and developers plan around the [[error-budget|error budget]].",
@@ -102,7 +102,7 @@
      "role": "Platform lead",
      "icon": "chart",
      "interaction": "builds the measures and the budget dashboard",
-     "cares": "That the number really reflects what customers experience.",
+     "cares": "That the number really reflects what users experience.",
      "frequency": "Weekly"
     },
     {
@@ -116,7 +116,7 @@
      "role": "Business owner",
      "icon": "building",
      "interaction": "approves the goal for their product",
-     "cares": "A plain promise they can explain to customers and to leadership.",
+     "cares": "A plain promise they can explain to users and to leadership.",
      "frequency": "Once a year"
     }
    ]
@@ -180,7 +180,7 @@
     }
    ],
    "walk": [
-    "The team picks a journey customers care about, such as booking a business airport ride, rather than an internal component.",
+    "The team picks a journey users care about, such as booking a business airport ride, rather than an internal component.",
     "They define the [[sli|SLI]] as a ratio: good events divided by all events. A good event might be a booking request that succeeds and responds within two seconds.",
     "The product lead sets the [[slo|SLO]], the share of good events required over a rolling 30-day window, and the business owner approves it. 100 percent is never the goal, because it leaves no room for change.",
     "Monitoring counts good and total events continuously.",
@@ -189,8 +189,8 @@
     "An [[error-budget-policy|error budget policy]], agreed in advance by the product lead, developers and owner, says what happens when the budget is spent, such as pausing feature releases until reliability recovers."
    ],
    "edge_cases": [
-    "What if the outage was caused by an outside service such as a payment or maps provider? It still counts, because customers felt it. The fix might be a better fallback rather than better code.",
-    "What if the business wants 99.99 percent? That allows about four minutes of failure a month, which needs round-the-clock staff the team may not have. The target and the staffing must match.",
+    "What if the outage was caused by an outside service such as a payment or maps provider? It still counts, because users felt it. The fix might be a better fallback rather than better code.",
+    "What if the business owner wants 99.99 percent? That allows about four minutes of failure a month, which needs round-the-clock staff the team may not have. The target and the staffing must match.",
     "What if a business customer wants a guarantee in the contract? That is a service level agreement (SLA), a promise that usually pays credits when broken. It is normally looser than the internal target, for example 99 percent against 99.5, so the team has a warning before it owes money."
    ]
   },
@@ -338,6 +338,10 @@
    {
     "date": "2027-01-01",
     "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: organization, group, team, user, customer and requester each have one meaning."
    }
   ]
  },

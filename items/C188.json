@@ -66,9 +66,9 @@
    ]
   },
   "why": {
-   "answer": "Without it, a fixed bug can return months later through an unrelated change, and the team pays to find and fix the same problem twice, usually after customers report it again.",
+   "answer": "Without it, a fixed bug can return months later through an unrelated change, and the team pays to find and fix the same problem twice, usually after users report it again.",
    "paragraphs": [
-    "A [[regression|regression]] is something that used to work and stopped working. Bugs that were fixed once are a common source, because the code around them keeps changing. A later refactor, a library update or an AI agent tidying up can undo a fix nobody remembers. Without a test, the only alarm is a customer or a support agent noticing.",
+    "A [[regression|regression]] is something that used to work and stopped working. Bugs that were fixed once are a common source, because the code around them keeps changing. A later refactor, a library update or an AI agent tidying up can undo a fix nobody remembers. Without a test, the only alarm is a user or a support agent noticing.",
     "Writing the test first has a second benefit. It proves the developer has reproduced the bug. A fix made without a failing test is a guess that the right thing was changed. Anthropic's guidance for Claude Code gives this exact pattern as an example: ask the agent to write a failing test that reproduces the bug, then fix it."
    ],
    "gains": [
@@ -107,10 +107,10 @@
      "icon": "phone",
      "interaction": "files the bug with steps to reproduce",
      "cares": "Not handling the same complaint twice.",
-     "frequency": "Each customer-reported bug"
+     "frequency": "Each user-reported bug"
     },
     {
-     "role": "Users and customers",
+     "role": "Users",
      "icon": "person",
      "interaction": "never sees it but feels it when it fails",
      "cares": "A pickup at the time they booked.",
@@ -186,7 +186,7 @@
    "walk": [
     "A bug arrives with steps to reproduce: a ride scheduled for the morning after a daylight saving clock change shows the wrong pickup time.",
     "Before touching the fix, the developer writes a test using exactly those conditions. It should be the smallest test that shows the bug, usually a [[unit-test|unit test]], since lower-level tests are faster and easier to read.",
-    "They run it and it fails, with the same wrong time the customer saw. A test that passes at this point is not testing the bug.",
+    "They run it and it fails, with the same wrong time the user saw. A test that passes at this point is not testing the bug.",
     "Only now do they fix the code.",
     "They run the test again and it passes. They run the whole suite to make sure the fix broke nothing else.",
     "The [[pull-request|pull request]] links the bug issue and names the test. The [[pr-template|pull request template]] has a line: 'Bug fixes: regression test added'.",
@@ -203,7 +203,7 @@
    "answer": "It applies to almost every bug fix in code the team maintains.",
    "fit": [
     "Bugs in business rules, dates, money or prices",
-    "Bugs reported by customers or support",
+    "Bugs reported by users or support",
     "Any fix made by an AI agent",
     "Bugs in code that changes often"
    ],
@@ -334,6 +334,10 @@
    {
     "date": "2026-12-25",
     "change": "Merged into C177 (13.1): The testing standard already asks for a test with every fixed bug; one item now holds the rule and its details"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: organization, group, team, user, customer and requester each have one meaning."
    }
   ]
  },

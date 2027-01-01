@@ -24,7 +24,7 @@
    "Data governance working group"
   ],
   "open_source": [],
-  "decision": "Choose who owns each dataset. The usual default is an owner who leads the part of the business the data describes, and a steward on or near the data team who handles quality and questions, both recorded in the catalog, or in a shared list until there is one. No dataset is published or shared without them. The tradeoff: business leaders may resist the role, so keep it to decisions about use, level and retirement, not daily work."
+  "decision": "Choose who owns each dataset. The usual default is an owner who leads the part of the organization the data describes, and a steward on or near the data team who handles quality and questions, both recorded in the catalog, or in a shared list until there is one. No dataset is published or shared without them. The tradeoff: business leaders may resist the role, so keep it to decisions about use, level and retirement, not daily work."
  },
  "explainer": {
   "setting": "neutral",
@@ -70,7 +70,7 @@
    "answer": "Without it, when a dataset is wrong or stale, nobody is responsible for fixing it, and nobody can say yes or no to a new use.",
    "paragraphs": [
     "An analyst finds that last month's airport trip counts look half as large as the month before. Who can confirm whether the data broke or demand really fell? Who decides whether a business customer may see the numbers? On many teams the honest answer is 'whoever built the pipeline, and they left'. Questions bounce around for weeks.",
-    "Naming an owner and a [[data-steward|steward]] ends that. The owner, usually someone in the part of the business that the data describes, makes the decisions: who can use it, what level it is, when it is retired. The [[data-steward|steward]], often on the data team, handles the daily care: checks, fixes and questions. Both names live in the catalog, so anyone can find them."
+    "Naming an owner and a [[data-steward|steward]] ends that. The owner, usually someone in the part of the organization that the data describes, makes the decisions: who can use it, what level it is, when it is retired. The [[data-steward|steward]], often on the data team, handles the daily care: checks, fixes and questions. Both names live in the catalog, so anyone can find them."
    ],
    "gains": [
     "A known person to approve each new use of a dataset",
@@ -186,17 +186,17 @@
    ],
    "walk": [
     "The data lead lists the team's datasets, starting with the ones used most or holding sensitive data. A long tail can wait.",
-    "The data lead names an owner for each dataset, usually in the part of the business the data describes, and a [[data-steward|steward]], usually someone on the data team. One person can steward many datasets.",
+    "The data lead names an owner for each dataset, usually in the part of the organization the data describes, and a [[data-steward|steward]], usually someone on the data team. One person can steward many datasets.",
     "The team writes down who decides what, often as a [[raci|RACI]] chart. For example, the owner approves new uses and the level; the [[data-steward|steward]] approves fixes and documentation changes.",
     "Both names go into the [[data-catalog|data catalog]] entry, along with the dataset's level and description. Catalogs such as DataHub, OpenMetadata or Atlan have a built-in place for owners. DataHub also has a steward type; elsewhere the [[data-steward|steward]] can be listed as a second owner.",
     "Requests to use a dataset go to its owner. The owner can say yes, no, or yes with conditions.",
-    "When an automated quality check fails, the alert goes to the [[data-steward|steward]], who fixes it or tells the owner if it affects figures customers see.",
+    "When an automated quality check fails, the alert goes to the [[data-steward|steward]], who fixes it or tells the owner if it affects figures users see.",
     "Every quarter the data lead checks the names. People change jobs, and an owner who left is the same as no owner."
    ],
    "edge_cases": [
     "What if nobody will own a dataset? It is a sign it may not be needed. The data lead raises it, and unowned data is a candidate for retirement.",
     "What if two teams claim the same data? The data lead brings them together to agree on one owner and a shared definition.",
-    "What if the data comes from a vendor? Someone inside the company still owns the company's copy and the contract terms for using it."
+    "What if the data comes from a vendor? Someone inside the organization still owns its copy and the contract terms for using it."
    ]
   },
   "when": {
@@ -204,7 +204,7 @@
    "fit": [
     "Datasets that feed dashboards, invoices or AI models",
     "Data with confidential or personal details",
-    "Data shared with customers, partners or other teams",
+    "Data shared with outside users, partners or other teams",
     "Data that arrives regularly from other teams' systems"
    ],
    "nofit": [
@@ -321,6 +321,10 @@
    {
     "date": "2027-01-01",
     "change": "The privacy lead, not the records lead, now advises on retention here: the records lead is a government role."
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: organization, group, team, user, customer and requester each have one meaning."
    }
   ]
  },
@@ -380,7 +384,7 @@
    },
    {
     "kind": "People",
-    "text": "Owners who lead the part of the business the data describes, and stewards on or near the data team. Each has agreed to the role."
+    "text": "Owners who lead the part of the organization the data describes, and stewards on or near the data team. Each has agreed to the role."
    },
    {
     "kind": "Written rule",

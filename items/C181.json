@@ -12,10 +12,10 @@
  "notes": "",
  "risk": {
   "level": "High",
-  "text": "Real customer data is copied into test systems with weaker protection, risking a privacy breach."
+  "text": "Real user data is copied into test systems with weaker protection, risking a privacy breach."
  },
  "card": {
-  "story": "As a data engineer, I want realistic test data with no real personal data so that I can test thoroughly without exposing customers' information.",
+  "story": "As a data engineer, I want realistic test data with no real personal data so that I can test thoroughly without exposing users' information.",
   "description": "Test data mimics the shape and variety of real records but is generated or fully de-identified. This lets teams test edge cases safely in development and staging.",
   "common": [
    "Seed scripts committed to the repo",
@@ -32,7 +32,7 @@
   "nid": "13.5",
   "name": "Test data",
   "what": {
-   "answer": "Test data is a made-up or fully scrubbed set of records that looks and behaves like real data, so the team can test thoroughly without ever copying customers' personal information into test systems.",
+   "answer": "Test data is a made-up or fully scrubbed set of records that looks and behaves like real data, so the team can test thoroughly without ever copying users' personal information into test systems.",
    "category": "It is a practice with supporting tools. It sits between production data, which stays locked down, and the development and [[staging|staging]] environments, which get realistic but fake records from [[seed-script|seed scripts]] or [[de-identification|de-identified]] copies.",
    "analogy": "It is like the crash test dummy in a car safety lab: built to the size and weight of a real person, so the test means something, without putting anyone at risk.",
    "analogy_breaks": "A dummy is built once, while test data must be updated whenever the real data changes shape, or tests start passing against a world that no longer exists."
@@ -68,10 +68,10 @@
    ]
   },
   "why": {
-   "answer": "Without it, teams either test on thin, unrealistic data and miss bugs, or copy real customer records into less protected places and create a privacy incident.",
+   "answer": "Without it, teams either test on thin, unrealistic data and miss bugs, or copy real user records into less protected places and create a privacy incident.",
    "paragraphs": [
     "The quick way to get realistic test data is to copy production. That puts names, addresses, phone numbers and sometimes payment details into [[staging|staging]], laptops and the context of AI coding agents. Test systems are rarely protected as well as production, and every copy is one more place a breach or a request under privacy law, such as the EU's data protection law (GDPR) or a US state law, has to reach.",
-    "The opposite mistake is a test database with ten tidy records named Test User. Real data has apostrophes in surnames, addresses without unit numbers and customers who sign up twice. Bugs hide in that variety. Good test data copies the variety without copying the people."
+    "The opposite mistake is a test database with ten tidy records named Test User. Real data has apostrophes in surnames, addresses without unit numbers and users who sign up twice. Bugs hide in that variety. Good test data copies the variety without copying the people."
    ],
    "gains": [
     "Developers, data staff and agents can work freely with no personal data exposure",
@@ -119,7 +119,7 @@
      "frequency": "Each new dataset"
     },
     {
-     "role": "Users and customers",
+     "role": "Users",
      "icon": "person",
      "interaction": "never sees it but feels it when it fails",
      "cares": "That their details are not sitting in a test system.",
@@ -249,7 +249,7 @@
    {
     "slug": "staging",
     "term": "Staging",
-    "def": "A copy of the live product, set up the same way, where changes are tried before they reach customers."
+    "def": "A copy of the live product, set up the same way, where changes are tried before they reach users."
    },
    {
     "slug": "seed-script",
@@ -336,6 +336,10 @@
    {
     "date": "2027-01-01",
     "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: organization, group, team, user, customer and requester each have one meaning."
    }
   ]
  },
@@ -415,7 +419,7 @@
   "status": {
    "have": "One command fills any test environment with made-up records, odd cases included. Any copy from production is stripped of personal details by a script, reviewed by a person and given an expiry date. Test systems cannot message or charge real people.",
    "partial": "There is a rule or some made-up data, but it lacks odd cases or takes hand work to load. Or some test systems hold real records, copies that were only masked, never reviewed or never expire, or can message real people.",
-   "missing": "Test systems are filled with real customer records, or nobody knows where the data came from, and no rule says otherwise."
+   "missing": "Test systems are filled with real user records, or nobody knows where the data came from, and no rule says otherwise."
   },
   "proof": [
    {

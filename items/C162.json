@@ -33,7 +33,7 @@
    "answer": "Prototypes built with AI are working mockups and small tools that product, design and data staff make themselves, with a written rule for when one must move into the team's reviewed, tested [[pipeline|pipeline]].",
    "category": "It is a team practice with two parts: a safe place to build, and a [[prototype-to-production|prototype-to-production]] rule. It sits next to the AI coding tool rules (3.3) and the [[sandbox|sandbox account]] where experiments live. Learning to use the tools belongs in the training plan (9.2).",
    "analogy": "It is like a community workshop where anyone trained can use the tools to build a model, but anything that will carry weight in a real building goes through the engineer and the inspector.",
-   "analogy_breaks": "A model of a bridge cannot carry traffic by accident, but a prototype web page can be shared with customers in one click, so the rule needs a technical check as well as a written one."
+   "analogy_breaks": "A model of a bridge cannot carry traffic by accident, but a prototype web page can be shared with outside users in one click, so the rule needs a technical check as well as a written one."
   },
   "context": {
    "center": "AI-built prototypes",
@@ -69,13 +69,13 @@
    "answer": "Without it, either non-developers cannot use agents at all, or their prototypes quietly become live products with no testing, security or accessibility checks.",
    "paragraphs": [
     "Agents let a designer turn a sketch into a clickable app in an afternoon, and let a data engineer build a small tool that cleans a spreadsheet every week. That is a real gain for a small team. The risk is that a prototype that works gets shared, bookmarked and used, and becomes [[shadow-it|shadow IT]]: software nobody reviewed, tested or owns.",
-    "The practice makes both sides explicit. Each role gets the tools and a safe place to prototype. A short rule then says when a prototype must leave the [[sandbox|sandbox]]: when it touches real customer data, when anyone beyond a small invited test group will use it, or when it will run longer than a set time. At that point it goes to a developer and through the normal [[pipeline|pipeline]]."
+    "The practice makes both sides explicit. Each role gets the tools and a safe place to prototype. A short rule then says when a prototype must leave the [[sandbox|sandbox]]: when it touches real user data, when anyone beyond a small invited test group will use it, or when it will run longer than a set time. At that point it goes to a developer and through the normal [[pipeline|pipeline]]."
    ],
    "gains": [
     "Ideas are tested with something clickable in days, not weeks",
     "Developers spend time on production work, not every mockup",
     "Prototypes cannot slip into real use without review",
-    "People learn what AI can do without risk to customers"
+    "People learn what AI can do without risk to users"
    ],
    "costs": [
     "People need time to learn the tools",
@@ -86,7 +86,7 @@
    "after": "The same prototype runs in the sandbox for two weeks of testing, then a developer rebuilds it through the pipeline."
   },
   "who": {
-   "answer": "The tech lead decides when a prototype must move to the main pipeline. Product, design and data staff build prototypes, developers take promoted ones to production, and customers test what comes out.",
+   "answer": "The tech lead decides when a prototype must move to the main pipeline. Product, design and data staff build prototypes, developers take promoted ones to production, and users test what comes out.",
    "personas": [
     {
      "role": "Designer",
@@ -110,7 +110,7 @@
      "frequency": "Every promotion"
     },
     {
-     "role": "Users and customers",
+     "role": "Users",
      "icon": "person",
      "interaction": "tests a prototype",
      "cares": "A tool that works and is still there next month.",
@@ -178,7 +178,7 @@
    ],
    "walk": [
     "A designer or data engineer builds a prototype with an agent tool, such as a coding agent like Claude Code or a design tool like Figma Make, which turns prompts into working prototypes.",
-    "It runs only in the [[sandbox|sandbox account]], using made-up or public data, never real customer records.",
+    "It runs only in the [[sandbox|sandbox account]], using made-up or public data, never real user records.",
     "A one-line entry records who owns it, what it is for and when it expires.",
     "A small, invited group of real users tries it, so the team learns whether the idea works. The prototype says it is a test and asks for made-up details, and anything typed in is deleted afterwards.",
     "If it worked, the tech lead checks the rule: will it use real data, serve people outside the test group, or run past the expiry date? Any yes means promotion.",
@@ -193,23 +193,23 @@
   "when": {
    "answer": "It fits any team where people outside the developer role have access to agent tools.",
    "fit": [
-    "Testing a product idea with customers or staff before committing",
+    "Testing a product idea with users, inside or outside the organization, before committing",
     "Small internal tools for repeated data chores",
     "Design concepts that need to be clicked, not just looked at",
     "Workshops and hackathons"
    ],
    "nofit": [
-    "Anything that must handle real customer data from day one",
+    "Anything that must handle real user data from day one",
     "Work already planned for the production pipeline"
    ],
    "alternative": "For work that will clearly be a real product, teams skip the prototype stage and start with a spec and a developer."
   },
   "example": {
-   "answer": "At Larkway, the designer's group booking prototype proved the idea in a week, then moved into the pipeline before customers relied on it.",
+   "answer": "At Larkway, the designer's group booking prototype proved the idea in a week, then moved into the pipeline before users relied on it.",
    "story": [
     "In September, group bookings join the plan. Until now, business customers who book rides for several staff at once, such as a team flying to a conference, have booked one ride at a time or sent a request form. Larkway's designer thinks a group booking page would help and builds a prototype with an agent in an afternoon.",
     "It runs in the [[sandbox|sandbox account]] with made-up traveler names. Five travel bookers at customer companies try it for a week and want to keep it.",
-    "The tech lead checks the rule. The real version would store staff names, phone numbers and flight times, and customers would use it, so it must be promoted.",
+    "The tech lead checks the rule. The real version would store staff names, phone numbers and flight times, and travel bookers would use it, so it must be promoted.",
     "A developer moves the code into a repo, adds tests, fixes two [[a11y|accessibility]] problems the prototype had, and ships it through the [[pipeline|pipeline]]. The sandbox copy is deleted.",
     "Without the rule, travel bookers would have kept using the sandbox link, and real phone numbers would have ended up in an untested app with no owner."
    ],
@@ -224,7 +224,7 @@
     },
     {
      "when": "Day 9",
-     "what": "Rule says promote: real data, customers"
+     "what": "Rule says promote: real data, real users"
     },
     {
      "when": "Day 20",
@@ -320,6 +320,10 @@
    {
     "date": "2027-01-01",
     "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: organization, group, team, user, customer and requester each have one meaning."
    }
   ]
  },
@@ -420,7 +424,7 @@
     "when": "Every 6 months"
    }
   ],
-  "proof_example": "Five of six running prototypes were on the list and in date, and the sixth was deleted. The test connection was refused. The last one moved had all four checks done before customers used it.",
+  "proof_example": "Five of six running prototypes were on the list and in date, and the sixth was deleted. The test connection was refused. The last one moved had all four checks done before users got it.",
   "small_team": "A team of three can keep the rule and the prototypes on one short list. The sandbox, the made-up data and the end dates stay."
  },
  "see_also": [

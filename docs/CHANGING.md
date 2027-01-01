@@ -27,7 +27,7 @@ Nothing is ever deleted. Merged, split and retired items keep their file, so the
 
 ## Agnostic, not a setup
 
-These are resources any group (a whole company or one part of one) uses to set itself up. They describe the capabilities a group needs and the decision each one asks for. They never state any real team's actual setup: a team's own answers are what the workshop produces, and they live with that team, not here. The item files name no organization, and vendors appear only as examples side by side with alternatives.
+These are resources any group (everyone in an organization who builds and runs its digital products) uses to set itself up. They describe the capabilities a group needs and the decision each one asks for. They never state any real team's actual setup: a team's own answers are what the workshop produces, and they live with that team, not here. The item files name no organization, and vendors appear only as examples side by side with alternatives.
 
 ## Which groups an item applies to
 

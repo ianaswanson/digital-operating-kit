@@ -12,7 +12,7 @@
  "notes": "",
  "risk": {
   "level": "High",
-  "text": "A tool or embedded widget is adopted that leaks customers' data or locks out disabled users, and nobody finds out until it is live."
+  "text": "A tool or embedded widget is adopted that leaks users' data or locks out disabled users, and nobody finds out until it is live."
  },
  "card": {
   "story": "As a product lead, I want a standard check before adopting any tool or widget so that we don't sign up for something insecure, inaccessible or with weak contract terms.",
@@ -33,10 +33,10 @@
   "nid": "7.3",
   "name": "Vendor and SaaS review",
   "what": {
-   "answer": "A vendor and SaaS review is a standard check before adopting any outside product, service or embedded widget, covering security, accessibility and contract terms, so problems surface before the company is committed.",
+   "answer": "A vendor and SaaS review is a standard check before adopting any outside product, service or embedded widget, covering security, accessibility and contract terms, so problems surface before the organization is committed.",
    "category": "It is a process run with procurement, legal and security staff. It uses common evidence: an [[acr|accessibility conformance report]] built on the [[vpat|VPAT]] template, a [[soc2|SOC 2 Type 2]] or ISO 27001 report, and questionnaires such as [[caiq|CSA CAIQ]] or, in education, [[hecvat|HECVAT]]. It sits between the choice to buy (1.22) and purchasing, beside the team's own security baseline (7.1).",
    "analogy": "It is like checking a contractor's license, insurance and references before they start work on your building.",
-   "analogy_breaks": "A contractor leaves when done, while a software vendor keeps the company's data and changes its product for years, so the review is repeated at renewal."
+   "analogy_breaks": "A contractor leaves when done, while a software vendor keeps the organization's data and changes its product for years, so the review is repeated at renewal."
   },
   "context": {
    "center": "Vendor review",
@@ -71,13 +71,13 @@
   "why": {
    "answer": "Without a review, the team signs up for a tool that later turns out to leak data, lock out screen reader users, or be impossible to leave.",
    "paragraphs": [
-    "A developer can add a chat widget, a form builder or an AI service with a credit card and a few lines of code. Each may receive customers' data and come with terms nobody read. If the vendor is breached, the company may still have to notify its customers.",
-    "A standard review asks the same questions every time, early. Security: how is data protected, and is there independent evidence? Accessibility: does the product meet [[wcag|WCAG]] 2.1 or 2.2 AA, the level that laws such as the US [[ada|ADA]] rule for state and local governments and the European Accessibility Act point to? Contract: who owns the data, can the company export it, may the vendor use it to train AI models, and how fast will the vendor report a breach? Privacy law such as [[gdpr|GDPR]] can set short deadlines, so the vendor's clause has to fit inside them. Exit: how would we leave?"
+    "A developer can add a chat widget, a form builder or an AI service with a credit card and a few lines of code. Each may receive users' data and come with terms nobody read. If the vendor is breached, the organization may still have to notify its users.",
+    "A standard review asks the same questions every time, early. Security: how is data protected, and is there independent evidence? Accessibility: does the product meet [[wcag|WCAG]] 2.1 or 2.2 AA, the level that laws such as the US [[ada|ADA]] rule for state and local governments and the European Accessibility Act point to? Contract: who owns the data, can the organization export it, may the vendor use it to train AI models, and how fast will the vendor report a breach? Privacy law such as [[gdpr|GDPR]] can set short deadlines, so the vendor's clause has to fit inside them. Exit: how would we leave?"
    ],
    "gains": [
     "Risky tools are caught before money or data is committed",
-    "The company can get its data back and leave",
-    "A register of approved tools the whole company can reuse"
+    "The organization can get its data back and leave",
+    "A register of approved tools the whole organization can reuse"
    ],
    "costs": [
     "A review can take one to four weeks, longer for big contracts",
@@ -93,7 +93,7 @@
      "role": "Technology executive",
      "icon": "shield",
      "interaction": "decides the rules, and makes the final call on each tool",
-     "cares": "That the company is not exposed by a tool nobody vetted.",
+     "cares": "That the organization is not exposed by a tool nobody vetted.",
      "frequency": "Each new tool"
     },
     {
@@ -194,11 +194,11 @@
    ],
    "walk": [
     "The person who wants the tool fills a one-page intake: what it does, what data it will hold, who will use it, and the cost.",
-    "The answers sort it into a risk tier. A diagram tool with no customer data is low. A support chat collecting customers' names and emails is high.",
+    "The answers sort it into a risk tier. A diagram tool with no user data is low. A support chat collecting users' names and emails is high.",
     "For medium and high tiers, the vendor is asked for standard evidence: an [[acr|accessibility conformance report]], a [[soc2|SOC 2 Type 2]] report, and a security questionnaire such as [[caiq|CAIQ]].",
     "Security staff check how data is encrypted, whether it supports single sign-on, and where data is stored. Reading the report means asking whether it covers this product, how recent it is, what exceptions it found, and which controls the customer must run. For connected apps, they check what access the app asks for.",
     "The designer reads the [[acr|ACR]] against [[wcag|WCAG]] AA and spends ten minutes trying the product with only a keyboard and a screen reader, because reports can be optimistic.",
-    "Procurement and legal check the contract: breach notice fast enough to meet the company's own legal deadlines, ownership of its data, and any use of data to train AI models (12.7 covers AI services). Legal also asks for a [[dpa|data processing agreement]] and the vendor's list of subprocessors, the other companies that handle the data. The requester adds an [[exit-note|exit note]]: how the data comes out and in what format, how much notice is needed, and what would replace the tool. For a tool you could not work without, try the export before signing.",
+    "Procurement and legal check the contract: breach notice fast enough to meet the organization's own legal deadlines, ownership of its data, and any use of data to train AI models (12.7 covers AI services). Legal also asks for a [[dpa|data processing agreement]] and the vendor's list of subprocessors, the other companies that handle the data. The requester adds an [[exit-note|exit note]]: how the data comes out and in what format, how much notice is needed, and what would replace the tool. For a tool you could not work without, try the export before signing.",
     "The CTO decides: approve, approve with conditions such as a fix date for an accessibility gap, or decline.",
     "The decision, conditions and renewal date go into the tool register (9.11). Between renewals, the owner watches for breach notices. When a tool is dropped, the team follows the exit note, exports its data and gets written confirmation the vendor deleted it."
    ],
@@ -211,10 +211,10 @@
   "when": {
    "answer": "Run it before signing up for, paying for or embedding any outside product, and again at each contract renewal.",
    "fit": [
-    "SaaS tools that will hold company or customer data",
+    "SaaS tools that will hold organization or user data",
     "Widgets embedded in the app or public pages",
     "AI services that receive prompts or documents",
-    "Apps that connect to company email, files or CRM through a consent screen or API token"
+    "Apps that connect to the organization's email, files or CRM through a consent screen or API token"
    ],
    "nofit": [
     "Open source libraries used inside the team's own code, which are covered by dependency scanning",
@@ -225,11 +225,11 @@
   "example": {
    "answer": "Reviewing a support chat service for the business portal found an accessibility gap and an AI training clause, both fixed before signing.",
    "story": [
-    "The head of Larkway for Business wants live chat in the business portal, so travel managers can get help while booking. The designer finds a chat service that looks ideal and fills the intake. It will hold customers' names, emails and messages, so it is high tier.",
+    "The head of Larkway for Business wants live chat in the business portal, so travel managers can get help while booking. The designer finds a chat service that looks ideal and fills the intake. It will hold users' names, emails and messages, so it is high tier.",
     "The vendor's [[soc2|SOC 2 Type 2]] report satisfies security. Its [[acr|ACR]] says the chat window \"partially supports\" screen readers. The designer tries it, and the reply box has no label a screen reader can announce.",
     "Legal counsel finds the standard contract lets the vendor use chat transcripts to train its AI models, and promises breach notice only \"within a commercially reasonable time.\" Where [[gdpr|GDPR]] applies, Larkway would have 72 hours to tell a regulator after learning of a breach.",
     "The vendor agrees to stop training AI on Larkway's data, to report any breach within 48 hours, and to fix the label by a set date. The designer tries the export and gets every conversation as a spreadsheet, so leaving is possible. The CTO approves with those conditions.",
-    "Without the review, screen reader users would have been blocked, and customers' messages would have trained someone else's model."
+    "Without the review, screen reader users would have been blocked, and travel managers' messages would have trained someone else's model."
    ],
    "timeline": [
     {
@@ -367,6 +367,10 @@
    {
     "date": "2026-12-30",
     "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: organization, group, team, user, customer and requester each have one meaning."
    }
   ]
  },

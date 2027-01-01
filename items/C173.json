@@ -43,7 +43,7 @@
    "center": "AI observability",
    "boxes": [
     {
-     "label": "Customer app",
+     "label": "User app",
      "relation": "sends questions",
      "side": "left"
     },
@@ -72,17 +72,17 @@
   "why": {
    "answer": "Without it, when an AI feature gives a bad answer or its costs spike, the team cannot see which calls caused it or why.",
    "paragraphs": [
-    "Ordinary monitoring tells you a product is up and how fast it answers. A product that uses AI can be up, fast and wrong. When a customer reports a bad answer, a developer without a trace cannot see what was asked, which documents the feature looked up, or what the model received.",
+    "Ordinary monitoring tells you a product is up and how fast it answers. A product that uses AI can be up, fast and wrong. When a user reports a bad answer, a developer without a trace cannot see what was asked, which documents the feature looked up, or what the model received.",
     "Traces answer those questions for each call. Together they show trends: cost per day, slow calls, and quality scores from an automatic judge, a second AI model that grades a sample of real answers. A drop in the score is often the first sign that data or a model changed. An average can still hide a group of people who get worse results, so the fairness test from before launch is run again on live data."
    ],
    "gains": [
     "Bad answers can be traced to their cause",
     "Cost spikes point to specific features or prompts",
-    "Quality drift is seen before customers complain",
+    "Quality drift is seen before users complain",
     "Unfair results show up after launch, not only before it"
    ],
    "costs": [
-    "Traces contain what customers typed, so they need privacy controls",
+    "Traces contain what users typed, so they need privacy controls",
     "Storing every trace costs money; sampling needs tuning",
     "Traces may be needed for legal or privacy requests"
    ],
@@ -96,7 +96,7 @@
      "role": "Platform lead",
      "icon": "server",
      "interaction": "decides how much to record, and sets up tracing, storage and alerts",
-     "cares": "Complete traces with customer data protected.",
+     "cares": "Complete traces with user data protected.",
      "frequency": "Set up once, checked weekly"
     },
     {
@@ -187,16 +187,16 @@
     "Before storage, emails, phone numbers and other personal details are masked. [[trace|Traces]] go to the trace store and are kept for a period the privacy lead approves. Only the people who need them to fix problems can open them, and access is logged.",
     "Every day an automatic judge scores a small sample of real answers, for example for [[groundedness|groundedness]]: whether each answer is supported by the pages it fetched. Each week, someone who knows the subject also reads a few dozen, because people spot problems nobody told the judge to look for.",
     "Alerts fire if the quality score drops below a set line or cost per day jumps. On a schedule, such as monthly or quarterly, the data lead also repeats the fairness test from the risk assessment (12.5) on real results, against the same pass or fail line. That means comparing groups, such as pickup areas or languages.",
-    "When a customer reports a problem, the developer finds the trace by time and feature and sees every step."
+    "When a user reports a problem, the developer finds the trace by time and feature and sees every step."
    ],
    "edge_cases": [
-    "What if a customer types sensitive personal information? Redaction catches common patterns, but treat every stored trace as if it holds personal data.",
+    "What if a user types sensitive personal information? Redaction catches common patterns, but treat every stored trace as if it holds personal data.",
     "What if you do not know which group people belong to? Do not guess from their name. Compare something the product already holds, such as area or language, with privacy approval. Small groups need several months of data before a gap means much, so keep monthly totals for each group after the traces are deleted.",
-    "What if a customer asks for their data under privacy law, such as GDPR or a US state privacy law? Traces kept under a clear rule can be searched and exported."
+    "What if a user asks for their data under privacy law, such as GDPR or a US state privacy law? Traces kept under a clear rule can be searched and exported."
    ]
   },
   "when": {
-   "answer": "Every AI feature in production needs tracing from launch; quality scoring matters most for features that answer customers.",
+   "answer": "Every AI feature in production needs tracing from launch; quality scoring matters most for features that answer users.",
    "fit": [
     "Chat assistants and question answering",
     "Features that fetch documents before answering",
@@ -214,8 +214,8 @@
    "story": [
     "A travel booker emails that the assistant told her staff to meet their driver at the old airport pickup zone. The airport moved ride pickups to a new garage a month ago, and three staff members missed their rides.",
     "The developer searches the booking assistant's traces for Monday afternoon, when she asked. The trace shows the question, the three help pages the search fetched, and the answer. One page still describes the old pickup zone.",
-    "The dashboard shows that customers' \"This is wrong\" flags on airport questions had been climbing since the move, and nobody had set an alert on them. The [[groundedness|groundedness]] score had stayed high, because the answers matched the page they came from. The page itself was out of date.",
-    "The page's owner retires the old page (12.14), the developer adds a check that prefers the newest dated page, and the product lead adds an alert on customer flags by topic. The [[trace|trace]] becomes a new eval case.",
+    "The dashboard shows that users' \"This is wrong\" flags on airport questions had been climbing since the move, and nobody had set an alert on them. The [[groundedness|groundedness]] score had stayed high, because the answers matched the page they came from. The page itself was out of date.",
+    "The page's owner retires the old page (12.14), the developer adds a check that prefers the newest dated page, and the product lead adds an alert on user flags by topic. The [[trace|trace]] becomes a new eval case.",
     "Without traces, the stale page would have kept sending business riders to the wrong curb."
    ],
    "timeline": [
@@ -329,6 +329,10 @@
    {
     "date": "2027-01-01",
     "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: organization, group, team, user, customer and requester each have one meaning."
    }
   ]
  },

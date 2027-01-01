@@ -27,14 +27,14 @@
    "GX Core, formerly Great Expectations (Apache 2.0)",
    "Pandera (MIT), checks on Python data frames"
   ],
-  "decision": "Choose which checks stop publication and which only warn. The usual default is to block on failures in data that reaches customers, invoices or leaders and warn on the rest, starting with missing values, duplicates and impossible numbers. The rules live in the repo beside the code that builds the tables, run on every load, and each has an owner who is alerted. The tradeoff: more checks catch more bad data, but false alarms teach people to ignore them."
+  "decision": "Choose which checks stop publication and which only warn. The usual default is to block on failures in data that reaches users, invoices or leaders and warn on the rest, starting with missing values, duplicates and impossible numbers. The rules live in the repo beside the code that builds the tables, run on every load, and each has an owner who is alerted. The tradeoff: more checks catch more bad data, but false alarms teach people to ignore them."
  },
  "explainer": {
   "setting": "neutral",
   "nid": "8.5",
   "name": "Data quality checks",
   "what": {
-   "answer": "Data quality checks are automated rules that test whether the values in data are right, with no missing fields, duplicates or impossible numbers, every time it is loaded, and stop it from reaching customers if a rule fails.",
+   "answer": "Data quality checks are automated rules that test whether the values in data are right, with no missing fields, duplicates or impossible numbers, every time it is loaded, and stop it from reaching users if a rule fails.",
    "category": "It is a practice built with tools that run inside the [[data-pipeline|data pipeline]]. Three neighbors are easy to confuse. The data contract (8.4) says what a sender promised. Pipeline monitoring (14.7) asks whether the data arrived on time and complete. Quality checks ask whether the values are right, wherever they came from, including mistakes made by the team's own code.",
    "analogy": "It is like a factory's inspection station on the production line: each batch is measured, and a bad one is pulled off before it is boxed and shipped.",
    "analogy_breaks": "A factory knows exactly what a good part looks like, but with data the team must decide what 'good' means and keep updating it."
@@ -63,20 +63,20 @@
      "side": "right"
     },
     {
-     "label": "Customer dashboard",
+     "label": "User dashboard",
      "relation": "gets only good data",
      "side": "right"
     }
    ]
   },
   "why": {
-   "answer": "Without them, wrong or incomplete figures reach dashboards, invoices and models, and the company has to send corrections to customers.",
+   "answer": "Without them, wrong or incomplete figures reach dashboards, invoices and models, and the organization has to send corrections to users.",
    "paragraphs": [
     "Data goes wrong in ordinary ways. A sender swaps two columns. A file arrives twice, so every row is doubled. A new trip type appears that the report does not know about. Each of these produces numbers that look plausible on a chart. People only notice when a customer queries an invoice or an executive asks why bookings fell 40 percent.",
     "Automated checks catch the problem when the data arrives. A rule says what must be true: every booking has an ID, no ID appears twice, an airport fare is between 15 and 400 dollars. If a rule fails, the [[data-pipeline|pipeline]] stops, yesterday's good data stays up, and the person responsible gets an alert that says which rule failed and how many rows broke it."
    ],
    "gains": [
-    "Bad data is caught before customers see it",
+    "Bad data is caught before users see it",
     "Failures point to the exact rule and rows",
     "Rules document what 'correct' means for each dataset",
     "Confidence to automate reports and invoices, because checks guard them"
@@ -90,7 +90,7 @@
    "after": "A uniqueness rule fails at 5am, the load is held, and the dashboards stay correct."
   },
   "who": {
-   "answer": "The data lead decides which checks stop publication, data engineers write the checks and keep them working, the [[data-steward|data steward]] responds to failures, and business staff and customers rely on the results.",
+   "answer": "The data lead decides which checks stop publication, data engineers write the checks and keep them working, the [[data-steward|data steward]] responds to failures, and business staff and users rely on the results.",
    "personas": [
     {
      "role": "Data engineer",
@@ -103,13 +103,13 @@
      "role": "Data lead",
      "icon": "database",
      "interaction": "decides which checks stop publication and which only warn",
-     "cares": "That every customer-facing dataset is guarded.",
+     "cares": "That every dataset users see is guarded.",
      "frequency": "Monthly"
     },
     {
      "role": "Support lead",
      "icon": "check",
-     "interaction": "hears from customers when checks miss something",
+     "interaction": "hears from users when checks miss something",
      "cares": "Fewer calls about wrong numbers.",
      "frequency": "When something slips through"
     },
@@ -117,11 +117,11 @@
      "role": "Business owner",
      "icon": "building",
      "interaction": "helps decide what 'correct' means",
-     "cares": "That numbers match what the business sees.",
+     "cares": "That numbers match what business staff see.",
      "frequency": "A few times a year"
     },
     {
-     "role": "Users and customers",
+     "role": "Users",
      "icon": "person",
      "interaction": "never sees it but feels it when it fails",
      "cares": "Trusting the numbers and invoices they receive.",
@@ -205,7 +205,7 @@
   "when": {
    "answer": "They fit every dataset that feeds a dashboard, invoice, model or decision, and are cheapest to add when the [[data-pipeline|pipeline]] is first built.",
    "fit": [
-    "Data shown to customers on dashboards or invoices",
+    "Data shown to users on dashboards or invoices",
     "Figures used in board or investor reports",
     "Data used to train or feed AI models",
     "Feeds from outside systems and vendors"
@@ -336,6 +336,10 @@
    {
     "date": "2027-01-01",
     "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: organization, group, team, user, customer and requester each have one meaning."
    }
   ]
  },
@@ -391,7 +395,7 @@
   "in_place": [
    {
     "kind": "Written rule",
-    "text": "Which failures stop publication and which only warn. They stop anything that reaches customers, invoices or leaders."
+    "text": "Which failures stop publication and which only warn. They stop anything that reaches users, invoices or leaders."
    },
    {
     "kind": "Setting",
@@ -411,7 +415,7 @@
    }
   ],
   "status": {
-   "have": "Data for customers, invoices and leaders is checked on every load before anyone sees it. A failure stops it and alerts a named person. Other shared data at least raises a warning.",
+   "have": "Data for users, invoices and leaders is checked on every load before anyone sees it. A failure stops it and alerts a named person. Other shared data at least raises a warning.",
    "partial": "There are checks, but they miss some important data, run after it is published, test only that it arrived, or fail without stopping it or alerting anyone.",
    "missing": "Nothing checks the values, and wrong figures are found by the people who use them."
   },

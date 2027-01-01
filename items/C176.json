@@ -15,7 +15,7 @@
   "text": "People using their own AI assistants get poor or wrong results when they try to use the products."
  },
  "card": {
-  "story": "As a customer, I want my own AI assistant to use products through clean APIs so that I can get tasks done in the tools I already use.",
+  "story": "As a user, I want my own AI assistant to use products through clean APIs so that I can get tasks done in the tools I already use.",
   "description": "Agent-ready products expose well-documented APIs or MCP endpoints that outside AI agents can call safely. This is an early idea to revisit yearly rather than build now.",
   "common": [
    "OpenAPI specifications",
@@ -26,24 +26,24 @@
    "Model Context Protocol SDKs (MIT, with the project moving to Apache 2.0)",
    "OpenAPI tooling such as Swagger UI (Apache 2.0)"
   ],
-  "decision": "The choice is how far to open the product to customers' own AI agents. The usual default is a documented API with sign-in and rate limits on every new product, read-only public information first, and an MCP server when customers ask for it. Anything that books, pays or changes a record needs limited access and the person's confirmation. The tradeoff: moving early means rework as standards change; waiting means assistants guess from web pages or send customers elsewhere."
+  "decision": "The choice is how far to open the product to users' own AI agents. The usual default is a documented API with sign-in and rate limits on every new product, read-only public information first, and an MCP server when users ask for it. Anything that books, pays or changes a record needs limited access and the person's confirmation. The tradeoff: moving early means rework as standards change; waiting means assistants guess from web pages or send users elsewhere."
  },
  "explainer": {
   "setting": "neutral",
   "nid": "12.12",
   "name": "Agent-ready products",
   "what": {
-   "answer": "Agent-ready products are products that a customer's own AI assistant can use directly, through documented [[api|APIs]] or [[mcp|MCP]] endpoints, instead of reading web pages built for people; it is an early idea that most teams only watch for now.",
+   "answer": "Agent-ready products are products that a user's own AI assistant can use directly, through documented [[api|APIs]] or [[mcp|MCP]] endpoints, instead of reading web pages built for people; it is an early idea that most teams only watch for now.",
    "category": "It is a design direction for products, built on ordinary API practice: an [[openapi|OpenAPI]] description, a gateway, and possibly an MCP server in front. It sits next to the team's API standards and API documentation, and is reviewed once a year.",
    "analogy": "It is like a shop adding a proper loading dock for courier vans: the goods are the same, but there is now a door built for a different kind of visitor.",
-   "analogy_breaks": "Shop staff know which courier company is at the dock, but an outside AI agent acting for a customer is a new kind of visitor whose identity and authority are not yet settled."
+   "analogy_breaks": "Shop staff know which courier company is at the dock, but an outside AI agent acting for a user is a new kind of visitor whose identity and authority are not yet settled."
   },
   "context": {
    "center": "Agent-ready products",
    "boxes": [
     {
-     "label": "Customer's AI assistant",
-     "relation": "acts for the customer",
+     "label": "User's AI assistant",
+     "relation": "acts for the user",
      "side": "left"
     },
     {
@@ -69,27 +69,27 @@
    ]
   },
   "why": {
-   "answer": "If customers increasingly ask their own AI assistants to handle errands, assistants that can only scrape web pages will give poor or wrong answers about the service.",
+   "answer": "If users increasingly ask their own AI assistants to handle errands, assistants that can only scrape web pages will give poor or wrong answers about the service.",
    "paragraphs": [
     "Some people already ask general AI assistants things like \"where do I meet my ride at the airport?\" or \"book me a car for Friday morning.\" Today those assistants read web pages, guess, and often get details wrong. If a product offers a clear, documented way for software to ask, the answer can come straight from the source.",
-    "Parts of this are settled and parts are not. [[mcp|MCP]] is a published standard, and it lets a customer sign in and give an assistant limited access, much as people already connect one app to another. The [[llms-txt|llms.txt]] file is a proposal, not a standard. Still open: how to prove the customer agreed to one particular purchase, who pays when an agent gets it wrong, and how to tell a customer's agent from an unwanted bot. The low-regret part is ordinary good practice: well-documented [[api|APIs]], starting with public information."
+    "Parts of this are settled and parts are not. [[mcp|MCP]] is a published standard, and it lets a user sign in and give an assistant limited access, much as people already connect one app to another. The [[llms-txt|llms.txt]] file is a proposal, not a standard. Still open: how to prove the user agreed to one particular purchase, who pays when an agent gets it wrong, and how to tell a user's agent from an unwanted bot. The low-regret part is ordinary good practice: well-documented [[api|APIs]], starting with public information."
    ],
    "gains": [
     "Outside assistants can give correct answers about the service",
     "Good public APIs also help partners and integrators",
     "Little extra cost if APIs are being built anyway",
-    "The team learns early, before customers expect it"
+    "The team learns early, before users expect it"
    ],
    "costs": [
     "Standards are young and may change or fade",
     "New traffic from automated callers to secure and pay for",
-    "Unclear rules for agents acting on customers' behalf"
+    "Unclear rules for agents acting on users' behalf"
    ],
    "before": "A business traveler's assistant scrapes an old help page and sends them to last year's airport pickup zone.",
    "after": "The assistant reads pickup zones from a published endpoint and gives today's."
   },
   "who": {
-   "answer": "The product lead decides how far to open up, the tech lead tracks the standards, developers build it, the security lead approves what outside agents may call, and customers with AI assistants are the users.",
+   "answer": "The product lead decides how far to open up, the tech lead tracks the standards, developers build it, the security lead approves what outside agents may call, and users reach the product through their own AI assistants.",
    "personas": [
     {
      "role": "Product lead",
@@ -120,7 +120,7 @@
      "frequency": "Before any launch"
     },
     {
-     "role": "Users and customers",
+     "role": "Users",
      "icon": "globe",
      "interaction": "book and check trips through their own assistant",
      "cares": "Correct answers in the tools they already use.",
@@ -131,7 +131,7 @@
   "how": {
    "answer": "A product publishes a read-only API with an OpenAPI description, a gateway enforces limits, an MCP server can wrap the API as tools for agents, and a short llms.txt file points agents to the right places.",
    "zones": [
-    "Customer's assistant",
+    "User's assistant",
     "API gateway",
     "Product"
    ],
@@ -192,17 +192,17 @@
     "A gateway sits in front, limiting how often any caller can ask, allowing reads only, and logging every call.",
     "Optionally, a thin [[mcp|MCP]] server wraps that API, so AI assistants that speak MCP see it as a set of tools. Several gateway products can now do this from an existing API.",
     "A short [[llms-txt|llms.txt]] file on the website tells AI agents where the API and documentation are.",
-    "A customer's assistant calls the endpoint and gets the answer from the source instead of guessing from a web page.",
-    "Each year the tech lead checks where standards, identity rules and customer use have got to, and the product lead decides whether to build more, wait, or drop the idea."
+    "A user's assistant calls the endpoint and gets the answer from the source instead of guessing from a web page.",
+    "Each year the tech lead checks where standards, identity rules and actual use have got to, and the product lead decides whether to build more, wait, or drop the idea."
    ],
    "edge_cases": [
-    "What about booking or paying through an agent? A customer can sign in and grant limited access, but consent to each purchase and who pays for mistakes need clear rules first.",
-    "What if customers' assistants already click through the website? They can, with no work by the team. Decide whether bot protection should allow or block them, and ask the person to confirm before anything is paid for or deleted.",
+    "What about booking or paying through an agent? A user can sign in and grant limited access, but consent to each purchase and who pays for mistakes need clear rules first.",
+    "What if users' assistants already click through the website? They can, with no work by the team. Decide whether bot protection should allow or block them, and ask the person to confirm before anything is paid for or deleted.",
     "What if [[mcp|MCP]] is replaced by something else? The [[openapi|OpenAPI]]-described [[api|API]] is the lasting part; the [[mcp|MCP]] wrapper is thin and can be swapped."
    ]
   },
   "when": {
-   "answer": "For now, only where a public read-only API is being built anyway; a fuller version waits for standards and real customer demand.",
+   "answer": "For now, only where a public read-only API is being built anyway; a fuller version waits for standards and real user demand.",
    "fit": [
     "Public, non-personal lookups such as service areas, pickup zones and published fares",
     "Products that already have a clean API",
@@ -210,7 +210,7 @@
    ],
    "nofit": [
     "Anything that books, pays or changes a record",
-    "Products with personal data behind a customer login",
+    "Products with personal data behind a login",
     "Products with no API yet, where the web page is the only source"
    ],
    "alternative": "Until then, teams keep public web pages accurate, well structured and dated, which also helps AI assistants that read them."
@@ -218,10 +218,10 @@
   "example": {
    "answer": "At Larkway, the yearly review led the team to publish one read-only airport pickup zone endpoint and keep everything else on the watch list.",
    "story": [
-    "At the yearly watch-list review, Larkway's tech lead brings three facts: support chats increasingly mention customers' own AI assistants, the pickup zone lookup already has an internal API, and the company's gateway can expose an API as an [[mcp|MCP]] server.",
+    "At the yearly watch-list review, Larkway's tech lead brings three facts: support chats increasingly mention users' own AI assistants, the pickup zone lookup already has an internal API, and the company's gateway can expose an API as an [[mcp|MCP]] server.",
     "The product lead decides on one small step. A developer publishes the pickup zone API as read-only with an [[openapi|OpenAPI]] file, puts it behind the gateway with a rate limit, and adds an [[llms-txt|llms.txt]] file pointing to it.",
     "The security lead approves it because it returns only public airport information and changes nothing.",
-    "Letting a company's travel assistant book scheduled rides through an agent is discussed and left on the watch list. A customer could sign in and give the agent limited access. But nobody can yet say how Larkway would show that a person agreed to a particular booking, or who pays if the agent books the wrong day.",
+    "Letting a company's travel assistant book scheduled rides through an agent is discussed and left on the watch list. A user could sign in and give the agent limited access. But nobody can yet say how Larkway would show that a person agreed to a particular booking, or who pays if the agent books the wrong day.",
     "Without the watch list, the idea would either have been forgotten or built too far, too early, around standards that may still change."
    ],
    "timeline": [
@@ -322,6 +322,10 @@
    {
     "date": "2027-01-01",
     "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product. Renamed from 'Agent-ready services'."
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: organization, group, team, user, customer and requester each have one meaning."
    }
   ]
  },
@@ -383,7 +387,7 @@
   "in_place": [
    {
     "kind": "Written rule",
-    "text": "How far the product is open to customers' own AI agents, and why. Reading public information comes first. Booking, paying or changing a record needs limited access and the person's confirmation."
+    "text": "How far the product is open to users' own AI agents, and why. Reading public information comes first. Booking, paying or changing a record needs limited access and the person's confirmation."
    },
    {
     "kind": "Setting",
@@ -395,7 +399,7 @@
    },
    {
     "kind": "Routine",
-    "text": "Once a year, the product lead and tech lead look at standards, identity rules and customer use, and the product lead decides to build more, wait or drop the idea."
+    "text": "Once a year, the product lead and tech lead look at standards, identity rules and actual use, and the product lead decides to build more, wait or drop the idea."
    }
   ],
   "status": {

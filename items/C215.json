@@ -4,7 +4,7 @@
  "previous_numbers": [],
  "area": "Operations and SRE",
  "name": "Customer support desk",
- "what": "One place where customer questions and problems arrive, get an owner, a reply time and a record, and where repeated problems are passed back to the team",
+ "what": "One place where user questions and problems arrive, get an owner, a reply time and a record, and where repeated problems are passed back to the team",
  "needed_by": "Before first launch",
  "owner_role": "Support lead",
  "notes": "",
@@ -13,7 +13,7 @@
   "text": "Questions arrive in personal inboxes and chat, some are never answered, nobody knows what users struggle with, and paying customers leave."
  },
  "card": {
-  "story": "As a customer with a problem, I want to ask in one obvious place and hear back by a stated time, so that I am not left guessing.",
+  "story": "As a user with a problem, I want to ask in one obvious place and hear back by a stated time, so that I am not left guessing.",
   "description": "A shared support inbox or help desk where every request becomes a ticket with an owner and status. Reply times are stated, common answers are written once, and patterns feed into the backlog and the help pages.",
   "common": [
    "A help desk such as Zendesk, Help Scout, Freshdesk or Intercom",
@@ -32,7 +32,7 @@
   "setting": "neutral",
   "name": "Customer support desk",
   "what": {
-   "answer": "A customer support desk is the one place customer questions and problems arrive, each with an owner, a reply time and a record.",
+   "answer": "A customer support desk is the one place user questions and problems arrive, each with an owner, a reply time and a record.",
    "category": "It is a practice plus a tool. It sits between help pages and feedback forms, which help people help themselves, and the incident process, which takes over when something is broken for many people.",
    "analogy": "It is like a reception desk with a sign-in book, rather than visitors wandering the halls looking for someone.",
    "analogy_breaks": "A reception desk sees people one at a time, while a support desk can also spot that twenty people asked the same thing this week."
@@ -41,7 +41,7 @@
    "center": "Support desk",
    "boxes": [
     {
-     "label": "Customers",
+     "label": "Users",
      "relation": "ask for help",
      "side": "left"
     },
@@ -75,7 +75,7 @@
    ],
    "gains": [
     "No question is lost or forgotten",
-    "Customers know when they will hear back",
+    "Users know when they will hear back",
     "The team learns what users struggle with",
     "Holidays and leavers do not break support"
    ],
@@ -84,11 +84,11 @@
     "A [[help-desk|help desk]] tool has a per-seat cost",
     "Stated reply times become a promise to keep"
    ],
-   "before": "A customer emails a developer who has left, and waits two weeks.",
+   "before": "A user emails a developer who has left, and waits two weeks.",
    "after": "The support address creates a [[ticket|ticket]], the person on the [[rotation|rotation]] replies the same afternoon."
   },
   "who": {
-   "answer": "The support lead runs it, the team shares a [[rotation|rotation]], the product lead turns patterns into fixes, [[on-call|on-call]] takes anything that looks like an outage, and customers get answers.",
+   "answer": "The support lead runs it, the team shares a [[rotation|rotation]], the product lead turns patterns into fixes, [[on-call|on-call]] takes anything that looks like an outage, and users get answers.",
    "personas": [
     {
      "role": "Support lead",
@@ -119,7 +119,7 @@
      "frequency": "When something breaks"
     },
     {
-     "role": "Users and customers",
+     "role": "Users",
      "icon": "people",
      "interaction": "asks for help",
      "cares": "A real answer, quickly.",
@@ -130,7 +130,7 @@
   "how": {
    "answer": "Requests from email, a web form or chat become [[ticket|tickets]] in one [[help-desk|help desk]], the person on the [[rotation|rotation]] answers them by the stated time, outages go to [[on-call|on-call]], and each week the top reasons go to the [[backlog|backlog]].",
    "zones": [
-    "Customer",
+    "User",
     "Help desk",
     "Team"
    ],
@@ -138,7 +138,7 @@
     {
      "zone": 0,
      "icon": "mail",
-     "title": "Customer asks",
+     "title": "User asks",
      "detail": "support@ or help form"
     },
     {
@@ -179,16 +179,16 @@
     }
    ],
    "walk": [
-    "A customer writes to the support address, fills in the help form or opens chat.",
+    "A user writes to the support address, fills in the help form or opens chat.",
     "The [[help-desk|help desk]] turns it into a [[ticket|ticket]] with a status and a time it must be answered by.",
-    "The person on the [[rotation|rotation]] that day replies, using [[saved-reply|saved replies]] where they fit. Before changing an account or sharing its details, they confirm the request comes from the account holder, because attackers pose as customers.",
+    "The person on the [[rotation|rotation]] that day replies, using [[saved-reply|saved replies]] where they fit. Before changing an account or sharing its details, they confirm the request comes from the account holder, because attackers pose as users.",
     "If several [[ticket|tickets]] describe the same error, or even one suggests that private data or money is exposed, the [[rotation|rotation]] person pages [[on-call|on-call]] and the incident process takes over.",
-    "When the customer's problem is solved, the [[ticket|ticket]] is closed and tagged with its reason.",
+    "When the user's problem is solved, the [[ticket|ticket]] is closed and tagged with its reason.",
     "Each week the product lead looks at the most common reasons, and the biggest go to the [[backlog|backlog]] or a help page."
    ],
    "edge_cases": [
-    "What if a [[ticket|ticket]] needs a developer? The [[rotation|rotation]] person links it to a [[backlog|backlog]] item and tells the customer what happens next.",
-    "What if a customer is angry or threatening? The [[rotation|rotation]] person hands it to the support lead and follows the team's safety rules.",
+    "What if a [[ticket|ticket]] needs a developer? The [[rotation|rotation]] person links it to a [[backlog|backlog]] item and tells the user what happens next.",
+    "What if a user is angry or threatening? The [[rotation|rotation]] person hands it to the support lead and follows the team's safety rules.",
     "What if nobody is on the [[rotation|rotation]]? The [[help-desk|help desk]] sends an automatic reply with the expected time, and the support lead covers."
    ]
   },
@@ -313,6 +313,10 @@
    {
     "date": "2026-12-24",
     "change": "Merged into C088 (6.8): Both asked for the same decision: who answers first, by when, and when the team is brought in"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: organization, group, team, user, customer and requester each have one meaning."
    }
   ]
  },
@@ -362,7 +366,7 @@
    "Account access reset without checking who is asking"
   ],
   "key_questions": [
-   "Where do customers ask for help, and who answers today?",
+   "Where do users ask for help, and who answers today?",
    "What are the top five reasons people ask?"
   ],
   "signs": [

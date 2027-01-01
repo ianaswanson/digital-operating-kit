@@ -12,7 +12,7 @@
  "notes": "",
  "risk": {
   "level": "High",
-  "text": "A deletion, bug or ransomware attack wipes customer or business data with no way to get it back."
+  "text": "A deletion, bug or ransomware attack wipes user data or the organization's own data with no way to get it back."
  },
  "card": {
   "story": "As a data engineer, I want automatic backups of every data store so that a bad import or accidental delete can be undone in hours, not lost for good.",
@@ -70,7 +70,7 @@
    ]
   },
   "why": {
-   "answer": "Without it, one bad script, one mistaken delete or one ransomware attack can destroy data that customers and the business rely on, with no way back.",
+   "answer": "Without it, one bad script, one mistaken delete or one ransomware attack can destroy data that users and the organization rely on, with no way back.",
    "paragraphs": [
     "Most data loss is ordinary. An import overwrites good records with bad ones. A cleanup script runs against the wrong table. Someone deletes a folder of uploaded receipts thinking they were test files. Less often, an attacker who gets in encrypts or deletes data on purpose, and tries to delete the backups too.",
     "Backups give each of these a way back. Managed databases keep continuous copies so the team can restore to any minute within the retention window. File storage can keep earlier versions of files and hold deleted files for a set number of days. For data that must survive an attack, a [[azure-backup|backup service]] stores copies in a [[backup-vault|vault]] in a separate account that can be made [[immutability|immutable]]. In the strictest mode, not even an administrator can delete them early. Weaker modes can be switched off by someone with enough rights."
@@ -349,6 +349,10 @@
    {
     "date": "2027-01-01",
     "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: organization, group, team, user, customer and requester each have one meaning."
    }
   ]
  },

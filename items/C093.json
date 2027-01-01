@@ -181,7 +181,7 @@
    "walk": [
     "The platform lead sets a calendar: a restore test every quarter for each important data store, and an incident drill at least twice a year.",
     "For each drill they write a short scenario, such as \"the business bookings database is corrupted at 9am on a Tuesday.\"",
-    "The team restores the most recent backup into a separate test database using [[point-in-time-restore|point-in-time restore]], and times how long it takes, to compare with the target, the [[rto|RTO]]. The copy holds real customer data, so it gets the same access limits as production and is deleted after the check.",
+    "The team restores the most recent backup into a separate test database using [[point-in-time-restore|point-in-time restore]], and times how long it takes, to compare with the target, the [[rto|RTO]]. The copy holds real user data, so it gets the same access limits as production and is deleted after the check.",
     "The data engineer compares the restored data with production: row counts, latest records, a sample report. The age of the newest record shows how much data would be lost, to compare with the [[rpo|RPO]].",
     "For an incident drill, the team responds to the scenario with real roles and real tools, but in a test environment. A [[tabletop-exercise|tabletop exercise]] talks it through instead; CISA publishes free packages with scenarios and templates.",
     "Afterward, the team debriefs: what was missing, wrong or slow.",
@@ -190,11 +190,11 @@
    "edge_cases": [
     "What if a drill breaks production by mistake? Drills that change systems run only in test environments, and the scenario names who can stop the drill at any time.",
     "What if the team wants to inject real faults? Fault injection tools such as AWS Fault Injection Service, Chaos Mesh or LitmusChaos can stop servers or cut network links in a test environment. Teams usually start with tabletops and add these once the basics pass.",
-    "What is worth practicing besides an outage? Pick from your own biggest risks. For example: a supplier says your customers' data was stolen from them. The only person who knows the payment system leaves on Friday. The chatbot shows one customer another's details, and a reporter calls. These are talked through, and they test who decides, who speaks to customers and which legal deadlines apply (7.5)."
+    "What is worth practicing besides an outage? Pick from your own biggest risks. For example: a supplier says your users' data was stolen from them. The only person who knows the payment system leaves on Friday. The chatbot shows one user another's details, and a reporter calls. These are talked through, and they test who decides, who speaks to users and which legal deadlines apply (7.5)."
    ]
   },
   "when": {
-   "answer": "Run one restore test and one short tabletop before launch, while no real customer data is at stake, and keep a fixed rhythm after that.",
+   "answer": "Run one restore test and one short tabletop before launch, while no real user data is at stake, and keep a fixed rhythm after that.",
    "fit": [
     "Any database or file store holding data you cannot recreate",
     "Products with an out-of-hours on-call [[rotation|rotation]]",
@@ -335,6 +335,10 @@
    {
     "date": "2027-01-01",
     "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: organization, group, team, user, customer and requester each have one meaning."
    }
   ]
  },

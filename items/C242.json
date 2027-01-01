@@ -12,10 +12,10 @@
  "notes": "Does not apply when the AI feature does not answer from documents, such as a model that only estimates a price. What the team's own agents read is a separate item (11.16)",
  "risk": {
   "level": "High",
-  "text": "The AI repeats an old or wrong page to customers with full confidence, and nobody knows which page it came from or who should fix it."
+  "text": "The AI repeats an old or wrong page to users with full confidence, and nobody knows which page it came from or who should fix it."
  },
  "card": {
-  "story": "As a content designer, I want an owner and a review date on every page our AI answers from so that customers do not get last year's rules.",
+  "story": "As a content designer, I want an owner and a review date on every page our AI answers from so that users do not get last year's rules.",
   "description": "Many AI features look up documents and write an answer from them. If a page is old, the answer is old too. This item sets which pages the AI may read, who keeps each one right, how a page is taken out, and how a wrong answer leads back to the page that caused it.",
   "common": [
    "A list of approved pages, each with an owner and a review date",
@@ -69,7 +69,7 @@
    ]
   },
   "why": {
-   "answer": "Without it, an AI feature repeats an old page to customers, sounds sure, and leaves nobody able to say where the mistake came from.",
+   "answer": "Without it, an AI feature repeats an old page to users, sounds sure, and leaves nobody able to say where the mistake came from.",
    "paragraphs": [
     "A person reading an old help page may see the date and doubt it. An AI strips that away. It takes two sentences from the page and gives them as a clear, polite answer.",
     "The usual quality checks can miss this. An automatic check often asks whether the answer matches the page. When the page is wrong, the answer matches it perfectly. So the fix is rarely a better model. It is a page with an owner, a date and a quick way out."
@@ -87,7 +87,7 @@
    "after": "The record names the page, the page names its owner, and it is fixed that morning."
   },
   "who": {
-   "answer": "A content designer decides which pages the AI may read and keeps the list, the people who know the rules check the facts, a developer connects the pages, and customers get the answers.",
+   "answer": "A content designer decides which pages the AI may read and keeps the list, the people who know the rules check the facts, a developer connects the pages, and users get the answers.",
    "personas": [
     {
      "role": "Content designer",
@@ -100,14 +100,14 @@
      "role": "Business owner",
      "icon": "building",
      "interaction": "confirms the rules a page states",
-     "cares": "That customers hear the current rule.",
+     "cares": "That users hear the current rule.",
      "frequency": "Each rule change"
     },
     {
      "role": "Support lead",
      "icon": "chat",
      "interaction": "reports wrong answers and missing topics",
-     "cares": "Fewer customers who were told the wrong thing.",
+     "cares": "Fewer users who were told the wrong thing.",
      "frequency": "Daily"
     },
     {
@@ -118,7 +118,7 @@
      "frequency": "When sources change"
     },
     {
-     "role": "Users and customers",
+     "role": "Users",
      "icon": "people",
      "interaction": "never see the list, but feel it when a page is old",
      "cares": "An answer they can act on.",
@@ -196,7 +196,7 @@
     "The content designer lists every page the AI may read. Each line has one owner, the date it was last checked and the next review date. A page nobody will own stays off the list.",
     "Before loading, the owners confirm the facts. Duplicates are merged and old copies come out, because two pages that disagree give answers that change from day to day.",
     "A developer loads the approved pages, and only those, into a [[search-index|search index]]. Only the person who keeps the list can add a page to it. It holds a copy of each page, cut into short [[passage|passages]].",
-    "When a customer asks something, the feature finds the closest passages and writes an answer from them. This is called [[rag|retrieval-augmented generation]]. If nothing fits, it says so and offers a person. Showing a link to the page lets the customer check.",
+    "When a user asks something, the feature finds the closest passages and writes an answer from them. This is called [[rag|retrieval-augmented generation]]. If nothing fits, it says so and offers a person. Showing a link to the page lets the user check.",
     "The record of each answer (12.9) keeps the page, its version and the time.",
     "When someone reports a wrong answer, the team opens the record. If the page is wrong, it goes to the page owner. If the page is right and the AI misread it, it goes to the developer.",
     "The owner corrects the page or takes it out. Then the index is updated, and the team asks the same question again. The question joins the [[eval|evals]] (12.1).",
@@ -205,7 +205,7 @@
    "edge_cases": [
     "What if a page is deleted but the AI still quotes it? The copy in the index may still be there. Some services remove it at the next sync, and others need deletion tracking set up before the first load. Test it once before launch.",
     "What if the facts belong to someone else, such as an airport or a supplier? Note where each fact comes from, check it more often, and link to the official page.",
-    "What if a page is only for staff? Keep it out of an index that customers' questions can reach.",
+    "What if a page is only for staff? Keep it out of an index that users' questions can reach.",
     "What if some people may open a document and others may not? The search must return only what the signed-in person is allowed to open, checked by the search system on every question. The AI cannot be trusted to keep a secret it has already read."
    ]
   },
@@ -338,6 +338,10 @@
    {
     "date": "2026-12-30",
     "change": "Added: answers use only pages the person asking may open, after the comparison with outside AI standards"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: organization, group, team, user, customer and requester each have one meaning."
    }
   ]
  },

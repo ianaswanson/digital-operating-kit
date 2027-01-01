@@ -12,10 +12,10 @@
  "notes": "How far apart to keep the accounts is a separate choice: 5.2",
  "risk": {
   "level": "High",
-  "text": "Testing happens against live data, so one experiment can corrupt customer records. Or staging differs from production, and a release that passed its tests breaks in front of customers."
+  "text": "Testing happens against live data, so one experiment can corrupt users' records. Or staging differs from production, and a release that passed its tests breaks in front of users."
  },
  "card": {
-  "story": "As a developer, I want safe places to test that behave like the live product so that what passes in staging also works for customers.",
+  "story": "As a developer, I want safe places to test that behave like the live product so that what passes in staging also works for users.",
   "description": "Most teams have development, staging and production. One set of infrastructure files builds them all, and a short written list says what may differ, such as size and secrets. Preview environments can be made for each change and deleted when it merges.",
   "common": [
    "Deployment environments on the code host, for example in GitHub or GitLab",
@@ -33,7 +33,7 @@
   "nid": "4.3",
   "name": "Environments and staging",
   "what": {
-   "answer": "Environments are separate copies of a product. Developers try things in development, the team rehearses each release in staging, and customers use production.",
+   "answer": "Environments are separate copies of a product. Developers try things in development, the team rehearses each release in staging, and users are on production.",
    "category": "It is a practice that spans the code host and the cloud platform. How far apart to keep the cloud accounts is covered in Separate accounts per environment (5.2), and what data staging holds is covered in Test data (13.5).",
    "analogy": "It is like a theater's rehearsal room, dress rehearsal and opening night: the same script and set each time, but only one has a paying audience.",
    "analogy_breaks": "A dress rehearsal happens once. Staging is used for every release, so small differences that creep in over months matter more."
@@ -62,23 +62,23 @@
      "side": "right"
     },
     {
-     "label": "Customers",
+     "label": "Users",
      "relation": "meet only production",
      "side": "right"
     }
    ]
   },
   "why": {
-   "answer": "Without a separate, faithful staging, the first real test of a release happens in front of customers.",
+   "answer": "Without a separate, faithful staging, the first real test of a release happens in front of users.",
    "paragraphs": [
     "Two failures are common. In the first, there is only production, so every test risks real bookings and real records. In the second, there is a staging, but someone set it up by hand months ago. It runs an older database, lacks a setting or uses a simpler sign-in. A release passes every check there and then fails live, because the team was testing a different system.",
     "Two things fix this. Keeping the copies apart, each with its own data and passwords, stops a mistake in development from reaching live data (5.2). Building them all from the same [[iac|infrastructure files]] makes a pass in staging mean something. The Twelve-Factor App, a widely cited set of rules for building online products, calls keeping copies alike [[dev-prod-parity|dev/prod parity]]. It asks for the same type and version of database everywhere, even on a developer's laptop."
    ],
    "gains": [
-    "Tests never touch real customers or their data",
+    "Tests never touch real users or their data",
     "A pass in staging predicts what happens live",
     "Settings mistakes show up before launch",
-    "The business can preview a change at a real address"
+    "The business owner can preview a change at a real address"
    ],
    "costs": [
     "A faithful staging can cost a good share of what production costs",
@@ -89,7 +89,7 @@
    "after": "One set of files builds both, and a nightly check flags changes made by hand."
   },
   "who": {
-   "answer": "The platform lead decides which environments to have, builds them and keeps them alike. The privacy lead approves what data each may hold, developers and designers test in them, and customers only ever meet production.",
+   "answer": "The platform lead decides which environments to have, builds them and keeps them alike. The privacy lead approves what data each may hold, developers and designers test in them, and users only ever meet production.",
    "personas": [
     {
      "role": "Platform lead",
@@ -116,7 +116,7 @@
      "role": "Business owner",
      "icon": "building",
      "interaction": "previews a change before it goes live",
-     "cares": "Seeing it before customers do.",
+     "cares": "Seeing it before users do.",
      "frequency": "Each big change"
     },
     {
@@ -192,7 +192,7 @@
     "A small [[parameter-file|settings file]] for each environment holds what differs: size, names, secrets and test modes, so staging cannot charge a card or message a real person. With made-up data, those are the accepted differences, and the privacy lead approves what data each copy may hold. Any other difference is a defect.",
     "Each environment is built from those files with the same cloud services, versions, sign-in setup and network rules. Staging gets made-up records and its own passwords, never production's.",
     "Every merged change is built once into a [[build-artifact|build artifact]] and deployed to development, then to staging. Some teams also make a preview for each open [[pull-request|pull request]]. A preview runs code nobody has reviewed, so it gets made-up data and no production secrets.",
-    "Automated tests run in staging. Then the week's quality owner (13.2) tries the release, and the business can preview it.",
+    "Automated tests run in staging. Then the week's quality owner (13.2) tries the release, and the business owner can preview it.",
     "The same build goes to production, once it is approved (4.4). On the code host, a [[github-environment|deployment environment]] for production can hold its secrets, so only production deploys can read them, and can be set to accept only the main branch.",
     "A scheduled job compares what is running with the files and reports any [[drift|drift]]. It sees only what the files cover. Settings made by hand elsewhere, and gaps between the settings files, need a person to compare them."
    ],
@@ -203,12 +203,12 @@
    ]
   },
   "when": {
-   "answer": "Before a product holds real data or serves customers, have production plus somewhere separate to test: usually a staging, or previews for a small product.",
+   "answer": "Before a product holds real data or has users, have production plus somewhere separate to test: usually a staging, or previews for a small product.",
    "fit": [
     "Products with logins, payments or personal data",
     "Products that send emails, texts or charges",
     "Products made of several parts wired together",
-    "Releases the business wants to preview"
+    "Releases the business owner wants to preview"
    ],
    "nofit": [
     "A static page with no data and a quick way back",
@@ -348,6 +348,10 @@
    {
     "date": "2027-01-01",
     "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: organization, group, team, user, customer and requester each have one meaning."
    }
   ]
  },
@@ -440,7 +444,7 @@
     "when": "Every 3 months"
    },
    {
-    "look_at": "A pretend customer",
+    "look_at": "A pretend user",
     "how": "In staging, check that test modes are on. Then complete the main task with a test account. No real charge is made, and messages reach only the test inbox.",
     "when": "Every 3 months"
    },

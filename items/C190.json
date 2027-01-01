@@ -73,7 +73,7 @@
    "answer": "Without agreed layers, every team copies and cleans the same source data its own way, so numbers disagree and nobody knows which table to trust.",
    "paragraphs": [
     "A data team that skips this step usually ends up with one big pile of tables. Some are straight copies of a source, some are half-cleaned, some are report-ready, and the names don't say which. Two analysts asked for last month's business ride revenue pull from different tables and get different answers.",
-    "Layers fix that by making the stage of each table explicit. The raw layer is never corrected by hand, so history can be replayed for as long as raw data is kept. The only routine change to it is deletion under retention and privacy rules (14.13). The cleaned layer fixes formats and duplicates once, for everyone. The curated layer is what the rest of the company uses. Storing tables in an open [[table-format|table format]] such as Delta Lake or Apache Iceberg lets BI tools, SQL and Python read the same copy. A warehouse that keeps tables in its own format can use the same three layers."
+    "Layers fix that by making the stage of each table explicit. The raw layer is never corrected by hand, so history can be replayed for as long as raw data is kept. The only routine change to it is deletion under retention and privacy rules (14.13). The cleaned layer fixes formats and duplicates once, for everyone. The curated layer is what the rest of the organization uses. Storing tables in an open [[table-format|table format]] such as Delta Lake or Apache Iceberg lets BI tools, SQL and Python read the same copy. A warehouse that keeps tables in its own format can use the same three layers."
    ],
    "gains": [
     "One trusted copy of each dataset instead of many",
@@ -319,6 +319,10 @@
    {
     "date": "2026-12-30",
     "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: organization, group, team, user, customer and requester each have one meaning."
    }
   ]
  },

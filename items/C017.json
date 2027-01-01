@@ -6,16 +6,16 @@
  "step": "Check",
  "importance": "Important",
  "name": "Accessibility and device testing",
- "what": "A short written list of the browsers, phones and assistive technology customers use, checked by tools on every change and by a person before each big release",
+ "what": "A short written list of the browsers, phones and assistive technology that users rely on, checked by tools on every change and by a person before each big release",
  "needed_by": "Before first launch",
  "owner_role": "Designer",
  "notes": "The level the product must meet is a separate choice: 2.2",
  "risk": {
   "level": "High",
-  "text": "The product works on the team's laptops but fails for customers who use older phones, large text or a screen reader, and they are the ones who find out."
+  "text": "The product works on the team's laptops but fails for users with older phones, large text or a screen reader, and they are the ones who find out."
  },
  "card": {
-  "story": "As a customer who uses a screen reader, I want the product tested the way I use it so that I can finish what I came to do.",
+  "story": "As a screen reader user, I want the product tested the way I use it so that I can finish what I came to do.",
   "description": "The team writes a short list of what to test on. Tools check every change in the main browsers and scan for common accessibility failures. Before each big release, a person does the main tasks on real phones, by keyboard, with large text and with screen readers.",
   "common": [
    "Screen readers, for example JAWS on Windows, VoiceOver on Apple devices and TalkBack on Android",
@@ -36,7 +36,7 @@
   "nid": "2.3",
   "name": "Accessibility and device testing",
   "what": {
-   "answer": "Accessibility and device testing means checking a product on the browsers, phones and [[assistive-technology|assistive technology]] customers use, with tools on every change and by hand before a big release.",
+   "answer": "Accessibility and device testing means checking a product on the browsers, phones and [[assistive-technology|assistive technology]] that users rely on, with tools on every change and by hand before a big release.",
    "category": "It is a testing practice built around a short written [[test-matrix|test list]]. It shows whether the product meets the accessibility standard the team chose (2.2). Laws, the public statement and complaints are covered in 2.22.",
    "analogy": "It is like a sound engineer playing a mix on studio speakers, cheap earbuds and a car stereo, because listeners will hear it on all three.",
    "analogy_breaks": "A muddy mix is still listenable. A form that a screen reader cannot read is simply unusable for that person."
@@ -65,20 +65,20 @@
      "side": "right"
     },
     {
-     "label": "Customers",
+     "label": "Users",
      "relation": "use what passes",
      "side": "right"
     }
    ]
   },
   "why": {
-   "answer": "Without it, a product is tested on the team's own laptops, and customers with older phones or a [[screen-reader|screen reader]] find the failures.",
+   "answer": "Without it, a product is tested on the team's own laptops, and users with older phones or a [[screen-reader|screen reader]] find the failures.",
    "paragraphs": [
-    "Teams build on large screens, with fast connections and a mouse. Many customers use a phone that is years old, or text at twice the normal size. Some use a [[screen-reader|screen reader]], a screen magnifier or their voice. A button that works with a mouse may be impossible to reach by keyboard. A layout that fits a laptop may hide the last button on a small phone.",
+    "Teams build on large screens, with fast connections and a mouse. Many users have a phone that is years old, or text at twice the normal size. Some use a [[screen-reader|screen reader]], a screen magnifier or their voice. A button that works with a mouse may be impossible to reach by keyboard. A layout that fits a laptop may hide the last button on a small phone.",
     "Tools help, but they cannot judge everything. Deque, which makes the widely used [[axe-core|axe-core]] scanner, found that automated checks caught about 57 percent of accessibility issues by count, but in only 16 of the 50 [[wcag|WCAG]] 2.1 AA rules. A tool can tell that a picture has a description. It cannot tell whether the description makes sense, or whether someone can finish the task."
    ],
    "gains": [
-    "Failures are found before customers meet them",
+    "Failures are found before users meet them",
     "People who use a screen reader can finish the task",
     "A written list makes the testing repeatable",
     "There is a record if a customer or regulator asks"
@@ -92,7 +92,7 @@
    "after": "The iPhone and its screen reader are on the list, so the team finds the problem a week before launch."
   },
   "who": {
-   "answer": "The designer decides what is on the test list and does the checks by hand, developers look after the automated part, a tester helps with both where the team has one, and customers who depend on it gain the most.",
+   "answer": "The designer decides what is on the test list and does the checks by hand, developers look after the automated part, a tester helps with both where the team has one, and users who depend on it gain the most.",
    "personas": [
     {
      "role": "Designer",
@@ -116,7 +116,7 @@
      "frequency": "Twice a year"
     },
     {
-     "role": "Users and customers",
+     "role": "Users",
      "icon": "phone",
      "interaction": "some test it, and all rely on it",
      "cares": "Booking a ride without asking for help.",
@@ -183,7 +183,7 @@
     }
    ],
    "walk": [
-    "The data lead pulls the most used browsers, phones and screen sizes. Usage data cannot show who uses [[assistive-technology|assistive technology]], so those lines come from published surveys and from talking to disabled customers.",
+    "The data lead pulls the most used browsers, phones and screen sizes. Usage data cannot show who uses [[assistive-technology|assistive technology]], so those lines come from published surveys and from talking to disabled users.",
     "The designer writes the [[test-matrix|test list]]. GOV.UK's is a common starting point: JAWS and NVDA on Windows, VoiceOver on an iPhone with Safari, TalkBack on Android with Chrome, a screen magnifier and voice control. The browsers and phones from the data go on too.",
     "On every [[pull-request|pull request]], a tool such as Playwright runs the main tasks in three browser engines, the software that draws each page. They stand in for Chrome and Edge, Firefox and Safari.",
     "The same run scans each page against the chosen level of [[wcag|WCAG]]. It opens menus and triggers errors first, because a scan sees only what is on screen. A failure blocks the change until someone fixes it.",
@@ -357,6 +357,10 @@
    {
     "date": "2026-12-30",
     "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: organization, group, team, user, customer and requester each have one meaning."
    }
   ]
  },
@@ -412,7 +416,7 @@
    "The list is updated from usage data at least twice a year",
    "Problems found are fixed before release"
   ],
-  "measure": "Accessibility, browser and phone problems that customers find first",
+  "measure": "Accessibility, browser and phone problems that users find first",
   "depends_on": [
    "C016",
    "C054"
@@ -458,12 +462,12 @@
     "when": "Every 3 months"
    },
    {
-    "look_at": "Problems customers found",
-    "how": "Count the accessibility, browser and phone problems that customers reported first. For each, note which line on the list should have caught it.",
+    "look_at": "Problems users found",
+    "how": "Count the accessibility, browser and phone problems that users reported first. For each, note which line on the list should have caught it.",
     "when": "Every 3 months"
    }
   ],
-  "proof_example": "The scan blocked the unlabeled field. All seven lines had a result, and the two we repeated matched. Customers found one problem first, on an older phone we have now added to the list."
+  "proof_example": "The scan blocked the unlabeled field. All seven lines had a result, and the two we repeated matched. Users found one problem first, on an older phone we have now added to the list."
  },
  "see_also": [
   {

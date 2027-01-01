@@ -12,7 +12,7 @@
  "notes": null,
  "risk": {
   "level": "High",
-  "text": "Changes merge with little or no testing. Bugs reach customers, and bugs that were already fixed quietly come back."
+  "text": "Changes merge with little or no testing. Bugs reach users, and bugs that were already fixed quietly come back."
  },
  "card": {
   "story": "As a developer, I want a clear standard for what must be tested before merge so that every change is checked the same way and fixed bugs stay fixed.",
@@ -74,7 +74,7 @@
    "answer": "Without it, each person and each agent decides alone how much testing is enough, and bugs that were fixed once come back.",
    "paragraphs": [
     "One developer tests everything. Another clicks around. An AI agent writes whatever tests the prompt asks for, or none. So a green check mark means different things on different days. A standard turns \"enough testing\" into a rule anyone can check.",
-    "Fixed bugs need their own rule, because the code around them keeps changing. A tidy-up, a library update or an agent can undo a fix that nobody remembers. Without a test, the only alarm is a customer. A [[regression-test|regression test]] raises the alarm first. Seeing it fail before the fix also proves the team has reproduced the bug.",
+    "Fixed bugs need their own rule, because the code around them keeps changing. A tidy-up, a library update or an agent can undo a fix that nobody remembers. Without a test, the only alarm is a user. A [[regression-test|regression test]] raises the alarm first. Seeing it fail before the fix also proves the team has reproduced the bug.",
     "The tests themselves need care. Google reported in 2016 that almost 16 percent of its tests showed some flakiness. A team that ignores [[flaky-test|flaky tests]] soon learns to ignore every red result."
    ],
    "gains": [
@@ -126,7 +126,7 @@
      "role": "Business owner",
      "icon": "building",
      "interaction": "never sees it but feels it when it fails",
-     "cares": "That rides arrive at the time customers booked.",
+     "cares": "That rides arrive at the time users booked.",
      "frequency": "Only when something breaks"
     }
    ]
@@ -199,7 +199,7 @@
    "walk": [
     "The tech lead writes one page. It names the tests expected: many fast [[unit-test|unit tests]], some [[integration-test|integration tests]] and a few end-to-end tests, a shape called the [[test-pyramid|test pyramid]]. It asks for more where mistakes cost more, such as dates, prices, payments and personal data. Data work adds [[data-test|data tests]], such as \"no ride has an empty pickup address\".",
     "The agents' instruction file links to the page, so agents get the same rules as people.",
-    "For a bug, the developer writes the smallest test that shows it, before touching the fix. A fast unit test is best, even if the bug showed up in a slow end-to-end test. It must fail in the way the customer saw. Then they fix the code, and the test passes.",
+    "For a bug, the developer writes the smallest test that shows it, before touching the fix. A fast unit test is best, even if the bug showed up in a slow end-to-end test. It must fail in the way the user saw. Then they fix the code, and the test passes.",
     "Every pull request runs all the tests, with tools such as pytest for Python or Jest for JavaScript.",
     "The test job is a [[required-check|required check]], so a failure blocks the merge.",
     "A reviewer reads the tests before the code, and sends back tests that check nothing important. For a bug fix, they check that the test fails on the old code, by reading it or running it there. This matters most for agent code, whose tests should come from someone else (13.13).",
@@ -389,6 +389,10 @@
    {
     "date": "2026-12-30",
     "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: organization, group, team, user, customer and requester each have one meaning."
    }
   ]
  },

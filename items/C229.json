@@ -12,7 +12,7 @@
  "notes": "Alerting (6.3) covers product health and the audit trail (7.7) keeps the evidence. This item watches for attack and hands over to the incident process (6.7)",
  "risk": {
   "level": "High",
-  "text": "An attacker signs in with a stolen account and nobody notices for weeks, so more data is taken and the team learns of it from a customer or the press."
+  "text": "An attacker signs in with a stolen account and nobody notices for weeks, so more data is taken and the team learns of it from a user or the press."
  },
  "card": {
   "story": "As a platform lead, I want signs of an attack to reach a named person quickly so that a stolen account is shut off in minutes, not found months later.",
@@ -73,7 +73,7 @@
   "why": {
    "answer": "Without it, an attacker who gets in can stay for weeks, because everything looks healthy and nobody is reading the records that show otherwise.",
    "paragraphs": [
-    "Many attacks break nothing. Someone signs in with a stolen password, reads customer records and leaves. The product stays up, so no health alert fires. The records show it all, but only to a person who looks.",
+    "Many attacks break nothing. Someone signs in with a stolen password, reads user records and leaves. The product stays up, so no health alert fires. The records show it all, but only to a person who looks.",
     "Monitoring closes that gap. The team decides in advance which events are suspicious, turns them into rules, and names who answers. The sooner someone acts, the less an attacker can reach. It also gives the people doing [[breach-reporting|breach reporting]] the time the attack began and the time the team found out."
    ],
    "gains": [
@@ -86,11 +86,11 @@
     "Rules need tuning as the product changes",
     "Night cover costs money or sleep"
    ],
-   "before": "A customer asks why their data is for sale, and the team starts looking.",
+   "before": "A user asks why their data is for sale, and the team starts looking.",
    "after": "An odd sign-in reaches the on-call person two minutes after it happens."
   },
   "who": {
-   "answer": "The security lead decides which signs to watch for and who answers, the platform lead sets up the rules, the person on call answers first, and customers are safer without seeing it.",
+   "answer": "The security lead decides which signs to watch for and who answers, the platform lead sets up the rules, the person on call answers first, and users are safer without seeing it.",
    "personas": [
     {
      "role": "Platform lead",
@@ -121,7 +121,7 @@
      "frequency": "Each new feature"
     },
     {
-     "role": "Users and customers",
+     "role": "Users",
      "icon": "person",
      "interaction": "never see it but are harmed when it fails",
      "cares": "That their data stays private.",
@@ -229,9 +229,9 @@
    "story": [
     "Before launch, Larkway's security reviewer picks seven signs to watch for in the business booking product, and the platform lead sets up the rules. One is a staff sign-in from a country that person has never used. It calls the on-call phone. Outside on-call hours, the sign-in system blocks such a sign-in by itself.",
     "On Tuesday 14 April a support agent types a password and sign-in code into a [[phishing|fake sign-in page]]. At 9:41pm someone abroad uses them to open the support portal. The alert reaches the developer on call at 9:43pm.",
-    "The developer calls the agent, who is at home and not traveling. At 9:52pm the developer turns off the account and ends its open sessions, a step the runbook allows without asking. Then they declare a Sev 1, because customer data may have been seen.",
+    "The developer calls the agent, who is at home and not traveling. At 9:52pm the developer turns off the account and ends its open sessions, a step the runbook allows without asking. Then they declare a Sev 1, because user data may have been seen.",
     "The audit trail shows the intruder opened three company accounts and exported nothing. The developer calls the security contact and legal counsel that night, because legal deadlines may already be running. Within a month support staff move to [[passkey|passkeys]], which a fake page cannot copy.",
-    "Without the rule, the product would have looked healthy all night. The sign-in might have come to light only when a customer complained."
+    "Without the rule, the product would have looked healthy all night. The sign-in might have come to light only when a user complained."
    ],
    "timeline": [
     {
@@ -358,6 +358,10 @@
    {
     "date": "2027-01-01",
     "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: organization, group, team, user, customer and requester each have one meaning."
    }
   ]
  },

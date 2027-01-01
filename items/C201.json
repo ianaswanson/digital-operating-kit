@@ -12,7 +12,7 @@
  "notes": "Added 22 Dec 2026. Applies when the team runs its own data platform or lake.",
  "risk": {
   "level": "High",
-  "text": "Analysts see personal data they don't need, and one broad permission exposes a whole table of customer or staff records."
+  "text": "Analysts see personal data they don't need, and one broad permission exposes a whole table of user or staff records."
  },
  "card": {
   "story": "As a data steward, I want access controlled by role down to rows and columns so that analysts see only the personal data their work needs.",
@@ -69,10 +69,10 @@
    ]
   },
   "why": {
-   "answer": "Without it, analysts see personal data they don't need, and one broad permission exposes a whole table of customers.",
+   "answer": "Without it, analysts see personal data they don't need, and one broad permission exposes a whole table of user records.",
    "paragraphs": [
     "A lake brings data together, which is its value and its risk. Trips, pickup addresses, phone numbers and payment status can sit in one place. If access is all-or-nothing by table or workspace, everyone who needs one column gets them all.",
-    "Fine-grained access narrows that. Engineers can reach the raw layer; most analysts can't. In curated tables, [[cls|column-level security]] hides phone numbers from people who only need counts, and [[rls|row-level security]] lets a team see only its own region's rows. [[masking|Masking]] can show a partial value, such as the last four digits. Access goes through groups in the company's sign-in directory, mapped to roles, so it's granted and removed consistently."
+    "Fine-grained access narrows that. Engineers can reach the raw layer; most analysts can't. In curated tables, [[cls|column-level security]] hides phone numbers from people who only need counts, and [[rls|row-level security]] lets a team see only its own region's rows. [[masking|Masking]] can show a partial value, such as the last four digits. Access goes through groups in the organization's sign-in directory, mapped to roles, so it's granted and removed consistently."
    ],
    "gains": [
     "People see only what their work needs",
@@ -113,7 +113,7 @@
      "frequency": "Per new dataset"
     },
     {
-     "role": "Users and customers",
+     "role": "Users",
      "icon": "person",
      "interaction": "never sees it but is protected by it",
      "cares": "Their phone number and home address seen only when needed.",
@@ -310,6 +310,10 @@
    {
     "date": "2026-12-30",
     "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: organization, group, team, user, customer and requester each have one meaning."
    }
   ]
  },

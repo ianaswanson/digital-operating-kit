@@ -15,7 +15,7 @@
   "text": "A popular AI feature's costs grow unchecked and blow through the product's budget mid-year."
  },
  "card": {
-  "story": "As a product lead, I want to know what one customer question costs with a budget per product so that AI features stay affordable as use grows.",
+  "story": "As a product lead, I want to know what one user question costs with a budget per product so that AI features stay affordable as use grows.",
   "description": "Cost per interaction divides model and hosting spend by the number of answers. Each product gets a budget and a rule for what happens at the limit, and changes that raise the cost are caught early.",
   "common": [
    "Token counts from an AI gateway, such as LiteLLM or Kong, or a tracing tool",
@@ -33,7 +33,7 @@
   "nid": "12.11",
   "name": "Cost per AI interaction",
   "what": {
-   "answer": "Cost per AI interaction is what one customer question or one AI task costs on average, counting model charges and the cloud services around them, tracked against a budget for the product, with a rule for what happens when the budget runs out.",
+   "answer": "Cost per AI interaction is what one user question or one AI task costs on average, counting model charges and the cloud services around them, tracked against a budget for the product, with a rule for what happens when the budget runs out.",
    "category": "It is a [[unit-economics|unit economics]] measure from the [[finops|FinOps]] practice. It uses cloud cost data split by [[resource-tag|tags]], counts of tokens (the short pieces of words that AI models bill by) from an [[ai-gateway|AI gateway]] or tracing tool, and request counts from the app. The total is one line in the product's running cost (1.13), which counts everything else. Token budgets (11.11) cover the AI tools the team builds with.",
    "analogy": "It is like a delivery company knowing its cost per parcel on each route, not just the total fuel bill: it shows which routes are getting more expensive to run and why.",
    "analogy_breaks": "A van costs about the same whether it carries ten parcels or forty, but every AI question has its own charge, so a popular feature's cost grows almost one for one with use."
@@ -71,7 +71,7 @@
   "why": {
    "answer": "Without it, a popular AI feature's costs grow unnoticed until they blow through the product's budget partway through the year.",
    "paragraphs": [
-    "A total monthly AI bill hides the useful information. If the bill goes up, is that because more customers used the product, which may be good news, or because each question got more expensive, which is a design problem? Only the cost per interaction tells the two apart.",
+    "A total monthly AI bill hides the useful information. If the bill goes up, is that because more people used the product, which may be good news, or because each question got more expensive, which is a design problem? Only the cost per interaction tells the two apart.",
     "The number also makes changes visible: a longer prompt, a bigger model, or fetching more documents for each answer can each raise the cost of every question. The FinOps Foundation's advice for AI is to measure the use case, not the token, and to report costs as ranges, because AI costs vary from run to run. A per-product budget turns that number into a decision: is this feature still worth running at this price?"
    ],
    "gains": [
@@ -195,9 +195,9 @@
    ]
   },
   "when": {
-   "answer": "It matters for any AI feature with real traffic, and most for customer-facing features whose use can grow quickly.",
+   "answer": "It matters for any AI feature with real traffic, and most for external features whose use can grow quickly.",
    "fit": [
-    "Customer assistants and lookups",
+    "Assistants and lookups for outside users",
     "AI steps that run on every booking or order",
     "Products with a fixed yearly budget",
     "Comparing an AI feature with a human support alternative"
@@ -315,6 +315,10 @@
    {
     "date": "2027-01-01",
     "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: organization, group, team, user, customer and requester each have one meaning."
    }
   ]
  },

@@ -35,8 +35,8 @@
   "nid": "3.13",
   "name": "Open source policy",
   "what": {
-   "answer": "An open source policy is a short set of rules for which outside open source code the team may use, and when and how the company may publish its own.",
-   "category": "It is a policy, carried out partly by tools. It sits between the team's [[dependency|dependencies]], its [[repository|repositories]], the company's legal and privacy staff, and the public. Larger organizations run this through an [[ospo|open source program office]]; a small company usually names one owner.",
+   "answer": "An open source policy is a short set of rules for which outside open source code the team may use, and when and how the organization may publish its own.",
+   "category": "It is a policy, carried out partly by tools. It sits between the team's [[dependency|dependencies]], its [[repository|repositories]], the organization's legal and privacy staff, and the public. Larger organizations run this through an [[ospo|open source program office]]; a small one usually names one owner.",
    "analogy": "It is like a library's rules for borrowing and donating books: what you may take out and on what terms, and what you may give away and who checks it first.",
    "analogy_breaks": "A borrowed book goes back, but code you include stays in your product, so its [[license|license]] terms travel with everything you ship."
   },
@@ -74,12 +74,12 @@
    "answer": "Without a policy, the team may ship code under [[license|license]] terms it cannot meet, rely on abandoned or risky projects, and either never publish useful code or publish something it should not have.",
    "paragraphs": [
     "Almost every product is mostly other people's code: hundreds of open source packages, each with a [[license|license]]. Most are [[permissive-license|permissive]], such as MIT or Apache 2.0, and ask little. Some are [[copyleft|copyleft]], such as the GPL or AGPL, and can require you to share your own code under the same terms. Some popular tools have left open source entirely. Nobody reads hundreds of [[license|licenses]] by hand, so without rules and a check, the team finds out late.",
-    "Publishing is the other half. A small library the team wrote, such as a tool for drawing airport pickup zones, may help other developers and earn outside fixes. Publishing also has risks: a password in old history, a customer's address in test data, a contractor's code the company had no right to share. A policy says who checks what before anything goes public."
+    "Publishing is the other half. A small library the team wrote, such as a tool for drawing airport pickup zones, may help other developers and earn outside fixes. Publishing also has risks: a password in old history, a user's address in test data, a contractor's code the organization had no right to share. A policy says who checks what before anything goes public."
    ],
    "gains": [
     "[[license|License]] problems are caught at the [[pull-request|pull request]], not at an audit",
     "Fewer dependencies on abandoned or poorly secured projects",
-    "A clear, safe route for sharing code outside the company",
+    "A clear, safe route for sharing code outside the organization",
     "Legal counsel and the privacy lead get one agreed answer instead of case-by-case questions"
    ],
    "costs": [
@@ -111,20 +111,20 @@
      "role": "Legal counsel",
      "icon": "building",
      "interaction": "approves the [[license|license]] list and publication terms",
-     "cares": "That the company meets every [[license|license]] it relies on.",
+     "cares": "That the organization meets every [[license|license]] it relies on.",
      "frequency": "When the policy changes"
     },
     {
      "role": "Privacy lead",
      "icon": "list",
      "interaction": "checks that published code holds no personal data or confidential details",
-     "cares": "That no rider, driver or customer data goes public.",
+     "cares": "That no rider, driver or other user data goes public.",
      "frequency": "Each publication"
     },
     {
      "role": "Developer",
      "icon": "globe",
-     "interaction": "outside the company, uses what it produces by reusing published code",
+     "interaction": "outside the organization, uses what it produces by reusing published code",
      "cares": "A clear [[license|license]] and an honest note on maintenance.",
      "frequency": "Occasionally"
     }
@@ -201,7 +201,7 @@
     "On the [[pull-request|pull request]], a [[dependency-review|dependency review]] check reads the new library's [[license|license]] and fails if it is not on the allowed list.",
     "The developer also checks the project's [[openssf-scorecard|OpenSSF Scorecard]] result, which rates signs of health such as recent maintenance and code review. They also check the package's name, source link and download history to confirm it is the real one. AI tools sometimes suggest names that do not exist, and attackers publish harmful packages under such names.",
     "Separately, when the team thinks a tool would help others, someone opens an issue proposing to publish it.",
-    "Before anything goes public, the checklist is worked through: scan the full history for secrets, remove real people's data, confirm the company owns all the code, and pick a [[license|license]]. Any secret found is canceled and replaced, not just deleted from the files. Some teams publish a fresh copy without the old history.",
+    "Before anything goes public, the checklist is worked through: scan the full history for secrets, remove real people's data, confirm the organization owns all the code, and pick a [[license|license]]. Any secret found is canceled and replaced, not just deleted from the files. Some teams publish a fresh copy without the old history.",
     "Named approvers say yes, typically the tech lead and the privacy lead. The policy can require legal review for the first few releases.",
     "The [[repository|repository]] goes public with a LICENSE file, a README that says how well it is maintained, and a SECURITY.md that says how to report problems."
    ],
@@ -375,6 +375,10 @@
    {
     "date": "2027-01-01",
     "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: organization, group, team, user, customer and requester each have one meaning."
    }
   ]
  },

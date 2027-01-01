@@ -12,11 +12,11 @@
  "notes": "Least privilege (7.2) limits what an account can do. This item protects the device the account is used on. In a larger organization central IT often does this already, so the item becomes a check",
  "risk": {
   "level": "High",
-  "text": "A stolen or infected laptop that is still signed in gives a stranger the same access as its owner, to code, customer data and admin tools, and nobody can switch it off."
+  "text": "A stolen or infected laptop that is still signed in gives a stranger the same access as its owner, to code, user data and admin tools, and nobody can switch it off."
  },
  "card": {
   "story": "As a platform lead, I want every device used for work to meet a few basic rules so that a lost laptop is a nuisance, not a breach.",
-  "description": "Staff reach code, customer data and admin tools from laptops and phones. This item lists those devices, sets a few basic rules (screen lock, encryption, updates, no daily admin rights), checks the rules automatically, and agrees on the steps to take when a device is lost.",
+  "description": "Staff reach code, user data and admin tools from laptops and phones. This item lists those devices, sets a few basic rules (screen lock, encryption, updates, no daily admin rights), checks the rules automatically, and agrees on the steps to take when a device is lost.",
   "common": [
    "Device management tools, for example Iru (formerly Kandji), Jamf or Microsoft Intune",
    "Device controls included in a work email and documents plan",
@@ -30,7 +30,7 @@
    "Munki (Apache 2.0), installs and updates software on Macs",
    "Headwind MDM Community Edition (Apache 2.0), manages Android devices; remote lock and wipe need the paid edition"
   ],
-  "decision": "Choose which devices may be used for work, and how the basic rules are enforced. The usual default is a laptop the organization owns and manages for anyone who can reach code, customer data or admin tools, and personal phones only through managed work apps. The tradeoff: managed devices cost money and take setup time, while personal devices are cheap and liked but harder to check, and staff rightly worry about their privacy."
+  "decision": "Choose which devices may be used for work, and how the basic rules are enforced. The usual default is a laptop the organization owns and manages for anyone who can reach code, user data or admin tools, and personal phones only through managed work apps. The tradeoff: managed devices cost money and take setup time, while personal devices are cheap and liked but harder to check, and staff rightly worry about their privacy."
  },
  "explainer": {
   "setting": "neutral",
@@ -74,7 +74,7 @@
   "why": {
    "answer": "A laptop that is signed in to work is as good as its owner, so a thief or a piece of harmful software can use everything that person can.",
    "paragraphs": [
-    "Teams spend weeks on access rules, then let people in from any device. A developer's laptop may hold code, saved logins and a copy of customer data. If it is not [[encryption|encrypted]], anyone who takes it can read the disk without a password. Encryption protects a laptop that is off or locked, not one taken while open and unlocked.",
+    "Teams spend weeks on access rules, then let people in from any device. A developer's laptop may hold code, saved logins and a copy of user data. If it is not [[encryption|encrypted]], anyone who takes it can read the disk without a password. Encryption protects a laptop that is off or locked, not one taken while open and unlocked.",
     "Most of the protection is simple and already built in: encryption, a screen lock and updates. What is usually missing is someone who checks that they are switched on, and a plan for the day a device disappears. Large customers and security auditors ask about both."
    ],
    "gains": [
@@ -91,7 +91,7 @@
    "after": "A laptop is stolen, and that morning's record shows encryption was on."
   },
   "who": {
-   "answer": "The security lead decides which devices may be used and the basic rules, the platform lead applies and checks them, human resources says who joins and leaves, everyone with a work device follows the rules, and customers are safer for it.",
+   "answer": "The security lead decides which devices may be used and the basic rules, the platform lead applies and checks them, human resources says who joins and leaves, everyone with a work device follows the rules, and users are safer for it.",
    "personas": [
     {
      "role": "Platform lead",
@@ -215,9 +215,9 @@
    ]
   },
   "when": {
-   "answer": "Set the basic rules before anyone can reach real customer data, and add a management tool once you cannot check every device by hand.",
+   "answer": "Set the basic rules before anyone can reach real user data, and add a management tool once you cannot check every device by hand.",
    "fit": [
-    "Any group whose staff can reach customer data",
+    "Any group whose staff can reach user data",
     "Teams with contractors or people who travel",
     "Groups that sell to large customers"
    ],
@@ -228,7 +228,7 @@
    "alternative": "A group of three or four can check the basics by hand each month, with a photo of the settings screen, until it buys a tool."
   },
   "example": {
-   "answer": "A Larkway account manager's laptop was stolen from a cafe, and because it was encrypted, locked and quickly cut off, no customer data was exposed.",
+   "answer": "A Larkway account manager's laptop was stolen from a cafe, and because it was encrypted, locked and quickly cut off, no user data was exposed.",
    "story": [
     "In January, Larkway's platform lead lists every device that can reach the business booking product, or soon will. Two fail the basics: an old laptop that no longer gets updates, and the personal laptop of a contract developer due to start in February. Both people get a managed one. The sign-in check covers code and live systems first, and the support portal from May, after a stolen sign-in in April (7.14).",
     "One Thursday in May, an account manager locks their screen and leaves a cafe table for a minute, and the laptop is gone. It is 1:10pm. They call the number on the back of their staff card at 1:20pm.",
@@ -327,6 +327,10 @@
    {
     "date": "2027-01-01",
     "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: organization, group, team, user, customer and requester each have one meaning."
    }
   ]
  },
@@ -369,7 +373,7 @@
  "practice": {
   "anti_patterns": [
    "Rules in a policy document that nobody checks",
-   "A contractor working on customer data from a personal laptop nobody has looked at",
+   "A contractor working on user data from a personal laptop nobody has looked at",
    "Staff afraid to report a lost device, so it is reported days late"
   ],
   "key_questions": [

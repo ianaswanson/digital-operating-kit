@@ -61,7 +61,7 @@
     },
     {
      "label": "Production account",
-     "relation": "serves customers",
+     "relation": "serves users",
      "side": "right"
     }
    ]
@@ -76,7 +76,7 @@
     "A mistake in dev cannot touch live products or real data",
     "Production access stays narrow without slowing daily work",
     "Costs are visible per environment",
-    "Changes are proven in staging before customers see them"
+    "Changes are proven in staging before users see them"
    ],
    "costs": [
     "Running three copies of a product costs more than one",
@@ -320,6 +320,10 @@
    {
     "date": "2027-01-01",
     "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: organization, group, team, user, customer and requester each have one meaning."
    }
   ]
  },
@@ -356,7 +360,7 @@
  "practice": {
   "anti_patterns": [
    "Development and production in the same account",
-   "Real customer data copied from production into development",
+   "Real user data copied from production into development",
    "One set of credentials for all environments",
    "A person or pipeline identity that can reach every environment"
   ],
@@ -377,7 +381,7 @@
   "in_place": [
    {
     "kind": "Setting",
-    "text": "Production has its own cloud account or project, access and budget. Development and staging share a second or have one each. A very small product may use separate groups in one account, with the weaker wall written down."
+    "text": "Production has its own cloud account or project, access and budget. Development and staging share a second or have one each. A very small product may use separate resource groups in one account, with the weaker wall written down."
    },
    {
     "kind": "Setting",
@@ -393,12 +397,12 @@
    },
    {
     "kind": "Written rule",
-    "text": "Real customer data is never copied from production into development."
+    "text": "Real user data is never copied from production into development."
    }
   ],
   "status": {
-   "have": "Production has its own account, budget and credentials (a very small product may use a separate group, with the weaker wall written down). Development cannot reach it, access is limited and logged, deployments are approved, and development holds no real customer data.",
-   "partial": "Environments are separate in some ways, but they share an account with no written reason, share a credential, or one identity reaches them all. Or production access is loose or not logged, deployments go out unapproved, or real customer data sits in development.",
+   "have": "Production has its own account, budget and credentials (a very small product may use a separate resource group, with the weaker wall written down). Development cannot reach it, access is limited and logged, deployments are approved, and development holds no real user data.",
+   "partial": "Environments are separate in some ways, but they share an account with no written reason, share a credential, or one identity reaches them all. Or production access is loose or not logged, deployments go out unapproved, or real user data sits in development.",
    "missing": "Development and production run in the same place with the same credentials, or there is only production."
   },
   "proof": [
@@ -419,7 +423,7 @@
    }
   ],
   "proof_example": "The development identity and a developer's account were both refused. No credential was shared, and all 22 entries in last month's log were expected.",
-  "small_team": "A very small product can skip staging and keep development and production as two separate groups in one account, each with its own access. Write down that this wall is weaker, and split them as the product grows."
+  "small_team": "A very small product can skip staging and keep development and production as two separate resource groups in one account, each with its own access. Write down that this wall is weaker, and split them as the product grows."
  },
  "see_also": [
   {
