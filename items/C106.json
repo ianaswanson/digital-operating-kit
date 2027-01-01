@@ -35,7 +35,7 @@
   "nid": "7.10",
   "name": "Vulnerability response and reporting",
   "what": {
-   "answer": "Vulnerability response and reporting sets how fast the team must fix security flaws by severity, and gives people outside the company a safe, published way to report a flaw they find.",
+   "answer": "Vulnerability response and reporting sets how fast the team must fix security flaws by severity, and gives people outside the organization a safe, published way to report a flaw they find.",
    "category": "It is a policy with two halves: fix deadlines for flaws the team's own tools find, and a public [[vdp|vulnerability disclosure policy]] for flaws others find. It sits next to dependency scanning on the code host and the [[incident-process|incident process]].",
    "analogy": "It is like a building's repair rules: a promise of how fast each kind of fault gets fixed, plus a number anyone can call to report one.",
    "analogy_breaks": "A broken light can be reported in public, but a security flaw report must stay private until it is fixed, or attackers use it first."
@@ -74,7 +74,7 @@
    "answer": "Without it, critical flaws sit unpatched for weeks, and an outsider who spots one has no safe way to tell the team.",
    "paragraphs": [
     "Every product depends on hundreds of open source packages, and new flaws in them are published every day. A [[dependency-scanner|dependency scanner]] can flag them automatically, but alerts alone change nothing. Without an agreed deadline, a critical alert competes with feature work and loses. Weeks later it is still open, and some flaws are attacked within days of being announced.",
-    "Some flaws are found by outsiders: a student, a customer who is also a security researcher, a vendor. If there is no published way to report, they may email a general inbox that nobody reads, give up, or post it publicly. A short policy tells them where to write, what to include, and that the company will not take legal action against good-faith reports."
+    "Some flaws are found by outsiders: a student, a user who is also a security researcher, a vendor. If there is no published way to report, they may email a general inbox that nobody reads, give up, or post it publicly. A short policy tells them where to write, what to include, and that the organization will not take legal action against good-faith reports."
    ],
    "gains": [
     "Every finding has a deadline based on how dangerous it is",
@@ -108,7 +108,7 @@
      "frequency": "Weekly"
     },
     {
-     "role": "Users and customers",
+     "role": "Users",
      "icon": "person",
      "interaction": "an outside researcher uses the reporting page",
      "cares": "A quick reply and no legal threat.",
@@ -190,7 +190,7 @@
    ],
    "walk": [
     "A [[dependency-scanner|dependency scanner]] compares the packages a [[repository|repository]] uses with a database of published advisories and raises an alert when one has a known flaw. Code scanning tools look for flaws in the team's own code.",
-    "An outsider finds the reporting route through a [[security-txt|security.txt]] file on the website, or through the code host's private route on a public repository, such as GitHub private vulnerability reporting or a GitLab confidential issue. If the company already has a disclosure page, the team links to it.",
+    "An outsider finds the reporting route through a [[security-txt|security.txt]] file on the website, or through the code host's private route on a public repository, such as GitHub private vulnerability reporting or a GitLab confidential issue. If the organization already has a disclosure page, the team links to it.",
     "The tech lead sets a severity, often starting from the [[cvss|CVSS]] score and adjusting for whether the flaw is reachable in this product and whether it is being exploited, for example if it is on the [[kev|Known Exploited Vulnerabilities]] list or has a high [[epss|EPSS]] score.",
     "Each severity has a deadline the security lead set in advance. For example, the deadlines might be 7 days for critical, 30 for high and 90 for medium.",
     "A developer fixes it, often by merging the update [[pull-request|pull request]] the scanner opens, then deploys.",
@@ -201,7 +201,7 @@
     "What if there is no fix yet? The team reduces the risk another way, such as turning off the affected feature, and records it.",
     "What if a reporter found personal data? They are asked to stop and not keep it, and the breach reporting steps under privacy law start.",
     "What if the flaw is in a vendor's product? The team reports it to the vendor and tracks the vendor's fix like its own.",
-    "What if customers or the public install our software? Some laws, such as the EU Cyber Resilience Act, require reporting actively exploited flaws to authorities within 24 hours, and customers expect a published advisory once a fix ships."
+    "What if people outside the organization install our software? Some laws, such as the EU Cyber Resilience Act, require reporting actively exploited flaws to authorities within 24 hours, and users expect a published advisory once a fix ships."
    ]
   },
   "when": {
@@ -216,7 +216,7 @@
     "Prototypes that never leave a sandbox",
     "Systems run entirely by another team, which follow that team's process"
    ],
-   "alternative": "Where the company or a parent organization already has a central disclosure page and fix standard, the team adopts those and only adds its own owner and tracking."
+   "alternative": "Where the organization or its parent already has a central disclosure page and fix standard, the team adopts those and only adds its own owner and tracking."
   },
   "example": {
    "answer": "A researcher reported an exposed debug page on Larkway's business booking site, and the team acknowledged, fixed and thanked them within a week.",
@@ -363,6 +363,10 @@
    {
     "date": "2027-01-01",
     "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: organization, group, team, user, customer and requester each have one meaning."
    }
   ]
  },
@@ -420,7 +424,7 @@
   "in_place": [
    {
     "kind": "Written rule",
-    "text": "A fix deadline for each severity, for example 7 days for critical and 30 for high, counted from the alert. If customers install your software, it also says which authorities must be told about flaws under attack."
+    "text": "A fix deadline for each severity, for example 7 days for critical and 30 for high, counted from the alert. If people outside the organization install your software, it also says which authorities must be told about flaws under attack."
    },
    {
     "kind": "Setting",

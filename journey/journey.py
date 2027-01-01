@@ -345,7 +345,7 @@ CHAPTERS = [
   ]},
 
  {"id": "c8", "title": "Getting ready to launch", "when": "Weeks 12 and 13",
-  "intro": "Before go-live, someone must be able to see it break, fix it, answer customers and tell people.",
+  "intro": "Before go-live, someone must be able to see it break, fix it, answer users and tell people.",
   "steps": [
    {"id": "s35", "title": "Ready to be woken up",
     "story": ["A dashboard shows errors, speed and bookings, and an outside check loads the booking page every five minutes from five places. The target is 99.5 percent of booking requests done within two seconds, over 30 days.",
@@ -359,7 +359,7 @@ CHAPTERS = [
               ("C090", "Runbooks cover the model down, the payment provider down and a bad feed."),
               ("C087", "The incident process names an incident lead, a comms lead and update times."),
               ("C092", "A status page is ready for business customers.")]},
-   {"id": "s36", "title": "Answering customers",
+   {"id": "s36", "title": "Answering users",
     "story": ["Riders, drivers and travel managers write to one support desk with a reply within four hours for business accounts. The help pages and a 'report a problem' link are ready, and support agents get a short guide and training.",
               "The release has a version number and change log, and travel managers get plain-language notes on what's new."],
     "items": [("C088", "One support desk answers first, within four hours for business accounts, and pages on-call for outages."),
@@ -416,7 +416,7 @@ CHAPTERS = [
     "story": ["The team ranks its technical debt by the harm it does and fixes the worst first. Twice a year the team restores the database from backup and runs an incident drill. Every quarter, access to the code, hosting and data is reviewed. Builds are now signed, and one page of misuse rules says who decides and who hears appeals."],
     "items": [("C045", "Eleven pieces of technical debt are listed and ranked by the harm they do."),
               ("C093", "Twice a year: a restore from backup and an incident drill."),
-              ("C239", "A flag catches a stolen card, and an appeal frees a real customer."),
+              ("C239", "A flag catches a stolen card, and an appeal frees a real user."),
               ("C105", "Quarterly reviews of who can reach code, hosting and data."),
               ("C220", "Each build is now signed, and deployment refuses anything the pipeline did not sign."),
               ("C256", "A closed company downloads its rides for 60 days; Priya reads why it left.")]},

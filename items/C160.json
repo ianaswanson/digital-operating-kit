@@ -70,7 +70,7 @@
    "answer": "Without rules, people leave the most expensive model on for everything, and the AI bill grows for work a smaller model would have done as well.",
    "paragraphs": [
     "AI providers sell families of models. The largest are best at long reasoning, tricky debugging and design. The smallest are much cheaper per [[token|token]] and much faster, and they handle formatting, short summaries and simple lookups well. Most tools let you pick, and most people never change the default.",
-    "A one-page guide fixes that. It names the default model for daily coding, the cheaper model for routine and background jobs, and when to switch up. It also covers data: which models are approved for which kinds of information, because the cheapest option may be hosted somewhere the team's policy does not allow for customer data."
+    "A one-page guide fixes that. It names the default model for daily coding, the cheaper model for routine and background jobs, and when to switch up. It also covers data: which models are approved for which kinds of information, because the cheapest option may be hosted somewhere the team's policy does not allow for user data."
    ],
    "gains": [
     "Routine and background jobs cost a fraction of what they would on the top model",
@@ -114,7 +114,7 @@
      "role": "Privacy lead",
      "icon": "shield",
      "interaction": "approves which models may see which data",
-     "cares": "That customer data only reaches approved hosting.",
+     "cares": "That user data only reaches approved hosting.",
      "frequency": "When a model is added"
     }
    ]
@@ -137,7 +137,7 @@
      "zone": 0,
      "icon": "shield",
      "title": "Add data rules",
-     "detail": "Customer data: approved hosts only",
+     "detail": "User data: approved hosts only",
      "arrow": "then",
      "person": "Privacy approves"
     },
@@ -179,10 +179,10 @@
    ],
    "walk": [
     "The tech lead lists common tasks and puts each in a tier: routine (short summaries, sorting, simple lookups), everyday coding, and the hardest work (design, tricky bugs, security review). Jobs an ordinary tool does exactly, such as formatting, need no model at all.",
-    "The privacy lead adds which models are approved for which data, for example that customer records only go to models reached through the company's own approved provider account.",
+    "The privacy lead adds which models are approved for which data, for example that user records only go to models reached through the organization's own approved provider account.",
     "The agent tool's shared settings name the default model and effort level, so everyone starts from the guide's choice. Effort controls how long a model reasons before it answers, and more effort costs more. Anthropic's guidance for Claude Code, for example, is to use a strong model for most coding and complex work, and a cheaper one for lighter, well-defined tasks.",
     "[[subagent|Subagents]] that do simple, repeated jobs get a small model written into their settings file.",
-    "For customer-facing apps, a [[model-router|model router]] can pick a model for each request. Some routers have a balanced mode that looks for the cheapest model within a small quality margin of the best.",
+    "For external apps, a [[model-router|model router]] can pick a model for each request. Some routers have a balanced mode that looks for the cheapest model within a small quality margin of the best.",
     "Each month the spend report is grouped by model, so the team can see whether the mix matches the guide.",
     "When a provider releases a new model, the tech lead runs the team's saved test tasks on it several times, because results vary between runs. They compare quality, total cost and how much a person had to fix, then update the tiers."
    ],
@@ -197,7 +197,7 @@
    "fit": [
     "Background and scheduled agents that run the same task often",
     "Mixed work: some routine, some very hard",
-    "Customer-facing features with high request volume",
+    "External features with high request volume",
     "Data with different sensitivity levels"
    ],
    "nofit": [
@@ -309,6 +309,10 @@
    {
     "date": "2027-01-01",
     "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: organization, group, team, user, customer and requester each have one meaning."
    }
   ]
  },

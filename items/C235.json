@@ -29,7 +29,7 @@
    "Valkey (BSD), a cache",
    "RabbitMQ (MPL 2.0), a message queue"
   ],
-  "decision": "Choose the main database, who runs it, and how long it may be down when a server fails. The usual default is one managed relational database, such as PostgreSQL or MySQL, with an automatic standby once customers depend on it, a set weekly time for small updates, and one planned big upgrade every year or two. The tradeoff: a managed service and a standby cost more each month than running one server yourself, but far less of your team's time."
+  "decision": "Choose the main database, who runs it, and how long it may be down when a server fails. The usual default is one managed relational database, such as PostgreSQL or MySQL, with an automatic standby once users depend on it, a set weekly time for small updates, and one planned big upgrade every year or two. The tradeoff: a managed service and a standby cost more each month than running one server yourself, but far less of your team's time."
  },
  "explainer": {
   "setting": "neutral",
@@ -73,7 +73,7 @@
   "why": {
    "answer": "Without this decision, the most important part of the product runs on whatever someone picked first, and nobody is watching its age or its single point of failure.",
    "paragraphs": [
-    "Code is easy to replace. A database is not, because it holds live customer data and every part of the product expects it to behave a certain way.",
+    "Code is easy to replace. A database is not, because it holds live user data and every part of the product expects it to behave a certain way.",
     "Two problems build up quietly. One is age. PostgreSQL, for example, supports each [[major-version|major version]] for five years. After that, the community that makes it stops publishing security fixes. The other is that one database on one server is a [[single-point-of-failure|single point of failure]]. If it breaks, the app is running and can do nothing."
    ],
    "gains": [
@@ -90,7 +90,7 @@
    "after": "One database with a named owner, a standby, a weekly update hour and a date for the next big upgrade."
   },
   "who": {
-   "answer": "The tech lead decides which database to use and what may be added, the platform lead looks after it, developers use it all day, and the business feels it first when it stops.",
+   "answer": "The tech lead decides which database to use and what may be added, the platform lead looks after it, developers use it all day, and the business owner feels it first when it stops.",
    "personas": [
     {
      "role": "Platform lead",
@@ -124,7 +124,7 @@
      "role": "Business owner",
      "icon": "building",
      "interaction": "agrees on how long a stop is acceptable",
-     "cares": "Customers can always book.",
+     "cares": "Users can always book.",
      "frequency": "Yearly"
     }
    ]
@@ -204,7 +204,7 @@
    ]
   },
   "when": {
-   "answer": "Decide it before the first launch, because the first real customer record is what makes the choice hard to change.",
+   "answer": "Decide it before the first launch, because the first real user's record is what makes the choice hard to change.",
    "fit": [
     "A product that stores accounts, orders, bookings or cases",
     "A product people expect to work every day",
@@ -350,6 +350,10 @@
    {
     "date": "2027-01-01",
     "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: organization, group, team, user, customer and requester each have one meaning."
    }
   ]
  },
@@ -418,7 +422,7 @@
    },
    {
     "kind": "Setting",
-    "text": "A standby in a second data center that takes over by itself once customers depend on the product. A small internal tool may go without if someone accepts the downtime in writing."
+    "text": "A standby in a second data center that takes over by itself once users depend on the product. A small internal tool may go without if someone accepts the downtime in writing."
    },
    {
     "kind": "Routine",

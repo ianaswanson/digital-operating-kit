@@ -190,16 +190,16 @@
     }
    ],
    "walk": [
-    "Data starts in the systems that run the business: the booking product, trip records, payments and support tools.",
+    "Data starts in the systems that run the organization: the booking product, trip records, payments and support tools.",
     "A [[data-pipeline|pipeline]] copies raw data into the platform on a schedule, with values unchanged, so there is an original to go back to. Personal fields nobody needs are left out at this point. The raw copy has tight access and a set lifetime, and deletion requests have to reach it too.",
     "Transformations clean it: fix types, remove duplicates, apply quality checks. Many teams use a layered layout often called [[medallion|medallion]] layers: raw, cleaned, and ready for use.",
     "The ready layer is shaped for analysis, often as a [[star-schema|star schema]] of fact and dimension tables. Teams build it with dbt, a tool that turns raw tables into clean ones using reviewed code, or with the platform's built-in tools.",
     "Reports in the reporting tool read from the ready layer, so every report uses the same numbers.",
-    "AI models and data shared with customers are produced from the same tables, filtered by [[data-classification|classification]].",
+    "AI models and data shared with outside users are produced from the same tables, filtered by [[data-classification|classification]].",
     "The data lead watches spending. Many platforms bill for [[compute|compute]] by the second or hour, plus storage. Some charge by how much data each query reads, which is the default for BigQuery. Some sell a fixed amount of [[compute|compute]] by reservation."
    ],
    "edge_cases": [
-    "What if the company already has a platform, or someone prefers another tool? The existing platform is usually the right start, if it meets the team's needs. Personal tools are fine for exploring, but shared work and reported numbers come from the platform.",
+    "What if the organization already has a platform, or someone prefers another tool? The existing platform is usually the right start, if it meets the team's needs. Personal tools are fine for exploring, but shared work and reported numbers come from the platform.",
     "What if costs spike? Budget alerts catch it, and the usual cause is a query or refresh running far more often than needed.",
     "Who can see what? Putting data from many systems in one place means one careless grant can expose all of it. Access is given by role and by [[data-classification|classification]] level, not to everyone with a login."
    ]
@@ -348,6 +348,10 @@
    {
     "date": "2027-01-01",
     "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: organization, group, team, user, customer and requester each have one meaning."
    }
   ]
  },

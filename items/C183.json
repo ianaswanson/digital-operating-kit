@@ -4,16 +4,16 @@
  "previous_numbers": [],
  "area": "Quality",
  "name": "Browser, device and screen-reader testing",
- "what": "Check on the browsers, phones and assistive technology, such as screen readers, that customers actually use",
+ "what": "Check on the browsers, phones and assistive technology, such as screen readers, that users actually rely on",
  "needed_by": "Before first launch",
  "owner_role": "Designer and researcher",
  "notes": "Review suggested combining into 2.3",
  "risk": {
   "level": "High",
-  "text": "A service works on the team's laptops but fails for customers who use older phones or screen readers."
+  "text": "A service works on the team's laptops but fails for users with older phones or screen readers."
  },
  "card": {
-  "story": "As a customer with low vision, I want services tested on the phones, browsers and screen readers customers actually use so that they work for me.",
+  "story": "As a user with low vision, I want services tested on the phones, browsers and screen readers people actually use so that they work for me.",
   "description": "Device and assistive technology testing checks a service on common browsers, phone sizes and screen readers. Usage analytics guide the choice of browsers and devices; screen readers and other assistive technology are always on the list, because analytics cannot show who uses them.",
   "common": [
    "JAWS and VoiceOver screen readers",
@@ -33,7 +33,7 @@
   "nid": "13.7",
   "name": "Browser, device and screen-reader testing",
   "what": {
-   "answer": "Browser, device and screen-reader testing means checking a service on the actual browsers, phone sizes and [[assistive-technology|assistive technology]] that customers use, from a short written list, before each significant release.",
+   "answer": "Browser, device and screen-reader testing means checking a service on the actual browsers, phone sizes and [[assistive-technology|assistive technology]] that users rely on, from a short written list, before each significant release.",
    "category": "It is a testing practice built around a [[test-matrix|test matrix]]. It combines automated checks in the [[pipeline|pipeline]] with manual testing by a person, and sits next to the team's wider accessibility work.",
    "analogy": "It is like a sound engineer checking a mix on studio speakers, cheap earbuds and a car stereo, because listeners will hear it on all three.",
    "analogy_breaks": "A muddy mix is still listenable, while a form that a [[screen-reader|screen reader]] cannot read is simply unusable for that person."
@@ -62,16 +62,16 @@
      "side": "right"
     },
     {
-     "label": "Customers",
+     "label": "Users",
      "relation": "use what passes",
      "side": "right"
     }
    ]
   },
   "why": {
-   "answer": "Without it, a service is tested on the developer's laptop and browser, and customers on older phones, Safari or a [[screen-reader|screen reader]] find the failures.",
+   "answer": "Without it, a service is tested on the developer's laptop and browser, and users on older phones, Safari or a [[screen-reader|screen reader]] find the failures.",
    "paragraphs": [
-    "Developers usually test on a large screen with a recent Chrome. Customers do not. Many reach a service on a phone, sometimes one that is years old, and in the U.S. every iPhone browser uses Safari's engine underneath. Others use a [[screen-reader|screen reader]], screen magnifier or voice control. A button that works with a mouse may be invisible to a keyboard. A layout that fits a laptop may hide the submit button on a small phone.",
+    "Developers usually test on a large screen with a recent Chrome. Users do not. Many reach a service on a phone, sometimes one that is years old, and in the U.S. every iPhone browser uses Safari's engine underneath. Others use a [[screen-reader|screen reader]], screen magnifier or voice control. A button that works with a mouse may be invisible to a keyboard. A layout that fits a laptop may hide the submit button on a small phone.",
     "Automated tools help but do not cover everything. Deque, which makes the widely used axe checker, found in 2021 that automated tests caught about 57 percent of issues by count. The rest needed a person, often using a [[screen-reader|screen reader]]. Some accessibility laws point to [[wcag|WCAG]], such as the U.S. rule for state and local government and the EU and UK rules for public bodies. They ask for an accessible service, not for these tests, but testing shows whether it is one."
    ],
    "gains": [
@@ -89,13 +89,13 @@
    "after": "The same page is checked on six combinations from a list, including VoiceOver on iPhone."
   },
   "who": {
-   "answer": "The designer owns the list and manual checks, developers own the automated part, legal reviews the evidence, and customers who depend on it benefit most.",
+   "answer": "The designer owns the list and manual checks, developers own the automated part, legal reviews the evidence, and users who depend on it benefit most.",
    "personas": [
     {
      "role": "Designer and researcher",
      "icon": "eye",
      "interaction": "owns the [[test-matrix|test matrix]] and runs manual checks",
-     "cares": "That the list reflects how customers actually arrive.",
+     "cares": "That the list reflects how users actually arrive.",
      "frequency": "Every significant release"
     },
     {
@@ -120,7 +120,7 @@
      "frequency": "A few times a year"
     },
     {
-     "role": "Users and customers",
+     "role": "Users",
      "icon": "person",
      "interaction": "never sees it but feels it when it fails",
      "cares": "Booking a ride with VoiceOver, without help.",
@@ -187,7 +187,7 @@
     }
    ],
    "walk": [
-    "The data lead pulls the top browsers, devices and screen sizes from the service's analytics. Analytics cannot show who uses [[assistive-technology|assistive technology]], so those rows come from published surveys and from talking to disabled customers.",
+    "The data lead pulls the top browsers, devices and screen sizes from the service's analytics. Analytics cannot show who uses [[assistive-technology|assistive technology]], so those rows come from published surveys and from talking to disabled users.",
     "The designer writes a [[test-matrix|test matrix]] of six to eight combinations. GOV.UK's public list is a common starting point: JAWS and NVDA on Windows, VoiceOver on iPhone with Safari, TalkBack on Android with Chrome, a screen magnifier and voice control.",
     "On every [[pull-request|pull request]], a browser test tool such as [[playwright|Playwright]] runs the end-to-end tests in three browser engines, the software that draws each page. They stand in for Chrome and Edge, Firefox and Safari. It can also mimic phone screen sizes.",
     "The same run includes an automated accessibility scan using the open source [[axe|axe]] rules, which catches missing labels and poor contrast early.",
@@ -196,16 +196,16 @@
     "Results go on the release issue: one line per row, pass or a linked bug. That record shows what was tested and when."
    ],
    "edge_cases": [
-    "What if the team cannot test everything? Most teams cover the combinations customers use most and each type of [[assistive-technology|assistive technology]], not every version.",
+    "What if the team cannot test everything? Most teams cover the combinations users have most often and each type of [[assistive-technology|assistive technology]], not every version.",
     "What if a test passes automated checks but fails with a [[screen-reader|screen reader]]? The manual result wins, and a bug is filed.",
-    "Can AI agents do the manual part? They can run and fix automated checks, but listening to a [[screen-reader|screen reader]] and judging whether a task makes sense needs a person. Some teams also invite customers who use one every day."
+    "Can AI agents do the manual part? They can run and fix automated checks, but listening to a [[screen-reader|screen reader]] and judging whether a task makes sense needs a person. Some teams also invite users who rely on one every day."
    ]
   },
   "when": {
-   "answer": "It applies to every customer-facing website and mobile app, and to staff tools, since some staff use [[assistive-technology|assistive technology]]. Mobile apps need more device testing, because they run directly on many phone models.",
+   "answer": "It applies to every external website and mobile app, and to staff tools, since some staff use [[assistive-technology|assistive technology]]. Mobile apps need more device testing, because they run directly on many phone models.",
    "fit": [
     "Forms, payments and bookings",
-    "Services customers reach mostly on phones",
+    "Services users reach mostly on phones",
     "New layouts, components or navigation",
     "Content with tables, maps or charts, which are often hard for [[screen-reader|screen readers]]"
    ],
@@ -350,6 +350,10 @@
    {
     "date": "2026-12-24",
     "change": "Merged into C017 (2.3): Both asked for the same testing by the same role and date; one item now covers the test list and what a person checks by hand"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: organization, group, team, user, customer and requester each have one meaning."
    }
   ]
  },

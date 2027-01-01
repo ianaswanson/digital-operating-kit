@@ -12,10 +12,10 @@
  "notes": "",
  "risk": {
   "level": "High",
-  "text": "Staff paste confidential or personal data into AI tools, and unchecked AI output reaches customers."
+  "text": "Staff paste confidential or personal data into AI tools, and unchecked AI output reaches users."
  },
  "card": {
-  "story": "As a developer using AI coding agents, I want a clear policy on what data can go to AI tools so that I use them confidently without leaking customer information.",
+  "story": "As a developer using AI coding agents, I want a clear policy on what data can go to AI tools so that I use them confidently without leaking user information.",
   "description": "An AI use policy says which tools are approved, what data may be shared with them and which outputs need human review. It sets the line between helpful use and risky use.",
   "common": [
    "NIST AI Risk Management Framework",
@@ -23,7 +23,7 @@
    "ISO/IEC 42001 (AI management systems)"
   ],
   "open_source": [],
-  "decision": "Choose which AI tools are approved, what data each may receive, and which output a person must check. The usual default is one page tied to data classification (8.1): public and internal data in approved tools, confidential data only where a tool is cleared for it, and human review of all AI-written code and customer-facing text. Coding agents also follow 3.3. The tradeoff: a strict list protects data but pushes people toward unapproved tools if requests are slow, so answer quickly and review the page every six months."
+  "decision": "Choose which AI tools are approved, what data each may receive, and which output a person must check. The usual default is one page tied to data classification (8.1): public and internal data in approved tools, confidential data only where a tool is cleared for it, and human review of all AI-written code and text for users. Coding agents also follow 3.3. The tradeoff: a strict list protects data but pushes people toward unapproved tools if requests are slow, so answer quickly and review the page every six months."
  },
  "explainer": {
   "setting": "neutral",
@@ -32,7 +32,7 @@
   "what": {
    "answer": "An AI use policy is a short written set of rules that says which AI tools the team may use, what data may go into them, and which AI output a person must check before it is used.",
    "category": "It is a policy, decided by the technology executive and kept current by the tech lead. It sits next to [[data-classification|data classification]], which decides what data is sensitive, and the tool register, which records which tools are approved, such as the business plans of ChatGPT, Claude, Gemini or Microsoft Copilot and an approved coding agent. Rules for coding agents live in 3.3.",
-   "analogy": "It works like a company's rules for outside contractors: which contractors are approved, which files they may see, and who checks their work before it is used.",
+   "analogy": "It works like an organization's rules for outside contractors: which contractors are approved, which files they may see, and who checks their work before it is used.",
    "analogy_breaks": "Contractors sign a contract and arrive in person, but AI tools can be added to a browser or an editor in seconds, so the policy must cover tools nobody announced."
   },
   "context": {
@@ -66,16 +66,16 @@
    ]
   },
   "why": {
-   "answer": "Without it, each person decides alone what to paste into AI tools, so customer data leaks into unapproved services and unchecked AI text reaches customers.",
+   "answer": "Without it, each person decides alone what to paste into AI tools, so user data leaks into unapproved services and unchecked AI text reaches users.",
    "paragraphs": [
     "Many teams now use AI coding agents and chat assistants every day. But every prompt is data leaving the team's hands. A developer debugging a booking import might paste a real company's staff list into a free chatbot. A researcher might ask an assistant to summarize interview notes that name riders. Nobody means harm, and nothing stops it.",
-    "The policy can also say where AI coding agents may run: away from real customer data, with access limited to what the task needs, and with their code reviewed like anyone's."
+    "The policy can also say where AI coding agents may run: away from real user data, with access limited to what the task needs, and with their code reviewed like anyone's."
    ],
    "gains": [
     "Staff use AI with confidence instead of guessing what is allowed",
-    "Customer and confidential data stays out of unapproved tools",
-    "AI-written code and customer-facing text always get a named human reviewer",
-    "A clear answer when an auditor or a business customer asks how the company uses AI"
+    "User and confidential data stays out of unapproved tools",
+    "AI-written code and text for users always get a named human reviewer",
+    "A clear answer when an auditor or a business customer asks how the organization uses AI"
    ],
    "costs": [
     "Someone must keep the approved tool list current as tools change monthly",
@@ -86,7 +86,7 @@
    "after": "The same developer uses an approved tool with made-up test data, and the policy says so in one line."
   },
   "who": {
-   "answer": "The technology executive decides the policy, the tech lead writes it and keeps it current with the security lead's help, everyone on the team follows it, and customers feel it when it works because their data stays put.",
+   "answer": "The technology executive decides the policy, the tech lead writes it and keeps it current with the security lead's help, everyone on the team follows it, and users feel it when it works because their data stays put.",
    "personas": [
     {
      "role": "Technology executive",
@@ -117,7 +117,7 @@
      "frequency": "A few times a year"
     },
     {
-     "role": "Users and customers",
+     "role": "Users",
      "icon": "person",
      "interaction": "never sees it but feels it when it fails",
      "cares": "That details given to Larkway do not end up in someone else's AI service.",
@@ -136,7 +136,7 @@
     {
      "zone": 0,
      "icon": "list",
-     "title": "List approved tools",
+     "title": "List allowed tools",
      "detail": "Business AI plan, coding agent"
     },
     {
@@ -150,7 +150,7 @@
      "zone": 0,
      "icon": "eye",
      "title": "Set review rules",
-     "detail": "Code: PR. Customer text: editor",
+     "detail": "Code: PR. Text for users: editor",
      "arrow": "then"
     },
     {
@@ -178,7 +178,7 @@
     {
      "zone": 2,
      "icon": "people",
-     "title": "Human checks output",
+     "title": "Person checks it",
      "detail": "Reviewer named on the PR",
      "arrow": "before use",
      "person": "Reviewer signs off"
@@ -193,8 +193,8 @@
    ],
    "walk": [
     "The team lists the AI tools it may use, preferring business plans whose terms say the vendor does not train on or keep the team's prompts.",
-    "Each [[data-classification|data classification]] level is matched to what AI may touch. A common rule allows only public and internal data in general AI tools, and keeps confidential customer data out unless a tool is approved for it. The policy also covers AI that reads data on its own: meeting recorders and note takers, AI features turned on inside approved tools, browser extensions, and agent connectors (11.1).",
-    "The policy says what review each output needs. AI-written code goes through a normal [[pull-request|pull request]]. Text for customers gets a human editor. Decisions about people, such as a driver's account, are never left to AI alone.",
+    "Each [[data-classification|data classification]] level is matched to what AI may touch. A common rule allows only public and internal data in general AI tools, and keeps confidential user data out unless a tool is approved for it. The policy also covers AI that reads data on its own: meeting recorders and note takers, AI features turned on inside approved tools, browser extensions, and agent connectors (11.1).",
+    "The policy says what review each output needs. AI-written code goes through a normal [[pull-request|pull request]]. Text for users gets a human editor. Decisions about people, such as a driver's account, are never left to AI alone.",
     "The tech lead writes it up, the CTO decides, and it goes into the team handbook where everyone can find it.",
     "In daily work, people use approved tools with test data or public data. A developer debugging an import uses made-up records instead of a real company's file.",
     "When someone wants a new tool or a new kind of use, they ask through a short form. The tech lead answers within a set time, so people are not tempted to work around the rule.",
@@ -208,7 +208,7 @@
    ]
   },
   "when": {
-   "answer": "It is needed before the team uses AI on any real work, and it matters most where customer data or customer-facing text is involved.",
+   "answer": "It is needed before the team uses AI on any real work, and it matters most where user data or text for users is involved.",
    "fit": [
     "Any team whose staff use AI chat, coding agents or AI features in office tools",
     "Products that handle personal data, such as bookings, payments or driver records",
@@ -225,7 +225,7 @@
    "story": [
     "Larkway's team is building the import that lets a business customer upload its staff list for scheduled rides. A developer hits a bug that only appears with real-looking data. Their first idea is to paste a customer's actual file into a free AI chatbot.",
     "The policy is one page in the handbook, and the developer knows the rule: only public or internal data goes into AI tools, and only approved tools. They generate fake staff records instead and use the team's approved coding agent. The bug is found in an hour.",
-    "A week later, the designer uses an assistant to draft the email that tells business customers when monthly invoices start. The policy says customer-facing text needs a human editor. The product lead spots that the AI wrote 1 March instead of 1 April and fixes it before it is sent.",
+    "A week later, the designer uses an assistant to draft the email that tells business customers when monthly invoices start. The policy says text for users needs a human editor. The product lead spots that the AI wrote 1 March instead of 1 April and fixes it before it is sent.",
     "When a large prospective customer's security team asks how Larkway uses AI, the head of Larkway for Business sends the one-page policy and tool list.",
     "Without the policy, a real company's staff details would have gone to a vendor with no contract, and every business customer would have been told the wrong date."
    ],
@@ -267,7 +267,7 @@
     "slug": "human-in-the-loop",
     "term": "Human in the loop",
     "def": "A rule that a qualified person reviews AI output before it is used or sent, instead of trusting it automatically.",
-    "example": "for example, an editor reading an AI-drafted email before it goes to customers"
+    "example": "for example, an editor reading an AI-drafted email before it goes to users"
    },
    {
     "slug": "ai-rmf",
@@ -328,6 +328,10 @@
    {
     "date": "2027-01-01",
     "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: organization, group, team, user, customer and requester each have one meaning."
    }
   ]
  },
@@ -391,7 +395,7 @@
    },
    {
     "kind": "Written rule",
-    "text": "What a person must check before use: all AI-written code and all text for customers. Decisions about people are never left to AI alone."
+    "text": "What a person must check before use: all AI-written code and all text for users. Decisions about people are never left to AI alone."
    },
    {
     "kind": "Routine",
@@ -407,7 +411,7 @@
    }
   ],
   "status": {
-   "have": "Everyone has the page and works by it: approved tools, allowed data, a person checking code and customer text, and no decision about people left to AI alone. It was reviewed in the last six months, and new requests get an answer on time.",
+   "have": "Everyone has the page and works by it: approved tools, allowed data, a person checking code and text for users, and no decision about people left to AI alone. It was reviewed in the last six months, and new requests get an answer on time.",
    "partial": "There is a page, but it is out of date, unknown to some staff, or silent on data, checking or decisions about people. Or people follow habits that nobody has written down.",
    "missing": "There is no page, and each person decides which AI tools to use and what to put in them."
   },
@@ -419,7 +423,7 @@
    },
    {
     "look_at": "Ten pieces of work",
-    "how": "Pick ten recent code changes or customer texts made with AI help. Each shows who checked it before it was used.",
+    "how": "Pick ten recent code changes or texts for users made with AI help. Each shows who checked it before it was used.",
     "when": "Every 3 months"
    },
    {

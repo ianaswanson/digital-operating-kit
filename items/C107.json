@@ -189,12 +189,12 @@
     "Each item gets a new named owner. Jobs and agents that ran under the person's own account move to a [[workload-identity|workload identity]] owned by the team. Their manager approves the list.",
     "On the last day, the [[identity-provider|identity provider]] disables the account. Some, such as Microsoft Entra ID or Okta, can run a [[lifecycle-workflow|leaver workflow]] that does this automatically, removes group memberships, ends sign-in sessions and emails the manager; others, such as Google Workspace, use an add-on or a script. Before licenses are removed, the leaver's mailbox and files are kept or moved as the retention schedule says (8.12), because some directories delete them a set number of days later.",
     "The platform lead removes them from the organization on the code host, which also stops their [[personal-access-token|personal access tokens]] from reaching its repositories, and checks for outside collaborator access.",
-    "Any secret the person could see, such as a shared API key stored in a [[secrets-vault|secrets vault]], is replaced with a new one, so knowing the old value is no longer useful. The platform lead also removes access keys and SSH keys, local accounts in tools outside single sign-on and app connections the person approved, and collects or wipes the company laptop and phone.",
+    "Any secret the person could see, such as a shared API key stored in a [[secrets-vault|secrets vault]], is replaced with a new one, so knowing the old value is no longer useful. The platform lead also removes access keys and SSH keys, local accounts in tools outside single sign-on and app connections the person approved, and collects or wipes the organization's laptop and phone.",
     "The next day, the platform lead ticks off the checklist, saves it with the date, and checks that every handed-over job ran overnight."
    ],
    "edge_cases": [
     "What if someone is let go or leaves suddenly? HR and the platform lead agree on the moment, access is removed then, and the handover is done from the inventory.",
-    "What if they move to another team in the company? It is a mover, not a leaver: team access is removed but the work account stays.",
+    "What if they move to another team in the organization? It is a mover, not a leaver: team access is removed but the work account stays.",
     "What if they were one of two owners on a critical account? A replacement second owner is added before they are removed.",
     "What about their laptop and phone? They are returned and wiped. See Staff device security (7.15)."
    ]
@@ -202,7 +202,7 @@
   "when": {
    "answer": "It is needed before the first person leaves or changes role, which on any team comes sooner than expected.",
    "fit": [
-    "Staff leaving the company or moving teams",
+    "Staff leaving the organization or moving teams",
     "Contractors and consultants at the end of a project",
     "Interns at the end of a placement",
     "AI agents and service accounts being retired"
@@ -345,6 +345,10 @@
    {
     "date": "2027-01-01",
     "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: organization, group, team, user, customer and requester each have one meaning."
    }
   ]
  },

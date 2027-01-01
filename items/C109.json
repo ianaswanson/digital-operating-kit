@@ -119,7 +119,7 @@
      "frequency": "A few times a year"
     },
     {
-     "role": "Users and customers",
+     "role": "Users",
      "icon": "person",
      "interaction": "never sees it but feels it when it fails",
      "cares": "That their phone number and home address are never public.",
@@ -186,7 +186,7 @@
     }
    ],
    "walk": [
-    "The data lead decides on a short set of levels. Three or four is common. In a typical set, public data can go to anyone. Internal data is for staff, such as a work schedule. Confidential data would harm people or the company if it leaked, such as customer contact details. Restricted data would do serious harm, such as passwords or health records, so only named people may open it. Governments often set their own scales: the UK uses OFFICIAL, SECRET and TOP SECRET, and the US standard FIPS 199 rates impact as low, moderate or high.",
+    "The data lead decides on a short set of levels. Three or four is common. In a typical set, public data can go to anyone. Internal data is for staff, such as a work schedule. Confidential data would harm people or the organization if it leaked, such as users' contact details. Restricted data would do serious harm, such as passwords or health records, so only named people may open it. Governments often set their own scales: the UK uses OFFICIAL, SECRET and TOP SECRET, and the US standard FIPS 199 rates impact as low, moderate or high.",
     "Each level gets rules: where the data may be stored, who may see it, whether it may be published, whether it may go into AI tools, and how it must be protected.",
     "When someone creates or brings in a new dataset, it gets a level before anyone uses it.",
     "The dataset's owner decides, using the most sensitive field as the guide. One column of phone numbers makes the whole table confidential, unless it is removed.",
@@ -196,7 +196,7 @@
    ],
    "edge_cases": [
     "What if nobody knows the level? Treat it as confidential until the owner decides.",
-    "What if a customer, regulator or member of the public asks for confidential data? The level guides handling. It does not decide what may be withheld. Legal counsel decides what is released, under privacy law such as the EU's GDPR or a US state privacy law and, for a public body, public records law.",
+    "What if a user, regulator or member of the public asks for confidential data? The level guides handling. It does not decide what may be withheld. Legal counsel decides what is released, under privacy law such as the EU's GDPR or a US state privacy law and, for a public body, public records law.",
     "What about AI output? It takes the level of the most sensitive data that went in.",
     "What if the data has rules of its own, such as health, payment card, student or children's data? Those rules apply whatever level you choose (8.15)."
    ]
@@ -205,7 +205,7 @@
    "answer": "It is needed before the team stores or shares any real data, and every later data rule depends on it.",
    "fit": [
     "Any dataset with personal, financial or security details",
-    "Data that might be published or shared with customers or partners",
+    "Data that might be published or shared with outside users or partners",
     "Data that staff might put into AI tools",
     "Files, reports and dashboards, not just databases"
    ],
@@ -213,7 +213,7 @@
     "Fake test data created for development",
     "Data whose level another team has already set, which the team inherits"
    ],
-   "alternative": "Where a parent company or security team already has a classification policy, the team adopts its levels and only writes a short page on how they apply to its own tools."
+   "alternative": "Where a parent organization or security team already has a classification policy, the team adopts its levels and only writes a short page on how they apply to its own tools."
   },
   "example": {
    "answer": "Classification let Larkway publish an airport rush hour chart in two days without exposing the business travelers behind it.",
@@ -322,6 +322,10 @@
    {
     "date": "2027-01-01",
     "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: organization, group, team, user, customer and requester each have one meaning."
    }
   ]
  },
@@ -420,7 +424,7 @@
    },
    {
     "look_at": "Three quick questions",
-    "how": "Ask three people whether a made-up dataset could go to a customer, a public chart or an AI tool. Compare their answers with the rules.",
+    "how": "Ask three people whether a made-up dataset could go to an outside user, a public chart or an AI tool. Compare their answers with the rules.",
     "when": "Every 6 months"
    }
   ],

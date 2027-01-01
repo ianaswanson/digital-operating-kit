@@ -64,7 +64,7 @@
      "side": "right"
     },
     {
-     "label": "Riders and customers",
+     "label": "Users",
      "relation": "see the result",
      "side": "right"
     }
@@ -73,7 +73,7 @@
   "why": {
    "answer": "Without it, every new feature goes live for everyone the moment it is deployed, and the only way to undo a bad one is an urgent rollback or a new release.",
    "paragraphs": [
-    "Teams that ship often hit a timing problem. The code is ready on Tuesday, but the business wants it live on the first of the month, after support staff are trained. Holding it back means long-lived branches that are painful to merge (3.2). Releasing it early means customers see it before staff are ready.",
+    "Teams that ship often hit a timing problem. The code is ready on Tuesday, but the business owner wants it live on the first of the month, after support staff are trained. Holding it back means long-lived branches that are painful to merge (3.2). Releasing it early means users see it before staff are ready.",
     "A flag solves both. The code is merged and deployed, wrapped in a check such as 'if the flag NewBookingForm is on, show the new form.' The flag starts off. On launch day someone turns it on. If errors climb, turning it off takes seconds and needs no deploy."
    ],
    "gains": [
@@ -90,7 +90,7 @@
    "after": "The form sits in production switched off, and the product lead turns it on the morning after training."
   },
   "who": {
-   "answer": "The tech lead decides where flags live, developers add them in code and remove them later, the product lead decides when and for whom each one turns on, and customers only see the result.",
+   "answer": "The tech lead decides where flags live, developers add them in code and remove them later, the product lead decides when and for whom each one turns on, and users only see the result.",
    "personas": [
     {
      "role": "Developer",
@@ -110,7 +110,7 @@
      "role": "Product lead",
      "icon": "flag",
      "interaction": "turns flags on for groups and percentages",
-     "cares": "Launching on the business's schedule.",
+     "cares": "Launching on the business owner's schedule.",
      "frequency": "Every launch"
     },
     {
@@ -124,7 +124,7 @@
      "role": "Business owner",
      "icon": "building",
      "interaction": "approves the launch date and sees the change go live",
-     "cares": "That support staff are trained before customers see the new form.",
+     "cares": "That support staff are trained before users see the new form.",
      "frequency": "A few times a year"
     }
    ]
@@ -225,7 +225,7 @@
    "story": [
     "The head of Larkway for Business wants a redesigned booking form for scheduled airport rides live in May, but only after the business support team is trained on 5 May. The developers finish the form in late April.",
     "The form is merged and deployed with its flag off. Travel managers keep seeing the old form. On 6 May the product lead turns the flag on for Larkway staff, who book test rides all morning.",
-    "On 8 May the flag goes to 10 percent of business customers. An hour later the dashboard shows that bookings from the new form are missing from the monthly invoice preview. The product lead turns the flag off. Within a minute every customer is back on the old form, and no deploy was needed.",
+    "On 8 May the flag goes to 10 percent of business customers. An hour later the dashboard shows that bookings from the new form are missing from the monthly invoice preview. The product lead turns the flag off. Within a minute everyone is back on the old form, and no deploy was needed.",
     "A developer finds a missing field in the request to the invoicing product, fixes it and deploys. The developer also repairs the bookings made during that hour. The rollout restarts at 10 percent on 11 May and reaches 100 percent on 14 May. The old form and the flag are removed on 28 May.",
     "Without the flag, the new form would have gone live for everyone before training, and the bug would have needed an urgent rollback."
    ],
@@ -355,6 +355,10 @@
    {
     "date": "2027-01-01",
     "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: organization, group, team, user, customer and requester each have one meaning."
    }
   ]
  },

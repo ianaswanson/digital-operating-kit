@@ -67,15 +67,15 @@
    ]
   },
   "why": {
-   "answer": "Without a faithful staging, the first real test of a release happens in front of customers, because differences between the test setup and production hide exactly the bugs that matter.",
+   "answer": "Without a faithful staging, the first real test of a release happens in front of users, because differences between the test setup and production hide exactly the bugs that matter.",
    "paragraphs": [
     "Many teams have something called staging. Fewer have one they trust. Over time staging gets a smaller database, a different version of a service, a missing setting, an older login setup. Each difference seems harmless. Then a release passes every check in staging and fails in production, and the team learns staging was testing a different system.",
     "The Twelve-Factor App, a widely cited set of rules for cloud services, calls this [[dev-prod-parity|dev/prod parity]]. It warns against even small swaps, such as using a lightweight database on a developer's laptop and a full one in production, because tiny incompatibilities make code that passed tests fail live."
    ],
    "gains": [
-    "Releases are tried on the same kind of setup customers will use",
+    "Releases are tried on the same kind of setup users will have",
     "Configuration mistakes show up before launch, not after",
-    "The business can preview changes on a real address",
+    "The business owner can preview changes on a real address",
     "A [[blue-green|blue-green switch]] can put the tested build live with no downtime"
    ],
    "costs": [
@@ -87,7 +87,7 @@
    "after": "Both environments are built from one set of files, and a nightly check flags any difference."
   },
   "who": {
-   "answer": "The platform lead builds and guards it. Developers use it for every release, as does the quality owner, the person approving that week's releases. The business previews there, and finance sees its bill.",
+   "answer": "The platform lead builds and guards it. Developers use it for every release, as does the quality owner, the person approving that week's releases. The business owner previews there, and finance sees its bill.",
    "personas": [
     {
      "role": "Platform and operations lead",
@@ -114,7 +114,7 @@
      "role": "Service owner",
      "icon": "building",
      "interaction": "previews before go-live",
-     "cares": "Seeing the change before customers do.",
+     "cares": "Seeing the change before users do.",
      "frequency": "Each feature they asked for"
     },
     {
@@ -208,12 +208,12 @@
    ]
   },
   "when": {
-   "answer": "It pays off for any customer-facing service where a failed release would be noticed by customers or the business.",
+   "answer": "It pays off for any external product where a failed release would be noticed by users or the organization.",
    "fit": [
-    "Customer services with logins, payments or forms",
+    "External products with logins, payments or forms",
     "Services that depend on several cloud resources wired together",
-    "Releases the business wants to preview before go-live",
-    "Data pipelines whose output customers see"
+    "Releases the business owner wants to preview before go-live",
+    "Data pipelines whose output users see"
    ],
    "nofit": [
     "Internal tools with a handful of users who can tolerate a bad hour",
@@ -337,6 +337,10 @@
    {
     "date": "2026-12-24",
     "change": "Merged into C056 (4.3): Environments already asks for staging built like production; one item now asks which environments you have and how alike they are"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: organization, group, team, user, customer and requester each have one meaning."
    }
   ]
  },

@@ -12,7 +12,7 @@
  "notes": "",
  "risk": {
   "level": "High",
-  "text": "Products launch with common security flaws nobody checked for, leading to breaches of customer data."
+  "text": "Products launch with common security flaws nobody checked for, leading to breaches of user data."
  },
  "card": {
   "story": "As a developer, I want a clear security checklist for each product so that I know what good looks like and the security review holds no surprises.",
@@ -74,7 +74,7 @@
    "answer": "Without a baseline, each developer decides privately what \"secure enough\" means, gaps appear in the same places again and again, and the security review turns into a surprise list of blockers the week before launch.",
    "paragraphs": [
     "Most web security problems are well known: weak login handling, missing checks on who may see which record, unchecked input, secrets in code, outdated libraries. No team remembers all of them, and AI coding agents repeat whatever patterns they were shown, good or bad.",
-    "A published standard turns this into a shared checklist. [[asvs|ASVS]] groups requirements into chapters such as authentication, access control and data protection, and into three [[asvs-level|levels]], picked by risk. Level 1 is the place to start, Level 2 fits most apps holding customers' [[personal-data|personal data]], and Level 3 is for the most critical systems. Some gaps will still be left open on purpose. If those choices sit in old tickets, nobody looks at them again, so one list keeps them in view."
+    "A published standard turns this into a shared checklist. [[asvs|ASVS]] groups requirements into chapters such as authentication, access control and data protection, and into three [[asvs-level|levels]], picked by risk. Level 1 is the place to start, Level 2 fits most apps holding users' [[personal-data|personal data]], and Level 3 is for the most critical systems. Some gaps will still be left open on purpose. If those choices sit in old tickets, nobody looks at them again, so one list keeps them in view."
    ],
    "gains": [
     "Developers know what good looks like before they write code",
@@ -97,7 +97,7 @@
      "role": "Tech lead",
      "icon": "shield",
      "interaction": "applies the level, tracks the checklist and keeps the risk list",
-     "cares": "That nothing reaches customers with a known, preventable gap.",
+     "cares": "That nothing reaches users with a known, preventable gap.",
      "frequency": "Each new product"
     },
     {
@@ -211,7 +211,7 @@
    "edge_cases": [
     "What if a review date passes? The owner looks again: fix it, or accept it for another set period. A date that keeps moving is a sign it should be fixed.",
     "What if an AI agent wrote the code? The checklist applies the same way. Agents should be given it as context.",
-    "What if there is no security team? A senior developer outside the build team can review, or the company can hire an outside tester for the first launch. Naming a security lead is covered in Roles and responsibilities (9.1)."
+    "What if there is no security team? A senior developer outside the build team can review, or the organization can hire an outside tester for the first launch. Naming a security lead is covered in Roles and responsibilities (9.1)."
    ]
   },
   "when": {
@@ -220,7 +220,7 @@
     "Public web apps, mobile APIs and partner APIs",
     "Anything with sign-in or [[personal-data|personal data]]",
     "Products built partly by AI coding agents",
-    "Internal tools that reach payment or customer systems"
+    "Internal tools that reach payment systems or user data"
    ],
    "nofit": [
     "Rented software, which goes through vendor review instead",
@@ -381,6 +381,10 @@
    {
     "date": "2027-01-01",
     "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: organization, group, team, user, customer and requester each have one meaning."
    }
   ]
  },
@@ -468,7 +472,7 @@
   "proof": [
    {
     "look_at": "Five checklist items",
-    "how": "Pick five requirements marked as met. Repeat each check on a test copy. For example, sign in as one test customer and try to open another test customer's record. It is refused.",
+    "how": "Pick five requirements marked as met. Repeat each check on a test copy. For example, sign in as one test user and try to open another test user's record. It is refused.",
     "when": "Every 3 months, a different product each time"
    },
    {

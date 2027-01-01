@@ -12,16 +12,16 @@
  "notes": "The technical record these notes are written from is 4.10. Widened 23 Dec 2026 to cover how notes reach users.",
  "risk": {
   "level": "Medium",
-  "text": "Customers and front-line staff are confused when things change without warning, and support calls rise after every release."
+  "text": "Users and front-line staff are confused when things change without warning, and support calls rise after every release."
  },
  "card": {
-  "story": "As a support agent, I want plain-language notes on what changed so that I can tell customers about new features without asking the developers.",
+  "story": "As a support agent, I want plain-language notes on what changed so that I can tell users about new features without asking the developers.",
   "description": "Short, jargon-free summaries of each meaningful change, written for users rather than engineers. They are posted in a predictable place and linked from the product itself. Big changes also reach existing users directly: an in-app notice, or an email or text to people who signed up for updates. The technical change log they are written from is a separate item (4.10).",
   "common": [
    "In-app \"What's new\" page",
    "Email or text updates to users who opted in",
    "In-app notice for a big change",
-   "A short note to support staff before customers see the change",
+   "A short note to support staff before users see the change",
    "First draft taken from the technical change log (4.10)"
   ],
   "open_source": [
@@ -34,7 +34,7 @@
   "nid": "1.10",
   "name": "Release notes for users",
   "what": {
-   "answer": "User release notes are short, plain-language summaries of what changed in a product, written for customers and front-line staff rather than engineers, and posted in the same place every time.",
+   "answer": "User release notes are short, plain-language summaries of what changed in a product, written for users and front-line staff rather than engineers, and posted in the same place every time.",
    "category": "It is a communication practice backed by a simple tool. It sits at the end of the release process, after the [[pipeline|pipeline]] deploys a change, and draws on the change log (4.10), the technical record of what went out. These notes are the version people read. The notes then reach people where they already are: the What's new page, an in-app notice for a big change, and an email or text to people who opted in.",
    "analogy": "It is like the notice a library posts when it changes its opening hours: short, dated and about what you need to do differently.",
    "analogy_breaks": "A library posts one notice, while a product may change every week, so notes must be quick to write and easy to scan as a running list."
@@ -59,7 +59,7 @@
     },
     {
      "label": "Support staff",
-     "relation": "tell customers",
+     "relation": "tell users",
      "side": "right"
     },
     {
@@ -70,14 +70,14 @@
    ]
   },
   "why": {
-   "answer": "Without user release notes, support staff learn about changes from confused customers, and customers see a product change with no explanation.",
+   "answer": "Without user release notes, support staff learn about changes from confused users, and users see a product change with no explanation.",
    "paragraphs": [
-    "A team that deploys often changes things people rely on: a button moves, a step is added, a rule changes. Developers know because they made the change. Support agents, account managers and customers do not. The first they hear is a message asking where something went.",
+    "A team that deploys often changes things people rely on: a button moves, a step is added, a rule changes. Developers know because they made the change. Support agents, account managers and users do not. The first they hear is a message asking where something went.",
     "Developer change lists do not solve this. They say things like \"refactor booking validation.\" User notes say \"You can now cancel a scheduled ride for free up to two hours before pickup.\" The [[keep-a-changelog|Keep a Changelog]] guide makes the same point: changelogs are for humans, not machines."
    ],
    "gains": [
-    "Support staff can explain changes before customers ask",
-    "Customers see the product improving",
+    "Support staff can explain changes before users ask",
+    "Users see the product improving",
     "Fewer support calls after each release",
     "A dated, readable record of what changed"
    ],
@@ -85,11 +85,11 @@
     "Someone must rewrite technical changes in plain words every release",
     "Notes that are late or skipped lose readers quickly"
    ],
-   "before": "A support agent learns the cancellation rule changed when three customers message to complain the same morning.",
-   "after": "The support agent read the note on Monday and tells customers about the new two-hour window."
+   "before": "A support agent learns the cancellation rule changed when three users message to complain the same morning.",
+   "after": "The support agent read the note on Monday and tells users about the new two-hour window."
   },
   "who": {
-   "answer": "Developers label their changes, the product lead writes the user version, and staff and customers read it.",
+   "answer": "Developers label their changes, the product lead writes the user version, and staff and users read it.",
    "personas": [
     {
      "role": "Developer",
@@ -102,18 +102,18 @@
      "role": "Product lead",
      "icon": "list",
      "interaction": "rewrites the log entries in plain language and publishes them",
-     "cares": "Notes that a customer understands in one read.",
+     "cares": "Notes that a user understands in one read.",
      "frequency": "Every release"
     },
     {
      "role": "Support lead",
      "icon": "phone",
-     "interaction": "uses the notes to answer customers",
-     "cares": "Knowing about changes before customers do.",
+     "interaction": "uses the notes to answer users",
+     "cares": "Knowing about changes before users do.",
      "frequency": "Weekly"
     },
     {
-     "role": "Users and customers",
+     "role": "Users",
      "icon": "person",
      "interaction": "reads the What's new page when something looks different",
      "cares": "What changed and whether they need to do anything.",
@@ -126,7 +126,7 @@
    "zones": [
     "Code host",
     "Editing",
-    "Customers"
+    "Users"
    ],
    "steps": [
     {
@@ -177,7 +177,7 @@
     "On release day, the product lead opens the change log for that version (4.10) and picks out the items marked as user-facing. Internal changes and library updates stay in the log.",
     "The product lead rewrites each user-facing item as one sentence about what people can now do, using headings like Added, Changed and Fixed.",
     "A colleague outside the team reads it. If they need to ask what something means, it gets rewritten.",
-    "Support staff get the note before customers do, on the same day at the latest.",
+    "Support staff get the note before users do, on the same day at the latest.",
     "The notes go on the product's What's new page, newest first, with the date. A big change also gets an in-app notice, and people who signed up for updates get an email or text. A change to a rule, price or key step is announced ahead of time to everyone it affects, not only to people who signed up for updates."
    ],
    "edge_cases": [
@@ -198,7 +198,7 @@
    "nofit": [
     "Purely internal changes that nobody outside the team notices",
     "Emergency outage messages, which go through the status page",
-    "Company announcements, which belong to communications staff",
+    "Organization-wide announcements, which belong to communications staff",
     "The technical list of every change, which is the change log (4.10)"
    ],
    "alternative": "For products that change rarely, teams skip a running list and add a dated note to the help page when something changes."
@@ -231,7 +231,7 @@
     },
     {
      "when": "Monday",
-     "what": "Customers get the right answer"
+     "what": "Users get the right answer"
     }
    ]
   },
@@ -323,6 +323,10 @@
    {
     "date": "2027-01-01",
     "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: organization, group, team, user, customer and requester each have one meaning."
    }
   ]
  },
@@ -397,7 +401,7 @@
    },
    {
     "kind": "Routine",
-    "text": "Support staff get the note before customers do, on the same day at the latest."
+    "text": "Support staff get the note before users do, on the same day at the latest."
    },
    {
     "kind": "Written rule",
@@ -406,7 +410,7 @@
   ],
   "status": {
    "have": "Every change users will notice gets a plain-language note where they look, and support staff see it first. Changes to rules, prices and key steps are announced ahead of time to everyone affected.",
-   "partial": "Notes go out for some changes only, are written for developers, reach support after customers, or announce a rule or price change on the day it starts.",
+   "partial": "Notes go out for some changes only, are written for developers, reach support after users, or announce a rule or price change on the day it starts.",
    "missing": "Nothing is written for users, who find out about a change by running into it."
   },
   "proof": [
@@ -417,7 +421,7 @@
    },
    {
     "look_at": "A support agent",
-    "how": "Ask an agent to explain the latest change and say when they heard about it. It was before customers did.",
+    "how": "Ask an agent to explain the latest change and say when they heard about it. It was before users did.",
     "when": "Every 6 months"
    },
    {
@@ -426,7 +430,7 @@
     "when": "Every 12 months"
    }
   ],
-  "proof_example": "The last three releases had five user-facing changes, and all five have notes. The agent heard the day before customers. The last price change was announced 30 days ahead."
+  "proof_example": "The last three releases had five user-facing changes, and all five have notes. The agent heard the day before users. The last price change was announced 30 days ahead."
  },
  "see_also": [
   {

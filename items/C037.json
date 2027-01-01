@@ -115,7 +115,7 @@
      "role": "Security lead",
      "icon": "lock",
      "interaction": "approves the policy and checks the settings",
-     "cares": "That secrets and customer data never leak.",
+     "cares": "That secrets and user data never leak.",
      "frequency": "A few times a year"
     },
     {
@@ -188,7 +188,7 @@
     }
    ],
    "walk": [
-    "The tech lead writes a one-page policy: who may use [[ai-coding-agent|AI coding tools]], where, on which repositories and data, and how changes are reviewed. It also says to use business accounts. Their terms usually give the output to the company and bar training on its code (12.7). A personal account is a deal between the vendor and one person.",
+    "The tech lead writes a one-page policy: who may use [[ai-coding-agent|AI coding tools]], where, on which repositories and data, and how changes are reviewed. It also says to use business accounts. Their terms usually give the output to the organization and bar training on its code (12.7). A personal account is a deal between the vendor and one person.",
     "The security lead approves it before anyone uses a tool on real code.",
     "The parts that must not be overridden are deployed centrally. In [[claude-code|Claude Code]] that means [[managed-settings|managed settings]], which take precedence over anything a user sets. Other tools have their own admin policies. A rule on public code goes here too: GitHub Copilot, for example, can block suggestions that match public code on GitHub, or show the match and its [[code-license|license]].",
     "[[permission-rules|Permission rules]] list what the [[ai-coding-agent|agent]] may do without asking, what it must ask about, and what it may not do, such as opening [[env-file|.env files]]. Lock the setting that lets users turn these prompts off. A [[deny-rule|deny rule]] covers the [[ai-coding-agent|agent]]'s own file tools and common commands, but a script it runs can still read the file. So teams also turn on the tool's sandbox and keep real secrets out of the folder.",
@@ -205,16 +205,16 @@
    ]
   },
   "when": {
-   "answer": "Write it before anyone uses an AI coding tool on the company's code, and revisit it when a new tool arrives.",
+   "answer": "Write it before anyone uses an AI coding tool on the organization's code, and revisit it when a new tool arrives.",
    "fit": [
     "Any team using [[claude-code|Claude Code]], Copilot, Grok Build (formerly Cursor) or similar [[ai-coding-agent|agents]]",
-    "Repositories near customer data or payment systems",
+    "Repositories near user data or payment systems",
     "Teams where only some people have [[ai-coding-agent|agent]] access",
-    "Companies whose customers ask how they use AI"
+    "Organizations whose customers ask how they use AI"
    ],
    "nofit": [
     "Chat assistants used only for writing emails",
-    "Throwaway code with no company data, on a personal machine",
+    "Throwaway code with none of the organization's data, on a personal machine",
     "Vendor products whose AI features the team cannot change"
    ],
    "alternative": "Where no central settings can be deployed, teams commit a shared settings file in each repository, such as .claude/settings.json. It is weaker, because users can edit the file."
@@ -385,6 +385,10 @@
    {
     "date": "2027-01-01",
     "change": "Asks what the team does when its AI tool is down, withdrawn, or changes price or terms"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: organization, group, team, user, customer and requester each have one meaning."
    }
   ]
  },

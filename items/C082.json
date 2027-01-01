@@ -64,13 +64,13 @@
    ]
   },
   "why": {
-   "answer": "Without monitoring, the team learns a product is broken or slow from customers' complaints, often hours after it started.",
+   "answer": "Without monitoring, the team learns a product is broken or slow from users' complaints, often hours after it started.",
    "paragraphs": [
     "Logs tell you what happened to one request. They do not tell you, at a glance, that one in ten requests has been failing since lunch. Monitoring adds up the records into a few numbers per product and plots them over time, so a change in the pattern is obvious.",
     "Google's SRE book names four [[golden-signals|golden signals]] worth watching for any product: how long requests take, how many arrive, how many fail, and how close the product is to full. These come from inside the product, so they go quiet when nobody can reach it at all. That is why every product with a public address also needs an uptime check from outside (6.4)."
    ],
    "gains": [
-    "Problems are visible before customers report them",
+    "Problems are visible before users report them",
     "A before and after view for every deploy",
     "Shared numbers for talking about reliability with business owners",
     "The raw material for alerts and [[slo|reliability targets]]"
@@ -176,13 +176,13 @@
     "The team looks at the trends each week and compares them with the product's [[slo|reliability target]]."
    ],
    "edge_cases": [
-    "What if the dashboard looks green but customers say it is broken? The numbers probably cover the whole product, and one feature is failing inside them. Chart the key action on its own, such as bookings completed, and make sure an outside check covers it (6.4).",
+    "What if the dashboard looks green but users say it is broken? The numbers probably cover the whole product, and one feature is failing inside them. Chart the key action on its own, such as bookings completed, and make sure an outside check covers it (6.4).",
     "What if numbers jump after a deploy? Compare the chart before and after the release time, then roll back if the change is the cause.",
     "What if there are already three monitoring tools? Each adds a login and a bill, so teams usually pick one main dashboard and add another tool only for a real gap."
    ]
   },
   "when": {
-   "answer": "Any product customers or staff depend on needs it before launch, so the team has a normal baseline to compare against when trouble starts.",
+   "answer": "Any product users depend on needs it before launch, so the team has a normal baseline to compare against when trouble starts.",
    "fit": [
     "Public apps and APIs, such as ride booking or price quotes",
     "Internal tools staff use every day",
@@ -321,6 +321,10 @@
    {
     "date": "2027-01-01",
     "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: organization, group, team, user, customer and requester each have one meaning."
    }
   ]
  },

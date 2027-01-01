@@ -24,7 +24,7 @@
    "Google SRE guidance on being on call"
   ],
   "open_source": [],
-  "decision": "Choose which products, if any, wake a person out of hours, and who covers those hours. The usual default is business-hours support for every product, with paging only where the harm of being down justifies it, decided by the technology executive, approved by HR, recorded in the product list and reviewed yearly. The tradeoff: without night cover some products stay down until morning, but round-the-clock cover needs enough people for a fair, paid rotation, or a central operations group or vendor to take the nights."
+  "decision": "Choose which products, if any, wake a person out of hours, and who covers those hours. The usual default is business-hours support for every product, with paging only where the harm of being down justifies it, decided by the technology executive, approved by HR, recorded in the product list and reviewed yearly. The tradeoff: without night cover some products stay down until morning, but round-the-clock cover needs enough people for a fair, paid rotation, or a central operations team or vendor to take the nights."
  },
  "explainer": {
   "setting": "neutral",
@@ -67,9 +67,9 @@
    ]
   },
   "why": {
-   "answer": "Without a written policy, the team either drifts into answering messages at midnight for everything, or promises nothing while the business assumes someone is always there.",
+   "answer": "Without a written policy, the team either drifts into answering messages at midnight for everything, or promises nothing while the rest of the organization assumes someone is always there.",
    "paragraphs": [
-    "New teams rarely decide this on purpose. A developer answers one weekend message to be helpful, and from then on the business expects weekend help. Nobody has agreed on it, nobody is paid for it, and it rests on one person. When that person is on vacation, the product has no cover at all.",
+    "New teams rarely decide this on purpose. A developer answers one weekend message to be helpful, and from then on the organization expects weekend help. Nobody has agreed on it, nobody is paid for it, and it rests on one person. When that person is on vacation, the product has no cover at all.",
     "Real round-the-clock cover is expensive. Google's SRE book says a team needs at least eight engineers at one site, or six at each of two sites, to run a 24/7 [[on-call|on-call]] [[rotation|rotation]] with a main person and a backup. A product team with three developers cannot meet that alone, so the policy has to say which products truly need out-of-hours response, and how the rest will wait for business hours."
    ],
    "gains": [
@@ -93,7 +93,7 @@
      "role": "Technology executive",
      "icon": "shield",
      "interaction": "decides which products page a person out of hours",
-     "cares": "That the promise to customers is one the team can keep.",
+     "cares": "That the promise to users is one the team can keep.",
      "frequency": "Once a year and per new product"
     },
     {
@@ -121,7 +121,7 @@
      "role": "Business owner",
      "icon": "building",
      "interaction": "agrees on the hours for their product",
-     "cares": "That customers get help when they most need it.",
+     "cares": "That users get help when they most need it.",
      "frequency": "Before launch"
     }
    ]
@@ -189,7 +189,7 @@
    "walk": [
     "The product lead lists every product, who uses it, and the harm if it is down overnight. A help article page being down for a night is an annoyance. If the system that matches riders with drivers is down for a night, people are stranded.",
     "Each product gets a [[support-tier|support tier]]. A common pattern is tier 1 for round-the-clock response, tier 2 for business hours only, and tier 3 for best effort.",
-    "The product lead agrees on the tier with the business owner, including what customers should do if it breaks out of hours. The technology executive decides which products, if any, get tier 1.",
+    "The product lead agrees on the tier with the business owner, including what users should do if it breaks out of hours. The technology executive decides which products, if any, get tier 1.",
     "Where any product needs tier 1, the technology executive decides how [[on-call|on-call]] time is paid, and HR approves it. Google offers either cash or [[time-off-in-lieu|time off in lieu]], capped as a share of salary.",
     "The hours go into the product list so support and the team see the same answer.",
     "If there is a [[rotation|rotation]], it is set up in the paging tool with a weekly handoff.",
@@ -198,11 +198,11 @@
    "edge_cases": [
     "What if a tier 2 product breaks badly on a Saturday? The policy should name one escalation path, for example the CTO, who can decide to call someone in as a one-off. A suspected break-in or data leak uses that path whatever the tier, because legal deadlines may already be running.",
     "What if only one person knows how to fix a tier 1 product? That product is not really tier 1 yet. Runbooks and training come first.",
-    "What if the team is part of a larger organization? A central operations group or a vendor may cover nights, and the policy says when the team is called in."
+    "What if the team is part of a larger organization? A central operations team or a vendor may cover nights, and the policy says when the team is called in."
    ]
   },
   "when": {
-   "answer": "It should be written before the first public launch, because that is when customers and the business start forming expectations.",
+   "answer": "It should be written before the first public launch, because that is when users and the rest of the organization start forming expectations.",
    "fit": [
     "Any team running products people use after 5pm",
     "Teams too small to staff a full 24/7 [[rotation|rotation]]",
@@ -328,6 +328,10 @@
    {
     "date": "2027-01-01",
     "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: organization, group, team, user, customer and requester each have one meaning."
    }
   ]
  },
@@ -398,7 +402,7 @@
    },
    {
     "kind": "People",
-    "text": "A shared rotation for any product that pages out of hours, or another group or vendor that covers the nights."
+    "text": "A shared rotation for any product that pages out of hours, or another team or a vendor that covers the nights."
    },
    {
     "kind": "People",
@@ -428,7 +432,7 @@
    }
   ],
   "proof_example": "All three test alerts followed the written hours: one paged, two opened tickets. Shifts were even, and both night pages were paid and followed by rest. Leadership and HR renewed the list in January.",
-  "small_team": "Two or three people cannot cover every night fairly. Keep business hours for everything, say so to users, and pay another group or a vendor if a product truly needs nights."
+  "small_team": "Two or three people cannot cover every night fairly. Keep business hours for everything, say so to users, and pay another team or a vendor if a product truly needs nights."
  },
  "see_also": [
   {

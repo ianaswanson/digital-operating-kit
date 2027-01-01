@@ -16,7 +16,7 @@
  },
  "card": {
   "story": "As a platform lead, I want every background agent registered with an owner, purpose, risk tier and off switch so that no agent runs unseen or unstoppable.",
-  "description": "An agent register lists every agent that runs without a person watching, what it can do and who answers for it. Risk tiers range from read only to deploy, and each has a way to stop it. Agents that work in other tools, such as email, tickets and customer records, get a second ladder: read, draft for a person, send or change, spend money.",
+  "description": "An agent register lists every agent that runs without a person watching, what it can do and who answers for it. Risk tiers range from read only to deploy, and each has a way to stop it. Agents that work in other tools, such as email, tickets and user records, get a second ladder: read, draft for a person, send or change, spend money.",
   "common": [
    "Agent register in a shared list or a repository",
    "Inventory of apps and bots on the code host, for example GitHub Apps or GitLab service accounts",
@@ -24,7 +24,7 @@
    "Agent Card template from Agentic CoE (CC BY 4.0), one page per agent"
   ],
   "open_source": [],
-  "decision": "The choice is where the register lives and which agents must be on it. Also choose whether agents that work outside code, in tools such as email, tickets and customer records, get tiers of their own. A common ladder is read, draft for a person, send or change, spend money. The usual default is a file in a shared repository with owner, purpose, risk tier, data it can see, identity and how to stop it, and a rule that nothing runs unattended without an entry. A vendor's agent registry can replace the file once there are too many agents to track by hand. The tradeoff: a file is free and simple but only as honest as the people filling it in, while a registry finds agents by itself but only on the systems it can see."
+  "decision": "The choice is where the register lives and which agents must be on it. Also choose whether agents that work outside code, in tools such as email, tickets and user records, get tiers of their own. A common ladder is read, draft for a person, send or change, spend money. The usual default is a file in a shared repository with owner, purpose, risk tier, data it can see, identity and how to stop it, and a rule that nothing runs unattended without an entry. A vendor's agent registry can replace the file once there are too many agents to track by hand. The tradeoff: a file is free and simple but only as honest as the people filling it in, while a registry finds agents by itself but only on the systems it can see."
  },
  "explainer": {
   "setting": "neutral",
@@ -33,7 +33,7 @@
   "what": {
    "answer": "A register of agents is one list of every AI agent that runs without a person watching, recording its owner, purpose, identity, [[risk-tier|risk tier]] and how to switch it off.",
    "category": "It is a governance record, kept in a repository file or in a vendor's agent registry, such as Microsoft's [[agent-365|Agent 365]]. It sits above agent identities (item 11.8) and activity logs (item 11.10), and it is the team's version of the [[ai-inventory|AI system inventory]] that the [[nist-ai-rmf|NIST AI Risk Management Framework]] calls for.",
-   "analogy": "It is like a company's vehicle list: each entry names who is responsible, how dangerous the vehicle is to operate, and where the keys are kept.",
+   "analogy": "It is like an organization's vehicle list: each entry names who is responsible, how dangerous the vehicle is to operate, and where the keys are kept.",
    "analogy_breaks": "Vehicles sit in a yard you can count, but agents can be started by anyone with a laptop, so the register only works if running an unregistered agent is against the rules."
   },
   "context": {
@@ -121,7 +121,7 @@
      "role": "Privacy lead",
      "icon": "doc",
      "interaction": "looks up which agents touch records",
-     "cares": "Knowing which agents touched which customer records.",
+     "cares": "Knowing which agents touched which user records.",
      "frequency": "A few times a year"
     }
    ]
@@ -198,7 +198,7 @@
     "What about a developer's interactive agent session? It is not registered, because a person is watching. The register is for agents that run unattended.",
     "What if an agent's job grows? Its tier is reviewed again before its permissions change.",
     "What if the owner leaves? The leaving checklist includes a search of the register, so a new owner is named or the agent is stopped by the person's last day. The quarterly review catches any that were missed.",
-    "What about an agent that works outside code, in email, tickets or customer records? It gets a tier from a second ladder: read, draft for a person to send, send or change by itself, spend money. The top two need the same security sign-off as merge and deploy."
+    "What about an agent that works outside code, in email, tickets or user records? It gets a tier from a second ladder: read, draft for a person to send, send or change by itself, spend money. The top two need the same security sign-off as merge and deploy."
    ]
   },
   "when": {
@@ -346,6 +346,10 @@
    {
     "date": "2027-01-01",
     "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: organization, group, team, user, customer and requester each have one meaning."
    }
   ]
  },

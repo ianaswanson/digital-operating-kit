@@ -12,7 +12,7 @@
  "notes": "",
  "risk": {
   "level": "Medium",
-  "text": "A change breaks a key journey, such as signing in or paying, and customers find it before the team does."
+  "text": "A change breaks a key journey, such as signing in or paying, and users find it before the team does."
  },
  "card": {
   "story": "As a developer, I want automated tests of the three or four journeys that matter most so that a release cannot break signing in, ordering or paying.",
@@ -71,10 +71,10 @@
    ]
   },
   "why": {
-   "answer": "Without them, each part of a product can pass its own tests while the whole journey is broken, and customers are the first to try it end to end.",
+   "answer": "Without them, each part of a product can pass its own tests while the whole journey is broken, and users are the first to try it end to end.",
    "paragraphs": [
     "A booking flow touches many parts: the page, the sign-in, the price lookup, the database, the confirmation email. Each can have good [[unit-test|unit tests]] and still fail together. A changed field name, a slow login or a broken link between two pages slips through. Only a test that goes through the whole journey sees it.",
-    "These tests are slow and can be fragile, so the advice from Martin Fowler's widely read guide is to keep them few: cover only the high-value journeys and test edge cases lower down. For a customer-facing product that usually means three or four journeys, the ones that would lose customers if they broke."
+    "These tests are slow and can be fragile, so the advice from Martin Fowler's widely read guide is to keep them few: cover only the high-value journeys and test edge cases lower down. For an external product that usually means three or four journeys, the ones that would lose customers if they broke."
    ],
    "gains": [
     "The most important tasks are proven to work on every release",
@@ -111,14 +111,14 @@
      "role": "Product lead",
      "icon": "list",
      "interaction": "decides which three or four journeys to test",
-     "cares": "That the tests cover what matters to customers.",
+     "cares": "That the tests cover what matters to users.",
      "frequency": "A few times a year"
     },
     {
      "role": "Person on call",
      "icon": "alert",
      "interaction": "gets alerted when a scheduled run fails",
-     "cares": "Knowing before customers do.",
+     "cares": "Knowing before users do.",
      "frequency": "Only when something breaks"
     },
     {
@@ -191,7 +191,7 @@
    "walk": [
     "The product lead picks the journeys that matter most. For scheduled business rides: sign in, book a ride, change it, cancel it.",
     "A developer, often with an AI agent's help, writes one test file per journey. [[playwright|Playwright]] opens a browser, clicks and types like a person, and checks what appears on screen.",
-    "Each test signs in as a fake business account created by the test data scripts, so no real customer is touched and no real driver is sent.",
+    "Each test signs in as a fake business account created by the test data scripts, so no real user is touched and no real driver is sent.",
     "The [[pipeline|pipeline]], in a tool such as GitHub Actions, GitLab CI or Jenkins, runs the suite on every [[pull-request|pull request]], usually in Chromium, Firefox and WebKit, which cover Chrome, Firefox and Safari.",
     "After each deploy to [[staging|staging]], the suite runs again against the deployed product, catching problems from settings and real connections.",
     "A scheduled run repeats a safe, read-only part of the journey against production, such as signing in and getting a price quote. This is [[synthetic-monitoring|synthetic monitoring]]. Teams often run a critical journey every few minutes and others hourly. It uses a marked test account, left out of business reports, with its password stored securely.",
@@ -259,7 +259,7 @@
    {
     "slug": "staging",
     "term": "Staging",
-    "def": "A copy of the live product, set up the same way, where changes are tried before they reach customers."
+    "def": "A copy of the live product, set up the same way, where changes are tried before they reach users."
    },
    {
     "slug": "unit-test",
@@ -361,6 +361,10 @@
    {
     "date": "2027-01-01",
     "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: organization, group, team, user, customer and requester each have one meaning."
    }
   ]
  },
@@ -441,7 +445,7 @@
   "status": {
    "have": "The journeys that matter most are tested from start to finish on every change and before each release. A safe part runs on a timer in production, and someone acts on every failure.",
    "partial": "Some journeys are tested, but a key one is missing, tests stop short of signing in or paying, run only now and then, never touch production, or fail so often that people ignore them.",
-   "missing": "No automated test follows a whole journey, so customers are the first to find a broken one."
+   "missing": "No automated test follows a whole journey, so users are the first to find a broken one."
   },
   "proof": [
    {
@@ -460,7 +464,7 @@
     "when": "Every 3 months"
    }
   ],
-  "proof_example": "The broken button was caught in eight minutes, with a picture of the failed step. All ten releases passed first, two after a rerun. One journey broke in production, and the timed test saw it before any customer wrote in."
+  "proof_example": "The broken button was caught in eight minutes, with a picture of the failed step. All ten releases passed first, two after a rerun. One journey broke in production, and the timed test saw it before any user wrote in."
  },
  "see_also": [
   {

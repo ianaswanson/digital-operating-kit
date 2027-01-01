@@ -16,9 +16,9 @@
  },
  "card": {
   "story": "As a customer's compliance lead, I want to know which country our data is stored in, and to choose it if we must, so that we meet our own rules.",
-  "description": "Two things come before launch: a list of every place customer data goes, including backups, logs and outside services such as AI providers, and a deliberate choice of the first region. Offering customers a choice of region, or a separate instance, comes later, when a real customer needs it.",
+  "description": "Two things come before launch: a list of every place user data goes, including backups, logs and outside services such as AI providers, and a deliberate choice of the first region. Offering customers a choice of region, or a separate instance, comes later, when a real customer needs it.",
   "common": [
-   "A published list of data locations and of the outside services that handle customer data (sub-processors)",
+   "A published list of data locations and of the outside services that handle user data (sub-processors)",
    "A first region chosen for its laws, distance to users and services on offer",
    "Data processing agreements that name the locations",
    "Later: more than one region, or a separate instance for a customer who needs one"
@@ -66,12 +66,12 @@
    "answer": "Without it, customers with residency rules cannot buy, and the team cannot answer where a customer's data really is.",
    "paragraphs": [
     "A hospital group, a European company or a public body asks where its data will be stored. The honest answer is \"mostly in one US region, but logs go to a monitoring service, emails go through another, and AI prompts go to a model provider\". If the team has never listed this, it cannot answer at all.",
-    "Two cheap steps before launch prevent this. Listing every place customer data goes, and publishing it, answers most questions. Choosing the first [[region|region]] on purpose matters because moving a live database later means copying it, switching over and telling customers. Offering a choice of region can wait. When a real customer needs it, the same setup can run in a second region, or as a separate instance, built from the same infrastructure code (5.11)."
+    "Two cheap steps before launch prevent this. Listing every place user data goes, and publishing it, answers most questions. Choosing the first [[region|region]] on purpose matters because moving a live database later means copying it, switching over and telling customers. Offering a choice of region can wait. When a real customer needs it, the same setup can run in a second region, or as a separate instance, built from the same infrastructure code (5.11)."
    ],
    "gains": [
     "Customers with residency rules can buy",
     "Security questionnaires are answered quickly",
-    "The team knows every copy of customer data"
+    "The team knows every copy of user data"
    ],
    "costs": [
     "Each region adds running cost and operations work",
@@ -122,7 +122,7 @@
    ]
   },
   "how": {
-   "answer": "Before launch, list every place customer data goes, choose the first region and publish both. Later, when a customer needs it, run the same setup in their region from the same code.",
+   "answer": "Before launch, list every place user data goes, choose the first region and publish both. Later, when a customer needs it, run the same setup in their region from the same code.",
    "zones": [
     "Team",
     "Hosting",
@@ -173,7 +173,7 @@
     }
    ],
    "walk": [
-    "The platform lead lists every place customer data is stored or processed, including backups, logs and third-party services.",
+    "The platform lead lists every place user data is stored or processed, including backups, logs and third-party services.",
     "The product lead picks the first [[region|region]] when the hosting provider is chosen (5.3): near most users, allowed by the rules customers must follow, and offering the services the team needs. Backups stay where those rules allow. A guardrail can block every other region (5.13).",
     "The list is published as a [[sub-processor|sub-processor]] and data location page.",
     "Contracts name the locations, and customers are told before they change.",
@@ -183,7 +183,7 @@
    "edge_cases": [
     "What if a first customer already has a strict rule? Let that rule choose the first region. It costs little on day one and a great deal a year later.",
     "What about AI providers? Check which regions they process in, and whether prompts are stored; some offer regional processing on higher plans.",
-    "What about support staff in other countries viewing data? It can count even if nothing is copied. EU guidance, for example, treats viewing by a separate company outside the European Economic Area as a data transfer, so include it in the list. A provider's home country may also claim legal access, so ask legal counsel before promising that data never leaves."
+    "What about support staff in other countries viewing data? It can count even if nothing is copied. EU guidance, for example, treats viewing by a separate organization outside the European Economic Area as a data transfer, so include it in the list. A provider's home country may also claim legal access, so ask legal counsel before promising that data never leaves."
    ]
   },
   "when": {
@@ -196,7 +196,7 @@
    ],
    "nofit": [
     "Internal tools inside one organization",
-    "Products holding no customer data"
+    "Products holding no user data"
    ],
    "alternative": "Inside a larger organization, central IT usually sets where data may live, and the team follows its rules."
   },
@@ -237,7 +237,7 @@
    {
     "slug": "sub-processor",
     "term": "Sub-processor",
-    "def": "An outside service that handles customers' data on the team's behalf, such as an email sender, a monitoring tool or an AI provider."
+    "def": "An outside service that handles users' data on the team's behalf, such as an email sender, a monitoring tool or an AI provider."
    },
    {
     "slug": "data-processing-agreement",
@@ -310,6 +310,10 @@
    {
     "date": "2027-01-01",
     "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: organization, group, team, user, customer and requester each have one meaning."
    }
   ]
  },
@@ -359,7 +363,7 @@
  },
  "practice": {
   "anti_patterns": [
-   "Not knowing where every copy of customer data is",
+   "Not knowing where every copy of user data is",
    "Promising a region in a contract that the team cannot deliver",
    "Forgetting logs and AI providers",
    "Taking the default region without asking whether customers can accept it"
@@ -383,7 +387,7 @@
   "in_place": [
    {
     "kind": "Record",
-    "text": "A published list of every place customer data is stored, processed or viewed. It includes backups, logs, support staff in other countries, and outside services such as AI providers."
+    "text": "A published list of every place user data is stored, processed or viewed. It includes backups, logs, support staff in other countries, and outside services such as AI providers."
    },
    {
     "kind": "Written rule",
@@ -399,18 +403,18 @@
    },
    {
     "kind": "Routine",
-    "text": "A review of the list each quarter, and whenever a new tool will handle customer data (9.11)."
+    "text": "A review of the list each quarter, and whenever a new tool will handle user data (9.11)."
    }
   ],
   "status": {
    "have": "The first region was chosen for a recorded reason. A complete list of data locations, copies included, is published and reviewed each quarter. Contracts match it, and customers are told before it changes.",
    "partial": "Part of this exists, but the list is unpublished, out of date or missing copies and outside services, contracts say something different, customers are not told of changes, or nobody can say why the region was chosen.",
-   "missing": "Nobody has listed where customer data goes, and the region was whatever the provider offered first."
+   "missing": "Nobody has listed where user data goes, and the region was whatever the provider offered first."
   },
   "proof": [
    {
     "look_at": "One made-up record",
-    "how": "In staging, create a made-up customer and follow the record through the database, backups, logs and outside services. Every place it reaches is on the list.",
+    "how": "In staging, create a made-up user and follow the record through the database, backups, logs and outside services. Every place it reaches is on the list.",
     "when": "Every 6 months"
    },
    {

@@ -2,7 +2,7 @@
 
 A free kit for deciding how your digital team will work. It lists 246 things a group needs to build, run, govern and staff digital products, in 14 areas, and the decision each one asks you to make.
 
-Use it for a whole company or one part of one. You tell it what kind of group you are, and it shows which capabilities apply to you.
+Use it for a whole organization or one part of one. You tell it what kind of group you are, and it shows which capabilities apply to you.
 
 ## What is in it
 

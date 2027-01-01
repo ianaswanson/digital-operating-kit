@@ -30,7 +30,7 @@
   "nid": "7.5",
   "name": "Breach reporting",
   "what": {
-   "answer": "Breach reporting is the agreed set of steps for when personal data may have been exposed: who on the team raises it, who in the company decides, and how affected people and regulators are told within the legal deadline.",
+   "answer": "Breach reporting is the agreed set of steps for when personal data may have been exposed: who on the team raises it, who in the organization decides, and how affected people and regulators are told within the legal deadline.",
    "category": "It is a written procedure, run by people, that sits inside the wider [[incident-process|incident process]]. It connects the team to security and legal staff, who make the legal calls. Guides such as NIST SP 800-61, a US government guide to handling security incidents, describe the response; the deadlines come from the privacy and [[breach-law|breach laws]] that apply.",
    "analogy": "It is like a fire drill plan: everyone knows who pulls the alarm, who calls whom, and where to gather, before there is smoke.",
    "analogy_breaks": "A fire is obvious, but a breach is often unclear for days, so the plan must cover the period of not knowing yet."
@@ -66,9 +66,9 @@
    ]
   },
   "why": {
-   "answer": "Without it, a breach is handled by whoever is around, a legal notice deadline slips, and the company faces legal and trust damage.",
+   "answer": "Without it, a breach is handled by whoever is around, a legal notice deadline slips, and the organization faces legal and trust damage.",
    "paragraphs": [
-    "Every US state, plus several territories, has a [[breach-law|breach notification law]] that says when people must be told their [[personal-information|personal information]] was exposed. Deadlines and thresholds vary by state. About 20 states set a fixed deadline of 30 to 60 days; most others say without unreasonable delay. Many states require notice to the state attorney general above a certain number of people. Where [[gdpr|GDPR]] applies, a company must tell its regulator without undue delay, and within 72 hours of becoming aware where it can. It must also record every breach, even when no notice is needed. Vendors that hold data for the company must tell it promptly. Some sectors add their own rules and clocks, such as health data, payment card data and companies listed on a stock exchange.",
+    "Every US state, plus several territories, has a [[breach-law|breach notification law]] that says when people must be told their [[personal-information|personal information]] was exposed. Deadlines and thresholds vary by state. About 20 states set a fixed deadline of 30 to 60 days; most others say without unreasonable delay. Many states require notice to the state attorney general above a certain number of people. Where [[gdpr|GDPR]] applies, an organization must tell its regulator without undue delay, and within 72 hours of becoming aware where it can. It must also record every breach, even when no notice is needed. Vendors that hold data for the organization must tell it promptly. Some sectors add their own rules and clocks, such as health data, payment card data and companies listed on a stock exchange.",
     "Those clocks start at discovery, not when someone finally escalates. A developer who notices a misconfigured storage folder on a Friday and mentions it on Tuesday has already used part of the window. The procedure makes the first hour simple and puts the legal judgment with the people who own it."
    ],
    "gains": [
@@ -117,7 +117,7 @@
      "frequency": "Each suspected breach"
     },
     {
-     "role": "Users and customers",
+     "role": "Users",
      "icon": "person",
      "interaction": "a notice letter",
      "cares": "Learning what happened and what to do next.",
@@ -130,7 +130,7 @@
    "zones": [
     "Team",
     "Security and legal",
-    "Outside the company"
+    "Outside the organization"
    ],
    "steps": [
     {
@@ -196,16 +196,16 @@
     "The team stops the exposure if it safely can, for example by making a public storage bucket private again, without deleting anything that shows what happened.",
     "The tech lead writes down the facts: what data, how many people, where they live, since when, and who could have seen it. Logs from the [[audit-trail|audit trail]] help answer who accessed what.",
     "Security staff confirm what was exposed, whether it was [[encryption|encrypted]] and whether the key was safe. Legal counsel decides whether it counts as [[personal-information|personal information]] under each law.",
-    "Legal decides whether notice is required and which deadlines apply, which depends on where the affected people live. Many laws let a company skip notice if it reasonably decides harm is unlikely, but that decision must be written down and kept. Legal also checks contracts and insurance. Business customers' contracts often promise faster notice than the law, and a cyber insurer usually must be told at once and may choose the lawyers and investigators.",
+    "Legal decides whether notice is required and which deadlines apply, which depends on where the affected people live. Many laws let an organization skip notice if it reasonably decides harm is unlikely, but that decision must be written down and kept. Legal also checks contracts and insurance. Business customers' contracts often promise faster notice than the law, and a cyber insurer usually must be told at once and may choose the lawyers and investigators.",
     "If notice is required, affected people get a letter that describes what happened, the date, the kind of data, and what they can do to protect themselves.",
     "Regulators are told as each law requires: the data protection regulator under [[gdpr|GDPR]], or a state attorney general above that state's threshold.",
     "Once things are calm, the team holds a [[blameless-review|blameless review]] and fixes the root cause so the same exposure cannot happen again. It also turns on download logging for sensitive storage if it was off."
    ],
    "edge_cases": [
-    "What if a vendor is breached? The vendor must tell the company, and the company's own clock then applies, so contracts set a short deadline.",
+    "What if a vendor is breached? The vendor must tell the organization, and the organization's own clock then applies, so contracts set a short deadline.",
     "What if we are not sure anything was seen? Raise it anyway. Legal decides; the team reports quickly and keeps evidence.",
     "What if it happens on a weekend? The security contact is reachable at any time, and the clock does not pause.",
-    "What if the company is part of a larger organization? Teams inside one usually plug into its existing breach procedure instead of writing their own.",
+    "What if the organization is part of a larger one? Teams inside one usually plug into its existing breach procedure instead of writing their own.",
     "What if read logging was never turned on? Many storage services do not record downloads by default. Then legal usually has to assume every file was seen."
    ]
   },
@@ -362,6 +362,10 @@
    {
     "date": "2027-01-01",
     "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: organization, group, team, user, customer and requester each have one meaning."
    }
   ]
  },

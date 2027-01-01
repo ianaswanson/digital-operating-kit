@@ -72,7 +72,7 @@
   "why": {
    "answer": "Without published docs, every team that wants to connect has to email the developers, wait, and guess at details, and docs written by hand drift away from what the [[api|API]] really does.",
    "paragraphs": [
-    "An [[api|API]] is only useful if someone can call it correctly. Without docs, a developer at a partner company or on another team sends a message asking what fields exist, waits a day, then builds against a half-remembered answer. The team's own developers become a help desk. When the [[api|API]] changes, nobody tells the caller, and their integration breaks.",
+    "An [[api|API]] is only useful if someone can call it correctly. Without docs, a developer at a partner organization or on another team sends a message asking what fields exist, waits a day, then builds against a half-remembered answer. The team's own developers become a help desk. When the [[api|API]] changes, nobody tells the caller, and their integration breaks.",
     "Good [[api|API]] docs are produced from the same source as the [[api|API]]. The code produces an [[openapi|OpenAPI]] file, or the file comes first and the code is checked against it. A [[pipeline|pipeline]] publishes it as browsable pages with example requests and responses. Because generation is automatic, the docs change in the same release as the [[api|API]], and an [[ai-agent|AI agent]] on another team can read the same file to write its integration code."
    ],
    "gains": [
@@ -90,7 +90,7 @@
    "after": "The developer finds the field, an example and its meaning on the docs page in two minutes."
   },
   "who": {
-   "answer": "The tech lead decides how the docs are made, developers produce the [[openapi|OpenAPI]] file and examples, the [[pipeline|pipeline]] publishes it, and developers on other teams and at partner companies use it.",
+   "answer": "The tech lead decides how the docs are made, developers produce the [[openapi|OpenAPI]] file and examples, the [[pipeline|pipeline]] publishes it, and developers on other teams and at partner organizations use it.",
    "personas": [
     {
      "role": "Developer",
@@ -116,7 +116,7 @@
     {
      "role": "Developer",
      "icon": "globe",
-     "interaction": "at a partner company, builds against it without contacting the team",
+     "interaction": "at a partner organization, builds against it without contacting the team",
      "cares": "Working examples and a test environment.",
      "frequency": "Each new integration"
     },
@@ -124,7 +124,7 @@
      "role": "Business owner",
      "icon": "building",
      "interaction": "never sees it but feels it when it is missing",
-     "cares": "That partner deals are not stuck waiting on the company's developers.",
+     "cares": "That partner deals are not stuck waiting on the organization's developers.",
      "frequency": "Each partnership"
     }
    ]
@@ -197,7 +197,7 @@
     "Callers read the pages and send test requests against the test environment, using a test key, before writing any code."
    ],
    "edge_cases": [
-    "What if some of the [[api|API]] is internal only? Publish those docs behind the company's single sign-on, and leave internal and admin routes out of the public file, because generated files often include them by default. Hiding a route is not protection, so it still needs its own access check.",
+    "What if some of the [[api|API]] is internal only? Publish those docs behind the organization's single sign-on, and leave internal and admin routes out of the public file, because generated files often include them by default. Hiding a route is not protection, so it still needs its own access check.",
     "What if the docs page lets people try calls? Point it only at a test environment with fake data, never at production with real records.",
     "What about a guide, not just a reference? Add a short getting-started page that shows one complete call from sign-in to result."
    ]
@@ -205,7 +205,7 @@
   "when": {
    "answer": "Publish docs as soon as anyone outside the building team needs to call an [[api|API]].",
    "fit": [
-    "[[api|APIs]] used by other teams' products inside the company",
+    "[[api|APIs]] used by other teams' products inside the organization",
     "Partner [[api|APIs]], such as quotes for a corporate travel platform",
     "[[api|APIs]] that customers' IT teams build against",
     "[[api|APIs]] the data team pulls from for reporting"
@@ -353,6 +353,10 @@
    {
     "date": "2027-01-01",
     "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: organization, group, team, user, customer and requester each have one meaning."
    }
   ]
  },

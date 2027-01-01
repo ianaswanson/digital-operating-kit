@@ -15,7 +15,7 @@
   "text": "After a leak or bad change, nobody can show who viewed or altered a record, so investigations stall and legal record-keeping duties are broken."
  },
  "card": {
-  "story": "As a support lead, I want a record of who viewed, changed or exported each record so that we can settle a customer dispute, answer a legal or records request or investigate misuse with evidence.",
+  "story": "As a support lead, I want a record of who viewed, changed or exported each record so that we can settle a dispute with a user, answer a legal or records request or investigate misuse with evidence.",
   "description": "An audit trail logs sensitive actions on data and every admin action, kept for a year or more in tamper-resistant storage. It is separate from debugging logs and must be built in from the start. Where customers are organizations, their admins can see and export their own account's activity.",
   "common": [
    "Code host audit log streaming",
@@ -70,7 +70,7 @@
   "why": {
    "answer": "Without it, when data leaks or a record is wrongly changed, nobody can show who did it or when, so investigations stall and promises to customers or regulators are broken.",
    "paragraphs": [
-    "Picture a message from a customer: their account details were changed and they did not do it. Who touched it? Debug logs might show the server handled a request, but not which staff member opened the record, what they changed, or whether they downloaded it. Debug logs are also deleted after a few days or weeks, and anyone with admin rights can clear them.",
+    "Picture a message from a user: their account details were changed and they did not do it. Who touched it? Debug logs might show the server handled a request, but not which staff member opened the record, what they changed, or whether they downloaded it. Debug logs are also deleted after a few days or weeks, and anyone with admin rights can clear them.",
     "An audit trail answers those questions. It records the person, the action, the record and the time, and stores them where nobody, including admins, can quietly edit or delete them. It has to be designed in from the start. A product that never recorded who viewed a record cannot recover that history later."
    ],
    "gains": [
@@ -84,7 +84,7 @@
     "Developers must add audit events to each sensitive feature",
     "Audit records can contain personal data and cannot be erased early, so events record IDs and field names rather than sensitive values where they can."
    ],
-   "before": "A customer asks who changed their account, and the team can only guess.",
+   "before": "A user asks who changed their account, and the team can only guess.",
    "after": "A search returns the name, the field changed and the exact minute."
   },
   "who": {
@@ -119,7 +119,7 @@
      "frequency": "Once a year"
     },
     {
-     "role": "Users and customers",
+     "role": "Users",
      "icon": "person",
      "interaction": "never sees it but feels it when a dispute is settled",
      "cares": "A clear, fair answer.",
@@ -139,7 +139,7 @@
      "zone": 0,
      "icon": "person",
      "title": "Staff opens record",
-     "detail": "Customer 48213 viewed"
+     "detail": "User record 48213 viewed"
     },
     {
      "zone": 0,
@@ -186,7 +186,7 @@
     }
    ],
    "walk": [
-    "A staff member opens a customer record in the team's product.",
+    "A staff member opens a user's record in the team's product.",
     "The product writes an audit event: the person's account, the action, the record ID, the time and where the request came from. Changes also record the old and new values of the fields that changed. The event is saved with the change itself, so a change cannot succeed without its record.",
     "The hosting platforms and the code host keep their own [[platform-audit-log|audit logs]] of admin actions, such as someone changing database access or adding a member.",
     "Platforms keep these logs for a limited time, and some only on higher-priced plans, so the team copies them out, by streaming or a scheduled export.",
@@ -204,7 +204,7 @@
   "when": {
    "answer": "It belongs in any product that holds personal or sensitive data, or that staff can use to change records that matter.",
    "fit": [
-    "Customer accounts, case files, payments and anything with personal data",
+    "User accounts, case files, payments and anything with personal data",
     "Admin actions on hosting, database and code platforms",
     "Data exports and bulk downloads",
     "Products an auditor, regulator or court might ask about",
@@ -344,6 +344,10 @@
    {
     "date": "2027-01-01",
     "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: organization, group, team, user, customer and requester each have one meaning."
    }
   ]
  },

@@ -16,7 +16,7 @@
  },
  "card": {
   "story": "As an incident lead, I want severity levels, named roles and set update times so that during an outage everyone knows who decides, who communicates and when.",
-  "description": "An incident process defines how bad an incident is, who leads it, who talks to stakeholders and how often. It also covers AI-specific steps such as pausing an agent or pulling a harmful answer.",
+  "description": "An incident process defines how bad an incident is, who leads it, who updates the people with a stake in it, and how often. It also covers AI-specific steps such as pausing an agent or pulling a harmful answer.",
   "common": [
    "Incident Command System roles (incident lead, comms lead)",
    "NIST SP 800-61 Rev. 3",
@@ -68,14 +68,14 @@
    ]
   },
   "why": {
-   "answer": "Without a process, everyone piles into the problem, nobody tells the business or customers what is happening, and two people make conflicting changes at once.",
+   "answer": "Without a process, everyone piles into the problem, nobody tells users or the rest of the organization what is happening, and two people make conflicting changes at once.",
    "paragraphs": [
     "In the first ten minutes of an outage, people want to help. Without roles, three developers try three fixes, the business owner messages all of them asking for news, and nobody writes anything down. The fix takes longer, and afterward nobody can say what was tried or when.",
     "A process separates fixing from coordinating from communicating. One [[incident-lead|incident lead]] makes decisions. One [[comms-lead|comms lead]] sends updates on a fixed schedule. Everyone else works the problem. For an AI feature, the process also says who can switch it off, because a [[kill-switch|kill switch]] pulled quickly is often the right first move. Anyone on the team may pull it without asking first."
    ],
    "gains": [
     "Faster fixes, because one person directs and others focus",
-    "The business and customers get regular, accurate updates",
+    "Users and the rest of the organization get regular, accurate updates",
     "A timeline exists for the review afterward",
     "Clear authority to pause an AI agent or feature"
    ],
@@ -84,7 +84,7 @@
     "The process needs a drill or two before it works under stress",
     "Someone must keep contact lists and templates current"
    ],
-   "before": "The business owner hears about the outage from an angry customer.",
+   "before": "The business owner hears about the outage from an angry user.",
    "after": "The business owner gets an update every 30 minutes from one named person."
   },
   "who": {
@@ -108,14 +108,14 @@
      "role": "Product lead",
      "icon": "chat",
      "interaction": "acts as [[comms-lead|comms lead]] and posts updates",
-     "cares": "That the business and customers hear accurate news on time.",
+     "cares": "That users and the rest of the organization hear accurate news on time.",
      "frequency": "Each serious incident"
     },
     {
      "role": "Business owner",
      "icon": "building",
      "interaction": "gets regular updates and an end summary",
-     "cares": "Knowing what to tell their own customers and sales staff.",
+     "cares": "Knowing what to tell users and sales staff.",
      "frequency": "A few times a year"
     },
     {
@@ -194,7 +194,7 @@
    ],
    "walk": [
     "An alert fires or someone reports a problem. The person on call checks it is real and declares an incident.",
-    "They pick a [[severity|severity]] from a short table. For example, SEV1 means a customer-facing product is down or personal data may be exposed; SEV2 means a main task fails for some customers, or money is at risk, while the product still runs; SEV3 means a minor problem with a workaround. PagerDuty's guide says to pick the higher level when unsure.",
+    "They pick a [[severity|severity]] from a short table. For example, SEV1 means an external product is down or personal data may be exposed; SEV2 means a main task fails for some users, or money is at risk, while the product still runs; SEV3 means a minor problem with a workaround. PagerDuty's guide says to pick the higher level when unsure.",
     "The person on call is the [[incident-lead|incident lead]] until they hand the role over. For SEV1 or SEV2 they pass it to someone who is not working on the fix, and a [[comms-lead|comms lead]] is named. On a small team, one person may hold both roles for small incidents.",
     "Everyone works in one channel, so the [[scribe|scribe]] or the lead can keep a timeline of actions and decisions.",
     "The first goal is to stop harm, not find the root cause. That might mean rolling back a deploy, or using the [[kill-switch|kill switch]] to pause an AI agent or turn off an AI feature.",
@@ -208,7 +208,7 @@
    ]
   },
   "when": {
-   "answer": "It should be written and practiced before the first public launch, and used for any problem that affects customers, staff or data.",
+   "answer": "It should be written and practiced before the first public launch, and used for any problem that affects users or data.",
    "fit": [
     "Outages of customer-facing products",
     "Suspected data exposure or a security event",
@@ -217,7 +217,7 @@
    ],
    "nofit": [
     "Ordinary bugs with no current harm, which go in the backlog",
-    "Questions from customers or staff, which go to the support desk"
+    "Questions from users, which go to the support desk"
    ],
    "alternative": "Small problems with no current harm are handled as normal tickets in the backlog, without roles or updates."
   },
@@ -225,7 +225,7 @@
    "answer": "When the AI price model started quoting airport rides far too low, the incident process got it switched off within 15 minutes and business customers told within the hour.",
    "story": [
     "Larkway's scheduled business rides use an AI model to estimate the upfront price of a ride booked days ahead. On a Tuesday, a sales manager notices a booking for a 40-mile airport ride quoted at nine dollars, and messages the support lead.",
-    "The developer on call confirms several quotes like it and declares a SEV2: customer-facing harm and money at risk, not an outage. The tech lead becomes [[incident-lead|incident lead]] and the product lead becomes [[comms-lead|comms lead]].",
+    "The developer on call confirms several quotes like it and declares a SEV2: harm to users and money at risk, not an outage. The tech lead becomes [[incident-lead|incident lead]] and the product lead becomes [[comms-lead|comms lead]].",
     "The first move is containment. The developer uses the [[kill-switch|kill switch]] to replace the model with a simple distance-based price table, which takes four minutes. Bookings already quoted far below that table are held for a person to review.",
     "The product lead updates the head of Larkway for Business every 30 minutes and sends a short note to the affected travel managers. Meanwhile the data lead finds that a change to the model's input data had left the trip distance blank, so the model priced every airport ride as a very short one.",
     "The model returns the next morning with the data fixed and a new test that rejects quotes far below the distance price. Without the process, the developers might have spent an hour debugging while the model kept quoting nine-dollar rides."
@@ -245,7 +245,7 @@
     },
     {
      "when": "Tue 2:00pm",
-     "what": "Note sent to affected customers"
+     "what": "Note sent to affected travel managers"
     },
     {
      "when": "Wed 9am",
@@ -272,7 +272,7 @@
    {
     "slug": "comms-lead",
     "term": "Comms lead",
-    "def": "The person who sends updates to the business, leaders and customers during an incident, so the people fixing it are not interrupted."
+    "def": "The person who sends updates to leaders, users and the rest of the organization during an incident, so the people fixing it are not interrupted."
    },
    {
     "slug": "kill-switch",
@@ -348,6 +348,10 @@
    {
     "date": "2027-01-01",
     "change": "Reworded to follow docs/TERMS.md: 'service' now means only the whole of what someone gets done; one piece of software is a product."
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: organization, group, team, user, customer and requester each have one meaning."
    }
   ]
  },
@@ -387,7 +391,7 @@
  "practice": {
   "anti_patterns": [
    "Everyone jumps in, nobody leads",
-   "Users and stakeholders not told",
+   "Users and other people with a stake are not told",
    "Fixing without writing down what happened"
   ],
   "key_questions": [
@@ -412,7 +416,7 @@
    },
    {
     "kind": "People",
-    "text": "For the top levels, an incident lead who is not working on the fix, and a comms lead who tells users and stakeholders."
+    "text": "For the top levels, an incident lead who is not working on the fix, and a comms lead who tells users and other people with a stake."
    },
    {
     "kind": "Tool",

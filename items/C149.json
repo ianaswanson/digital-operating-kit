@@ -200,7 +200,7 @@
     "What if the agent needs a new website? The developer asks the platform lead to add it, and the change is reviewed like code.",
     "What if a task truly needs production? A person does it, outside the agent, through the normal change process.",
     "What about bypass modes that skip all prompts? They are only acceptable inside a sandbox like this, never on a laptop with real credentials.",
-    "Can data still leak through an allowed site? Yes. A code host accepts uploads, so a tricked agent could push files to someone else's repository. That is why secrets and customer data stay out of the container."
+    "Can data still leak through an allowed site? Yes. A code host accepts uploads, so a tricked agent could push files to someone else's repository. That is why secrets and user data stay out of the container."
    ]
   },
   "when": {
@@ -326,6 +326,10 @@
    {
     "date": "2026-12-30",
     "change": "Roles: who decides, who does the work and who gives approval, with the new role names"
+   },
+   {
+    "date": "2027-01-01",
+    "change": "Reworded to follow docs/TERMS.md: organization, group, team, user, customer and requester each have one meaning."
    }
   ]
  },
@@ -382,7 +386,7 @@
   "in_place": [
    {
     "kind": "Setting",
-    "text": "Any agent that runs commands works in a container or similar sandbox that holds only the project folder. Production credentials, secrets and customer data are never inside."
+    "text": "Any agent that runs commands works in a container or similar sandbox that holds only the project folder. Production credentials, secrets and user data are never inside."
    },
    {
     "kind": "Setting",
@@ -402,8 +406,8 @@
    }
   ],
   "status": {
-   "have": "Every agent that runs commands works in a sandbox with only the project folder, a short list of allowed sites, and no production credentials, secrets or customer data. Its limits are written down, and it cannot change them.",
-   "partial": "Some agents still run outside a sandbox, all of them rely on approval prompts alone, or the sandbox holds real secrets or customer data, reaches any site, or has limits that are unwritten or that the agent can change.",
+   "have": "Every agent that runs commands works in a sandbox with only the project folder, a short list of allowed sites, and no production credentials, secrets or user data. Its limits are written down, and it cannot change them.",
+   "partial": "Some agents still run outside a sandbox, all of them rely on approval prompts alone, or the sandbox holds real secrets or user data, reaches any site, or has limits that are unwritten or that the agent can change.",
    "missing": "Agents run with a developer's full access, and nothing limits what they can reach."
   },
   "proof": [
